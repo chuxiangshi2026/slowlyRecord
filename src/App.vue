@@ -422,7 +422,7 @@ async function handleUtoolsEnter(action: any) {
         selected = action.payload.trim();
       }
       if (!selected) selected = (await getSelectedTextFromSystem()).trim();
-      debugLog('[划词翻译] 最终文本长度=', selected.length, ', 前20字=', selected.slice(0, 20));
+      debugLog('[划词翻译] 最终文本长度=', selected.length);
       if (!selected) {
         ElMessage.warning('未获取到选中的文本，请先选中要翻译的内容');
         return;
