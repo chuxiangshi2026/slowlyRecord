@@ -20,6 +20,11 @@ const DIST = path.join(ROOT, 'dist-web')
 const ORIGIN = (process.env.SITE_ORIGIN || '').replace(/\/+$/, '')
 const PREVIEW_WORDS = 100
 
+// 网站备案号：工信部下发的网站备案号（主体号后面的 -N 序号）。
+// 公安联网备案号下号后填入（格式如「京公网安备110XXXXXXXXXXXX号」），留空则不渲染。
+const ICP_BEIAN = '京ICP备2026030152号-2'
+const POLICE_BEIAN = ''
+
 const BANKS = [
   { id: 'zhongkao', name: '中考词汇', desc: '1780 词 · 中考常见词表' },
   { id: 'gaokao', name: '高考词汇', desc: '3746 词 · 高中常见词表' },
@@ -79,7 +84,16 @@ th{color:var(--muted);font-weight:500}.word{font-weight:600;white-space:nowrap}.
 .card strong{display:block;font-size:14px}.card span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 footer a{color:var(--muted)}
+.beian{margin-top:8px}.beian a{color:inherit;text-decoration:none}.beian a:hover{text-decoration:underline}
 `
+
+// 备案号链接：只放号，不写主办人/联系方式；链接指向备案系统首页，不拼查询参数
+function beianLinks() {
+  return [
+    `<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">${esc(ICP_BEIAN)}</a>`,
+    POLICE_BEIAN ? `<a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener">${esc(POLICE_BEIAN)}</a>` : '',
+  ].filter(Boolean).join(' ')
+}
 
 function layout({ title, description, canonicalPath, body, jsonLd }) {
   const canonical = urlFor(canonicalPath)
@@ -106,7 +120,8 @@ function layout({ title, description, canonicalPath, body, jsonLd }) {
 ${body}
 <footer>慢记是本地优先的间隔重复记忆工具。内容问题请到
 <a href="https://github.com/chuxiangshi2026/slowlyRecord/issues" target="_blank" rel="noopener">GitHub Issues</a> 反馈；
-<a href="${esc(urlFor('/privacy.html'))}">隐私说明</a>。</footer>
+<a href="${esc(urlFor('/privacy.html'))}">隐私说明</a>。
+<div class="beian">${beianLinks()}</div></footer>
 </main></body></html>`
 }
 
@@ -264,6 +279,17 @@ function main() {
 
   console.log(`静态页生成完成：${bankPages.length} 个词库页、${poemPages.length} 个诗词页、1 个索引页`)
   console.log(`canonical/sitemap 域名：${ORIGIN || '未设置 SITE_ORIGIN（使用相对路径，正式部署前请设置）'}`)
+
+  // 占位备案号未替换时提醒，避免把假号发布出去
+  // 只查 ICP 占位号：公安备案号模板在注释里，命中「XXXX」会误报
+  const placeholder = ['index.html', 'privacy.html', ...bankPages.map(p => `wordbank/${p.bank.id}.html`)]
+  const stale = placeholder.filter(f => {
+    const p = path.join(DIST, f)
+    return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('ICP备XXXX')
+  })
+  if (stale.length) {
+    console.warn(`[gen-seo-pages] 警告：以下文件仍是占位备案号，部署前请替换为真实备案号：${stale.join('、')}`)
+  }
 }
 
 main()

@@ -25,6 +25,39 @@
   </head>
   <body>
     <div id="app"></div>
+    <!--
+      网站备案号：合规要求「首页底部文字展示 + 链接到备案系统」。
+      只挂号，不写主办人/联系方式。仅 Web 构建显示（main.ts 给 <html> 加 platform-web 类），
+      uTools / Electron 桌面端不是网站，保持隐藏。
+      公安联网备案号下号后取消下一行注释。
+    -->
+    <div id="site-beian">
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026030152号-2</a>
+      <!-- <a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener">京公网安备XXXXXXXXXXXX号</a> -->
+    </div>
+    <style>
+      #site-beian { display: none }
+      html.platform-web body { display: flex; flex-direction: column }
+      html.platform-web #app { flex: 1; height: auto; min-height: 0 }
+      html.platform-web #site-beian {
+        display: flex; align-items: center; justify-content: center; gap: 16px;
+        flex: 0 0 auto; height: 20px; padding: 0 12px;
+        font-size: 11px; line-height: 1;
+        /* 高于首次引导遮罩（z-index 9999），保证备案号任何状态下都可见 */
+        position: relative; z-index: 10000;
+        /* 做轻：透明底、无上边框，只留一行小字，避免造出一条色带 */
+        color: var(--utools-text-secondary, #595959);
+        background: transparent;
+      }
+      html.platform-web #site-beian a { color: inherit; text-decoration: none }
+      html.platform-web #site-beian a:hover { text-decoration: underline }
+      /*
+        底部固定工具栏（各页 .home_footer: position fixed/bottom 0）让出备案栏高度，
+        否则会被覆盖 20px。
+        用 #app 提升优先级压过组件里的嵌套选择器，避免 !important。
+      */
+      html.platform-web #app .home_footer { bottom: 20px }
+    </style>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

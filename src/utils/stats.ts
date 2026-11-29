@@ -9,12 +9,13 @@
  * 且第三方统计平台涉及合规告知成本。自建端点字段自控、不记录 IP，叙事最简单。
  *
  * 合规约定：
- * - 默认开启（最小合规集）：仅上报操作计数（启动、页面浏览、添词等）、平台/版本/匿名安装 ID
- *   与错误指纹（类型+哈希，不含错误原文），不含词库内容与个人信息；设置页一键关闭立即停发，关闭选择持久化（opt-out 口径）
+ * - 默认开启（最小合规集）：仅上报操作计数（启动、页面浏览、添词等）、平台/版本/匿名安装 ID、
+ *   单次启动的会话 ID 与错误指纹（类型+哈希，不含错误原文），不含词库内容与个人信息；
+ *   设置页一键关闭立即停发，关闭选择持久化（opt-out 口径）
  * - 需要额外授权的数据单独开关：来源归因（推广渠道/落地页）默认关闭，用户显式开启才记录与上报
  * - 程序异常始终只记录在本机（sr_error_log 环形缓冲，调试面板可查看）；随统计开启仅上传错误指纹，原文永不离开设备
  * - 不伪造、不设置 User-Agent；端点固定为 config.ts 的 STATS_ENDPOINT
- * - 只发 JSON 事件：事件名/页面路径/平台/版本/匿名安装 ID/少量事件数据，不含用户词库内容
+ * - 只发 JSON 事件：事件名/页面路径/平台/版本/匿名安装 ID/会话 ID/少量事件数据，不含用户词库内容
  */
 import { STATS_ENDPOINT, APP_VERSION } from '@/config';
 
@@ -24,6 +25,8 @@ const STATS_OPTOUT_KEY = 'sr_stats_optout';
 const STATS_FORCE_KEY = 'sr_stats_force';
 /** 匿名安装 ID 的 localStorage 键（仅用于统计独立安装量，不关联任何账号信息） */
 const INSTALL_ID_KEY = 'sr_install_id';
+/** 本次启动的会话 ID（仅存内存，页面加载即重置，不落盘、不跨启动复用） */
+let sessionId = '';
 /** 来源归因（额外授权）标记键：'1' = 允许记录与上报首次来源（默认关闭） */
 const ATTRIBUTION_OPTIN_KEY = 'sr_attribution_optin';
 
@@ -149,6 +152,18 @@ function getInstallId(): string {
   }
 }
 
+/**
+ * 获取本次启动的会话 ID
+ * 只在内存中生成一次，随页面加载重置（uTools 每次唤起、Web 每次刷新即新会话），
+ * 不写 localStorage、不与 installId 关联，用于区分「同一人多次启动」与「多人各启动一次」
+ */
+function getSessionId(): string {
+  if (!sessionId) {
+    sessionId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`).slice(0, 16);
+  }
+  return sessionId;
+}
+
 /** 平台标识（事件公共字段，聚合时按平台过滤） */
 function getPlatform(): 'utools' | 'electron' | 'web' {
   return (window as any).utools ? 'utools' : (window as any).electronAPI ? 'electron' : 'web';
@@ -185,6 +200,8 @@ interface StatsEvent {
   platform: 'utools' | 'electron' | 'web';
   appVersion: string;
   installId: string;
+  /** 单次启动的会话 ID（内存态，页面加载即重置） */
+  sessionId: string;
   /** 客户端毫秒时间戳（服务端另有接收时间，双向便于发现时钟漂移） */
   ts: number;
   data?: Record<string, string | number>;
@@ -211,6 +228,7 @@ function send(name: string, url: string, data?: Record<string, string | number>,
       platform: getPlatform(),
       appVersion: await getPluginVersion(),
       installId: getInstallId(),
+      sessionId: getSessionId(),
       ts: Date.now(),
       ...(data && Object.keys(data).length ? { data } : {}),
     };

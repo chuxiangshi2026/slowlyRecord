@@ -31,6 +31,9 @@ import {isStoreLocalOnly, initLocalBulkStore} from '@/adapters/local-bulk-store'
 import {getPlatform} from '@/adapters/platform'
 import {invalidateAppBgImageCache} from '@/utils/app-bg-db'
 
+// 站点备案号等「只在 Web 生效」的静态样式依赖这个类（见 index.html）
+document.documentElement.classList.add(`platform-${getPlatform()}`)
+
 const app = createApp(App)
 
 // ===== uTools 主题适配 =====

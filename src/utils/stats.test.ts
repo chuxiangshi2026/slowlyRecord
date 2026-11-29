@@ -273,6 +273,20 @@ describe('stats（自建端点）', () => {
       expect(call[1].headers['Content-Type']).toBe('application/json')
     })
 
+    it('会话 ID：同一次加载内保持一致，且不写入 localStorage', async () => {
+      await initStats()
+      trackPageView('/word')
+      await flush()
+      const ids = new Set(sentEvents().map(p => p.sessionId))
+      expect(ids.size).toBe(1)
+      const sid = [...ids][0]
+      expect(typeof sid).toBe('string')
+      expect(sid.length).toBeGreaterThan(0)
+      // 只在内存里，不随任何 storage 键落盘
+      const keys = Object.keys(window.localStorage)
+      expect(keys.some(k => window.localStorage.getItem(k) === sid)).toBe(false)
+    })
+
     it('页面浏览：事件名 page.view，url 为路由路径', async () => {
       trackPageView('/Dictation')
       await flush()

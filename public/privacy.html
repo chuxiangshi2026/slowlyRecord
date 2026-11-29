@@ -56,6 +56,9 @@
     }
     a { color: var(--primary); }
     .back { display: inline-block; margin-top: 28px; }
+    .beian { margin-top: 18px; font-size: 12px; }
+    .beian a { color: var(--muted); text-decoration: none; }
+    .beian a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -81,14 +84,14 @@
   <p>为判断版本分布和功能是否有人使用，慢记默认开启<strong>最小合规集</strong>的匿名统计，上报内容仅限：</p>
   <ul>
     <li>应用启动、页面浏览、功能使用次数（如添加单词、导入词库、打开设置）。</li>
-    <li>平台标识、应用版本、匿名安装 ID（首次使用时在本机随机生成，清除本机数据后重置，不读取设备标识）。</li>
+    <li>平台标识、应用版本、匿名安装 ID（首次使用时在本机随机生成，清除本机数据后重置，不读取设备标识）、会话 ID（每次启动随机生成，仅存于内存，关闭即丢弃）。</li>
     <li>程序异常以<strong>匿名指纹</strong>形式上传（错误类型与稳定哈希，用于聚合错误波次；不含错误原文、堆栈或任何用户内容）。错误原文经脱敏后只保存在你的设备本地，可在调试面板查看，永不随统计上传。</li>
   </ul>
   <p>不含词库内容、释义、学习记录、API Key、联系方式或任何输入内容。你可以在「设置 → 常规设置」底部一键关闭，关闭立即生效、插件升级不会重新开启（你的选择会持久保存）。</p>
   <p>需要额外授权的数据单独开关（默认关闭）：<strong>来源归因</strong>——记录首次访问来源（推广渠道名与落地页，如 from=seo&page=cet4），仅用于评估推广效果；需你在设置页单独开启后才记录与上报。</p>
   <p>统计发送到开发者自建的采集服务（自有域名 <code>mp.slowrecap.cn/collect</code>，部署在开发者自己的腾讯云服务器上，事件日志直接写本机磁盘，不使用云日志服务），不经过任何第三方统计平台。
   客户端与服务端均按字段白名单收口：不包含词库内容、释义、学习记录、API Key、联系方式或任何输入内容，
-  服务端不记录 IP 地址（仅在内存中按 IP 做限流，不落盘）。日志保留不超过 7 天，你可以在「设置 → 常规设置」底部随时关闭。</p>
+  服务端不记录 IP 地址（仅在内存中按 IP 做限流，不落盘）。日志保留不超过 90 天，你可以在「设置 → 常规设置」底部随时关闭。</p>
 
   <h2>3. 翻译与 OCR</h2>
   <p>当你翻译单词或识别图片时，输入的文本或图片会发送给当前选择的第三方引擎
@@ -126,6 +129,11 @@
   <a href="https://github.com/chuxiangshi2026/slowlyRecord/issues" target="_blank" rel="noopener">GitHub Issues</a> 联系。</p>
 
   <a class="back" href="./">← 返回慢记</a>
+
+  <!-- 网站备案号：只放号，不写主办人/联系方式；链接指向备案系统首页 -->
+  <p class="beian">
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026030152号-2</a>
+  </p>
 </main>
 </body>
 </html>
