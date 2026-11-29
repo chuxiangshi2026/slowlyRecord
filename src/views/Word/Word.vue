@@ -2717,7 +2717,10 @@ const scrollerWidth = ref(0)
 const gridItems = computed(() => {
   const w = scrollerWidth.value
   if (!w) return 2
-  return Math.min(5, Math.max(2, Math.floor(w / 360)))
+  // 不再限制「最少两列」：窄屏（手机浏览器）允许单列。两列时每张卡不足 280px，
+  // 而词根/前缀/后缀是按段渲染的 flex 项（ability → abil|ity），卡太窄会从词中间
+  // 换行、音标溢出卡片。按 360px 一格算列数，最宽 5 列
+  return Math.min(5, Math.max(1, Math.floor(w / 360)))
 })
 const itemSecondarySize = computed(() => {
   // 单元格宽 = 容器宽 / 列数；未测得宽度前回退原固定值 390
