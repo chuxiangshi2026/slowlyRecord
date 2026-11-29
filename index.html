@@ -24,6 +24,14 @@
     </script>
   </head>
   <body>
+    <!--
+      窄屏提示：Web 版主界面按桌面设计，手机浏览器上操作不便，引导去小程序。
+      仅 Web 且屏宽 ≤640px 显示，关闭后记在 localStorage（sr_mobile_hint_off）。
+    -->
+    <div id="mobile-hint" hidden>
+      <span>网页版为桌面设计，手机建议用微信小程序「慢记」</span>
+      <button id="mobile-hint-close" type="button" aria-label="关闭提示">×</button>
+    </div>
     <div id="app"></div>
     <!--
       网站备案号：合规要求「首页底部文字展示 + 链接到备案系统」。
@@ -57,7 +65,41 @@
         用 #app 提升优先级压过组件里的嵌套选择器，避免 !important。
       */
       html.platform-web #app .home_footer { bottom: 20px }
+      /* 窄屏提示条：默认不显示，Web 且屏宽 ≤640px 才出现；用户关闭后由 hidden 保持 */
+      #mobile-hint { display: none; flex: 0 0 auto }
+      @media (max-width: 640px) {
+        html.platform-web #mobile-hint:not([hidden]) {
+          display: flex; align-items: center; justify-content: center;
+          position: relative;
+          padding: 7px 30px 7px 12px;
+          font-size: 12px; line-height: 1.45;
+          color: #8a6d3b; background: #fff8e1;
+          border-bottom: 1px solid #f0e2b8;
+        }
+        html.platform-web #mobile-hint-close {
+          position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+          width: 26px; height: 26px; padding: 0;
+          border: 0; background: transparent; color: inherit;
+          font-size: 18px; line-height: 1; cursor: pointer;
+        }
+      }
     </style>
+    <script>
+      // 窄屏提示：显示 / 关闭（关闭选择持久化到 localStorage）
+      (function () {
+        var KEY = 'sr_mobile_hint_off';
+        var el = document.getElementById('mobile-hint');
+        if (!el) return;
+        try {
+          if (localStorage.getItem(KEY) !== '1') el.hidden = false;
+        } catch (e) { el.hidden = false; }
+        var btn = document.getElementById('mobile-hint-close');
+        if (btn) btn.addEventListener('click', function () {
+          try { localStorage.setItem(KEY, '1'); } catch (e) {}
+          el.hidden = true;
+        });
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

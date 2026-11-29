@@ -636,3 +636,76 @@ body.has-app-bg {
     -webkit-backdrop-filter: blur(var(--app-bg-card-blur, 12px));
   }
 }
+
+// ===== 窄屏兜底（手机浏览器）=====
+// Web 版主界面按桌面设计，未做完整响应式。这里只兜住各页底部固定工具栏
+// （.home_footer，6 处复用同一结构与 55px 定高）：窄屏下允许换行，避免 flex 子项被
+// 压到极窄导致中文逐字竖排、溢出压住下方的备案号栏。
+// 完整移动体验由微信小程序承担（index.html 的窄屏提示会引导过去）。
+// 选择器用 #app 提升优先级，压过各组件里 .页面 .home_footer[data-v-xxx] 的嵌套规则。
+@media (max-width: 640px) {
+  // 不超过原 55px：各页按 55px 预留了底部内边距，再高会遮住内容末行
+  #app .home_footer {
+    height: 55px;
+    max-height: 55px;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 0 8px;
+    padding: 2px 8px;
+  }
+
+  #app .home_footer > div {
+    flex-wrap: wrap;
+    gap: 0 6px;
+    min-width: 0;
+    line-height: 1.35;
+  }
+
+  // 文字与图标一律不压窄，宁可换行也不要逐字竖排
+  #app .home_footer > div > span,
+  #app .home_footer > div > i {
+    white-space: nowrap;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  // 字号压到 11px：听写页有 5 段计数，13px 时会挤成 3 行、向上溢出 55px 的定高
+  #app .home_footer > div > span {
+    font-size: 11px;
+  }
+
+  #app .home_footer .el-divider--vertical {
+    display: none;
+  }
+
+  #app .home_footer .footer-icon {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+}
+
+// 窄屏顶栏：非主页会同时出现「页面摘要 + 返回」，390px 下会挤到标题被截断、
+// 「🔥 N 天」和「← 返回」折行。这里让标题省略号收尾、隐藏次要摘要、其余不压缩。
+@media (max-width: 640px) {
+  #app .app-header .page-name {
+    max-width: 38vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+
+  // 一句话状态摘要在窄屏是次要信息，优先保证导航控件完整
+  #app .app-header .page-summary {
+    display: none;
+  }
+
+  #app .app-header .header-action,
+  #app .app-header .streak,
+  #app .app-header .back,
+  #app .app-header .sync-dot {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
