@@ -709,3 +709,21 @@ body.has-app-bg {
     white-space: nowrap;
   }
 }
+
+// 窄屏弹窗：Element Plus 的 dialog / message-box / message 默认是固定宽度
+// （数字记忆引导 600px、导入词库 400px、确认框 420px），390px 屏上右侧会被裁掉。
+// max-width 能压过组件用内联 style 设置的 width，不必逐个改 width 属性。
+// 注意：弹窗是 teleport 到 body 的，不在 #app 内，所以这里不能用 #app 前缀。
+@media (max-width: 640px) {
+  .el-dialog,
+  .el-message-box,
+  .el-message {
+    max-width: calc(100vw - 24px);
+  }
+
+  // 数字记忆引导的步骤条在窄屏会把「选择数字」竖排成两行
+  .quick-start-dialog .el-step__title {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+}

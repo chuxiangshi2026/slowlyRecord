@@ -162,6 +162,21 @@ function handleClose() {
         height: 50px;
         font-size: 18px;
       }
+
+      // 窄屏：6 个 50px 按钮一行放不下时会溢出弹窗，改为换行居中
+      @media (max-width: 640px) {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+
+        .el-button {
+          margin: 0;
+          width: 44px;
+          height: 44px;
+          font-size: 16px;
+        }
+      }
     }
 
     .demo-images {
