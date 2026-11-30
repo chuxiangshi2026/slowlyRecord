@@ -156,7 +156,7 @@
 
   <p class="beian">
     <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026030152号-2</a>
-    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402058072" target="_blank" rel="noopener noreferrer"><img src="/static/beian.png" alt="公安备案">京公网安备11011402058072号</a>
+    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402058072" target="_blank" rel="noopener noreferrer"><img src="static/beian.png" alt="公安备案">京公网安备11011402058072号</a>
     <a href="mailto:chuxiangshi2026@qq.com">联系：chuxiangshi2026@qq.com</a>
   </p>
 </main>
@@ -164,6 +164,9 @@
     // 使用统计双向开关：iframe 内只做 UI，状态读写全部 postMessage 交给宿主应用，
     // 避免在 file://（origin 为 null）里直接碰 localStorage。独立网页打开时降级为指引文案。
     (function () {
+      // 内嵌在应用弹窗里时隐藏「返回慢记」：iframe 里 href="./" 会导航成空白
+      var backLink = document.querySelector('a.back');
+      if (window.parent !== window && backLink) backLink.hidden = true;
       var btn = document.getElementById('stats-optout-btn');
       var statusLabel = document.getElementById('stats-status-label');
       var note = document.getElementById('stats-standalone-note');
