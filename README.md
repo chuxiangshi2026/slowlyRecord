@@ -7,6 +7,8 @@
 > **在线体验（Web 版）**：<https://slowrecap.cn>
 > 无需安装，打开即用；数据保存在当前浏览器，换设备请使用导出备份或同步。隐私政策：<https://slowrecap.cn/privacy.html>
 
+> **下载安装包**：[GitHub Releases](https://github.com/chuxiangshi2026/slowlyRecord/releases)（Windows 安装版/便携版、Linux AppImage、uTools 离线包 .upxs）；国内备用：[Gitee 发行版](https://gitee.com/dreamerjie/slowlyRecord/releases)（uTools 离线包，拖入 uTools 主窗口即可安装）。uTools 用户也可直接在插件市场搜索「慢记」。
+
 > 本工具为本地记忆训练软件，不提供课程、教学或培训服务，与任何考试机构、出版机构无关联；内置词表与常识条目为本项目自编整理，仅供个人记忆练习。
 
 > 新手推荐阅读 **[📖 系统学习教程](docs/tutorial.md)**：5 分钟上手、按目标选路径、每日流程与提速技巧。
