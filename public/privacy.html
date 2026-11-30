@@ -59,7 +59,9 @@
     .beian { margin-top: 18px; font-size: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; }
     .beian a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 3px; }
     .beian a:hover { text-decoration: underline; }
-    .beian img { width: 14px; height: 14px; display: block; }
+    .beian img { width: auto; height: 14px; display: block; }
+    /* 应用内嵌页打不开外链，联系方式同时给出可复制的明文地址 */
+    .contact-url { word-break: break-all; user-select: text; }
     .stats-toggle-row { margin: 10px 0 6px; }
     .stats-toggle {
       padding: 6px 16px; font-size: 13px; border: 1px solid var(--primary);
@@ -147,13 +149,14 @@
   <h2>7. 联系我们</h2>
   <p>隐私问题、内容移除请求或安全问题，请通过
   <a href="mailto:chuxiangshi2026@qq.com">邮件 chuxiangshi2026@qq.com</a> 或
-  <a href="https://github.com/chuxiangshi2026/slowlyRecord/issues" target="_blank" rel="noopener">GitHub Issues</a> 联系。</p>
+  <a href="https://github.com/chuxiangshi2026/slowlyRecord/issues" target="_blank" rel="noopener">GitHub Issues</a>
+  （<span class="contact-url">github.com/chuxiangshi2026/slowlyRecord/issues</span>）联系。</p>
 
   <a class="back" href="./">← 返回慢记</a>
 
   <p class="beian">
     <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026030152号-2</a>
-    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402058072" target="_blank" rel="noopener noreferrer">京公网安备11011402058072号</a>
+    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402058072" target="_blank" rel="noopener noreferrer"><img src="/static/beian.png" alt="公安备案">京公网安备11011402058072号</a>
     <a href="mailto:chuxiangshi2026@qq.com">联系：chuxiangshi2026@qq.com</a>
   </p>
 </main>
