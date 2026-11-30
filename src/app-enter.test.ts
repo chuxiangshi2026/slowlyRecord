@@ -105,6 +105,7 @@ vi.mock('@/utils/language', () => ({
 vi.mock('@/utils/zh-entry', () => ({
   containsChinese: (t: string) => /[一-鿿㐀-䶿]/.test(t),
   resolveZhEntry: vi.fn(async () => null),
+  isTranslationConfigError: (msg?: string) => !!msg && /内置免费翻译额度|API\s?Key|密钥|请先在设置/i.test(msg),
 }))
 vi.mock('@/utils/translation-api', () => ({
   translateWithPlatform: vi.fn(async () => ({ success: true, explains: '译文' })),

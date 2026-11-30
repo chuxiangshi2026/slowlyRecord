@@ -71,6 +71,7 @@ import type { TranslationPlatform } from '@/types/words';
 import { extractWordAndPhraseCandidates } from '@/utils/text-candidates';
 import { loadLocalPhraseSources } from '@/utils/phrase-sources';
 import { getActiveLanguage, getActiveProfile, isWordText } from '@/utils/language';
+import { guideToTranslationSettings } from '@/utils/zh-entry';
 import { getClipboardAdapter } from '@/adapters/clipboard';
 
 // 定义props和emits
@@ -132,6 +133,7 @@ const processTextContent = async (newText: string) => {
           translatedText.value = result.explains;
         } else {
           translatedText.value = result.errorMsg || '翻译失败';
+          guideToTranslationSettings(result.errorMsg || '');
         }
       } else {
         // 使用指定的翻译平台进行翻译
@@ -142,6 +144,7 @@ const processTextContent = async (newText: string) => {
           translatedText.value = result.explains;
         } else {
           translatedText.value = result.errorMsg || '翻译失败';
+          guideToTranslationSettings(result.errorMsg || '');
         }
       }
     } catch (error) {

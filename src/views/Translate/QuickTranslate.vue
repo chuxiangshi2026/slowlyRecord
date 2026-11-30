@@ -259,6 +259,7 @@
 import { ref, onMounted, computed, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { ElMessage } from 'element-plus';
+import { guideToTranslationSettings } from '@/utils/zh-entry';
 import {
   Document,
   Promotion,
@@ -444,6 +445,9 @@ async function handleTranslate() {
     if (res.success) {
       // 添加到历史记录
       addToHistory(text, res.explains || '', selectedPlatform.value, from, to);
+    } else if (guideToTranslationSettings(res.errorMsg || '')) {
+      // 未开启免费额度且未配置密钥：自动打开设置定位「API 密钥」，一步到达
+      ElMessage.warning('翻译引擎未就绪，已打开设置，请开启免费额度或配置 API 密钥');
     }
   } catch (error) {
     if (requestId === latestTranslateRequest) {

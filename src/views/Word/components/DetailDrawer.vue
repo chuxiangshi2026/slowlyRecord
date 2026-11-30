@@ -38,7 +38,7 @@
   </el-drawer>
 </template>
 <script setup lang="ts">
-import {computed, markRaw, ref} from 'vue'
+import {computed, markRaw, ref, watch} from 'vue'
 import {ArrowLeft, ArrowRight} from '@element-plus/icons-vue'
 import GeneralSection from './settings/GeneralSection.vue'
 import AppearanceSection from './settings/AppearanceSection.vue'
@@ -55,6 +55,11 @@ const props = defineProps({
   title: {
     type: String,
     default: '设置'
+  },
+  /** 打开时直接进入的分组 key（空串=停留在一级列表） */
+  initialGroup: {
+    type: String,
+    default: ''
   }
 })
 // 定义emit事件
@@ -83,6 +88,11 @@ const activeGroupComponent = computed(() =>
 const visible = computed({
   get: () => props.modelValue,
   set: (val) => emit('update:modelValue', val)
+})
+
+// 打开时按外部指定分组定位（如翻译失败引导到「常规设置」），关闭后复位
+watch(visible, (val) => {
+  activeGroup.value = val ? (props.initialGroup as GroupKey | '') : ''
 })
 </script>
 <style scoped lang="scss">

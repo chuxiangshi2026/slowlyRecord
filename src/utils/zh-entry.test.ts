@@ -26,6 +26,7 @@ import {
   looksSentenceLike,
   pickEnglishHeadword,
   resolveZhEntry,
+  resolveZhEntryDetailed,
   setZhEntryMode,
 } from './zh-entry'
 
@@ -106,5 +107,16 @@ describe('zh-entry（桌面端）', () => {
     expect(await resolveZhEntry('苹果')).toBeNull()
     mockTranslate.mockRejectedValue(new Error('network down'))
     expect(await resolveZhEntry('苹果')).toBeNull()
+  })
+
+  it('resolveZhEntryDetailed：失败时透出引擎返回的具体原因', async () => {
+    mockTranslate.mockResolvedValue({ success: false, errorMsg: '未配置该平台 API Key' })
+    expect(await resolveZhEntryDetailed('苹果')).toEqual({ ok: false, error: '未配置该平台 API Key', needConfig: true })
+
+    mockTranslate.mockResolvedValue({ success: false })
+    expect(await resolveZhEntryDetailed('苹果')).toEqual({ ok: false, error: '中文译英失败，请检查翻译引擎设置' })
+
+    mockTranslate.mockRejectedValue(new Error('network down'))
+    expect(await resolveZhEntryDetailed('苹果')).toEqual({ ok: false, error: '中文译英失败：network down' })
   })
 })

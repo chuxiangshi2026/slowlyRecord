@@ -25,7 +25,7 @@
     <!-- 同步与备份：挂到 Home 层，头部状态点与「更多」抽屉共用同一实例 -->
     <SyncDialog v-model="uiStore.syncDialogVisible"/>
     <!-- 设置抽屉：Home 层全局单例，任意页面可直接打开 -->
-    <DetailDrawer v-model="uiStore.settingsDrawerVisible" title="设置"/>
+    <DetailDrawer v-model="uiStore.settingsDrawerVisible" title="设置" :initial-group="uiStore.settingsInitialGroup"/>
     <!-- 「更多」抽屉：Home 层全局单例，头部 ☰ 入口；导入导出指令经 uiStore 转发给单词页执行 -->
     <MoreDrawer
         v-model="uiStore.moreDrawerVisible"

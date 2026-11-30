@@ -11,6 +11,9 @@ export const useUiStore = defineStore('ui', () => {
   /** 设置抽屉（Home 层渲染一次，任意页面可直接打开） */
   const settingsDrawerVisible = ref(false)
 
+  /** 打开设置抽屉时要直接进入的分组（空串=停留在一级分组列表） */
+  const settingsInitialGroup = ref('')
+
   /** 「更多」抽屉（Home 层渲染一次，头部 ☰ 入口，所有页面共享） */
   const moreDrawerVisible = ref(false)
 
@@ -35,9 +38,10 @@ export const useUiStore = defineStore('ui', () => {
     syncDialogVisible.value = true
   }
 
-  /** 打开设置抽屉（与「更多」抽屉互斥，避免双抽屉叠加遮挡） */
-  function openSettingsDrawer() {
+  /** 打开设置抽屉（与「更多」抽屉互斥，避免双抽屉叠加遮挡）；group 可直接定位到指定分组 */
+  function openSettingsDrawer(group = '') {
     moreDrawerVisible.value = false
+    settingsInitialGroup.value = group
     settingsDrawerVisible.value = true
   }
 
@@ -50,6 +54,7 @@ export const useUiStore = defineStore('ui', () => {
   return {
     syncDialogVisible,
     settingsDrawerVisible,
+    settingsInitialGroup,
     moreDrawerVisible,
     pendingImportCommand,
     pendingExportCommand,
