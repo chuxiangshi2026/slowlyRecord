@@ -1313,23 +1313,38 @@
       return WORDBANK_CHUNK_PREFIX + bankId + ':' + chunkIndex;
     }
 
-    // 从词库分片读取所有单词
-    function getWordBankWords(bankId) {
-      const allWords = [];
-      if (typeof utools === 'undefined' || !utools.db) return allWords;
+    // 词库当前代次的分片文档（清单优先：新版按 ...:g:<generation>:<i> 写入；
+    // 无清单时回退旧版 ...:<i>，兼容尚未迁移的历史数据）
+    function getWordBankChunkDocs(bankId) {
+      var docs = [];
+      if (typeof utools === 'undefined' || !utools.db) return docs;
       try {
-        for (let i = 0; i < 100; i++) {
-          const docId = getWordBankChunkId(bankId, i);
-          const doc = utools.db.get(docId);
-          if (doc && doc.type === 'wordbank-chunk' && doc.bankId === bankId) {
-            allWords.push(...(doc.words || []));
-          } else {
-            break;
+        var manifest = utools.db.get(WORDBANK_CHUNK_PREFIX + bankId + ':manifest');
+        if (manifest && manifest.activeGeneration) {
+          var total = Math.max(1, manifest.totalChunks || 1);
+          for (var i = 0; i < total; i++) {
+            var doc = utools.db.get(WORDBANK_CHUNK_PREFIX + bankId + ':g:' + manifest.activeGeneration + ':' + i);
+            if (doc && doc.type === 'wordbank-chunk' && doc.bankId === bankId) docs.push(doc);
           }
+          return docs;
+        }
+        for (var j = 0; j < 100; j++) {
+          var legacy = utools.db.get(getWordBankChunkId(bankId, j));
+          if (!legacy || legacy.type !== 'wordbank-chunk' || legacy.bankId !== bankId) break;
+          docs.push(legacy);
         }
       } catch (e) {
         console.error('[专注模式] 读取词库分片失败:', e);
       }
+      return docs;
+    }
+
+    // 从词库分片读取所有单词
+    function getWordBankWords(bankId) {
+      const allWords = [];
+      getWordBankChunkDocs(bankId).forEach(function(doc) {
+        allWords.push(...(doc.words || []));
+      });
       return allWords;
     }
 
@@ -1352,18 +1367,15 @@
     function updateWordInBank(bankId, word) {
       if (typeof utools === 'undefined' || !utools.db) return false;
       try {
-        for (let i = 0; i < 100; i++) {
-          const docId = getWordBankChunkId(bankId, i);
-          const doc = utools.db.get(docId);
-          if (!doc || doc.type !== 'wordbank-chunk' || doc.bankId !== bankId) {
-            break;
-          }
-          const wordIndex = doc.words.findIndex(function(w) { return w._id === word._id; });
+        var docs = getWordBankChunkDocs(bankId);
+        for (var i = 0; i < docs.length; i++) {
+          var doc = docs[i];
+          var wordIndex = doc.words.findIndex(function(w) { return w._id === word._id; });
           if (wordIndex !== -1) {
             doc.words[wordIndex] = word;
             doc.updatedAt = Date.now();
             putWithRetry(doc);
-            console.log('[专注模式] 词库分片已更新:', word.text, 'chunk:', i);
+            console.log('[专注模式] 词库分片已更新:', word.text, 'chunk:', doc.chunkIndex);
             return true;
           }
         }
