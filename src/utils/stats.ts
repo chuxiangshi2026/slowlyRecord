@@ -12,7 +12,6 @@
  * - 默认开启（最小合规集）：仅上报操作计数（启动、页面浏览、添词等）、平台/版本/安装 ID、
  *   单次启动的会话 ID 与错误指纹（类型+哈希，不含错误原文），不含词库内容与个人信息；
  *   设置页一键关闭立即停发并删除本机安装 ID（关闭即退出），关闭选择持久化（opt-out 口径）
- * - 需要额外授权的数据单独开关：来源归因（推广渠道/落地页）默认关闭，用户显式开启才记录与上报
  * - 程序异常始终只记录在本机（sr_error_log 环形缓冲，调试面板可查看）；随统计开启仅上传错误指纹，原文永不离开设备
  * - 不伪造、不设置 User-Agent；端点固定为 config.ts 的 STATS_ENDPOINT
  * - 只发 JSON 事件：事件名/页面路径/平台/版本/安装 ID/会话 ID/少量事件数据，不含用户词库内容
@@ -27,8 +26,6 @@ const STATS_FORCE_KEY = 'sr_stats_force';
 const INSTALL_ID_KEY = 'sr_install_id';
 /** 本次启动的会话 ID（仅存内存，页面加载即重置，不落盘、不跨启动复用） */
 let sessionId = '';
-/** 来源归因（额外授权）标记键：'1' = 允许记录与上报首次来源（默认关闭） */
-const ATTRIBUTION_OPTIN_KEY = 'sr_attribution_optin';
 
 function getFlag(key: string): boolean {
   try {
@@ -74,7 +71,7 @@ export function setStatsExcluded(excluded: boolean): void {
  * 迁移规则：旧版默认关闭口径下 statsExcluded===true 表示用户显式关闭（保持关闭）；
  * false/undefined 均按新口径默认开启处理（undefined = 旧版从未选择）。
  */
-export function applyPersistedStatsPrefs(prefs: { excluded?: boolean; attribution?: boolean }): void {
+export function applyPersistedStatsPrefs(prefs: { excluded?: boolean }): void {
   try {
     if (prefs.excluded === true) {
       window.localStorage?.setItem(STATS_OPTOUT_KEY, '1');
@@ -83,25 +80,7 @@ export function applyPersistedStatsPrefs(prefs: { excluded?: boolean; attributio
     } else {
       window.localStorage?.removeItem(STATS_OPTOUT_KEY);
     }
-    if (prefs.attribution === true) window.localStorage?.setItem(ATTRIBUTION_OPTIN_KEY, '1');
-    else window.localStorage?.removeItem(ATTRIBUTION_OPTIN_KEY);
   } catch { /* localStorage 不可用时忽略 */ }
-}
-
-/** 来源归因是否开启（额外授权项，默认关闭） */
-export function isAttributionEnabled(): boolean {
-  return getFlag(ATTRIBUTION_OPTIN_KEY);
-}
-
-/** 设置来源归因开关（设置页调用；立即生效） */
-export function setAttributionEnabled(enabled: boolean): void {
-  try {
-    if (enabled) window.localStorage?.setItem(ATTRIBUTION_OPTIN_KEY, '1');
-    else window.localStorage?.removeItem(ATTRIBUTION_OPTIN_KEY);
-  } catch { /* localStorage 不可用时忽略 */ }
-  void import('@/utils/user-set-db-util')
-    .then(({ upsertSetDbFields }) => upsertSetDbFields({ attributionEnabled: enabled }))
-    .catch(() => { /* DB 未就绪时仅 localStorage 生效 */ });
 }
 
 /** 运行时检测是否应该启用统计（模块加载时 window 可能不可用，故每次调用时检测） */
@@ -276,72 +255,6 @@ function currentUrl(): string {
   return (window.location.hash || window.location.pathname || '/').replace(/^#/, '') || '/';
 }
 
-// ===== 首次来源归因（SEO / 分享链接） =====
-//
-// 静态页 CTA 形如 /?from=seo&page=cet4#/word?...：来源参数在 hash 之前，
-// 而 currentUrl() 只读 hash，单靠页面浏览会丢失归因，故单独落本地首次来源。
-
-const ATTRIBUTION_KEY = 'sr_first_attribution';
-
-export interface Attribution {
-  source: string;
-  page: string;
-  at: number;
-}
-
-const SLUG_RE = /^[a-zA-Z0-9_-]{1,32}$/;
-
-/** 读取已记录的首次来源；未开启归因（额外授权项）、没有或数据损坏时返回 null */
-export function getAttribution(): Attribution | null {
-  if (typeof window === 'undefined') return null;
-  if (!isAttributionEnabled()) return null;
-  try {
-    const raw = window.localStorage?.getItem(ATTRIBUTION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Attribution;
-    if (!SLUG_RE.test(parsed?.source || '')) return null;
-    return {
-      source: parsed.source,
-      page: SLUG_RE.test(parsed.page || '') ? parsed.page : '',
-      at: Number(parsed.at) || 0,
-    };
-  } catch {
-    return null;
-  }
-}
-
-/**
- * 从落地 URL 记录首次来源（只记第一次，后续不覆盖）。
- * 额外授权项：用户未开启「来源归因」开关时不记录、不上报。
- * @returns 当前生效的首次来源
- */
-export function initAttribution(): Attribution | null {
-  if (typeof window === 'undefined') return null;
-  if (!isAttributionEnabled()) return null;
-  const existing = getAttribution();
-  if (existing) return existing;
-
-  let params: URLSearchParams;
-  try {
-    params = new URLSearchParams(window.location.search || '');
-  } catch {
-    return null;
-  }
-  const source = (params.get('utm_source') || params.get('from') || '').trim();
-  const page = (params.get('page') || '').trim();
-  if (!SLUG_RE.test(source)) return null;
-
-  const attribution: Attribution = {
-    source,
-    page: SLUG_RE.test(page) ? page : '',
-    at: Date.now(),
-  };
-  try {
-    window.localStorage?.setItem(ATTRIBUTION_KEY, JSON.stringify(attribution));
-  } catch { /* localStorage 不可用时本次会话仍可上报，只是不持久化 */ }
-  return attribution;
-}
-
 /** 读取 uTools 客户端版本，启动事件与异常上报共用 */
 function getClientVersion(): string {
   if (getPlatform() !== 'utools') return '';
@@ -354,10 +267,8 @@ function getClientVersion(): string {
 
 /** 上报启动事件：平台、插件版本、uTools 客户端版本与安装 ID */
 async function reportAppLaunch(): Promise<void> {
-  const attribution = getAttribution();
   send('app.launch', currentUrl(), {
     clientVersion: getClientVersion(),
-    ...(attribution ? { source: attribution.source, landingPage: attribution.page } : {}),
   });
 }
 
@@ -455,11 +366,9 @@ export function trackRouterPageView(path: string): void {
   }, 100);
 }
 
-/** 初始化统计：启动事件 + 首次来源。应用启动时调用一次
+/** 初始化统计：启动事件。应用启动时调用一次
  *  首页浏览不在这里发：router.afterEach 对首次导航同样触发，这里再发会重复记一条 */
 export async function initStats(): Promise<void> {
-  // 归因受自身授权开关约束：未开启来源归因时 initAttribution 返回 null，不记录不上报
-  const attribution = initAttribution();
   if (!shouldEnableStats()) {
     console.log('[统计] 当前环境未启用统计，跳过初始化');
     return;
@@ -469,10 +378,6 @@ export async function initStats(): Promise<void> {
     return;
   }
   await reportAppLaunch();
-  // 首次来源单独成事件，便于直接按渠道聚合落地量，不必解析 app.launch 的 data
-  if (attribution) {
-    send('source.landing', currentUrl(), { source: attribution.source, page: attribution.page });
-  }
 }
 
 // ===== 异常上报与手动反馈 =====

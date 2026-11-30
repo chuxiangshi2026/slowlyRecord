@@ -95,7 +95,7 @@ export type UserSetType = DbDoc<{
     statsExcluded?: boolean;
     /** 遗留字段：旧版默认关闭口径的正向同意标记，新读侧只认 statsExcluded；写侧仍同步写以兼容旧版本 */
     statsOptedIn?: boolean;
-    /** 来源归因（额外授权项）已开启：true=记录与上报首次来源；缺省=默认关闭 */
+    /** 遗留字段：来源归因功能已移除，旧文档可能仍带此字段，代码不再读写 */
     attributionEnabled?: boolean;
     /** 遗留字段：首启统计告知弹窗已移除，旧文档可能仍带此字段，代码不再读写 */
     statsNoticeShown?: boolean;

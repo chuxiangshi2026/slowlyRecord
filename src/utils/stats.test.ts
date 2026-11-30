@@ -20,12 +20,8 @@ import {
   trackError,
   submitFeedback,
   getStatsStatus,
-  initAttribution,
-  getAttribution,
   getLocalErrors,
   clearLocalErrors,
-  isAttributionEnabled,
-  setAttributionEnabled,
 } from '@/utils/stats'
 
 /** 等待 send() 内部的异步信封组装（getPluginVersion 微任务）完成 */
@@ -203,71 +199,6 @@ describe('stats（自建端点）', () => {
       config.STATS_ENDPOINT = ''
       expect(getStatsStatus()).toBe('no-endpoint')
       config.STATS_ENDPOINT = 'https://stats.example.com/collect'
-    })
-  })
-
-  describe('首次来源归因', () => {
-    beforeEach(() => setAttributionEnabled(true)) // 归因是额外授权项，用例统一先开启
-
-    it('从 hash 前的查询参数记录第一次来源，后续不覆盖', () => {
-      ;(globalThis as any).window.location.search = '?from=seo&page=cet4'
-      expect(initAttribution()).toMatchObject({ source: 'seo', page: 'cet4' })
-
-      ;(globalThis as any).window.location.search = '?from=wechat&page=cet6'
-      expect(initAttribution()).toMatchObject({ source: 'seo', page: 'cet4' })
-      expect(getAttribution()?.source).toBe('seo')
-    })
-
-    it('非法来源不落库；launch 与 source.landing 携带归因', async () => {
-      ;(globalThis as any).window.location.search = '?from=<script>'
-      expect(initAttribution()).toBeNull()
-
-      ;(globalThis as any).window.location.search = '?utm_source=github&page=poem-tang_001'
-      setStatsExcluded(false)
-      await initStats()
-      await flush()
-      const events = sentEvents()
-      const launch = events.find(p => p.name === 'app.launch')
-      expect(launch.data.source).toBe('github')
-      expect(launch.data.landingPage).toBe('poem-tang_001')
-      const landing = events.find(p => p.name === 'source.landing')
-      expect(landing.data).toEqual({ source: 'github', page: 'poem-tang_001' })
-    })
-  })
-
-  describe('来源归因授权（额外授权项，默认关闭）', () => {
-    it('默认关闭：不记录归因，launch 不带 source，也不发 source.landing', async () => {
-      ;(globalThis as any).window.location.search = '?from=seo&page=cet4'
-      setStatsExcluded(false)
-      expect(initAttribution()).toBeNull()
-      expect(getAttribution()).toBeNull()
-      await initStats()
-      await flush()
-      const launch = sentEvents().find(p => p.name === 'app.launch')
-      expect(launch.data?.source).toBeUndefined()
-      expect(sentEvents().find(p => p.name === 'source.landing')).toBeUndefined()
-    })
-
-    it('开启后记录首次来源并上报；关闭后停止记录、不再读取', async () => {
-      setStatsExcluded(false)
-      setAttributionEnabled(true)
-      ;(globalThis as any).window.location.search = '?from=seo&page=cet4'
-      expect(initAttribution()).toMatchObject({ source: 'seo', page: 'cet4' })
-      await initStats()
-      await flush()
-      expect(sentEvents().find(p => p.name === 'app.launch').data.source).toBe('seo')
-      expect(sentEvents().find(p => p.name === 'source.landing')).toBeDefined()
-      setAttributionEnabled(false)
-      expect(getAttribution()).toBeNull()
-      ;(globalThis as any).window.location.search = '?from=wechat'
-      expect(initAttribution()).toBeNull()
-    })
-
-    it('归因选择持久化：applyPersistedStatsPrefs 恢复', () => {
-      applyPersistedStatsPrefs({ attribution: true })
-      expect(isAttributionEnabled()).toBe(true)
-      applyPersistedStatsPrefs({})
-      expect(isAttributionEnabled()).toBe(false)
     })
   })
 

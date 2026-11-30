@@ -200,12 +200,6 @@
         <a href="#" @click.prevent="privacyVisible = true">隐私与使用统计 · 查看隐私说明</a>
       </span>
     </div>
-    <div class="stats-optout">
-      <span class="stats-optout-text">来源归因（默认关闭；需单独开启。开启后额外记录首次访问来源——推广渠道名与落地页，仅用于评估推广效果，不含个人身份信息。当前状态见隐私说明）</span>
-      <el-checkbox class="stats-optout-check" :model-value="attributionOn" size="small"
-                   aria-label="来源归因"
-                   @update:model-value="onAttributionChange"/>
-    </div>
 
     <PrivacyDialog v-model="privacyVisible"/>
 
@@ -229,7 +223,7 @@ import {useUiStore} from "@/stores/ui.ts";
 import type {OcrPlatform, TranslationPlatform} from "@/types/words";
 import {isUtools, isWeb} from "@/adapters/platform";
 import {engineRequiresKey, getOcrEngineGroups, getTranslationEngine, getAvailableTranslationEngineGroups, OCR_KEY_PLATFORMS, TRANSLATION_KEY_PLATFORMS} from "@/utils/engine-options";
-import {isAttributionEnabled, setAttributionEnabled, submitFeedback} from "@/utils/stats.ts";
+import {submitFeedback} from "@/utils/stats.ts";
 import {ElMessage} from 'element-plus'
 import {isScheduleSupported, applyScheduleSetting, applyScheduleTimes, REMINDER_TIME_OPTIONS, MAX_REMINDER_TIMES} from "@/utils/schedule-reminder.ts";
 import type {ReminderKind} from "@/utils/schedule-reminder.ts";
@@ -283,14 +277,6 @@ const onCloseAfterAddSwitchChange = () => {
 
 
 // 来源归因开关：额外授权项，默认关；勾选后才记录/上报首次来源
-const attributionOn = ref(isAttributionEnabled())
-const onAttributionChange = (v: string | number | boolean | undefined) => {
-  const on = !!v
-  setAttributionEnabled(on)
-  attributionOn.value = on
-}
-
-
 // 问题反馈：经统计采集端点提交（feedback.submit 事件），用户主动动作不受统计开关限制
 const feedbackVisible = ref(false)
 const privacyVisible = ref(false)

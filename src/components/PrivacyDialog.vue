@@ -9,7 +9,7 @@
 
 <script setup lang="ts">
 import {computed, onMounted, onUnmounted, ref} from 'vue'
-import {isStatsExcluded, setStatsExcluded, getStatsStatusText, isAttributionEnabled} from '@/utils/stats'
+import {isStatsExcluded, setStatsExcluded, getStatsStatusText} from '@/utils/stats'
 
 const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{(e: 'update:modelValue', v: boolean): void}>()
@@ -27,11 +27,11 @@ function onFrameMessage(e: MessageEvent) {
   if (!frame || e.source !== frame.contentWindow) return
   const type = (e.data as {type?: string} | null)?.type
   if (type === 'sr-stats-query') {
-    frame.contentWindow?.postMessage({type: 'sr-stats-state', excluded: isStatsExcluded(), statusText: getStatsStatusText(), attribution: isAttributionEnabled()}, '*')
+    frame.contentWindow?.postMessage({type: 'sr-stats-state', excluded: isStatsExcluded(), statusText: getStatsStatusText()}, '*')
   } else if (type === 'sr-stats-toggle') {
     setStatsExcluded(!isStatsExcluded())
     window.dispatchEvent(new CustomEvent('sr-stats-changed'))
-    frame.contentWindow?.postMessage({type: 'sr-stats-state', excluded: isStatsExcluded(), statusText: getStatsStatusText(), attribution: isAttributionEnabled()}, '*')
+    frame.contentWindow?.postMessage({type: 'sr-stats-state', excluded: isStatsExcluded(), statusText: getStatsStatusText()}, '*')
   }
 }
 onMounted(() => window.addEventListener('message', onFrameMessage))

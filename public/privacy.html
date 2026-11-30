@@ -106,7 +106,6 @@
     <span id="stats-status-label" class="stats-note"></span>
     <span id="stats-standalone-note" class="stats-note" hidden>本页当前在浏览器中单独打开，请前往应用内操作。</span>
   </div>
-  <p>需要额外授权的数据单独开关（默认关闭）：<strong>来源归因</strong>——记录首次访问来源（推广渠道名与落地页，如 from=seo&page=cet4），仅用于评估推广效果；需你在设置页单独开启后才记录与上报。<span id="attribution-status-label" class="stats-note"></span></p>
   <p>统计发送到开发者自建的采集服务（自有域名 <code>mp.slowrecap.cn/collect</code>，部署在开发者自己的腾讯云服务器上，事件日志直接写本机磁盘，不使用云日志服务），不经过任何第三方统计平台。
   客户端与服务端均按字段白名单收口：不包含词库内容、释义、学习记录、API Key、联系方式或任何输入内容，
   服务端不记录 IP 地址（仅在内存中按 IP 做限流，不落盘）。匿名统计事件日志保留不超过 90 天，开关就在本页上方「使用统计」一节，关闭立即生效。</p>
@@ -164,9 +163,10 @@
     // 使用统计双向开关：iframe 内只做 UI，状态读写全部 postMessage 交给宿主应用，
     // 避免在 file://（origin 为 null）里直接碰 localStorage。独立网页打开时降级为指引文案。
     (function () {
-      // 内嵌在应用弹窗里时隐藏「返回慢记」：iframe 里 href="./" 会导航成空白
+      // 内嵌在应用弹窗里时隐藏「返回慢记」：iframe 里 href="./" 会导航成空白；
+      // 不能用 hidden——本页 .back 规则（display:inline-block）优先级高于 UA 的 [hidden] 规则
       var backLink = document.querySelector('a.back');
-      if (window.parent !== window && backLink) backLink.hidden = true;
+      if (window.parent !== window && backLink) backLink.style.display = 'none';
       var btn = document.getElementById('stats-optout-btn');
       var statusLabel = document.getElementById('stats-status-label');
       var note = document.getElementById('stats-standalone-note');
@@ -177,8 +177,7 @@
         return;
       }
       var pending = false;
-      var attrLabel = document.getElementById('attribution-status-label');
-      function apply(excluded, statusText, attribution) {
+      function apply(excluded, statusText) {
         pending = false;
         if (excluded) {
           btn.textContent = '重新开启使用统计';
@@ -189,11 +188,10 @@
         }
         btn.disabled = false;
         if (statusLabel) statusLabel.textContent = '当前：' + (statusText || (excluded ? '已关闭' : '上报中'));
-        if (attrLabel) attrLabel.textContent = attribution ? '当前：已开启。' : '当前：未开启。';
       }
       window.addEventListener('message', function (e) {
         var d = e.data || {};
-        if (d.type === 'sr-stats-state') apply(!!d.excluded, d.statusText, !!d.attribution);
+        if (d.type === 'sr-stats-state') apply(!!d.excluded, d.statusText);
       });
       btn.addEventListener('click', function () {
         btn.disabled = true;

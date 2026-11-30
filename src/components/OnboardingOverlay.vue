@@ -112,7 +112,7 @@ import { importFromBuiltinWordBank } from '@/utils/wordbank-manager'
 import { useWordsStore } from '@/stores/words'
 import { isWeb } from '@/adapters/platform'
 import { collectHint } from '@/utils/platform-hints'
-import { trackEvent, getAttribution } from '@/utils/stats'
+import { trackEvent } from '@/utils/stats'
 import PrivacyDialog from '@/components/PrivacyDialog.vue'
 
 const props = defineProps<{
@@ -204,8 +204,7 @@ async function importBank(bankId: string) {
     if (result.success) {
       // 导入直接写 DB，Store 内的 words 仍是导入前的快照；不刷新会显示“已导入”但总数仍为 0
       await wordsStore.listWords()
-      const source = getAttribution()?.source || 'direct'
-      trackEvent('onboarding', 'bank_import', `${source}:${bankId}`, result.count)
+      trackEvent('onboarding', 'bank_import', bankId, result.count)
       ElMessage.success(`已导入 ${result.count} 词，开始吧！`)
       close()
     } else {

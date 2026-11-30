@@ -7,7 +7,6 @@ import OnboardingOverlay from './OnboardingOverlay.vue'
 const mocks = vi.hoisted(() => ({ trackEvent: vi.fn() }))
 vi.mock('@/utils/stats', () => ({
   trackEvent: mocks.trackEvent,
-  getAttribution: () => null,
 }))
 vi.mock('@/utils/wordbank-manager', () => ({ importFromBuiltinWordBank: vi.fn() }))
 vi.mock('@/adapters/platform', () => ({ isUtools: () => false, isWeb: () => true }))
