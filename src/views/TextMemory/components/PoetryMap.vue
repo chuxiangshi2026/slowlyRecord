@@ -203,6 +203,8 @@ let markerLayer: L.LayerGroup | null = null;
 let territoryLayer: L.FeatureGroup | null = null;
 let routeLayer: L.LayerGroup | null = null;
 let libraryLayer: L.LayerGroup | null = null;
+/** 无在线底图时的本地示意底图（经纬网 + 城市参照点），与业务图层互不干扰 */
+let schematicLayer: L.LayerGroup | null = null;
 let markerMap: Map<string, L.Marker> = new Map();
 
 // 状态
@@ -392,12 +394,75 @@ const routeStats = computed<RouteStats | null>(() => {
 
 // ==================== 地图初始化 ====================
 
-/** 天地图浏览器端 key（构建期从 .env.local 注入，不写进仓库）；uTools 商店包不注入，产物里不留第三方 key */
-const TDT_KEY = (__PLATFORM__ === 'utools' && __STORE_BUILD__ ? '' : (import.meta.env.VITE_TDT_KEY as string | undefined))?.trim() || ''
+/**
+ * 天地图浏览器端 key（构建期从 .env.local 注入，不写进仓库）。
+ * 该 key 按「浏览器端」类型签发、随页面 JS 下发本就是公开信息，商店包同样注入；
+ * 额度被他人复用属于已知取舍，缩紧只能靠天地图后台的域名/来源限制。
+ */
+const TDT_KEY = (import.meta.env.VITE_TDT_KEY as string | undefined)?.trim() || ''
 /** 底图版权与审图号，必须与天地图控制台给出的服务声明一致，不允许被遮挡 */
 const TDT_ATTRIBUTION = (import.meta.env.VITE_TDT_ATTRIBUTION as string | undefined)?.trim() || '© 天地图'
 /** 底图是否已成功出图：决定右下角显示版权还是「示意图」提示 */
 const hasBasemap = ref(false)
+
+/** 示意底图的城市参照点（只标方位，不画国界，避免地图审核风险） */
+const SCHEMATIC_CITIES: { name: string; lat: number; lng: number }[] = [
+  { name: '北京', lat: 39.9, lng: 116.4 },
+  { name: '西安', lat: 34.3, lng: 108.9 },
+  { name: '洛阳', lat: 34.6, lng: 112.4 },
+  { name: '南京', lat: 32.1, lng: 118.8 },
+  { name: '上海', lat: 31.2, lng: 121.5 },
+  { name: '杭州', lat: 30.3, lng: 120.2 },
+  { name: '武汉', lat: 30.6, lng: 114.3 },
+  { name: '成都', lat: 30.7, lng: 104.1 },
+  { name: '重庆', lat: 29.6, lng: 106.5 },
+  { name: '广州', lat: 23.1, lng: 113.3 },
+  { name: '昆明', lat: 25.0, lng: 102.7 },
+  { name: '兰州', lat: 36.1, lng: 103.8 },
+  { name: '沈阳', lat: 41.8, lng: 123.4 },
+  { name: '哈尔滨', lat: 45.8, lng: 126.6 },
+  { name: '乌鲁木齐', lat: 43.8, lng: 87.6 },
+  { name: '拉萨', lat: 29.7, lng: 91.1 },
+]
+
+/**
+ * 无在线底图时（商店包/未配置 key/瓦片加载失败）绘制本地示意底图：
+ * 经纬网 + 主要城市参照点，不发外部请求、不画国界，至少让画面有方位参照而不是一片空灰。
+ */
+function renderSchematicBase() {
+  if (!map) return
+  if (!schematicLayer) schematicLayer = L.layerGroup().addTo(map)
+  schematicLayer.clearLayers()
+  const gridStyle: L.PolylineOptions = {
+    color: '#c9d6cd', weight: 1, opacity: 0.9, dashArray: '4 6', interactive: false,
+  }
+  for (let lng = 70; lng <= 140; lng += 10) {
+    schematicLayer.addLayer(L.polyline([[15, lng], [55, lng]], gridStyle))
+  }
+  for (let lat = 20; lat <= 50; lat += 10) {
+    schematicLayer.addLayer(L.polyline([[lat, 70], [lat, 140]], gridStyle))
+  }
+  for (const city of SCHEMATIC_CITIES) {
+    schematicLayer.addLayer(L.circleMarker([city.lat, city.lng], {
+      radius: 2.5, color: '#8fa79b', fillColor: '#8fa79b', fillOpacity: 1, weight: 1, interactive: false,
+    }))
+    schematicLayer.addLayer(L.marker([city.lat, city.lng], {
+      interactive: false,
+      keyboard: false,
+      icon: L.divIcon({ className: 'schematic-city-label', html: `<span class="schematic-city-text">${city.name}</span>`, iconSize: [0, 0] }),
+    }))
+  }
+}
+
+/** 示意底图只有 10° 间隔的经纬网，放大到 7 级以上就看不到任何参照，需限制定位缩放 */
+function fitMaxZoom(base: number, schematicMax = 6): number {
+  return TDT_KEY ? base : Math.min(base, schematicMax)
+}
+
+function removeSchematicBase() {
+  schematicLayer?.remove()
+  schematicLayer = null
+}
 
 /**
  * 挂天地图底图（矢量底图 vec_w + 中文注记 cva_w）。
@@ -405,9 +470,9 @@ const hasBasemap = ref(false)
  * 任一瓦片连续失败即整体撤下，避免半张图半张灰。
  */
 function attachBasemap() {
-  // 天地图 key 只校验浏览器 UA（不绑 Referer），三端都能用；商店包按既有密钥策略不注入底图：
-  // 发行物里可被提取的第三方 key 一律不带，审核也不用解释。失败由下方 tileerror 兜底退回示意图。
-  if (!map || !TDT_KEY || (__PLATFORM__ === 'utools' && __STORE_BUILD__)) return
+  // 天地图 key 只校验浏览器 UA（不绑 Referer），三端都能用；商店包同样带底图，
+  // 呼应隐私说明里「向 tianditu.gov.cn 请求瓦片」的声明。失败由下方 tileerror 兜底退回示意图。
+  if (!map || !TDT_KEY) return
   const layers: L.TileLayer[] = []
   let errors = 0
   let loaded = 0
@@ -424,13 +489,18 @@ function attachBasemap() {
       maxZoom: 18,
     })
     tiles.on('tileload', () => {
-      if (loaded++ === 0) hasBasemap.value = true
+      if (loaded++ === 0) {
+        hasBasemap.value = true
+        // 底图出图后撤掉示意底图，避免两层叠在一起
+        removeSchematicBase()
+      }
     })
     tiles.on('tileerror', () => {
       // 偶发单张失败不处理；连续失败说明 key 无效（域名白名单/配额/file:// referer）
       if (++errors < 3) return
       for (const l of layers) map?.removeLayer(l)
       hasBasemap.value = false
+      renderSchematicBase()
       console.warn('[PoetryMap] 天地图瓦片加载失败，已退回示意图（检查 key、授权域名与配额）')
     })
     tiles.addTo(map)
@@ -456,6 +526,8 @@ function initMap() {
   }).setView([35.0, 105.0], 4);
 
   attachBasemap();
+  // 商店包/未配置 key 时没有在线底图，补一层本地示意底图，避免整片空白
+  if (!TDT_KEY) renderSchematicBase();
 
   // 初始化图层组
   markerLayer = L.layerGroup().addTo(map);
@@ -569,7 +641,7 @@ function renderMarkers() {
   // 调整视野
   if (articlesWithGeo.length > 0) {
     const bounds = L.latLngBounds(articlesWithGeo.map(a => [a.geo!.lat, a.geo!.lng]));
-    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 10 });
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: fitMaxZoom(10, 4) });
   }
 }
 
@@ -1070,7 +1142,7 @@ function renderRoute() {
 
   // 调整视野
   const bounds = L.latLngBounds(coords);
-  map.fitBounds(bounds, { padding: [50, 50], maxZoom: 8 });
+  map.fitBounds(bounds, { padding: [50, 50], maxZoom: fitMaxZoom(8) });
 }
 
 // ==================== 图层重置 / 清空 ====================
@@ -1150,7 +1222,7 @@ watch(showLibrary, async (on) => {
   renderLibraryMarkers();
   if (filteredLibraryItems.value.length > 0 && map) {
     const bounds = L.latLngBounds(filteredLibraryItems.value.map(i => [i.geo.lat, i.geo.lng]));
-    map.fitBounds(bounds, { padding: [30, 30], maxZoom: 8 });
+    map.fitBounds(bounds, { padding: [30, 30], maxZoom: fitMaxZoom(8) });
   }
 });
 
@@ -1356,6 +1428,24 @@ onUnmounted(() => {
   color: #6b7d76;
   font-size: 12px;
   pointer-events: none;
+}
+
+/* 示意底图城市标签：Leaflet 动态创建，节点不带 scoped 属性，需全局匹配。
+   外层 div 被 Leaflet 用行内 transform 定位（0×0 锚点），偏移只能放在内层 span 上 */
+:global(.leaflet-container .schematic-city-label) {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+
+:global(.leaflet-container .schematic-city-text) {
+  position: absolute;
+  left: 5px;
+  top: -6px;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1;
+  color: #7d9387;
 }
 
 .poetry-detail {
@@ -1579,6 +1669,92 @@ onUnmounted(() => {
 
 .leaflet-popup-content {
   margin: 8px 12px;
+}
+
+/* ===== 暗黑模式：Leaflet 自带控件与瓦片（节点无 scoped 属性，全局匹配） ===== */
+.utools-dark {
+  /* 容器与浮层：基础规则的 scoped 属性选择器与之同权重，本块后加载即可覆盖 */
+  .map-container {
+    background: #1c1f1e;
+  }
+
+  .map-note {
+    background: rgba(30, 30, 30, 0.85);
+    color: #9fb5aa;
+  }
+
+  .route-stats-panel {
+    background: rgba(37, 37, 38, 0.96);
+    border-color: #4a6b5e;
+
+    .stats-title {
+      color: var(--utools-primary);
+    }
+
+    .stats-row {
+      color: var(--utools-text-secondary);
+    }
+
+    .stats-subtitle {
+      color: var(--utools-text-primary);
+    }
+
+    .stats-toggle,
+    .stats-turning {
+      color: var(--utools-text-tertiary);
+    }
+
+    .stats-works {
+      color: #d3b06a;
+    }
+  }
+
+  /* 浅色底图整体反相压暗；色相转 180° 让水域/绿地尽量保持原有语义色 */
+  .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+  }
+
+  .leaflet-container {
+    background: #1c1f1e;
+  }
+
+  .leaflet-bar a {
+    background: #2d2d30;
+    color: var(--utools-text-primary);
+    border-bottom-color: #3e3e42;
+  }
+
+  .leaflet-bar a:hover {
+    background: #3a3a3e;
+  }
+
+  .leaflet-control-attribution {
+    background: rgba(30, 30, 30, 0.8);
+    color: #9aa5a0;
+
+    a {
+      color: #8fc1a9;
+    }
+  }
+
+  .leaflet-popup-content-wrapper,
+  .leaflet-popup-tip {
+    background: var(--utools-bg-card);
+    color: var(--utools-text-primary);
+  }
+
+  .schematic-city-text {
+    color: #7f9a8e;
+  }
+
+  .territory-label .label-text {
+    text-shadow:
+      -1px -1px 0 #1e1e1e,
+      1px -1px 0 #1e1e1e,
+      -1px 1px 0 #1e1e1e,
+      1px 1px 0 #1e1e1e,
+      0 1px 3px rgba(0, 0, 0, 0.6);
+  }
 }
 
 /* 疆域名称标签 */
