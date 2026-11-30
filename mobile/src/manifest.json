@@ -2,8 +2,8 @@
   "name": "慢记",
   "appid": "__UNI__SLOWLYRECORD",
   "description": "慢记 - 基于艾宾浩斯遗忘曲线的记忆训练工具，支持词表、听写、数字、文本、知识包、音标等记忆场景与多端同步",
-  "versionName": "1.1.7",
-  "versionCode": "117",
+  "versionName": "1.1.8",
+  "versionCode": "118",
   "transformPx": false,
   "app-plus": {
     "usingComponents": true,
