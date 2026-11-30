@@ -21,9 +21,12 @@ const ORIGIN = (process.env.SITE_ORIGIN || '').replace(/\/+$/, '')
 const PREVIEW_WORDS = 100
 
 // 网站备案号：工信部下发的网站备案号（主体号后面的 -N 序号）。
-// 公安联网备案号下号后填入（格式如「京公网安备110XXXXXXXXXXXX号」），留空则不渲染。
+// 公安联网备案号与负责人联系方式：合规要求首页底部展示公安图标+编号并留畅通联系方式。
+// 未填写的项不渲染；公安图标放 public/static/beian.png。
 const ICP_BEIAN = '京ICP备2026030152号-2'
 const POLICE_BEIAN = ''
+const POLICE_BEIAN_CODE = ''
+const CONTACT_EMAIL = ''
 
 const BANKS = [
   { id: 'zhongkao', name: '中考词汇', desc: '1780 词 · 中考常见词表' },
@@ -84,14 +87,23 @@ th{color:var(--muted);font-weight:500}.word{font-weight:600;white-space:nowrap}.
 .card strong{display:block;font-size:14px}.card span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
 footer a{color:var(--muted)}
-.beian{margin-top:8px}.beian a{color:inherit;text-decoration:none}.beian a:hover{text-decoration:underline}
+.beian{margin-top:8px;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-size:12px}
+.beian a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:3px}.beian a:hover{text-decoration:underline}.beian img{width:14px;height:14px;display:block}
 `
 
-// 备案号链接：只放号，不写主办人/联系方式；链接指向备案系统首页，不拼查询参数
+// 备案号链接：ICP 与公安备案（图标+编号）、负责人联系方式；未配置的项不渲染
 function beianLinks() {
+  const code = POLICE_BEIAN_CODE || POLICE_BEIAN.replace(/\D/g, '')
+  const police = POLICE_BEIAN
+    ? `<a href="https://beian.mps.gov.cn/#/query/webSearch?code=${encodeURIComponent(code)}" target="_blank" rel="noopener"><img src="/static/beian.png" alt="公安备案" width="14" height="14">${esc(POLICE_BEIAN)}</a>`
+    : ''
+  const contact = CONTACT_EMAIL
+    ? `<a href="mailto:${esc(CONTACT_EMAIL)}">联系：${esc(CONTACT_EMAIL)}</a>`
+    : ''
   return [
     `<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">${esc(ICP_BEIAN)}</a>`,
-    POLICE_BEIAN ? `<a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener">${esc(POLICE_BEIAN)}</a>` : '',
+    police,
+    contact,
   ].filter(Boolean).join(' ')
 }
 

@@ -62,3 +62,6 @@ test-results/
 
 # 口语音频生成脚本的 Python 虚拟环境
 scripts/.venv-speech/
+
+# 统计采集服务的 Python 缓存
+scripts/stats-collector/__pycache__/

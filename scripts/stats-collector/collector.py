@@ -1,0 +1,387 @@
+#!/usr/bin/env python3
+"""慢记统计采集器（自建，替代 SCF + CLS）。
+
+只接收 POST /collect，校验后按天追加到本机 JSONL；不写任何云日志服务。
+- 只允许 POST /collect，其余写路径/方法直接 404/405，不落业务日志
+- 每 IP 每分钟 120 条，超出 429
+- 单请求 ≤32KB；data 按事件名白名单收口，单值 ≤500 字符、总量 ≤2KB
+- 日志按天切分，保留 90 天
+- GET /stats 看板、GET /stats/data 聚合 JSON（仅回环监听，公网不可达）
+
+部署（腾讯云 CVM，与 shop-nginx 同机）：
+- 代码放 /opt/slowrecap-stats/collector.py，systemd 单元 slowrecap-stats.service
+- 双监听同一端口、按地址分工：
+  127.0.0.1:8899 只服务看板（/stats、/stats/data），只能经 SSH 隧道访问
+  172.21.0.1:8899 只服务 /collect（shop-nginx 容器经 Docker 网桥反代）
+  看板路径在网桥监听上直接 404，容器内也拿不到统计数据
+- 数据目录 /var/lib/slowrecap-stats/events，按天 JSONL，保留 90 天
+"""
+import json
+import os
+import re
+import threading
+import time
+from datetime import datetime, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+
+DATA_DIR = "/var/lib/slowrecap-stats/events"
+MAX_BODY = 32 * 1024
+NAME_RE = re.compile(r"^[a-z][a-z0-9]*(\.[a-z0-9_]+){1,3}$")
+# 与 src/adapters/platform.ts 的 Platform 取值保持一致；未登记的一律落 unknown
+PLATFORMS = {"utools", "electron", "web", "mp-weixin", "mp-douyin", "app-android", "app-ios"}
+RATE_LIMIT_PER_MIN = 120
+RETENTION_DAYS = 90
+PANEL_HOST = "127.0.0.1"    # 看板：只走 SSH 隧道，公网与同机容器均不可达
+BRIDGE_HOST = "172.21.0.1"  # 采集：shop-nginx 容器经 Docker 网桥反代
+PORT = 8899
+
+SECURITY_HEADERS = {
+    "Content-Security-Policy": "default-src 'self'; style-src 'unsafe-inline'; "
+                               "script-src 'unsafe-inline'; frame-ancestors 'none'",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+}
+
+DATA_KEY_WHITELIST = {
+    "feedback.submit": {"text", "contact"},
+    "bug.error": {"source", "errorHash", "clientVersion", "runtime", "errorName"},
+    "app.launch": {"clientVersion", "source", "landingPage"},
+    "source.landing": {"source", "page"},
+}
+DEFAULT_DATA_KEYS = {"label", "value"}
+
+CORS_HEADERS = {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+}
+
+_lock = threading.Lock()
+_hits = {}
+_last_cleanup = 0.0
+_stats_cache = {}  # days -> (expires_at, payload)
+
+DASHBOARD_HTML = """<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>慢记 · 统计看板</title>
+<style>
+:root{--bg:#f5f7f5;--card:#fff;--fg:#24312b;--muted:#6b7a72;--line:#e2e8e3;--accent:#52796f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);
+font:14px/1.5 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{margin:0;font-size:16px;font-weight:600}header span{color:var(--muted);font-size:12px;margin-left:10px}
+main{padding:18px 22px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+h2{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.kpis{display:flex;gap:22px;flex-wrap:wrap}
+.kpi b{display:block;font-size:24px;font-weight:600}
+.kpi span{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;color:var(--muted);white-space:nowrap;padding-left:10px}
+.bar{height:6px;background:#e8efe9;border-radius:3px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.tabs{display:flex;gap:8px}button{border:1px solid var(--line);background:#fff;color:var(--fg);
+padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px}button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+footer{padding:12px 22px;color:var(--muted);font-size:12px}
+</style></head><body>
+<header><h1>慢记统计看板<span id="meta">加载中…</span></h1></header>
+<main>
+<section><h2>概览</h2><div class="kpis" id="kpis"></div></section>
+<section><h2>按天</h2><div id="daily"></div></section>
+<section><h2>事件 Top</h2><div id="events"></div></section>
+<section><h2>平台 / 版本</h2><div id="platforms"></div><div id="versions" style="margin-top:10px"></div></section>
+<section><h2>页面 Top</h2><div id="pages"></div></section>
+<section><h2>最近事件</h2><div id="recent"></div></section>
+</main>
+<footer>数据来自本机 JSONL（保留 90 天），仅展示 path，不含查询参数、IP 与会话标识。</footer>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function bars(el,rows){
+  if(!rows.length){el.textContent='暂无数据';return}
+  const max=Math.max(...rows.map(r=>r[1]))||1;
+  el.innerHTML='<table>'+rows.map(([k,v])=>
+    `<tr><td>${esc(k)}<div class="bar"><i style="width:${Math.round(v/max*100)}%"></i></div></td><td class="n">${v}</td></tr>`
+  ).join('')+'</table>';
+}
+async function load(){
+  const r=await fetch('/stats/data',{cache:'no-store'});
+  if(!r.ok){document.getElementById('meta').textContent='加载失败 '+r.status;return}
+  const d=await r.json();
+  document.getElementById('meta').textContent=`近 ${d.days} 天 · 更新于 ${d.generatedAt}`;
+  document.getElementById('kpis').innerHTML=[
+    ['事件总数',d.total],['独立安装',d.uniques],['独立会话',d.sessions],['今日事件',d.today],['页面数',d.pageCount]
+  ].map(([k,v])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join('');
+  bars(document.getElementById('daily'),d.byDay);
+  bars(document.getElementById('events'),d.byEvent);
+  bars(document.getElementById('platforms'),d.byPlatform);
+  bars(document.getElementById('versions'),d.byVersion);
+  bars(document.getElementById('pages'),d.topPages);
+  document.getElementById('recent').innerHTML='<table>'+d.recent.map(e=>
+    `<tr><td class="mono">${esc(e.t)}</td><td>${esc(e.name)} · ${esc(e.platform)} v${esc(e.version)}<br><span class="mono">${esc(e.path)}</span></td></tr>`
+  ).join('')+'</table>';
+}
+load();setInterval(load,60000);
+</script></body></html>"""
+
+
+def allow_request(ip):
+    now = time.time()
+    with _lock:
+        arr = _hits.setdefault(ip, [])
+        arr[:] = [t for t in arr if now - t < 60]
+        if len(arr) >= RATE_LIMIT_PER_MIN:
+            return False
+        arr.append(now)
+        return True
+
+
+def sanitize_data(name, data):
+    if not isinstance(data, dict):
+        return None
+    allowed = DATA_KEY_WHITELIST.get(name, DEFAULT_DATA_KEYS)
+    out = {}
+    size = 0
+    for k, v in data.items():
+        if k not in allowed:
+            continue
+        if isinstance(v, bool) or not isinstance(v, (str, int, float)):
+            continue
+        key = str(k)[:40]
+        val = v[:500] if isinstance(v, str) else v
+        size += len(key) + len(str(val))
+        if size > 2048:
+            break
+        out[key] = val
+    return out or None
+
+
+def cleanup_old_files():
+    global _last_cleanup
+    now = time.time()
+    if now - _last_cleanup < 3600:
+        return
+    _last_cleanup = now
+    cutoff = datetime.now() - timedelta(days=RETENTION_DAYS)
+    try:
+        for name in os.listdir(DATA_DIR):
+            if not name.startswith("events-") or not name.endswith(".jsonl"):
+                continue
+            try:
+                day = datetime.strptime(name[7:-6], "%Y-%m-%d")
+            except ValueError:
+                continue
+            if day < cutoff:
+                os.remove(os.path.join(DATA_DIR, name))
+    except OSError:
+        pass
+
+
+def path_only(raw):
+    """只保留 path，丢掉 query（page.view 的 query 里可能有用户输入文本）。"""
+    try:
+        return (urlparse(str(raw or "")).path or "/")[:120]
+    except ValueError:
+        return "/"
+
+
+def load_stats(days=90):
+    now = datetime.now()
+    out = []
+    for i in range(days):
+        day = (now - timedelta(days=i)).strftime("%Y-%m-%d")
+        fp = os.path.join(DATA_DIR, f"events-{day}.jsonl")
+        if not os.path.exists(fp):
+            continue
+        day_events = 0
+        try:
+            with open(fp, encoding="utf-8", errors="replace") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        out.append(json.loads(line))
+                        day_events += 1
+                    except json.JSONDecodeError:
+                        continue
+        except OSError:
+            continue
+        _ = day_events
+    return out
+
+
+def build_stats(days=90):
+    cached = _stats_cache.get(days)
+    now_ts = time.time()
+    if cached and cached[0] > now_ts:
+        return cached[1]
+    events = load_stats(days)
+    today = datetime.now().strftime("%Y-%m-%d")
+    by_day, by_event, by_platform, by_version, by_page = {}, {}, {}, {}, {}
+    installs, sessions, today_count = set(), set(), 0
+    for e in events:
+        name = str(e.get("name") or "unknown")
+        platform = str(e.get("platform") or "unknown")
+        version = str(e.get("appVersion") or "-")
+        ts = e.get("ts") or 0
+        try:
+            day = datetime.fromtimestamp(int(ts) / 1000).strftime("%Y-%m-%d")
+        except (ValueError, OSError, OverflowError):
+            day = "-"
+        by_day[day] = by_day.get(day, 0) + 1
+        by_event[name] = by_event.get(name, 0) + 1
+        by_platform[platform] = by_platform.get(platform, 0) + 1
+        by_version[version] = by_version.get(version, 0) + 1
+        page = path_only(e.get("url"))
+        by_page[page] = by_page.get(page, 0) + 1
+        iid = e.get("installId")
+        if iid:
+            installs.add(str(iid))
+        sid = e.get("sessionId")
+        if sid:
+            sessions.add(str(sid))
+        if day == today:
+            today_count += 1
+    top = lambda d, n=12: sorted(d.items(), key=lambda kv: kv[1], reverse=True)[:n]
+    recent = sorted(events, key=lambda e: e.get("ts") or 0, reverse=True)[:60]
+    payload = {
+        "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "days": days,
+        "total": len(events),
+        "today": today_count,
+        "uniques": len(installs),
+        "sessions": len(sessions),
+        "pageCount": len(by_page),
+        "byDay": sorted(by_day.items())[-days:],
+        "byEvent": top(by_event),
+        "byPlatform": top(by_platform, 6),
+        "byVersion": top(by_version, 8),
+        "topPages": top(by_page, 12),
+        "recent": [
+            {
+                "t": datetime.fromtimestamp(int(e.get("ts") or 0) / 1000).strftime("%m-%d %H:%M:%S")
+                if (e.get("ts") or 0) > 0 else "-",
+                "name": str(e.get("name") or ""),
+                "platform": str(e.get("platform") or ""),
+                "version": str(e.get("appVersion") or ""),
+                "path": path_only(e.get("url")),
+            }
+            for e in recent
+        ],
+    }
+    _stats_cache[days] = (now_ts + 30, payload)
+    return payload
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "slowrecap-stats"
+    sys_version = ""
+
+    def log_message(self, fmt, *args):
+        pass  # 不写访问日志，避免无谓磁盘增长
+
+    def _send(self, code, body=b"", extra=None):
+        self.send_response(code)
+        for k, v in CORS_HEADERS.items():
+            self.send_header(k, v)
+        if extra:
+            for k, v in extra.items():
+                self.send_header(k, v)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if body:
+            self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self._send(204)
+
+    def do_POST(self):
+        if self.server.panel or self.path.split("?", 1)[0] != "/collect":
+            self._send(404, b'{"ok":false}')
+            return
+        ip = self.headers.get("X-Real-IP") or self.client_address[0]
+        if not allow_request(ip):
+            self._send(429, b'{"ok":false}', {"Content-Type": "application/json"})
+            return
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0 or length > MAX_BODY:
+            self._send(413, b'{"ok":false}', {"Content-Type": "application/json"})
+            return
+        raw = self.rfile.read(length)
+        try:
+            evt = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            self._send(400, b'{"ok":false}', {"Content-Type": "application/json"})
+            return
+        name = evt.get("name") if isinstance(evt, dict) else None
+        if not isinstance(name, str) or not NAME_RE.match(name):
+            self._send(400, b'{"ok":false}', {"Content-Type": "application/json"})
+            return
+        record = {
+            "ts": int(evt["ts"]) if isinstance(evt.get("ts"), (int, float)) else int(time.time() * 1000),
+            "name": name,
+            "url": str(evt.get("url") or "")[:200],
+            "platform": evt.get("platform") if evt.get("platform") in PLATFORMS else "unknown",
+            "appVersion": str(evt.get("appVersion") or "")[:32],
+            "installId": str(evt.get("installId") or "")[:64],
+            # 单次启动的会话标识（客户端每次加载新生成、不持久化），用于区分「1 人来 N 次」和「N 人各来 1 次」
+            "sessionId": str(evt.get("sessionId") or "")[:64],
+        }
+        data = sanitize_data(name, evt.get("data"))
+        if data:
+            record["data"] = data
+        os.makedirs(DATA_DIR, exist_ok=True)
+        cleanup_old_files()
+        day = datetime.now().strftime("%Y-%m-%d")
+        with open(os.path.join(DATA_DIR, f"events-{day}.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
+        self._send(200, b'{"ok":true}', {"Content-Type": "application/json"})
+
+    def do_GET(self):
+        if not self.server.panel:
+            self._send(404, b'{"ok":false}', {"Content-Type": "application/json"})
+            return
+        route = self.path.split("?", 1)[0]
+        if route == "/stats":
+            self._send(200, DASHBOARD_HTML.encode("utf-8"),
+                       {**SECURITY_HEADERS, "Content-Type": "text/html; charset=utf-8",
+                        "Cache-Control": "no-store"})
+            return
+        if route == "/stats/data":
+            qs = parse_qs(urlparse(self.path).query)
+            try:
+                days = max(1, min(RETENTION_DAYS, int(qs.get("days", ["90"])[0])))
+            except ValueError:
+                days = 7
+            body = json.dumps(build_stats(days), ensure_ascii=False).encode("utf-8")
+            self._send(200, body, {**SECURITY_HEADERS, "Content-Type": "application/json; charset=utf-8",
+                                   "Cache-Control": "no-store"})
+            return
+        self._send(404, b'{"ok":false}', {"Content-Type": "application/json"})
+
+    do_HEAD = do_GET
+    do_PUT = do_HEAD
+    do_DELETE = do_HEAD
+
+
+def main():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    panel = ThreadingHTTPServer((PANEL_HOST, PORT), Handler)
+    panel.panel = True
+    collect = ThreadingHTTPServer((BRIDGE_HOST, PORT), Handler)
+    collect.panel = False
+    threading.Thread(target=collect.serve_forever, daemon=True).start()
+    panel.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

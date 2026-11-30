@@ -10,7 +10,7 @@
     "build-only": "vite build",
     "build:store": "run-p type-check \"build:store-only {@}\" --",
     "build:store-only": "VITE_STORE_BUILD=true vite build && node scripts/strip-store-forbidden.cjs",
-    "build:upx": "vite build && rm -rf /mnt/d/slowlyRecord-dist && cp -r dist /mnt/d/slowlyRecord-dist",
+    "build:upx": "npm run build:store && rm -rf /mnt/d/slowlyRecord-dist && cp -r dist /mnt/d/slowlyRecord-dist && node -e \"const p=require('/mnt/d/slowlyRecord-dist/plugin.json');console.log('已同步 D:/slowlyRecord-dist | version:'+p.version+' | development:'+(p.development?'存在(异常)':'无'))\"",
     "type-check": "vue-tsc --build",
     "type-check:mobile": "npm --prefix mobile run type-check",
     "test": "vitest",

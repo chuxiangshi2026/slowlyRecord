@@ -10,8 +10,11 @@
  *    - english/french.json 删除小王子条目（审核已点名仍在保护期）
  * 4. 剔除无用与他端资源：未引用的 tesseract-core-simd-lstm.js / 独立 .wasm（实际只加载
  *    内嵌 wasm 的 .wasm.js），以及 Web/PWA 端资产（pwa-*.png、apple-touch-icon.png）
- * 5. 闸门：全量扫描 dist/，发现内置密钥明文、Bing 网页版接口特征、译文残留、保护期文本
- *    或指向已剔除 tesseract 文件的引用即报错退出，
+ * 5. 移除 dist/plugin.json 的 development 字段：该字段指向本地 dev server
+ *    （public/plugin.json 供 npm run dev 使用，vite 会原样复制），
+ *    开发者工具「构建离线安装包」带此字段会被 uTools 判「安装无效」
+ * 6. 闸门：全量扫描 dist/，发现内置密钥明文、Bing 网页版接口特征、译文残留、保护期文本、
+ *    指向已剔除 tesseract 文件的引用或 localhost:3000（dev server 地址）即报错退出，
  *    防止 config.ts/数据改动或 DCE 失效导致违规内容重新混入商店包
  */
 const fs = require('node:fs')
@@ -405,6 +408,22 @@ function* walk(dir) {
     }
 }
 
+/**
+ * 移除 dist/plugin.json 的 development 字段。
+ * public/plugin.json 带 development.main=http://localhost:3000/ 供本地开发，
+ * vite 会原样复制进 dist；开发者工具「构建离线安装包」打出的 .upxs 带此字段
+ * 会被 uTools 判为「安装无效」（实测 2026-11-30）。
+ */
+function stripDevelopmentField() {
+    const file = path.join(distDir, 'plugin.json')
+    if (!fs.existsSync(file)) return
+    const pkg = JSON.parse(fs.readFileSync(file, 'utf8'))
+    if (!pkg.development) return
+    delete pkg.development
+    fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + '\n')
+    console.log('[strip] 已移除 plugin.json 的 development 字段（离线包不接受本地开发地址）')
+}
+
 stripMarkedSections(preloadFile)
 stripPoetryTranslations()
 curateStoreDatafiles()
@@ -412,6 +431,7 @@ curateEnglishCorpus()
 pruneStoreWordbanksAndAudio()
 stripUnusedAndWebAssets()
 rewriteNotice()
+stripDevelopmentField()
 
 const hits = []
 // 已剔除 tesseract 文件的残留引用（.wasm 需排除 .wasm.js 这个合法引用）
@@ -425,6 +445,13 @@ for (const file of walk(distDir)) {
         if (content.includes(needle)) {
             hits.push(`${path.relative(distDir, file)} -> ${needle}`)
         }
+    }
+}
+
+// 离线安装包不得带本地 dev server 地址（plugin.json 的 development 字段已在上方移除）
+for (const file of walk(distDir)) {
+    if (fs.readFileSync(file).includes('localhost:3000')) {
+        hits.push(`${path.relative(distDir, file)} -> localhost:3000（dev server 地址）`)
     }
 }
 
