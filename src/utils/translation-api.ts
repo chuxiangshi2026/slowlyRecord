@@ -697,6 +697,62 @@ function buildAiWordPrompt(from: string, to: string): string {
 5. 必须返回有效的JSON格式，不要添加任何其他文字说明`;
 }
 
+/**
+ * 单词级 AI 翻译的系统提示词：按语言方向选择（英→中/中→英为专用词表，其余走多语言泛化版）。
+ * DeepSeek/Kimi/GLM/B站 Index-Translate 等对话式引擎共用，保证免费引擎与自配密钥引擎返回一致的结构化字段。
+ */
+function buildWordAiSystemPrompt(from: string, to: string): string {
+    const isToEnglish = to === 'en';
+    const isEnglishToChinese = (from === 'en' || from === 'auto') && to === 'zh';
+
+    if (isEnglishToChinese) {
+        // 英文到中文：提供详细的单词学习信息
+        return `你是一个专业的中英文翻译助手。请将用户输入的英文单词或短语翻译成中文，并以JSON格式返回以下信息：
+{
+  "translation": "中文翻译",
+  "phonetic": "音标（如有）",
+  "examples": [
+    {"english": "英文例句1", "chinese": "中文翻译1"},
+    {"english": "英文例句2", "chinese": "中文翻译2"}
+  ],
+  "synonyms": ["近义词1", "近义词2"],
+  "antonyms": ["反义词1", "反义词2"],
+  "memoryTip": "记忆提示：用词根词缀、发音规律、谐音联想、场景联想等方法帮助记忆这个单词",
+  "memoryImage": "描述一个生动的画面，帮助通过视觉联想记住这个单词的含义"
+}
+注意：
+1. 如果是单个单词，请提供音标、2-3个例句、近义词和反义词、记忆提示和记忆画面描述
+2. 如果是短语或句子，只需提供translation和examples
+3. memoryTip要求：使用中文，50字以内，优先使用词根词缀、发音规律等语言学方法，也可用谐音联想
+4. memoryImage要求：用中文描述一个具体的视觉画面（如：一只大象在...），帮助用户通过画面感记住单词，80字以内
+5. 必须返回有效的JSON格式，不要添加任何其他文字说明`;
+    }
+    if (isToEnglish) {
+        // 中文到英文
+        return `你是一个专业的中英文翻译助手。请将用户输入的中文翻译成英文，并以JSON格式返回以下信息：
+{
+  "translation": "英文翻译",
+  "phonetic": "音标（如有）",
+  "examples": [
+    {"english": "英文例句1", "chinese": "中文翻译1"},
+    {"english": "英文例句2", "chinese": "中文翻译2"}
+  ],
+  "synonyms": ["英文近义词1", "英文近义词2"],
+  "antonyms": ["英文反义词1", "英文反义词2"],
+  "memoryTip": "记忆提示：用中文解释如何记忆这个英文表达，可以是词根词缀、联想等方法",
+  "memoryImage": "描述一个生动的画面，帮助通过视觉联想记住这个英文表达"
+}
+注意：
+1. 如果是单个单词或短语，请提供音标、2-3个例句、近义词和反义词、记忆提示和记忆画面描述
+2. 如果是长句子，只需提供translation和examples
+3. memoryTip要求：使用中文，50字以内
+4. memoryImage要求：用中文描述一个具体的视觉画面，80字以内
+5. 必须返回有效的JSON格式，不要添加任何其他文字说明`;
+    }
+    // 多语言组合（如 ja/ru/es/fr → zh）
+    return buildAiWordPrompt(from, to);
+}
+
 function buildBatchAiPrompt(queries: string[], from: string, to: string): string {
     return `请将以下${queries.length}个文本从 ${aiLangNameZh(from)} 翻译为 ${aiLangNameZh(to)}。
 只返回 JSON 数组，不要 Markdown，不要额外说明。数组长度必须与输入数量一致，每项格式：
@@ -866,13 +922,11 @@ function stripBilibiliThink(content: string): string {
     return text.replace(/^<think>/, '').trim();
 }
 
-/** B 站 Index-Translate 免费公网接口（OpenAI 兼容，无需密钥） */
+/** B 站 Index-Translate 免费公网接口（OpenAI 兼容，无需密钥）。
+ *  单词级翻译走与 DeepSeek/Kimi/GLM 相同的结构化 prompt（返回例句/近反义词/记忆提示），
+ *  保证免费默认引擎与自配密钥引擎的词卡信息一致；返回非 JSON 时按纯文本译文降级。 */
 async function callBilibili(query: string, from: string, to: string): Promise<TranslationResult> {
     const {key: configuredModel} = getTranslationApiKey('bilibili');
-    const targetName = aiLangNameZh(to);
-    const prompt = from === 'auto'
-        ? `请将以下文本翻译为${targetName}，直接输出翻译结果，不要进行任何解释。\n\n${query.trim()}`
-        : `请将以下${aiLangNameZh(from)}文本翻译为${targetName}，直接输出翻译结果，不要进行任何解释。\n\n${query.trim()}`;
     const response = await fetch(BILIBILI_TRANSLATE_API, {
         method: 'POST',
         headers: {
@@ -881,9 +935,12 @@ async function callBilibili(query: string, from: string, to: string): Promise<Tr
         },
         body: JSON.stringify({
             model: configuredModel || 'Index-Translate-35B-A3B',
-            messages: [{role: 'user', content: prompt}],
+            messages: [
+                {role: 'system', content: buildWordAiSystemPrompt(from, to)},
+                {role: 'user', content: query.trim()},
+            ],
             temperature: 0,
-            max_tokens: 1024,
+            max_tokens: 2048,
             stream: false,
             chat_template_kwargs: {enable_thinking: false},
         }),
@@ -895,11 +952,34 @@ async function callBilibili(query: string, from: string, to: string): Promise<Tr
         return {success: false, errorMsg: `B站 Index-Translate 请求失败: ${response.status}`};
     }
     const data = await response.json();
-    const text = stripBilibiliThink(data.choices?.[0]?.message?.content || '');
-    if (!text) {
+    const content = stripBilibiliThink(data.choices?.[0]?.message?.content || '');
+    if (!content) {
         return {success: false, errorMsg: 'B站 Index-Translate 未返回译文'};
     }
-    return {success: true, explains: text, phonetic: '', pronunciation: getPronunciationUrlSync(query)};
+    const pronunciation = getPronunciationUrlSync(query);
+    // 结构化字段解析（与 DeepSeek 一致）；非 JSON 响应按纯文本译文返回
+    try {
+        const jsonMatch = content.match(/\{[\s\S]*\}/);
+        if (jsonMatch) {
+            const parsed = JSON.parse(jsonMatch[0]);
+            if (parsed?.translation) {
+                return {
+                    success: true,
+                    explains: parsed.translation,
+                    phonetic: typeof parsed.phonetic === 'string' ? parsed.phonetic : '',
+                    pronunciation,
+                    examples: Array.isArray(parsed.examples) ? parsed.examples : [],
+                    synonyms: Array.isArray(parsed.synonyms) ? parsed.synonyms : [],
+                    antonyms: Array.isArray(parsed.antonyms) ? parsed.antonyms : [],
+                    memoryTip: parsed.memoryTip || '',
+                    memoryImage: parsed.memoryImage || ''
+                };
+            }
+        }
+    } catch (e) {
+        console.log('B站 Index-Translate 返回非JSON格式，使用纯文本');
+    }
+    return {success: true, explains: content, phonetic: '', pronunciation};
 }
 
 const SILICONFLOW_API = 'https://api.siliconflow.cn/v1/chat/completions';
@@ -1396,7 +1476,7 @@ const WEB_FREE_ENGINE_CHAIN: TranslationPlatform[] = ['bilibili', 'google', 'mym
 const FREE_TRANSLATE_NOTICE_KEY = 'sr_free_translate_notice_v1';
 
 const FREE_TRANSLATE_DISABLED_MSG =
-    '未配置该引擎的 API Key，且内置免费翻译额度已关闭：请在「设置 → 高级设置」中开启「内置免费翻译额度」，或填写自己的密钥';
+    '未配置该引擎的 API Key，且内置免费翻译额度已关闭：请在「设置 → API 密钥」开启「内置免费翻译额度」，或填写自己的密钥';
 
 /**
  * 内置免费额度闸门：未配置自己密钥、且命中免费链（内置共享 key 或免费公开接口）时，
@@ -1421,7 +1501,7 @@ function gateBuiltinFreeTranslate(platform: TranslationPlatform, usingBuiltinKey
                 `本次翻译使用内置免费额度（每日限 ${USAGE_LIMITS.TRANSLATION_DAILY_LIMIT} 次，普通与批量翻译共用）：` +
                 '待翻译文本会发送给 B站 Index-Translate、Google、MyMemory 等公共服务商，' +
                 '或使用内置共享密钥的引擎，数据流向以各服务商隐私政策为准。\n\n' +
-                '如需避免，可在「设置 → 高级设置」关闭「内置免费翻译额度」，或填写自己的 API Key（本机保存，uTools 端加密后随账号同步）。',
+                '如需避免，可在「设置 → API 密钥」关闭「内置免费翻译额度」，或填写自己的 API Key（本机保存，uTools 端加密后随账号同步）。',
                 '内置免费翻译额度',
                 { confirmButtonText: '知道了', type: 'info' }
             )).catch(() => { /* 弹窗不可用时不影响翻译 */ });
@@ -1463,6 +1543,22 @@ export function translateWithPlatform(
     };
     task.then(cleanup, cleanup);
     return task;
+}
+
+/** 对话式 LLM 引擎：生成含例句/记忆提示的结构化 JSON，耗时明显长于普通翻译 API，超时放宽到 30s */
+const LLM_TRANSLATE_PLATFORMS = new Set<TranslationPlatform>([
+    'bilibili', 'spark', 'glm', 'deepseek', 'qwen', 'kimi', 'minimax', 'hunyuan', 'utoolsai', 'ollama', 'siliconflow',
+]);
+
+/** 单个引擎的请求超时守卫：第三方接口悬挂时必须落到可见错误并继续降级，不能无限等待 */
+function withTranslateTimeout<T>(p: Promise<T>, ms: number, message: string): Promise<T> {
+    return new Promise<T>((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error(message)), ms);
+        p.then(
+            (v) => { clearTimeout(timer); resolve(v); },
+            (e) => { clearTimeout(timer); reject(e); }
+        );
+    });
 }
 
 async function translateWithPlatformOnce(
@@ -1739,7 +1835,10 @@ async function translateWithPlatformOnce(
         }
 
         try {
-            const result = await doTranslate();
+            // 单引擎超时：悬挂请求不能卡死整条降级链（catch 里会被转成「翻译超时」并继续降级）；
+            // LLM 引擎要生成结构化 JSON，放宽到 30s
+            const engineTimeoutMs = LLM_TRANSLATE_PLATFORMS.has(currentPlatform) ? 30000 : 12000;
+            const result = await withTranslateTimeout(doTranslate(), engineTimeoutMs, `${currentPlatform} 翻译超时`);
             lastResult = result;
 
             if (result.success) {
@@ -2020,58 +2119,8 @@ async function callDeepSeek(query: string, from: string = 'auto', to: string = '
 
         const model = modelName || 'deepseek-v4-flash';
 
-        // 根据语言方向确定翻译方向和提示词
-        const isToEnglish = to === 'en';
-        const isEnglishToChinese = (from === 'en' || from === 'auto') && to === 'zh';
-
-        let systemPrompt: string;
-
-        if (isEnglishToChinese) {
-            // 英文到中文：提供详细的单词学习信息
-            systemPrompt = `你是一个专业的中英文翻译助手。请将用户输入的英文单词或短语翻译成中文，并以JSON格式返回以下信息：
-{
-  "translation": "中文翻译",
-  "phonetic": "音标（如有）",
-  "examples": [
-    {"english": "英文例句1", "chinese": "中文翻译1"},
-    {"english": "英文例句2", "chinese": "中文翻译2"}
-  ],
-  "synonyms": ["近义词1", "近义词2"],
-  "antonyms": ["反义词1", "反义词2"],
-  "memoryTip": "记忆提示：用词根词缀、发音规律、谐音联想、场景联想等方法帮助记忆这个单词",
-  "memoryImage": "描述一个生动的画面，帮助通过视觉联想记住这个单词的含义"
-}
-注意：
-1. 如果是单个单词，请提供音标、2-3个例句、近义词和反义词、记忆提示和记忆画面描述
-2. 如果是短语或句子，只需提供translation和examples
-3. memoryTip要求：使用中文，50字以内，优先使用词根词缀、发音规律等语言学方法，也可用谐音联想
-4. memoryImage要求：用中文描述一个具体的视觉画面（如：一只大象在...），帮助用户通过画面感记住单词，80字以内
-5. 必须返回有效的JSON格式，不要添加任何其他文字说明`;
-        } else if (isToEnglish) {
-            // 中文到英文
-            systemPrompt = `你是一个专业的中英文翻译助手。请将用户输入的中文翻译成英文，并以JSON格式返回以下信息：
-{
-  "translation": "英文翻译",
-  "phonetic": "音标（如有）",
-  "examples": [
-    {"english": "英文例句1", "chinese": "中文翻译1"},
-    {"english": "英文例句2", "chinese": "中文翻译2"}
-  ],
-  "synonyms": ["英文近义词1", "英文近义词2"],
-  "antonyms": ["英文反义词1", "英文反义词2"],
-  "memoryTip": "记忆提示：用中文解释如何记忆这个英文表达，可以是词根词缀、联想等方法",
-  "memoryImage": "描述一个生动的画面，帮助通过视觉联想记住这个英文表达"
-}
-注意：
-1. 如果是单个单词或短语，请提供音标、2-3个例句、近义词和反义词、记忆提示和记忆画面描述
-2. 如果是长句子，只需提供translation和examples
-3. memoryTip要求：使用中文，50字以内
-4. memoryImage要求：用中文描述一个具体的视觉画面，80字以内
-5. 必须返回有效的JSON格式，不要添加任何其他文字说明`;
-        } else {
-            // 多语言组合（如 ja/ru/es/fr → zh）
-            systemPrompt = buildAiWordPrompt(from, to);
-        }
+        // 根据语言方向确定翻译方向和提示词（与 B站/Kimi/GLM 共用单词级 prompt）
+        const systemPrompt = buildWordAiSystemPrompt(from, to);
 
         const response = await fetch('https://api.deepseek.com/v1/chat/completions', {
             method: 'POST',

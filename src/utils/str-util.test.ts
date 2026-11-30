@@ -45,9 +45,16 @@ vi.mock('@/utils/stats', () => ({
 // Mock zh-entry：containsChinese 用真实正则实现，resolveZhEntry 由用例控制
 const mockContainsChinese = vi.fn((t: string) => /[一-鿿鿿㐀-䶿]/.test(t))
 const mockResolveZhEntry = vi.fn()
+let mockZhEntryError = '中文译英失败，请检查翻译引擎设置'
 vi.mock('@/utils/zh-entry', () => ({
   containsChinese: (t: string) => mockContainsChinese(t),
-  resolveZhEntry: (...args: any[]) => mockResolveZhEntry(...args)
+  resolveZhEntry: (...args: any[]) => mockResolveZhEntry(...args),
+  resolveZhEntryDetailed: async (...args: any[]) => {
+    const entry = await mockResolveZhEntry(...args)
+    return entry ? { ok: true, entry } : { ok: false, error: mockZhEntryError }
+  },
+  isTranslationConfigError: (msg?: string) => !!msg && /内置免费翻译额度|API\s?Key|密钥|请先在设置/i.test(msg),
+  guideToTranslationSettings: (msg?: string) => !!msg && /内置免费翻译额度|API\s?Key|密钥|请先在设置/i.test(msg),
 }))
 
 // 词库语言状态（用例可改写，验证中文反查的语言门控）
@@ -85,6 +92,7 @@ describe('str-util', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockStoreState.currentLanguage = 'en'
+    mockZhEntryError = '中文译英失败，请检查翻译引擎设置'
     mockFindWord.mockReturnValue(null)
     mockAddAndUpdateWords.mockResolvedValue(true)
     mockTranslateWithPlatform.mockResolvedValue({
@@ -260,6 +268,43 @@ describe('str-util', () => {
 
       expect(result.success).toBe(false)
       expect(result.message).toContain('翻译失败')
+    })
+
+    it('翻译返回例句时应随词条存储', async () => {
+      mockFindWord.mockReturnValue(null)
+      mockTranslateWithPlatform.mockResolvedValue({
+        success: true,
+        explains: '例句测试释义',
+        pronunciation: '',
+        phonetic: '',
+        examples: [
+          { english: 'He passed the test.', chinese: '他通过了考试。' },
+          { english: 'Test it again.', chinese: '再测一次。' },
+        ]
+      })
+
+      const result = await addWord('testword')
+
+      expect(result.success).toBe(true)
+      const added = mockAddAndUpdateWords.mock.calls[0][0][0]
+      expect(added.examples).toHaveLength(2)
+      expect(added.examples![0].english).toBe('He passed the test.')
+      expect(added.examples![1].chinese).toBe('再测一次。')
+    })
+
+    it('翻译未返回例句时词条不写 examples 字段（旧数据保持缺省）', async () => {
+      mockFindWord.mockReturnValue(null)
+      mockTranslateWithPlatform.mockResolvedValue({
+        success: true,
+        explains: '无例句释义',
+        pronunciation: '',
+        phonetic: ''
+      })
+
+      await addWord('noexword')
+
+      const added = mockAddAndUpdateWords.mock.calls[0][0][0]
+      expect(added.examples).toBeUndefined()
     })
 
     it('应该从本地词典获取音标', async () => {
@@ -441,6 +486,18 @@ describe('str-util', () => {
       expect(result.success).toBe(false)
       expect(result.message).toContain('中文译英失败')
       expect(mockAddAndUpdateWords).not.toHaveBeenCalled()
+    })
+
+    it('反查失败：透出翻译引擎的具体原因（如未配置 Key）', async () => {
+      mockFindWord.mockReturnValue(null)
+      mockResolveZhEntry.mockResolvedValue(null)
+      mockZhEntryError = '未配置该平台 API Key'
+
+      const result = await addWord('美好')
+
+      expect(result.success).toBe(false)
+      expect(result.message).toBe('未配置该平台 API Key')
+      mockZhEntryError = '中文译英失败，请检查翻译引擎设置'
     })
 
     it('keep-zh：反查结果中文主词直接入库', async () => {

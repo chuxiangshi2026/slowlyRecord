@@ -76,7 +76,7 @@ describe('AI 翻译平台调用', () => {
     expect(req.body.model).toBe(model)
   })
 
-  it('bilibili 免费接口使用官方模型、关闭思考且无需鉴权', async () => {
+  it('bilibili 免费接口使用官方模型、单词级结构化 prompt 且无需鉴权', async () => {
     mockChatResponse('<think>内部分析</think>你好，世界')
 
     const result = await translateWithPlatform('hello-bilibili', 'bilibili', 'en', 'zh')
@@ -89,9 +89,62 @@ describe('AI 翻译平台调用', () => {
     expect(req.headers['User-Agent']).toBe('Index-Translate-Client/1.0')
     expect(req.body.model).toBe('Index-Translate-35B-A3B')
     expect(req.body.chat_template_kwargs).toEqual({ enable_thinking: false })
-    expect(req.body.messages[0].content).toContain('英语文本翻译为中文')
-    expect(req.body.messages[0].content).toContain('hello-bilibili')
+    expect(req.body.max_tokens).toBe(2048)
+    expect(req.body.messages[0].role).toBe('system')
+    expect(req.body.messages[0].content).toContain('"translation"')
+    expect(req.body.messages[0].content).toContain('记忆提示')
+    expect(req.body.messages[1]).toEqual({ role: 'user', content: 'hello-bilibili' })
   })
+
+  it('bilibili 返回结构化 JSON 时解析出例句与记忆提示', async () => {
+    const card = {
+      translation: '有韧性的',
+      phonetic: '/rɪˈzɪliənt/',
+      examples: [{ english: 'She is resilient.', chinese: '她很有韧性。' }],
+      synonyms: ['tough'],
+      antonyms: ['fragile'],
+      memoryTip: 're-回 + sili 跳 → 跳回来 → 有韧性的',
+      memoryImage: '一根被压弯又弹回原状的竹子',
+    }
+    mockChatResponse('<think>思考</think>' + JSON.stringify(card))
+
+    const result = await translateWithPlatform('resilient', 'bilibili', 'en', 'zh')
+
+    expect(result.success).toBe(true)
+    expect(result.explains).toBe('有韧性的')
+    expect(result.phonetic).toBe('/rɪˈzɪliənt/')
+    expect(result.examples).toEqual(card.examples)
+    expect(result.synonyms).toEqual(['tough'])
+    expect(result.antonyms).toEqual(['fragile'])
+    expect(result.memoryTip).toBe(card.memoryTip)
+    expect(result.memoryImage).toBe(card.memoryImage)
+  })
+
+  it('单引擎请求悬挂时超时落到可见错误，不无限等待', async () => {
+    vi.useFakeTimers()
+    try {
+      fetchMock.mockReturnValue(new Promise(() => {})) // 永挂起
+      // LLM 引擎放宽到 30s
+      apiKeys['deepseek'] = { appkey: 'test-api-key', key: '' }
+      const llmPending = translateWithPlatform('hang-llm', 'deepseek', 'en', 'zh')
+      await vi.advanceTimersByTimeAsync(29999)
+      let r = await Promise.race([llmPending, Promise.resolve('pending')])
+      expect(r).toBe('pending')
+      await vi.advanceTimersByTimeAsync(1)
+      r = await llmPending
+      expect(r.success).toBe(false)
+      expect((r as any).errorMsg).toContain('翻译超时')
+      // 非 LLM 引擎维持 12s（deepl 配了 key → 单引擎链，不再走免费降级）
+      apiKeys['deepl'] = { appkey: 'test-key', key: '' }
+      const fastPending = translateWithPlatform('hang-fast', 'deepl', 'en', 'zh')
+      await vi.advanceTimersByTimeAsync(12000)
+      const r2 = await fastPending
+      expect(r2.success).toBe(false)
+      expect((r2 as any).errorMsg).toContain('翻译超时')
+    } finally {
+      vi.useRealTimers()
+    }
+  }, 20000)
 
   it('siliconflow 使用 Hunyuan-MT 默认模型、官方提示词和推理参数', async () => {
     apiKeys.siliconflow = { appkey: 'sf-test-key', key: '' }

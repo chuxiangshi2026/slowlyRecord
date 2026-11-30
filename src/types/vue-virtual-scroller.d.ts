@@ -5,6 +5,8 @@ declare module 'vue-virtual-scroller' {
 
     // 导出其他组件
     export const RecycleScroller: any
+    export const DynamicScroller: any
+    export const DynamicScrollerItem: any
 }
 
 

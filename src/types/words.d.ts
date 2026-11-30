@@ -37,6 +37,8 @@ export interface Word extends DbDoc {
     // pronunciationblob?: ArrayBuffer,
     // 音标
     phonetic?: string
+    // 例句（AI 翻译引擎返回 2-3 条；旧数据与内置词库缺省无例句，展示侧按缺省处理）
+    examples?: ExampleSentence[]
     /**
      * 是否永久记住(等级>=12,状态是true)
      */

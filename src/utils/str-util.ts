@@ -1,7 +1,7 @@
 import {DB_KEY} from "@/constants";
 // import {isEmpty, truncate} from "lodash";
 // import CryptoJS from "crypto-js";
-import type {Word, TranslationResult} from "@/types/words";
+import type {Word, TranslationResult, ExampleSentence} from "@/types/words";
 import {v4 as uuidv4} from "uuid";
 import {ElMessage} from "element-plus";
 import {useWordsStore} from "@/stores/words.ts";
@@ -9,12 +9,12 @@ import {log} from "@/utils/logger.ts";
 import {queryLocalDictionaryAsync} from "@/utils/local-dictionary";
 import {normalizeItemText, inferItemType} from "@/utils/text-utils";
 import {UserActionEvents} from "@/utils/stats";
-import {containsChinese, resolveZhEntry} from "@/utils/zh-entry";
+import {containsChinese, guideToTranslationSettings, resolveZhEntryDetailed} from "@/utils/zh-entry";
 
 /**
  * 初始化单词状态
  */
-const getInitWord = (text: string, explains: string, pronunciation: string, image: string = '', phonetic: string = '') => {
+const getInitWord = (text: string, explains: string, pronunciation: string, image: string = '', phonetic: string = '', examples?: ExampleSentence[]) => {
     // 规范化文本：保留词组中的空格，只折叠多余空白
     const cleanedText = normalizeItemText(text);
     const itemType = inferItemType(cleanedText);
@@ -31,7 +31,8 @@ const getInitWord = (text: string, explains: string, pronunciation: string, imag
         "_id": DB_KEY + uuidv4(), // 假设_id为必填项
         "image": image, // 假设image为必填项
         "phonetic": phonetic, // 假设phonetic为必填项
-        "remember": false  // 默认未记住
+        "remember": false,  // 默认未记住
+        ...(examples?.length ? { examples } : {})  // AI 翻译返回的例句；无则不写字段，旧数据保持缺省
 
         // "image": resData.image
         // phonetic: resData.phonetic,
@@ -44,18 +45,24 @@ const getInitWord = (text: string, explains: string, pronunciation: string, imag
  * 中文词条入库：按全局「中文加词方向」反查英文（默认英文主词/中文释义），
  * 复用与英文加词一致的查重、释义补全与定位语义。
  */
-const addChineseEntry = async (originalText: string): Promise<{success: boolean, message: string,text:string}> => {
+const addChineseEntry = async (originalText: string): Promise<{success: boolean, message: string,text:string, needConfig?: boolean}> => {
     const wordsStore = useWordsStore()
-    let entry: Awaited<ReturnType<typeof resolveZhEntry>>
+    let resolved: Awaited<ReturnType<typeof resolveZhEntryDetailed>>
     try {
-        entry = await resolveZhEntry(originalText)
+        resolved = await resolveZhEntryDetailed(originalText)
     } catch (e) {
         console.warn('中文反查英文失败:', e)
-        entry = null
+        return {success: false, message: `中文译英失败：${(e as Error)?.message || '未知错误'}`, text: originalText}
     }
-    if (!entry) {
-        return {success: false, message: '中文译英失败，请检查翻译引擎设置', text: originalText}
+    if (!resolved.ok) {
+        // 透出翻译引擎的真实原因（未配置 Key、额度用尽、超时等），不再统一笼统报错
+        if (resolved.needConfig) {
+            // 配置类失败：直接引导到设置 →「API 密钥」（免费额度开关在该组第一项）
+            guideToTranslationSettings(resolved.error)
+        }
+        return {success: false, message: resolved.error, text: originalText, needConfig: resolved.needConfig}
     }
+    const entry = resolved.entry
     const wordText = entry.word
     log.i('中文加词', originalText, '->', wordText)
     wordsStore.lastFocusWordText = wordText
@@ -112,7 +119,7 @@ const addChineseEntry = async (originalText: string): Promise<{success: boolean,
 /**
  * 添加单词
  */
-const addWord = async (wordText: string): Promise<{success: boolean, message: string,text:string}> => {
+const addWord = async (wordText: string): Promise<{success: boolean, message: string,text:string, needConfig?: boolean}> => {
 
     // 规范化文本：保留词组空格，只折叠多余空白
     wordText = normalizeItemText(wordText);
@@ -186,7 +193,8 @@ const addWord = async (wordText: string): Promise<{success: boolean, message: st
             } else {
                 // 如果更新失败，清空定位单词
                 wordsStore.setLastAddedWordText('');
-                return {success: false,text:wordText, message: '更新失败'};
+                const msg = (res as any).errorMsg || '更新失败';
+                return {success: false,text:wordText, message: msg, needConfig: guideToTranslationSettings(msg)};
             }
         } catch (error) {
             console.error('翻译失败:', error);
@@ -216,7 +224,7 @@ const addWord = async (wordText: string): Promise<{success: boolean, message: st
                     console.log('[本地词库] 新单词音标:', wordText, phonetic);
                 }
             }
-            let newWords = getInitWord(wordText, res.explains || wordText, res.pronunciation || '', '', phonetic)
+            let newWords = getInitWord(wordText, res.explains || wordText, res.pronunciation || '', '', phonetic, res.examples)
             console.log('翻译后的初始化结果', newWords)
 
             // 单新词添加：只保存新词本身，不把整个内存词表传给合并逻辑，
@@ -238,7 +246,7 @@ const addWord = async (wordText: string): Promise<{success: boolean, message: st
         } else {
             // 使用翻译返回的错误信息，本地词典会有友好提示如"词库暂未收录..."
             const errorMsg = (res as any).errorMsg || '翻译失败';
-            return {success: false,text:wordText, message: errorMsg};
+            return {success: false,text:wordText, message: errorMsg, needConfig: guideToTranslationSettings(errorMsg)};
         }
     } catch (error) {
         console.error('翻译失败:', error);
@@ -350,12 +358,13 @@ const batchTranslateAndAddWords = async (
         }
 
         if (existingWord) {
-            // 已有词只补数据（释义/发音/音标），完全不动 level/remember/isReview 等 SRS 进度
+            // 已有词只补数据（释义/发音/音标/例句），完全不动 level/remember/isReview 等 SRS 进度
             wordsToSave.push({
                 ...existingWord,
                 explains: item.result.explains || item.wordText,
                 pronunciation: item.result.pronunciation,
                 phonetic,
+                ...(item.result.examples?.length && !existingWord.examples?.length ? { examples: item.result.examples } : {}),
             });
         } else {
             wordsToSave.push(getInitWord(
@@ -364,6 +373,7 @@ const batchTranslateAndAddWords = async (
                 item.result.pronunciation || '',
                 '',
                 phonetic,
+                item.result.examples,
             ));
         }
     }

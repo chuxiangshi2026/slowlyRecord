@@ -5,17 +5,20 @@
        ref="itemRef" :data-word="cleanWordText" tabindex="0" @keydown="handleKeyDown" @click="onClick">
 
     <p class="word">
-      <!-- 彩色词根词缀显示，词组保留原始空格 -->
-      <span v-if="isPhraseWord" class="word-components" :title="word.text">{{ word.text }}</span>
-      <span v-else class="word-components" :title="wordComponentsTooltip">
-        <span
-            v-for="(comp, index) in wordComponents"
-            :key="index"
-            :class="getComponentClass(comp.type)"
-        >
-          {{ comp.text }}
+      <!-- 彩色词根词缀显示，词组保留原始空格；悬停看全文/词根详情（原生 title 字号不可调，改用 el-tooltip） -->
+      <el-tooltip effect="dark" placement="top" popper-class="word-title-tip"
+                  :disabled="!wordTitleTip" :content="wordTitleTip">
+        <span v-if="isPhraseWord" class="word-components">{{ word.text }}</span>
+        <span v-else class="word-components">
+          <span
+              v-for="(comp, index) in wordComponents"
+              :key="index"
+              :class="getComponentClass(comp.type)"
+          >
+            {{ comp.text }}
+          </span>
         </span>
-      </span>
+      </el-tooltip>
       <span class="phonetic">{{ displayPhonetic }}</span>
       <span v-if="word.freq" class="word-freq" :title="`词频排名 ${word.freq}（数字越小越常用）`">#{{ word.freq }}</span>
     </p>
@@ -65,6 +68,13 @@
         </div>
         <!--        <div class="edit-tip"></div>-->
         <!--&lt;!&ndash;        按 Ctrl+Enter 保存编辑&ndash;&gt;-->
+      </div>
+      <!-- 例句：AI 翻译加词时存储，旧数据/内置词库无例句时不占位；跟随释义显隐（隐藏释义复习时不泄底） -->
+      <div v-if="word.examples?.length" class="word-examples" :hidden="(showExplained===-1?!word.explainedHidden:showExplained) == 0">
+        <p v-for="(example, index) in word.examples.slice(0, 2)" :key="index" class="example-line">
+          <span class="example-en">{{ example.english }}</span>
+          <span class="example-zh">{{ example.chinese }}</span>
+        </p>
       </div>
       <div class="sentence_wrapper achieve"></div>
     </div>
@@ -173,6 +183,12 @@ const wordComponents = computed<WordComponent[]>(() => {
 // 词根词缀详细提示文本
 const wordComponentsTooltip = computed(() => {
   return generateDetailedTooltip(wordComponents.value);
+});
+
+// 悬停提示内容：长句/词组显示全文；普通单词显示词根词缀详情（无详情则不出提示）
+const wordTitleTip = computed(() => {
+  if (isPhraseWord.value) return props.word.text;
+  return wordComponentsTooltip.value;
 });
 onMounted(async () => {
   // 如果是第一个元素，则自动获取焦点
@@ -826,6 +842,70 @@ const deleteWord = () => {
   font-size: 11px;
   color: var(--utools-text-tertiary);
   cursor: help;
+}
+
+/* 单词/句子原文：长句在 30px 大字下会撑很多行，限 3 行省略，全文悬停 tooltip 查看 */
+.word .word-components {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+/* 原文/词根详情 tooltip：原生 title 字号不可调，这里放大到 15px 方便看长句全文 */
+:global(.el-popper.word-title-tip) {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 560px;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+/* 暗黑模式下 el-tooltip 的 dark 效果会变成浅灰底（--el-text-color-primary 在深色主题里是浅色），这里固定回深色底 */
+:global(.utools-dark .el-popper.word-title-tip) {
+  background: #1e1e1e;
+  color: #e6e6e6;
+}
+
+:global(.utools-dark .el-popper.word-title-tip .el-popper__arrow::before) {
+  background: #1e1e1e;
+  border-color: #1e1e1e;
+}
+
+/* 例句：AI 翻译加词才有（旧数据/内置词库不占位）。英文最多 3 行换行、中文单行截断；
+   卡片高度不限（Word 列表内 .word-row .list-item 已放开 max-height），由 DynamicScroller 按行实测 */
+.word-examples {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .example-line {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.5;
+
+    .example-en {
+      color: var(--utools-text-secondary);
+      font-size: 13px;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .example-zh {
+      color: var(--utools-text-tertiary);
+      font-size: 12px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
 }
 
 /* ===== 字号档位密度适配 ===== */

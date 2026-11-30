@@ -86,42 +86,45 @@
     />
     <div class="words-cards-wrapper" ref="scrollContainer">
       <!--      虚拟滚动,只加载真实dom-->
-      <!--      使用 currentWordBankId 作为 key，切换词库时强制重新渲染 -->
-      <RecycleScroller
+      <!--      使用 currentWordBankId + 列数 作为 key：切换词库或列数变化时强制重渲染 -->
+      <DynamicScroller
           ref="scrollerRef"
-          :key="wordsStore.currentWordBankId"
+          :key="`${wordsStore.currentWordBankId}-${gridItems}`"
           class="scroller"
-          :items="showFilteredWords"
-          :item-size="185"
-          key-field="_id"
-
-          :min-item-size="185"
-          :item-secondary-size="itemSecondarySize"
-          v-slot="{ item, index }"
-          :dynamic-size="true"
-          :max-item-size="195"
-          :grid-items="gridItems"
+          :items="wordRows"
+          key-field="id"
+          :min-item-size="151"
+          v-slot="{ item: row, index: rowIndex, active }"
       >
-        <!--      <div class="grid-item">-->
-        <div class="batch-item-wrap" :class="{ 'batch-selecting': batchMode }">
-          <MyListItem
-              :word="item"
-              :disable-actions="batchMode ? 1 : listMode"
-              v-model="wordsStore.words[getIndexInOriginalList(item)]"
-              @delete="deleteWord(getIndexInOriginalList(item))"
-              @toggle-explained="showExplained = -1"
-              :showExplained="showExplained"
-              :word-index="index"
-          />
-          <!-- 批量模式：整卡覆盖点击层，避免误触卡片内动作 -->
-          <div v-if="batchMode" class="batch-hit" @click.stop="toggleSelectWord(item._id)">
-            <span class="batch-check" :class="{ checked: selectedWordIds.has(item._id) }">
-              {{ selectedWordIds.has(item._id) ? '✓' : '' }}
-            </span>
+        <DynamicScrollerItem
+            :item="row"
+            :active="active"
+            :size-dependencies="row.sizes"
+        >
+          <div class="word-row" :style="{ '--cols': Math.max(1, gridItems) }">
+            <div v-for="(item, colIndex) in row.words"
+                 :key="item._id"
+                 class="batch-item-wrap"
+                 :class="{ 'batch-selecting': batchMode }">
+              <MyListItem
+                  :word="item"
+                  :disable-actions="batchMode ? 1 : listMode"
+                  v-model="wordsStore.words[getIndexInOriginalList(item)]"
+                  @delete="deleteWord(getIndexInOriginalList(item))"
+                  @toggle-explained="showExplained = -1"
+                  :showExplained="showExplained"
+                  :word-index="rowIndex * gridItems + colIndex"
+              />
+              <!-- 批量模式：整卡覆盖点击层，避免误触卡片内动作 -->
+              <div v-if="batchMode" class="batch-hit" @click.stop="toggleSelectWord(item._id)">
+                <span class="batch-check" :class="{ checked: selectedWordIds.has(item._id) }">
+                  {{ selectedWordIds.has(item._id) ? '✓' : '' }}
+                </span>
+              </div>
+            </div>
           </div>
-        </div>
-        <!--      </div>-->
-      </RecycleScroller>
+        </DynamicScrollerItem>
+      </DynamicScroller>
 
       <!--      <MyListItem v-for="(item,index) in wordsStore.words"
                         :key="index"
@@ -492,7 +495,7 @@ import {
 import {log} from "@/utils/logger.ts";
 import {analyzeWord} from "@/utils/word-analysis.ts";
 import {isPhrase, getWordCount} from "@/utils/text-utils";
-import {RecycleScroller} from 'vue-virtual-scroller'
+import {DynamicScroller, DynamicScrollerItem} from 'vue-virtual-scroller'
 import {addWord, batchAddWords, batchTranslateAndAddWords} from "@/utils/str-util.ts";
 import {ocrTranslateMultiPlatform} from "@/utils/pic-translate.ts";
 import {useSentencesStore} from "@/stores/sentences";
@@ -2444,6 +2447,9 @@ const handleEmptyAdd = async () => {
     emptyAddText.value = ''
     if (result.message === '更新成功') return
     ElMessage.success(`已加入 ${wordsStore.addWordTarget === 'default' ? '默认词库' : (wordsStore.currentWordBank?.name || '默认词库')} · 今日待复习 +1`)
+  } else if (result.needConfig) {
+    // 配置类失败：addWord 内部已打开设置抽屉，这里给出与翻译页一致的可见提示
+    ElMessage.warning('翻译引擎未就绪，已打开设置，请开启免费额度或配置 API 密钥')
   } else if (result.message && result.message.includes('已存在')) {
     ElMessage.info('单词已存在')
   } else {
@@ -2709,23 +2715,32 @@ const getIndexInOriginalList = (item: Word) => {
  */
 const scrollContainer = ref<HTMLElement | null>(null)
 const scrollerRef = ref<any>(null)
-const itemRefs = ref<HTMLElement[]>([])
 
 // 列表列数随容器宽度自适应：保持卡片宽度 360-430px 之间铺满窗口
-// （vue-virtual-scroller 内部 watch gridItems/itemSecondarySize，变更会自动重排）
+// （列数变化时 wordRows 重新分块，DynamicScroller 随之重排）
 const scrollerWidth = ref(0)
 const gridItems = computed(() => {
   const w = scrollerWidth.value
   if (!w) return 2
-  // 不再限制「最少两列」：窄屏（手机浏览器）允许单列。两列时每张卡不足 280px，
+  // 宽屏（≥620px）至少两列；真窄屏（手机）才允许单列——两列时每张卡不足 280px，
   // 而词根/前缀/后缀是按段渲染的 flex 项（ability → abil|ity），卡太窄会从词中间
   // 换行、音标溢出卡片。按 360px 一格算列数，最宽 5 列
-  return Math.min(5, Math.max(1, Math.floor(w / 360)))
+  return Math.min(5, Math.max(w >= 620 ? 2 : 1, Math.floor(w / 360)))
 })
-const itemSecondarySize = computed(() => {
-  // 单元格宽 = 容器宽 / 列数；未测得宽度前回退原固定值 390
-  const w = scrollerWidth.value
-  return w ? Math.floor(w / gridItems.value) : 390
+// 每个虚拟项是一行（1~gridItems 张卡）：DynamicScroller 自己测量每行实际高度，
+// 行内卡片 flex 拉伸等高；有例句的行高、无例句的行矮，两列时同排一起变高，不会互相压盖
+const wordRows = computed(() => {
+  const cols = Math.max(1, gridItems.value)
+  const rows: { id: string; words: any[]; sizes: number[] }[] = []
+  for (let i = 0; i < showFilteredWords.value.length; i += cols) {
+    const chunk = showFilteredWords.value.slice(i, i + cols)
+    rows.push({
+      id: `${chunk[0]._id}:${chunk.length}`,
+      words: chunk,
+      sizes: chunk.map((w: any) => (w.examples?.length || 0) + (w.explainedHidden ? 1 : 0)),
+    })
+  }
+  return rows
 })
 
 let gridResizeObserver: ResizeObserver | null = null
@@ -2750,84 +2765,31 @@ onUnmounted(() => {
   gridResizeObserver = null
 })
 
-// 列数/单列宽变化后强制重排一次（部分版本 grid 变更不会自动触发重布局）
-watch([gridItems, itemSecondarySize], () => {
+// 列数变化后行分块随之变化（wordRows 重新计算），强制重排一次
+watch(gridItems, () => {
   nextTick(() => {
     scrollerRef.value?.forceUpdate?.()
-    scrollerRef.value?.updateVisibleItems?.(false)
   })
 }, { flush: 'post' })
 
-// 监听过滤列表变化，强制 RecycleScroller 刷新布局
-// 解决 dynamic-size 模式下项目减少时出现空白占位的问题
-watch(() => showFilteredWords.value.length, () => {
-  nextTick(() => {
-    scrollerRef.value?.updateVisibleItems?.()
-  })
-})
-
-// 设置单项引用
-const setItemRef = (el: any, index: number) => {
-
-  // el 是组件实例，我们需要获取它的 $el 属性
-  if (el && el.$el) {
-    itemRefs.value[index] = el.$el;
-  }
-  /* if (el) {
-     itemRefs.value[index] = el
-   }*/
-}
-
 // 滚动到指定索引的单词
 const scrollToWord = (index: number) => {
-  // 检查索引是否有效，如果单词列表为空或索引无效，则不执行滚动
   if (index < 0 || !showFilteredWords.value || showFilteredWords.value.length === 0) {
     console.log("索引无效或单词列表为空，不执行滚动:", index);
     return;
   }
 
   nextTick(() => {
-    // 优先使用 RecycleScroller 的原生 scrollToItem 方法，更准确且与虚拟滚动内部状态同步
+    const rowIndex = Math.floor(index / Math.max(1, gridItems.value))
     if (scrollerRef.value?.scrollToItem) {
-      scrollerRef.value.scrollToItem(index);
-      setTimeout(() => {
-        wordsStore.setLastAddedWordText('');
-      }, 100);
-      return;
+      scrollerRef.value.scrollToItem(rowIndex);
+    } else {
+      const scroller = document.querySelector('.scroller');
+      if (scroller) scroller.scrollTop = Math.max(0, rowIndex * 185 - 50);
     }
-
-    // 回退到手动计算滚动位置
-    const scroller = document.querySelector('.scroller');
-    if (scroller) {
-      // 计算目标项的位置（考虑网格布局）
-      const itemsPerRow = gridItems.value; // 与模板 :grid-items 同源（随宽度自适应）
-      const rowIndex = Math.floor(index / itemsPerRow);
-      const itemHeight = 185; // 与模板中的 :item-size="185" 保持一致
-
-      // 滚动到目标行的位置，留出一些顶部空间便于查看
-      scroller.scrollTop = Math.max(0, rowIndex * itemHeight - 50);
-
-      // 延迟清空状态，确保滚动执行完成
-      setTimeout(() => {
-        wordsStore.setLastAddedWordText('');
-      }, 100);
-    } else if (itemRefs.value[index] && scrollContainer.value) {
-      // 回退到原来的方法
-      const container = scrollContainer.value;
-      const targetElement = itemRefs.value[index];
-
-      // 计算相对位置
-      const containerRect = container.getBoundingClientRect();
-      const targetRect = targetElement.getBoundingClientRect();
-
-      // 滚动到目标元素位置
-      container.scrollTop = container.scrollTop + targetRect.top - containerRect.top - 100;
-
-      // 延迟清空状态，确保滚动执行完成
-      setTimeout(() => {
-        wordsStore.setLastAddedWordText('');
-      }, 100);
-    }
+    setTimeout(() => {
+      wordsStore.setLastAddedWordText('');
+    }, 100);
   });
 };
 
@@ -2841,11 +2803,23 @@ const scrollTopOrBottom = () => {
     return;
   }
   const nearBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 10;
-  el.scrollTo({top: nearBottom ? 0 : el.scrollHeight, behavior: 'smooth'});
+  if (nearBottom) {
+    // 回顶部：优先用 DynamicScroller 原生方法
+    if (scrollerRef.value?.scrollToItem) scrollerRef.value.scrollToItem(0);
+    else el.scrollTo({top: 0, behavior: 'smooth'});
+  } else {
+    // 到底：DynamicScroller 懒测量，用原生 scrollToBottom 才能到真正底部
+    if (scrollerRef.value?.scrollToBottom) scrollerRef.value.scrollToBottom();
+    else el.scrollTo({top: el.scrollHeight, behavior: 'smooth'});
+  }
 }
 
 // 滚动到底部
 const scrollToBottom = () => {
+  if (scrollerRef.value?.scrollToBottom) {
+    scrollerRef.value.scrollToBottom();
+    return;
+  }
   const scroller = document.querySelector('.scroller');
   if (scroller) {
     scroller.scrollTop = scroller.scrollHeight;
@@ -2877,6 +2851,21 @@ const scrollToWordByText = (wordText: string) => {
   let index = showFilteredWords.value.findIndex(word => word.text === wordText)
   if (index !== -1) {
     scrollToWord(index)
+    // DynamicScroller 懒测量，scrollToItem 后目标卡可能未完全进入视口（尤其末尾几行），
+    // 延迟微调 scrollTop 确保目标卡完整可见
+    setTimeout(() => {
+      const scroller = document.querySelector('.scroller') as HTMLElement | null
+      if (!scroller) return
+      const target = scroller.querySelector(`[data-word="${CSS.escape(wordText)}"]`) as HTMLElement | null
+      if (!target) return
+      const sb = target.getBoundingClientRect()
+      const sc = scroller.getBoundingClientRect()
+      if (sb.bottom > sc.bottom) {
+        scroller.scrollTop += Math.ceil(sb.bottom - sc.bottom) + 8
+      } else if (sb.top < sc.top) {
+        scroller.scrollTop -= Math.ceil(sc.top - sb.top) + 8
+      }
+    }, 350)
   } else {
     // 在当前过滤视图中未找到，检查是否存在于完整列表中
     const fullIndex = wordsStore.words.findIndex(word => word.text === wordText)
@@ -2884,7 +2873,7 @@ const scrollToWordByText = (wordText: string) => {
       // 单词存在但被当前 listMode 过滤了，切换到"全部"模式使其可见
       console.log('单词存在但被过滤，切换到全部模式:', wordText, '当前模式:', listMode.value)
       listMode.value = 3
-      // 等待视图更新后再滚动（RecycleScroller 需要更长时间完成渲染）
+      // 等待视图更新后再滚动（DynamicScroller 需要更长时间完成渲染）
       nextTick(() => {
         setTimeout(() => {
           const newIndex = showFilteredWords.value.findIndex(word => word.text === wordText)
@@ -3564,7 +3553,7 @@ watch(() => wordsStore.lastAddedWordText, (wordText) => {
   if (wordText) {
     log.i("数据更新，滚动到此单词处:", wordText);
     nextTick(() => {  // 等待 DOM 更新
-      // 添加延时确保虚拟滚动器已渲染完成（dynamic-size 模式下需要更长时间）
+      // 添加延时确保虚拟滚动器已渲染完成
       setTimeout(() => {
         scrollToWordByText(wordText)  // 调用组件内的滚动方法
         // 清空状态，避免重复触发
@@ -3572,7 +3561,7 @@ watch(() => wordsStore.lastAddedWordText, (wordText) => {
         setTimeout(() => {
           wordsStore.setLastAddedWordText('')
         }, 100)
-      }, 150) // 添加150ms延时，确保 RecycleScroller 完成内部布局计算
+      }, 150) // 添加150ms延时，确保 DynamicScroller 完成内部布局计算
     })
   }
   log.i("清空滚动更新单词", wordText);
@@ -3863,10 +3852,13 @@ function onOnboardingFinish() {
 
 .words-cards-wrapper {
   width: 100%;
+  /* 默认 content-box 时 width:100% + 左右 4px padding 会向右溢出 8px，导致左侧留白比右侧大 */
+  box-sizing: border-box;
   /* 不用 100vh：页面缩放(zoom>1)时视口单位不随缩放补偿会导致高度溢出，改用 flex 填满 el-main 剩余空间 */
   flex: 1;
   min-height: 0;
-  padding: 4px;
+  /* 底部让位 fixed 的 home_footer（55px + 1px 边框）：不透明时最后一行会被实底盖住 */
+  padding: 4px 4px 60px;
   background-color: var(--utools-bg-secondary);
   border-radius: 0;
   overflow: hidden;
@@ -3874,14 +3866,32 @@ function onOnboardingFinish() {
   .scroller {
     width: 100% !important;
     height: 100% !important;
-    grid-template-columns: repeat(2, 1fr);
     padding: 0;
     margin: 0;
   }
 
-  .vue-recycle-scroller__item-wrapper {
+  /* 一个虚拟项 = 一行卡片；行内 flex 拉伸等高，行高由 DynamicScroller 实测 */
+  .word-row {
     display: flex;
-    justify-content: center;
+    align-items: stretch;
+    gap: 8px;
+    /* 下内边距当行间距：padding 计入行高，测量时不会把下一行叠上来 */
+    padding: 0 4px 10px;
+    box-sizing: border-box;
+
+    .batch-item-wrap {
+      flex: 0 0 calc((100% - (var(--cols) - 1) * 8px) / var(--cols));
+      min-width: 0;
+      display: flex;
+    }
+
+    .list-item {
+      width: 100%;
+      flex: 1;
+      margin: 0;
+      /* 全局 .list-item 有 max-height:175px（其他页面共用），这里放开让例句撑开高度 */
+      max-height: none;
+    }
   }
 }
 

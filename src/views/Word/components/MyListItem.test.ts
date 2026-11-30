@@ -73,3 +73,38 @@ describe('MyListItem', () => {
     wrapper.unmount()
   })
 })
+
+describe('MyListItem 例句展示', () => {
+  const mountItem = (word: Word) => mount(MyListItem, {
+    props: { word, modelValue: word },
+    global: {
+      plugins: [createTestingPinia()],
+      stubs: { 'el-tooltip': { template: '<span><slot /></span>' } },
+    },
+  })
+
+  it('有例句时渲染例句区，英文与中文都在', () => {
+    const word = makeWord('example')
+    word.examples = [
+      { english: 'This is an example sentence.', chinese: '这是一个例句。' },
+    ]
+    const wrapper = mountItem(word)
+    const ex = wrapper.find('.word-examples')
+    expect(ex.exists()).toBe(true)
+    expect(ex.find('.example-en').text()).toBe('This is an example sentence.')
+    expect(ex.find('.example-zh').text()).toBe('这是一个例句。')
+  })
+
+  it('无例句时不占位（旧数据/内置词库）', () => {
+    const wrapper = mountItem(makeWord('plain'))
+    expect(wrapper.find('.word-examples').exists()).toBe(false)
+  })
+
+  it('隐藏中文释义时例句同步隐藏', async () => {
+    const word = makeWord('hidden case')
+    word.examples = [{ english: 'en', chinese: 'zh' }]
+    word.explainedHidden = true
+    const wrapper = mountItem(word)
+    expect((wrapper.find('.word-examples').element as HTMLElement).hidden).toBe(true)
+  })
+})
