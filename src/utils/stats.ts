@@ -9,13 +9,13 @@
  * 且第三方统计平台涉及合规告知成本。自建端点字段自控、不记录 IP，叙事最简单。
  *
  * 合规约定：
- * - 默认开启（最小合规集）：仅上报操作计数（启动、页面浏览、添词等）、平台/版本/匿名安装 ID、
+ * - 默认开启（最小合规集）：仅上报操作计数（启动、页面浏览、添词等）、平台/版本/安装 ID、
  *   单次启动的会话 ID 与错误指纹（类型+哈希，不含错误原文），不含词库内容与个人信息；
- *   设置页一键关闭立即停发，关闭选择持久化（opt-out 口径）
+ *   设置页一键关闭立即停发并删除本机安装 ID（关闭即退出），关闭选择持久化（opt-out 口径）
  * - 需要额外授权的数据单独开关：来源归因（推广渠道/落地页）默认关闭，用户显式开启才记录与上报
  * - 程序异常始终只记录在本机（sr_error_log 环形缓冲，调试面板可查看）；随统计开启仅上传错误指纹，原文永不离开设备
  * - 不伪造、不设置 User-Agent；端点固定为 config.ts 的 STATS_ENDPOINT
- * - 只发 JSON 事件：事件名/页面路径/平台/版本/匿名安装 ID/会话 ID/少量事件数据，不含用户词库内容
+ * - 只发 JSON 事件：事件名/页面路径/平台/版本/安装 ID/会话 ID/少量事件数据，不含用户词库内容
  */
 import { STATS_ENDPOINT, APP_VERSION } from '@/config';
 
@@ -23,7 +23,7 @@ import { STATS_ENDPOINT, APP_VERSION } from '@/config';
 const STATS_OPTOUT_KEY = 'sr_stats_optout';
 /** 强制启用标记键（开发自测用，优先于一切排除规则） */
 const STATS_FORCE_KEY = 'sr_stats_force';
-/** 匿名安装 ID 的 localStorage 键（仅用于统计独立安装量，不关联任何账号信息） */
+/** 安装 ID 的 localStorage 键（仅用于统计独立安装量，不关联任何账号信息） */
 const INSTALL_ID_KEY = 'sr_install_id';
 /** 本次启动的会话 ID（仅存内存，页面加载即重置，不落盘、不跨启动复用） */
 let sessionId = '';
@@ -48,13 +48,18 @@ export function isStatsExcluded(): boolean {
 }
 
 /**
- * 设置统计开关（设置页「匿名使用统计」开关调用；立即生效，无需重启）。
- * 关闭 = 写 sr_stats_optout 标记；开启 = 清除标记（恢复默认开启）。
+ * 设置统计开关（设置页「使用统计」开关调用；立即生效，无需重启）。
+ * 关闭 = 写 sr_stats_optout 标记并删除本机安装 ID（关闭即退出，不留可关联标识）；
+ * 开启 = 清除标记，下次上报时按新安装重新生成 ID。
  */
 export function setStatsExcluded(excluded: boolean): void {
   try {
-    if (excluded) window.localStorage?.setItem(STATS_OPTOUT_KEY, '1');
-    else window.localStorage?.removeItem(STATS_OPTOUT_KEY);
+    if (excluded) {
+      window.localStorage?.setItem(STATS_OPTOUT_KEY, '1');
+      window.localStorage?.removeItem(INSTALL_ID_KEY);
+    } else {
+      window.localStorage?.removeItem(STATS_OPTOUT_KEY);
+    }
   } catch { /* localStorage 不可用时忽略 */ }
   // 持久化到 user-set：uTools 插件更新可能清空 localStorage，用户的关闭选择不能因此丢失；
   // statsOptedIn 继续同步写以兼容旧版本读取侧（旧读侧按 statsExcluded===false 判定显式开启）
@@ -71,8 +76,13 @@ export function setStatsExcluded(excluded: boolean): void {
  */
 export function applyPersistedStatsPrefs(prefs: { excluded?: boolean; attribution?: boolean }): void {
   try {
-    if (prefs.excluded === true) window.localStorage?.setItem(STATS_OPTOUT_KEY, '1');
-    else window.localStorage?.removeItem(STATS_OPTOUT_KEY);
+    if (prefs.excluded === true) {
+      window.localStorage?.setItem(STATS_OPTOUT_KEY, '1');
+      // 老版本关闭用户可能残留安装 ID：恢复关闭态时一并清掉，保证「关闭即退出」
+      window.localStorage?.removeItem(INSTALL_ID_KEY);
+    } else {
+      window.localStorage?.removeItem(STATS_OPTOUT_KEY);
+    }
     if (prefs.attribution === true) window.localStorage?.setItem(ATTRIBUTION_OPTIN_KEY, '1');
     else window.localStorage?.removeItem(ATTRIBUTION_OPTIN_KEY);
   } catch { /* localStorage 不可用时忽略 */ }
@@ -134,9 +144,21 @@ export function getStatsStatus(): StatsStatus {
   return 'enabled';
 }
 
+/** 统计状态的中文描述（设置页状态行与隐私说明 iframe 经宿主回传共用） */
+export function getStatsStatusText(): string {
+  const map: Record<StatsStatus, string> = {
+    enabled: '上报中',
+    excluded: '已关闭',
+    dev: '开发环境已停用',
+    localhost: '本地调试已停用',
+    'no-endpoint': '未配置端点',
+  };
+  return map[getStatsStatus()];
+}
+
 /**
- * 获取（或首次生成）匿名安装 ID
- * 只在首次使用时于本机生成一次随机 UUID 存 localStorage（卸载/清除数据即重置），
+ * 获取（或首次生成）安装 ID
+ * 只在首次使用时于本机生成一次随机 UUID 存 localStorage；关闭统计、卸载或清除数据即重置，
  * 不读取宿主环境的任何设备级标识
  */
 function getInstallId(): string {
@@ -330,7 +352,7 @@ function getClientVersion(): string {
   }
 }
 
-/** 上报启动事件：平台、插件版本、uTools 客户端版本与匿名安装 ID */
+/** 上报启动事件：平台、插件版本、uTools 客户端版本与安装 ID */
 async function reportAppLaunch(): Promise<void> {
   const attribution = getAttribution();
   send('app.launch', currentUrl(), {

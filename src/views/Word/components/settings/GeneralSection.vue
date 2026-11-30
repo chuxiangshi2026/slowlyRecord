@@ -194,21 +194,14 @@
       <img class="miniprogram-code" src="/static/minicode.png" alt="慢记微信小程序码" />
     </div>
 
-    <!-- 匿名统计开关：默认开启（最小合规集），取消勾选写关闭标记、立即停发；
-         来源归因为额外授权项，单独开关默认关。隐私说明与上报状态同属一条 -->
+    <!-- 使用统计：开关、数据清单与状态都在隐私说明内，此处仅留入口 -->
     <div class="stats-optout">
-      <span class="stats-optout-text">匿名使用统计（默认开启：仅上报功能使用计数、平台版本与错误指纹——类型和哈希，不含错误原文与任何用户内容。程序异常原文始终只保存在本机，可在调试面板查看）
-        <span class="stats-status">当前：{{ statsStatusText }} · <a href="#"
-              @click.prevent="privacyVisible = true">隐私说明</a></span>
+      <span class="stats-optout-text">
+        <a href="#" @click.prevent="privacyVisible = true">隐私与使用统计 · 查看隐私说明</a>
       </span>
-      <el-checkbox class="stats-optout-check" :model-value="statsOptIn" size="small"
-                   aria-label="匿名使用统计"
-                   @update:model-value="onStatsOptInChange"/>
     </div>
     <div class="stats-optout">
-      <span class="stats-optout-text">来源归因（默认关闭；需单独开启。开启后额外记录首次访问来源——推广渠道名与落地页，仅用于评估推广效果，不含个人身份信息）
-        <span class="stats-status">当前：{{ attributionStatusText }}</span>
-      </span>
+      <span class="stats-optout-text">来源归因（默认关闭；需单独开启。开启后额外记录首次访问来源——推广渠道名与落地页，仅用于评估推广效果，不含个人身份信息。当前状态见隐私说明）</span>
       <el-checkbox class="stats-optout-check" :model-value="attributionOn" size="small"
                    aria-label="来源归因"
                    @update:model-value="onAttributionChange"/>
@@ -236,8 +229,7 @@ import {useUiStore} from "@/stores/ui.ts";
 import type {OcrPlatform, TranslationPlatform} from "@/types/words";
 import {isUtools, isWeb} from "@/adapters/platform";
 import {engineRequiresKey, getOcrEngineGroups, getTranslationEngine, getAvailableTranslationEngineGroups, OCR_KEY_PLATFORMS, TRANSLATION_KEY_PLATFORMS} from "@/utils/engine-options";
-import {isStatsExcluded, setStatsExcluded, isAttributionEnabled, setAttributionEnabled, submitFeedback, getStatsStatus} from "@/utils/stats.ts";
-import type {StatsStatus} from "@/utils/stats.ts";
+import {isAttributionEnabled, setAttributionEnabled, submitFeedback} from "@/utils/stats.ts";
 import {ElMessage} from 'element-plus'
 import {isScheduleSupported, applyScheduleSetting, applyScheduleTimes, REMINDER_TIME_OPTIONS, MAX_REMINDER_TIMES} from "@/utils/schedule-reminder.ts";
 import type {ReminderKind} from "@/utils/schedule-reminder.ts";
@@ -289,13 +281,6 @@ const onCloseAfterAddSwitchChange = () => {
   wordsStore.setClosePlugin(wordsStore.pluginStatus)
 }
 
-// 匿名使用统计开关：默认开启（最小合规集）；取消勾选写 sr_stats_optout 关闭标记，立即停发（生产环境无控制台，这是唯一入口）
-const statsOptIn = ref(!isStatsExcluded())
-const onStatsOptInChange = (v: string | number | boolean | undefined) => {
-  const on = !!v
-  setStatsExcluded(!on)
-  statsOptIn.value = on
-}
 
 // 来源归因开关：额外授权项，默认关；勾选后才记录/上报首次来源
 const attributionOn = ref(isAttributionEnabled())
@@ -304,19 +289,7 @@ const onAttributionChange = (v: string | number | boolean | undefined) => {
   setAttributionEnabled(on)
   attributionOn.value = on
 }
-const attributionStatusText = computed(() => (attributionOn.value ? '已开启' : '默认关闭'))
 
-// 统计状态行：直接展示上报/停用原因（生产环境无控制台，排障就靠这行）
-const statsStatusText = computed(() => {
-  void statsOptIn.value // 开关切换时重算（getStatsStatus 直接读 localStorage）
-  return ({
-    enabled: '上报中',
-    excluded: '已关闭',
-    dev: '开发环境已停用',
-    localhost: '本地调试已停用',
-    'no-endpoint': '未配置端点',
-  } as Record<StatsStatus, string>)[getStatsStatus()]
-})
 
 // 问题反馈：经统计采集端点提交（feedback.submit 事件），用户主动动作不受统计开关限制
 const feedbackVisible = ref(false)
@@ -547,23 +520,6 @@ const canConfigureCurrentOcr = computed(() =>
     font-size: 12px;
     line-height: 1.5;
     color: var(--utools-text-secondary);
-  }
-
-  // 统计状态行（当前：上报中/已停用原因 · 隐私说明）
-  .stats-status {
-    display: block;
-    font-size: 12px;
-    color: var(--utools-text-tertiary);
-
-    a {
-      color: var(--utools-text-tertiary);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-
-      &:hover {
-        color: var(--utools-primary);
-      }
-    }
   }
 
   // 对钩固定在行末，不随文字换行收缩

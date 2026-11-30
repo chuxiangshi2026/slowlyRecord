@@ -125,10 +125,28 @@ describe('stats（自建端点）', () => {
       expect(sent()).toBe(n + 1)
     })
 
+    it('关闭统计立即删除本机安装 ID；重新开启按新安装重新生成', async () => {
+      trackPageView('/Word')
+      await flush()
+      const firstId = window.localStorage.getItem('sr_install_id')
+      expect(firstId).toBeTruthy()
+
+      setStatsExcluded(true)
+      expect(window.localStorage.getItem('sr_install_id')).toBeNull()
+
+      setStatsExcluded(false)
+      trackPageView('/Word')
+      await flush()
+      const secondId = window.localStorage.getItem('sr_install_id')
+      expect(secondId).toBeTruthy()
+      expect(secondId).not.toBe(firstId)
+    })
+
     it('applyPersistedStatsPrefs 回填关闭标记（更新清空后恢复用户选择）', () => {
       applyPersistedStatsPrefs({ excluded: true })
       expect(isStatsExcluded()).toBe(true)
       expect(window.localStorage.getItem('sr_stats_optout')).toBe('1')
+      expect(window.localStorage.getItem('sr_install_id')).toBeNull() // 老版本关闭用户残留的 ID 一并清除
       applyPersistedStatsPrefs({ excluded: false })
       expect(isStatsExcluded()).toBe(false)
       applyPersistedStatsPrefs({}) // 从未选择：按新口径默认开启
@@ -257,7 +275,7 @@ describe('stats（自建端点）', () => {
     // 信封用例聚焦上报内容，统一先 opt-in（默认关闭口径下无正向标记一律不发）
     beforeEach(() => setStatsExcluded(false))
 
-    it('启动事件：事件名/平台/版本/匿名安装 ID 在顶层，POST 到固定端点', async () => {
+    it('启动事件：事件名/平台/版本/安装 ID 在顶层，POST 到固定端点', async () => {
       await initStats()
       await flush()
       const launch = sentEvents().find(p => p.name === 'app.launch')

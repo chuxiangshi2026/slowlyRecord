@@ -91,7 +91,7 @@ export type UserSetType = DbDoc<{
     autoSpeak: boolean;
     /** 护眼模式（浅绿背景基底），默认开启 */
     eyeCare?: boolean;
-/** 匿名使用统计已关闭（opt-out 口径：true=关闭；false/缺省=默认开启的最小合规集） */
+/** 使用统计已关闭（opt-out 口径：true=关闭；false/缺省=默认开启的最小合规集） */
     statsExcluded?: boolean;
     /** 遗留字段：旧版默认关闭口径的正向同意标记，新读侧只认 statsExcluded；写侧仍同步写以兼容旧版本 */
     statsOptedIn?: boolean;
