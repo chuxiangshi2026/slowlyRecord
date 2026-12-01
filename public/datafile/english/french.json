@@ -3,9 +3,9 @@
     "category": "french",
     "name": "法文名篇",
     "description": "法国经典散文、诗歌与文学开篇节选",
-    "count": 4,
+    "count": 3,
     "version": "1.0",
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-12-02"
   },
   "items": [
     {
@@ -37,21 +37,6 @@
       "year": 1580,
       "language": "fr",
       "location": "波尔多"
-    },
-    {
-      "id": "fr_004",
-      "title": "Le Mythe de Sisyphe ・ 冒頭",
-      "author": "Albert Camus",
-      "content": "Les dieux avaient condamné Sisyphe à rouler sans cesse un rocher jusqu'au sommet d'une montagne, d'où la pierre retombait par son propre poids. Ils avaient pensé avec quelque raison qu'il n'est pas de plus terrible punition que le travail inutile et sans espoir.\n\nIl est difficile de dire quelles pensées vivaient sur le chemin de Sisyphe, mais on peut imaginer que cet amoureux de la terre a mesuré, en marchant, la durée de son supplice : alors, l'effort et la douleur trouvaient enfin leur réponse. Il faut imaginer Sisyphe heureux.",
-      "tags": [
-        "essai",
-        "absurde",
-        "philosophie"
-      ],
-      "source": "Le Mythe de Sisyphe, 1942",
-      "year": 1942,
-      "language": "fr",
-      "location": "巴黎"
     },
     {
       "id": "fr_005",
