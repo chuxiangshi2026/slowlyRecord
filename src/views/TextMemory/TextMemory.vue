@@ -338,6 +338,8 @@
 import { ref, computed, onMounted, onBeforeUnmount, watch, nextTick } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useTextMemoryStore } from '@/stores/textMemory';
+import { useWordsStore } from '@/stores/words';
+import { resolveFocusBgImage } from '@/utils/focus-bg-store';
 import type { TextArticle } from '@/types/text-memory';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import {
@@ -659,6 +661,14 @@ const onDocClick = (e: MouseEvent) => {
 };
 
 // 打开文本专注滚动浮窗（uTools / Electron）
+// 背景图本体只在本地缓存（user-set 里是引用标记）：文本专注子窗口启动时若拿不到
+// preload 缓存接口，由父窗口把解析后的图片推给子窗口（与 Word.vue 样式推送同机制）
+function focusBackgroundPushJs(): string {
+  const fm = useWordsStore().focusMode || {} as any;
+  const dataUrl = resolveFocusBgImage(fm.backgroundImage);
+  return `if (typeof applyFocusStyleSettings === 'function') { applyFocusStyleSettings(${JSON.stringify({ backgroundImage: dataUrl })}); }`;
+}
+
 async function openTextFocusMode(article: TextArticle) {
   const isElectronAvailable = isElectronEnv && (window as any).electronAPI?.createBrowserWindow;
   const isUtoolAvailable = isUtoolsEnv && (window as any).utools?.createBrowserWindow;
@@ -695,6 +705,8 @@ async function openTextFocusMode(article: TextArticle) {
         const docs = collectTextFocusDocsForChild();
         await api.focusWindowExecuteJS(winId, `window.electronAPI && window.electronAPI.initFocusData(${JSON.stringify({ docs })})`);
         await api.focusWindowExecuteJS(winId, 'window.__reloadFocusData && window.__reloadFocusData()');
+        // 背景图引用标记在父窗口解析成图片本体再推送（子窗口 localStorage 同源可自行解析，双通道兜底）
+        await api.focusWindowExecuteJS(winId, focusBackgroundPushJs());
         api.focusWindowInvoke(winId, 'show', []);
       } catch (e) {
         console.warn('[openTextFocusMode] 子窗口初始化推送失败', e);
@@ -709,6 +721,12 @@ async function openTextFocusMode(article: TextArticle) {
       () => {
         // 窗口就绪回调
         if (win && typeof win.show === 'function') win.show();
+        // 子窗口脚本就绪后推送背景图（引用标记在父窗口解析成图片本体）
+        setTimeout(() => {
+          try {
+            win?.webContents?.executeJavaScript?.(focusBackgroundPushJs())?.catch?.(() => {});
+          } catch (e) { /* 推送失败不阻塞开窗 */ }
+        }, 500);
       }
     );
     // 立即注入窗口引用，使控制器能处理置顶/锁定等动作（storage 事件来时已就绪）
