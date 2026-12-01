@@ -136,11 +136,14 @@ Used in: datafile/english/*.json (speeches, poems, essays, bilingual,
 Speeches, poems, essays and the japanese/french/russian selections are
 public-domain originals (e.g. Lincoln, Shakespeare, Shelley, Bacon,
 清少納言、松尾芭蕉、プルースト、モーテーニュ、ボードレール、プーシキン).
-The bilingual category ships English originals only; no translated text is
-bundled without a named translator. Works that are still under copyright in
-China (or whose Chinese translation has no named translator) are excluded
-from every build, not only the store build; the removed entries are kept in
-archive/restricted-content/english/ for traceability.
+Every entry is verified against both the life-plus-70-years rule of the
+work's source country and the US 95-years-from-publication rule; the French
+selection contains only Proust (1913), Montaigne (1580) and Baudelaire
+(1857). The bilingual category ships English originals only; no translated
+text is bundled without a named translator. Works that fail either
+copyright check (or whose Chinese translation has no named translator) are
+excluded from every build, not only the store build; the removed entries
+are kept in archive/restricted-content/english/ for traceability.
 
 movie-scripts.json (short quotations from films) is not included in any
 build; the file has been moved to archive/restricted-content/ because the

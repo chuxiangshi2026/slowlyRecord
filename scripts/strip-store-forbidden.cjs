@@ -193,9 +193,24 @@ function curateEnglishCorpus() {
     const movieFile = path.join(engDir, 'movie-scripts.json')
     if (fs.existsSync(movieFile)) fs.unlinkSync(movieFile)
 
+    // 法文：小王子（fr_002，1943）与加缪《西西弗神话》（fr_004，1942，法国 2031/美国 2037 到期）
+    // 仍在保护期，源数据已删除并归档 archive/restricted-content/english/，此处兜底校验终态防复发；
+    // 仅保留公有领域篇目（普鲁斯特 1913、蒙田 1580、波德莱尔 1857）
+    const frenchFile = path.join(engDir, 'french.json')
+    const fr = JSON.parse(fs.readFileSync(frenchFile, 'utf8'))
+    const FR_REMOVE = new Set(['fr_002', 'fr_004'])
+    const frBefore = fr.items.length
+    fr.items = fr.items.filter(it => !FR_REMOVE.has(it.id))
+    if (fr.items.some(it => FR_REMOVE.has(it.id))) {
+        console.error('[strip] french.json 仍含保护期篇目，疑似数据源已变更'); process.exit(1)
+    }
+    fr.metadata.count = fr.items.length
+    fs.writeFileSync(frenchFile, JSON.stringify(fr, null, 2) + '\n')
+
     console.log(
         `[strip] 英文语料已收窄：演讲 ${spBefore}→${sp.items.length}、` +
-        `散文 ${esBefore}→${es.items.length}、诗歌 ${poBefore}→${po.items.length}，电影台词已删除`
+        `散文 ${esBefore}→${es.items.length}、诗歌 ${poBefore}→${po.items.length}、` +
+        `法文 ${frBefore}→${fr.items.length}，电影台词已删除`
     )
 }
 
@@ -313,13 +328,19 @@ function rewriteNotice() {
         'Used in: datafile/english/*.json (speeches, poems, essays, bilingual,',
         '         japanese, french, russian)',
         '',
-        'Only public-domain English originals are included (e.g. Lincoln,',
-        'Shakespeare, Shelley, Bacon, Elizabeth I, F. D. Roosevelt). Works',
-        'still under copyright — modern speeches, essays and poems, and the',
-        'film-quote category — are not included in this build. The bilingual',
+        'Only public-domain originals are included. Every entry is verified',
+        'against both the life-plus-70-years rule of the source country and',
+        'the US 95-years-from-publication rule (speeches/essays/poems:',
+        'e.g. Lincoln, Shakespeare, Shelley, Bacon, Elizabeth I,',
+        'F. D. Roosevelt; japanese: Sei Shonagon, Matsuo Basho, Natsume',
+        'Soseki, Miyazawa Kenji, Yosano Akiko; french: Proust 1913,',
+        'Montaigne 1580, Baudelaire 1857; russian: Pushkin, Tolstoy,',
+        'Dostoevsky, Tyutchev, Yesenin). Works still under copyright —',
+        'modern speeches, essays and poems, and the film-quote category —',
+        'are not included in any build; removed entries are archived in the',
+        'repository under archive/restricted-content/english/. The bilingual',
         'category ships public-domain English originals only; no translated',
-        'text is bundled without a named translator. The Japanese, French and',
-        'Russian selections follow the same public-domain rule.',
+        'text is bundled without a named translator.',
         '',
         '',
     ]
@@ -363,6 +384,9 @@ const FORBIDDEN = [
     '初中地理',
     '高中物理',
     '刷题',
+    // 仍在版权保护期的外语篇目（1.3.13 商店审核退回条目，防复发）
+    'Sisyphe',
+    'Camus',
     '权威词库',
     '背单词',
     'Anki 式',
