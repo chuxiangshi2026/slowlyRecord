@@ -4,6 +4,7 @@ import {log} from "@/utils/logger"
 import type { UserSetType } from "@/types/user-set";
 import {getDbAdapter} from "@/adapters/db"
 import {decryptSecret, encryptSecret, hasSecretCrypto, isEncryptedSecret} from "@/utils/secret-crypto"
+import {normalizeFocusBgInDoc} from "@/utils/focus-bg-store"
 import cloneDeep from 'lodash.clonedeep';
 
 type SecretEntry = { appkey?: string; key?: string };
@@ -70,16 +71,20 @@ function hasPlaintextSecrets(doc: UserSetType): boolean {
 }
 
 /**
- * 桌面端读取时的旧数据迁移：user-set 文档若仍含明文密钥（旧版本写入或旧同步回流），
- * 异步把文档改写为加密版本。
+ * 桌面端读取时的旧数据迁移：user-set 文档若仍含明文密钥（旧版本写入或旧同步回流）
+ * 或专注模式背景图 dataURL（应落本地缓存，见 focus-bg-store.ts），
+ * 异步把文档改写为加密/引用版本。
  */
-function migrateLegacySecretsAsync(doc: UserSetType): void {
-    if (!hasPlaintextSecrets(doc)) return;
+function migrateLegacyDocAsync(doc: UserSetType): void {
+    const needsSecrets = hasPlaintextSecrets(doc);
+    const probe = cloneDeep(doc);
+    const focusBgMigrated = normalizeFocusBgInDoc(probe);
+    if (!needsSecrets && !focusBgMigrated) return;
     const db = getDbAdapter();
     void (async () => {
-        const cleaned = await encryptSyncedSecrets(cloneDeep(doc));
+        const cleaned = await encryptSyncedSecrets(probe);
         const r = await db.promises.put(cleaned);
-        if (r?.ok) log.i('[user-set] 已将同步库中的明文密钥改写为密文');
+        if (r?.ok) log.i('[user-set] 已迁移旧版文档（明文密钥改写为密文/专注背景图迁出同步库）');
     })().catch(() => { /* 下次读取时重试 */ });
 }
 /**
@@ -100,11 +105,11 @@ function getSetDb(silent = false): UserSetType | null {
     const fixed = allDocs.find(d => d && d._id === DB_KEY_USER_SET) as UserSetType | undefined;
     if (allDocs.length === 1) {
         const single = (fixed || allDocs[0]) as UserSetType;
-        migrateLegacySecretsAsync(single);
+        migrateLegacyDocAsync(single);
         return single;
     }
     if (fixed) {
-        migrateLegacySecretsAsync(fixed);
+        migrateLegacyDocAsync(fixed);
         return fixed;
     }
     // 无固定 _id（历史多 uuid 文档）：合并出一份并集
@@ -132,12 +137,14 @@ function getSetDb(silent = false): UserSetType | null {
         }
         void (async () => {
             const encrypted = await encryptSyncedSecrets(cloneDeep(merged));
+            normalizeFocusBgInDoc(encrypted);
             await db.promises.put(encrypted);
         })().catch((e) => console.error('[user-set] 收敛写回失败:', e));
     } catch (e) {
         console.error('[user-set] 收敛多文档失败:', e);
     }
     // 收敛写回已按商店版规则加密密钥（encryptSyncedSecrets），无需再单独处理
+    migrateLegacyDocAsync(merged);
     return merged;
 }
 
@@ -165,6 +172,8 @@ async function runSetDbUpdateWithRetry(mutator: (doc: UserSetType) => void, maxA
             const next = cloneDeep(latest);
             mutator(next);
             next._id = DB_KEY_USER_SET;
+            // 专注背景图 dataURL 落本地缓存、只留引用标记，不进随账号同步的文档
+            normalizeFocusBgInDoc(next);
             const result = await db.promises.put(await encryptSyncedSecrets(next));
             if (judgePutResult(next, result)) return true;
             if (!String(result?.message || '').includes('conflict')) {
@@ -208,7 +217,9 @@ function upsertSetDbFields(fields: Record<string, any>): Promise<boolean> {
         const db = getDbAdapter();
         const existing = getSetDb(true);
         if (!existing) {
-            return db.promises.put({ _id: DB_KEY_USER_SET, ...fields } as UserSetType)
+            const doc = { _id: DB_KEY_USER_SET, ...fields } as UserSetType;
+            normalizeFocusBgInDoc(doc);
+            return db.promises.put(doc)
                 .then((r) => !!r?.ok)
                 .catch(() => false);
         }
@@ -235,7 +246,8 @@ async function addAndUpdateSetDb(userSet: UserSetType | null):Promise<DbReturn> 
     // 转成字符串保存数据库,替换JSON.parse(JSON.stringify(word));
     // 商店版：密钥加密后再写入同步库（AES-GCM，见 secret-crypto.ts）
     const cleanedWord = await encryptSyncedSecrets(cloneDeep(userSet))
-    // console.log('查看去重后的序列化数据',word)
+    // 专注背景图 dataURL 落本地缓存、只留引用标记，不进随账号同步的文档
+    normalizeFocusBgInDoc(cleanedWord)
     const db = getDbAdapter();
     let result = await db.promises.put(cleanedWord);
 

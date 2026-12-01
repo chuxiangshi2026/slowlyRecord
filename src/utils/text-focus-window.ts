@@ -19,6 +19,7 @@
  * 复用 @/utils/focus-lock 的鼠标穿透判断。
  */
 import { shouldIgnoreMouseInLockedFocusWindow, focusWindowClosed } from '@/utils/focus-lock';
+import { normalizeFocusBgPayload } from '@/utils/focus-bg-store';
 import { isUtools } from '@/adapters/platform';
 import { getSetDb, updateSetDbWithRetry } from '@/utils/user-set-db-util';
 import { getDbAdapter } from '@/adapters/db';
@@ -305,6 +306,8 @@ function focusLockWindow() {
  */
 function handleSettingsChanged(payload: any) {
   if (!payload || typeof payload !== 'object') return;
+  // 背景图 dataURL 落本地缓存、只留引用标记（不进随账号同步的 user-set）
+  payload = normalizeFocusBgPayload(payload);
   void updateSetDbWithRetry((doc) => {
     doc.focusMode = { ...(doc.focusMode || {}), ...payload };
   }).then((ok) => {

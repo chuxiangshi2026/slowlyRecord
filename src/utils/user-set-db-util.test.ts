@@ -72,6 +72,26 @@ describe('user-set-db-util', () => {
 
       expect(result).toEqual(mockUserSet)
     })
+
+    it('读取到残留的专注背景图 dataURL 时异步迁移为引用标记', async () => {
+      const mockUserSet = {
+        _id: DB_KEY_USER_SET,
+        _rev: 'r1',
+        focusMode: { backgroundImage: 'data:image/webp;base64,AAAA', fontSize: 20 },
+      }
+      mockAllDocs.mockReturnValue([mockUserSet])
+      mockPromisesPut.mockResolvedValue({ ok: true, rev: 'r2' })
+
+      const result = getSetDb()
+      // 同步返回仍是原文档（当前会话不受影响）
+      expect(result!.focusMode!.backgroundImage).toBe('data:image/webp;base64,AAAA')
+
+      await new Promise((r) => setTimeout(r, 0))
+      expect(mockPromisesPut).toHaveBeenCalled()
+      const migrated = mockPromisesPut.mock.calls.at(-1)![0]
+      expect(migrated.focusMode.backgroundImage).toBe('cache:focus-bg-image')
+      expect(migrated.focusMode.fontSize).toBe(20)
+    })
   })
 
   describe('addAndUpdateSetDb', () => {
@@ -97,6 +117,23 @@ describe('user-set-db-util', () => {
       expect(result.ok).toBe(false)
       expect(result.error).toBe(true)
       expect(mockPromisesPut).not.toHaveBeenCalled()
+    })
+
+    it('写入时把 focusMode 里的背景图 dataURL 迁出为引用标记（原文档对象不被改动）', async () => {
+      const userSet: any = {
+        _id: DB_KEY_USER_SET,
+        focusMode: { backgroundImage: 'data:image/png;base64,BBBB', fontSize: 18 },
+      }
+      mockPromisesPut.mockResolvedValue({ ok: true, rev: 'new-rev' })
+
+      const result = await addAndUpdateSetDb(userSet)
+
+      expect(result.ok).toBe(true)
+      const persisted = mockPromisesPut.mock.calls.at(-1)![0]
+      expect(persisted.focusMode.backgroundImage).toBe('cache:focus-bg-image')
+      expect(persisted.focusMode.fontSize).toBe(18)
+      // 内存中的调用方对象保持原样（由 store 侧自行归一化）
+      expect(userSet.focusMode.backgroundImage).toBe('data:image/png;base64,BBBB')
     })
 
     it('保存失败时返回错误信息', async () => {

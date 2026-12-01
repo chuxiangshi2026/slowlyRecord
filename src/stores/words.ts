@@ -23,6 +23,7 @@ import {setActiveLanguage, getActiveLanguage} from "@/utils/language";
 // 导入翻译服务 abandon
 import {translateWithPlatform as externalTranslateWithPlatform, translateBatchWithPlatform as externalTranslateBatchWithPlatform} from "@/utils/translation-api";
 import {addAndUpdateSetDb, getSetDb} from "@/utils/user-set-db-util.ts";
+import {normalizeFocusBgPayload} from "@/utils/focus-bg-store";
 import {getAppBgImage} from "@/utils/app-bg-db.ts";
 import type {UserSetType, FocusModeSettings} from "@/types/user-set";
 import {isUtools} from "@/adapters/platform";
@@ -142,6 +143,8 @@ export const useWordsStore =
             function restoreDefaultsAfterHydrate() {
                 normalizeUserApiKeys();
                 focusMode.value = {...defaultFocusMode, ...focusMode.value};
+                // 旧版本持久化的背景图 dataURL 迁到本地缓存，store 里只留引用标记
+                focusMode.value = normalizeFocusBgPayload(focusMode.value);
                 // 旧的 review/signin 两套提醒意向先收敛成 daily，再合并默认值补齐缺失字段
                 const rawReminder = scheduleReminder.value as any;
                 if (typeof rawReminder?.daily !== 'boolean') {
@@ -345,8 +348,10 @@ export const useWordsStore =
              * 设置专注模式
              */
             function setFocusMode(settings: Partial<FocusModeSettings>) {
-                log.i('更新专注模式设置', settings);
-                focusMode.value = { ...focusMode.value, ...settings };
+                // 背景图 dataURL 落本地缓存、设置里只留引用标记（不进随账号同步的 user-set）
+                const next = normalizeFocusBgPayload({ ...focusMode.value, ...settings });
+                log.i('更新专注模式设置', next);
+                focusMode.value = next;
 
                 // 同步到 localStorage，供专注窗口（同源）实时监听应用
                 try {

@@ -702,9 +702,10 @@ async function openTextFocusMode(article: TextArticle) {
       return;
     }
     // uTools 分支：createBrowserWindow 返回 BrowserWindow 实例（回调本身不传 win 参数）
+    // webPreferences.preload 注入插件 preload（window.services）：专注背景图经缓存文件读写，不进同步库
     const win = (window as any).utools.createBrowserWindow(
       url,
-      windowOpts,
+      { ...windowOpts, webPreferences: { preload: 'preload/services.js' } },
       () => {
         // 窗口就绪回调
         if (win && typeof win.show === 'function') win.show();

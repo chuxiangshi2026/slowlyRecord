@@ -523,6 +523,7 @@ import {getDbAdapter, getDbStorage} from '@/adapters/db';
 import {isUtools, isElectron, isWeb} from '@/adapters/platform';
 import {createElectronWindowProxy, getCursorPointCandidates, applyChildWindowAlwaysOnTop, persistChildDbPut, hideMainWindow, showMainWindow, withMainWindowRestore} from '@/adapters/window';
 import {mergeFocusModeSettings, shouldIgnoreMouseInLockedFocusWindow, canOpenFocusWindow, focusWindowOpened, focusWindowClosed, getOpenFocusWindowCount, resyncFocusWindowCount, getWordFocusWindow, setWordFocusWindow} from '@/utils/focus-lock';
+import {normalizeFocusBgPayload, resolveFocusBgImage} from '@/utils/focus-bg-store';
 import {
   WORDBANK_LIST,
   type WordBankType,
@@ -1245,6 +1246,8 @@ const handleRecreateWindow = (state: any) => {
         // 挂件不进任务栏、透明窗不带系统阴影
         skipTaskbar: true,
         hasShadow: false,
+        // 子窗口注入插件 preload（window.services）：专注背景图经缓存文件读写，不进同步库
+        webPreferences: { preload: 'preload/services.js' },
       }, () => {
         console.log('[handleRecreateWindow] 新专注窗口已创建，置顶状态:', newAlwaysOnTop);
         applyFocusWindowAlwaysOnTop(focusWindow, newAlwaysOnTop, 'handleRecreateWindow');
@@ -1408,7 +1411,8 @@ function pushFocusStyleToChild() {
     fontColor: fm.fontColor || '',
     fontSize: fm.fontSize,
     explainFontSize: fm.explainFontSize,
-    backgroundImage: fm.backgroundImage || '',
+    // 引用标记在父窗口解析成图片本体再推送（子窗口经 preload 缓存/localStorage 也能自行解析，双通道兜底）
+    backgroundImage: resolveFocusBgImage(fm.backgroundImage),
     backgroundImageOpacity: fm.backgroundImageOpacity,
     backgroundImageBlur: fm.backgroundImageBlur ?? 0,
   });
@@ -2129,13 +2133,15 @@ const handleChildMessage = (message: any) => {
     console.log('[handleChildMessage] 处理 settingsChanged，payload:', payload);
     // 子窗口请求更新 user-set.focusMode 设置，由父窗口统一写入避免 _rev 冲突
     if (payload && typeof payload === 'object') {
+      // 背景图 dataURL 落本地缓存、只留引用标记（不进随账号同步的 user-set）
+      const normalized = normalizeFocusBgPayload(payload);
       updateFocusModeDoc((focusMode) => {
-        Object.entries(payload).forEach(([k, v]) => {
+        Object.entries(normalized).forEach(([k, v]) => {
           (focusMode as any)[k] = v;
         });
       });
       if (wordsStore.focusMode) {
-        Object.entries(payload).forEach(([k, v]) => {
+        Object.entries(normalized).forEach(([k, v]) => {
           (wordsStore.focusMode as any)[k] = v;
         });
       }
@@ -2343,6 +2349,8 @@ const openFocusMode = async (mode = '') => {
         // 挂件不进任务栏、透明窗不带系统阴影
         skipTaskbar: true,
         hasShadow: false,
+        // 子窗口注入插件 preload（window.services）：专注背景图经缓存文件读写，不进同步库
+        webPreferences: { preload: 'preload/services.js' },
       }, () => {
         console.log('[openFocusMode] 窗口创建回调执行，focusWindow:', focusWindow, '主题:', themeParam);
         applyFocusWindowAlwaysOnTop(focusWindow, initAlwaysOnTop, 'openFocusMode');
