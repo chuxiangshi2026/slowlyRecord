@@ -196,9 +196,12 @@
 
     <!-- 使用统计：开关、数据清单与状态都在隐私说明内，此处仅留入口 -->
     <div class="stats-optout">
-      <span class="stats-optout-text">
+      <div class="stats-optout-text">
         <a href="#" @click.prevent="privacyVisible = true">隐私与使用统计 · 查看隐私说明</a>
-      </span>
+        <div class="privacy-external-note">
+          地图底图使用内置共享服务密钥（额度用尽或加载失败时退回示意图）；非英语 OCR 首次使用会从 cdn.jsdelivr.net 下载语言包。详情见隐私说明。
+        </div>
+      </div>
     </div>
 
     <PrivacyDialog v-model="privacyVisible"/>
@@ -512,6 +515,12 @@ const canConfigureCurrentOcr = computed(() =>
   .stats-optout-check {
     flex-shrink: 0;
     margin-right: 0;
+  }
+
+  // 外部请求说明：比入口文案更淡一级，不抢注意力
+  .privacy-external-note {
+    margin-top: 4px;
+    color: var(--utools-text-tertiary);
   }
 }
 

@@ -121,18 +121,21 @@ function curateStoreDatafiles() {
     fs.writeFileSync(biFile, JSON.stringify(bi, null, 2) + '\n')
     console.log(`[strip] bilingual.json 已校验：无保护期条目、无无署名译文（本轮处理 ${translations} 段）`)
 
-    // 法文名篇：fr_002 小王子与 bilingual 被点名的是同一部作品（法国战殁作家延长保护），整节删除
+    // 法文名篇：fr_002 小王子（法国战殁作家延长保护）与 fr_004 加缪《西西弗神话》
+    // （1942，法国 2031 / 美国 2037 到期）仍在保护期，整条删除；源数据已删除并归档
+    // archive/restricted-content/english/，此处按 ID 兜底校验终态防复发
     const frFile = path.join(engDir, 'french.json')
     const fr = JSON.parse(fs.readFileSync(frFile, 'utf8'))
     const frBefore = fr.items.length
-    fr.items = fr.items.filter(it => it.id !== 'fr_002')
-    if (fr.items.some(it => it.id === 'fr_002')) {
-        console.error('[strip] french.json 仍含 fr_002，疑似数据源已变更'); process.exit(1)
+    const FR_REMOVE = new Set(['fr_002', 'fr_004'])
+    fr.items = fr.items.filter(it => !FR_REMOVE.has(it.id))
+    if (fr.items.some(it => FR_REMOVE.has(it.id))) {
+        console.error('[strip] french.json 仍含保护期篇目，疑似数据源已变更'); process.exit(1)
     }
     fr.metadata.count = fr.items.length
-    fr.metadata.lastUpdated = '2026-11-18'
+    fr.metadata.lastUpdated = '2026-12-02'
     fs.writeFileSync(frFile, JSON.stringify(fr, null, 2) + '\n')
-    console.log('[strip] french.json 已移除 fr_002（小王子，仍在保护期）')
+    console.log(`[strip] french.json 已移除保护期篇目 ${frBefore}→${fr.items.length}（fr_002 小王子 / fr_004 西西弗神话）`)
 }
 
 /**
@@ -193,24 +196,9 @@ function curateEnglishCorpus() {
     const movieFile = path.join(engDir, 'movie-scripts.json')
     if (fs.existsSync(movieFile)) fs.unlinkSync(movieFile)
 
-    // 法文：小王子（fr_002，1943）与加缪《西西弗神话》（fr_004，1942，法国 2031/美国 2037 到期）
-    // 仍在保护期，源数据已删除并归档 archive/restricted-content/english/，此处兜底校验终态防复发；
-    // 仅保留公有领域篇目（普鲁斯特 1913、蒙田 1580、波德莱尔 1857）
-    const frenchFile = path.join(engDir, 'french.json')
-    const fr = JSON.parse(fs.readFileSync(frenchFile, 'utf8'))
-    const FR_REMOVE = new Set(['fr_002', 'fr_004'])
-    const frBefore = fr.items.length
-    fr.items = fr.items.filter(it => !FR_REMOVE.has(it.id))
-    if (fr.items.some(it => FR_REMOVE.has(it.id))) {
-        console.error('[strip] french.json 仍含保护期篇目，疑似数据源已变更'); process.exit(1)
-    }
-    fr.metadata.count = fr.items.length
-    fs.writeFileSync(frenchFile, JSON.stringify(fr, null, 2) + '\n')
-
     console.log(
         `[strip] 英文语料已收窄：演讲 ${spBefore}→${sp.items.length}、` +
-        `散文 ${esBefore}→${es.items.length}、诗歌 ${poBefore}→${po.items.length}、` +
-        `法文 ${frBefore}→${fr.items.length}，电影台词已删除`
+        `散文 ${esBefore}→${es.items.length}、诗歌 ${poBefore}→${po.items.length}，电影台词已删除`
     )
 }
 
