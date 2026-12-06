@@ -2814,7 +2814,7 @@
     document.getElementById('btn-auto-pause').addEventListener('click', function() {
       if (autoPaused) { resumeAutoPlay(); } else { pauseAutoPlay(); }
     });
-    document.getElementById('btn-remember').addEventListener('click', markRemembered);
+    document.getElementById('btn-remember').addEventListener('click', () => markRemembered());
     document.getElementById('btn-forgot').addEventListener('click', markForgot);
     document.getElementById('btn-close').addEventListener('click', () => window.close());
 
