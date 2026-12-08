@@ -92,6 +92,22 @@
               <span class="focus-style-value">{{ focusBackgroundBlur > 0 ? focusBackgroundBlur + 'px' : '关' }}</span>
             </div>
           </div>
+          <div class="focus-style-row">
+            <span class="focus-style-label">白噪音</span>
+            <div class="focus-style-control">
+              <el-switch v-model="whiteNoiseEnabled" size="small"/>
+              <el-slider
+                  v-model="whiteNoiseVolumePercent"
+                  :min="0"
+                  :max="100"
+                  :step="5"
+                  :show-tooltip="false"
+                  style="flex: 1;"
+                  :disabled="!whiteNoiseEnabled"
+              />
+              <span class="focus-style-value">{{ whiteNoiseEnabled ? whiteNoiseVolumePercent + '%' : '关' }}</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -166,6 +182,20 @@ const focusBackgroundBlur = computed({
 const onFocusBackgroundBlurChange = (val: number) => {
   wordsStore.setFocusMode({ backgroundImageBlur: clampNumber(val, 0, 40, 0) })
 }
+
+const whiteNoiseEnabled = computed({
+  get: () => wordsStore.focusMode.whiteNoise === true,
+  set: (val: boolean) => {
+    wordsStore.setFocusMode({ whiteNoise: Boolean(val) })
+  }
+})
+
+const whiteNoiseVolumePercent = computed({
+  get: () => Math.round(clampNumber(wordsStore.focusMode.whiteNoiseVolume ?? 0.3, 0, 1, 0.3) * 100),
+  set: (val: number) => {
+    wordsStore.setFocusMode({ whiteNoiseVolume: clampNumber(val / 100, 0, 1, 0.3) })
+  }
+})
 
 const triggerFocusBackgroundImport = () => {
   focusBgInput.value?.click()

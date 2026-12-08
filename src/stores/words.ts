@@ -43,6 +43,8 @@ const defaultFocusMode: FocusModeSettings = {
     backgroundImage: '',
     backgroundImageOpacity: 0.35,
     backgroundImageBlur: 0,
+    whiteNoise: false,
+    whiteNoiseVolume: 0.3,
 };
 
 export const useWordsStore =

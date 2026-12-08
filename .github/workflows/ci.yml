@@ -101,3 +101,7 @@ jobs:
           node scripts/e2e/blackbox.cjs --dist dist
           node scripts/e2e/blackbox.cjs --dist dist-web
           node scripts/e2e/blackbox.cjs --dist dist-electron
+
+      # 专注窗 focus.html 行为：锁定隐藏 / 白噪音 / 会话续接
+      - name: Focus window E2E
+        run: node scripts/e2e/focus-window.cjs --dist dist

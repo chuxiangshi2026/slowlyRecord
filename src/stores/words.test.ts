@@ -152,7 +152,9 @@ describe('useWordsStore', () => {
         explainFontSize: 11,
         backgroundImage: '',
         backgroundImageOpacity: 0.35,
-        backgroundImageBlur: 0
+        backgroundImageBlur: 0,
+        whiteNoise: false,
+        whiteNoiseVolume: 0.3
       })
       expect(store.lastVisitedPage).toBe('')
       expect(store.hiddenExplain).toBe('')
@@ -827,6 +829,22 @@ describe('useWordsStore', () => {
       expect(store.focusMode.alwaysOnTop).toBe(false)
       expect(store.focusMode.edgeStickEnabled).toBe(false)
       expect(store.focusMode.opacity).toBe(1.0) // 保留默认
+    })
+
+    it('白噪音开关与音量写入设置并同步到专注窗共用的 localStorage', () => {
+      const store = useWordsStore()
+      const setItem = vi.mocked(localStorage.setItem)
+      setItem.mockClear()
+
+      store.setFocusMode({ whiteNoise: true, whiteNoiseVolume: 0.6 })
+
+      expect(store.focusMode.whiteNoise).toBe(true)
+      expect(store.focusMode.whiteNoiseVolume).toBe(0.6)
+      const styleCall = setItem.mock.calls.find(([key]) => key === 'slowly-record-focus-style')
+      expect(styleCall).toBeTruthy()
+      const persisted = JSON.parse(String(styleCall![1]))
+      expect(persisted.whiteNoise).toBe(true)
+      expect(persisted.whiteNoiseVolume).toBe(0.6)
     })
   })
 

@@ -952,6 +952,21 @@
       color: var(--primary-color);
     }
 
+    /* 锁定后除解锁外全部隐藏：顶部关闭/置顶/贴边/模式/样式与底部操作排都收起，
+       只保留解锁按钮；解锁即移除 .locked，所有控件自动恢复 */
+    .focus-container.locked .btn-close,
+    .focus-container.locked .btn-top,
+    .focus-container.locked .btn-edge,
+    .focus-container.locked .btn-list,
+    .focus-container.locked .btn-spell,
+    .focus-container.locked .btn-style,
+    .focus-container.locked .style-panel,
+    .focus-container.locked .opacity-bar,
+    .focus-container.locked .actions,
+    .focus-container.text-mode.locked .text-controls {
+      display: none;
+    }
+
     .focus-container.edge-hidden .style-panel {
       display: none;
     }
@@ -1269,6 +1284,9 @@
     let currentIndex = 0;
     let showExplains = false;
     const FOCUS_MODE_ACTION_STORAGE_KEY = 'slowly-record-focus-mode-action';
+    // 会话进度快照：退出后重开从上次的词继续（7 天有效，按词库 + 词 id 校验，不依赖词序）
+    const FOCUS_SESSION_KEY = 'slowly-record-focus-session';
+    const FOCUS_SESSION_TTL = 7 * 24 * 3600 * 1000;
     const FOCUS_BG_MAX_SIZE = 2 * 1024 * 1024;
     const DEFAULT_FOCUS_STYLE = {
       fontColor: '',
@@ -1278,6 +1296,8 @@
       backgroundImage: '',
       backgroundImageOpacity: 0.35,
       backgroundImageBlur: 0,
+      whiteNoise: false,
+      whiteNoiseVolume: 0.3,
     };
     let currentStyleSettings = { ...DEFAULT_FOCUS_STYLE };
 
@@ -1518,6 +1538,7 @@
         }
 
         hideEmptyState();
+        restoreFocusSession();
         updateDisplay();
       } catch (e) {
         console.error('加载失败:', e);
@@ -1670,10 +1691,91 @@
         if (displayKey !== lastAutoSpeakKey) cancelAutoNext();
       }
       updateAutoPauseBtn();
+      saveFocusSession();
+    }
+
+    // 记录当前词，供下次打开专注窗时续接
+    function saveFocusSession() {
+      try {
+        var word = words[currentIndex];
+        if (!word || !word._id) return;
+        localStorage.setItem(FOCUS_SESSION_KEY, JSON.stringify({
+          bankId: currentBankId || '',
+          wordId: word._id,
+          savedAt: Date.now(),
+        }));
+      } catch (e) {}
+    }
+
+    // 恢复上次进度：URL 指定了非首个词时尊重调用方；否则按词库 + 词 id 找回
+    function restoreFocusSession() {
+      if (currentIndex > 0) return;
+      try {
+        var raw = localStorage.getItem(FOCUS_SESSION_KEY);
+        if (!raw) return;
+        var snap = JSON.parse(raw);
+        if (!snap || typeof snap !== 'object') return;
+        if (typeof snap.savedAt !== 'number' || Date.now() - snap.savedAt > FOCUS_SESSION_TTL) return;
+        if ((snap.bankId || '') !== (currentBankId || '')) return;
+        if (!snap.wordId) return;
+        var idx = words.findIndex(function(w) { return w && w._id === snap.wordId; });
+        if (idx > 0) currentIndex = idx;
+      } catch (e) {}
     }
 
     // 音频播放器单例（避免每次播放新建 Audio 对象，便于窗口关闭时清理）
     let audioPlayer = null;
+
+    // 白噪音（Web Audio 程序生成，不依赖音频文件）
+    let whiteNoiseCtx = null;
+    let whiteNoiseSource = null;
+    let whiteNoiseGain = null;
+
+    function ensureWhiteNoise() {
+      if (!whiteNoiseCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        whiteNoiseCtx = new Ctx();
+        const length = whiteNoiseCtx.sampleRate * 2;
+        const buffer = whiteNoiseCtx.createBuffer(1, length, whiteNoiseCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+        whiteNoiseSource = whiteNoiseCtx.createBufferSource();
+        whiteNoiseSource.buffer = buffer;
+        whiteNoiseSource.loop = true;
+        whiteNoiseGain = whiteNoiseCtx.createGain();
+        whiteNoiseGain.gain.value = 0;
+        whiteNoiseSource.connect(whiteNoiseGain);
+        whiteNoiseGain.connect(whiteNoiseCtx.destination);
+        whiteNoiseSource.start();
+      }
+      // 自动播放策略：首次创建时可能处于 suspended，用户首次点击后恢复
+      if (whiteNoiseCtx.state === 'suspended') whiteNoiseCtx.resume().catch(() => {});
+      return whiteNoiseCtx;
+    }
+
+    function syncWhiteNoise() {
+      const enabled = !!currentStyleSettings.whiteNoise;
+      const volume = clampNumber(currentStyleSettings.whiteNoiseVolume, 0, 1, 0.3);
+      if (!enabled) {
+        if (whiteNoiseGain) whiteNoiseGain.gain.value = 0;
+        return;
+      }
+      ensureWhiteNoise();
+      if (whiteNoiseGain) whiteNoiseGain.gain.value = volume;
+    }
+
+    function stopWhiteNoise() {
+      if (whiteNoiseSource) {
+        try { whiteNoiseSource.stop(); } catch (e) {}
+        whiteNoiseSource = null;
+      }
+      if (whiteNoiseCtx) {
+        try { whiteNoiseCtx.close(); } catch (e) {}
+        whiteNoiseCtx = null;
+        whiteNoiseGain = null;
+      }
+    }
 
     // 播放发音，返回 Promise，播放结束（或超时兜底）后 resolve
     // options.onDone：播放完成回调（与 Promise resolve 时机一致）
@@ -3367,6 +3469,8 @@
         backgroundImage: resolveFocusBgImage(typeof settings.backgroundImage === 'string' ? settings.backgroundImage : cur.backgroundImage),
         backgroundImageOpacity: clampNumber(settings.backgroundImageOpacity, 0, 1, cur.backgroundImageOpacity),
         backgroundImageBlur: clampNumber(settings.backgroundImageBlur, 0, 40, cur.backgroundImageBlur),
+        whiteNoise: typeof settings.whiteNoise === 'boolean' ? settings.whiteNoise : !!cur.whiteNoise,
+        whiteNoiseVolume: clampNumber(settings.whiteNoiseVolume, 0, 1, cur.whiteNoiseVolume == null ? 0.3 : cur.whiteNoiseVolume),
       };
       currentStyleSettings = next;
 
@@ -3390,6 +3494,7 @@
       var bgBlurInput = document.getElementById('style-bg-blur');
       if (bgBlurInput) bgBlurInput.disabled = !next.backgroundImage;
       syncStyleControls();
+      syncWhiteNoise();
     }
     // 暴露给父窗口直接调用（与 updateEdgeStuckState 同机制）
     window.applyFocusStyleSettings = applyFocusStyleSettings;
@@ -4009,6 +4114,14 @@
     // 从 localStorage 应用样式（主窗口实时写入，同源共享）
     loadFocusStyleFromStorage();
 
+    // 自动播放策略：窗口被打开时 AudioContext 可能处于 suspended，用户首次交互后恢复
+    document.addEventListener('click', function() {
+      if (currentStyleSettings.whiteNoise) syncWhiteNoise();
+    }, true);
+    document.addEventListener('keydown', function() {
+      if (currentStyleSettings.whiteNoise) syncWhiteNoise();
+    }, true);
+
     // 监听 localStorage 跨窗口事件：主窗口改样式时即时应用
     window.addEventListener('storage', function(e) {
       if (e.key === 'slowly-record-focus-style' && e.newValue) {
@@ -4023,6 +4136,7 @@
     // 窗口关闭时清理语音合成与音频，避免遗留播放
     window.addEventListener('beforeunload', function() {
       cancelAutoNext();
+      stopWhiteNoise();
       stopTextSpeech(false);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       if (audioPlayer) {
