@@ -33,6 +33,13 @@
         <text class="menu-value">{{ dailyGoal }} 词</text>
         <text class="menu-arrow">›</text>
       </view>
+      <!-- 记忆牢固度：答对升级步长（正常 +1 / 较强 +2 / 极强 +3），与桌面端同名设置同步互通 -->
+      <view class="menu-item" @click="showFirmnessPicker">
+        <text class="menu-icon firmness">💪</text>
+        <text class="menu-text">记忆牢固度</text>
+        <text class="menu-value">{{ firmness }}</text>
+        <text class="menu-arrow">›</text>
+      </view>
       <!-- 深色模式：跟随系统/浅色/深色 三档 -->
       <view class="menu-item" @click="showThemePicker">
         <text class="menu-icon theme">🌙</text>
@@ -201,6 +208,7 @@ import { getTranslationPlatform, setTranslationPlatform, getTranslationApiKey, s
 import type { TranslationPlatform } from '@/stores/useUtils/types'
 import { getSubscribeRecord, recordSubscribeOutcome, getSubscribeTemplateId, setSubscribeTemplateId, parseSubscribeResult, isSubscribeMessageSupported, type SubscribeRecord } from '@/utils/subscribe-remind'
 import { loadDailyGoal, saveDailyGoal, DAILY_GOAL_OPTIONS } from '@/utils/daily-goal'
+import { getMemoryFirmness, setMemoryFirmness, type MemoryFirmness } from '@/utils/memory-firmness'
 import { useTheme, type ThemeMode } from '@/stores/useTheme'
 import manifest from '../../manifest.json'
 
@@ -241,6 +249,23 @@ const editUsername = () => {
 
 // 每日目标：首页进度环的目标值（默认 20 词），选中即存 storage
 const dailyGoal = ref(loadDailyGoal())
+
+// 记忆牢固度：答对升级步长，与桌面端同名设置互通（正常 +1 / 较强 +2 / 极强 +3）
+const FIRMNESS_OPTIONS: MemoryFirmness[] = ['正常', '较强', '极强']
+const firmness = ref<MemoryFirmness>(getMemoryFirmness())
+
+const showFirmnessPicker = () => {
+  uni.showActionSheet({
+    itemList: ['正常（答对 +1 级）', '较强（答对 +2 级）', '极强（答对 +3 级）'],
+    success: (res) => {
+      const value = FIRMNESS_OPTIONS[res.tapIndex]
+      if (!value) return
+      setMemoryFirmness(value)
+      firmness.value = value
+      uni.showToast({ title: `记忆牢固度：${value}`, icon: 'none' })
+    }
+  })
+}
 
 const showDailyGoalPicker = () => {
   uni.showActionSheet({

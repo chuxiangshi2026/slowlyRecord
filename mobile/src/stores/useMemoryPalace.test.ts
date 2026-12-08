@@ -20,6 +20,9 @@ const mockStorage = new Map<string, any>()
 
 import { useMemoryPalace } from './useMemoryPalace'
 import type { MobilePalace, MobilePegItem } from './useUtils/types'
+import { setMemoryFirmness } from '@/utils/memory-firmness'
+
+afterEach(() => setMemoryFirmness('正常'))
 
 function makePalace(overrides: Partial<MobilePalace> = {}): MobilePalace {
   return {
@@ -144,6 +147,14 @@ describe('useMemoryPalace（查看版）', () => {
     const store2 = useMemoryPalace()
     store2.load()
     expect(store2.pegsOf('p1')[0].level).toBe(1)
+  })
+
+  it('assess 记住时按全局记忆牢固度跳级', () => {
+    setMemoryFirmness('较强')
+    const store = useMemoryPalace()
+    store.restoreSync({ palaces: [makePalace()], pegs: { p1: [makePeg()] } })
+
+    expect(store.assess('p1', 1, true)?.level).toBe(2)
   })
 
   it('dueCount：未自评的挂载计入待巡视', () => {

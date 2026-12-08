@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import type { MobileMemoryPalace, MobilePalace, MobilePalaceLocus, MobilePegItem } from './useUtils/types'
 import { recordTombstone } from './useUtils/sync-tombstone'
 import { getDbAdapter } from '@/adapters/index'
+import { getMemoryFirmness } from '@/utils/memory-firmness'
 import {
   isPegDue,
   markPegForgotten,
@@ -119,7 +120,7 @@ export const useMemoryPalace = defineStore('mobileMemoryPalace', () => {
     const index = items.findIndex(p => p.locusOrder === locusOrder)
     if (index < 0) return null
     const updated = remembered
-      ? markPegRemembered(items[index], Date.now())
+      ? markPegRemembered(items[index], Date.now(), getMemoryFirmness())
       : markPegForgotten(items[index], Date.now())
     const next = [...items]
     next[index] = updated

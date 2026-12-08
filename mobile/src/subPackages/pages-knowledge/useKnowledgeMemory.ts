@@ -39,6 +39,7 @@ import {
   markCorrect,
   markWrong,
 } from '@/utils/knowledge-memory-srs'
+import { getMemoryFirmness } from '@/utils/memory-firmness'
 import {
   tokenizeAnswer,
   buildFragmentTiles,
@@ -282,8 +283,7 @@ export const useKnowledgeMemory = defineStore('knowledgeMemory', () => {
   ): KnowledgeItemProgress {
     const doc = getProgress(packId)
     const prev = doc.items[itemId] || createDefaultProgress(itemId)
-    // 移动端暂无记忆牢固度设置，按「正常」(+1) 处理
-    const next = isCorrect ? markCorrect(prev, now, '正常') : markWrong(prev, now)
+    const next = isCorrect ? markCorrect(prev, now, getMemoryFirmness()) : markWrong(prev, now)
 
     doc.items[itemId] = next
     progress.value[packId] = { ...doc }

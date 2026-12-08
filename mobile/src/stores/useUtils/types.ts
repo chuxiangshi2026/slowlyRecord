@@ -101,6 +101,8 @@ export interface MobileSyncBank {
 
 export interface MobileUserSettings {
   translationPlatform?: TranslationPlatform
+  /** 记忆牢固度（答对升级步长），与桌面端 user-set 同名字段互通 */
+  memoryFirmness?: '正常' | '较强' | '极强'
   keys?: Record<string, { appkey: string; key: string }>
 }
 

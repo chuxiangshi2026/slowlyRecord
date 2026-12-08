@@ -265,6 +265,7 @@ describe('pushToServer 隐私与重复上传', () => {
       const keyBase64 = result.code!.split('.').pop()!
       const payload = await decryptAesPayload(request.data.e, keyBase64)
       expect(payload.userSettings.keys).toEqual({})
+      expect(payload.userSettings.memoryFirmness).toBe('正常')
       expect(JSON.stringify(payload)).not.toContain('private-key')
     } finally {
       setTranslationApiKey('glm', '', '')

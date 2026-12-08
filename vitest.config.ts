@@ -48,6 +48,8 @@ export default defineConfig({
       { find: /^@\/utils\/text-compare$/, replacement: resolve(__dirname, 'mobile/src/utils/text-compare.ts') },
       // mobile jsDelivr 镜像变体：mobile 代码以 @/utils/cdn-mirror 引用，同上
       { find: /^@\/utils\/cdn-mirror$/, replacement: resolve(__dirname, 'mobile/src/utils/cdn-mirror.ts') },
+      // mobile 记忆牢固度：mobile 代码以 @/utils/memory-firmness 引用，同上
+      { find: /^@\/utils\/memory-firmness$/, replacement: resolve(__dirname, 'mobile/src/utils/memory-firmness.ts') },
       // mobile 轻量在线翻译：mobile 代码以 @/utils/quick-translate 引用，同上
       { find: /^@\/utils\/quick-translate$/, replacement: resolve(__dirname, 'mobile/src/utils/quick-translate.ts') },
       // mobile 「点选拼答案」碎片工具：桌面端无此模块，测试解析时必须指向 mobile 目录

@@ -27,6 +27,9 @@ import { useKnowledgeMemory, normalizeAnswer } from './useKnowledgeMemory'
 import { registerKnowledgePackData, clearKnowledgePackCache } from './utils/knowledge-pack-loader'
 import type { KnowledgePack, KnowledgePackProgressDoc } from '@/stores/useUtils/types'
 import { createDefaultProgress } from '../../utils/knowledge-memory-srs'
+import { setMemoryFirmness } from '@/utils/memory-firmness'
+
+afterEach(() => setMemoryFirmness('正常'))
 
 const PACK_ID = 'test-pack'
 const PROGRESS_DOC_ID = 'knowledge_memory_' + PACK_ID
@@ -119,6 +122,15 @@ describe('useKnowledgeMemory：加载与进度', () => {
     const reopened = await reopen()
     expect(reopened.getItemProgress(PACK_ID, 'i1').level).toBe(1)
     expect(reopened.getItemProgress(PACK_ID, 'i2').wrong).toBe(1)
+  })
+
+  it('markItem 答对按全局记忆牢固度跳级', async () => {
+    setMemoryFirmness('极强')
+    const store = useKnowledgeMemory()
+    await store.loadPack(PACK_ID)
+
+    const now = Date.now()
+    expect(store.markItem(PACK_ID, 'i1', true, now).level).toBe(3)
   })
 
   it('已掌握与到期统计：满级且未到期不计入到期', async () => {

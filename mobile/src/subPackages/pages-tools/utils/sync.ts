@@ -22,6 +22,7 @@ import type {
   MobileSentences,
 } from '@/stores/useUtils/types'
 import { applyTranslationSettings, getTranslationPlatform } from '@/stores/useUtils/translation-settings'
+import { applyMemoryFirmness, getMemoryFirmness } from '@/utils/memory-firmness'
 import { filterByTombstones, mergeTombstones } from '@/stores/useUtils/sync-tombstone'
 import { log } from '../../../utils/logger'
 
@@ -323,6 +324,7 @@ export function collectSyncData(payload: PushPayload): MobileSyncData {
     banks: payload.banks,
     userSettings: {
       translationPlatform: getTranslationPlatform(),
+      memoryFirmness: getMemoryFirmness(),
       // 同步包永不带密钥；密钥只保留本机，避免更换设备/分享同步码时泄露
       keys: {},
     },
@@ -402,6 +404,7 @@ export async function pushToServer(
 export async function buildRestoreResult(data: MobileSyncData): Promise<RestoreResult> {
   if (data.userSettings) {
     applyTranslationSettings(data.userSettings)
+    applyMemoryFirmness(data.userSettings.memoryFirmness)
   }
   // 墓碑合并 + 按墓碑过滤入库条目：已被任一端删除的词/词库不让它复活。
   // 注意两端 id 体系不同（桌面词 _id ≠ 移动端词 id），桌面侧删除的词在移动端

@@ -6,6 +6,7 @@ import { DEFAULT_INTERVALS } from './useUtils/constants'
 import { filterByTombstones, recordTombstone, recordTombstones } from './useUtils/sync-tombstone'
 import type { MobileItemType } from './useUtils/types'
 import { normalizeWordText, getWordKey } from '../utils/text-utils'
+import { firmnessIncrement } from '../utils/memory-firmness'
 import { getProfile, setActiveLanguage, type LanguageCode, type LanguageProfile } from '@/utils/language'
 
 export interface MobileWord {
@@ -624,7 +625,8 @@ export const useMobileWords = defineStore('mobileWords', () => {
       return
     }
     const currentLevel = word.level || 1
-    updateWordLevel(id, currentLevel + 1)
+    // 升级步长按全局「记忆牢固度」：正常 +1 / 较强 +2 / 极强 +3（对齐桌面端 computeLevelUp）
+    updateWordLevel(id, currentLevel + firmnessIncrement())
   }
 
   async function markAsForgotten(id: string) {

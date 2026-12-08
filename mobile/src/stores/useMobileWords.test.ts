@@ -7,6 +7,7 @@ import { useMobileWords } from './useMobileWords'
 import { setDbAdapter, resetDbAdapter } from '@/adapters/index'
 import type { DbAdapter } from '@/adapters/index'
 import { getActiveLanguage } from '@/utils/language'
+import { setMemoryFirmness } from '@/utils/memory-firmness'
 
 // Mock uni API
 ;(global as any).uni = {
@@ -89,6 +90,8 @@ describe('useMobileWords Store', () => {
     resetDbAdapter()
     mockDb = createMockDbAdapter()
     setDbAdapter(mockDb)
+    // 记忆牢固度是模块级缓存，逐用例复位到默认，避免用例间串档
+    setMemoryFirmness('正常')
   })
 
   describe('初始状态', () => {
@@ -244,6 +247,67 @@ describe('useMobileWords Store', () => {
       expect(updated?.reviewCount).toBe(3)
       expect(updated?.nextReviewTime).toBe(nextReviewTime)
       expect(updated?.needsReview).toBe(false)
+    })
+  })
+
+  describe('markAsRemembered · 记忆牢固度', () => {
+    it('较强：到期答对一次升 2 级', async () => {
+      const store = useMobileWords()
+      setMemoryFirmness('较强')
+      const word = await store.addWord({
+        word: 'firmness-strong',
+        meaning: '较强',
+        addTime: Date.now(),
+        reviewCount: 0,
+        nextReviewTime: Date.now() - 1000,
+        level: 3,
+      })
+
+      await store.markAsRemembered(word.id)
+
+      const updated = store.words.find(w => w.id === word.id)
+      expect(updated?.level).toBe(5)
+      expect(updated?.remembered).toBe(false)
+    })
+
+    it('极强：到期答对一次升 3 级，封顶 12 级并永久记住', async () => {
+      const store = useMobileWords()
+      setMemoryFirmness('极强')
+      const word = await store.addWord({
+        word: 'firmness-strongest',
+        meaning: '极强',
+        addTime: Date.now(),
+        reviewCount: 0,
+        nextReviewTime: Date.now() - 1000,
+        level: 11,
+      })
+
+      await store.markAsRemembered(word.id)
+
+      const updated = store.words.find(w => w.id === word.id)
+      expect(updated?.level).toBe(12)
+      expect(updated?.remembered).toBe(true)
+    })
+
+    it('未到期提前复习时牢固度不生效：不跳级也不改到期时间', async () => {
+      const store = useMobileWords()
+      setMemoryFirmness('极强')
+      const nextReviewTime = Date.now() + 24 * 60 * 60 * 1000
+      const word = await store.addWord({
+        word: 'firmness-early',
+        meaning: '提前',
+        addTime: Date.now(),
+        reviewCount: 0,
+        nextReviewTime,
+        level: 4,
+        needsReview: true,
+      })
+
+      await store.markAsRemembered(word.id)
+
+      const updated = store.words.find(w => w.id === word.id)
+      expect(updated?.level).toBe(4)
+      expect(updated?.nextReviewTime).toBe(nextReviewTime)
     })
   })
 
