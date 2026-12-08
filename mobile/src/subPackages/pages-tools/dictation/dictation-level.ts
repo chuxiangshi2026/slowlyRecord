@@ -6,9 +6,9 @@
 /** 主体系掌握阈值：达到 12 级才算永久记住 */
 export const REMEMBER_LEVEL = 12
 
-/** 判对后的新等级：每次 +1，封顶 12 级 */
-export function nextLevelOnCorrect(level: number): number {
-  return Math.min(REMEMBER_LEVEL, (level || 1) + 1)
+/** 判对后的新等级：按升级步长（默认 +1，跟随全局记忆牢固度）封顶 12 级 */
+export function nextLevelOnCorrect(level: number, increment = 1): number {
+  return Math.min(REMEMBER_LEVEL, (level || 1) + Math.max(1, increment))
 }
 
 /** 判错后的新等级：每次 -1，封底 0 级（与 store 的 0-12 钳制一致） */

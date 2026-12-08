@@ -18,6 +18,14 @@ describe('拼写判对/判错只做 level 升降', () => {
     expect(nextLevelOnCorrect(12)).toBe(12)
   })
 
+  it('判对可按记忆牢固度跳级（+2/+3），仍封顶 12 级', () => {
+    expect(nextLevelOnCorrect(3, 2)).toBe(5)
+    expect(nextLevelOnCorrect(2, 3)).toBe(5)
+    expect(nextLevelOnCorrect(11, 3)).toBe(12)
+    // 非法步长按最小 1 级处理
+    expect(nextLevelOnCorrect(3, 0)).toBe(4)
+  })
+
   it('判错每次 -1，封底 0 级', () => {
     expect(nextLevelOnWrong(5)).toBe(4)
     expect(nextLevelOnWrong(1)).toBe(0)

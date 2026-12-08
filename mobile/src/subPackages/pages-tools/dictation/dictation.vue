@@ -214,6 +214,7 @@ import LevelUpFloat from '@/components/LevelUpFloat.vue'
 import { isWordText, isPhraseText, normalizeForCompare, splitSpellUnits } from '@/utils/language'
 // 等级口径与主复习体系（12 级标准）对齐，拼写模块不单独"毕业"单词
 import { nextLevelOnCorrect, nextLevelOnWrong, getEmptyState, getFilteredHint } from './dictation-level'
+import { firmnessIncrement } from '@/utils/memory-firmness'
 
 const wordsStore = useMobileWords()
 
@@ -521,9 +522,9 @@ async function checkAnswer() {
   const isCorrect = normalizeForCompare(input, profile) === normalizeForCompare(word.word, profile)
 
   if (isCorrect) {
-    // 正确：等级 +1（复用主体系升降级逻辑，封顶 12 级，remembered 仅 12 级判定）
+    // 正确：按全局记忆牢固度 +1~+3（封顶 12 级，remembered 仅 12 级判定）
     const beforeLevel = word.level || 1
-    const nextLevel = nextLevelOnCorrect(beforeLevel)
+    const nextLevel = nextLevelOnCorrect(beforeLevel, firmnessIncrement())
     wordsStore.updateWordLevel(word.id, nextLevel)
     vibrateOnJudge('correct')
     if (nextLevel > beforeLevel) triggerLevelUp(beforeLevel, nextLevel)
@@ -587,7 +588,6 @@ async function handleForget() {
 
   vibrateOnJudge('wrong')
   stats.value.wrong++
-  uni.showToast({ title: `已忘记: ${word.word}`, icon: 'none' })
   refreshWordList()
   nextWord()
 }
