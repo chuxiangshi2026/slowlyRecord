@@ -17,12 +17,12 @@
           confirm-type="search"
         />
       </view>
-      <button class="btn-add" @click="showAddPanel = !showAddPanel">
+      <button class="btn-add" @click="toggleAddPanel">
         <text>{{ showAddPanel ? '收起' : '＋ 添加' }}</text>
       </button>
     </view>
 
-    <!-- 添加面板 -->
+    <!-- 添加/编辑面板 -->
     <view v-if="showAddPanel" class="add-panel">
       <textarea
         class="add-textarea"
@@ -36,7 +36,22 @@
         placeholder="译文（可选）"
         :maxlength="500"
       />
-      <button class="btn-save" :disabled="!newText.trim()" @click="onAdd">保存</button>
+      <input
+        class="add-input"
+        v-model="newTags"
+        placeholder="标签（逗号分隔，可选）"
+        :maxlength="100"
+      />
+      <input
+        class="add-input"
+        v-model="newNote"
+        placeholder="备注（可选）"
+        :maxlength="200"
+      />
+      <view class="add-actions">
+        <button class="btn-cancel" @click="cancelEdit">取消</button>
+        <button class="btn-save" :disabled="!newText.trim()" @click="onSave">{{ editingId ? '保存修改' : '保存' }}</button>
+      </view>
     </view>
 
     <!-- 标签筛选 -->
@@ -72,11 +87,24 @@
         <view class="sentence-main">
           <text class="sentence-text" selectable>{{ s.text }}</text>
           <text v-if="s.translation" class="sentence-translation" selectable>{{ s.translation }}</text>
+          <text v-if="s.note" class="sentence-note">备注：{{ s.note }}</text>
         </view>
         <view class="sentence-footer">
-          <text class="lang-tag" :class="s.lang">{{ langLabel(s.lang) }}</text>
-          <view class="fav-btn" @click="store.toggleFavorite(s.id)">
-            <text class="fav-icon" :class="{ active: s.favorite }">{{ s.favorite ? '★' : '☆' }}</text>
+          <view class="footer-tags">
+            <text class="lang-tag" :class="s.lang">{{ langLabel(s.lang) }}</text>
+            <text
+              v-for="tag in s.tags"
+              :key="tag"
+              class="sentence-tag"
+              @click="selectedTag = tag"
+            >#{{ tag }}</text>
+          </view>
+          <view class="footer-actions">
+            <text class="card-action" @click="startEdit(s)">编辑</text>
+            <text class="card-action danger" @click="onDelete(s)">删除</text>
+            <view class="fav-btn" @click="store.toggleFavorite(s.id)">
+              <text class="fav-icon" :class="{ active: s.favorite }">{{ s.favorite ? '★' : '☆' }}</text>
+            </view>
           </view>
         </view>
       </view>
@@ -95,14 +123,18 @@
 import { ref, computed, onMounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useSentences } from '@/stores/useSentences'
+import type { MobileSentence } from '@/stores/useSentences'
 
 const store = useSentences()
 
 const searchKeyword = ref('')
 const selectedTag = ref('')
 const showAddPanel = ref(false)
+const editingId = ref('')
 const newText = ref('')
 const newTranslation = ref('')
+const newTags = ref('')
+const newNote = ref('')
 
 const filtered = computed(() => {
   let list = store.sortedSentences
@@ -129,14 +161,74 @@ function langLabel(lang: string): string {
   return lang === 'zh' ? '中文' : lang === 'en' ? '英文' : '其他'
 }
 
-function onAdd() {
-  // 句子库按原设计「原句保留、不翻译」：原文与译文按用户输入原样保存
-  const created = store.addSentence(newText.value, newTranslation.value)
-  if (!created) return
+/** 标签输入：中英文逗号/分号/空白均可分隔，去重去空 */
+function parseTags(raw: string): string[] {
+  return Array.from(
+    new Set(raw.split(/[,，;；\s]+/).map((t) => t.trim()).filter(Boolean)),
+  )
+}
+
+function resetForm() {
+  editingId.value = ''
   newText.value = ''
   newTranslation.value = ''
+  newTags.value = ''
+  newNote.value = ''
+}
+
+function toggleAddPanel() {
+  if (showAddPanel.value) {
+    resetForm()
+    showAddPanel.value = false
+  } else {
+    showAddPanel.value = true
+  }
+}
+
+function cancelEdit() {
+  resetForm()
+  showAddPanel.value = false
+}
+
+function startEdit(s: MobileSentence) {
+  editingId.value = s.id
+  newText.value = s.text
+  newTranslation.value = s.translation || ''
+  newTags.value = (s.tags || []).join('，')
+  newNote.value = s.note || ''
+  showAddPanel.value = true
+}
+
+function onSave() {
+  const tags = parseTags(newTags.value)
+  if (editingId.value) {
+    if (!store.updateSentence(editingId.value, {
+      text: newText.value,
+      translation: newTranslation.value,
+      tags,
+      note: newNote.value,
+    })) return
+  } else {
+    // 句子库按原设计「原句保留、不翻译」：原文与译文按用户输入原样保存
+    if (!store.addSentence(newText.value, newTranslation.value, tags, newNote.value)) return
+  }
+  resetForm()
   showAddPanel.value = false
   uni.showToast({ title: '已保存', icon: 'success' })
+}
+
+function onDelete(s: MobileSentence) {
+  uni.showModal({
+    title: '删除句子',
+    content: '删除后不可恢复，确定吗？',
+    confirmColor: '#c0564f',
+    success: (res) => {
+      if (!res.confirm) return
+      store.deleteSentence(s.id)
+      if (editingId.value === s.id) cancelEdit()
+      uni.showToast({ title: '已删除', icon: 'none' })
+    },
+  })
 }
 </script>
 
@@ -225,8 +317,13 @@ function onAdd() {
   margin-top: 16rpx;
   box-sizing: border-box;
 }
-.btn-save {
+.add-actions {
+  display: flex;
+  gap: 16rpx;
   margin-top: 16rpx;
+}
+.btn-save {
+  flex: 1;
   height: 72rpx;
   line-height: 72rpx;
   border-radius: 36rpx;
@@ -238,6 +335,16 @@ function onAdd() {
 .btn-save[disabled] {
   background: #c8cfcb;
   color: #fff;
+}
+.btn-cancel {
+  width: 160rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  border-radius: 36rpx;
+  font-size: 28rpx;
+  border: none;
+  background: var(--sr-card-2);
+  color: var(--sr-text-2);
 }
 
 .tag-bar {
@@ -299,11 +406,44 @@ function onAdd() {
   line-height: 1.6;
   margin-top: 10rpx;
 }
+.sentence-note {
+  font-size: 22rpx;
+  color: var(--sr-text-3);
+  line-height: 1.5;
+  margin-top: 8rpx;
+}
 .sentence-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12rpx;
   margin-top: 16rpx;
+}
+.footer-tags {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8rpx;
+}
+.footer-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.card-action {
+  font-size: 24rpx;
+  color: var(--sr-text-3);
+  padding: 24rpx 16rpx;
+
+  &.danger {
+    color: #c0564f;
+  }
+}
+.sentence-tag {
+  font-size: 20rpx;
+  color: var(--sr-primary);
 }
 .lang-tag {
   font-size: 20rpx;

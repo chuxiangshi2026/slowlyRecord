@@ -92,6 +92,25 @@ describe('useTextMemory 同步恢复统计', () => {
 
     expect(store.articles).toHaveLength(0)
   })
+
+  it('addArticles 分片写入：顺序保持且按批上报进度', async () => {
+    const store = useTextMemory()
+    store.load()
+    const progress: number[] = []
+    const inputs = Array.from({ length: 25 }, (_, i) => ({ title: `第${i}篇`, content: `正文${i}` }))
+
+    const created = await store.addArticles(inputs, (done, total) => {
+      expect(total).toBe(25)
+      progress.push(done)
+    })
+
+    // 每 10 条一批：10 → 20 → 25
+    expect(progress).toEqual([10, 20, 25])
+    expect(created.map((a) => a.title)).toEqual(inputs.map((i) => i.title))
+    // 新导入的整体排在最前，且分片不会打乱入参顺序
+    expect(store.articles.map((a) => a.title)).toEqual(inputs.map((i) => i.title))
+    expect(storage.get(STORAGE_KEY).articles).toHaveLength(25)
+  })
 })
 
 describe('useTextMemory 大文档与写失败', () => {

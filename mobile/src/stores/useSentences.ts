@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import type { MobileSentences } from './useUtils/types'
-import { filterByTombstones } from './useUtils/sync-tombstone'
+import { filterByTombstones, recordTombstone } from './useUtils/sync-tombstone'
 
 /**
  * 句子收藏 store（移动端）
@@ -84,7 +84,7 @@ export const useSentences = defineStore('mobileSentences', () => {
     })
   }
 
-  function addSentence(text: string, translation?: string) {
+  function addSentence(text: string, translation?: string, tags: string[] = [], note?: string) {
     const trimmed = text.trim()
     if (!trimmed) return null
     const sentence: MobileSentence = {
@@ -92,13 +92,45 @@ export const useSentences = defineStore('mobileSentences', () => {
       text: trimmed,
       translation: translation?.trim() || undefined,
       lang: detectLang(trimmed),
-      tags: [],
+      tags: tags.filter(Boolean),
+      note: note?.trim() || undefined,
       favorite: false,
       createdAt: Date.now(),
     }
     sentences.value.unshift(sentence)
     persist()
     return sentence
+  }
+
+  /** 编辑句子：原文变更时重新判定语言；空原文视为无效修改 */
+  function updateSentence(
+    id: string,
+    patch: { text?: string; translation?: string; tags?: string[]; note?: string },
+  ): boolean {
+    const s = sentences.value.find((x) => x.id === id)
+    if (!s) return false
+    if (patch.text !== undefined) {
+      const trimmed = patch.text.trim()
+      if (!trimmed) return false
+      s.text = trimmed
+      s.lang = detectLang(trimmed)
+    }
+    if (patch.translation !== undefined) s.translation = patch.translation.trim() || undefined
+    if (patch.tags !== undefined) s.tags = patch.tags.filter(Boolean)
+    if (patch.note !== undefined) s.note = patch.note.trim() || undefined
+    s.updatedAt = Date.now()
+    persist()
+    return true
+  }
+
+  /** 删除句子：写同步墓碑，避免下次同步被远端「删除复活」 */
+  function deleteSentence(id: string): boolean {
+    const idx = sentences.value.findIndex((x) => x.id === id)
+    if (idx < 0) return false
+    sentences.value.splice(idx, 1)
+    persist()
+    void recordTombstone(id)
+    return true
   }
 
   function toggleFavorite(id: string) {
@@ -150,6 +182,8 @@ export const useSentences = defineStore('mobileSentences', () => {
     allTags,
     load,
     addSentence,
+    updateSentence,
+    deleteSentence,
     toggleFavorite,
     collect,
     restore,

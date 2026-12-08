@@ -222,6 +222,24 @@ import type { MarkerTapPayload } from './components/map-types'
 const store = useTextMemory()
 store.load()
 
+/**
+ * 导入统一入口：分片写入 + 「导入中 x/N」进度
+ * 长诗/成语批量导入会一次性构建并序列化大量文本，同步执行会卡住主线程；addArticles 分片让出帧
+ */
+async function importWithProgress(
+  inputs: Array<Partial<MobileTextArticle> & { title: string; content: string }>,
+): Promise<MobileTextArticle[]> {
+  if (inputs.length === 0) return []
+  uni.showLoading({ title: `导入中 0/${inputs.length}`, mask: true })
+  try {
+    return await store.addArticles(inputs, (done, total) => {
+      uni.showLoading({ title: `导入中 ${done}/${total}`, mask: true })
+    })
+  } finally {
+    uni.hideLoading()
+  }
+}
+
 const tabs = [
   { value: 'paste', label: '粘贴批量' },
   { value: 'poetry', label: '诗词库' },
@@ -296,13 +314,13 @@ function parsePaste(text: string): Partial<MobileTextArticle>[] {
   return articles
 }
 
-function handlePasteImport() {
+async function handlePasteImport() {
   const list = parsePaste(pasteContent.value)
   if (list.length === 0) {
     uni.showToast({ title: '没有可导入的内容', icon: 'none' })
     return
   }
-  const created = store.addArticles(
+  const created = await importWithProgress(
     list.map((a) => ({
       title: a.title || '未命名',
       content: a.content || '',
@@ -397,10 +415,10 @@ function togglePoetryAll() {
   selectedPoetryIds.value = next
 }
 
-function handleImportPoetry() {
+async function handleImportPoetry() {
   const picked = poetryAll.value.filter((p) => selectedPoetryIds.value.has(p.id))
   if (picked.length === 0) return
-  const created = store.addArticles(
+  const created = await importWithProgress(
     picked.map((p) => ({
       title: p.title,
       content: p.content,
@@ -492,10 +510,10 @@ function toggleIdiomAll() {
   selectedIdiomIds.value = next
 }
 
-function handleImportIdiom() {
+async function handleImportIdiom() {
   const picked = idiomAll.value.filter((it) => selectedIdiomIds.value.has(it.id))
   if (picked.length === 0) return
-  const created = store.addArticles(
+  const created = await importWithProgress(
     picked.map((it) => ({
       title: it.title,
       content: [
@@ -633,7 +651,7 @@ function onSheetToggleAll(
  * 地图视图的统一导入入口：
  * 同时把选中的诗词和成语作为一批导入，复用现有的 normalize 逻辑
  */
-function handleImportFromMap() {
+async function handleImportFromMap() {
   const pickedPoetry = poetryAll.value.filter((p) => selectedPoetryIds.value.has(p.id))
   const pickedIdiom = idiomAll.value.filter((it) => selectedIdiomIds.value.has(it.id))
   const total = pickedPoetry.length + pickedIdiom.length
@@ -670,7 +688,7 @@ function handleImportFromMap() {
     category: 'idiom' as const,
   }))
 
-  const created = store.addArticles([...poetryArticles, ...idiomArticles])
+  const created = await importWithProgress([...poetryArticles, ...idiomArticles])
   uni.showToast({ title: `已导入 ${created.length} 项`, icon: 'success' })
 
   // 重置选中

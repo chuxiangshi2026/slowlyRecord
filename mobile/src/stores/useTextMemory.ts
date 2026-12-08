@@ -221,28 +221,46 @@ export const useTextMemory = defineStore('mobileTextMemory', () => {
     return article
   }
 
-  function addArticles(inputs: Array<Partial<MobileTextArticle> & { title: string; content: string }>) {
+  /** 单批写入条数：微信 setStorageSync 同步阻塞，分片让出主线程以便界面刷新进度 */
+  const IMPORT_CHUNK_SIZE = 10
+
+  /**
+   * 批量新增文章（分片异步）
+   * 每片构建完让出一帧，调用方可据此渲染「导入中 x/N」；全部构建完成后一次性落盘。
+   */
+  async function addArticles(
+    inputs: Array<Partial<MobileTextArticle> & { title: string; content: string }>,
+    onProgress?: (done: number, total: number) => void,
+  ): Promise<MobileTextArticle[]> {
     const now = Date.now()
-    const created: MobileTextArticle[] = inputs.map((input, idx) =>
-      enrichGeo({
-        _id: `article_${generateId()}_${idx}`,
-        title: input.title,
-        content: input.content,
-        author: input.author || '',
-        source: input.source || '',
-        location: input.location || '',
-        dynasty: input.dynasty || '',
-        category: input.category,
-        year: input.year,
-        pinyin: input.pinyin,
-        translation: input.translation,
-        translationSource: input.translationSource,
-        tags: Array.isArray(input.tags) ? input.tags : [],
-        ctime: now,
-        utime: now,
-        reviewCount: 0,
-      }),
-    )
+    const created: MobileTextArticle[] = []
+    for (let i = 0; i < inputs.length; i += IMPORT_CHUNK_SIZE) {
+      inputs.slice(i, i + IMPORT_CHUNK_SIZE).forEach((input, idx) => {
+        created.push(enrichGeo({
+          _id: `article_${generateId()}_${i + idx}`,
+          title: input.title,
+          content: input.content,
+          author: input.author || '',
+          source: input.source || '',
+          location: input.location || '',
+          dynasty: input.dynasty || '',
+          category: input.category,
+          year: input.year,
+          pinyin: input.pinyin,
+          translation: input.translation,
+          translationSource: input.translationSource,
+          tags: Array.isArray(input.tags) ? input.tags : [],
+          ctime: now,
+          utime: now,
+          reviewCount: 0,
+        }))
+      })
+      onProgress?.(Math.min(i + IMPORT_CHUNK_SIZE, inputs.length), inputs.length)
+      if (i + IMPORT_CHUNK_SIZE < inputs.length) {
+        // 让出一帧，加载提示与进度才能刷新（否则整段同步代码跑完才渲染）
+        await new Promise<void>((resolve) => setTimeout(resolve, 0))
+      }
+    }
     articles.value = [...created, ...articles.value]
     persist()
     return created

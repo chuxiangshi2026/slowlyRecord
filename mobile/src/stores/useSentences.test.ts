@@ -55,6 +55,48 @@ describe('useSentences 句子收藏', () => {
     expect(store.toggleFavorite('不存在')).toBe(false)
   })
 
+  it('updateSentence 修改原文时重新判定语言，标签/备注一并持久化', () => {
+    const store = useSentences()
+    store.load()
+    const s = store.addSentence('hello', '你好', ['口语'])!
+
+    expect(store.updateSentence(s.id, {
+      text: '你好世界',
+      translation: 'hello world',
+      tags: ['问候', '口语'],
+      note: '早读用',
+    })).toBe(true)
+
+    const updated = store.sentences[0]
+    expect(updated.text).toBe('你好世界')
+    expect(updated.lang).toBe('zh')
+    expect(updated.translation).toBe('hello world')
+    expect(updated.tags).toEqual(['问候', '口语'])
+    expect(updated.note).toBe('早读用')
+    expect(mockStorage.get(STORAGE_KEY).sentences[0].note).toBe('早读用')
+  })
+
+  it('updateSentence 空原文或 id 不存在时返回 false 且不改数据', () => {
+    const store = useSentences()
+    store.load()
+    const s = store.addSentence('hello')!
+
+    expect(store.updateSentence(s.id, { text: '   ' })).toBe(false)
+    expect(store.updateSentence('missing', { text: 'x' })).toBe(false)
+    expect(store.sentences[0].text).toBe('hello')
+  })
+
+  it('deleteSentence 删除并持久化', () => {
+    const store = useSentences()
+    store.load()
+    const s = store.addSentence('要删掉的句子')!
+
+    expect(store.deleteSentence(s.id)).toBe(true)
+    expect(store.sentences).toHaveLength(0)
+    expect(mockStorage.get(STORAGE_KEY).sentences).toHaveLength(0)
+    expect(store.deleteSentence(s.id)).toBe(false)
+  })
+
   it('sortedSentences 收藏优先，其余按创建时间倒序', async () => {
     const store = useSentences()
     store.load()

@@ -699,7 +699,14 @@ function goBack() {
 }
 
 .action {
-  font-size: 22rpx;
+  flex: 1;
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+  background: var(--sr-card-2);
 
   &.ok {
     color: var(--sr-primary);
@@ -707,6 +714,10 @@ function goBack() {
 
   &.no {
     color: var(--sr-text-2);
+  }
+
+  &:active {
+    opacity: 0.7;
   }
 }
 
@@ -1108,12 +1119,16 @@ function goBack() {
 
 .map-node-actions {
   display: flex;
-  gap: 16rpx;
+  gap: 4rpx;
   margin-top: 4rpx;
 }
 
 .map-action {
-  font-size: 20rpx;
+  /* 视觉上仍是小图标，用内边距把点击区撑到 88rpx（≈44px）；负外边距保证不撑高节点 */
+  padding: 32rpx 24rpx;
+  margin: -24rpx 0;
+  font-size: 26rpx;
+  line-height: 1;
 
   &.ok {
     color: var(--sr-primary);
@@ -1121,6 +1136,10 @@ function goBack() {
 
   &.no {
     color: #c0564f;
+  }
+
+  &:active {
+    opacity: 0.7;
   }
 }
 
