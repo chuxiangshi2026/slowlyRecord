@@ -52,6 +52,10 @@ import {
   reconcileSchedules,
   migrateReminderPref,
   pickReminderWord,
+  pickReminderPoemFrom,
+  formatPoemLine,
+  formatReminderPoem,
+  loadReminderPoem,
   SCHEDULE_CODE_REVIEW,
   SCHEDULE_CODE_SYNC,
   MAX_REMINDER_TIMES,
@@ -93,9 +97,19 @@ describe('schedule-reminder', () => {
       setItem: (k: string, v: string) => { mocks.localStorageStore[k] = v },
       removeItem: (k: string) => { delete mocks.localStorageStore[k] },
     }
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        poems: [
+          { id: 'p1', title: '静夜思', author: '李白', content: '床前明月光，疑是地上霜。\n举头望明月，低头思故乡。' },
+          { id: 'p2', title: '春晓', author: '孟浩然', content: '春眠不觉晓，处处闻啼鸟。' },
+        ],
+      }),
+    })))
   })
 
   afterEach(() => {
+    vi.unstubAllGlobals()
     delete (globalThis as any).window
     delete (globalThis as any).localStorage
   })
@@ -182,6 +196,40 @@ describe('schedule-reminder', () => {
     })
   })
 
+  describe('每日诗词', () => {
+    it('取正文第一行、去掉前导标点并截断', () => {
+      expect(formatPoemLine('，床前明月光，疑是地上霜。\n举头望明月')).toBe('床前明月光，疑是地上霜。')
+      expect(formatPoemLine('一二三四五六七八九十一二三四五六七八九十多出来的'))
+        .toBe('一二三四五六七八九十一二三四五六七八九十…')
+      expect(formatPoemLine('   ')).toBe('')
+    })
+
+    it('优先避开最近推过的诗', () => {
+      const pool = [
+        { id: 'a', title: 'A', author: '甲', line: '一句。' },
+        { id: 'b', title: 'B', author: '乙', line: '二句。' },
+      ]
+      mocks.localStorageStore['sr_reminder_recent_poems'] = JSON.stringify(['a'])
+      expect(pickReminderPoemFrom(pool)?.title).toBe('B')
+
+      mocks.localStorageStore['sr_reminder_recent_poems'] = JSON.stringify(['a', 'b'])
+      expect(['A', 'B']).toContain(pickReminderPoemFrom(pool)?.title)
+    })
+
+    it('推送后记入最近列表并格式化', () => {
+      const picked = pickReminderPoemFrom([{ id: 'a', title: '静夜思', author: '李白', line: '床前明月光。' }])
+      expect(JSON.parse(mocks.localStorageStore['sr_reminder_recent_poems'])).toEqual(['a'])
+      expect(formatReminderPoem(picked!)).toBe('床前明月光。（李白《静夜思》）')
+    })
+
+    it('诗词库加载失败时回退内置名句', async () => {
+      vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline') }))
+      const poem = await loadReminderPoem()
+      expect(poem?.line).toBeTruthy()
+      expect(poem?.title).toBeTruthy()
+    })
+  })
+
   describe('handleScheduleTrigger（每日提醒内容）', () => {
     it('有待复习词：通知数量并附带一个词', async () => {
       mocks.wordsStore.forgetCount = 3
@@ -219,12 +267,13 @@ describe('schedule-reminder', () => {
       expect(trackEvent).not.toHaveBeenCalled()
     })
 
-    it('没有可用词时只发提醒文本', async () => {
+    it('没有可用词时只发提醒文本 + 诗词', async () => {
       mocks.wordsStore.forgetCount = 2
       mocks.wordsStore.words = []
       await handleScheduleTrigger(SCHEDULE_CODE_REVIEW)
 
-      expect(mocks.utools.showNotification).toHaveBeenCalledWith('慢记：2 词待复习', 'review')
+      const body = mocks.utools.showNotification.mock.calls[0][0] as string
+      expect(body).toMatch(/^慢记：2 词待复习 · (床前明月光，疑是地上霜。|春眠不觉晓，处处闻啼鸟。)（(李白《静夜思》|孟浩然《春晓》)）$/)
       expect(trackEvent).toHaveBeenCalledWith('reminder', 'push', 'due', 0)
     })
 

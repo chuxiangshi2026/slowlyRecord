@@ -1263,7 +1263,6 @@ async function handleForget() {
   await wordsStore.addAndUpdateWord(word);
   await wordsStore.upReview();
 
-  ElMessage.info(`已忘记: ${word.text}`);
   refreshWordList();
   nextWord();
 }

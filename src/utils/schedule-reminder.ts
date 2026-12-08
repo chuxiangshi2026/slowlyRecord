@@ -198,6 +198,111 @@ export function pickReminderWord(words: Word[]): Word | undefined {
   return picked
 }
 
+// ===== 每日诗词 =====
+
+export interface ReminderPoem {
+  id: string
+  title: string
+  author: string
+  line: string
+}
+
+/** 最近推过的诗 id，避免连续几天重复 */
+const RECENT_POEM_KEY = 'sr_reminder_recent_poems'
+const RECENT_POEM_MAX = 10
+/** 诗词库按朝代分文件，随机取一个朝代可避免一次加载全量 */
+const POETRY_DYNASTIES = ['tang', 'song', 'xianqin', 'han', 'weijin', 'sui', 'yuan', 'ming', 'qing', 'xiandai']
+const POETRY_FETCH_TIMEOUT = 2000
+const POEM_LINE_MAX = 20
+
+/** fetch 失败/诗词库缺失时的兜底名句，保证通知永远有内容 */
+const FALLBACK_POEMS: ReminderPoem[] = [
+  { id: 'fallback-jingyesi', title: '静夜思', author: '李白', line: '床前明月光，疑是地上霜。' },
+  { id: 'fallback-chunxiao', title: '春晓', author: '孟浩然', line: '春眠不觉晓，处处闻啼鸟。' },
+  { id: 'fallback-dengguanquelou', title: '登鹳雀楼', author: '王之涣', line: '白日依山尽，黄河入海流。' },
+  { id: 'fallback-wanglushan', title: '望庐山瀑布', author: '李白', line: '日照香炉生紫烟，遥看瀑布挂前川。' },
+  { id: 'fallback-zaofabaidicheng', title: '早发白帝城', author: '李白', line: '朝辞白帝彩云间，千里江陵一日还。' },
+  { id: 'fallback-jiuyuejiuri', title: '九月九日忆山东兄弟', author: '王维', line: '独在异乡为异客，每逢佳节倍思亲。' },
+  { id: 'fallback-fengqiaoyebo', title: '枫桥夜泊', author: '张继', line: '月落乌啼霜满天，江枫渔火对愁眠。' },
+  { id: 'fallback-yinge', title: '咏鹅', author: '骆宾王', line: '鹅，鹅，鹅，曲项向天歌。' },
+  { id: 'fallback-minnong', title: '悯农', author: '李绅', line: '锄禾日当午，汗滴禾下土。' },
+  { id: 'fallback-youziyin', title: '游子吟', author: '孟郊', line: '慈母手中线，游子身上衣。' },
+]
+
+function readRecentPoemIds(): string[] {
+  try {
+    const raw = typeof localStorage === 'undefined' ? '' : localStorage.getItem(RECENT_POEM_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed.filter((id: unknown) => typeof id === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+function rememberPoemId(id: string): void {
+  try {
+    if (typeof localStorage === 'undefined') return
+    const next = [...readRecentPoemIds().filter(item => item !== id), id].slice(-RECENT_POEM_MAX)
+    localStorage.setItem(RECENT_POEM_KEY, JSON.stringify(next))
+  } catch { /* localStorage 不可用时忽略 */ }
+}
+
+/** 取正文第一行非空内容，去前导标点并截断，控制通知长度 */
+export function formatPoemLine(content: string): string {
+  const first = String(content || '').split(/\r?\n/).map(item => item.trim()).find(Boolean) || ''
+  const cleaned = first.replace(/^[，。！？、；：""''《》\s]+/, '').trim()
+  return cleaned.length > POEM_LINE_MAX ? `${cleaned.slice(0, POEM_LINE_MAX)}…` : cleaned
+}
+
+/** 从候选诗词里挑一首，优先避开最近推过的 */
+export function pickReminderPoemFrom(poems: ReminderPoem[]): ReminderPoem | undefined {
+  const usable = (poems || []).filter(poem => poem && poem.line && poem.title)
+  if (usable.length === 0) return undefined
+
+  const recent = readRecentPoemIds()
+  const fresh = usable.filter(poem => !recent.includes(poem.id))
+  const list = fresh.length > 0 ? fresh : usable
+  const picked = list[Math.floor(Math.random() * list.length)]
+  if (picked?.id) rememberPoemId(picked.id)
+  return picked
+}
+
+export function formatReminderPoem(poem: ReminderPoem): string {
+  return `${poem.line}（${poem.author}《${poem.title}》）`
+}
+
+async function fetchPoemsByDynasty(dynasty: string): Promise<ReminderPoem[]> {
+  if (typeof fetch !== 'function') return []
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : undefined
+  const timer = controller ? setTimeout(() => controller.abort(), POETRY_FETCH_TIMEOUT) : undefined
+  try {
+    const url = `${import.meta.env.BASE_URL}datafile/poetry/${dynasty}.json`
+    const response = await fetch(url, { signal: controller?.signal })
+    if (!response.ok) return []
+    const data = await response.json()
+    const list = Array.isArray(data) ? data : (data?.poems || [])
+    return (Array.isArray(list) ? list : [])
+      .map((item: any) => ({
+        id: String(item?.id || ''),
+        title: String(item?.title || ''),
+        author: String(item?.author || ''),
+        line: formatPoemLine(item?.content || ''),
+      }))
+      .filter(poem => poem.id && poem.title && poem.line)
+  } catch {
+    return []
+  } finally {
+    if (timer) clearTimeout(timer)
+  }
+}
+
+/** 随机朝代加载一首；加载失败回退内置名句 */
+export async function loadReminderPoem(): Promise<ReminderPoem | undefined> {
+  const dynasty = POETRY_DYNASTIES[Math.floor(Math.random() * POETRY_DYNASTIES.length)]
+  const poems = await fetchPoemsByDynasty(dynasty)
+  return pickReminderPoemFrom(poems.length > 0 ? poems : FALLBACK_POEMS)
+}
+
 /** 每日提醒：到期词优先，其次防断签；两者都没有则静默 */
 async function handleDailyReminder(u: any): Promise<void> {
   await getDbAdapterAsync()
@@ -211,10 +316,12 @@ async function handleDailyReminder(u: any): Promise<void> {
   if (dueCount <= 0 && signed) return
 
   const word = pickReminderWord(wordsStore.words as Word[])
+  const poem = await loadReminderPoem().catch(() => undefined)
   const suffix = word ? ` · ${formatReminderWord(word)}` : ''
+  const poemSuffix = poem ? ` · ${formatReminderPoem(poem)}` : ''
   const body = dueCount > 0
-    ? `慢记：${dueCount} 词待复习${suffix}`
-    : `慢记：今天还没打卡${signinStore.streakDays > 0 ? `（连续 ${signinStore.streakDays} 天）` : ''}${suffix}`
+    ? `慢记：${dueCount} 词待复习${suffix}${poemSuffix}`
+    : `慢记：今天还没打卡${signinStore.streakDays > 0 ? `（连续 ${signinStore.streakDays} 天）` : ''}${suffix}${poemSuffix}`
 
   u.showNotification(body, 'review')
   // 只报「有没有到期词/带没带词」，不上报具体单词内容
