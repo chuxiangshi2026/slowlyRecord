@@ -254,6 +254,11 @@
           <span v-if="isWordBankCached(bank.value as WordBankType)" class="cached-tag" title="词库已下载到本地，导入秒完成；未缓存的需先下载">已缓存</span>
         </el-radio>
       </el-radio-group>
+      <div v-if="selectedImportBank && EXAMPLES_VARIANT_BANKS.has(selectedImportBank as any)" class="examples-option">
+        <el-checkbox v-model="importWithExamples">
+          下载带例句版（体积较大，需联网；例句为自编原创/公有领域）
+        </el-checkbox>
+      </div>
     </div>
     <template #footer>
       <div class="dialog-footer">
@@ -538,6 +543,7 @@ import {
   importFromBuiltinWordBank,
   getCurrentWordBankId
 } from '@/utils/wordbank-manager';
+import { EXAMPLES_VARIANT_BANKS } from '@/utils/wordbank-service';
 import { listLanguages, getActiveProfile, tokenize } from '@/utils/language';
 import type { LanguageCode } from '@/utils/language';
 
@@ -3011,6 +3017,8 @@ const openImportFromWordBank = (bankId = wordsStore.currentWordBankId) => {
 // 词库选择对话框
 const wordBankSelectVisible = ref(false);
 const selectedImportBank = ref<WordBankType | ''>('');
+// 大词库按需下载带例句版（CDN 变体），默认关闭
+const importWithExamples = ref(false);
 
 /**
  * 确认从选中词库导入
@@ -3023,15 +3031,19 @@ const confirmImportFromBank = async () => {
   }
   const targetBankId = importTargetBankId.value || wordsStore.currentWordBankId;
   const bankName = WORDBANK_LIST.find(bank => bank.id === bankType)?.name || bankType;
+  const withExamples = importWithExamples.value && EXAMPLES_VARIANT_BANKS.has(bankType as any);
   wordBankSelectVisible.value = false;
   selectedImportBank.value = '';
+  importWithExamples.value = false;
   const loading = ElLoading.service({
     lock: true,
-    text: `正在加载${bankName}...`,
+    text: `正在加载${bankName}${withExamples ? '（带例句）' : ''}...`,
     background: 'rgba(0, 0, 0, 0.7)',
   });
   try {
-    const result = await importFromBuiltinWordBank(targetBankId, bankType);
+    const result = await importFromBuiltinWordBank(targetBankId, bankType, {
+      variant: withExamples ? 'examples' : undefined,
+    });
     if (!result.success) {
       ElMessage.error(result.error || '词库导入失败');
       return;
@@ -3954,6 +3966,15 @@ function onOnboardingFinish() {
         padding: 2px 6px;
         border-radius: 4px;
       }
+    }
+
+    .examples-option {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--utools-border);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--utools-text-secondary);
     }
   }
 }

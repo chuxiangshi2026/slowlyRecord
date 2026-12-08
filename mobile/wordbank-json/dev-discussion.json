@@ -2,596 +2,1786 @@
   {
     "word": "I'm stuck on this error. Any ideas?",
     "explains": "我卡在这个报错上了，有什么思路吗？【提问】",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "I'm stuck on this error. Any ideas? Here's the log.",
+        "chinese": "我卡在这个报错上了，有什么思路吗？日志如下。"
+      },
+      {
+        "english": "I'm stuck on this error. Any ideas on what to check first?",
+        "chinese": "我卡在这个报错上了，有什么思路先查什么？"
+      }
+    ]
   },
   {
     "word": "Has anyone run into this before?",
     "explains": "有人遇到过这个吗？【提问】run into 遇到",
-    "freq": 344
+    "freq": 344,
+    "examples": [
+      {
+        "english": "Has anyone run into this before with the new version?",
+        "chinese": "有人在新版本上遇到过这个吗？"
+      },
+      {
+        "english": "Has anyone run into this before? The error is vague.",
+        "chinese": "有人遇到过这个吗？报错很含糊。"
+      }
+    ]
   },
   {
     "word": "I could use a second pair of eyes on this.",
     "explains": "这个需要人帮我看一眼。【求助】a second pair of eyes 帮忙复核",
-    "freq": 1914
+    "freq": 1914,
+    "examples": [
+      {
+        "english": "I could use a second pair of eyes on this PR.",
+        "chinese": "这个 PR 需要人帮我看一眼。"
+      },
+      {
+        "english": "I could use a second pair of eyes on this config.",
+        "chinese": "这个配置需要人帮我看一眼。"
+      }
+    ]
   },
   {
     "word": "What am I missing here?",
     "explains": "我漏了什么？【提问】",
-    "freq": 729
+    "freq": 729,
+    "examples": [
+      {
+        "english": "What am I missing here? The test still fails.",
+        "chinese": "我漏了什么？测试还是失败。"
+      },
+      {
+        "english": "What am I missing here—the logic looks right.",
+        "chinese": "我漏了什么——逻辑看起来对。"
+      }
+    ]
   },
   {
     "word": "Can someone point me in the right direction?",
     "explains": "谁能给我指个方向？【求助】point sb in the right direction",
-    "freq": 2053
+    "freq": 2053,
+    "examples": [
+      {
+        "english": "Can someone point me in the right direction on caching?",
+        "chinese": "缓存方面谁能给我指个方向？"
+      },
+      {
+        "english": "Can someone point me in the right direction for the migration?",
+        "chinese": "迁移方面谁能给我指个方向？"
+      }
+    ]
   },
   {
     "word": "Is there a known workaround for this?",
     "explains": "有已知的临时方案吗？【提问】workaround 临时绕过方案",
-    "freq": 643
+    "freq": 643,
+    "examples": [
+      {
+        "english": "Is there a known workaround for this Safari bug?",
+        "chinese": "这个 Safari bug 有已知临时方案吗？"
+      },
+      {
+        "english": "Is there a known workaround for this rate limit?",
+        "chinese": "这个速率限制有已知临时方案吗？"
+      }
+    ]
   },
   {
     "word": "I've tried X and Y, but neither worked.",
     "explains": "我试了 X 和 Y，都不行。【描述尝试】neither 两者都不",
-    "freq": 3459
+    "freq": 3459,
+    "examples": [
+      {
+        "english": "I've tried clearing the cache and restarting, but neither worked.",
+        "chinese": "我试了清缓存和重启，都不行。"
+      },
+      {
+        "english": "I've tried two libraries, but neither worked.",
+        "chinese": "我试了两个库，都不行。"
+      }
+    ]
   },
   {
     "word": "Here's a minimal reproduction.",
     "explains": "这是最小复现。【提交问题】minimal reproduction 最小复现",
-    "freq": 18442
+    "freq": 18442,
+    "examples": [
+      {
+        "english": "Here's a minimal reproduction in a small repo.",
+        "chinese": "这是小仓库里的最小复现。"
+      },
+      {
+        "english": "Here's a minimal reproduction that fails on CI.",
+        "chinese": "这是 CI 上失败的最小复现。"
+      }
+    ]
   },
   {
     "word": "I've attached the logs below.",
     "explains": "日志见下。【提交问题】attach 附上",
-    "freq": 8954
+    "freq": 8954,
+    "examples": [
+      {
+        "english": "I've attached the logs below for the failed job.",
+        "chinese": "失败任务的日志见下。"
+      },
+      {
+        "english": "I've attached the logs below with the stack trace.",
+        "chinese": "日志连同堆栈见下。"
+      }
+    ]
   },
   {
     "word": "Any pointers would be appreciated.",
     "explains": "欢迎指点。【求助】pointer 提示/建议",
-    "freq": 19999
+    "freq": 19999,
+    "examples": [
+      {
+        "english": "Any pointers would be appreciated on the architecture.",
+        "chinese": "架构方面欢迎指点。"
+      },
+      {
+        "english": "Any pointers would be appreciated—I'm new to this.",
+        "chinese": "欢迎指点——我刚接触这个。"
+      }
+    ]
   },
   {
     "word": "Would you mind taking a look when you get a chance?",
     "explains": "有空能看一下吗？【请求】委婉请求",
-    "freq": 426
+    "freq": 426,
+    "examples": [
+      {
+        "english": "Would you mind taking a look when you get a chance?",
+        "chinese": "有空能看一下吗？"
+      },
+      {
+        "english": "Would you mind taking a look when you get a chance? No rush.",
+        "chinese": "有空能看一下吗？不着急。"
+      }
+    ]
   },
   {
     "word": "Could you elaborate on that?",
     "explains": "能详细说说吗？【澄清】elaborate on 详细说明",
-    "freq": 7976
+    "freq": 7976,
+    "examples": [
+      {
+        "english": "Could you elaborate on that migration plan?",
+        "chinese": "能详细说说那个迁移方案吗？"
+      },
+      {
+        "english": "Could you elaborate on that trade-off?",
+        "chinese": "能详细说说那个取舍吗？"
+      }
+    ]
   },
   {
     "word": "What's the reasoning behind this approach?",
     "explains": "这个方案背后的考虑是什么？【讨论】reasoning 思路",
-    "freq": 12888
+    "freq": 12888,
+    "examples": [
+      {
+        "english": "What's the reasoning behind this approach to caching?",
+        "chinese": "这个缓存方案背后的考虑是什么？"
+      },
+      {
+        "english": "What's the reasoning behind this approach rather than the simpler one?",
+        "chinese": "为什么用这个方案而不是更简单的？"
+      }
+    ]
   },
   {
     "word": "Is this expected behavior or a bug?",
     "explains": "这是预期行为还是 bug？【讨论】",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "Is this expected behavior or a bug when the list is empty?",
+        "chinese": "列表为空时这是预期行为还是 bug？"
+      },
+      {
+        "english": "Is this expected behavior or a bug on logout?",
+        "chinese": "登出时这是预期行为还是 bug？"
+      }
+    ]
   },
   {
     "word": "Am I using this API correctly?",
     "explains": "我这个 API 用法对吗？【提问】",
-    "freq": 5805
+    "freq": 5805,
+    "examples": [
+      {
+        "english": "Am I using this API correctly for pagination?",
+        "chinese": "我这个 API 分页用法对吗？"
+      },
+      {
+        "english": "Am I using this API correctly with async?",
+        "chinese": "我这样异步用 API 对吗？"
+      }
+    ]
   },
   {
     "word": "It works locally but fails in CI.",
     "explains": "本地正常，CI 失败。【描述问题】",
-    "freq": 17556
+    "freq": 17556,
+    "examples": [
+      {
+        "english": "It works locally but fails in CI, maybe an env difference.",
+        "chinese": "本地正常但 CI 失败，可能是环境差异。"
+      },
+      {
+        "english": "It works locally but fails in CI on the test step.",
+        "chinese": "本地正常但 CI 在测试步骤失败。"
+      }
+    ]
   },
   {
     "word": "This only happens under load.",
     "explains": "只在高负载时出现。【描述问题】under load 有负载时",
-    "freq": 2278
+    "freq": 2278,
+    "examples": [
+      {
+        "english": "This only happens under load above 500 requests.",
+        "chinese": "只在 500 请求以上负载时出现。"
+      },
+      {
+        "english": "This only happens under load, so it's a race.",
+        "chinese": "只在负载下出现，是竞态。"
+      }
+    ]
   },
   {
     "word": "The issue is intermittent.",
     "explains": "问题是间歇性的。【描述问题】intermittent 时有时无",
-    "freq": 29586
+    "freq": 29586,
+    "examples": [
+      {
+        "english": "The issue is intermittent and hard to catch.",
+        "chinese": "问题是间歇性的，很难抓。"
+      },
+      {
+        "english": "The issue is intermittent—about once a day.",
+        "chinese": "问题是间歇性的——大约一天一次。"
+      }
+    ]
   },
   {
     "word": "I can reproduce it every time.",
     "explains": "我每次都能复现。【描述问题】reproduce 复现",
-    "freq": 14976
+    "freq": 14976,
+    "examples": [
+      {
+        "english": "I can reproduce it every time with these steps.",
+        "chinese": "按这些步骤我每次都能复现。"
+      },
+      {
+        "english": "I can reproduce it every time on the staging box.",
+        "chinese": "在预发机器上我每次都能复现。"
+      }
+    ]
   },
   {
     "word": "It started happening after the last deploy.",
     "explains": "上次发布后开始出现。【描述问题】",
-    "freq": 12028
+    "freq": 12028,
+    "examples": [
+      {
+        "english": "It started happening after the last deploy.",
+        "chinese": "上次发布后开始出现。"
+      },
+      {
+        "english": "It started happening after the last deploy to staging.",
+        "chinese": "上次部署到预发后开始出现。"
+      }
+    ]
   },
   {
     "word": "The error message is misleading.",
     "explains": "报错信息有误导性。【描述问题】misleading 误导",
-    "freq": 20198
+    "freq": 20198,
+    "examples": [
+      {
+        "english": "The error message is misleading—it's actually a network issue.",
+        "chinese": "报错信息有误导性——其实是网络问题。"
+      },
+      {
+        "english": "The error message is misleading about the cause.",
+        "chinese": "报错信息对原因有误导。"
+      }
+    ]
   },
   {
     "word": "It fails silently.",
     "explains": "它静默失败了。【描述问题】silently 没有任何提示",
-    "freq": 11161
+    "freq": 11161,
+    "examples": [
+      {
+        "english": "It fails silently, so check the return value.",
+        "chinese": "它静默失败了，检查返回值。"
+      },
+      {
+        "english": "It fails silently in the background job.",
+        "chinese": "后台任务里它静默失败。"
+      }
+    ]
   },
   {
     "word": "The root cause is a race condition.",
     "explains": "根因是竞态条件。【复盘】race condition",
-    "freq": 4429
+    "freq": 4429,
+    "examples": [
+      {
+        "english": "The root cause is a race condition on the cache.",
+        "chinese": "根因是缓存上的竞态。"
+      },
+      {
+        "english": "The root cause is a race condition between tabs.",
+        "chinese": "根因是标签页之间的竞态。"
+      }
+    ]
   },
   {
     "word": "It's a regression from the previous release.",
     "explains": "这是上个版本的回归。【描述问题】regression 回归缺陷",
-    "freq": 21076
+    "freq": 21076,
+    "examples": [
+      {
+        "english": "It's a regression from the previous release.",
+        "chinese": "这是上个版本的回归。"
+      },
+      {
+        "english": "It's a regression from the previous release, confirmed by bisect.",
+        "chinese": "二分确认这是上个版本的回归。"
+      }
+    ]
   },
   {
     "word": "The behavior differs between platforms.",
     "explains": "不同平台行为不一致。【描述问题】differ between",
-    "freq": 33230
+    "freq": 33230,
+    "examples": [
+      {
+        "english": "The behavior differs between platforms on iOS.",
+        "chinese": "在 iOS 上不同平台行为不一致。"
+      },
+      {
+        "english": "The behavior differs between platforms for dates.",
+        "chinese": "日期在不同平台行为不一致。"
+      }
+    ]
   },
   {
     "word": "Memory usage keeps climbing.",
     "explains": "内存占用持续上涨。【描述问题】climb 攀升",
-    "freq": 22839
+    "freq": 22839,
+    "examples": [
+      {
+        "english": "Memory usage keeps climbing during the import.",
+        "chinese": "导入时内存占用持续上涨。"
+      },
+      {
+        "english": "Memory usage keeps climbing until the OOM kill.",
+        "chinese": "内存占用持续上涨直到 OOM 被杀。"
+      }
+    ]
   },
   {
     "word": "The request times out after 30 seconds.",
     "explains": "请求 30 秒后超时。【描述问题】time out",
-    "freq": 2042
+    "freq": 2042,
+    "examples": [
+      {
+        "english": "The request times out after 30 seconds on large payloads.",
+        "chinese": "大请求体时 30 秒后超时。"
+      },
+      {
+        "english": "The request times out after 30 seconds, so raise the limit.",
+        "chinese": "30 秒后超时，提高限制。"
+      }
+    ]
   },
   {
     "word": "One option is to cache the result.",
     "explains": "一个方案是缓存结果。【提方案】",
-    "freq": 20171
+    "freq": 20171,
+    "examples": [
+      {
+        "english": "One option is to cache the result for an hour.",
+        "chinese": "一个方案是缓存结果一小时。"
+      },
+      {
+        "english": "One option is to cache the result at the edge.",
+        "chinese": "一个方案是在边缘缓存结果。"
+      }
+    ]
   },
   {
     "word": "Alternatively, we could batch the requests.",
     "explains": "或者，我们可以批量请求。【提方案】alternatively 另一种选择",
-    "freq": 41814
+    "freq": 41814,
+    "examples": [
+      {
+        "english": "Alternatively, we could batch the requests per user.",
+        "chinese": "或者，按用户批量请求。"
+      },
+      {
+        "english": "Alternatively, we could batch the requests to reduce overhead.",
+        "chinese": "或者，批量请求减少开销。"
+      }
+    ]
   },
   {
     "word": "The trade-off is complexity versus performance.",
     "explains": "权衡是复杂度与性能。【权衡】trade-off 取舍",
-    "freq": 17104
+    "freq": 17104,
+    "examples": [
+      {
+        "english": "The trade-off is complexity versus performance here.",
+        "chinese": "这里的权衡是复杂度与性能。"
+      },
+      {
+        "english": "The trade-off is complexity versus performance, so keep it simple.",
+        "chinese": "权衡是复杂度与性能，保持简单。"
+      }
+    ]
   },
   {
     "word": "This approach scales better.",
     "explains": "这个方案扩展性更好。【评价方案】scale 扩展",
-    "freq": 9799
+    "freq": 9799,
+    "examples": [
+      {
+        "english": "This approach scales better with more workers.",
+        "chinese": "这个方案加 worker 扩展性更好。"
+      },
+      {
+        "english": "This approach scales better for read-heavy traffic.",
+        "chinese": "这个方案对读多流量扩展性更好。"
+      }
+    ]
   },
   {
     "word": "It's simpler but less flexible.",
     "explains": "更简单但不够灵活。【权衡】",
-    "freq": 10735
+    "freq": 10735,
+    "examples": [
+      {
+        "english": "It's simpler but less flexible for future changes.",
+        "chinese": "更简单但将来改动不够灵活。"
+      },
+      {
+        "english": "It's simpler but less flexible for custom cases.",
+        "chinese": "更简单但自定义场景不够灵活。"
+      }
+    ]
   },
   {
     "word": "We could start with the simplest solution.",
     "explains": "我们可以从最简单的方案开始。【提方案】",
-    "freq": 15003
+    "freq": 15003,
+    "examples": [
+      {
+        "english": "We could start with the simplest solution and iterate.",
+        "chinese": "我们可以从最简单方案开始再迭代。"
+      },
+      {
+        "english": "We could start with the simplest solution that works.",
+        "chinese": "从能用的最简单方案开始。"
+      }
+    ]
   },
   {
     "word": "Let's weigh the pros and cons.",
     "explains": "我们权衡一下利弊。【讨论】weigh pros and cons",
-    "freq": 13284
+    "freq": 13284,
+    "examples": [
+      {
+        "english": "Let's weigh the pros and cons of each option.",
+        "chinese": "我们权衡一下每个方案的利弊。"
+      },
+      {
+        "english": "Let's weigh the pros and cons before deciding.",
+        "chinese": "决定前权衡利弊。"
+      }
+    ]
   },
   {
     "word": "The downside is the extra latency.",
     "explains": "缺点是额外延迟。【权衡】downside 缺点",
-    "freq": 17300
+    "freq": 17300,
+    "examples": [
+      {
+        "english": "The downside is the extra latency from the hop.",
+        "chinese": "缺点是这一跳的额外延迟。"
+      },
+      {
+        "english": "The downside is the extra latency under load.",
+        "chinese": "缺点是负载下的额外延迟。"
+      }
+    ]
   },
   {
     "word": "It adds some overhead but improves reliability.",
     "explains": "增加开销但提升可靠性。【权衡】overhead 额外开销",
-    "freq": 30660
+    "freq": 30660,
+    "examples": [
+      {
+        "english": "It adds some overhead but improves reliability a lot.",
+        "chinese": "增加开销但大幅提升可靠性。"
+      },
+      {
+        "english": "It adds some overhead but improves reliability under failure.",
+        "chinese": "增加开销但提升故障时可靠性。"
+      }
+    ]
   },
   {
     "word": "I'd lean towards option B.",
     "explains": "我倾向于方案 B。【表态】lean towards 倾向",
-    "freq": 4579
+    "freq": 4579,
+    "examples": [
+      {
+        "english": "I'd lean towards option B for the simplicity.",
+        "chinese": "出于简单我倾向方案 B。"
+      },
+      {
+        "english": "I'd lean towards option B unless we need scale.",
+        "chinese": "除非要扩展，我倾向方案 B。"
+      }
+    ]
   },
   {
     "word": "We should benchmark before deciding.",
     "explains": "决定前应该做基准测试。【建议】benchmark 基准测试",
-    "freq": 44747
+    "freq": 44747,
+    "examples": [
+      {
+        "english": "We should benchmark before deciding on the library.",
+        "chinese": "定库之前应该做基准测试。"
+      },
+      {
+        "english": "We should benchmark before deciding the query strategy.",
+        "chinese": "定查询策略前应该做基准测试。"
+      }
+    ]
   },
   {
     "word": "This keeps the door open for future changes.",
     "explains": "这为将来改动留了余地。【评价方案】keep the door open",
-    "freq": 1838
+    "freq": 1838,
+    "examples": [
+      {
+        "english": "This keeps the door open for future changes.",
+        "chinese": "这为将来改动留了余地。"
+      },
+      {
+        "english": "This keeps the door open for future changes without a rewrite.",
+        "chinese": "不用重写就为将来改动留余地。"
+      }
+    ]
   },
   {
     "word": "Let's not over-engineer it.",
     "explains": "别过度设计。【建议】over-engineer",
-    "freq": 3638
+    "freq": 3638,
+    "examples": [
+      {
+        "english": "Let's not over-engineer it for a small team.",
+        "chinese": "小团队别过度设计。"
+      },
+      {
+        "english": "Let's not over-engineer it before we have users.",
+        "chinese": "有用户前别过度设计。"
+      }
+    ]
   },
   {
     "word": "We can revisit this if it becomes a problem.",
     "explains": "真成问题再回来看。【决策】revisit 之后再讨论",
-    "freq": 20820
+    "freq": 20820,
+    "examples": [
+      {
+        "english": "We can revisit this if it becomes a problem.",
+        "chinese": "真成问题再回来看。"
+      },
+      {
+        "english": "We can revisit this if it becomes a problem at scale.",
+        "chinese": "规模上成问题再回来看。"
+      }
+    ]
   },
   {
     "word": "LGTM, just a couple of nits.",
     "explains": "我这边没问题，就几个小点。【评审】LGTM = Looks good to me；nit 小毛病",
-    "freq": 42673
+    "freq": 42673,
+    "examples": [
+      {
+        "english": "LGTM, just a couple of nits about naming.",
+        "chinese": "我这边没问题，就几个命名小点。"
+      },
+      {
+        "english": "LGTM, just a couple of nits—no blockers.",
+        "chinese": "我这边没问题，几个小点——不阻塞。"
+      }
+    ]
   },
   {
     "word": "Could you split this into smaller PRs?",
     "explains": "能拆成更小的 PR 吗？【评审】split into",
-    "freq": 3299
+    "freq": 3299,
+    "examples": [
+      {
+        "english": "Could you split this into smaller PRs for review?",
+        "chinese": "能拆成更小的 PR 方便评审吗？"
+      },
+      {
+        "english": "Could you split this into smaller PRs by module?",
+        "chinese": "能按模块拆成更小的 PR 吗？"
+      }
+    ]
   },
   {
     "word": "This adds unnecessary complexity.",
     "explains": "这增加了不必要的复杂度。【评审】",
-    "freq": 17104
+    "freq": 17104,
+    "examples": [
+      {
+        "english": "This adds unnecessary complexity for a simple feature.",
+        "chinese": "简单功能这样增加了不必要的复杂度。"
+      },
+      {
+        "english": "This adds unnecessary complexity without clear benefit.",
+        "chinese": "没有明显收益却增加不必要的复杂度。"
+      }
+    ]
   },
   {
     "word": "We already have a helper for this.",
     "explains": "我们已经有现成的工具函数了。【评审】helper 辅助函数",
-    "freq": 13212
+    "freq": 13212,
+    "examples": [
+      {
+        "english": "We already have a helper for this in utils.",
+        "chinese": "utils 里我们已经有现成的工具函数。"
+      },
+      {
+        "english": "We already have a helper for this—please reuse it.",
+        "chinese": "已有工具函数——请复用。"
+      }
+    ]
   },
   {
     "word": "Nit: this variable name is misleading.",
     "explains": "小问题：这个变量名有误导性。【评审】nit 非阻塞小意见",
-    "freq": 36757
+    "freq": 36757,
+    "examples": [
+      {
+        "english": "Nit: this variable name is misleading—rename it.",
+        "chinese": "小问题：这个变量名有误导性——改个名。"
+      },
+      {
+        "english": "Nit: this variable name is misleading about the type.",
+        "chinese": "小问题：变量名对类型有误导。"
+      }
+    ]
   },
   {
     "word": "Should this be behind a feature flag?",
     "explains": "这个应该放在功能开关后面吗？【评审】feature flag 功能开关",
-    "freq": 6389
+    "freq": 6389,
+    "examples": [
+      {
+        "english": "Should this be behind a feature flag for rollout?",
+        "chinese": "这个应该放在功能开关后面灰度吗？"
+      },
+      {
+        "english": "Should this be behind a feature flag to reduce risk?",
+        "chinese": "为降低风险应该放开关后面吗？"
+      }
+    ]
   },
   {
     "word": "What happens if the input is null?",
     "explains": "输入为 null 会怎样？【评审】边界情况提问",
-    "freq": 25903
+    "freq": 25903,
+    "examples": [
+      {
+        "english": "What happens if the input is null here?",
+        "chinese": "这里输入为 null 会怎样？"
+      },
+      {
+        "english": "What happens if the input is null or empty?",
+        "chinese": "输入为 null 或空会怎样？"
+      }
+    ]
   },
   {
     "word": "Could you add a test for the edge case?",
     "explains": "能给边界情况补个测试吗？【评审】edge case 边界情况",
-    "freq": 2277
+    "freq": 2277,
+    "examples": [
+      {
+        "english": "Could you add a test for the edge case with empty input?",
+        "chinese": "能给空输入的边界情况补个测试吗？"
+      },
+      {
+        "english": "Could you add a test for the edge case on logout?",
+        "chinese": "能给登出的边界情况补个测试吗？"
+      }
+    ]
   },
   {
     "word": "I'd rename this for clarity.",
     "explains": "为了清晰我会改个名。【评审】for clarity 为了清楚",
-    "freq": 39890
+    "freq": 39890,
+    "examples": [
+      {
+        "english": "I'd rename this for clarity—it's not a list.",
+        "chinese": "为了清晰我会改个名——它不是列表。"
+      },
+      {
+        "english": "I'd rename this for clarity around the unit.",
+        "chinese": "为了明确单位我会改个名。"
+      }
+    ]
   },
   {
     "word": "This duplicates logic in another module.",
     "explains": "这重复了另一个模块的逻辑。【评审】duplicate 重复",
-    "freq": 32715
+    "freq": 32715,
+    "examples": [
+      {
+        "english": "This duplicates logic in another module, so extract it.",
+        "chinese": "这重复了另一个模块的逻辑，抽出来。"
+      },
+      {
+        "english": "This duplicates logic in the payment module.",
+        "chinese": "这重复了支付模块的逻辑。"
+      }
+    ]
   },
   {
     "word": "Can we avoid the breaking change?",
     "explains": "能避免破坏性变更吗？【评审】breaking change",
-    "freq": 1984
+    "freq": 1984,
+    "examples": [
+      {
+        "english": "Can we avoid the breaking change with a shim?",
+        "chinese": "能用兼容层避免破坏性变更吗？"
+      },
+      {
+        "english": "Can we avoid the breaking change by keeping the old field?",
+        "chinese": "保留旧字段能避免破坏性变更吗？"
+      }
+    ]
   },
   {
     "word": "Please update the docs as well.",
     "explains": "文档也请更新。【评审】",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "Please update the docs as well when you change the API.",
+        "chinese": "改 API 时文档也请更新。"
+      },
+      {
+        "english": "Please update the docs as well—they're user-facing.",
+        "chinese": "文档也请更新——是用户可见的。"
+      }
+    ]
   },
   {
     "word": "Blocking on the failing test.",
     "explains": "失败的测试是阻塞项。【评审】blocking 阻塞",
-    "freq": 6971
+    "freq": 6971,
+    "examples": [
+      {
+        "english": "Blocking on the failing test before merge.",
+        "chinese": "合并前因失败测试阻塞。"
+      },
+      {
+        "english": "Blocking on the failing test in CI.",
+        "chinese": "CI 里失败测试是阻塞项。"
+      }
+    ]
   },
   {
     "word": "Approved with minor comments.",
     "explains": "通过，有小意见。【评审】",
-    "freq": 6683
+    "freq": 6683,
+    "examples": [
+      {
+        "english": "Approved with minor comments—no need to re-review.",
+        "chinese": "通过，有小意见——不用再审。"
+      },
+      {
+        "english": "Approved with minor comments about style.",
+        "chinese": "通过，有风格上的小意见。"
+      }
+    ]
   },
   {
     "word": "Just to make sure I understand…",
     "explains": "确认一下我的理解……【对齐】",
-    "freq": 235
+    "freq": 235,
+    "examples": [
+      {
+        "english": "Just to make sure I understand, we ship on Friday?",
+        "chinese": "确认一下我的理解，我们周五发？"
+      },
+      {
+        "english": "Just to make sure I understand, this is opt-in?",
+        "chinese": "确认一下我的理解，这是可选的？"
+      }
+    ]
   },
   {
     "word": "So the plan is to…",
     "explains": "所以计划是……【对齐】复述确认",
-    "freq": 559
+    "freq": 559,
+    "examples": [
+      {
+        "english": "So the plan is to ship the fix tomorrow, right?",
+        "chinese": "所以计划是明天发修复，对吗？"
+      },
+      {
+        "english": "So the plan is to migrate first, then refactor?",
+        "chinese": "所以计划是先迁移再重构？"
+      }
+    ]
   },
   {
     "word": "Let me restate that in my own words.",
     "explains": "我用自己的话复述一下。【对齐】restate 重述",
-    "freq": 628
+    "freq": 628,
+    "examples": [
+      {
+        "english": "Let me restate that in my own words to check.",
+        "chinese": "我用自己的话复述一下确认。"
+      },
+      {
+        "english": "Let me restate that in my own words: we delay the launch.",
+        "chinese": "我复述一下：我们推迟上线。"
+      }
+    ]
   },
   {
     "word": "Are we talking about the same thing?",
     "explains": "我们说的是同一件事吗？【对齐】",
-    "freq": 244
+    "freq": 244,
+    "examples": [
+      {
+        "english": "Are we talking about the same thing—the cache or the DB?",
+        "chinese": "我们说的是同一件事吗——缓存还是数据库？"
+      },
+      {
+        "english": "Are we talking about the same thing here?",
+        "chinese": "我们说的是同一件事吗？"
+      }
+    ]
   },
   {
     "word": "That's not quite what I meant.",
     "explains": "我不是这个意思。【澄清】",
-    "freq": 760
+    "freq": 760,
+    "examples": [
+      {
+        "english": "That's not quite what I meant—I meant the other endpoint.",
+        "chinese": "我不是这个意思——我是说另一个接口。"
+      },
+      {
+        "english": "That's not quite what I meant, so let me clarify.",
+        "chinese": "我不是这个意思，我澄清一下。"
+      }
+    ]
   },
   {
     "word": "Can we clarify the scope first?",
     "explains": "能先明确范围吗？【对齐】scope 范围",
-    "freq": 10613
+    "freq": 10613,
+    "examples": [
+      {
+        "english": "Can we clarify the scope first before estimating?",
+        "chinese": "估算前能先明确范围吗？"
+      },
+      {
+        "english": "Can we clarify the scope first—what's in and out?",
+        "chinese": "能先明确范围吗——哪些做哪些不做？"
+      }
+    ]
   },
   {
     "word": "What's out of scope here?",
     "explains": "哪些不在范围内？【对齐】out of scope",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "What's out of scope here—the export feature?",
+        "chinese": "哪些不在范围内——导出功能吗？"
+      },
+      {
+        "english": "What's out of scope here so we don't overbuild?",
+        "chinese": "哪些不在范围内，避免做多？"
+      }
+    ]
   },
   {
     "word": "I want to make sure we're aligned.",
     "explains": "我想确认我们达成一致。【对齐】aligned 对齐",
-    "freq": 17725
+    "freq": 17725,
+    "examples": [
+      {
+        "english": "I want to make sure we're aligned on the deadline.",
+        "chinese": "我想确认我们在截止日期上达成一致。"
+      },
+      {
+        "english": "I want to make sure we're aligned before we start.",
+        "chinese": "开始前我想确认我们达成一致。"
+      }
+    ]
   },
   {
     "word": "Could you give an example?",
     "explains": "能举个例子吗？【澄清】",
-    "freq": 1543
+    "freq": 1543,
+    "examples": [
+      {
+        "english": "Could you give an example of the failure?",
+        "chinese": "能举个失败的例子吗？"
+      },
+      {
+        "english": "Could you give an example of the expected output?",
+        "chinese": "能举个期望输出的例子吗？"
+      }
+    ]
   },
   {
     "word": "Let's define the acceptance criteria.",
     "explains": "我们定义一下验收标准。【对齐】acceptance criteria",
-    "freq": 15208
+    "freq": 15208,
+    "examples": [
+      {
+        "english": "Let's define the acceptance criteria before coding.",
+        "chinese": "编码前我们定义一下验收标准。"
+      },
+      {
+        "english": "Let's define the acceptance criteria with the product team.",
+        "chinese": "和产品团队定义验收标准。"
+      }
+    ]
   },
   {
     "word": "I see it differently.",
     "explains": "我的看法不同。【分歧】",
-    "freq": 3955
+    "freq": 3955,
+    "examples": [
+      {
+        "english": "I see it differently—the risk is too high.",
+        "chinese": "我的看法不同——风险太高。"
+      },
+      {
+        "english": "I see it differently from the data's perspective.",
+        "chinese": "从数据角度看我的看法不同。"
+      }
+    ]
   },
   {
     "word": "I'm not convinced by that argument.",
     "explains": "这个论点说服不了我。【分歧】convinced 被说服",
-    "freq": 3150
+    "freq": 3150,
+    "examples": [
+      {
+        "english": "I'm not convinced by that argument about latency.",
+        "chinese": "关于延迟的论点说服不了我。"
+      },
+      {
+        "english": "I'm not convinced by that argument without data.",
+        "chinese": "没数据这论点说服不了我。"
+      }
+    ]
   },
   {
     "word": "That assumes X, which may not hold.",
     "explains": "那假设了 X，而 X 未必成立。【分歧】hold 成立",
-    "freq": 19945
+    "freq": 19945,
+    "examples": [
+      {
+        "english": "That assumes traffic stays flat, which may not hold.",
+        "chinese": "那假设流量不变，而未必成立。"
+      },
+      {
+        "english": "That assumes the cache is always warm, which may not hold.",
+        "chinese": "那假设缓存总是热的，而未必成立。"
+      }
+    ]
   },
   {
     "word": "With respect, I think that's risky.",
     "explains": "恕我直言，我觉得这有风险。【分歧】with respect 礼貌开场",
-    "freq": 4980
+    "freq": 4980,
+    "examples": [
+      {
+        "english": "With respect, I think that's risky without tests.",
+        "chinese": "恕我直言，没测试这有风险。"
+      },
+      {
+        "english": "With respect, I think that's risky for the launch.",
+        "chinese": "恕我直言，上线这么做有风险。"
+      }
+    ]
   },
   {
     "word": "Let's look at the data.",
     "explains": "我们看数据吧。【讨论】",
-    "freq": 2045
+    "freq": 2045,
+    "examples": [
+      {
+        "english": "Let's look at the data before arguing.",
+        "chinese": "争论前先看数据。"
+      },
+      {
+        "english": "Let's look at the data from last week's release.",
+        "chinese": "看上周发布的数据。"
+      }
+    ]
   },
   {
     "word": "Have we considered the edge cases?",
     "explains": "考虑过边界情况吗？【讨论】",
-    "freq": 2370
+    "freq": 2370,
+    "examples": [
+      {
+        "english": "Have we considered the edge cases with empty input?",
+        "chinese": "考虑过空输入的边界情况吗？"
+      },
+      {
+        "english": "Have we considered the edge cases on mobile?",
+        "chinese": "考虑过移动端的边界情况吗？"
+      }
+    ]
   },
   {
     "word": "I'd push back on that.",
     "explains": "我对此有异议。【分歧】push back 反对",
-    "freq": 1065
+    "freq": 1065,
+    "examples": [
+      {
+        "english": "I'd push back on that—the migration is risky.",
+        "chinese": "我对此有异议——迁移有风险。"
+      },
+      {
+        "english": "I'd push back on that timeline.",
+        "chinese": "我对这个时间线有异议。"
+      }
+    ]
   },
   {
     "word": "We're optimizing the wrong thing.",
     "explains": "我们在优化错误的东西。【分歧】optimize 优化",
-    "freq": 227
+    "freq": 227,
+    "examples": [
+      {
+        "english": "We're optimizing the wrong thing—latency isn't the issue.",
+        "chinese": "我们在优化错误的东西——延迟不是问题。"
+      },
+      {
+        "english": "We're optimizing the wrong thing before profiling.",
+        "chinese": "性能分析前我们在优化错误的东西。"
+      }
+    ]
   },
   {
     "word": "The evidence doesn't support that.",
     "explains": "证据不支持这个结论。【分歧】evidence 证据",
-    "freq": 1083
+    "freq": 1083,
+    "examples": [
+      {
+        "english": "The evidence doesn't support that conclusion.",
+        "chinese": "证据不支持这个结论。"
+      },
+      {
+        "english": "The evidence doesn't support that assumption about users.",
+        "chinese": "证据不支持关于用户的这个假设。"
+      }
+    ]
   },
   {
     "word": "I'm open to being persuaded.",
     "explains": "我愿意被说服。【分歧】persuade 说服",
-    "freq": 9476
+    "freq": 9476,
+    "examples": [
+      {
+        "english": "I'm open to being persuaded if you have data.",
+        "chinese": "如果你有数据，我愿意被说服。"
+      },
+      {
+        "english": "I'm open to being persuaded, but I need numbers.",
+        "chinese": "我愿意被说服，但需要数据。"
+      }
+    ]
   },
   {
     "word": "Can we test that assumption?",
     "explains": "能验证那个假设吗？【讨论】assumption 假设",
-    "freq": 10153
+    "freq": 10153,
+    "examples": [
+      {
+        "english": "Can we test that assumption with a small experiment?",
+        "chinese": "能用小实验验证那个假设吗？"
+      },
+      {
+        "english": "Can we test that assumption in staging?",
+        "chinese": "能在预发验证那个假设吗？"
+      }
+    ]
   },
   {
     "word": "Let's agree on the goal first.",
     "explains": "先就目标达成一致。【对齐】",
-    "freq": 2404
+    "freq": 2404,
+    "examples": [
+      {
+        "english": "Let's agree on the goal first, then the design.",
+        "chinese": "先就目标达成一致，再谈设计。"
+      },
+      {
+        "english": "Let's agree on the goal first to avoid scope creep.",
+        "chinese": "先定目标避免范围蔓延。"
+      }
+    ]
   },
   {
     "word": "What problem are we actually solving?",
     "explains": "我们到底在解决什么问题？【架构讨论】",
-    "freq": 9263
+    "freq": 9263,
+    "examples": [
+      {
+        "english": "What problem are we actually solving with this service?",
+        "chinese": "这个服务到底在解决什么问题？"
+      },
+      {
+        "english": "What problem are we actually solving—the symptom or the cause?",
+        "chinese": "我们到底在解决什么问题——症状还是根因？"
+      }
+    ]
   },
   {
     "word": "This creates tight coupling.",
     "explains": "这造成了紧耦合。【架构讨论】tight coupling",
-    "freq": 30446
+    "freq": 30446,
+    "examples": [
+      {
+        "english": "This creates tight coupling between the modules.",
+        "chinese": "这造成了模块间的紧耦合。"
+      },
+      {
+        "english": "This creates tight coupling to the database schema.",
+        "chinese": "这造成了对数据库 schema 的紧耦合。"
+      }
+    ]
   },
   {
     "word": "The abstraction leaks.",
     "explains": "这个抽象有泄漏。【架构讨论】leaky abstraction",
-    "freq": 48877
+    "freq": 48877,
+    "examples": [
+      {
+        "english": "The abstraction leaks when the network fails.",
+        "chinese": "网络失败时这个抽象有泄漏。"
+      },
+      {
+        "english": "The abstraction leaks the SQL details.",
+        "chinese": "这个抽象泄漏了 SQL 细节。"
+      }
+    ]
   },
   {
     "word": "We need to define clear boundaries.",
     "explains": "需要定义清晰的边界。【架构讨论】boundary 边界",
-    "freq": 7353
+    "freq": 7353,
+    "examples": [
+      {
+        "english": "We need to define clear boundaries between services.",
+        "chinese": "服务之间需要定义清晰的边界。"
+      },
+      {
+        "english": "We need to define clear boundaries for the data layer.",
+        "chinese": "数据层需要定义清晰的边界。"
+      }
+    ]
   },
   {
     "word": "It's a single point of failure.",
     "explains": "这是单点故障。【架构讨论】single point of failure",
-    "freq": 2620
+    "freq": 2620,
+    "examples": [
+      {
+        "english": "It's a single point of failure for all reads.",
+        "chinese": "这对所有读是单点故障。"
+      },
+      {
+        "english": "It's a single point of failure without a replica.",
+        "chinese": "没有副本它是单点故障。"
+      }
+    ]
   },
   {
     "word": "How does this affect backward compatibility?",
     "explains": "这如何影响向后兼容？【架构讨论】backward compatibility",
-    "freq": 32055
+    "freq": 32055,
+    "examples": [
+      {
+        "english": "How does this affect backward compatibility for clients?",
+        "chinese": "这如何影响客户端的向后兼容？"
+      },
+      {
+        "english": "How does this affect backward compatibility of the API?",
+        "chinese": "这如何影响 API 的向后兼容？"
+      }
+    ]
   },
   {
     "word": "The migration path needs to be planned.",
     "explains": "迁移路径需要规划。【架构讨论】migration path",
-    "freq": 16892
+    "freq": 16892,
+    "examples": [
+      {
+        "english": "The migration path needs to be planned for existing users.",
+        "chinese": "现有用户的迁移路径需要规划。"
+      },
+      {
+        "english": "The migration path needs to be planned before the schema change.",
+        "chinese": "改 schema 前迁移路径需要规划。"
+      }
+    ]
   },
   {
     "word": "Let's keep the interface stable.",
     "explains": "保持接口稳定。【架构讨论】",
-    "freq": 15088
+    "freq": 15088,
+    "examples": [
+      {
+        "english": "Let's keep the interface stable during the refactor.",
+        "chinese": "重构期间保持接口稳定。"
+      },
+      {
+        "english": "Let's keep the interface stable for downstream users.",
+        "chinese": "为下游用户保持接口稳定。"
+      }
+    ]
   },
   {
     "word": "This belongs in the adapter layer.",
     "explains": "这应该放在适配层。【架构讨论】adapter layer",
-    "freq": 6808
+    "freq": 6808,
+    "examples": [
+      {
+        "english": "This belongs in the adapter layer, not the view.",
+        "chinese": "这应该放在适配层，不是视图层。"
+      },
+      {
+        "english": "This belongs in the adapter layer for portability.",
+        "chinese": "为了可移植性这应放适配层。"
+      }
+    ]
   },
   {
     "word": "We should avoid premature optimization.",
     "explains": "应避免过早优化。【架构讨论】premature optimization",
-    "freq": 48995
+    "freq": 48995,
+    "examples": [
+      {
+        "english": "We should avoid premature optimization without metrics.",
+        "chinese": "没有指标应避免过早优化。"
+      },
+      {
+        "english": "We should avoid premature optimization in the first version.",
+        "chinese": "第一版应避免过早优化。"
+      }
+    ]
   },
   {
     "word": "The dependency is unmaintained.",
     "explains": "这个依赖没人维护了。【架构讨论】unmaintained",
-    "freq": 33130
+    "freq": 33130,
+    "examples": [
+      {
+        "english": "The dependency is unmaintained since last year.",
+        "chinese": "这个依赖去年起没人维护了。"
+      },
+      {
+        "english": "The dependency is unmaintained, so we should fork it.",
+        "chinese": "依赖没人维护，我们该 fork。"
+      }
+    ]
   },
   {
     "word": "Can we solve this without a new library?",
     "explains": "能不用新库解决吗？【架构讨论】",
-    "freq": 2611
+    "freq": 2611,
+    "examples": [
+      {
+        "english": "Can we solve this without a new library for a small feature?",
+        "chinese": "小功能能不用新库解决吗？"
+      },
+      {
+        "english": "Can we solve this without a new library and extra bundle size?",
+        "chinese": "能不用新库、不加包体积解决吗？"
+      }
+    ]
   },
   {
     "word": "We're seeing elevated error rates.",
     "explains": "错误率升高。【线上问题】elevated 偏高的",
-    "freq": 12278
+    "freq": 12278,
+    "examples": [
+      {
+        "english": "We're seeing elevated error rates after the deploy.",
+        "chinese": "部署后错误率升高。"
+      },
+      {
+        "english": "We're seeing elevated error rates on one region.",
+        "chinese": "一个区域的错误率升高。"
+      }
+    ]
   },
   {
     "word": "The service is degraded.",
     "explains": "服务降级了。【线上问题】degraded",
-    "freq": 23233
+    "freq": 23233,
+    "examples": [
+      {
+        "english": "The service is degraded but still serving traffic.",
+        "chinese": "服务降级了但还在处理流量。"
+      },
+      {
+        "english": "The service is degraded for write requests.",
+        "chinese": "服务的写请求降级了。"
+      }
+    ]
   },
   {
     "word": "Let's roll back the last deploy.",
     "explains": "回滚上次发布。【线上问题】roll back",
-    "freq": 12028
+    "freq": 12028,
+    "examples": [
+      {
+        "english": "Let's roll back the last deploy and investigate.",
+        "chinese": "回滚上次发布再调查。"
+      },
+      {
+        "english": "Let's roll back the last deploy before more damage.",
+        "chinese": "造成更多损失前回滚上次发布。"
+      }
+    ]
   },
   {
     "word": "I'm investigating the root cause.",
     "explains": "我在查根因。【线上问题】root cause",
-    "freq": 4429
+    "freq": 4429,
+    "examples": [
+      {
+        "english": "I'm investigating the root cause with the traces.",
+        "chinese": "我在用链路追踪查根因。"
+      },
+      {
+        "english": "I'm investigating the root cause, will update in ten.",
+        "chinese": "我在查根因，十分钟后更新。"
+      }
+    ]
   },
   {
     "word": "The incident is contained.",
     "explains": "事故已控制。【线上问题】contained 受控",
-    "freq": 6990
+    "freq": 6990,
+    "examples": [
+      {
+        "english": "The incident is contained and traffic is normal.",
+        "chinese": "事故已控制，流量正常。"
+      },
+      {
+        "english": "The incident is contained, but we need a postmortem.",
+        "chinese": "事故已控制，但需要复盘。"
+      }
+    ]
   },
   {
     "word": "We need a postmortem.",
     "explains": "需要复盘。【线上问题】postmortem 事后复盘",
-    "freq": 14003
+    "freq": 14003,
+    "examples": [
+      {
+        "english": "We need a postmortem for this outage.",
+        "chinese": "这次故障需要复盘。"
+      },
+      {
+        "english": "We need a postmortem with clear action items.",
+        "chinese": "需要带明确行动项的复盘。"
+      }
+    ]
   },
   {
     "word": "This was caused by a config change.",
     "explains": "是配置变更引起的。【线上问题】",
-    "freq": 1891
+    "freq": 1891,
+    "examples": [
+      {
+        "english": "This was caused by a config change on the proxy.",
+        "chinese": "这是代理上的配置变更引起的。"
+      },
+      {
+        "english": "This was caused by a config change nobody reviewed.",
+        "chinese": "这是无人评审的配置变更引起的。"
+      }
+    ]
   },
   {
     "word": "Let's add monitoring for this.",
     "explains": "给这个加监控。【线上问题】monitoring",
-    "freq": 8178
+    "freq": 8178,
+    "examples": [
+      {
+        "english": "Let's add monitoring for this failure mode.",
+        "chinese": "给这个故障模式加监控。"
+      },
+      {
+        "english": "Let's add monitoring for this queue depth.",
+        "chinese": "给队列深度加监控。"
+      }
+    ]
   },
   {
     "word": "It's a false alarm.",
     "explains": "是误报。【线上问题】false alarm",
-    "freq": 2317
+    "freq": 2317,
+    "examples": [
+      {
+        "english": "It's a false alarm from the threshold.",
+        "chinese": "这是阈值导致的误报。"
+      },
+      {
+        "english": "It's a false alarm, so tune the alert.",
+        "chinese": "是误报，调一下告警。"
+      }
+    ]
   },
   {
     "word": "We're back to normal.",
     "explains": "已恢复正常。【线上问题】",
-    "freq": 863
+    "freq": 863,
+    "examples": [
+      {
+        "english": "We're back to normal after the rollback.",
+        "chinese": "回滚后已恢复正常。"
+      },
+      {
+        "english": "We're back to normal and monitoring closely.",
+        "chinese": "已恢复正常并密切监控。"
+      }
+    ]
   },
   {
     "word": "Let's summarize the key points.",
     "explains": "总结一下要点。【收尾】",
-    "freq": 27621
+    "freq": 27621,
+    "examples": [
+      {
+        "english": "Let's summarize the key points before we wrap up.",
+        "chinese": "收尾前总结一下要点。"
+      },
+      {
+        "english": "Let's summarize the key points and owners.",
+        "chinese": "总结要点和负责人。"
+      }
+    ]
   },
   {
     "word": "The next step is to write a proposal.",
     "explains": "下一步是写方案。【收尾】proposal 提案",
-    "freq": 4105
+    "freq": 4105,
+    "examples": [
+      {
+        "english": "The next step is to write a proposal for review.",
+        "chinese": "下一步是写方案供评审。"
+      },
+      {
+        "english": "The next step is to write a proposal with options.",
+        "chinese": "下一步是写带选项的方案。"
+      }
+    ]
   },
   {
     "word": "I'll create a tracking issue.",
     "explains": "我建个跟踪 issue。【收尾】tracking issue",
-    "freq": 3841
+    "freq": 3841,
+    "examples": [
+      {
+        "english": "I'll create a tracking issue for the follow-ups.",
+        "chinese": "后续事项我建个跟踪 issue。"
+      },
+      {
+        "english": "I'll create a tracking issue and link the PRs.",
+        "chinese": "我建跟踪 issue 并关联 PR。"
+      }
+    ]
   },
   {
     "word": "Who owns this?",
     "explains": "谁负责？【收尾】own 负责",
-    "freq": 3343
+    "freq": 3343,
+    "examples": [
+      {
+        "english": "Who owns this service now?",
+        "chinese": "这个服务现在谁负责？"
+      },
+      {
+        "english": "Who owns this migration after the handoff?",
+        "chinese": "交接后这次迁移谁负责？"
+      }
+    ]
   },
   {
     "word": "What's the ETA?",
     "explains": "预计什么时候完成？【收尾】ETA 预计完成时间",
-    "freq": 12538
+    "freq": 12538,
+    "examples": [
+      {
+        "english": "What's the ETA for the fix?",
+        "chinese": "修复预计什么时候完成？"
+      },
+      {
+        "english": "What's the ETA on the migration?",
+        "chinese": "迁移预计什么时候完成？"
+      }
+    ]
   },
   {
     "word": "Let's time-box this to one week.",
     "explains": "这个限定一周。【收尾】time-box 限时",
-    "freq": 851
+    "freq": 851,
+    "examples": [
+      {
+        "english": "Let's time-box this to one week and reassess.",
+        "chinese": "这个限定一周再评估。"
+      },
+      {
+        "english": "Let's time-box this to one week to stay focused.",
+        "chinese": "限定一周保持专注。"
+      }
+    ]
   },
   {
     "word": "We can defer this to the next cycle.",
     "explains": "可以推到下个周期。【收尾】defer 推迟",
-    "freq": 25386
+    "freq": 25386,
+    "examples": [
+      {
+        "english": "We can defer this to the next cycle.",
+        "chinese": "可以推到下个周期。"
+      },
+      {
+        "english": "We can defer this to the next cycle if it's not urgent.",
+        "chinese": "不急的话推到下个周期。"
+      }
+    ]
   },
   {
     "word": "Any blockers?",
     "explains": "有阻塞吗？【收尾】blocker 阻塞项",
-    "freq": 35677
+    "freq": 35677,
+    "examples": [
+      {
+        "english": "Any blockers before we ship today?",
+        "chinese": "今天上线前有阻塞吗？"
+      },
+      {
+        "english": "Any blockers on your side?",
+        "chinese": "你那边有阻塞吗？"
+      }
+    ]
   },
   {
     "word": "Sounds like we have a plan.",
     "explains": "看来我们有计划了。【收尾】",
-    "freq": 587
+    "freq": 587,
+    "examples": [
+      {
+        "english": "Sounds like we have a plan—let's start.",
+        "chinese": "看来我们有计划了——开始吧。"
+      },
+      {
+        "english": "Sounds like we have a plan and clear owners.",
+        "chinese": "看来我们有了计划和明确负责人。"
+      }
+    ]
   },
   {
     "word": "Thanks, everyone — good discussion.",
     "explains": "谢谢大家，讨论很有用。【收尾】",
-    "freq": 4230
+    "freq": 4230,
+    "examples": [
+      {
+        "english": "Thanks, everyone — good discussion today.",
+        "chinese": "谢谢大家，今天讨论很有用。"
+      },
+      {
+        "english": "Thanks, everyone — good discussion and clear next steps.",
+        "chinese": "谢谢大家，讨论很有用，下一步也清晰。"
+      }
+    ]
   },
   {
     "word": "Thanks for the detailed write-up.",
     "explains": "谢谢详细的说明。【社区】write-up 书面总结",
-    "freq": 7703
+    "freq": 7703,
+    "examples": [
+      {
+        "english": "Thanks for the detailed write-up on the incident.",
+        "chinese": "谢谢详细的事故说明。"
+      },
+      {
+        "english": "Thanks for the detailed write-up—it saved hours.",
+        "chinese": "谢谢详细说明——省了几小时。"
+      }
+    ]
   },
   {
     "word": "Great find — that fixed it.",
     "explains": "找到得好，问题解决了。【社区】",
-    "freq": 2041
+    "freq": 2041,
+    "examples": [
+      {
+        "english": "Great find — that fixed it after weeks.",
+        "chinese": "找到得好——几周的问题解决了。"
+      },
+      {
+        "english": "Great find — that fixed it in production.",
+        "chinese": "找到得好——生产问题解决了。"
+      }
+    ]
   },
   {
     "word": "Marking this as resolved.",
     "explains": "标记为已解决。【社区】resolved",
-    "freq": 14222
+    "freq": 14222,
+    "examples": [
+      {
+        "english": "Marking this as resolved after the deploy.",
+        "chinese": "部署后标记为已解决。"
+      },
+      {
+        "english": "Marking this as resolved; reopen if it returns.",
+        "chinese": "标记为已解决；再出现可重开。"
+      }
+    ]
   },
   {
     "word": "Closing in favor of #123.",
     "explains": "合并到 #123 关闭。【社区】in favor of 以……为准",
-    "freq": 2492
+    "freq": 2492,
+    "examples": [
+      {
+        "english": "Closing in favor of #123 which covers this.",
+        "chinese": "合并到覆盖此问题的 #123 关闭。"
+      },
+      {
+        "english": "Closing in favor of #123 to avoid duplicates.",
+        "chinese": "为避免重复合并到 #123 关闭。"
+      }
+    ]
   },
   {
     "word": "Sorry for the noise.",
     "explains": "抱歉打扰。【社区】noise 干扰信息",
-    "freq": 1666
+    "freq": 1666,
+    "examples": [
+      {
+        "english": "Sorry for the noise—false alarm on my side.",
+        "chinese": "抱歉打扰——我这边误报了。"
+      },
+      {
+        "english": "Sorry for the noise, I found the answer.",
+        "chinese": "抱歉打扰，我找到答案了。"
+      }
+    ]
   },
   {
     "word": "Please open a new issue for that.",
     "explains": "请另开 issue。【社区】",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "Please open a new issue for that separate bug.",
+        "chinese": "那个单独 bug 请另开 issue。"
+      },
+      {
+        "english": "Please open a new issue for that feature request.",
+        "chinese": "那个功能请求请另开 issue。"
+      }
+    ]
   },
   {
     "word": "This is a duplicate of #456.",
     "explains": "这跟 #456 重复。【社区】duplicate 重复项",
-    "freq": 12565
+    "freq": 12565,
+    "examples": [
+      {
+        "english": "This is a duplicate of #456, so closing.",
+        "chinese": "这跟 #456 重复，关闭。"
+      },
+      {
+        "english": "This is a duplicate of #456—please follow that.",
+        "chinese": "这跟 #456 重复——请跟那个。"
+      }
+    ]
   },
   {
     "word": "Happy to submit a PR.",
     "explains": "我可以提 PR。【社区】",
-    "freq": 8218
+    "freq": 8218,
+    "examples": [
+      {
+        "english": "Happy to submit a PR if you want the fix.",
+        "chinese": "需要修复的话我可以提 PR。"
+      },
+      {
+        "english": "Happy to submit a PR for the docs fix.",
+        "chinese": "文档修复我可以提 PR。"
+      }
+    ]
   },
   {
     "word": "I'll take a look this week.",
     "explains": "我这周看看。【社区】",
-    "freq": 450
+    "freq": 450,
+    "examples": [
+      {
+        "english": "I'll take a look this week and report back.",
+        "chinese": "我这周看看并反馈。"
+      },
+      {
+        "english": "I'll take a look this week if nothing urgent comes up.",
+        "chinese": "没紧急事我本周看看。"
+      }
+    ]
   },
   {
     "word": "Thanks for the quick turnaround.",
     "explains": "谢谢这么快处理。【社区】turnaround 处理周期",
-    "freq": 25743
+    "freq": 25743,
+    "examples": [
+      {
+        "english": "Thanks for the quick turnaround on the review.",
+        "chinese": "谢谢这么快评审。"
+      },
+      {
+        "english": "Thanks for the quick turnaround on the patch.",
+        "chinese": "谢谢这么快出补丁。"
+      }
+    ]
   }
 ]

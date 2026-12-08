@@ -2,590 +2,1770 @@
   {
     "word": "The build is red",
     "explains": "流水线红了",
-    "freq": 1264
+    "freq": 1264,
+    "examples": [
+      {
+        "english": "The build is red—check the failing job.",
+        "chinese": "流水线红了——看失败的 job。"
+      },
+      {
+        "english": "The build is red again after the merge.",
+        "chinese": "合并后流水线又红了。"
+      }
+    ]
   },
   {
     "word": "The build is green",
     "explains": "流水线全绿",
-    "freq": 1264
+    "freq": 1264,
+    "examples": [
+      {
+        "english": "The build is green, so we can merge.",
+        "chinese": "流水线全绿，可以合并。"
+      },
+      {
+        "english": "The build is green after the fix.",
+        "chinese": "修复后流水线全绿。"
+      }
+    ]
   },
   {
     "word": "The build is broken",
     "explains": "构建挂了",
-    "freq": 1264
+    "freq": 1264,
+    "examples": [
+      {
+        "english": "The build is broken on main, so stop merging.",
+        "chinese": "主干构建挂了，先别合并。"
+      },
+      {
+        "english": "The build is broken because of a missing dependency.",
+        "chinese": "构建挂了因为缺依赖。"
+      }
+    ]
   },
   {
     "word": "The build is failing",
     "explains": "构建失败",
-    "freq": 6292
+    "freq": 6292,
+    "examples": [
+      {
+        "english": "The build is failing on Windows only.",
+        "chinese": "构建只在 Windows 上失败。"
+      },
+      {
+        "english": "The build is failing at the test step.",
+        "chinese": "构建在测试步骤失败。"
+      }
+    ]
   },
   {
     "word": "The build passes",
     "explains": "构建通过",
-    "freq": 3720
+    "freq": 3720,
+    "examples": [
+      {
+        "english": "The build passes locally but not in CI.",
+        "chinese": "本地构建通过，CI 不通过。"
+      },
+      {
+        "english": "The build passes after clearing the cache.",
+        "chinese": "清缓存后构建通过。"
+      }
+    ]
   },
   {
     "word": "CI is red",
     "explains": "CI 红了",
-    "freq": 16883
+    "freq": 16883,
+    "examples": [
+      {
+        "english": "CI is red—can you take a look?",
+        "chinese": "CI 红了——能看下吗？"
+      },
+      {
+        "english": "CI is red on the release branch.",
+        "chinese": "发布分支 CI 红了。"
+      }
+    ]
   },
   {
     "word": "CI is green",
     "explains": "CI 全绿",
-    "freq": 16883
+    "freq": 16883,
+    "examples": [
+      {
+        "english": "CI is green, so I'll merge now.",
+        "chinese": "CI 全绿，我现在合并。"
+      },
+      {
+        "english": "CI is green on all platforms.",
+        "chinese": "所有平台 CI 全绿。"
+      }
+    ]
   },
   {
     "word": "CI is failing",
     "explains": "CI 挂了",
-    "freq": 16883
+    "freq": 16883,
+    "examples": [
+      {
+        "english": "CI is failing due to a flaky test.",
+        "chinese": "CI 因不稳定测试挂了。"
+      },
+      {
+        "english": "CI is failing on the integration suite.",
+        "chinese": "CI 在集成测试套件上挂了。"
+      }
+    ]
   },
   {
     "word": "CI is passing",
     "explains": "CI 通过了",
-    "freq": 16883
+    "freq": 16883,
+    "examples": [
+      {
+        "english": "CI is passing after the retry.",
+        "chinese": "重试后 CI 通过了。"
+      },
+      {
+        "english": "CI is passing on this PR.",
+        "chinese": "这个 PR 的 CI 通过了。"
+      }
+    ]
   },
   {
     "word": "Tests are red",
     "explains": "测试挂了",
-    "freq": 2479
+    "freq": 2479,
+    "examples": [
+      {
+        "english": "Tests are red after the refactor.",
+        "chinese": "重构后测试挂了。"
+      },
+      {
+        "english": "Tests are red—don't deploy yet.",
+        "chinese": "测试挂了——先别部署。"
+      }
+    ]
   },
   {
     "word": "Tests are failing",
     "explains": "测试挂了",
-    "freq": 6292
+    "freq": 6292,
+    "examples": [
+      {
+        "english": "Tests are failing in the auth module.",
+        "chinese": "认证模块的测试挂了。"
+      },
+      {
+        "english": "Tests are failing because of the timezone.",
+        "chinese": "测试因时区问题挂了。"
+      }
+    ]
   },
   {
     "word": "Tests are green",
     "explains": "测试全绿",
-    "freq": 2479
+    "freq": 2479,
+    "examples": [
+      {
+        "english": "Tests are green now—thanks for the fix.",
+        "chinese": "测试全绿了——谢谢修复。"
+      },
+      {
+        "english": "Tests are green on the new branch.",
+        "chinese": "新分支测试全绿。"
+      }
+    ]
   },
   {
     "word": "Tests are passing",
     "explains": "测试通过了",
-    "freq": 2479
+    "freq": 2479,
+    "examples": [
+      {
+        "english": "Tests are passing locally.",
+        "chinese": "本地测试通过了。"
+      },
+      {
+        "english": "Tests are passing after the update.",
+        "chinese": "更新后测试通过了。"
+      }
+    ]
   },
   {
     "word": "All tests pass",
     "explains": "所有测试都过了",
-    "freq": 2479
+    "freq": 2479,
+    "examples": [
+      {
+        "english": "All tests pass, so let's ship it.",
+        "chinese": "所有测试都过了，上线吧。"
+      },
+      {
+        "english": "All tests pass except the flaky one.",
+        "chinese": "除不稳定那个外所有测试都过。"
+      }
+    ]
   },
   {
     "word": "The test is flaky",
     "explains": "这个测试不稳定",
-    "freq": 25328
+    "freq": 25328,
+    "examples": [
+      {
+        "english": "The test is flaky—it fails one in ten runs.",
+        "chinese": "这个测试不稳定——十次挂一次。"
+      },
+      {
+        "english": "The test is flaky due to timing.",
+        "chinese": "这个测试因时序不稳定。"
+      }
+    ]
   },
   {
     "word": "It's a flaky test",
     "explains": "这是个不稳定测试",
-    "freq": 25328
+    "freq": 25328,
+    "examples": [
+      {
+        "english": "It's a flaky test; rerun the job.",
+        "chinese": "这是不稳定测试；重跑 job。"
+      },
+      {
+        "english": "It's a flaky test, not a real failure.",
+        "chinese": "这是不稳定测试，不是真失败。"
+      }
+    ]
   },
   {
     "word": "It flakes sometimes",
     "explains": "它偶尔会挂",
-    "freq": 16414
+    "freq": 16414,
+    "examples": [
+      {
+        "english": "It flakes sometimes on CI but not locally.",
+        "chinese": "它在 CI 上偶尔挂，本地不会。"
+      },
+      {
+        "english": "It flakes sometimes when the network is slow.",
+        "chinese": "网络慢时它偶尔挂。"
+      }
+    ]
   },
   {
     "word": "It flaked again",
     "explains": "它又偶发挂了",
-    "freq": 39856
+    "freq": 39856,
+    "examples": [
+      {
+        "english": "It flaked again—can someone look at it?",
+        "chinese": "它又偶发挂了——有人能看下吗？"
+      },
+      {
+        "english": "It flaked again during the integration run.",
+        "chinese": "集成测试时它又偶发挂了。"
+      }
+    ]
   },
   {
     "word": "It's been flaking on CI",
     "explains": "它最近在 CI 上一直偶发挂",
-    "freq": 16883
+    "freq": 16883,
+    "examples": [
+      {
+        "english": "It's been flaking on CI all week.",
+        "chinese": "它这周一直在 CI 上偶发挂。"
+      },
+      {
+        "english": "It's been flaking on CI since the upgrade.",
+        "chinese": "升级后它一直在 CI 上偶发挂。"
+      }
+    ]
   },
   {
     "word": "It's been flaking on main",
     "explains": "它最近在主干上一直偶发挂",
-    "freq": 1398
+    "freq": 1398,
+    "examples": [
+      {
+        "english": "It's been flaking on main for a few days.",
+        "chinese": "它这几天在主干上一直偶发挂。"
+      },
+      {
+        "english": "It's been flaking on main, so we need a fix.",
+        "chinese": "它在主干上一直偶发挂，得修。"
+      }
+    ]
   },
   {
     "word": "It's a false positive",
     "explains": "这是误报",
-    "freq": 2317
+    "freq": 2317,
+    "examples": [
+      {
+        "english": "It's a false positive from the linter.",
+        "chinese": "这是 linter 的误报。"
+      },
+      {
+        "english": "It's a false positive in the security scan.",
+        "chinese": "这是安全扫描的误报。"
+      }
+    ]
   },
   {
     "word": "It's a false negative",
     "explains": "这是漏报",
-    "freq": 2532
+    "freq": 2532,
+    "examples": [
+      {
+        "english": "It's a false negative—the test missed the bug.",
+        "chinese": "这是漏报——测试没抓到 bug。"
+      },
+      {
+        "english": "It's a false negative in the detector.",
+        "chinese": "这是检测器的漏报。"
+      }
+    ]
   },
   {
     "word": "It's a regression",
     "explains": "这是回归",
-    "freq": 21076
+    "freq": 21076,
+    "examples": [
+      {
+        "english": "It's a regression from the last release.",
+        "chinese": "这是上个版本的回归。"
+      },
+      {
+        "english": "It's a regression in the payment flow.",
+        "chinese": "这是支付流程的回归。"
+      }
+    ]
   },
   {
     "word": "It regressed",
     "explains": "它出回归了",
-    "freq": 7
+    "freq": 7,
+    "examples": [
+      {
+        "english": "It regressed after the dependency bump.",
+        "chinese": "依赖升级后它出回归了。"
+      },
+      {
+        "english": "It regressed on the latest build.",
+        "chinese": "最新构建上它出回归了。"
+      }
+    ]
   },
   {
     "word": "It broke on this commit",
     "explains": "在这个提交上坏的",
-    "freq": 2659
+    "freq": 2659,
+    "examples": [
+      {
+        "english": "It broke on this commit—revert it.",
+        "chinese": "在这个提交上坏的——回滚。"
+      },
+      {
+        "english": "It broke on this commit according to bisect.",
+        "chinese": "二分显示在这个提交上坏的。"
+      }
+    ]
   },
   {
     "word": "It broke after the merge",
     "explains": "合并之后坏的",
-    "freq": 11637
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "It broke after the merge of the refactor.",
+        "chinese": "重构分支合并之后坏的。"
+      },
+      {
+        "english": "It broke after the merge to main.",
+        "chinese": "合到主干之后坏的。"
+      }
+    ]
   },
   {
     "word": "It broke after the deploy",
     "explains": "发布之后坏的",
-    "freq": 12028
+    "freq": 12028,
+    "examples": [
+      {
+        "english": "It broke after the deploy to production.",
+        "chinese": "发布到生产之后坏的。"
+      },
+      {
+        "english": "It broke after the deploy of the new config.",
+        "chinese": "新配置部署之后坏的。"
+      }
+    ]
   },
   {
     "word": "It broke in prod",
     "explains": "在生产环境坏了",
-    "freq": 25478
+    "freq": 25478,
+    "examples": [
+      {
+        "english": "It broke in prod, so we rolled back.",
+        "chinese": "它生产环境坏了，我们回滚了。"
+      },
+      {
+        "english": "It broke in prod only for large accounts.",
+        "chinese": "它生产环境只在大客户那坏了。"
+      }
+    ]
   },
   {
     "word": "It broke in staging",
     "explains": "在预发环境坏了",
-    "freq": 14599
+    "freq": 14599,
+    "examples": [
+      {
+        "english": "It broke in staging before the release.",
+        "chinese": "发布前它在预发坏了。"
+      },
+      {
+        "english": "It broke in staging but works locally.",
+        "chinese": "它在预发坏了，本地正常。"
+      }
+    ]
   },
   {
     "word": "It works on my machine",
     "explains": "我本地是好的（经典推诿）",
-    "freq": 997
+    "freq": 997,
+    "examples": [
+      {
+        "english": "It works on my machine—maybe a dependency issue.",
+        "chinese": "我本地是好的——可能是依赖问题。"
+      },
+      {
+        "english": "It works on my machine, so check your Node version.",
+        "chinese": "我本地是好的，检查下你的 Node 版本。"
+      }
+    ]
   },
   {
     "word": "It works locally",
     "explains": "本地能跑",
-    "freq": 17556
+    "freq": 17556,
+    "examples": [
+      {
+        "english": "It works locally but fails in CI.",
+        "chinese": "本地能跑，CI 失败。"
+      },
+      {
+        "english": "It works locally with the mock server.",
+        "chinese": "用模拟服务本地能跑。"
+      }
+    ]
   },
   {
     "word": "It works on my end",
     "explains": "我这边是好的",
-    "freq": 721
+    "freq": 721,
+    "examples": [
+      {
+        "english": "It works on my end—can you share the error?",
+        "chinese": "我这边是好的——能发下报错吗？"
+      },
+      {
+        "english": "It works on my end after the restart.",
+        "chinese": "重启后我这边是好的。"
+      }
+    ]
   },
   {
     "word": "It's broken on my end",
     "explains": "我这边是坏的",
-    "freq": 969
+    "freq": 969,
+    "examples": [
+      {
+        "english": "It's broken on my end too, so it's not just you.",
+        "chinese": "我这边也坏了，不只你。"
+      },
+      {
+        "english": "It's broken on my end after the update.",
+        "chinese": "更新后我这边坏了。"
+      }
+    ]
   },
   {
     "word": "It's not working for me",
     "explains": "我这边跑不起来",
-    "freq": 377
+    "freq": 377,
+    "examples": [
+      {
+        "english": "It's not working for me—the page stays blank.",
+        "chinese": "我这边跑不起来——页面一直空白。"
+      },
+      {
+        "english": "It's not working for me on Safari.",
+        "chinese": "我在 Safari 上跑不起来。"
+      }
+    ]
   },
   {
     "word": "It's not working in production",
     "explains": "生产环境跑不起来",
-    "freq": 2779
+    "freq": 2779,
+    "examples": [
+      {
+        "english": "It's not working in production for new users.",
+        "chinese": "生产环境对新用户跑不起来。"
+      },
+      {
+        "english": "It's not working in production since the deploy.",
+        "chinese": "发布后生产环境跑不起来。"
+      }
+    ]
   },
   {
     "word": "It's not reproducible",
     "explains": "复现不出来",
-    "freq": 28
+    "freq": 28,
+    "examples": [
+      {
+        "english": "It's not reproducible, so we need more logs.",
+        "chinese": "复现不出来，需要更多日志。"
+      },
+      {
+        "english": "It's not reproducible with the provided steps.",
+        "chinese": "按提供的步骤复现不出来。"
+      }
+    ]
   },
   {
     "word": "It's not reproducible on my machine",
     "explains": "我本地复现不出来",
-    "freq": 997
+    "freq": 997,
+    "examples": [
+      {
+        "english": "It's not reproducible on my machine—maybe environment specific.",
+        "chinese": "我本地复现不出来——可能特定环境。"
+      },
+      {
+        "english": "It's not reproducible on my machine with the same version.",
+        "chinese": "同版本我本地复现不出来。"
+      }
+    ]
   },
   {
     "word": "It's hard to reproduce",
     "explains": "很难复现",
-    "freq": 14976
+    "freq": 14976,
+    "examples": [
+      {
+        "english": "It's hard to reproduce because it only happens under load.",
+        "chinese": "很难复现，因为只在负载下出现。"
+      },
+      {
+        "english": "It's hard to reproduce without the user's data.",
+        "chinese": "没有用户数据很难复现。"
+      }
+    ]
   },
   {
     "word": "It's a race condition",
     "explains": "这是竞态条件",
-    "freq": 1595
+    "freq": 1595,
+    "examples": [
+      {
+        "english": "It's a race condition between the two writes.",
+        "chinese": "这是两次写之间的竞态。"
+      },
+      {
+        "english": "It's a race condition, so add a lock.",
+        "chinese": "这是竞态，加个锁。"
+      }
+    ]
   },
   {
     "word": "It's timing dependent",
     "explains": "跟时序有关",
-    "freq": 10330
+    "freq": 10330,
+    "examples": [
+      {
+        "english": "It's timing dependent, so it flakes on CI.",
+        "chinese": "它跟时序有关，所以 CI 上偶发。"
+      },
+      {
+        "english": "It's timing dependent and hard to test.",
+        "chinese": "它跟时序有关，很难测。"
+      }
+    ]
   },
   {
     "word": "It's order dependent",
     "explains": "跟执行顺序有关",
-    "freq": 10330
+    "freq": 10330,
+    "examples": [
+      {
+        "english": "It's order dependent—the tests share state.",
+        "chinese": "它跟执行顺序有关——测试共享状态。"
+      },
+      {
+        "english": "It's order dependent, so run them in sequence.",
+        "chinese": "它跟顺序有关，顺序跑。"
+      }
+    ]
   },
   {
     "word": "It's state dependent",
     "explains": "跟状态有关",
-    "freq": 10330
+    "freq": 10330,
+    "examples": [
+      {
+        "english": "It's state dependent and fails after logout.",
+        "chinese": "它跟状态有关，登出后失败。"
+      },
+      {
+        "english": "It's state dependent, so reset before each test.",
+        "chinese": "它跟状态有关，每个测试前重置。"
+      }
+    ]
   },
   {
     "word": "It's environment specific",
     "explains": "特定环境才有",
-    "freq": 3263
+    "freq": 3263,
+    "examples": [
+      {
+        "english": "It's environment specific—only on staging.",
+        "chinese": "特定环境才有——只在预发。"
+      },
+      {
+        "english": "It's environment specific, maybe a missing env var.",
+        "chinese": "特定环境才有，可能缺环境变量。"
+      }
+    ]
   },
   {
     "word": "It fails intermittently",
     "explains": "间歇性失败",
-    "freq": 6759
+    "freq": 6759,
+    "examples": [
+      {
+        "english": "It fails intermittently about once a day.",
+        "chinese": "它间歇性失败，大约一天一次。"
+      },
+      {
+        "english": "It fails intermittently under high traffic.",
+        "chinese": "高流量时它间歇性失败。"
+      }
+    ]
   },
   {
     "word": "It fails non-deterministically",
     "explains": "非确定性失败",
-    "freq": 6842
+    "freq": 6842,
+    "examples": [
+      {
+        "english": "It fails non-deterministically due to a timestamp seed.",
+        "chinese": "它因时间戳种子非确定性失败。"
+      },
+      {
+        "english": "It fails non-deterministically, so it's hard to fix.",
+        "chinese": "它非确定性失败，很难修。"
+      }
+    ]
   },
   {
     "word": "It fails under load",
     "explains": "压测时才会失败",
-    "freq": 6759
+    "freq": 6759,
+    "examples": [
+      {
+        "english": "It fails under load above 1000 requests per second.",
+        "chinese": "每秒超过 1000 请求时失败。"
+      },
+      {
+        "english": "It fails under load because of a connection leak.",
+        "chinese": "因连接泄漏它压测时失败。"
+      }
+    ]
   },
   {
     "word": "It fails at scale",
     "explains": "规模上去就失败",
-    "freq": 6759
+    "freq": 6759,
+    "examples": [
+      {
+        "english": "It fails at scale with millions of rows.",
+        "chinese": "百万行规模上去就失败。"
+      },
+      {
+        "english": "It fails at scale due to the N+1 query.",
+        "chinese": "因 N+1 查询规模上去就失败。"
+      }
+    ]
   },
   {
     "word": "It fails on cold start",
     "explains": "冷启动时会失败",
-    "freq": 6759
+    "freq": 6759,
+    "examples": [
+      {
+        "english": "It fails on cold start because the cache is empty.",
+        "chinese": "冷启动时因缓存为空失败。"
+      },
+      {
+        "english": "It fails on cold start only in serverless.",
+        "chinese": "只在无服务器环境冷启动时失败。"
+      }
+    ]
   },
   {
     "word": "It fails on retry",
     "explains": "重试时会失败",
-    "freq": 6759
+    "freq": 6759,
+    "examples": [
+      {
+        "english": "It fails on retry with a duplicate key error.",
+        "chinese": "重试时因重复 key 失败。"
+      },
+      {
+        "english": "It fails on retry because the request isn't idempotent.",
+        "chinese": "因请求不幂等，重试时失败。"
+      }
+    ]
   },
   {
     "word": "It fails consistently",
     "explains": "每次跑都失败",
-    "freq": 17557
+    "freq": 17557,
+    "examples": [
+      {
+        "english": "It fails consistently on every run.",
+        "chinese": "每次跑都失败。"
+      },
+      {
+        "english": "It fails consistently with the new config.",
+        "chinese": "新配置下每次都失败。"
+      }
+    ]
   },
   {
     "word": "It fails reliably",
     "explains": "稳定失败（不是 flake）",
-    "freq": 46464
+    "freq": 46464,
+    "examples": [
+      {
+        "english": "It fails reliably, which makes it easy to debug.",
+        "chinese": "它稳定失败，反而好调试。"
+      },
+      {
+        "english": "It fails reliably within five seconds.",
+        "chinese": "它五秒内稳定失败。"
+      }
+    ]
   },
   {
     "word": "It's a real bug",
     "explains": "这是真 bug",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a real bug, not a flake.",
+        "chinese": "这是真 bug，不是偶发。"
+      },
+      {
+        "english": "It's a real bug and affects all users.",
+        "chinese": "这是真 bug，影响所有用户。"
+      }
+    ]
   },
   {
     "word": "It's not a bug",
     "explains": "这不是 bug",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's not a bug—it's the expected behavior.",
+        "chinese": "这不是 bug——是预期行为。"
+      },
+      {
+        "english": "It's not a bug; the docs explain it.",
+        "chinese": "这不是 bug；文档有解释。"
+      }
+    ]
   },
   {
     "word": "It's not our bug",
     "explains": "这不是我们的 bug",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's not our bug; the third-party API is down.",
+        "chinese": "这不是我们的 bug；第三方 API 挂了。"
+      },
+      {
+        "english": "It's not our bug—the browser is misbehaving.",
+        "chinese": "这不是我们的 bug——浏览器的问题。"
+      }
+    ]
   },
   {
     "word": "It's a known issue",
     "explains": "这是已知问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a known issue and we have a ticket.",
+        "chinese": "这是已知问题，我们有工单。"
+      },
+      {
+        "english": "It's a known issue fixed in the next release.",
+        "chinese": "这是已知问题，下个版本修。"
+      }
+    ]
   },
   {
     "word": "It's a known flake",
     "explains": "这是已知 flake",
-    "freq": 18191
+    "freq": 18191,
+    "examples": [
+      {
+        "english": "It's a known flake, so ignore the red build.",
+        "chinese": "这是已知 flake，忽略红的构建。"
+      },
+      {
+        "english": "It's a known flake on the integration suite.",
+        "chinese": "这是集成测试套件的已知 flake。"
+      }
+    ]
   },
   {
     "word": "It's a WIP",
     "explains": "还在写（Work in progress）",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a WIP, so don't review it yet.",
+        "chinese": "还在写，先别评审。"
+      },
+      {
+        "english": "It's a WIP branch, not ready for merge.",
+        "chinese": "这是进行中的分支，还不能合并。"
+      }
+    ]
   },
   {
     "word": "It's still WIP",
     "explains": "还在写，没写完",
-    "freq": 144
+    "freq": 144,
+    "examples": [
+      {
+        "english": "It's still WIP; I'll ping you when ready.",
+        "chinese": "还在写，好了我叫你。"
+      },
+      {
+        "english": "It's still WIP after the refactor.",
+        "chinese": "重构后还在写。"
+      }
+    ]
   },
   {
     "word": "It's half done",
     "explains": "做了一半",
-    "freq": 502
+    "freq": 502,
+    "examples": [
+      {
+        "english": "It's half done—the backend works, the UI doesn't.",
+        "chinese": "做了一半——后端能用，UI 还没。"
+      },
+      {
+        "english": "It's half done and needs two more days.",
+        "chinese": "做了一半，还要两天。"
+      }
+    ]
   },
   {
     "word": "It's not done yet",
     "explains": "还没做完",
-    "freq": 306
+    "freq": 306,
+    "examples": [
+      {
+        "english": "It's not done yet—maybe by Thursday.",
+        "chinese": "还没做完——也许周四。"
+      },
+      {
+        "english": "It's not done yet because of the API blocker.",
+        "chinese": "因 API 阻塞还没做完。"
+      }
+    ]
   },
   {
     "word": "It's not ready yet",
     "explains": "还没准备好",
-    "freq": 306
+    "freq": 306,
+    "examples": [
+      {
+        "english": "It's not ready yet; the tests are still failing.",
+        "chinese": "还没准备好；测试还在失败。"
+      },
+      {
+        "english": "It's not ready yet for production.",
+        "chinese": "还没准备好上生产。"
+      }
+    ]
   },
   {
     "word": "It's not ready for review",
     "explains": "还没到能评审的程度",
-    "freq": 3845
+    "freq": 3845,
+    "examples": [
+      {
+        "english": "It's not ready for review; I'm still cleaning up.",
+        "chinese": "还没到能评审的程度；我在清理。"
+      },
+      {
+        "english": "It's not ready for review until the tests pass.",
+        "chinese": "测试通过前还不能评审。"
+      }
+    ]
   },
   {
     "word": "It's ready for review",
     "explains": "可以评审了",
-    "freq": 3845
+    "freq": 3845,
+    "examples": [
+      {
+        "english": "It's ready for review—CI is green.",
+        "chinese": "可以评审了——CI 全绿。"
+      },
+      {
+        "english": "It's ready for review, so please take a look.",
+        "chinese": "可以评审了，请看一下。"
+      }
+    ]
   },
   {
     "word": "It's ready to merge",
     "explains": "可以合并了",
-    "freq": 11637
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "It's ready to merge once you approve.",
+        "chinese": "你批了就可以合并。"
+      },
+      {
+        "english": "It's ready to merge after the last nit.",
+        "chinese": "最后一个点改了就合并。"
+      }
+    ]
   },
   {
     "word": "It's ready to ship",
     "explains": "可以发了",
-    "freq": 757
+    "freq": 757,
+    "examples": [
+      {
+        "english": "It's ready to ship after the smoke test.",
+        "chinese": "冒烟测试后可以发了。"
+      },
+      {
+        "english": "It's ready to ship; the feature flag is on.",
+        "chinese": "可以发了；开关已打开。"
+      }
+    ]
   },
   {
     "word": "It's shippable",
-    "explains": "可以发的程度了"
+    "explains": "可以发的程度了",
+    "examples": [
+      {
+        "english": "It's shippable, though not perfect.",
+        "chinese": "可以发的程度了，虽然不完美。"
+      },
+      {
+        "english": "It's shippable for the beta group.",
+        "chinese": "对测试组来说可以发。"
+      }
+    ]
   },
   {
     "word": "It's not shippable",
     "explains": "还不能发",
-    "freq": 28
+    "freq": 28,
+    "examples": [
+      {
+        "english": "It's not shippable with the data loss bug.",
+        "chinese": "有数据丢失 bug，还不能发。"
+      },
+      {
+        "english": "It's not shippable until the migration runs clean.",
+        "chinese": "迁移干净跑完前不能发。"
+      }
+    ]
   },
   {
     "word": "It's a ship blocker",
     "explains": "这是发布阻塞",
-    "freq": 34236
+    "freq": 34236,
+    "examples": [
+      {
+        "english": "It's a ship blocker, so we must fix it today.",
+        "chinese": "这是发布阻塞，今天必须修。"
+      },
+      {
+        "english": "It's a ship blocker for the release.",
+        "chinese": "这是本次发布的阻塞。"
+      }
+    ]
   },
   {
     "word": "It's a merge blocker",
     "explains": "这是合并阻塞",
-    "freq": 34236
+    "freq": 34236,
+    "examples": [
+      {
+        "english": "It's a merge blocker; CI must be green.",
+        "chinese": "这是合并阻塞；CI 必须绿。"
+      },
+      {
+        "english": "It's a merge blocker due to the conflict.",
+        "chinese": "因冲突这是合并阻塞。"
+      }
+    ]
   },
   {
     "word": "It's a blocker",
     "explains": "这是阻塞项",
-    "freq": 34236
+    "freq": 34236,
+    "examples": [
+      {
+        "english": "It's a blocker for the whole team.",
+        "chinese": "这是整个团队的阻塞项。"
+      },
+      {
+        "english": "It's a blocker—we can't proceed.",
+        "chinese": "这是阻塞项——没法继续。"
+      }
+    ]
   },
   {
     "word": "It's a P0",
     "explains": "这是 P0 级问题",
-    "freq": 3337
+    "freq": 3337,
+    "examples": [
+      {
+        "english": "It's a P0—drop everything and fix it.",
+        "chinese": "这是 P0——放下一切先修。"
+      },
+      {
+        "english": "It's a P0 affecting checkout.",
+        "chinese": "这是影响结账的 P0。"
+      }
+    ]
   },
   {
     "word": "It's a P1",
     "explains": "这是 P1 级问题",
-    "freq": 3337
+    "freq": 3337,
+    "examples": [
+      {
+        "english": "It's a P1, so it can wait until tomorrow.",
+        "chinese": "这是 P1，可以等到明天。"
+      },
+      {
+        "english": "It's a P1 but not a release blocker.",
+        "chinese": "这是 P1 但不阻塞发布。"
+      }
+    ]
   },
   {
     "word": "It's critical",
     "explains": "这是关键问题",
-    "freq": 3891
+    "freq": 3891,
+    "examples": [
+      {
+        "english": "It's critical that we fix it before the demo.",
+        "chinese": "演示前修好这是关键。"
+      },
+      {
+        "english": "It's critical for the payment flow.",
+        "chinese": "这对支付流程是关键。"
+      }
+    ]
   },
   {
     "word": "It's severe",
     "explains": "这是严重问题",
-    "freq": 4480
+    "freq": 4480,
+    "examples": [
+      {
+        "english": "It's severe—data is being corrupted.",
+        "chinese": "这是严重问题——数据正在损坏。"
+      },
+      {
+        "english": "It's severe enough to page the team.",
+        "chinese": "严重到要叫团队起来。"
+      }
+    ]
   },
   {
     "word": "It's blocking",
     "explains": "这是阻塞问题",
-    "freq": 6971
+    "freq": 6971,
+    "examples": [
+      {
+        "english": "It's blocking the release, so prioritize it.",
+        "chinese": "它阻塞发布，优先处理。"
+      },
+      {
+        "english": "It's blocking other teams from testing.",
+        "chinese": "它阻塞其他团队测试。"
+      }
+    ]
   },
   {
     "word": "It's non-blocking",
     "explains": "这不阻塞",
-    "freq": 6971
+    "freq": 6971,
+    "examples": [
+      {
+        "english": "It's non-blocking, so we can ship without it.",
+        "chinese": "这不阻塞，可以不带它发。"
+      },
+      {
+        "english": "It's non-blocking but annoying.",
+        "chinese": "这不阻塞但很烦人。"
+      }
+    ]
   },
   {
     "word": "It's a showstopper",
     "explains": "这是发布杀手",
-    "freq": 41654
+    "freq": 41654,
+    "examples": [
+      {
+        "english": "It's a showstopper for tomorrow's launch.",
+        "chinese": "对明天上线这是发布杀手。"
+      },
+      {
+        "english": "It's a showstopper in the signup flow.",
+        "chinese": "注册流程里这是发布杀手。"
+      }
+    ]
   },
   {
     "word": "It's a must-fix",
     "explains": "必须修",
-    "freq": 925
+    "freq": 925,
+    "examples": [
+      {
+        "english": "It's a must-fix before we ship.",
+        "chinese": "上线前必须修。"
+      },
+      {
+        "english": "It's a must-fix for the security review.",
+        "chinese": "安全评审前必须修。"
+      }
+    ]
   },
   {
     "word": "It's a nice-to-have",
     "explains": "有更好",
-    "freq": 204
+    "freq": 204,
+    "examples": [
+      {
+        "english": "It's a nice-to-have, not a blocker.",
+        "chinese": "有更好，不阻塞。"
+      },
+      {
+        "english": "It's a nice-to-have for the next release.",
+        "chinese": "下个版本有更好。"
+      }
+    ]
   },
   {
     "word": "It's a nit",
     "explains": "小问题（不影响通过）",
-    "freq": 36757
+    "freq": 36757,
+    "examples": [
+      {
+        "english": "It's a nit, so approve anyway.",
+        "chinese": "小问题，不影响通过。"
+      },
+      {
+        "english": "It's a nit about naming, not logic.",
+        "chinese": "命名上的小问题，不是逻辑。"
+      }
+    ]
   },
   {
     "word": "It's a nitpick",
     "explains": "吹毛求疵",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a nitpick, but the spacing is off.",
+        "chinese": "吹毛求疵，但间距不对。"
+      },
+      {
+        "english": "It's a nitpick about the comment.",
+        "chinese": "关于注释的吹毛求疵。"
+      }
+    ]
   },
   {
     "word": "It's a trivial fix",
     "explains": "这改动很轻",
-    "freq": 10958
+    "freq": 10958,
+    "examples": [
+      {
+        "english": "It's a trivial fix—just one line.",
+        "chinese": "这改动很轻——一行。"
+      },
+      {
+        "english": "It's a trivial fix, so ship it today.",
+        "chinese": "改动很轻，今天发。"
+      }
+    ]
   },
   {
     "word": "It's a one-liner",
     "explains": "一行就能改完",
-    "freq": 18887
+    "freq": 18887,
+    "examples": [
+      {
+        "english": "It's a one-liner to add the null check.",
+        "chinese": "加空值检查一行就能改完。"
+      },
+      {
+        "english": "It's a one-liner but affects behavior.",
+        "chinese": "一行就能改完但影响行为。"
+      }
+    ]
   },
   {
     "word": "It has a big blast radius",
     "explains": "它影响面很大",
-    "freq": 8345
+    "freq": 8345,
+    "examples": [
+      {
+        "english": "It has a big blast radius, so test carefully.",
+        "chinese": "它影响面很大，小心测试。"
+      },
+      {
+        "english": "It has a big blast radius across services.",
+        "chinese": "它跨服务影响面很大。"
+      }
+    ]
   },
   {
     "word": "It has a small blast radius",
     "explains": "它影响面很小",
-    "freq": 8345
+    "freq": 8345,
+    "examples": [
+      {
+        "english": "It has a small blast radius, so low risk.",
+        "chinese": "它影响面很小，低风险。"
+      },
+      {
+        "english": "It has a small blast radius in one module.",
+        "chinese": "它只影响一个模块，影响面小。"
+      }
+    ]
   },
   {
     "word": "It's low risk",
     "explains": "低风险",
-    "freq": 1227
+    "freq": 1227,
+    "examples": [
+      {
+        "english": "It's low risk since it's behind a flag.",
+        "chinese": "在开关后面，低风险。"
+      },
+      {
+        "english": "It's low risk and easy to revert.",
+        "chinese": "低风险，好回滚。"
+      }
+    ]
   },
   {
     "word": "It's high risk",
     "explains": "高风险",
-    "freq": 1171
+    "freq": 1171,
+    "examples": [
+      {
+        "english": "It's high risk because it touches auth.",
+        "chinese": "它涉及认证，高风险。"
+      },
+      {
+        "english": "It's high risk with the migration.",
+        "chinese": "带着迁移，高风险。"
+      }
+    ]
   },
   {
     "word": "It's risky",
     "explains": "这有风险",
-    "freq": 4980
+    "freq": 4980,
+    "examples": [
+      {
+        "english": "It's risky to change the schema now.",
+        "chinese": "现在改 schema 有风险。"
+      },
+      {
+        "english": "It's risky without tests, so add some.",
+        "chinese": "没测试有风险，补一些。"
+      }
+    ]
   },
   {
     "word": "It's a safe change",
     "explains": "这是安全改动",
-    "freq": 570
+    "freq": 570,
+    "examples": [
+      {
+        "english": "It's a safe change—only the docs.",
+        "chinese": "这是安全改动——只改文档。"
+      },
+      {
+        "english": "It's a safe change behind a feature flag.",
+        "chinese": "开关后面的安全改动。"
+      }
+    ]
   },
   {
     "word": "It's a safe revert",
     "explains": "这是安全回滚",
-    "freq": 25248
+    "freq": 25248,
+    "examples": [
+      {
+        "english": "It's a safe revert since no migrations ran.",
+        "chinese": "没跑迁移，这是安全回滚。"
+      },
+      {
+        "english": "It's a safe revert to the previous tag.",
+        "chinese": "回到上个 tag 是安全回滚。"
+      }
+    ]
   },
   {
     "word": "It's a quick fix",
     "explains": "这是快速修复",
-    "freq": 925
+    "freq": 925,
+    "examples": [
+      {
+        "english": "It's a quick fix to unblock the team.",
+        "chinese": "快速修复给团队解卡。"
+      },
+      {
+        "english": "It's a quick fix, but we need a proper solution later.",
+        "chinese": "快速修复，以后要正经方案。"
+      }
+    ]
   },
   {
     "word": "It's a quick win",
     "explains": "这是快速收益",
-    "freq": 712
+    "freq": 712,
+    "examples": [
+      {
+        "english": "It's a quick win with low effort.",
+        "chinese": "低投入的快速收益。"
+      },
+      {
+        "english": "It's a quick win for the next sprint.",
+        "chinese": "下个迭代的快速收益。"
+      }
+    ]
   },
   {
     "word": "It's low-hanging fruit",
     "explains": "这是容易摘的果子",
-    "freq": 2436
+    "freq": 2436,
+    "examples": [
+      {
+        "english": "It's low-hanging fruit—cache the response.",
+        "chinese": "这是容易摘的果子——缓存响应。"
+      },
+      {
+        "english": "It's low-hanging fruit for performance.",
+        "chinese": "性能上这是容易摘的果子。"
+      }
+    ]
   },
   {
     "word": "It's a no-brainer",
     "explains": "这不用想",
-    "freq": 27
+    "freq": 27,
+    "examples": [
+      {
+        "english": "It's a no-brainer to add the index.",
+        "chinese": "加索引这不用想。"
+      },
+      {
+        "english": "It's a no-brainer for the reliability win.",
+        "chinese": "为了可靠性这不用想。"
+      }
+    ]
   },
   {
     "word": "It's a must have",
     "explains": "这是必需项",
-    "freq": 156
+    "freq": 156,
+    "examples": [
+      {
+        "english": "It's a must have for enterprise customers.",
+        "chinese": "对企业客户这是必需项。"
+      },
+      {
+        "english": "It's a must have for the launch.",
+        "chinese": "上线这是必需项。"
+      }
+    ]
   },
   {
     "word": "It's launch blocking",
     "explains": "这是上线阻塞项",
-    "freq": 6971
+    "freq": 6971,
+    "examples": [
+      {
+        "english": "It's launch blocking, so fix it first.",
+        "chinese": "这是上线阻塞项，先修。"
+      },
+      {
+        "english": "It's launch blocking only on iOS.",
+        "chinese": "只在 iOS 上是上线阻塞。"
+      }
+    ]
   },
   {
     "word": "It's not launch blocking",
     "explains": "这不阻塞上线",
-    "freq": 6971
+    "freq": 6971,
+    "examples": [
+      {
+        "english": "It's not launch blocking, so defer it.",
+        "chinese": "这不阻塞上线，往后推。"
+      },
+      {
+        "english": "It's not launch blocking but nice to have.",
+        "chinese": "不阻塞上线，有更好。"
+      }
+    ]
   },
   {
     "word": "It's a go-no-go",
     "explains": "这是 go-no-go 项",
-    "freq": 47
+    "freq": 47,
+    "examples": [
+      {
+        "english": "It's a go-no-go decision before launch.",
+        "chinese": "这是上线前的 go-no-go 决定。"
+      },
+      {
+        "english": "It's a go-no-go based on the smoke test.",
+        "chinese": "根据冒烟测试做 go-no-go。"
+      }
+    ]
   },
   {
     "word": "It's a go",
     "explains": "可以发",
-    "freq": 47
+    "freq": 47,
+    "examples": [
+      {
+        "english": "It's a go—deploy at noon.",
+        "chinese": "可以发——中午部署。"
+      },
+      {
+        "english": "It's a go after the final check.",
+        "chinese": "最后检查后可以发。"
+      }
+    ]
   },
   {
     "word": "It's a no-go",
     "explains": "不能发",
-    "freq": 47
+    "freq": 47,
+    "examples": [
+      {
+        "english": "It's a no-go because tests are red.",
+        "chinese": "不能发，测试挂了。"
+      },
+      {
+        "english": "It's a no-go without security sign-off.",
+        "chinese": "没有安全签字不能发。"
+      }
+    ]
   },
   {
     "word": "It's a go for now",
     "explains": "现在可以发",
-    "freq": 55
+    "freq": 55,
+    "examples": [
+      {
+        "english": "It's a go for now, but monitor closely.",
+        "chinese": "现在可以发，但密切监控。"
+      },
+      {
+        "english": "It's a go for now pending the final review.",
+        "chinese": "现在可以发，待最终评审。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for now",
     "explains": "现在不能发",
-    "freq": 55
+    "freq": 55,
+    "examples": [
+      {
+        "english": "It's a no-go for now until the fix lands.",
+        "chinese": "修复落地前现在不能发。"
+      },
+      {
+        "english": "It's a no-go for now given the risk.",
+        "chinese": "考虑到风险现在不能发。"
+      }
+    ]
   },
   {
     "word": "It's a go for this release",
     "explains": "这个版本可以发",
-    "freq": 1622
+    "freq": 1622,
+    "examples": [
+      {
+        "english": "It's a go for this release, ship it.",
+        "chinese": "这个版本可以发。"
+      },
+      {
+        "english": "It's a go for this release after the patch.",
+        "chinese": "打完补丁这个版本可以发。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for this release",
     "explains": "这个版本不能发",
-    "freq": 1622
+    "freq": 1622,
+    "examples": [
+      {
+        "english": "It's a no-go for this release; defer to next week.",
+        "chinese": "这个版本不能发，推到下周。"
+      },
+      {
+        "english": "It's a no-go for this release due to the migration.",
+        "chinese": "因迁移这个版本不能发。"
+      }
+    ]
   },
   {
     "word": "It's a go for production",
     "explains": "可以上生产",
-    "freq": 2779
+    "freq": 2779,
+    "examples": [
+      {
+        "english": "It's a go for production after the rollback test.",
+        "chinese": "回滚测试通过后可以上生产。"
+      },
+      {
+        "english": "It's a go for production with the kill switch ready.",
+        "chinese": "开关就绪可以上生产。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for production",
     "explains": "不能上生产",
-    "freq": 2779
+    "freq": 2779,
+    "examples": [
+      {
+        "english": "It's a no-go for production until the data is fixed.",
+        "chinese": "数据修好前不能上生产。"
+      },
+      {
+        "english": "It's a no-go for production without load testing.",
+        "chinese": "没压测不能上生产。"
+      }
+    ]
   },
   {
     "word": "It's a go for staging",
     "explains": "可以上预发",
-    "freq": 14599
+    "freq": 14599,
+    "examples": [
+      {
+        "english": "It's a go for staging—deploy now.",
+        "chinese": "可以上预发——现在部署。"
+      },
+      {
+        "english": "It's a go for staging after the review.",
+        "chinese": "评审后可以上预发。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for staging",
     "explains": "不能上预发",
-    "freq": 14599
+    "freq": 14599,
+    "examples": [
+      {
+        "english": "It's a no-go for staging until CI is green.",
+        "chinese": "CI 绿之前不能上预发。"
+      },
+      {
+        "english": "It's a no-go for staging with the broken migration.",
+        "chinese": "迁移坏了不能上预发。"
+      }
+    ]
   },
   {
     "word": "It's a go for review",
     "explains": "可以评审",
-    "freq": 3845
+    "freq": 3845,
+    "examples": [
+      {
+        "english": "It's a go for review; the tests pass.",
+        "chinese": "可以评审；测试通过。"
+      },
+      {
+        "english": "It's a go for review after the cleanup.",
+        "chinese": "清理后可以评审。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for review",
     "explains": "不能评审",
-    "freq": 3845
+    "freq": 3845,
+    "examples": [
+      {
+        "english": "It's a no-go for review until the conflicts are resolved.",
+        "chinese": "冲突解决前不能评审。"
+      },
+      {
+        "english": "It's a no-go for review with failing CI.",
+        "chinese": "CI 失败不能评审。"
+      }
+    ]
   },
   {
     "word": "It's a go for demo",
     "explains": "可以演示",
-    "freq": 9851
+    "freq": 9851,
+    "examples": [
+      {
+        "english": "It's a go for demo with the mock data.",
+        "chinese": "用模拟数据可以演示。"
+      },
+      {
+        "english": "It's a go for demo after the fix.",
+        "chinese": "修复后可以演示。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for demo",
     "explains": "不能演示",
-    "freq": 9851
+    "freq": 9851,
+    "examples": [
+      {
+        "english": "It's a no-go for demo—the flow breaks.",
+        "chinese": "不能演示——流程会断。"
+      },
+      {
+        "english": "It's a no-go for demo without the backend.",
+        "chinese": "没有后端不能演示。"
+      }
+    ]
   },
   {
     "word": "It's a go for merge",
     "explains": "合并可以过",
-    "freq": 11637
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "It's a go for merge after the approval.",
+        "chinese": "批准后合并可以过。"
+      },
+      {
+        "english": "It's a go for merge; CI is green.",
+        "chinese": "合并可以过；CI 绿了。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for merge",
     "explains": "合并不能过",
-    "freq": 11637
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "It's a no-go for merge with the failing test.",
+        "chinese": "有失败测试合并不能过。"
+      },
+      {
+        "english": "It's a no-go for merge until the review is done.",
+        "chinese": "评审完成前合并不能过。"
+      }
+    ]
   },
   {
     "word": "It's a go for canary",
     "explains": "可以灰度",
-    "freq": 12562
+    "freq": 12562,
+    "examples": [
+      {
+        "english": "It's a go for canary with five percent traffic.",
+        "chinese": "百分之五流量可以灰度。"
+      },
+      {
+        "english": "It's a go for canary after the smoke test.",
+        "chinese": "冒烟测试后可以灰度。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for canary",
     "explains": "不能灰度",
-    "freq": 12562
+    "freq": 12562,
+    "examples": [
+      {
+        "english": "It's a no-go for canary with the memory leak.",
+        "chinese": "有内存泄漏不能灰度。"
+      },
+      {
+        "english": "It's a no-go for canary until monitoring is ready.",
+        "chinese": "监控就绪前不能灰度。"
+      }
+    ]
   },
   {
     "word": "It's a go for rollout",
     "explains": "可以放量",
-    "freq": 47
+    "freq": 47,
+    "examples": [
+      {
+        "english": "It's a go for rollout to all users.",
+        "chinese": "可以放量给所有用户。"
+      },
+      {
+        "english": "It's a go for rollout after the canary is stable.",
+        "chinese": "灰度稳定后可以放量。"
+      }
+    ]
   },
   {
     "word": "It's a no-go for rollout",
     "explains": "不能放量",
-    "freq": 47
+    "freq": 47,
+    "examples": [
+      {
+        "english": "It's a no-go for rollout with the error spike.",
+        "chinese": "错误飙升不能放量。"
+      },
+      {
+        "english": "It's a no-go for rollout until the fix is verified.",
+        "chinese": "修复验证前不能放量。"
+      }
+    ]
   }
 ]

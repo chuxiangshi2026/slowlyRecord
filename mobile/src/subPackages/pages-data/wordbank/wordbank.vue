@@ -92,6 +92,7 @@
           <text class="remote-desc">{{ getProfile(bank.language).nameZh }} · {{ bank.wordCount }} 词 · {{ bank.sizeKB }}KB</text>
         </view>
         <view class="remote-status">
+          <text v-if="EXAMPLES_VARIANT_BANK_IDS.has(bank.id)" class="examples-btn" @click.stop="onExamplesBankTap(bank)">带例句</text>
           <text v-if="downloadingId === bank.id" class="downloading">{{ downloadProgress }}%</text>
           <text v-else-if="cachedIds.includes(bank.id)" class="cached">已下载</text>
           <text v-else class="not-cached">下载</text>
@@ -139,7 +140,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useMobileWords, type WordBankMeta } from '@/stores/useMobileWords'
-import { fetchRemoteIndex, getBundledIndex, getWordBank, getCachedBankIds, removeCachedWordBank, categoryIdOf, buildCategoryTabs, hasSpeechAudio, type RemoteWordBankInfo } from '@/utils/remote-wordbank'
+import { fetchRemoteIndex, getBundledIndex, getWordBank, getCachedBankIds, removeCachedWordBank, categoryIdOf, buildCategoryTabs, hasSpeechAudio, EXAMPLES_VARIANT_BANK_IDS, type RemoteWordBankInfo } from '@/utils/remote-wordbank'
 import { askImportTargetBank } from '@/utils/wordbank-import-target'
 import { getProfile, listLanguages } from '@/utils/language'
 import { inferMobileItemType } from '@/stores/useUtils/text'
@@ -235,6 +236,26 @@ async function onRemoteBankTap(bank: RemoteWordBankInfo) {
   }
 }
 
+// 点击「带例句」：下载 CDN 变体版（合成 id xxx-ex），再走同一导入流程
+async function onExamplesBankTap(bank: RemoteWordBankInfo) {
+  if (downloadingId.value) return
+  const variantId = `${bank.id}-ex`
+  try {
+    downloadingId.value = variantId
+    downloadProgress.value = 0
+    uni.showToast({ title: '正在下载带例句版（体积较大）', icon: 'none' })
+    const rawWords = await getWordBank(variantId, (p) => { downloadProgress.value = p })
+    const targetBankId = await askImportTargetBank(`${bank.name}（带例句）`, bank.language || 'en')
+    if (!targetBankId) return
+    await importToBank(bank, rawWords, targetBankId)
+  } catch (e: any) {
+    uni.showToast({ title: e?.message || '带例句版下载失败', icon: 'none' })
+  } finally {
+    downloadingId.value = ''
+    downloadProgress.value = 0
+  }
+}
+
 // 把远程词库导入指定词库（与词库管理页导入内置词库同一口径）
 async function importToBank(bank: RemoteWordBankInfo, rawWords: any[], bankId: string) {
   const now = Date.now()
@@ -248,7 +269,10 @@ async function importToBank(bank: RemoteWordBankInfo, rawWords: any[], bankId: s
       word: wordText,
       meaning: w.meaning || w.explains || '',
       phonetic: w.phonetic || undefined,
-      example: w.example || undefined,
+      // 内置词库例句（examples 数组），旧字段 example 保留兼容
+      examples: Array.isArray(w.examples) && w.examples.length > 0
+        ? w.examples.filter((e: any) => e && typeof e.english === 'string' && typeof e.chinese === 'string')
+        : (w.example ? [{ english: String(w.example), chinese: '' }] : undefined),
       itemType: inferMobileItemType(wordText, targetLanguage),
       freq: typeof w.freq === 'number' && w.freq > 0 ? w.freq : undefined,
       addTime: now,
@@ -479,9 +503,17 @@ const goTo = (url: string) => {
   border-radius: 28rpx;
   white-space: nowrap;
 }
+.remote-status { display: flex; align-items: center; gap: 12rpx; }
 .remote-status .cached { color: var(--sr-primary); }
 .remote-status .not-cached { color: var(--sr-on-primary); background: var(--sr-primary); }
 .remote-status .downloading { color: var(--sr-primary-2); }
+.remote-status .examples-btn {
+  color: var(--sr-primary);
+  border: 2rpx solid var(--sr-primary);
+  border-radius: 20rpx;
+  padding: 6rpx 16rpx;
+  font-size: 24rpx;
+}
 
 .builtin-section { padding: 0 20rpx; }
 .section-item { background: var(--sr-card); border-radius: 16rpx; padding: 36rpx 30rpx; margin-bottom: 16rpx; display: flex; justify-content: space-between; align-items: center; }

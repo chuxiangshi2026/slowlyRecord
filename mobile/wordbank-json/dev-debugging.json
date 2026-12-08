@@ -2,966 +2,2896 @@
   {
     "word": "I'm stuck on this bug",
     "explains": "我卡在这个 bug 上了",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "I'm stuck on this bug—any ideas?",
+        "chinese": "我卡在这个 bug 上了——有思路吗？"
+      },
+      {
+        "english": "I'm stuck on this bug and need a second pair of eyes.",
+        "chinese": "我卡在这个 bug 上，需要人帮看看。"
+      }
+    ]
   },
   {
     "word": "This bug is hard to reproduce",
     "explains": "这个 bug 很难复现",
-    "freq": 14976
+    "freq": 14976,
+    "examples": [
+      {
+        "english": "This bug is hard to reproduce without the user's data.",
+        "chinese": "没有用户数据这个 bug 很难复现。"
+      },
+      {
+        "english": "This bug is hard to reproduce but happens in prod daily.",
+        "chinese": "这个 bug 很难复现，但生产每天出现。"
+      }
+    ]
   },
   {
     "word": "This bug only shows up on my machine",
     "explains": "这个 bug 只在我机器上出现",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "This bug only shows up on my machine, which is odd.",
+        "chinese": "这个 bug 只在我机器上出现，很奇怪。"
+      },
+      {
+        "english": "This bug only shows up on my machine with the old Node.",
+        "chinese": "这个 bug 只用旧 Node 时在我机器上出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on Safari",
     "explains": "只在 Safari 上出现",
-    "freq": 15060
+    "freq": 15060,
+    "examples": [
+      {
+        "english": "It only happens on Safari, so check the polyfill.",
+        "chinese": "只在 Safari 上出现，检查 polyfill。"
+      },
+      {
+        "english": "It only happens on Safari with private mode.",
+        "chinese": "只在 Safari 隐私模式下出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on Firefox",
     "explains": "只在 Firefox 上出现",
-    "freq": 618
+    "freq": 618,
+    "examples": [
+      {
+        "english": "It only happens on Firefox with strict tracking protection.",
+        "chinese": "只在 Firefox 严格跟踪保护下出现。"
+      },
+      {
+        "english": "It only happens on Firefox, not Chrome.",
+        "chinese": "只在 Firefox 出现，Chrome 不会。"
+      }
+    ]
   },
   {
     "word": "It only happens on Chrome",
     "explains": "只在 Chrome 上出现",
-    "freq": 20492
+    "freq": 20492,
+    "examples": [
+      {
+        "english": "It only happens on Chrome with the extension installed.",
+        "chinese": "只在装了扩展的 Chrome 上出现。"
+      },
+      {
+        "english": "It only happens on Chrome version 120.",
+        "chinese": "只在 Chrome 120 版本出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on mobile",
     "explains": "只在移动端出现",
-    "freq": 2910
+    "freq": 2910,
+    "examples": [
+      {
+        "english": "It only happens on mobile when the keyboard opens.",
+        "chinese": "只在移动端键盘弹出时出现。"
+      },
+      {
+        "english": "It only happens on mobile Safari.",
+        "chinese": "只在移动端 Safari 出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on production",
     "explains": "只在生产环境出现",
-    "freq": 2779
+    "freq": 2779,
+    "examples": [
+      {
+        "english": "It only happens on production, not staging.",
+        "chinese": "只在生产出现，预发不会。"
+      },
+      {
+        "english": "It only happens on production under real traffic.",
+        "chinese": "只在生产真实流量下出现。"
+      }
+    ]
   },
   {
     "word": "It only happens in production",
     "explains": "只在生产环境出现",
-    "freq": 2779
+    "freq": 2779,
+    "examples": [
+      {
+        "english": "It only happens in production with the real config.",
+        "chinese": "只在生产真实配置下出现。"
+      },
+      {
+        "english": "It only happens in production for large payloads.",
+        "chinese": "只在生产大请求体时出现。"
+      }
+    ]
   },
   {
     "word": "It only happens at night",
     "explains": "只在晚上出现",
-    "freq": 618
+    "freq": 618,
+    "examples": [
+      {
+        "english": "It only happens at night when the batch job runs.",
+        "chinese": "只在晚上批处理任务运行时出现。"
+      },
+      {
+        "english": "It only happens at night during the backup.",
+        "chinese": "只在晚上备份时出现。"
+      }
+    ]
   },
   {
     "word": "It only happens after login",
     "explains": "只在登录后出现",
-    "freq": 41262
+    "freq": 41262,
+    "examples": [
+      {
+        "english": "It only happens after login, so check the session.",
+        "chinese": "只在登录后出现，检查会话。"
+      },
+      {
+        "english": "It only happens after login on the second tab.",
+        "chinese": "只在登录后第二个标签页出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on the first load",
     "explains": "只在首次加载时出现",
-    "freq": 2278
+    "freq": 2278,
+    "examples": [
+      {
+        "english": "It only happens on the first load when the cache is cold.",
+        "chinese": "只在首次加载缓存冷时出现。"
+      },
+      {
+        "english": "It only happens on the first load after deploy.",
+        "chinese": "只在部署后首次加载出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on cold start",
     "explains": "只在冷启动时出现",
-    "freq": 625
+    "freq": 625,
+    "examples": [
+      {
+        "english": "It only happens on cold start in serverless.",
+        "chinese": "只在无服务器冷启动时出现。"
+      },
+      {
+        "english": "It only happens on cold start for the first request.",
+        "chinese": "只在冷启动第一个请求时出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on a slow network",
     "explains": "只在弱网下出现",
-    "freq": 2935
+    "freq": 2935,
+    "examples": [
+      {
+        "english": "It only happens on a slow network with the timeout.",
+        "chinese": "只在弱网超时时出现。"
+      },
+      {
+        "english": "It only happens on a slow network when retries pile up.",
+        "chinese": "只在弱网重试堆积时出现。"
+      }
+    ]
   },
   {
     "word": "It only happens when offline",
     "explains": "只在离线时出现",
-    "freq": 18595
+    "freq": 18595,
+    "examples": [
+      {
+        "english": "It only happens when offline and the queue flushes.",
+        "chinese": "只在离线且队列刷新时出现。"
+      },
+      {
+        "english": "It only happens when offline on the first sync.",
+        "chinese": "只在离线首次同步时出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on click",
     "explains": "只在点击时出现",
-    "freq": 4340
+    "freq": 4340,
+    "examples": [
+      {
+        "english": "It only happens on click before the component mounts.",
+        "chinese": "只在组件挂载前点击时出现。"
+      },
+      {
+        "english": "It only happens on click twice quickly.",
+        "chinese": "只在快速点两次时出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on scroll",
     "explains": "只在滚动时出现",
-    "freq": 10960
+    "freq": 10960,
+    "examples": [
+      {
+        "english": "It only happens on scroll near the bottom.",
+        "chinese": "只在滚动到底部附近时出现。"
+      },
+      {
+        "english": "It only happens on scroll with images loading.",
+        "chinese": "只在滚动图片加载时出现。"
+      }
+    ]
   },
   {
     "word": "It only happens on resize",
     "explains": "只在窗口缩放时出现",
-    "freq": 618
+    "freq": 618,
+    "examples": [
+      {
+        "english": "It only happens on resize below 400 pixels.",
+        "chinese": "只在窗口缩到 400 像素以下时出现。"
+      },
+      {
+        "english": "It only happens on resize when the sidebar is open.",
+        "chinese": "只在侧栏打开时缩放出现。"
+      }
+    ]
   },
   {
     "word": "It's a flaky bug",
     "explains": "这是个偶发的 bug",
-    "freq": 25328
+    "freq": 25328,
+    "examples": [
+      {
+        "english": "It's a flaky bug that shows up one in twenty runs.",
+        "chinese": "这是个偶发 bug，二十次出现一次。"
+      },
+      {
+        "english": "It's a flaky bug, so reproduce with a loop.",
+        "chinese": "这是个偶发 bug，用循环复现。"
+      }
+    ]
   },
   {
     "word": "It's a race condition",
     "explains": "这是竞态问题",
-    "freq": 1595
+    "freq": 1595,
+    "examples": [
+      {
+        "english": "It's a race condition between the cache and the DB.",
+        "chinese": "这是缓存和数据库之间的竞态。"
+      },
+      {
+        "english": "It's a race condition on the shared counter.",
+        "chinese": "这是共享计数器上的竞态。"
+      }
+    ]
   },
   {
     "word": "It's a timing issue",
     "explains": "这是时序问题",
-    "freq": 3283
+    "freq": 3283,
+    "examples": [
+      {
+        "english": "It's a timing issue with the animation frame.",
+        "chinese": "这是动画帧的时序问题。"
+      },
+      {
+        "english": "It's a timing issue, so add a small delay.",
+        "chinese": "这是时序问题，加个小延迟。"
+      }
+    ]
   },
   {
     "word": "It's a state leak",
     "explains": "这是状态泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a state leak between the two requests.",
+        "chinese": "这是两个请求之间的状态泄漏。"
+      },
+      {
+        "english": "It's a state leak in the module-level variable.",
+        "chinese": "这是模块级变量的状态泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a memory leak",
     "explains": "这是内存泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a memory leak in the event listeners.",
+        "chinese": "这是事件监听器里的内存泄漏。"
+      },
+      {
+        "english": "It's a memory leak that grows with each navigation.",
+        "chinese": "这是每次导航都增长的内存泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a null pointer",
     "explains": "这是空指针",
-    "freq": 25903
+    "freq": 25903,
+    "examples": [
+      {
+        "english": "It's a null pointer when the user has no address.",
+        "chinese": "用户没有地址时出现空指针。"
+      },
+      {
+        "english": "It's a null pointer in the optional callback.",
+        "chinese": "可选回调里出现空指针。"
+      }
+    ]
   },
   {
     "word": "It's an off-by-one",
     "explains": "这是差一错误",
-    "freq": 129
+    "freq": 129,
+    "examples": [
+      {
+        "english": "It's an off-by-one in the pagination loop.",
+        "chinese": "这是分页循环里的差一错误。"
+      },
+      {
+        "english": "It's an off-by-one when the list is empty.",
+        "chinese": "列表为空时出现差一错误。"
+      }
+    ]
   },
   {
     "word": "It's a typo",
     "explains": "这是拼写错误",
-    "freq": 30636
+    "freq": 30636,
+    "examples": [
+      {
+        "english": "It's a typo in the config key.",
+        "chinese": "这是配置 key 的拼写错误。"
+      },
+      {
+        "english": "It's a typo in the error message, not the code.",
+        "chinese": "这是报错信息里的拼写错误，不是代码。"
+      }
+    ]
   },
   {
     "word": "It's a copy-paste error",
     "explains": "这是复制粘贴出错",
-    "freq": 10642
+    "freq": 10642,
+    "examples": [
+      {
+        "english": "It's a copy-paste error from the other handler.",
+        "chinese": "这是从另一个处理函数复制粘贴的错误。"
+      },
+      {
+        "english": "It's a copy-paste error in the test setup.",
+        "chinese": "这是测试设置里的复制粘贴错误。"
+      }
+    ]
   },
   {
     "word": "It's a config issue",
     "explains": "这是配置问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a config issue with the timeout value.",
+        "chinese": "这是超时值的配置问题。"
+      },
+      {
+        "english": "It's a config issue on the staging server.",
+        "chinese": "这是预发服务器的配置问题。"
+      }
+    ]
   },
   {
     "word": "It's a dependency issue",
     "explains": "这是依赖问题",
-    "freq": 33130
+    "freq": 33130,
+    "examples": [
+      {
+        "english": "It's a dependency issue with the locked version.",
+        "chinese": "这是锁定版本的依赖问题。"
+      },
+      {
+        "english": "It's a dependency issue after the upgrade.",
+        "chinese": "升级后出现依赖问题。"
+      }
+    ]
   },
   {
     "word": "It's a cache issue",
     "explains": "这是缓存问题",
-    "freq": 20171
+    "freq": 20171,
+    "examples": [
+      {
+        "english": "It's a cache issue—clear it and retry.",
+        "chinese": "这是缓存问题——清掉重试。"
+      },
+      {
+        "english": "It's a cache issue on the CDN edge.",
+        "chinese": "这是 CDN 边缘的缓存问题。"
+      }
+    ]
   },
   {
     "word": "It's a stale cache",
     "explains": "这是缓存过期",
-    "freq": 20171
+    "freq": 20171,
+    "examples": [
+      {
+        "english": "It's a stale cache serving the old bundle.",
+        "chinese": "这是缓存过期仍在提供旧包。"
+      },
+      {
+        "english": "It's a stale cache after the deploy.",
+        "chinese": "部署后出现缓存过期。"
+      }
+    ]
   },
   {
     "word": "It's an encoding issue",
     "explains": "这是编码问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's an encoding issue with the GBK file.",
+        "chinese": "这是 GBK 文件的编码问题。"
+      },
+      {
+        "english": "It's an encoding issue in the query string.",
+        "chinese": "这是查询字符串里的编码问题。"
+      }
+    ]
   },
   {
     "word": "It's a timezone issue",
     "explains": "这是时区问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a timezone issue—the server is in UTC.",
+        "chinese": "这是时区问题——服务器是 UTC。"
+      },
+      {
+        "english": "It's a timezone issue on the daily reset.",
+        "chinese": "每日重置出现时区问题。"
+      }
+    ]
   },
   {
     "word": "It's a race",
     "explains": "这是竞态",
-    "freq": 1170
+    "freq": 1170,
+    "examples": [
+      {
+        "english": "It's a race on the session refresh.",
+        "chinese": "这是会话刷新上的竞态。"
+      },
+      {
+        "english": "It's a race between two tabs.",
+        "chinese": "这是两个标签页之间的竞态。"
+      }
+    ]
   },
   {
     "word": "It's a deadlock",
     "explains": "这是死锁",
-    "freq": 35867
+    "freq": 35867,
+    "examples": [
+      {
+        "english": "It's a deadlock between the two locks.",
+        "chinese": "这是两把锁之间的死锁。"
+      },
+      {
+        "english": "It's a deadlock in the connection pool.",
+        "chinese": "这是连接池里的死锁。"
+      }
+    ]
   },
   {
     "word": "It's a livelock",
     "explains": "这是活锁",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a livelock—both threads keep retrying.",
+        "chinese": "这是活锁——两个线程一直重试。"
+      },
+      {
+        "english": "It's a livelock in the retry loop.",
+        "chinese": "这是重试循环里的活锁。"
+      }
+    ]
   },
   {
     "word": "It's an infinite loop",
     "explains": "这是死循环",
-    "freq": 7620
+    "freq": 7620,
+    "examples": [
+      {
+        "english": "It's an infinite loop when the condition never changes.",
+        "chinese": "条件永不改变时出现死循环。"
+      },
+      {
+        "english": "It's an infinite loop in the parser.",
+        "chinese": "解析器里出现死循环。"
+      }
+    ]
   },
   {
     "word": "It's a recursion bug",
     "explains": "这是递归问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a recursion bug without a base case.",
+        "chinese": "这是没有终止条件的递归问题。"
+      },
+      {
+        "english": "It's a recursion bug on the tree walk.",
+        "chinese": "树遍历里出现递归问题。"
+      }
+    ]
   },
   {
     "word": "It's a stack overflow",
     "explains": "这是栈溢出",
-    "freq": 21941
+    "freq": 21941,
+    "examples": [
+      {
+        "english": "It's a stack overflow from deep recursion.",
+        "chinese": "这是深递归导致的栈溢出。"
+      },
+      {
+        "english": "It's a stack overflow in the JSON parser.",
+        "chinese": "JSON 解析器里出现栈溢出。"
+      }
+    ]
   },
   {
     "word": "It's a heap overflow",
     "explains": "这是堆溢出",
-    "freq": 21941
+    "freq": 21941,
+    "examples": [
+      {
+        "english": "It's a heap overflow in the native module.",
+        "chinese": "原生模块里出现堆溢出。"
+      },
+      {
+        "english": "It's a heap overflow under large input.",
+        "chinese": "大输入下出现堆溢出。"
+      }
+    ]
   },
   {
     "word": "It's a buffer overflow",
     "explains": "这是缓冲区溢出",
-    "freq": 21941
+    "freq": 21941,
+    "examples": [
+      {
+        "english": "It's a buffer overflow in the C extension.",
+        "chinese": "C 扩展里出现缓冲区溢出。"
+      },
+      {
+        "english": "It's a buffer overflow when copying the string.",
+        "chinese": "复制字符串时出现缓冲区溢出。"
+      }
+    ]
   },
   {
     "word": "It's a type error",
     "explains": "这是类型错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a type error when the field is a number.",
+        "chinese": "字段是数字时出现类型错误。"
+      },
+      {
+        "english": "It's a type error caught by TypeScript.",
+        "chinese": "TypeScript 抓到的类型错误。"
+      }
+    ]
   },
   {
     "word": "It's a runtime error",
     "explains": "这是运行时错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a runtime error only in production.",
+        "chinese": "只在生产出现的运行时错误。"
+      },
+      {
+        "english": "It's a runtime error after the hot reload.",
+        "chinese": "热重载后出现运行时错误。"
+      }
+    ]
   },
   {
     "word": "It's a compile error",
     "explains": "这是编译错误",
-    "freq": 31317
+    "freq": 31317,
+    "examples": [
+      {
+        "english": "It's a compile error from the missing import.",
+        "chinese": "缺导入导致的编译错误。"
+      },
+      {
+        "english": "It's a compile error on the new syntax.",
+        "chinese": "新语法导致的编译错误。"
+      }
+    ]
   },
   {
     "word": "It's a lint error",
     "explains": "这是 lint 报错",
-    "freq": 25212
+    "freq": 25212,
+    "examples": [
+      {
+        "english": "It's a lint error, not a real problem.",
+        "chinese": "这是 lint 报错，不是真问题。"
+      },
+      {
+        "english": "It's a lint error about unused variables.",
+        "chinese": "这是未使用变量的 lint 报错。"
+      }
+    ]
   },
   {
     "word": "It's a test failure",
     "explains": "这是测试失败",
-    "freq": 2620
+    "freq": 2620,
+    "examples": [
+      {
+        "english": "It's a test failure in the snapshot.",
+        "chinese": "这是快照的测试失败。"
+      },
+      {
+        "english": "It's a test failure caused by the fake timer.",
+        "chinese": "假定时器导致的测试失败。"
+      }
+    ]
   },
   {
     "word": "It's a crash",
     "explains": "这是崩溃",
-    "freq": 1964
+    "freq": 1964,
+    "examples": [
+      {
+        "english": "It's a crash on app start for iOS 16.",
+        "chinese": "iOS 16 上启动时崩溃。"
+      },
+      {
+        "english": "It's a crash when the file is too large.",
+        "chinese": "文件太大时崩溃。"
+      }
+    ]
   },
   {
     "word": "It's an exception",
     "explains": "这是异常",
-    "freq": 5578
+    "freq": 5578,
+    "examples": [
+      {
+        "english": "It's an exception thrown in the promise chain.",
+        "chinese": "Promise 链里抛出的异常。"
+      },
+      {
+        "english": "It's an exception we're not catching.",
+        "chinese": "这是我们没捕获的异常。"
+      }
+    ]
   },
   {
     "word": "It's an unhandled promise rejection",
     "explains": "这是未处理的 Promise 拒绝",
-    "freq": 10560
+    "freq": 10560,
+    "examples": [
+      {
+        "english": "It's an unhandled promise rejection in the upload.",
+        "chinese": "上传时出现未处理的 Promise 拒绝。"
+      },
+      {
+        "english": "It's an unhandled promise rejection from the fetch.",
+        "chinese": "fetch 产生的未处理 Promise 拒绝。"
+      }
+    ]
   },
   {
     "word": "It's a 500 error",
     "explains": "这是 500 错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a 500 error from the payment service.",
+        "chinese": "支付服务返回 500 错误。"
+      },
+      {
+        "english": "It's a 500 error only for logged-out users.",
+        "chinese": "只对未登录用户返回 500。"
+      }
+    ]
   },
   {
     "word": "It's a 502 error",
     "explains": "这是 502 错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a 502 error from the gateway.",
+        "chinese": "网关返回 502 错误。"
+      },
+      {
+        "english": "It's a 502 error when the upstream restarts.",
+        "chinese": "上游重启时返回 502。"
+      }
+    ]
   },
   {
     "word": "It's a 504 error",
     "explains": "这是 504 错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a 504 error when the query is slow.",
+        "chinese": "查询慢时返回 504。"
+      },
+      {
+        "english": "It's a 504 error from the reverse proxy.",
+        "chinese": "反向代理返回 504。"
+      }
+    ]
   },
   {
     "word": "It's a network error",
     "explains": "这是网络错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a network error on flaky Wi-Fi.",
+        "chinese": "Wi-Fi 不稳时出现网络错误。"
+      },
+      {
+        "english": "It's a network error before the request leaves.",
+        "chinese": "请求发出前出现网络错误。"
+      }
+    ]
   },
   {
     "word": "It's a CORS error",
     "explains": "这是跨域错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a CORS error from the wrong origin.",
+        "chinese": "来源不对导致的跨域错误。"
+      },
+      {
+        "english": "It's a CORS error on the preflight request.",
+        "chinese": "预检请求上的跨域错误。"
+      }
+    ]
   },
   {
     "word": "It's an auth error",
     "explains": "这是鉴权错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's an auth error because the token expired.",
+        "chinese": "token 过期导致的鉴权错误。"
+      },
+      {
+        "english": "It's an auth error on the refresh endpoint.",
+        "chinese": "刷新接口出现鉴权错误。"
+      }
+    ]
   },
   {
     "word": "It's a permission error",
     "explains": "这是权限错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a permission error on the file write.",
+        "chinese": "文件写入的权限错误。"
+      },
+      {
+        "english": "It's a permission error for the read-only role.",
+        "chinese": "只读角色的权限错误。"
+      }
+    ]
   },
   {
     "word": "It's a path error",
     "explains": "这是路径错误",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "It's a path error with the relative import.",
+        "chinese": "相对导入的路径错误。"
+      },
+      {
+        "english": "It's a path error on Windows backslashes.",
+        "chinese": "Windows 反斜杠的路径错误。"
+      }
+    ]
   },
   {
     "word": "It's an import error",
     "explains": "这是导入错误",
-    "freq": 12676
+    "freq": 12676,
+    "examples": [
+      {
+        "english": "It's an import error from the circular dependency.",
+        "chinese": "循环依赖导致的导入错误。"
+      },
+      {
+        "english": "It's an import error with the ESM build.",
+        "chinese": "ESM 构建的导入错误。"
+      }
+    ]
   },
   {
     "word": "It's a missing module",
     "explains": "这是缺模块",
-    "freq": 12587
+    "freq": 12587,
+    "examples": [
+      {
+        "english": "It's a missing module in the production build.",
+        "chinese": "生产构建里缺模块。"
+      },
+      {
+        "english": "It's a missing module after the upgrade.",
+        "chinese": "升级后缺模块。"
+      }
+    ]
   },
   {
     "word": "It's a version mismatch",
     "explains": "这是版本不一致",
-    "freq": 2937
+    "freq": 2937,
+    "examples": [
+      {
+        "english": "It's a version mismatch between the client and server.",
+        "chinese": "客户端和服务端版本不一致。"
+      },
+      {
+        "english": "It's a version mismatch in the lockfile.",
+        "chinese": "锁文件里的版本不一致。"
+      }
+    ]
   },
   {
     "word": "It's an API change",
     "explains": "这是接口变更",
-    "freq": 393
+    "freq": 393,
+    "examples": [
+      {
+        "english": "It's an API change in the v2 endpoint.",
+        "chinese": "v2 接口的 API 变更。"
+      },
+      {
+        "english": "It's an API change that broke our client.",
+        "chinese": "API 变更搞坏了我们的客户端。"
+      }
+    ]
   },
   {
     "word": "It's a breaking change",
     "explains": "这是破坏性变更",
-    "freq": 1528
+    "freq": 1528,
+    "examples": [
+      {
+        "english": "It's a breaking change for existing users.",
+        "chinese": "对现有用户是破坏性变更。"
+      },
+      {
+        "english": "It's a breaking change, so bump the major version.",
+        "chinese": "这是破坏性变更，升主版本号。"
+      }
+    ]
   },
   {
     "word": "It's a typo in the key",
     "explains": "这是 key 拼错",
-    "freq": 30636
+    "freq": 30636,
+    "examples": [
+      {
+        "english": "It's a typo in the key—'usr' instead of 'user'.",
+        "chinese": "key 拼错了——写成了 usr。"
+      },
+      {
+        "english": "It's a typo in the key of the config map.",
+        "chinese": "配置映射的 key 拼错了。"
+      }
+    ]
   },
   {
     "word": "It's a typo in the URL",
     "explains": "这是 URL 拼错",
-    "freq": 30636
+    "freq": 30636,
+    "examples": [
+      {
+        "english": "It's a typo in the URL—missing a slash.",
+        "chinese": "URL 拼错了——少了个斜杠。"
+      },
+      {
+        "english": "It's a typo in the URL of the webhook.",
+        "chinese": "webhook 的 URL 拼错了。"
+      }
+    ]
   },
   {
     "word": "It's a trailing slash issue",
     "explains": "这是尾斜杠问题",
-    "freq": 17485
+    "freq": 17485,
+    "examples": [
+      {
+        "english": "It's a trailing slash issue on the route.",
+        "chinese": "路由上的尾斜杠问题。"
+      },
+      {
+        "english": "It's a trailing slash issue in the base path.",
+        "chinese": "基础路径的尾斜杠问题。"
+      }
+    ]
   },
   {
     "word": "It's a capitalization issue",
     "explains": "这是大小写问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a capitalization issue in the header name.",
+        "chinese": "请求头名称的大小写问题。"
+      },
+      {
+        "english": "It's a capitalization issue on the file path.",
+        "chinese": "文件路径的大小写问题。"
+      }
+    ]
   },
   {
     "word": "It's a casing issue",
     "explains": "这是大小写问题",
-    "freq": 13218
+    "freq": 13218,
+    "examples": [
+      {
+        "english": "It's a casing issue between camelCase and snake_case.",
+        "chinese": "驼峰和下划线的大小写问题。"
+      },
+      {
+        "english": "It's a casing issue on the database column.",
+        "chinese": "数据库列名的大小写问题。"
+      }
+    ]
   },
   {
     "word": "It's a newline issue",
     "explains": "这是换行符问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a newline issue with CRLF on Windows.",
+        "chinese": "Windows 上 CRLF 的换行符问题。"
+      },
+      {
+        "english": "It's a newline issue at the end of the file.",
+        "chinese": "文件末尾的换行符问题。"
+      }
+    ]
   },
   {
     "word": "It's a BOM issue",
     "explains": "这是 BOM 问题",
-    "freq": 16777
+    "freq": 16777,
+    "examples": [
+      {
+        "english": "It's a BOM issue at the start of the CSV.",
+        "chinese": "CSV 开头的 BOM 问题。"
+      },
+      {
+        "english": "It's a BOM issue breaking the JSON parse.",
+        "chinese": "BOM 破坏了 JSON 解析。"
+      }
+    ]
   },
   {
     "word": "It's a whitespace issue",
     "explains": "这是空白字符问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a whitespace issue with the full-width space.",
+        "chinese": "全角空格的空白字符问题。"
+      },
+      {
+        "english": "It's a whitespace issue in the template literal.",
+        "chinese": "模板字符串里的空白字符问题。"
+      }
+    ]
   },
   {
     "word": "It's a quoting issue",
     "explains": "这是引号问题",
-    "freq": 15042
+    "freq": 15042,
+    "examples": [
+      {
+        "english": "It's a quoting issue with the single quotes.",
+        "chinese": "单引号导致的引号问题。"
+      },
+      {
+        "english": "It's a quoting issue in the shell command.",
+        "chinese": "shell 命令里的引号问题。"
+      }
+    ]
   },
   {
     "word": "It's an escaping issue",
     "explains": "这是转义问题",
-    "freq": 7503
+    "freq": 7503,
+    "examples": [
+      {
+        "english": "It's an escaping issue with the backslash.",
+        "chinese": "反斜杠的转义问题。"
+      },
+      {
+        "english": "It's an escaping issue in the regex.",
+        "chinese": "正则里的转义问题。"
+      }
+    ]
   },
   {
     "word": "It's a formatting issue",
     "explains": "这是格式化问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a formatting issue in the date string.",
+        "chinese": "日期字符串的格式化问题。"
+      },
+      {
+        "english": "It's a formatting issue with the thousands separator.",
+        "chinese": "千分位的格式化问题。"
+      }
+    ]
   },
   {
     "word": "It's a locale issue",
     "explains": "这是本地化问题",
-    "freq": 45021
+    "freq": 45021,
+    "examples": [
+      {
+        "english": "It's a locale issue on the German server.",
+        "chinese": "德国服务器上的本地化问题。"
+      },
+      {
+        "english": "It's a locale issue with the decimal comma.",
+        "chinese": "小数逗号的本地化问题。"
+      }
+    ]
   },
   {
     "word": "It's a date format issue",
     "explains": "这是日期格式问题",
-    "freq": 19370
+    "freq": 19370,
+    "examples": [
+      {
+        "english": "It's a date format issue between ISO and local.",
+        "chinese": "ISO 和本地格式的日期问题。"
+      },
+      {
+        "english": "It's a date format issue in the export.",
+        "chinese": "导出里的日期格式问题。"
+      }
+    ]
   },
   {
     "word": "It's a number format issue",
     "explains": "这是数字格式问题",
-    "freq": 19370
+    "freq": 19370,
+    "examples": [
+      {
+        "english": "It's a number format issue with the exponent.",
+        "chinese": "科学计数法的数字格式问题。"
+      },
+      {
+        "english": "It's a number format issue in the locale.",
+        "chinese": "本地化的数字格式问题。"
+      }
+    ]
   },
   {
     "word": "It's a decimal point issue",
     "explains": "这是小数点问题",
-    "freq": 29692
+    "freq": 29692,
+    "examples": [
+      {
+        "english": "It's a decimal point issue in the price.",
+        "chinese": "价格里的小数点问题。"
+      },
+      {
+        "english": "It's a decimal point issue when parsing the CSV.",
+        "chinese": "解析 CSV 时的小数点问题。"
+      }
+    ]
   },
   {
     "word": "It's a thousand separator issue",
     "explains": "这是千分位问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a thousand separator issue in the input.",
+        "chinese": "输入里的千分位问题。"
+      },
+      {
+        "english": "It's a thousand separator issue breaking the parse.",
+        "chinese": "千分位破坏了解析。"
+      }
+    ]
   },
   {
     "word": "It's a currency issue",
     "explains": "这是货币问题",
-    "freq": 8343
+    "freq": 8343,
+    "examples": [
+      {
+        "english": "It's a currency issue between dollars and cents.",
+        "chinese": "美元和分之间的货币问题。"
+      },
+      {
+        "english": "It's a currency issue with the exchange rate.",
+        "chinese": "汇率的货币问题。"
+      }
+    ]
   },
   {
     "word": "It's an offset issue",
     "explains": "这是偏移量问题",
-    "freq": 27046
+    "freq": 27046,
+    "examples": [
+      {
+        "english": "It's an offset issue in the pagination.",
+        "chinese": "分页里的偏移量问题。"
+      },
+      {
+        "english": "It's an offset issue with the timezone.",
+        "chinese": "时区的偏移量问题。"
+      }
+    ]
   },
   {
     "word": "It's a UTC issue",
     "explains": "这是 UTC 问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a UTC issue when the server stores local time.",
+        "chinese": "服务器存本地时间的 UTC 问题。"
+      },
+      {
+        "english": "It's a UTC issue on the reporting date.",
+        "chinese": "报表日期的 UTC 问题。"
+      }
+    ]
   },
   {
     "word": "It's an ISO 8601 issue",
     "explains": "这是 ISO 8601 问题",
-    "freq": 42188
+    "freq": 42188,
+    "examples": [
+      {
+        "english": "It's an ISO 8601 issue with the time part.",
+        "chinese": "ISO 8601 时间部分的问题。"
+      },
+      {
+        "english": "It's an ISO 8601 issue—missing the Z suffix.",
+        "chinese": "ISO 8601 缺 Z 后缀的问题。"
+      }
+    ]
   },
   {
     "word": "It's a leap year issue",
     "explains": "这是闰年问题",
-    "freq": 5732
+    "freq": 5732,
+    "examples": [
+      {
+        "english": "It's a leap year issue on February 29.",
+        "chinese": "2 月 29 日的闰年问题。"
+      },
+      {
+        "english": "It's a leap year issue in the age calculation.",
+        "chinese": "年龄计算里的闰年问题。"
+      }
+    ]
   },
   {
     "word": "It's a DST issue",
     "explains": "这是夏令时问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a DST issue when the clocks change.",
+        "chinese": "时钟调整时的夏令时问题。"
+      },
+      {
+        "english": "It's a DST issue on the daily job.",
+        "chinese": "每日任务的夏令时问题。"
+      }
+    ]
   },
   {
     "word": "It's a rounding issue",
     "explains": "这是四舍五入问题",
-    "freq": 17971
+    "freq": 17971,
+    "examples": [
+      {
+        "english": "It's a rounding issue on the total.",
+        "chinese": "总计的四舍五入问题。"
+      },
+      {
+        "english": "It's a rounding issue with the tax.",
+        "chinese": "税费的四舍五入问题。"
+      }
+    ]
   },
   {
     "word": "It's a precision issue",
     "explains": "这是精度问题",
-    "freq": 10009
+    "freq": 10009,
+    "examples": [
+      {
+        "english": "It's a precision issue with floats.",
+        "chinese": "浮点数的精度问题。"
+      },
+      {
+        "english": "It's a precision issue when summing.",
+        "chinese": "求和时的精度问题。"
+      }
+    ]
   },
   {
     "word": "It's a float issue",
     "explains": "这是浮点数问题",
-    "freq": 5679
+    "freq": 5679,
+    "examples": [
+      {
+        "english": "It's a float issue with 0.1 plus 0.2.",
+        "chinese": "0.1 加 0.2 的浮点数问题。"
+      },
+      {
+        "english": "It's a float issue in the currency math.",
+        "chinese": "货币计算里的浮点数问题。"
+      }
+    ]
   },
   {
     "word": "It's a NaN issue",
     "explains": "这是 NaN 问题",
-    "freq": 7582
+    "freq": 7582,
+    "examples": [
+      {
+        "english": "It's a NaN issue when the input is empty.",
+        "chinese": "输入为空时的 NaN 问题。"
+      },
+      {
+        "english": "It's a NaN issue in the average.",
+        "chinese": "平均值里的 NaN 问题。"
+      }
+    ]
   },
   {
     "word": "It's an Infinity issue",
     "explains": "这是 Infinity 问题",
-    "freq": 13025
+    "freq": 13025,
+    "examples": [
+      {
+        "english": "It's an Infinity issue from dividing by zero.",
+        "chinese": "除以零导致的 Infinity 问题。"
+      },
+      {
+        "english": "It's an Infinity issue in the retry count.",
+        "chinese": "重试次数里的 Infinity 问题。"
+      }
+    ]
   },
   {
     "word": "It's an empty string issue",
     "explains": "这是空字符串问题",
-    "freq": 3820
+    "freq": 3820,
+    "examples": [
+      {
+        "english": "It's an empty string issue when the field is blank.",
+        "chinese": "字段为空时的空字符串问题。"
+      },
+      {
+        "english": "It's an empty string issue in the fallback.",
+        "chinese": "兜底逻辑里的空字符串问题。"
+      }
+    ]
   },
   {
     "word": "It's an empty array issue",
     "explains": "这是空数组问题",
-    "freq": 11876
+    "freq": 11876,
+    "examples": [
+      {
+        "english": "It's an empty array issue when there are no items.",
+        "chinese": "没有项时的空数组问题。"
+      },
+      {
+        "english": "It's an empty array issue in the reduce.",
+        "chinese": "reduce 里的空数组问题。"
+      }
+    ]
   },
   {
     "word": "It's an undefined issue",
     "explains": "这是 undefined 问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's an undefined issue when the key is missing.",
+        "chinese": "key 缺失时的 undefined 问题。"
+      },
+      {
+        "english": "It's an undefined issue in the optional chain.",
+        "chinese": "可选链里的 undefined 问题。"
+      }
+    ]
   },
   {
     "word": "It's a null issue",
     "explains": "这是 null 问题",
-    "freq": 25903
+    "freq": 25903,
+    "examples": [
+      {
+        "english": "It's a null issue from the API response.",
+        "chinese": "API 响应里的 null 问题。"
+      },
+      {
+        "english": "It's a null issue when the user is logged out.",
+        "chinese": "用户登出时的 null 问题。"
+      }
+    ]
   },
   {
     "word": "It's a falsy value",
     "explains": "这是假值",
-    "freq": 2205
+    "freq": 2205,
+    "examples": [
+      {
+        "english": "It's a falsy value—zero got treated as missing.",
+        "chinese": "这是假值——0 被当成缺失。"
+      },
+      {
+        "english": "It's a falsy value in the condition.",
+        "chinese": "条件里的假值问题。"
+      }
+    ]
   },
   {
     "word": "It's a truthy value",
     "explains": "这是真值",
-    "freq": 2205
+    "freq": 2205,
+    "examples": [
+      {
+        "english": "It's a truthy value—the string 'false' passes.",
+        "chinese": "这是真值——字符串 false 也通过。"
+      },
+      {
+        "english": "It's a truthy value for an empty array.",
+        "chinese": "空数组是真值的问题。"
+      }
+    ]
   },
   {
     "word": "It's a type coercion bug",
     "explains": "这是类型强转问题",
-    "freq": 28121
+    "freq": 28121,
+    "examples": [
+      {
+        "english": "It's a type coercion bug with the plus operator.",
+        "chinese": "加号导致的类型强转问题。"
+      },
+      {
+        "english": "It's a type coercion bug between string and number.",
+        "chinese": "字符串和数字之间的类型强转问题。"
+      }
+    ]
   },
   {
     "word": "It's a string comparison bug",
     "explains": "这是字符串比较问题",
-    "freq": 8639
+    "freq": 8639,
+    "examples": [
+      {
+        "english": "It's a string comparison bug with localeCompare.",
+        "chinese": "localeCompare 的字符串比较问题。"
+      },
+      {
+        "english": "It's a string comparison bug because of Unicode.",
+        "chinese": "Unicode 导致的字符串比较问题。"
+      }
+    ]
   },
   {
     "word": "It's a reference bug",
     "explains": "这是引用问题",
-    "freq": 5385
+    "freq": 5385,
+    "examples": [
+      {
+        "english": "It's a reference bug—the object is shared.",
+        "chinese": "这是引用问题——对象被共享了。"
+      },
+      {
+        "english": "It's a reference bug when copying the config.",
+        "chinese": "复制配置时的引用问题。"
+      }
+    ]
   },
   {
     "word": "It's a mutation bug",
     "explains": "这是意外变更问题",
-    "freq": 14439
+    "freq": 14439,
+    "examples": [
+      {
+        "english": "It's a mutation bug on the shared array.",
+        "chinese": "共享数组上的意外变更问题。"
+      },
+      {
+        "english": "It's a mutation bug from the sort in place.",
+        "chinese": "原地排序导致的意外变更问题。"
+      }
+    ]
   },
   {
     "word": "It's a shallow copy bug",
     "explains": "这是浅拷贝问题",
-    "freq": 6999
+    "freq": 6999,
+    "examples": [
+      {
+        "english": "It's a shallow copy bug with nested objects.",
+        "chinese": "嵌套对象的浅拷贝问题。"
+      },
+      {
+        "english": "It's a shallow copy bug from the spread operator.",
+        "chinese": "展开运算符的浅拷贝问题。"
+      }
+    ]
   },
   {
     "word": "It's a deep copy bug",
     "explains": "这是深拷贝问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a deep copy bug with the circular reference.",
+        "chinese": "循环引用的深拷贝问题。"
+      },
+      {
+        "english": "It's a deep copy bug when cloning dates.",
+        "chinese": "克隆日期时的深拷贝问题。"
+      }
+    ]
   },
   {
     "word": "It's a closure bug",
     "explains": "这是闭包问题",
-    "freq": 9715
+    "freq": 9715,
+    "examples": [
+      {
+        "english": "It's a closure bug in the loop variable.",
+        "chinese": "循环变量里的闭包问题。"
+      },
+      {
+        "english": "It's a closure bug capturing the old state.",
+        "chinese": "闭包捕获旧状态的问题。"
+      }
+    ]
   },
   {
     "word": "It's a scope bug",
     "explains": "这是作用域问题",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "It's a scope bug with the shadowed variable.",
+        "chinese": "变量遮蔽导致的作用域问题。"
+      },
+      {
+        "english": "It's a scope bug in the block.",
+        "chinese": "块级作用域里的问题。"
+      }
+    ]
   },
   {
     "word": "It's a this binding bug",
     "explains": "这是 this 绑定问题",
-    "freq": 13428
+    "freq": 13428,
+    "examples": [
+      {
+        "english": "It's a this binding bug in the callback.",
+        "chinese": "回调里的 this 绑定问题。"
+      },
+      {
+        "english": "It's a this binding bug when passing the method.",
+        "chinese": "传方法时的 this 绑定问题。"
+      }
+    ]
   },
   {
     "word": "It's an async bug",
     "explains": "这是异步问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's an async bug with the missing await.",
+        "chinese": "缺 await 导致的异步问题。"
+      },
+      {
+        "english": "It's an async bug when two requests overlap.",
+        "chinese": "两个请求重叠时的异步问题。"
+      }
+    ]
   },
   {
     "word": "It's a callback bug",
     "explains": "这是回调问题",
-    "freq": 32253
+    "freq": 32253,
+    "examples": [
+      {
+        "english": "It's a callback bug called twice on error.",
+        "chinese": "出错时回调被调用两次的问题。"
+      },
+      {
+        "english": "It's a callback bug with the error-first signature.",
+        "chinese": "错误优先签名导致的回调问题。"
+      }
+    ]
   },
   {
     "word": "It's a promise bug",
     "explains": "这是 Promise 问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a promise bug—the rejection isn't handled.",
+        "chinese": "Promise 问题——拒绝没被处理。"
+      },
+      {
+        "english": "It's a promise bug when chaining the then.",
+        "chinese": "链式 then 的 Promise 问题。"
+      }
+    ]
   },
   {
     "word": "It's a microtask bug",
     "explains": "这是微任务问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a microtask bug with the ordering of then.",
+        "chinese": "then 顺序导致的微任务问题。"
+      },
+      {
+        "english": "It's a microtask bug before the render.",
+        "chinese": "渲染前微任务顺序的问题。"
+      }
+    ]
   },
   {
     "word": "It's a macrotask bug",
     "explains": "这是宏任务问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a macrotask bug with the setTimeout order.",
+        "chinese": "setTimeout 顺序导致的宏任务问题。"
+      },
+      {
+        "english": "It's a macrotask bug before the paint.",
+        "chinese": "绘制前宏任务的问题。"
+      }
+    ]
   },
   {
     "word": "It's a render bug",
     "explains": "这是渲染问题",
-    "freq": 13074
+    "freq": 13074,
+    "examples": [
+      {
+        "english": "It's a render bug when the list is empty.",
+        "chinese": "列表为空时的渲染问题。"
+      },
+      {
+        "english": "It's a render bug on the first paint.",
+        "chinese": "首次绘制的渲染问题。"
+      }
+    ]
   },
   {
     "word": "It's a re-render bug",
     "explains": "这是重复渲染问题",
-    "freq": 13074
+    "freq": 13074,
+    "examples": [
+      {
+        "english": "It's a re-render bug from the unstable prop.",
+        "chinese": "不稳定 prop 导致的重复渲染问题。"
+      },
+      {
+        "english": "It's a re-render bug that loops forever.",
+        "chinese": "无限循环的重复渲染问题。"
+      }
+    ]
   },
   {
     "word": "It's a hydration bug",
     "explains": "这是水合问题",
-    "freq": 46297
+    "freq": 46297,
+    "examples": [
+      {
+        "english": "It's a hydration bug between server and client.",
+        "chinese": "服务端和客户端之间的水合问题。"
+      },
+      {
+        "english": "It's a hydration bug with the date text.",
+        "chinese": "日期文本导致的水合问题。"
+      }
+    ]
   },
   {
     "word": "It's a key bug",
     "explains": "这是 key 问题（列表 key）",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a key bug from using the index as the key.",
+        "chinese": "用索引当 key 导致的 key 问题。"
+      },
+      {
+        "english": "It's a key bug when the list reorders.",
+        "chinese": "列表重排时的 key 问题。"
+      }
+    ]
   },
   {
     "word": "It's a lifecycle bug",
     "explains": "这是生命周期问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a lifecycle bug when the component unmounts.",
+        "chinese": "组件卸载时的生命周期问题。"
+      },
+      {
+        "english": "It's a lifecycle bug in the created hook.",
+        "chinese": "created 钩子的生命周期问题。"
+      }
+    ]
   },
   {
     "word": "It's a mount bug",
     "explains": "这是挂载问题",
-    "freq": 4021
+    "freq": 4021,
+    "examples": [
+      {
+        "english": "It's a mount bug when the ref isn't ready.",
+        "chinese": "ref 未就绪时的挂载问题。"
+      },
+      {
+        "english": "It's a mount bug on the second mount.",
+        "chinese": "第二次挂载时的问题。"
+      }
+    ]
   },
   {
     "word": "It's an unmount bug",
     "explains": "这是卸载问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's an unmount bug leaving a timer running.",
+        "chinese": "卸载后定时器仍在跑的问题。"
+      },
+      {
+        "english": "It's an unmount bug with the subscription.",
+        "chinese": "卸载后订阅未清理的问题。"
+      }
+    ]
   },
   {
     "word": "It's a teardown bug",
     "explains": "这是销毁问题",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a teardown bug in the test cleanup.",
+        "chinese": "测试清理里的销毁问题。"
+      },
+      {
+        "english": "It's a teardown bug when closing the connection.",
+        "chinese": "关闭连接时的销毁问题。"
+      }
+    ]
   },
   {
     "word": "It's a cleanup bug",
     "explains": "这是清理问题",
-    "freq": 15494
+    "freq": 15494,
+    "examples": [
+      {
+        "english": "It's a cleanup bug—the listener stays attached.",
+        "chinese": "清理问题——监听器没解绑。"
+      },
+      {
+        "english": "It's a cleanup bug in the effect.",
+        "chinese": "effect 里的清理问题。"
+      }
+    ]
   },
   {
     "word": "It's a subscription leak",
     "explains": "这是订阅泄漏",
-    "freq": 19649
+    "freq": 19649,
+    "examples": [
+      {
+        "english": "It's a subscription leak on every route change.",
+        "chinese": "每次路由切换都泄漏订阅。"
+      },
+      {
+        "english": "It's a subscription leak from the observable.",
+        "chinese": "observable 的订阅泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a listener leak",
     "explains": "这是监听器泄漏",
-    "freq": 14631
+    "freq": 14631,
+    "examples": [
+      {
+        "english": "It's a listener leak on the window resize.",
+        "chinese": "window resize 的监听器泄漏。"
+      },
+      {
+        "english": "It's a listener leak from the event bus.",
+        "chinese": "事件总线的监听器泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a timer leak",
     "explains": "这是定时器泄漏",
-    "freq": 8098
+    "freq": 8098,
+    "examples": [
+      {
+        "english": "It's a timer leak—the interval never clears.",
+        "chinese": "定时器泄漏——interval 没清。"
+      },
+      {
+        "english": "It's a timer leak after unmount.",
+        "chinese": "卸载后的定时器泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a worker leak",
     "explains": "这是 worker 泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a worker leak when the job throws.",
+        "chinese": "任务抛错时的 worker 泄漏。"
+      },
+      {
+        "english": "It's a worker leak from the pool.",
+        "chinese": "worker 池的泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a handle leak",
     "explains": "这是句柄泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a handle leak on the file open.",
+        "chinese": "打开文件时的句柄泄漏。"
+      },
+      {
+        "english": "It's a handle leak in the native addon.",
+        "chinese": "原生插件里的句柄泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a connection leak",
     "explains": "这是连接泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a connection leak when the query fails.",
+        "chinese": "查询失败时的连接泄漏。"
+      },
+      {
+        "english": "It's a connection leak in the pool.",
+        "chinese": "连接池里的连接泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a socket leak",
     "explains": "这是 socket 泄漏",
-    "freq": 16714
+    "freq": 16714,
+    "examples": [
+      {
+        "english": "It's a socket leak when the client disconnects.",
+        "chinese": "客户端断开时的 socket 泄漏。"
+      },
+      {
+        "english": "It's a socket leak under heavy load.",
+        "chinese": "高负载下的 socket 泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a file descriptor leak",
     "explains": "这是文件描述符泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a file descriptor leak on the log file.",
+        "chinese": "日志文件的文件描述符泄漏。"
+      },
+      {
+        "english": "It's a file descriptor leak when the read fails.",
+        "chinese": "读取失败时的文件描述符泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a thread leak",
     "explains": "这是线程泄漏",
-    "freq": 6362
+    "freq": 6362,
+    "examples": [
+      {
+        "english": "It's a thread leak in the executor.",
+        "chinese": "执行器里的线程泄漏。"
+      },
+      {
+        "english": "It's a thread leak from the blocking call.",
+        "chinese": "阻塞调用导致的线程泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a goroutine leak",
     "explains": "这是 goroutine 泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a goroutine leak on the channel send.",
+        "chinese": "channel 发送导致的 goroutine 泄漏。"
+      },
+      {
+        "english": "It's a goroutine leak in the worker loop.",
+        "chinese": "worker 循环里的 goroutine 泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a process leak",
     "explains": "这是进程泄漏",
-    "freq": 4117
+    "freq": 4117,
+    "examples": [
+      {
+        "english": "It's a process leak from the child spawn.",
+        "chinese": "子进程创建的进程泄漏。"
+      },
+      {
+        "english": "It's a process leak when the job is killed.",
+        "chinese": "任务被杀时的进程泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a disk leak",
     "explains": "这是磁盘泄漏",
-    "freq": 9242
+    "freq": 9242,
+    "examples": [
+      {
+        "english": "It's a disk leak from the temp files.",
+        "chinese": "临时文件导致的磁盘泄漏。"
+      },
+      {
+        "english": "It's a disk leak that fills the volume.",
+        "chinese": "填满卷的磁盘泄漏。"
+      }
+    ]
   },
   {
     "word": "It's a disk quota issue",
     "explains": "这是磁盘配额问题",
-    "freq": 14776
+    "freq": 14776,
+    "examples": [
+      {
+        "english": "It's a disk quota issue for the log directory.",
+        "chinese": "日志目录的磁盘配额问题。"
+      },
+      {
+        "english": "It's a disk quota issue on the container.",
+        "chinese": "容器的磁盘配额问题。"
+      }
+    ]
   },
   {
     "word": "It's a memory pressure issue",
     "explains": "这是内存压力问题",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "It's a memory pressure issue under the limit.",
+        "chinese": "接近限制时的内存压力问题。"
+      },
+      {
+        "english": "It's a memory pressure issue causing OOM kills.",
+        "chinese": "导致 OOM 杀进程的内存压力问题。"
+      }
+    ]
   },
   {
     "word": "It's a CPU spike",
     "explains": "这是 CPU 飙升",
-    "freq": 40189
+    "freq": 40189,
+    "examples": [
+      {
+        "english": "It's a CPU spike every five minutes.",
+        "chinese": "每五分钟一次的 CPU 飙升。"
+      },
+      {
+        "english": "It's a CPU spike from the GC.",
+        "chinese": "GC 导致的 CPU 飙升。"
+      }
+    ]
   },
   {
     "word": "It's a memory spike",
     "explains": "这是内存飙升",
-    "freq": 4901
+    "freq": 4901,
+    "examples": [
+      {
+        "english": "It's a memory spike on the bulk import.",
+        "chinese": "批量导入时的内存飙升。"
+      },
+      {
+        "english": "It's a memory spike before the crash.",
+        "chinese": "崩溃前的内存飙升。"
+      }
+    ]
   },
   {
     "word": "It's a latency spike",
     "explains": "这是延迟飙升",
-    "freq": 4901
+    "freq": 4901,
+    "examples": [
+      {
+        "english": "It's a latency spike at peak hours.",
+        "chinese": "高峰时段的延迟飙升。"
+      },
+      {
+        "english": "It's a latency spike from the cold cache.",
+        "chinese": "冷缓存导致的延迟飙升。"
+      }
+    ]
   },
   {
     "word": "It's a throughput drop",
     "explains": "这是吞吐量下降",
-    "freq": 689
+    "freq": 689,
+    "examples": [
+      {
+        "english": "It's a throughput drop after the deploy.",
+        "chinese": "部署后的吞吐量下降。"
+      },
+      {
+        "english": "It's a throughput drop under contention.",
+        "chinese": "争用下的吞吐量下降。"
+      }
+    ]
   },
   {
     "word": "It's a GC pause",
     "explains": "这是 GC 停顿",
-    "freq": 7663
+    "freq": 7663,
+    "examples": [
+      {
+        "english": "It's a GC pause from the large heap.",
+        "chinese": "大堆导致的 GC 停顿。"
+      },
+      {
+        "english": "It's a GC pause causing the jank.",
+        "chinese": "导致卡顿的 GC 停顿。"
+      }
+    ]
   },
   {
     "word": "It's a reflow",
     "explains": "这是回流",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a reflow on every scroll event.",
+        "chinese": "每次滚动都回流。"
+      },
+      {
+        "english": "It's a reflow from reading layout in the loop.",
+        "chinese": "循环里读布局导致的回流。"
+      }
+    ]
   },
   {
     "word": "It's a repaint",
     "explains": "这是重绘",
-    "freq": 33535
+    "freq": 33535,
+    "examples": [
+      {
+        "english": "It's a repaint from the style change.",
+        "chinese": "样式变更导致的重绘。"
+      },
+      {
+        "english": "It's a repaint on the whole page.",
+        "chinese": "整页重绘。"
+      }
+    ]
   },
   {
     "word": "It's a layout thrashing",
     "explains": "这是布局抖动",
-    "freq": 17316
+    "freq": 17316,
+    "examples": [
+      {
+        "english": "It's a layout thrashing from alternating reads and writes.",
+        "chinese": "读写交替导致的布局抖动。"
+      },
+      {
+        "english": "It's a layout thrashing in the animation.",
+        "chinese": "动画里的布局抖动。"
+      }
+    ]
   },
   {
     "word": "It's a forced sync layout",
     "explains": "这是强制同步布局",
-    "freq": 11622
+    "freq": 11622,
+    "examples": [
+      {
+        "english": "It's a forced sync layout from reading offsetHeight.",
+        "chinese": "读 offsetHeight 导致的强制同步布局。"
+      },
+      {
+        "english": "It's a forced sync layout in the loop.",
+        "chinese": "循环里的强制同步布局。"
+      }
+    ]
   },
   {
     "word": "It's a main thread block",
     "explains": "这是主线程阻塞",
-    "freq": 6362
+    "freq": 6362,
+    "examples": [
+      {
+        "english": "It's a main thread block from the heavy parse.",
+        "chinese": "重解析导致的主线程阻塞。"
+      },
+      {
+        "english": "It's a main thread block on the initial render.",
+        "chinese": "首次渲染的主线程阻塞。"
+      }
+    ]
   },
   {
     "word": "It's a blocking call",
     "explains": "这是阻塞调用",
-    "freq": 6971
+    "freq": 6971,
+    "examples": [
+      {
+        "english": "It's a blocking call on the file read.",
+        "chinese": "文件读取的阻塞调用。"
+      },
+      {
+        "english": "It's a blocking call in the request handler.",
+        "chinese": "请求处理里的阻塞调用。"
+      }
+    ]
   },
   {
     "word": "It's a long task",
     "explains": "这是长任务",
-    "freq": 2698
+    "freq": 2698,
+    "examples": [
+      {
+        "english": "It's a long task over 50ms in the profiler.",
+        "chinese": "性能分析里超过 50ms 的长任务。"
+      },
+      {
+        "english": "It's a long task from the sync loop.",
+        "chinese": "同步循环导致的长任务。"
+      }
+    ]
   },
   {
     "word": "It's a dropped frame",
     "explains": "这是丢帧",
-    "freq": 3378
+    "freq": 3378,
+    "examples": [
+      {
+        "english": "It's a dropped frame during the scroll.",
+        "chinese": "滚动时的丢帧。"
+      },
+      {
+        "english": "It's a dropped frame from the heavy image.",
+        "chinese": "大图导致的丢帧。"
+      }
+    ]
   },
   {
     "word": "It's a jank",
     "explains": "这是卡顿",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a jank when the list renders.",
+        "chinese": "列表渲染时的卡顿。"
+      },
+      {
+        "english": "It's a jank from the layout shift.",
+        "chinese": "布局偏移导致的卡顿。"
+      }
+    ]
   },
   {
     "word": "It's a lag",
     "explains": "这是卡顿/延迟",
-    "freq": 17831
+    "freq": 17831,
+    "examples": [
+      {
+        "english": "It's a lag between the click and the paint.",
+        "chinese": "点击和绘制之间的延迟。"
+      },
+      {
+        "english": "It's a lag from the network round trip.",
+        "chinese": "网络往返导致的延迟。"
+      }
+    ]
   },
   {
     "word": "It's a freeze",
     "explains": "这是冻结",
-    "freq": 2493
+    "freq": 2493,
+    "examples": [
+      {
+        "english": "It's a freeze on the settings page.",
+        "chinese": "设置页的冻结。"
+      },
+      {
+        "english": "It's a freeze when the cache is huge.",
+        "chinese": "缓存巨大时的冻结。"
+      }
+    ]
   },
   {
     "word": "It's a hang",
     "explains": "这是挂起",
-    "freq": 631
+    "freq": 631,
+    "examples": [
+      {
+        "english": "It's a hang when the lock is held.",
+        "chinese": "锁被持有时挂起。"
+      },
+      {
+        "english": "It's a hang on the startup.",
+        "chinese": "启动时的挂起。"
+      }
+    ]
   },
   {
     "word": "It's a timeout",
     "explains": "这是超时",
-    "freq": 34848
+    "freq": 34848,
+    "examples": [
+      {
+        "english": "It's a timeout after 30 seconds.",
+        "chinese": "30 秒后超时。"
+      },
+      {
+        "english": "It's a timeout on the third-party API.",
+        "chinese": "第三方 API 的超时。"
+      }
+    ]
   },
   {
     "word": "It's a retry storm",
     "explains": "这是重试风暴",
-    "freq": 1865
+    "freq": 1865,
+    "examples": [
+      {
+        "english": "It's a retry storm after the outage.",
+        "chinese": "故障后的重试风暴。"
+      },
+      {
+        "english": "It's a retry storm without backoff.",
+        "chinese": "没有退避的重试风暴。"
+      }
+    ]
   },
   {
     "word": "It's a thundering herd",
     "explains": "这是惊群",
-    "freq": 20750
+    "freq": 20750,
+    "examples": [
+      {
+        "english": "It's a thundering herd when the cache expires.",
+        "chinese": "缓存过期时的惊群。"
+      },
+      {
+        "english": "It's a thundering herd on the reconnect.",
+        "chinese": "重连时的惊群。"
+      }
+    ]
   },
   {
     "word": "It's a hot loop",
     "explains": "这是热循环",
-    "freq": 6197
+    "freq": 6197,
+    "examples": [
+      {
+        "english": "It's a hot loop in the image processing.",
+        "chinese": "图像处理里的热循环。"
+      },
+      {
+        "english": "It's a hot loop that needs vectorizing.",
+        "chinese": "需要向量化的热循环。"
+      }
+    ]
   },
   {
     "word": "It's a busy wait",
     "explains": "这是忙等",
-    "freq": 748
+    "freq": 748,
+    "examples": [
+      {
+        "english": "It's a busy wait burning the CPU.",
+        "chinese": "忙等烧 CPU。"
+      },
+      {
+        "english": "It's a busy wait in the spin loop.",
+        "chinese": "自旋循环里的忙等。"
+      }
+    ]
   },
   {
     "word": "It's a spin lock",
     "explains": "这是自旋锁",
-    "freq": 3517
+    "freq": 3517,
+    "examples": [
+      {
+        "english": "It's a spin lock causing the CPU spike.",
+        "chinese": "自旋锁导致 CPU 飙升。"
+      },
+      {
+        "english": "It's a spin lock with high contention.",
+        "chinese": "高争用下的自旋锁。"
+      }
+    ]
   },
   {
     "word": "It's a context switch overhead",
     "explains": "这是上下文切换开销",
-    "freq": 9425
+    "freq": 9425,
+    "examples": [
+      {
+        "english": "It's a context switch overhead from too many threads.",
+        "chinese": "线程太多导致的上下文切换开销。"
+      },
+      {
+        "english": "It's a context switch overhead under load.",
+        "chinese": "负载下的上下文切换开销。"
+      }
+    ]
   },
   {
     "word": "It's an IO wait",
     "explains": "这是 IO 等待",
-    "freq": 14719
+    "freq": 14719,
+    "examples": [
+      {
+        "english": "It's an IO wait on the database.",
+        "chinese": "数据库上的 IO 等待。"
+      },
+      {
+        "english": "It's an IO wait from the log writes.",
+        "chinese": "日志写入导致的 IO 等待。"
+      }
+    ]
   },
   {
     "word": "It's an IO bound",
     "explains": "这是 IO 密集型",
-    "freq": 14719
+    "freq": 14719,
+    "examples": [
+      {
+        "english": "It's an IO bound workload, so add more disks.",
+        "chinese": "这是 IO 密集型负载，加磁盘。"
+      },
+      {
+        "english": "It's an IO bound service, not CPU bound.",
+        "chinese": "这是 IO 密集型服务，不是 CPU。"
+      }
+    ]
   },
   {
     "word": "It's a CPU bound",
     "explains": "这是 CPU 密集型",
-    "freq": 40189
+    "freq": 40189,
+    "examples": [
+      {
+        "english": "It's a CPU bound task, so scale horizontally.",
+        "chinese": "这是 CPU 密集型任务，横向扩展。"
+      },
+      {
+        "english": "It's a CPU bound loop in the encoder.",
+        "chinese": "编码器里的 CPU 密集型循环。"
+      }
+    ]
   },
   {
     "word": "It's a network bound",
     "explains": "这是网络密集型",
-    "freq": 2935
+    "freq": 2935,
+    "examples": [
+      {
+        "english": "It's a network bound service, so cache more.",
+        "chinese": "这是网络密集型服务，多加缓存。"
+      },
+      {
+        "english": "It's a network bound call to the API.",
+        "chinese": "对 API 的网络密集型调用。"
+      }
+    ]
   },
   {
     "word": "It's a memory bound",
     "explains": "这是内存密集型",
-    "freq": 2811
+    "freq": 2811,
+    "examples": [
+      {
+        "english": "It's a memory bound operation on the big array.",
+        "chinese": "大数组上的内存密集型操作。"
+      },
+      {
+        "english": "It's a memory bound job on the server.",
+        "chinese": "服务器上的内存密集型任务。"
+      }
+    ]
   },
   {
     "word": "It's a disk bound",
     "explains": "这是磁盘密集型",
-    "freq": 9242
+    "freq": 9242,
+    "examples": [
+      {
+        "english": "It's a disk bound job during the import.",
+        "chinese": "导入时的磁盘密集型任务。"
+      },
+      {
+        "english": "It's a disk bound copy of the dataset.",
+        "chinese": "数据集的磁盘密集型复制。"
+      }
+    ]
   },
   {
     "word": "It's a slow query",
     "explains": "这是慢查询",
-    "freq": 27622
+    "freq": 27622,
+    "examples": [
+      {
+        "english": "It's a slow query taking eight seconds.",
+        "chinese": "这个慢查询要八秒。"
+      },
+      {
+        "english": "It's a slow query on the orders table.",
+        "chinese": "订单表上的慢查询。"
+      }
+    ]
   },
   {
     "word": "It's an N+1 query",
     "explains": "这是 N+1 查询",
-    "freq": 27622
+    "freq": 27622,
+    "examples": [
+      {
+        "english": "It's an N+1 query in the list endpoint.",
+        "chinese": "列表接口里的 N+1 查询。"
+      },
+      {
+        "english": "It's an N+1 query from lazy loading.",
+        "chinese": "懒加载导致的 N+1 查询。"
+      }
+    ]
   },
   {
     "word": "It's a full table scan",
     "explains": "这是全表扫描",
-    "freq": 4569
+    "freq": 4569,
+    "examples": [
+      {
+        "english": "It's a full table scan without an index.",
+        "chinese": "没索引的全表扫描。"
+      },
+      {
+        "english": "It's a full table scan on the big table.",
+        "chinese": "大表上的全表扫描。"
+      }
+    ]
   },
   {
     "word": "It's a missing index",
     "explains": "这是缺索引",
-    "freq": 11844
+    "freq": 11844,
+    "examples": [
+      {
+        "english": "It's a missing index on the user ID.",
+        "chinese": "用户 ID 上缺索引。"
+      },
+      {
+        "english": "It's a missing index causing the scan.",
+        "chinese": "缺索引导致扫描。"
+      }
+    ]
   },
   {
     "word": "It's a wrong index",
     "explains": "这是索引没生效",
-    "freq": 11844
+    "freq": 11844,
+    "examples": [
+      {
+        "english": "It's a wrong index, so the optimizer ignores it.",
+        "chinese": "索引不对，优化器不用它。"
+      },
+      {
+        "english": "It's a wrong index on the composite key.",
+        "chinese": "复合键上索引不对。"
+      }
+    ]
   },
   {
     "word": "It's an implicit cast",
     "explains": "这是隐式类型转换",
-    "freq": 39879
+    "freq": 39879,
+    "examples": [
+      {
+        "english": "It's an implicit cast from string to int.",
+        "chinese": "字符串到整数的隐式转换。"
+      },
+      {
+        "english": "It's an implicit cast that kills the index.",
+        "chinese": "隐式转换让索引失效。"
+      }
+    ]
   },
   {
     "word": "It's an implicit conversion",
     "explains": "这是隐式转换",
-    "freq": 39879
+    "freq": 39879,
+    "examples": [
+      {
+        "english": "It's an implicit conversion in the comparison.",
+        "chinese": "比较里的隐式转换。"
+      },
+      {
+        "english": "It's an implicit conversion on the date column.",
+        "chinese": "日期列上的隐式转换。"
+      }
+    ]
   },
   {
     "word": "It's an implicit coercion",
     "explains": "这是隐式强转",
-    "freq": 39879
+    "freq": 39879,
+    "examples": [
+      {
+        "english": "It's an implicit coercion in JavaScript.",
+        "chinese": "JavaScript 里的隐式强转。"
+      },
+      {
+        "english": "It's an implicit coercion with the equality operator.",
+        "chinese": "等号运算符的隐式强转。"
+      }
+    ]
   },
   {
     "word": "It's a SQL injection",
     "explains": "这是 SQL 注入",
-    "freq": 7489
+    "freq": 7489,
+    "examples": [
+      {
+        "english": "It's a SQL injection in the search field.",
+        "chinese": "搜索框里的 SQL 注入。"
+      },
+      {
+        "english": "It's a SQL injection from string concatenation.",
+        "chinese": "字符串拼接导致的 SQL 注入。"
+      }
+    ]
   },
   {
     "word": "It's an XSS",
     "explains": "这是跨站脚本攻击",
-    "freq": 81
+    "freq": 81,
+    "examples": [
+      {
+        "english": "It's an XSS in the comment field.",
+        "chinese": "评论框里的跨站脚本攻击。"
+      },
+      {
+        "english": "It's an XSS from unescaped HTML.",
+        "chinese": "未转义 HTML 导致的 XSS。"
+      }
+    ]
   },
   {
     "word": "It's a CSRF",
     "explains": "这是跨站请求伪造",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a CSRF on the delete endpoint.",
+        "chinese": "删除接口上的跨站请求伪造。"
+      },
+      {
+        "english": "It's a CSRF because there's no token.",
+        "chinese": "没有 token 导致的 CSRF。"
+      }
+    ]
   },
   {
     "word": "It's a SSRF",
     "explains": "这是服务端请求伪造",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a SSRF in the image proxy.",
+        "chinese": "图片代理里的服务端请求伪造。"
+      },
+      {
+        "english": "It's a SSRF from an unvalidated URL.",
+        "chinese": "未校验 URL 导致的 SSRF。"
+      }
+    ]
   },
   {
     "word": "It's a path traversal",
     "explains": "这是路径穿越",
-    "freq": 1777
+    "freq": 1777,
+    "examples": [
+      {
+        "english": "It's a path traversal in the file download.",
+        "chinese": "文件下载里的路径穿越。"
+      },
+      {
+        "english": "It's a path traversal via the dot-dot segment.",
+        "chinese": "通过点点段的路径穿越。"
+      }
+    ]
   },
   {
     "word": "It's a command injection",
     "explains": "这是命令注入",
-    "freq": 7489
+    "freq": 7489,
+    "examples": [
+      {
+        "english": "It's a command injection in the ping tool.",
+        "chinese": "ping 工具里的命令注入。"
+      },
+      {
+        "english": "It's a command injection from user input.",
+        "chinese": "用户输入导致的命令注入。"
+      }
+    ]
   },
   {
     "word": "It's a deserialization vuln",
     "explains": "这是反序列化漏洞",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a deserialization vuln in the session cookie.",
+        "chinese": "会话 cookie 里的反序列化漏洞。"
+      },
+      {
+        "english": "It's a deserialization vuln from untrusted data.",
+        "chinese": "不可信数据导致的反序列化漏洞。"
+      }
+    ]
   },
   {
     "word": "It's a dependency vuln",
     "explains": "这是依赖漏洞",
-    "freq": 33130
+    "freq": 33130,
+    "examples": [
+      {
+        "english": "It's a dependency vuln in the old lodash.",
+        "chinese": "旧 lodash 里的依赖漏洞。"
+      },
+      {
+        "english": "It's a dependency vuln flagged by the scanner.",
+        "chinese": "扫描器标记的依赖漏洞。"
+      }
+    ]
   },
   {
     "word": "It's a CVE",
     "explains": "这是个已知漏洞编号",
-    "freq": 5
+    "freq": 5,
+    "examples": [
+      {
+        "english": "It's a CVE in the compression library.",
+        "chinese": "压缩库里的 CVE。"
+      },
+      {
+        "english": "It's a CVE we need to patch this week.",
+        "chinese": "这周需要打补丁的 CVE。"
+      }
+    ]
   },
   {
     "word": "It's a critical CVE",
     "explains": "这是个严重漏洞",
-    "freq": 3891
+    "freq": 3891,
+    "examples": [
+      {
+        "english": "It's a critical CVE with remote code execution.",
+        "chinese": "远程代码执行的严重漏洞。"
+      },
+      {
+        "english": "It's a critical CVE, patch immediately.",
+        "chinese": "这是严重漏洞，立即打补丁。"
+      }
+    ]
   },
   {
     "word": "It's a high severity CVE",
     "explains": "这是个高危漏洞",
-    "freq": 22473
+    "freq": 22473,
+    "examples": [
+      {
+        "english": "It's a high severity CVE in the TLS stack.",
+        "chinese": "TLS 栈里的高危漏洞。"
+      },
+      {
+        "english": "It's a high severity CVE but not exploitable here.",
+        "chinese": "高危漏洞但这里不可利用。"
+      }
+    ]
   },
   {
     "word": "It's a medium severity CVE",
     "explains": "这是个中危漏洞",
-    "freq": 22473
+    "freq": 22473,
+    "examples": [
+      {
+        "english": "It's a medium severity CVE, patch next sprint.",
+        "chinese": "中危漏洞，下个迭代修。"
+      },
+      {
+        "english": "It's a medium severity CVE in a dev dependency.",
+        "chinese": "开发依赖里的中危漏洞。"
+      }
+    ]
   },
   {
     "word": "It's a low severity CVE",
     "explains": "这是个低危漏洞",
-    "freq": 22473
+    "freq": 22473,
+    "examples": [
+      {
+        "english": "It's a low severity CVE, so it can wait.",
+        "chinese": "低危漏洞，可以等。"
+      },
+      {
+        "english": "It's a low severity CVE in an unused module.",
+        "chinese": "未使用模块里的低危漏洞。"
+      }
+    ]
   },
   {
     "word": "It's a false positive",
     "explains": "这是误报",
-    "freq": 2317
+    "freq": 2317,
+    "examples": [
+      {
+        "english": "It's a false positive from the scanner.",
+        "chinese": "扫描器的误报。"
+      },
+      {
+        "english": "It's a false positive, so mark it as such.",
+        "chinese": "这是误报，标记一下。"
+      }
+    ]
   },
   {
     "word": "It's a false negative",
     "explains": "这是漏报",
-    "freq": 2532
+    "freq": 2532,
+    "examples": [
+      {
+        "english": "It's a false negative—the bug slipped through.",
+        "chinese": "这是漏报——bug 漏过去了。"
+      },
+      {
+        "english": "It's a false negative in the test coverage.",
+        "chinese": "测试覆盖里的漏报。"
+      }
+    ]
   },
   {
     "word": "It's a false alarm",
     "explains": "这是误报",
-    "freq": 2317
+    "freq": 2317,
+    "examples": [
+      {
+        "english": "It's a false alarm from the monitoring.",
+        "chinese": "监控的误报。"
+      },
+      {
+        "english": "It's a false alarm; the service is fine.",
+        "chinese": "是误报；服务正常。"
+      }
+    ]
   },
   {
     "word": "It's a real regression",
     "explains": "这是真回归",
-    "freq": 21076
+    "freq": 21076,
+    "examples": [
+      {
+        "english": "It's a real regression, not a flake.",
+        "chinese": "这是真回归，不是偶发。"
+      },
+      {
+        "english": "It's a real regression from the last commit.",
+        "chinese": "这是上个提交的真回归。"
+      }
+    ]
   },
   {
     "word": "It's a real bug",
     "explains": "这是真 bug",
-    "freq": 3206
+    "freq": 3206,
+    "examples": [
+      {
+        "english": "It's a real bug that affects all users.",
+        "chinese": "这是影响所有用户的真 bug。"
+      },
+      {
+        "english": "It's a real bug in the payment logic.",
+        "chinese": "支付逻辑里的真 bug。"
+      }
+    ]
   },
   {
     "word": "It's not a bug, it's a feature",
     "explains": "这不是 bug，是特性（经典推诿）",
-    "freq": 6389
+    "freq": 6389,
+    "examples": [
+      {
+        "english": "It's not a bug, it's a feature—the delay is intentional.",
+        "chinese": "这不是 bug，是特性——延迟是故意的。"
+      },
+      {
+        "english": "It's not a bug, it's a feature users requested.",
+        "chinese": "这不是 bug，是用户要的特性。"
+      }
+    ]
   },
   {
     "word": "It's by design",
     "explains": "这是设计如此",
-    "freq": 2568
+    "freq": 2568,
+    "examples": [
+      {
+        "english": "It's by design, so the docs explain it.",
+        "chinese": "这是设计如此，文档有解释。"
+      },
+      {
+        "english": "It's by design that the cache clears on logout.",
+        "chinese": "登出清缓存是设计如此。"
+      }
+    ]
   },
   {
     "word": "It's expected behavior",
     "explains": "这是预期行为",
-    "freq": 2767
+    "freq": 2767,
+    "examples": [
+      {
+        "english": "It's expected behavior per the spec.",
+        "chinese": "按规范这是预期行为。"
+      },
+      {
+        "english": "It's expected behavior when the input is empty.",
+        "chinese": "输入为空时这是预期行为。"
+      }
+    ]
   },
   {
     "word": "It's documented behavior",
     "explains": "这是文档定义的行为",
-    "freq": 14855
+    "freq": 14855,
+    "examples": [
+      {
+        "english": "It's documented behavior in the API reference.",
+        "chinese": "API 参考里记录了这是文档行为。"
+      },
+      {
+        "english": "It's documented behavior, so it's not a bug.",
+        "chinese": "这是文档定义的行为，不是 bug。"
+      }
+    ]
   },
   {
     "word": "It's documented",
     "explains": "文档里有写",
-    "freq": 14855
+    "freq": 14855,
+    "examples": [
+      {
+        "english": "It's documented in the README under caveats.",
+        "chinese": "README 的注意事项里有写。"
+      },
+      {
+        "english": "It's documented, so we shouldn't be surprised.",
+        "chinese": "文档里有写，不该意外。"
+      }
+    ]
   }
 ]

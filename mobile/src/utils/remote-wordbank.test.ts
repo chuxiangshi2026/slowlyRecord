@@ -11,8 +11,10 @@ import { resolve } from 'node:path'
 const store = new Map<string, any>()
 let mockDownloadContent = ''
 let downloadFails = false
+// 按 URL 前缀精确失败（用于模拟 jsDelivr 主域不通、镜像域可达的场景）
+let failUrlPrefixes: string[] = []
 const downloadFile = vi.fn(({ url, success, fail }: any) => {
-  if (downloadFails) { fail?.({ errMsg: 'downloadFile:fail mock' }); return }
+  if (downloadFails || failUrlPrefixes.some((p) => url.startsWith(p))) { fail?.({ errMsg: 'downloadFile:fail mock' }); return }
   if (url.includes('404')) return
   success({ statusCode: 200, tempFilePath: '/tmp/mock.json' })
 })
@@ -115,7 +117,7 @@ describe('downloadWordBank 缓存写入', () => {
 })
 
 describe('词库下载有效性', () => {
-  beforeEach(() => { store.clear(); mockDownloadContent = ''; downloadFails = false })
+  beforeEach(() => { store.clear(); mockDownloadContent = ''; downloadFails = false; failUrlPrefixes = []; downloadFile.mockClear() })
 
   it('空词库文件视为下载失败：不写缓存、不标记已下载（newConcept = [] 回归）', async () => {
     mockDownloadContent = '[]'
@@ -131,6 +133,42 @@ describe('词库下载有效性', () => {
     expect(words).toHaveLength(1)
     expect(downloadFile).toHaveBeenCalled()
     expect(getCachedBankIds()).toContain('cet4')
+  })
+})
+
+describe('jsDelivr 镜像容灾（手机流量主域不通场景）', () => {
+  beforeEach(() => { store.clear(); mockDownloadContent = ''; downloadFails = false; failUrlPrefixes = []; downloadFile.mockClear(); request.mockReset() })
+
+  it('词库下载：主域失败自动换镜像域，用户无感知拿到数据', async () => {
+    failUrlPrefixes = ['https://cdn.jsdelivr.net']
+    mockDownloadContent = JSON.stringify([{ word: 'apple', meaning: '苹果' }])
+    const words = await downloadWordBank('cet4')
+    expect(words).toHaveLength(1)
+    // 第二跳是 jsd.onmicrosoft.cn 境内镜像
+    expect(downloadFile.mock.calls[0][0].url).toContain('https://cdn.jsdelivr.net/')
+    expect(downloadFile.mock.calls[1][0].url).toContain('jsd.onmicrosoft.cn')
+    expect(getCachedBankIds()).toContain('cet4')
+  })
+
+  it('词库下载：全部镜像都失败才报错（报最后一跳的错误）', async () => {
+    downloadFails = true
+    await expect(downloadWordBank('cet4')).rejects.toThrow('下载失败')
+    expect(downloadFile).toHaveBeenCalledTimes(3)
+    expect(getCachedBankIds()).not.toContain('cet4')
+  })
+
+  it('词库下载：内容解析失败不重试镜像（各镜像同一份内容，重试无意义）', async () => {
+    mockDownloadContent = 'not json'
+    await expect(downloadWordBank('cet4')).rejects.toThrow('解析失败')
+    expect(downloadFile).toHaveBeenCalledTimes(1)
+  })
+
+  it('清单拉取：downloadFile 通道主域不通时走镜像，不依赖 request', async () => {
+    failUrlPrefixes = ['https://cdn.jsdelivr.net']
+    mockDownloadContent = JSON.stringify([{ id: 'cet4', name: '四级词汇', wordCount: 3739, sizeKB: 305 }])
+    const list = await fetchRemoteIndex()
+    expect(request).not.toHaveBeenCalled()
+    expect(list?.some(bank => bank.id === 'cet4')).toBe(true)
   })
 })
 
@@ -237,6 +275,7 @@ describe('远程清单拉取', () => {
     store.clear()
     mockDownloadContent = ''
     downloadFails = false
+    failUrlPrefixes = []
     request.mockReset()
     downloadFile.mockClear()
   })
@@ -291,6 +330,7 @@ describe('多语言词库', () => {
     store.clear()
     mockDownloadContent = ''
     downloadFails = false
+    failUrlPrefixes = []
     request.mockReset()
     downloadFile.mockClear()
   })

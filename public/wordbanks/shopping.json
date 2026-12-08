@@ -2,431 +2,1635 @@
   {
     "word": "Do you have it in stock?",
     "explains": "有货吗？",
-    "freq": 2602
+    "freq": 2602,
+    "examples": [
+      {
+        "english": "Do you have this jacket in stock?",
+        "chinese": "这件夹克有货吗？"
+      },
+      {
+        "english": "Sorry, we don't have it in stock right now.",
+        "chinese": "抱歉，这个现在没货。"
+      },
+      {
+        "english": "Let me check if we have it in stock.",
+        "chinese": "我查一下有没有货。"
+      }
+    ]
   },
   {
     "word": "Is this in store?",
     "explains": "实体店有吗？",
-    "freq": 1034
+    "freq": 1034,
+    "examples": [
+      {
+        "english": "Is this available in store?",
+        "chinese": "这个实体店有吗？"
+      },
+      {
+        "english": "I'd rather see it in store before buying.",
+        "chinese": "我想在店里看看再买。"
+      },
+      {
+        "english": "It's only available online, not in store.",
+        "chinese": "这个只有线上有，店里没有。"
+      }
+    ]
   },
   {
     "word": "This is on sale.",
     "explains": "这个打折",
-    "freq": 2419
+    "freq": 2419,
+    "examples": [
+      {
+        "english": "This phone is on sale this week.",
+        "chinese": "这款手机本周打折。"
+      },
+      {
+        "english": "Everything on this rack is on sale.",
+        "chinese": "这排货架上的东西都在打折。"
+      },
+      {
+        "english": "Is it on sale or is that the regular price?",
+        "chinese": "这是打折价还是原价？"
+      }
+    ]
   },
   {
     "word": "What's the price?",
     "explains": "多少钱？",
-    "freq": 1179
+    "freq": 1179,
+    "examples": [
+      {
+        "english": "What's the price of this bag?",
+        "chinese": "这个包多少钱？"
+      },
+      {
+        "english": "What's the price after discount?",
+        "chinese": "折后多少钱？"
+      },
+      {
+        "english": "Could you tell me the price?",
+        "chinese": "能告诉我价格吗？"
+      }
+    ]
   },
   {
     "word": "How much is this?",
     "explains": "这个多少钱？",
-    "freq": 135
+    "freq": 135,
+    "examples": [
+      {
+        "english": "How much is this shirt?",
+        "chinese": "这件衬衫多少钱？"
+      },
+      {
+        "english": "How much is this one compared to that one?",
+        "chinese": "这个和那个比多少钱？"
+      },
+      {
+        "english": "It's too expensive. How much is the cheaper one?",
+        "chinese": "太贵了。便宜的那个多少钱？"
+      }
+    ]
   },
   {
     "word": "Does it come in other colors?",
     "explains": "有其他颜色吗？",
-    "freq": 3987
+    "freq": 3987,
+    "examples": [
+      {
+        "english": "Does this dress come in other colors?",
+        "chinese": "这条裙子有其他颜色吗？"
+      },
+      {
+        "english": "It comes in black, white and blue.",
+        "chinese": "有黑、白、蓝三种颜色。"
+      },
+      {
+        "english": "I like the style, but does it come in other colors?",
+        "chinese": "我喜欢这个款式，但有其他颜色吗？"
+      }
+    ]
   },
   {
     "word": "What sizes do you have?",
     "explains": "有哪些尺码？",
-    "freq": 11620
+    "freq": 11620,
+    "examples": [
+      {
+        "english": "What sizes do you have for this model?",
+        "chinese": "这款有什么尺码？"
+      },
+      {
+        "english": "We have sizes small through extra large.",
+        "chinese": "我们有小号到特大号。"
+      },
+      {
+        "english": "What sizes do you have in stock?",
+        "chinese": "你们有什么尺码的现货？"
+      }
+    ]
   },
   {
     "word": "I'm just looking.",
     "explains": "随便看看（先别打扰）",
-    "freq": 250
+    "freq": 250,
+    "examples": [
+      {
+        "english": "I'm just looking, thanks.",
+        "chinese": "我随便看看，谢谢。"
+      },
+      {
+        "english": "No need to help me, I'm just looking.",
+        "chinese": "不用帮我，我随便看看。"
+      },
+      {
+        "english": "I'm just looking for now, but thanks for asking.",
+        "chinese": "我先随便看看，不过谢谢你的询问。"
+      }
+    ]
   },
   {
     "word": "I'm not ready to buy yet.",
     "explains": "还没打算买",
-    "freq": 511
+    "freq": 511,
+    "examples": [
+      {
+        "english": "I'm not ready to buy yet, maybe next week.",
+        "chinese": "我还不打算买，也许下周吧。"
+      },
+      {
+        "english": "I like it, but I'm not ready to buy yet.",
+        "chinese": "我喜欢，但还没打算买。"
+      },
+      {
+        "english": "Let me think about it—I'm not ready to buy yet.",
+        "chinese": "让我考虑一下——我还没打算买。"
+      }
+    ]
   },
   {
     "word": "I'm looking for something to gift her.",
     "explains": "想给她买个礼物",
-    "freq": 1074
+    "freq": 1074,
+    "examples": [
+      {
+        "english": "I'm looking for something to gift my sister.",
+        "chinese": "我想给我妹妹买个礼物。"
+      },
+      {
+        "english": "I'm looking for something to gift her for her birthday.",
+        "chinese": "我想给她买个生日礼物。"
+      },
+      {
+        "english": "Could you help me? I'm looking for something to gift her.",
+        "chinese": "能帮我一下吗？我想给她买个礼物。"
+      }
+    ]
   },
   {
     "word": "Do you accept credit cards?",
     "explains": "收信用卡吗？",
-    "freq": 1624
+    "freq": 1624,
+    "examples": [
+      {
+        "english": "Do you accept credit cards here?",
+        "chinese": "这里收信用卡吗？"
+      },
+      {
+        "english": "We accept credit cards and mobile payments.",
+        "chinese": "我们收信用卡和移动支付。"
+      },
+      {
+        "english": "Do you accept international credit cards?",
+        "chinese": "你们收国际信用卡吗？"
+      }
+    ]
   },
   {
     "word": "Can I pay with WeChat Pay?",
     "explains": "能微信付款吗？",
-    "freq": 388
+    "freq": 388,
+    "examples": [
+      {
+        "english": "Can I pay with WeChat Pay at this counter?",
+        "chinese": "这个柜台能微信支付吗？"
+      },
+      {
+        "english": "Yes, you can pay with WeChat Pay or Alipay.",
+        "chinese": "可以，微信和支付宝都行。"
+      },
+      {
+        "english": "Sorry, we only accept cash here—no WeChat Pay.",
+        "chinese": "抱歉，这里只收现金——不能微信支付。"
+      }
+    ]
   },
   {
     "word": "Cash only here.",
     "explains": "这里只收现金",
-    "freq": 1059
+    "freq": 1059,
+    "examples": [
+      {
+        "english": "Cash only here, no cards please.",
+        "chinese": "这里只收现金，不刷卡。"
+      },
+      {
+        "english": "I didn't know it was cash only here.",
+        "chinese": "我不知道这里只收现金。"
+      },
+      {
+        "english": "This stall is cash only—bring some bills.",
+        "chinese": "这个摊子只收现金——带点钞票来。"
+      }
+    ]
   },
   {
     "word": "Do you take Apple Pay?",
     "explains": "支持 Apple Pay 吗？",
-    "freq": 2628
+    "freq": 2628,
+    "examples": [
+      {
+        "english": "Do you take Apple Pay on this machine?",
+        "chinese": "这台机器支持 Apple Pay 吗？"
+      },
+      {
+        "english": "Yes, we take Apple Pay and contactless payments.",
+        "chinese": "支持，我们接受 Apple Pay 和非接触支付。"
+      },
+      {
+        "english": "No, we don't take Apple Pay, sorry.",
+        "chinese": "不好意思，我们不支持 Apple Pay。"
+      }
+    ]
   },
   {
     "word": "Can I use this coupon?",
     "explains": "这张优惠券能用吗？",
-    "freq": 15072
+    "freq": 15072,
+    "examples": [
+      {
+        "english": "Can I use this coupon on sale items?",
+        "chinese": "这张优惠券能用在打折商品上吗？"
+      },
+      {
+        "english": "Can I use this coupon at your store?",
+        "chinese": "这张券在你们店能用吗？"
+      },
+      {
+        "english": "This coupon can't be used with other offers.",
+        "chinese": "这张券不能与其他优惠同用。"
+      }
+    ]
   },
   {
     "word": "What's the promotion?",
     "explains": "有什么优惠？",
-    "freq": 4339
+    "freq": 4339,
+    "examples": [
+      {
+        "english": "What's the promotion for this holiday?",
+        "chinese": "这个节日有什么优惠？"
+      },
+      {
+        "english": "The promotion ends this Sunday.",
+        "chinese": "优惠本周日结束。"
+      },
+      {
+        "english": "What's the promotion if I buy two?",
+        "chinese": "买两个有什么优惠？"
+      }
+    ]
   },
   {
     "word": "Buy two get one free.",
     "explains": "买二送一",
-    "freq": 511
+    "freq": 511,
+    "examples": [
+      {
+        "english": "It's buy two get one free, so take three.",
+        "chinese": "买二送一，拿三件吧。"
+      },
+      {
+        "english": "Buy two get one free—a great deal.",
+        "chinese": "买二送一——很划算。"
+      },
+      {
+        "english": "Is it really buy two get one free?",
+        "chinese": "真的是买二送一吗？"
+      }
+    ]
   },
   {
     "word": "50% off today only.",
     "explains": "今天五折",
-    "freq": 232
+    "freq": 232,
+    "examples": [
+      {
+        "english": "It's 50% off today only, tomorrow back to full price.",
+        "chinese": "仅今天五折，明天恢复原价。"
+      },
+      {
+        "english": "These shoes are 50% off today only.",
+        "chinese": "这双鞋今天五折。"
+      },
+      {
+        "english": "Fifty percent off today only—don't miss it.",
+        "chinese": "仅今日五折——别错过。"
+      }
+    ]
   },
   {
     "word": "Last chance for clearance.",
     "explains": "清仓最后一天",
-    "freq": 7366
+    "freq": 7366,
+    "examples": [
+      {
+        "english": "Last chance for clearance—everything must go.",
+        "chinese": "清仓最后机会——全部清完。"
+      },
+      {
+        "english": "It's the last chance for clearance before the new stock arrives.",
+        "chinese": "新货到之前是清仓最后机会。"
+      },
+      {
+        "english": "Last chance for clearance, so prices won't get lower.",
+        "chinese": "清仓最后机会，价格不会再低了。"
+      }
+    ]
   },
   {
     "word": "It's out of stock.",
     "explains": "没货了",
-    "freq": 2602
+    "freq": 2602,
+    "examples": [
+      {
+        "english": "Sorry, it's out of stock in your size.",
+        "chinese": "抱歉，你的尺码没货了。"
+      },
+      {
+        "english": "The popular model is out of stock.",
+        "chinese": "热门款没货了。"
+      },
+      {
+        "english": "It's out of stock online but available in store.",
+        "chinese": "网上没货，但店里有。"
+      }
+    ]
   },
   {
     "word": "We can special order it.",
     "explains": "可以代订",
-    "freq": 581
+    "freq": 581,
+    "examples": [
+      {
+        "english": "We can special order it for you.",
+        "chinese": "我们可以帮你代订。"
+      },
+      {
+        "english": "If it's out of stock, we can special order it.",
+        "chinese": "如果没货，我们可以代订。"
+      },
+      {
+        "english": "We can special order it, but it takes two weeks.",
+        "chinese": "我们可以代订，但要两周。"
+      }
+    ]
   },
   {
     "word": "When will it be restocked?",
     "explains": "什么时候补货？",
-    "freq": 78
+    "freq": 78,
+    "examples": [
+      {
+        "english": "When will it be restocked? I really want one.",
+        "chinese": "什么时候补货？我真的很想要。"
+      },
+      {
+        "english": "Do you know when it will be restocked?",
+        "chinese": "你知道什么时候补货吗？"
+      },
+      {
+        "english": "It will be restocked next Monday.",
+        "chinese": "下周一补货。"
+      }
+    ]
   },
   {
     "word": "Can you reserve it for me?",
     "explains": "能给我留一个吗？",
-    "freq": 5824
+    "freq": 5824,
+    "examples": [
+      {
+        "english": "Can you reserve it for me until tomorrow?",
+        "chinese": "能帮我留到明天吗？"
+      },
+      {
+        "english": "Could you reserve it for me under my name?",
+        "chinese": "能以我的名义帮我留一个吗？"
+      },
+      {
+        "english": "I can reserve it for you for 24 hours.",
+        "chinese": "我可以帮你留 24 小时。"
+      }
+    ]
   },
   {
     "word": "I'd like to place an order.",
     "explains": "我想下单",
-    "freq": 541
+    "freq": 541,
+    "examples": [
+      {
+        "english": "I'd like to place an order for this item.",
+        "chinese": "我想下单买这个。"
+      },
+      {
+        "english": "I'd like to place an order before the sale ends.",
+        "chinese": "我想在促销结束前下单。"
+      },
+      {
+        "english": "Could you help me place an order?",
+        "chinese": "能帮我下单吗？"
+      }
+    ]
   },
   {
     "word": "Can I pick this up tomorrow?",
     "explains": "明天能取货吗？",
-    "freq": 552
+    "freq": 552,
+    "examples": [
+      {
+        "english": "Can I pick this up tomorrow morning?",
+        "chinese": "明天早上能取货吗？"
+      },
+      {
+        "english": "Can I pick this up tomorrow at the store?",
+        "chinese": "明天能到店里取货吗？"
+      },
+      {
+        "english": "Yes, you can pick it up tomorrow after 10 a.m.",
+        "chinese": "可以，明天上午十点后取。"
+      }
+    ]
   },
   {
     "word": "Is it eligible for home delivery?",
     "explains": "可以送货上门吗？",
-    "freq": 12267
+    "freq": 12267,
+    "examples": [
+      {
+        "english": "Is this item eligible for home delivery?",
+        "chinese": "这个商品能送货上门吗？"
+      },
+      {
+        "english": "Is it eligible for home delivery in this area?",
+        "chinese": "这个地区能送货上门吗？"
+      },
+      {
+        "english": "Orders over $50 are eligible for home delivery.",
+        "chinese": "满 50 美元的订单可以送货上门。"
+      }
+    ]
   },
   {
     "word": "How much is shipping?",
     "explains": "运费多少？",
-    "freq": 6966
+    "freq": 6966,
+    "examples": [
+      {
+        "english": "How much is shipping to another city?",
+        "chinese": "寄到其他城市运费多少？"
+      },
+      {
+        "english": "How much is shipping for this order?",
+        "chinese": "这个订单运费多少？"
+      },
+      {
+        "english": "Shipping is free for members.",
+        "chinese": "会员免运费。"
+      }
+    ]
   },
   {
     "word": "Free shipping over $50.",
     "explains": "满 50 美元包邮",
-    "freq": 6966
+    "freq": 6966,
+    "examples": [
+      {
+        "english": "Free shipping over $50, so add one more item.",
+        "chinese": "满 50 美元包邮，再加一件吧。"
+      },
+      {
+        "english": "It's free shipping over $50 in the US.",
+        "chinese": "美国境内满 50 美元包邮。"
+      },
+      {
+        "english": "Do you offer free shipping over $50?",
+        "chinese": "你们满 50 美元包邮吗？"
+      }
+    ]
   },
   {
     "word": "How long does delivery take?",
     "explains": "配送要多久？",
-    "freq": 2747
+    "freq": 2747,
+    "examples": [
+      {
+        "english": "How long does delivery take to Shanghai?",
+        "chinese": "寄上海要多久？"
+      },
+      {
+        "english": "How long does delivery take with standard shipping?",
+        "chinese": "普通配送要多久？"
+      },
+      {
+        "english": "Delivery usually takes three to five days.",
+        "chinese": "通常三到五天。"
+      }
+    ]
   },
   {
     "word": "I'd like to return this.",
     "explains": "我想退这个",
-    "freq": 667
+    "freq": 667,
+    "examples": [
+      {
+        "english": "I'd like to return this unopened item.",
+        "chinese": "我想退这个未拆封的商品。"
+      },
+      {
+        "english": "I'd like to return this because it doesn't fit.",
+        "chinese": "我想退这个，因为不合适。"
+      },
+      {
+        "english": "I'd like to return this and get a refund.",
+        "chinese": "我想退这个并退款。"
+      }
+    ]
   },
   {
     "word": "Can I get a refund?",
     "explains": "能退款吗？",
-    "freq": 12458
+    "freq": 12458,
+    "examples": [
+      {
+        "english": "Can I get a refund in cash?",
+        "chinese": "能退现金吗？"
+      },
+      {
+        "english": "Can I get a refund to my card?",
+        "chinese": "能退到卡里吗？"
+      },
+      {
+        "english": "You can get a refund within 30 days.",
+        "chinese": "30 天内可以退款。"
+      }
+    ]
   },
   {
     "word": "The item arrived damaged.",
     "explains": "到货时坏了",
-    "freq": 4202
+    "freq": 4202,
+    "examples": [
+      {
+        "english": "The item arrived damaged, so I want a replacement.",
+        "chinese": "商品到货时坏了，我想换一个。"
+      },
+      {
+        "english": "The item arrived damaged in the box.",
+        "chinese": "商品到货时在盒子里就坏了。"
+      },
+      {
+        "english": "If the item arrived damaged, take a photo first.",
+        "chinese": "如果到货时坏了，先拍照。"
+      }
+    ]
   },
   {
     "word": "I ordered the wrong size.",
     "explains": "我尺码选错了",
-    "freq": 1749
+    "freq": 1749,
+    "examples": [
+      {
+        "english": "I ordered the wrong size—can I exchange it?",
+        "chinese": "我尺码选错了——能换吗？"
+      },
+      {
+        "english": "I ordered the wrong size, so I need a larger one.",
+        "chinese": "我尺码选错了，需要大一号。"
+      },
+      {
+        "english": "It's my fault; I ordered the wrong size.",
+        "chinese": "是我的错，我尺码选错了。"
+      }
+    ]
   },
   {
     "word": "It doesn't fit.",
     "explains": "不合适",
-    "freq": 1184
+    "freq": 1184,
+    "examples": [
+      {
+        "english": "It doesn't fit around the shoulders.",
+        "chinese": "肩部不合适。"
+      },
+      {
+        "english": "It doesn't fit, but I love the color.",
+        "chinese": "不合适，但我喜欢这个颜色。"
+      },
+      {
+        "english": "Try it on—see if it fits.",
+        "chinese": "试试看——合不合身。"
+      }
+    ]
   },
   {
     "word": "Wrong item was shipped.",
     "explains": "发错货了",
-    "freq": 8754
+    "freq": 8754,
+    "examples": [
+      {
+        "english": "Wrong item was shipped—I ordered a blue one.",
+        "chinese": "发错货了——我订的是蓝色的。"
+      },
+      {
+        "english": "Wrong item was shipped, so please send the correct one.",
+        "chinese": "发错货了，请寄正确的。"
+      },
+      {
+        "english": "I think the wrong item was shipped by mistake.",
+        "chinese": "我觉得是误发了错误的商品。"
+      }
+    ]
   },
   {
     "word": "Missing pieces.",
     "explains": "少件",
-    "freq": 1615
+    "freq": 1615,
+    "examples": [
+      {
+        "english": "Missing pieces—the screws aren't in the box.",
+        "chinese": "少件了——盒子里没有螺丝。"
+      },
+      {
+        "english": "There are missing pieces in this puzzle.",
+        "chinese": "这个拼图少了零件。"
+      },
+      {
+        "english": "We found missing pieces, so we'll send replacements.",
+        "chinese": "我们发现少了零件，会补寄。"
+      }
+    ]
   },
   {
     "word": "Do you have a receipt?",
     "explains": "有收据吗？",
-    "freq": 5728
+    "freq": 5728,
+    "examples": [
+      {
+        "english": "Do you have a receipt for the return?",
+        "chinese": "退货有收据吗？"
+      },
+      {
+        "english": "Do you have a receipt? I need it for the warranty.",
+        "chinese": "有收据吗？保修要用。"
+      },
+      {
+        "english": "Yes, I have the receipt right here.",
+        "chinese": "有，收据就在这儿。"
+      }
+    ]
   },
   {
     "word": "I lost the receipt.",
     "explains": "收据丢了",
-    "freq": 5728
+    "freq": 5728,
+    "examples": [
+      {
+        "english": "I lost the receipt, but I can show you the order.",
+        "chinese": "收据丢了，但我可以给你看订单。"
+      },
+      {
+        "english": "I lost the receipt—can I still return it?",
+        "chinese": "收据丢了——还能退吗？"
+      },
+      {
+        "english": "Without the receipt, we can't process the return.",
+        "chinese": "没有收据我们无法退货。"
+      }
+    ]
   },
   {
     "word": "It's within the return window.",
     "explains": "还在退货期内",
-    "freq": 982
+    "freq": 982,
+    "examples": [
+      {
+        "english": "It's within the return window, so you're fine.",
+        "chinese": "还在退货期内，没问题。"
+      },
+      {
+        "english": "I bought it last week, so it's within the return window.",
+        "chinese": "我上周买的，还在退货期内。"
+      },
+      {
+        "english": "Is it still within the return window?",
+        "chinese": "还在退货期内吗？"
+      }
+    ]
   },
   {
     "word": "Store credit or full refund?",
     "explains": "换店卡还是全额退款？",
-    "freq": 12458
+    "freq": 12458,
+    "examples": [
+      {
+        "english": "Would you prefer store credit or a full refund?",
+        "chinese": "您想要店卡还是全额退款？"
+      },
+      {
+        "english": "Store credit or full refund—it's up to you.",
+        "chinese": "店卡还是全额退款——您决定。"
+      },
+      {
+        "english": "I'd rather have a full refund than store credit.",
+        "chinese": "我更想要全额退款而不是店卡。"
+      }
+    ]
   },
   {
     "word": "Can I exchange it for another size?",
     "explains": "能换个尺码吗？",
-    "freq": 2372
+    "freq": 2372,
+    "examples": [
+      {
+        "english": "Can I exchange it for another size?",
+        "chinese": "能换个尺码吗？"
+      },
+      {
+        "english": "I'd like to exchange this for a larger size.",
+        "chinese": "我想换大一码。"
+      },
+      {
+        "english": "You can exchange it for another size within 30 days.",
+        "chinese": "30 天内可以换尺码。"
+      }
+    ]
   },
   {
     "word": "There's a defect.",
     "explains": "有瑕疵",
-    "freq": 11909
+    "freq": 11909,
+    "examples": [
+      {
+        "english": "There's a defect in the fabric.",
+        "chinese": "布料上有瑕疵。"
+      },
+      {
+        "english": "There's a defect—the zipper won't close.",
+        "chinese": "有瑕疵——拉链拉不上。"
+      },
+      {
+        "english": "If there's a defect, we'll replace it for free.",
+        "chinese": "如果有瑕疵，我们免费换。"
+      }
+    ]
   },
   {
     "word": "The material feels cheap.",
     "explains": "料子手感很差",
-    "freq": 2366
+    "freq": 2366,
+    "examples": [
+      {
+        "english": "The material feels cheap for the price.",
+        "chinese": "这个价格料子手感很差。"
+      },
+      {
+        "english": "The material feels cheap and it scratches easily.",
+        "chinese": "料子手感很差，还容易刮花。"
+      },
+      {
+        "english": "I think the material feels cheap.",
+        "chinese": "我觉得料子手感很差。"
+      }
+    ]
   },
   {
     "word": "The color is different from the photo.",
     "explains": "颜色跟图片不一样",
-    "freq": 1515
+    "freq": 1515,
+    "examples": [
+      {
+        "english": "The color is different from the photo online.",
+        "chinese": "颜色跟网上图片不一样。"
+      },
+      {
+        "english": "The color is different from the photo, so I want to return it.",
+        "chinese": "颜色跟图片不一样，我想退。"
+      },
+      {
+        "english": "The color is slightly different from the photo.",
+        "chinese": "颜色跟图片略有不同。"
+      }
+    ]
   },
   {
     "word": "It doesn't match the description.",
     "explains": "跟描述不符",
-    "freq": 4058
+    "freq": 4058,
+    "examples": [
+      {
+        "english": "It doesn't match the description on the website.",
+        "chinese": "跟网站描述不符。"
+      },
+      {
+        "english": "The product doesn't match the description at all.",
+        "chinese": "商品跟描述完全不符。"
+      },
+      {
+        "english": "If it doesn't match the description, you can return it.",
+        "chinese": "如果跟描述不符，可以退。"
+      }
+    ]
   },
   {
     "word": "Where's my order?",
     "explains": "我的订单到哪了？",
-    "freq": 541
+    "freq": 541,
+    "examples": [
+      {
+        "english": "Where's my order? It should have arrived yesterday.",
+        "chinese": "我的订单到哪了？应该昨天就到了。"
+      },
+      {
+        "english": "Where's my order? The tracking hasn't changed.",
+        "chinese": "我的订单到哪了？物流没更新。"
+      },
+      {
+        "english": "Let me check where your order is.",
+        "chinese": "我查一下你的订单到哪了。"
+      }
+    ]
   },
   {
     "word": "I haven't received my package yet.",
     "explains": "包裹还没到",
-    "freq": 2875
+    "freq": 2875,
+    "examples": [
+      {
+        "english": "I haven't received my package yet, and it's been a week.",
+        "chinese": "包裹还没到，都一周了。"
+      },
+      {
+        "english": "I haven't received my package yet—can you check?",
+        "chinese": "包裹还没到——能查一下吗？"
+      },
+      {
+        "english": "I haven't received my package yet, so I'd like to file a claim.",
+        "chinese": "包裹还没到，我想发起理赔。"
+      }
+    ]
   },
   {
     "word": "The tracking number isn't updating.",
     "explains": "运单号一直不动",
-    "freq": 25708
+    "freq": 25708,
+    "examples": [
+      {
+        "english": "The tracking number isn't updating for two days.",
+        "chinese": "运单号两天没更新了。"
+      },
+      {
+        "english": "The tracking number isn't updating—has it shipped?",
+        "chinese": "运单号不更新——发货了吗？"
+      },
+      {
+        "english": "Sometimes the tracking number isn't updating on holidays.",
+        "chinese": "节假日运单号有时会不更新。"
+      }
+    ]
   },
   {
     "word": "It's been stuck in transit for days.",
     "explains": "物流卡好几天了",
-    "freq": 11756
+    "freq": 11756,
+    "examples": [
+      {
+        "english": "It's been stuck in transit for days with no updates.",
+        "chinese": "物流卡好几天了，没有更新。"
+      },
+      {
+        "english": "My package has been stuck in transit for days.",
+        "chinese": "我的包裹卡在途中好几天了。"
+      },
+      {
+        "english": "If it's been stuck in transit for days, contact the seller.",
+        "chinese": "如果物流卡好几天，联系卖家。"
+      }
+    ]
   },
   {
     "word": "The package was delivered to the wrong address.",
     "explains": "送到错误地址了",
-    "freq": 3136
+    "freq": 3136,
+    "examples": [
+      {
+        "english": "The package was delivered to the wrong address by mistake.",
+        "chinese": "包裹被误送到错误地址了。"
+      },
+      {
+        "english": "The package was delivered to the wrong address—I live on another street.",
+        "chinese": "包裹送到错误地址了——我住在另一条街。"
+      },
+      {
+        "english": "If it was delivered to the wrong address, the carrier may return it.",
+        "chinese": "如果送到错误地址，快递公司可能会退回。"
+      }
+    ]
   },
   {
     "word": "It was left at my door.",
     "explains": "放门口了",
-    "freq": 297
+    "freq": 297,
+    "examples": [
+      {
+        "english": "It was left at my door without a signature.",
+        "chinese": "没签收就放门口了。"
+      },
+      {
+        "english": "The package was left at my door this morning.",
+        "chinese": "包裹今早放门口了。"
+      },
+      {
+        "english": "It was left at my door, so I didn't sign for it.",
+        "chinese": "放在门口了，所以我没有签收。"
+      }
+    ]
   },
   {
     "word": "Someone stole my package.",
     "explains": "我的包裹被偷了",
-    "freq": 2875
+    "freq": 2875,
+    "examples": [
+      {
+        "english": "Someone stole my package from the doorstep.",
+        "chinese": "有人从门口偷走了我的包裹。"
+      },
+      {
+        "english": "Someone stole my package, so I called the police.",
+        "chinese": "有人偷了我的包裹，我报警了。"
+      },
+      {
+        "english": "I think someone stole my package after delivery.",
+        "chinese": "我觉得有人在我签收后偷了包裹。"
+      }
+    ]
   },
   {
     "word": "I'd like to file a claim.",
     "explains": "我要发起理赔",
-    "freq": 2302
+    "freq": 2302,
+    "examples": [
+      {
+        "english": "I'd like to file a claim for the damaged item.",
+        "chinese": "我想为损坏的商品发起理赔。"
+      },
+      {
+        "english": "I'd like to file a claim—my package never arrived.",
+        "chinese": "我想发起理赔——我的包裹没到。"
+      },
+      {
+        "english": "How do I file a claim for a lost package?",
+        "chinese": "包裹丢了怎么理赔？"
+      }
+    ]
   },
   {
     "word": "Do you offer gift wrapping?",
     "explains": "提供包装吗？",
-    "freq": 11519
+    "freq": 11519,
+    "examples": [
+      {
+        "english": "Do you offer gift wrapping for this item?",
+        "chinese": "这个商品提供礼品包装吗？"
+      },
+      {
+        "english": "Do you offer gift wrapping at no extra charge?",
+        "chinese": "你们免费提供礼品包装吗？"
+      },
+      {
+        "english": "Yes, we offer gift wrapping for a small fee.",
+        "chinese": "提供，收少量费用。"
+      }
+    ]
   },
   {
     "word": "A birthday card would be nice.",
     "explains": "能配张生日贺卡吗？",
-    "freq": 963
+    "freq": 963,
+    "examples": [
+      {
+        "english": "A birthday card would be nice with the gift.",
+        "chinese": "礼物配张生日贺卡就好了。"
+      },
+      {
+        "english": "A birthday card would be nice—could you include one?",
+        "chinese": "能配张生日贺卡吗？"
+      },
+      {
+        "english": "A birthday card would be nice, but it's optional.",
+        "chinese": "配张生日贺卡更好，但不是必须。"
+      }
+    ]
   },
   {
     "word": "Make it a gift.",
     "explains": "作为礼物处理（不要小票）",
-    "freq": 1074
+    "freq": 1074,
+    "examples": [
+      {
+        "english": "Make it a gift, so please don't include the price.",
+        "chinese": "作为礼物处理，请不要放价格。"
+      },
+      {
+        "english": "Could you make it a gift and wrap it?",
+        "chinese": "能作为礼物处理并包装吗？"
+      },
+      {
+        "english": "Make it a gift—I don't need the receipt.",
+        "chinese": "作为礼物处理——我不需要收据。"
+      }
+    ]
   },
   {
     "word": "Do you have a loyalty program?",
     "explains": "有会员积分吗？",
-    "freq": 3678
+    "freq": 3678,
+    "examples": [
+      {
+        "english": "Do you have a loyalty program for regular customers?",
+        "chinese": "你们有老顾客会员计划吗？"
+      },
+      {
+        "english": "Do you have a loyalty program I can join?",
+        "chinese": "有会员计划我可以加入吗？"
+      },
+      {
+        "english": "Yes, our loyalty program gives you points on every purchase.",
+        "chinese": "有，我们的会员计划每笔消费都能积分。"
+      }
+    ]
   },
   {
     "word": "Any points to redeem?",
     "explains": "能兑换积分吗？",
-    "freq": 12628
+    "freq": 12628,
+    "examples": [
+      {
+        "english": "Any points to redeem on this order?",
+        "chinese": "这个订单能兑换积分吗？"
+      },
+      {
+        "english": "I have some points to redeem—how does it work?",
+        "chinese": "我有些积分要兑换——怎么操作？"
+      },
+      {
+        "english": "There are no points to redeem on sale items.",
+        "chinese": "打折商品不能兑换积分。"
+      }
+    ]
   },
   {
     "word": "I'd like to join the rewards program.",
     "explains": "我想加入会员计划",
-    "freq": 12603
+    "freq": 12603,
+    "examples": [
+      {
+        "english": "I'd like to join the rewards program today.",
+        "chinese": "我今天想加入会员计划。"
+      },
+      {
+        "english": "I'd like to join the rewards program—is it free?",
+        "chinese": "我想加入会员计划——免费吗？"
+      },
+      {
+        "english": "To join the rewards program, just fill out this form.",
+        "chinese": "填这张表就能加入会员计划。"
+      }
+    ]
   },
   {
     "word": "Sign up for our newsletter.",
     "explains": "订阅我们的邮件",
-    "freq": 23950
+    "freq": 23950,
+    "examples": [
+      {
+        "english": "Sign up for our newsletter to get updates.",
+        "chinese": "订阅我们的邮件获取最新消息。"
+      },
+      {
+        "english": "Would you like to sign up for our newsletter?",
+        "chinese": "要订阅我们的邮件吗？"
+      },
+      {
+        "english": "Sign up for our newsletter and get 10% off.",
+        "chinese": "订阅邮件可享九折。"
+      }
+    ]
   },
   {
     "word": "I'd like to cancel my subscription.",
     "explains": "我要取消订阅",
-    "freq": 19649
+    "freq": 19649,
+    "examples": [
+      {
+        "english": "I'd like to cancel my subscription to the newsletter.",
+        "chinese": "我想取消邮件订阅。"
+      },
+      {
+        "english": "I'd like to cancel my subscription before it renews.",
+        "chinese": "我想在续费前取消订阅。"
+      },
+      {
+        "english": "How do I cancel my subscription?",
+        "chinese": "怎么取消订阅？"
+      }
+    ]
   },
   {
     "word": "How do I unsubscribe?",
     "explains": "怎么退订？",
-    "freq": 61
+    "freq": 61,
+    "examples": [
+      {
+        "english": "How do I unsubscribe from these emails?",
+        "chinese": "怎么退订这些邮件？"
+      },
+      {
+        "english": "How do I unsubscribe from the newsletter?",
+        "chinese": "怎么退订邮件？"
+      },
+      {
+        "english": "Click the link at the bottom to unsubscribe.",
+        "chinese": "点击底部链接退订。"
+      }
+    ]
   },
   {
     "word": "I want to see your warranty policy.",
     "explains": "看下保修条款",
-    "freq": 22129
+    "freq": 22129,
+    "examples": [
+      {
+        "english": "I want to see your warranty policy before buying.",
+        "chinese": "买之前我想看下保修条款。"
+      },
+      {
+        "english": "Can I see your warranty policy in writing?",
+        "chinese": "能给我看下书面保修条款吗？"
+      },
+      {
+        "english": "Our warranty policy is on the back of the receipt.",
+        "chinese": "保修条款在收据背面。"
+      }
+    ]
   },
   {
     "word": "What does the warranty cover?",
     "explains": "保修包含什么？",
-    "freq": 22129
+    "freq": 22129,
+    "examples": [
+      {
+        "english": "What does the warranty cover exactly?",
+        "chinese": "保修具体包含什么？"
+      },
+      {
+        "english": "What does the warranty cover—parts or labor?",
+        "chinese": "保修包含什么——零件还是人工？"
+      },
+      {
+        "english": "The warranty covers defects, not accidental damage.",
+        "chinese": "保修涵盖瑕疵，不含意外损坏。"
+      }
+    ]
   },
   {
     "word": "Is it covered by warranty?",
     "explains": "这算保修范围吗？",
-    "freq": 22129
+    "freq": 22129,
+    "examples": [
+      {
+        "english": "Is this repair covered by warranty?",
+        "chinese": "这个维修算保修范围吗？"
+      },
+      {
+        "english": "Is it covered by warranty if I broke it myself?",
+        "chinese": "如果是我自己弄坏的，算保修吗？"
+      },
+      {
+        "english": "Yes, it's covered by warranty for one year.",
+        "chinese": "是的，保修一年。"
+      }
+    ]
   },
   {
     "word": "The seller shipped counterfeit goods.",
     "explains": "卖家卖假货",
-    "freq": 11088
+    "freq": 11088,
+    "examples": [
+      {
+        "english": "The seller shipped counterfeit goods, not the real brand.",
+        "chinese": "卖家发的是假货，不是正品。"
+      },
+      {
+        "english": "I believe the seller shipped counterfeit goods.",
+        "chinese": "我认为卖家发了假货。"
+      },
+      {
+        "english": "If the seller shipped counterfeit goods, report it immediately.",
+        "chinese": "如果卖家卖假货，立即举报。"
+      }
+    ]
   },
   {
     "word": "I want a dispute opened.",
     "explains": "我要发起争议",
-    "freq": 9277
+    "freq": 9277,
+    "examples": [
+      {
+        "english": "I want a dispute opened on this order.",
+        "chinese": "我要对这个订单发起争议。"
+      },
+      {
+        "english": "I want a dispute opened because the item is fake.",
+        "chinese": "因为商品是假的，我要发起争议。"
+      },
+      {
+        "english": "How do I get a dispute opened?",
+        "chinese": "怎么发起争议？"
+      }
+    ]
   },
   {
     "word": "Buyer protection applies.",
     "explains": "适用买家保障",
-    "freq": 11352
+    "freq": 11352,
+    "examples": [
+      {
+        "english": "Buyer protection applies to this transaction.",
+        "chinese": "这笔交易适用买家保障。"
+      },
+      {
+        "english": "Buyer protection applies if the item doesn't arrive.",
+        "chinese": "如果商品没到，适用买家保障。"
+      },
+      {
+        "english": "Does buyer protection apply to international orders?",
+        "chinese": "国际订单适用买家保障吗？"
+      }
+    ]
   },
   {
     "word": "The checkout process timed out.",
     "explains": "结账时超时了",
-    "freq": 21844
+    "freq": 21844,
+    "examples": [
+      {
+        "english": "The checkout process timed out before I could pay.",
+        "chinese": "我付款前结账超时了。"
+      },
+      {
+        "english": "The checkout process timed out—try again.",
+        "chinese": "结账超时了——再试一次。"
+      },
+      {
+        "english": "My checkout process timed out twice today.",
+        "chinese": "我今天结账超时两次了。"
+      }
+    ]
   },
   {
     "word": "The promo code isn't working.",
     "explains": "优惠码不生效",
-    "freq": 29909
+    "freq": 29909,
+    "examples": [
+      {
+        "english": "The promo code isn't working at checkout.",
+        "chinese": "结账时优惠码不生效。"
+      },
+      {
+        "english": "The promo code isn't working—has it expired?",
+        "chinese": "优惠码不生效——过期了吗？"
+      },
+      {
+        "english": "Try another promo code; this one isn't working.",
+        "chinese": "试试另一个优惠码；这个不生效。"
+      }
+    ]
   },
   {
     "word": "Address not supported.",
     "explains": "该地址不配送",
-    "freq": 7143
+    "freq": 7143,
+    "examples": [
+      {
+        "english": "Address not supported—please enter another one.",
+        "chinese": "该地址不配送——请换一个。"
+      },
+      {
+        "english": "Address not supported in this region yet.",
+        "chinese": "该地区暂不支持该地址。"
+      },
+      {
+        "english": "The site says address not supported for my ZIP code.",
+        "chinese": "网站说我的邮编地址不配送。"
+      }
+    ]
   },
   {
     "word": "Order minimum not met.",
     "explains": "没到起送金额",
-    "freq": 5392
+    "freq": 5392,
+    "examples": [
+      {
+        "english": "Order minimum not met—add $5 more.",
+        "chinese": "没到起送金额——再加 5 美元。"
+      },
+      {
+        "english": "Order minimum not met, so checkout is disabled.",
+        "chinese": "没到起送金额，无法结账。"
+      },
+      {
+        "english": "What's the order minimum for free delivery?",
+        "chinese": "免费配送的起送金额是多少？"
+      }
+    ]
   },
   {
     "word": "Payment method declined.",
     "explains": "支付方式被拒",
-    "freq": 12561
+    "freq": 12561,
+    "examples": [
+      {
+        "english": "Payment method declined—try a different card.",
+        "chinese": "支付方式被拒——换张卡试试。"
+      },
+      {
+        "english": "My payment method was declined for no reason.",
+        "chinese": "我的支付方式无缘无故被拒了。"
+      },
+      {
+        "english": "If your payment method is declined, check the card details.",
+        "chinese": "如果支付方式被拒，检查卡信息。"
+      }
+    ]
   },
   {
     "word": "Out of delivery zone.",
     "explains": "不在配送范围",
-    "freq": 2747
+    "freq": 2747,
+    "examples": [
+      {
+        "english": "Out of delivery zone—we can't ship there.",
+        "chinese": "不在配送范围——我们寄不到那里。"
+      },
+      {
+        "english": "My address is out of delivery zone for this store.",
+        "chinese": "我的地址不在这家店的配送范围。"
+      },
+      {
+        "english": "It says out of delivery zone, so try another store.",
+        "chinese": "显示不在配送范围，换家店试试。"
+      }
+    ]
   },
   {
     "word": "Please provide a pickup time.",
     "explains": "请提供自提时间",
-    "freq": 7745
+    "freq": 7745,
+    "examples": [
+      {
+        "english": "Please provide a pickup time for your order.",
+        "chinese": "请提供订单的自提时间。"
+      },
+      {
+        "english": "Please provide a pickup time before tomorrow noon.",
+        "chinese": "请在明天中午前提供自提时间。"
+      },
+      {
+        "english": "I need to provide a pickup time when I order.",
+        "chinese": "下单时我需要提供自提时间。"
+      }
+    ]
   },
   {
     "word": "Same-day delivery available.",
     "explains": "当日达可选",
-    "freq": 2747
+    "freq": 2747,
+    "examples": [
+      {
+        "english": "Same-day delivery available in the city center.",
+        "chinese": "市中心可选当日达。"
+      },
+      {
+        "english": "Same-day delivery available if you order before 2 p.m.",
+        "chinese": "下午两点前下单可选当日达。"
+      },
+      {
+        "english": "Is same-day delivery available in my area?",
+        "chinese": "我所在地区有当日达吗？"
+      }
+    ]
   },
   {
     "word": "Free returns within 30 days.",
     "explains": "30 天内免费退货",
-    "freq": 4133
+    "freq": 4133,
+    "examples": [
+      {
+        "english": "Free returns within 30 days of purchase.",
+        "chinese": "购买后 30 天内免费退货。"
+      },
+      {
+        "english": "Free returns within 30 days—no questions asked.",
+        "chinese": "30 天内免费退货——无需理由。"
+      },
+      {
+        "english": "Is it free returns within 30 days?",
+        "chinese": "30 天内免费退货吗？"
+      }
+    ]
   },
   {
     "word": "Cash on delivery.",
     "explains": "货到付款",
-    "freq": 2747
+    "freq": 2747,
+    "examples": [
+      {
+        "english": "Cash on delivery is available for this order.",
+        "chinese": "这个订单支持货到付款。"
+      },
+      {
+        "english": "I prefer cash on delivery to paying upfront.",
+        "chinese": "相比预付，我更喜欢货到付款。"
+      },
+      {
+        "english": "Do you offer cash on delivery?",
+        "chinese": "你们支持货到付款吗？"
+      }
+    ]
   },
   {
     "word": "Signature required.",
     "explains": "需要签收",
-    "freq": 3799
+    "freq": 3799,
+    "examples": [
+      {
+        "english": "Signature required on delivery.",
+        "chinese": "送达时需要签名。"
+      },
+      {
+        "english": "Signature required, so please be home.",
+        "chinese": "需要签收，所以请在家。"
+      },
+      {
+        "english": "No signature required for small packages.",
+        "chinese": "小包裹不需要签名。"
+      }
+    ]
   },
   {
     "word": "Please leave at the door.",
     "explains": "请放门口",
-    "freq": 297
+    "freq": 297,
+    "examples": [
+      {
+        "english": "Please leave at the door if I'm not home.",
+        "chinese": "如果我不在家，请放门口。"
+      },
+      {
+        "english": "Please leave at the door and send me a photo.",
+        "chinese": "请放门口并给我发张照片。"
+      },
+      {
+        "english": "Can you please leave it at the door?",
+        "chinese": "能放门口吗？"
+      }
+    ]
   },
   {
     "word": "Deliver during business hours.",
     "explains": "工作时段配送",
-    "freq": 2066
+    "freq": 2066,
+    "examples": [
+      {
+        "english": "Deliver during business hours, please.",
+        "chinese": "请在工作时段配送。"
+      },
+      {
+        "english": "Deliver during business hours to my office.",
+        "chinese": "工作时段送到我办公室。"
+      },
+      {
+        "english": "Can you deliver during business hours on weekdays?",
+        "chinese": "工作日能配送吗？"
+      }
+    ]
   },
   {
     "word": "Do you sell gift cards?",
     "explains": "卖礼品卡吗？",
-    "freq": 1624
+    "freq": 1624,
+    "examples": [
+      {
+        "english": "Do you sell gift cards in this store?",
+        "chinese": "这家店卖礼品卡吗？"
+      },
+      {
+        "english": "Do you sell gift cards online?",
+        "chinese": "网上卖礼品卡吗？"
+      },
+      {
+        "english": "Yes, we sell gift cards at the counter.",
+        "chinese": "卖，柜台有礼品卡。"
+      }
+    ]
   },
   {
     "word": "Any last-minute gift ideas?",
     "explains": "有临时抱佛脚的礼物吗？",
-    "freq": 1533
+    "freq": 1533,
+    "examples": [
+      {
+        "english": "Any last-minute gift ideas for my mom?",
+        "chinese": "有什么给我妈的临时礼物建议吗？"
+      },
+      {
+        "english": "Any last-minute gift ideas under $20?",
+        "chinese": "有 20 美元以内的临时礼物吗？"
+      },
+      {
+        "english": "I need last-minute gift ideas—the party is tonight!",
+        "chinese": "我需要临时礼物建议——晚会就在今晚！"
+      }
+    ]
   },
   {
     "word": "How much is the wrapping fee?",
     "explains": "包装费多少？",
-    "freq": 11519
+    "freq": 11519,
+    "examples": [
+      {
+        "english": "How much is the wrapping fee for this box?",
+        "chinese": "这个盒子的包装费多少？"
+      },
+      {
+        "english": "How much is the wrapping fee if I buy two?",
+        "chinese": "买两个包装费多少？"
+      },
+      {
+        "english": "The wrapping fee is included in the price.",
+        "chinese": "包装费已含在价格里。"
+      }
+    ]
   },
   {
     "word": "Do you offer personalization?",
     "explains": "可以定制刻字吗？",
-    "freq": 909
+    "freq": 909,
+    "examples": [
+      {
+        "english": "Do you offer personalization on this mug?",
+        "chinese": "这个杯子能定制刻字吗？"
+      },
+      {
+        "english": "Do you offer personalization with a name?",
+        "chinese": "能定制名字吗？"
+      },
+      {
+        "english": "Yes, we offer personalization for an extra fee.",
+        "chinese": "可以，定制需额外收费。"
+      }
+    ]
   },
   {
     "word": "I need it by Friday.",
     "explains": "周五之前要",
-    "freq": 1725
+    "freq": 1725,
+    "examples": [
+      {
+        "english": "I need it by Friday for a birthday party.",
+        "chinese": "周五前要，生日聚会用。"
+      },
+      {
+        "english": "I need it by Friday—can you deliver in time?",
+        "chinese": "周五前要——来得及吗？"
+      },
+      {
+        "english": "If you need it by Friday, choose express shipping.",
+        "chinese": "如果周五前要，选快递。"
+      }
+    ]
   }
 ]

@@ -2,526 +2,1996 @@
   {
     "word": "It's not rocket science",
     "explains": "这又不是什么高深的事",
-    "freq": 3571
+    "freq": 3571,
+    "examples": [
+      {
+        "english": "Just follow the steps—it's not rocket science.",
+        "chinese": "按步骤来——这又不是什么高深的事。"
+      },
+      {
+        "english": "Fixing this is not rocket science.",
+        "chinese": "修这个不难。"
+      },
+      {
+        "english": "He said it wasn't rocket science.",
+        "chinese": "他说这又不是什么高深的。"
+      }
+    ]
   },
   {
     "word": "It's a no-brainer",
     "explains": "这根本不用想",
-    "freq": 27
+    "freq": 27,
+    "examples": [
+      {
+        "english": "Take the free ticket—it's a no-brainer.",
+        "chinese": "拿免费票——这根本不用想。"
+      },
+      {
+        "english": "Choosing the cheaper plan is a no-brainer.",
+        "chinese": "选便宜方案根本不用想。"
+      },
+      {
+        "english": "She said it was a no-brainer.",
+        "chinese": "她说这根本不用想。"
+      }
+    ]
   },
   {
     "word": "It's a win-win",
     "explains": "这是双赢",
-    "freq": 607
+    "freq": 607,
+    "examples": [
+      {
+        "english": "If we share the cost, it's a win-win.",
+        "chinese": "分摊费用是双赢。"
+      },
+      {
+        "english": "The deal is a win-win for both sides.",
+        "chinese": "这笔交易对双方是双赢。"
+      },
+      {
+        "english": "He said it was a win-win.",
+        "chinese": "他说这是双赢。"
+      }
+    ]
   },
   {
     "word": "It's a steal",
     "explains": "这价格跟白捡一样",
-    "freq": 1235
+    "freq": 1235,
+    "examples": [
+      {
+        "english": "Ten dollars for this jacket? It's a steal.",
+        "chinese": "这件夹克十美元？跟白捡一样。"
+      },
+      {
+        "english": "The house was a steal at that price.",
+        "chinese": "房子那价格真是捡漏。"
+      },
+      {
+        "english": "She said the deal was a steal.",
+        "chinese": "她说这交易太划算了。"
+      }
+    ]
   },
   {
     "word": "It's a rip-off",
     "explains": "这也太坑人了",
-    "freq": 2967
+    "freq": 2967,
+    "examples": [
+      {
+        "english": "Fifty dollars for a coffee? It's a rip-off.",
+        "chinese": "一杯咖啡五十美元？太坑了。"
+      },
+      {
+        "english": "That tour was a rip-off.",
+        "chinese": "那个旅行团太坑人了。"
+      },
+      {
+        "english": "He said the price was a rip-off.",
+        "chinese": "他说这价格太坑。"
+      }
+    ]
   },
   {
     "word": "It's a bargain",
     "explains": "真划算",
-    "freq": 4796
+    "freq": 4796,
+    "examples": [
+      {
+        "english": "Two for the price of one—it's a bargain.",
+        "chinese": "买一送一——真划算。"
+      },
+      {
+        "english": "The used car was a bargain.",
+        "chinese": "那辆二手车很划算。"
+      },
+      {
+        "english": "She said it was a bargain.",
+        "chinese": "她说真划算。"
+      }
+    ]
   },
   {
     "word": "It costs a fortune",
     "explains": "花了一大笔钱",
-    "freq": 2979
+    "freq": 2979,
+    "examples": [
+      {
+        "english": "That watch costs a fortune.",
+        "chinese": "那块表花了一大笔钱。"
+      },
+      {
+        "english": "Living here costs a fortune.",
+        "chinese": "在这生活开销巨大。"
+      },
+      {
+        "english": "He said it cost a fortune.",
+        "chinese": "他说花了一大笔钱。"
+      }
+    ]
   },
   {
     "word": "I'm broke",
     "explains": "我身无分文",
-    "freq": 805
+    "freq": 805,
+    "examples": [
+      {
+        "english": "I can't go out—I'm broke.",
+        "chinese": "我不能出去——我身无分文。"
+      },
+      {
+        "english": "I'm broke after paying rent.",
+        "chinese": "交完房租我身无分文。"
+      },
+      {
+        "english": "She said she was broke.",
+        "chinese": "她说她没钱了。"
+      }
+    ]
   },
   {
     "word": "It's a long shot",
     "explains": "成功希望很渺茫",
-    "freq": 483
+    "freq": 483,
+    "examples": [
+      {
+        "english": "Winning the lottery is a long shot.",
+        "chinese": "中彩票希望渺茫。"
+      },
+      {
+        "english": "Applying there is a long shot, but try.",
+        "chinese": "申请那里希望渺茫，但试试吧。"
+      },
+      {
+        "english": "He said it was a long shot.",
+        "chinese": "他说希望渺茫。"
+      }
+    ]
   },
   {
     "word": "It's a toss-up",
     "explains": "两边难分高下",
-    "freq": 4681
+    "freq": 4681,
+    "examples": [
+      {
+        "english": "Between these two, it's a toss-up.",
+        "chinese": "这两个之间难分高下。"
+      },
+      {
+        "english": "It's a toss-up who will win.",
+        "chinese": "谁会赢很难说。"
+      },
+      {
+        "english": "She said it was a toss-up.",
+        "chinese": "她说难分高下。"
+      }
+    ]
   },
   {
     "word": "It's a grey area",
     "explains": "这属于灰色地带",
-    "freq": 3578
+    "freq": 3578,
+    "examples": [
+      {
+        "english": "Whether that's legal is a grey area.",
+        "chinese": "那是否合法属于灰色地带。"
+      },
+      {
+        "english": "It's a grey area, so ask a lawyer.",
+        "chinese": "这是灰色地带，问律师吧。"
+      },
+      {
+        "english": "He said it was a grey area.",
+        "chinese": "他说这属于灰色地带。"
+      }
+    ]
   },
   {
     "word": "It's a double-edged sword",
     "explains": "这是把双刃剑",
-    "freq": 43760
+    "freq": 43760,
+    "examples": [
+      {
+        "english": "Social media is a double-edged sword.",
+        "chinese": "社交媒体是把双刃剑。"
+      },
+      {
+        "english": "Fame is a double-edged sword.",
+        "chinese": "名声是把双刃剑。"
+      },
+      {
+        "english": "She said technology was a double-edged sword.",
+        "chinese": "她说科技是双刃剑。"
+      }
+    ]
   },
   {
     "word": "Every coin has two sides",
     "explains": "凡事都有两面",
-    "freq": 4167
+    "freq": 4167,
+    "examples": [
+      {
+        "english": "Every coin has two sides—consider the risks.",
+        "chinese": "凡事都有两面——考虑风险。"
+      },
+      {
+        "english": "Every coin has two sides, so don't be too optimistic.",
+        "chinese": "凡事有两面，别太乐观。"
+      },
+      {
+        "english": "He said every coin has two sides.",
+        "chinese": "他说凡事都有两面。"
+      }
+    ]
   },
   {
     "word": "Small world!",
     "explains": "世界真小",
-    "freq": 577
+    "freq": 577,
+    "examples": [
+      {
+        "english": "You know Tom too? Small world!",
+        "chinese": "你也认识汤姆？世界真小！"
+      },
+      {
+        "english": "We met in Paris last year—small world!",
+        "chinese": "我们去年在巴黎见过——世界真小！"
+      },
+      {
+        "english": "She said small world and laughed.",
+        "chinese": "她说世界真小并笑了。"
+      }
+    ]
   },
   {
     "word": "Here we go again",
     "explains": "又来了",
-    "freq": 154
+    "freq": 154,
+    "examples": [
+      {
+        "english": "The printer is broken—here we go again.",
+        "chinese": "打印机又坏了——又来了。"
+      },
+      {
+        "english": "Here we go again with the complaints.",
+        "chinese": "又开始抱怨了。"
+      },
+      {
+        "english": "He said here we go again.",
+        "chinese": "他说又来了。"
+      }
+    ]
   },
   {
     "word": "That's the last straw",
     "explains": "忍无可忍了",
-    "freq": 6162
+    "freq": 6162,
+    "examples": [
+      {
+        "english": "He lied again—that's the last straw.",
+        "chinese": "他又撒谎了——忍无可忍。"
+      },
+      {
+        "english": "That's the last straw; I'm leaving.",
+        "chinese": "忍无可忍；我要走了。"
+      },
+      {
+        "english": "She said that was the last straw.",
+        "chinese": "她说忍无可忍了。"
+      }
+    ]
   },
   {
     "word": "Get off my back",
     "explains": "别再烦我了",
-    "freq": 129
+    "freq": 129,
+    "examples": [
+      {
+        "english": "Get off my back—I'm working on it.",
+        "chinese": "别再烦我——我正在弄。"
+      },
+      {
+        "english": "Get off my back about the deadline.",
+        "chinese": "别老催我截止的事。"
+      },
+      {
+        "english": "He told me to get off his back.",
+        "chinese": "他让我别烦他。"
+      }
+    ]
   },
   {
     "word": "Give me a break",
     "explains": "饶了我吧",
-    "freq": 486
+    "freq": 486,
+    "examples": [
+      {
+        "english": "Give me a break—I just got here.",
+        "chinese": "饶了我吧——我刚到。"
+      },
+      {
+        "english": "Give me a break; that's not fair.",
+        "chinese": "饶了我吧；这不公平。"
+      },
+      {
+        "english": "She said give me a break.",
+        "chinese": "她说饶了我吧。"
+      }
+    ]
   },
   {
     "word": "Cut me some slack",
     "explains": "别对我太苛刻",
-    "freq": 8004
+    "freq": 8004,
+    "examples": [
+      {
+        "english": "I'm new here—cut me some slack.",
+        "chinese": "我是新人——别对我太苛刻。"
+      },
+      {
+        "english": "Cut me some slack; I've had a long day.",
+        "chinese": "别太苛刻；我今天很累。"
+      },
+      {
+        "english": "He asked us to cut him some slack.",
+        "chinese": "他请我们别对他太苛刻。"
+      }
+    ]
   },
   {
     "word": "Get real",
     "explains": "清醒一点吧",
-    "freq": 272
+    "freq": 272,
+    "examples": [
+      {
+        "english": "You think you'll be a millionaire overnight? Get real.",
+        "chinese": "你以为一夜暴富？清醒点吧。"
+      },
+      {
+        "english": "Get real—the plan won't work.",
+        "chinese": "现实点——计划行不通。"
+      },
+      {
+        "english": "She said get real.",
+        "chinese": "她说清醒一点吧。"
+      }
+    ]
   },
   {
     "word": "Get a grip",
     "explains": "冷静一点",
-    "freq": 4887
+    "freq": 4887,
+    "examples": [
+      {
+        "english": "Get a grip—it's just a small mistake.",
+        "chinese": "冷静点——只是个小错误。"
+      },
+      {
+        "english": "Get a grip and stop panicking.",
+        "chinese": "冷静点别慌。"
+      },
+      {
+        "english": "He told her to get a grip.",
+        "chinese": "他让她冷静一点。"
+      }
+    ]
   },
   {
     "word": "Leave me alone",
     "explains": "让我一个人待着",
-    "freq": 326
+    "freq": 326,
+    "examples": [
+      {
+        "english": "Leave me alone—I need some quiet.",
+        "chinese": "让我一个人待着——我需要安静。"
+      },
+      {
+        "english": "Leave me alone; I'm not in the mood.",
+        "chinese": "让我安静会儿；我没心情。"
+      },
+      {
+        "english": "She said leave me alone.",
+        "chinese": "她说让我一个人待着。"
+      }
+    ]
   },
   {
     "word": "Don't dwell on it",
     "explains": "别再纠结这事了",
-    "freq": 10250
+    "freq": 10250,
+    "examples": [
+      {
+        "english": "You made a mistake—don't dwell on it.",
+        "chinese": "你犯了错——别再纠结了。"
+      },
+      {
+        "english": "Don't dwell on it; move forward.",
+        "chinese": "别纠结了；向前看。"
+      },
+      {
+        "english": "He told me not to dwell on it.",
+        "chinese": "他让我别纠结。"
+      }
+    ]
   },
   {
     "word": "It's ancient history",
     "explains": "都是老黄历了",
-    "freq": 1734
+    "freq": 1734,
+    "examples": [
+      {
+        "english": "We argued years ago—it's ancient history.",
+        "chinese": "我们多年前吵过——都是老黄历了。"
+      },
+      {
+        "english": "Don't bring that up; it's ancient history.",
+        "chinese": "别提那个；都是老黄历了。"
+      },
+      {
+        "english": "She said it was ancient history.",
+        "chinese": "她说都是老黄历了。"
+      }
+    ]
   },
   {
     "word": "It is what it is",
     "explains": "事情就是这样，接受吧",
-    "freq": 14
+    "freq": 14,
+    "examples": [
+      {
+        "english": "We missed the train—it is what it is.",
+        "chinese": "我们错过火车了——事情就是这样。"
+      },
+      {
+        "english": "It is what it is; let's move on.",
+        "chinese": "事情就是这样；继续吧。"
+      },
+      {
+        "english": "He said it is what it is.",
+        "chinese": "他说事情就是这样。"
+      }
+    ]
   },
   {
     "word": "That's life",
     "explains": "生活就是这样",
-    "freq": 146
+    "freq": 146,
+    "examples": [
+      {
+        "english": "We lost the game—that's life.",
+        "chinese": "我们输了比赛——生活就是这样。"
+      },
+      {
+        "english": "Things don't always go well; that's life.",
+        "chinese": "事情不总顺利；生活就是这样。"
+      },
+      {
+        "english": "She said that's life.",
+        "chinese": "她说生活就是这样。"
+      }
+    ]
   },
   {
     "word": "It happens",
     "explains": "谁都会碰上",
-    "freq": 618
+    "freq": 618,
+    "examples": [
+      {
+        "english": "I forgot my umbrella—it happens.",
+        "chinese": "我忘带伞了——谁都会碰上。"
+      },
+      {
+        "english": "Don't worry, it happens to everyone.",
+        "chinese": "别担心，谁都会碰上。"
+      },
+      {
+        "english": "He said it happens.",
+        "chinese": "他说谁都会碰上。"
+      }
+    ]
   },
   {
     "word": "Don't beat yourself up",
     "explains": "别太自责了",
-    "freq": 664
+    "freq": 664,
+    "examples": [
+      {
+        "english": "Don't beat yourself up over one mistake.",
+        "chinese": "别为一个错误太自责。"
+      },
+      {
+        "english": "Don't beat yourself up—you did your best.",
+        "chinese": "别太自责——你尽力了。"
+      },
+      {
+        "english": "She said don't beat yourself up.",
+        "chinese": "她说别太自责。"
+      }
+    ]
   },
   {
     "word": "Look on the bright side",
     "explains": "往好处想想",
-    "freq": 1795
+    "freq": 1795,
+    "examples": [
+      {
+        "english": "Look on the bright side—we still have time.",
+        "chinese": "往好处想——我们还有时间。"
+      },
+      {
+        "english": "Look on the bright side; at least it's not raining.",
+        "chinese": "往好处想；至少没下雨。"
+      },
+      {
+        "english": "He told me to look on the bright side.",
+        "chinese": "他让我往好处想。"
+      }
+    ]
   },
   {
     "word": "It's not the end of the world",
     "explains": "没那么严重",
-    "freq": 331
+    "freq": 331,
+    "examples": [
+      {
+        "english": "You failed one test—it's not the end of the world.",
+        "chinese": "你一次考试没过——没那么严重。"
+      },
+      {
+        "english": "It's not the end of the world; we can try again.",
+        "chinese": "没那么严重；我们可以再试。"
+      },
+      {
+        "english": "She said it wasn't the end of the world.",
+        "chinese": "她说没那么严重。"
+      }
+    ]
   },
   {
     "word": "Everything will work out",
     "explains": "一切都会好起来的",
-    "freq": 175
+    "freq": 175,
+    "examples": [
+      {
+        "english": "Don't worry—everything will work out.",
+        "chinese": "别担心——一切都会好起来。"
+      },
+      {
+        "english": "Everything will work out in the end.",
+        "chinese": "最后一切都会好起来。"
+      },
+      {
+        "english": "He said everything would work out.",
+        "chinese": "他说一切都会好起来。"
+      }
+    ]
   },
   {
     "word": "Better safe than sorry",
     "explains": "稳妥点总没坏处",
-    "freq": 570
+    "freq": 570,
+    "examples": [
+      {
+        "english": "Take an umbrella—better safe than sorry.",
+        "chinese": "带把伞——稳妥点总没坏处。"
+      },
+      {
+        "english": "Back up your files; better safe than sorry.",
+        "chinese": "备份文件；稳妥点好。"
+      },
+      {
+        "english": "She said better safe than sorry.",
+        "chinese": "她说稳妥点总没坏处。"
+      }
+    ]
   },
   {
     "word": "Just in case",
     "explains": "以防万一",
-    "freq": 354
+    "freq": 354,
+    "examples": [
+      {
+        "english": "Take some cash just in case.",
+        "chinese": "带点现金以防万一。"
+      },
+      {
+        "english": "I brought an extra charger just in case.",
+        "chinese": "我多带了充电器以防万一。"
+      },
+      {
+        "english": "He said just in case.",
+        "chinese": "他说以防万一。"
+      }
+    ]
   },
   {
     "word": "I'll play it safe",
     "explains": "我还是稳妥点",
-    "freq": 570
+    "freq": 570,
+    "examples": [
+      {
+        "english": "I'll play it safe and book early.",
+        "chinese": "我还是稳妥点早点订。"
+      },
+      {
+        "english": "I'll play it safe and take the earlier train.",
+        "chinese": "我稳妥点坐早班车。"
+      },
+      {
+        "english": "She said she'd play it safe.",
+        "chinese": "她说她还是稳妥点。"
+      }
+    ]
   },
   {
     "word": "Better luck next time",
     "explains": "下次运气会好的",
-    "freq": 616
+    "freq": 616,
+    "examples": [
+      {
+        "english": "You lost the match? Better luck next time.",
+        "chinese": "比赛输了？下次运气会好的。"
+      },
+      {
+        "english": "Better luck next time—you were close.",
+        "chinese": "下次运气会好的——你很接近了。"
+      },
+      {
+        "english": "He said better luck next time.",
+        "chinese": "他说下次运气会好的。"
+      }
+    ]
   },
   {
     "word": "It's now or never",
     "explains": "要做就趁现在",
-    "freq": 116
+    "freq": 116,
+    "examples": [
+      {
+        "english": "Apply today—it's now or never.",
+        "chinese": "今天就申请——要做就趁现在。"
+      },
+      {
+        "english": "It's now or never, so let's go.",
+        "chinese": "要做就趁现在，我们走。"
+      },
+      {
+        "english": "She said it was now or never.",
+        "chinese": "她说要做就趁现在。"
+      }
+    ]
   },
   {
     "word": "One step at a time",
     "explains": "一步一步来",
-    "freq": 692
+    "freq": 692,
+    "examples": [
+      {
+        "english": "Don't rush—one step at a time.",
+        "chinese": "别急——一步一步来。"
+      },
+      {
+        "english": "We'll solve it one step at a time.",
+        "chinese": "我们一步一步解决。"
+      },
+      {
+        "english": "He said one step at a time.",
+        "chinese": "他说一步一步来。"
+      }
+    ]
   },
   {
     "word": "We're back to square one",
     "explains": "又回到原点了",
-    "freq": 1929
+    "freq": 1929,
+    "examples": [
+      {
+        "english": "The plan failed—we're back to square one.",
+        "chinese": "计划失败了——又回到原点。"
+      },
+      {
+        "english": "We're back to square one after the crash.",
+        "chinese": "崩溃后我们又回到原点。"
+      },
+      {
+        "english": "She said they were back to square one.",
+        "chinese": "她说又回到原点了。"
+      }
+    ]
   },
   {
     "word": "Start from scratch",
     "explains": "从零开始",
-    "freq": 3107
+    "freq": 3107,
+    "examples": [
+      {
+        "english": "We'll start from scratch and redesign it.",
+        "chinese": "我们从零开始重新设计。"
+      },
+      {
+        "english": "He started from scratch and built the company.",
+        "chinese": "他从零开始创立了公司。"
+      },
+      {
+        "english": "She said they had to start from scratch.",
+        "chinese": "她说他们得从零开始。"
+      }
+    ]
   },
   {
     "word": "I should have seen it coming",
     "explains": "我早该料到",
-    "freq": 280
+    "freq": 280,
+    "examples": [
+      {
+        "english": "The company failed—I should have seen it coming.",
+        "chinese": "公司倒闭了——我早该料到。"
+      },
+      {
+        "english": "I should have seen it coming when he stopped replying.",
+        "chinese": "他不回复时我就该料到。"
+      },
+      {
+        "english": "He said he should have seen it coming.",
+        "chinese": "他说他早该料到。"
+      }
+    ]
   },
   {
     "word": "It slipped my mind",
     "explains": "我一不留神忘了",
-    "freq": 3535
+    "freq": 3535,
+    "examples": [
+      {
+        "english": "Sorry, the meeting completely slipped my mind.",
+        "chinese": "抱歉，开会的事我忘得一干二净。"
+      },
+      {
+        "english": "It slipped my mind to reply.",
+        "chinese": "我一不留神忘了回复。"
+      },
+      {
+        "english": "She said it had slipped her mind.",
+        "chinese": "她说她一不留神忘了。"
+      }
+    ]
   },
   {
     "word": "Off the top of my head",
     "explains": "不查资料随口一说",
-    "freq": 602
+    "freq": 602,
+    "examples": [
+      {
+        "english": "Off the top of my head, about twenty people came.",
+        "chinese": "不查资料随口一说，大约来了二十人。"
+      },
+      {
+        "english": "Off the top of my head, I'd say it's cheap.",
+        "chinese": "随口一说，我觉得挺便宜。"
+      },
+      {
+        "english": "He said off the top of his head it was fine.",
+        "chinese": "他说随口一说觉得还行。"
+      }
+    ]
   },
   {
     "word": "If my memory serves me right",
     "explains": "如果我没记错",
-    "freq": 5878
+    "freq": 5878,
+    "examples": [
+      {
+        "english": "If my memory serves me right, we met in 2019.",
+        "chinese": "如果我没记错，我们 2019 年见过。"
+      },
+      {
+        "english": "If my memory serves me right, the shop is closed.",
+        "chinese": "如果我没记错，店关门了。"
+      },
+      {
+        "english": "She said if her memory served her right, it was Tuesday.",
+        "chinese": "她说如果没记错是周二。"
+      }
+    ]
   },
   {
     "word": "For what it's worth",
     "explains": "仅供你参考",
-    "freq": 706
+    "freq": 706,
+    "examples": [
+      {
+        "english": "For what it's worth, I think you're right.",
+        "chinese": "仅供你参考，我觉得你是对的。"
+      },
+      {
+        "english": "For what it's worth, the plan seems risky.",
+        "chinese": "仅供参考，这计划似乎有风险。"
+      },
+      {
+        "english": "He said for what it's worth, he agreed.",
+        "chinese": "他说仅供参考，他同意。"
+      }
+    ]
   },
   {
     "word": "If you ask me",
     "explains": "要我说",
-    "freq": 238
+    "freq": 238,
+    "examples": [
+      {
+        "english": "If you ask me, we should wait.",
+        "chinese": "要我说，我们应该等。"
+      },
+      {
+        "english": "If you ask me, the price is too high.",
+        "chinese": "要我说，价格太高。"
+      },
+      {
+        "english": "She said if you asked her, it was a bad idea.",
+        "chinese": "她说要她说这是个坏主意。"
+      }
+    ]
   },
   {
     "word": "If I were you, I'd wait",
     "explains": "我要是你就会再等等",
-    "freq": 159
+    "freq": 159,
+    "examples": [
+      {
+        "english": "If I were you, I'd wait for a better offer.",
+        "chinese": "我要是你，会等更好的报价。"
+      },
+      {
+        "english": "If I were you, I'd wait until spring.",
+        "chinese": "我要是你，会等到春天。"
+      },
+      {
+        "english": "He said if he were me, he'd wait.",
+        "chinese": "他说要是他是我，会等。"
+      }
+    ]
   },
   {
     "word": "I wouldn't count on it",
     "explains": "别太指望",
-    "freq": 872
+    "freq": 872,
+    "examples": [
+      {
+        "english": "Will he pay you back? I wouldn't count on it.",
+        "chinese": "他会还你钱吗？别太指望。"
+      },
+      {
+        "english": "I wouldn't count on the weather being good.",
+        "chinese": "别指望天气好。"
+      },
+      {
+        "english": "She said she wouldn't count on it.",
+        "chinese": "她说别太指望。"
+      }
+    ]
   },
   {
     "word": "Don't hold your breath",
     "explains": "别抱太大希望",
-    "freq": 1497
+    "freq": 1497,
+    "examples": [
+      {
+        "english": "Waiting for a refund? Don't hold your breath.",
+        "chinese": "等退款？别抱太大希望。"
+      },
+      {
+        "english": "Don't hold your breath for a quick reply.",
+        "chinese": "别指望快速回复。"
+      },
+      {
+        "english": "He said don't hold your breath.",
+        "chinese": "他说别抱太大希望。"
+      }
+    ]
   },
   {
     "word": "It remains to be seen",
     "explains": "还得再看看",
-    "freq": 2294
+    "freq": 2294,
+    "examples": [
+      {
+        "english": "Whether it works remains to be seen.",
+        "chinese": "是否有效还得再看。"
+      },
+      {
+        "english": "It remains to be seen who will win.",
+        "chinese": "谁会赢还得再看。"
+      },
+      {
+        "english": "She said it remained to be seen.",
+        "chinese": "她说还得再看看。"
+      }
+    ]
   },
   {
     "word": "Time will tell",
     "explains": "时间会证明一切",
-    "freq": 97
+    "freq": 97,
+    "examples": [
+      {
+        "english": "Was it the right choice? Time will tell.",
+        "chinese": "这是对的选择吗？时间会证明一切。"
+      },
+      {
+        "english": "Time will tell whether the plan works.",
+        "chinese": "时间会证明计划是否有效。"
+      },
+      {
+        "english": "He said time would tell.",
+        "chinese": "他说时间会证明一切。"
+      }
+    ]
   },
   {
     "word": "It's anyone's guess",
     "explains": "谁也说不准",
-    "freq": 315
+    "freq": 315,
+    "examples": [
+      {
+        "english": "When will it end? It's anyone's guess.",
+        "chinese": "什么时候结束？谁也说不准。"
+      },
+      {
+        "english": "Who will be the next manager? It's anyone's guess.",
+        "chinese": "谁是下一任经理？谁也说不准。"
+      },
+      {
+        "english": "She said it was anyone's guess.",
+        "chinese": "她说谁也说不准。"
+      }
+    ]
   },
   {
     "word": "Your guess is as good as mine",
     "explains": "我跟你一样没底",
-    "freq": 421
+    "freq": 421,
+    "examples": [
+      {
+        "english": "Why did he quit? Your guess is as good as mine.",
+        "chinese": "他为什么辞职？我跟你一样没底。"
+      },
+      {
+        "english": "Where is he? Your guess is as good as mine.",
+        "chinese": "他在哪？我跟你一样不知道。"
+      },
+      {
+        "english": "He said my guess was as good as his.",
+        "chinese": "他说我跟他一样没底。"
+      }
+    ]
   },
   {
     "word": "It boggles my mind",
     "explains": "让我百思不得其解",
-    "freq": 46077
+    "freq": 46077,
+    "examples": [
+      {
+        "english": "How they built this in a year boggles my mind.",
+        "chinese": "他们一年建成这个让我百思不得其解。"
+      },
+      {
+        "english": "It boggles my mind how fast technology changes.",
+        "chinese": "科技变化之快让我百思不得其解。"
+      },
+      {
+        "english": "She said it boggled her mind.",
+        "chinese": "她说这让她百思不得其解。"
+      }
+    ]
   },
   {
     "word": "It blew me away",
     "explains": "真让我大开眼界",
-    "freq": 2437
+    "freq": 2437,
+    "examples": [
+      {
+        "english": "The concert blew me away.",
+        "chinese": "音乐会让我大开眼界。"
+      },
+      {
+        "english": "Her performance blew me away.",
+        "chinese": "她的表演让我大开眼界。"
+      },
+      {
+        "english": "He said the view blew him away.",
+        "chinese": "他说景色让他大开眼界。"
+      }
+    ]
   },
   {
     "word": "It's beyond me",
     "explains": "这我实在搞不懂",
-    "freq": 1454
+    "freq": 1454,
+    "examples": [
+      {
+        "english": "Why he did that is beyond me.",
+        "chinese": "他为什么那样做我实在搞不懂。"
+      },
+      {
+        "english": "How this works is beyond me.",
+        "chinese": "这怎么运作我搞不懂。"
+      },
+      {
+        "english": "She said it was beyond her.",
+        "chinese": "她说这她搞不懂。"
+      }
+    ]
   },
   {
     "word": "It's out of my hands",
     "explains": "这我管不了了",
-    "freq": 411
+    "freq": 411,
+    "examples": [
+      {
+        "english": "The final decision is out of my hands.",
+        "chinese": "最终决定我管不了。"
+      },
+      {
+        "english": "It's out of my hands now—the board decides.",
+        "chinese": "现在不归我管——董事会决定。"
+      },
+      {
+        "english": "He said it was out of his hands.",
+        "chinese": "他说这他管不了了。"
+      }
+    ]
   },
   {
     "word": "It's out of the question",
     "explains": "想都别想",
-    "freq": 495
+    "freq": 495,
+    "examples": [
+      {
+        "english": "Leaving now is out of the question.",
+        "chinese": "现在离开想都别想。"
+      },
+      {
+        "english": "A holiday this year is out of the question.",
+        "chinese": "今年度假想都别想。"
+      },
+      {
+        "english": "She said it was out of the question.",
+        "chinese": "她说想都别想。"
+      }
+    ]
   },
   {
     "word": "It's not worth it",
     "explains": "这不值得",
-    "freq": 706
+    "freq": 706,
+    "examples": [
+      {
+        "english": "Arguing with him is not worth it.",
+        "chinese": "跟他争论不值得。"
+      },
+      {
+        "english": "It's not worth it for that price.",
+        "chinese": "那个价格不值得。"
+      },
+      {
+        "english": "He said it wasn't worth it.",
+        "chinese": "他说不值得。"
+      }
+    ]
   },
   {
     "word": "It's a waste of time",
     "explains": "纯属浪费时间",
-    "freq": 1247
+    "freq": 1247,
+    "examples": [
+      {
+        "english": "Waiting here is a waste of time.",
+        "chinese": "在这等是浪费时间。"
+      },
+      {
+        "english": "It's a waste of time to argue with him.",
+        "chinese": "跟他争论纯粹浪费时间。"
+      },
+      {
+        "english": "She said it was a waste of time.",
+        "chinese": "她说纯属浪费时间。"
+      }
+    ]
   },
   {
     "word": "It's getting out of hand",
     "explains": "有点收不住场了",
-    "freq": 367
+    "freq": 367,
+    "examples": [
+      {
+        "english": "The argument is getting out of hand.",
+        "chinese": "争吵有点收不住了。"
+      },
+      {
+        "english": "The party is getting out of hand.",
+        "chinese": "派对有点收不住场了。"
+      },
+      {
+        "english": "He said it was getting out of hand.",
+        "chinese": "他说有点收不住场了。"
+      }
+    ]
   },
   {
     "word": "It's a mess",
     "explains": "乱成一团了",
-    "freq": 952
+    "freq": 952,
+    "examples": [
+      {
+        "english": "The kitchen is a mess after cooking.",
+        "chinese": "做饭后厨房乱成一团。"
+      },
+      {
+        "english": "The project is a mess right now.",
+        "chinese": "项目现在乱成一团。"
+      },
+      {
+        "english": "She said the room was a mess.",
+        "chinese": "她说房间乱成一团。"
+      }
+    ]
   },
   {
     "word": "It's a tough call",
     "explains": "这个决定很难做",
-    "freq": 953
+    "freq": 953,
+    "examples": [
+      {
+        "english": "Choosing between the two jobs is a tough call.",
+        "chinese": "两份工作选哪个很难做决定。"
+      },
+      {
+        "english": "It's a tough call, but I'd take the offer.",
+        "chinese": "很难决定，但我会接受。"
+      },
+      {
+        "english": "He said it was a tough call.",
+        "chinese": "他说这个决定很难做。"
+      }
+    ]
   },
   {
     "word": "It's a close call",
     "explains": "真是好险",
-    "freq": 431
+    "freq": 431,
+    "examples": [
+      {
+        "english": "That car almost hit us—it was a close call.",
+        "chinese": "那车差点撞到我们——真是好险。"
+      },
+      {
+        "english": "We caught the train, but it was a close call.",
+        "chinese": "我们赶上火车了，真是好险。"
+      },
+      {
+        "english": "She said it was a close call.",
+        "chinese": "她说真是好险。"
+      }
+    ]
   },
   {
     "word": "I'm on the fence",
     "explains": "我还在犹豫",
-    "freq": 3418
+    "freq": 3418,
+    "examples": [
+      {
+        "english": "I'm on the fence about buying it.",
+        "chinese": "我还在犹豫要不要买。"
+      },
+      {
+        "english": "I'm on the fence between the two options.",
+        "chinese": "我在两个选项之间犹豫。"
+      },
+      {
+        "english": "He said he was on the fence.",
+        "chinese": "他说他还在犹豫。"
+      }
+    ]
   },
   {
     "word": "I have my reservations",
     "explains": "我有些保留意见",
-    "freq": 8800
+    "freq": 8800,
+    "examples": [
+      {
+        "english": "I have my reservations about the plan.",
+        "chinese": "我对这计划有些保留意见。"
+      },
+      {
+        "english": "I have my reservations, but let's try.",
+        "chinese": "我有些保留意见，但试试吧。"
+      },
+      {
+        "english": "She said she had her reservations.",
+        "chinese": "她说她有些保留意见。"
+      }
+    ]
   },
   {
     "word": "That's debatable",
     "explains": "这可不好说",
-    "freq": 29428
+    "freq": 29428,
+    "examples": [
+      {
+        "english": "Is it the best phone? That's debatable.",
+        "chinese": "这是最好的手机吗？这可不好说。"
+      },
+      {
+        "english": "That's debatable—it depends on the price.",
+        "chinese": "这可不好说——要看价格。"
+      },
+      {
+        "english": "He said that was debatable.",
+        "chinese": "他说这可不好说。"
+      }
+    ]
   },
   {
     "word": "Not necessarily",
     "explains": "不一定",
-    "freq": 4129
+    "freq": 4129,
+    "examples": [
+      {
+        "english": "Will it rain? — Not necessarily.",
+        "chinese": "会下雨吗？——不一定。"
+      },
+      {
+        "english": "Not necessarily—it depends on the wind.",
+        "chinese": "不一定——要看风向。"
+      },
+      {
+        "english": "She said not necessarily.",
+        "chinese": "她说不一定。"
+      }
+    ]
   },
   {
     "word": "Not exactly",
     "explains": "不完全是",
-    "freq": 384
+    "freq": 384,
+    "examples": [
+      {
+        "english": "Is it finished? — Not exactly.",
+        "chinese": "完成了吗？——不完全是。"
+      },
+      {
+        "english": "Not exactly; we're almost there.",
+        "chinese": "不完全是；快好了。"
+      },
+      {
+        "english": "He said not exactly.",
+        "chinese": "他说不完全是。"
+      }
+    ]
   },
   {
     "word": "Sort of",
     "explains": "算是吧",
-    "freq": 562
+    "freq": 562,
+    "examples": [
+      {
+        "english": "Do you like it? — Sort of.",
+        "chinese": "你喜欢吗？——算是吧。"
+      },
+      {
+        "english": "Sort of; it's okay but not great.",
+        "chinese": "算是吧；还行但不惊艳。"
+      },
+      {
+        "english": "She said sort of.",
+        "chinese": "她说算是吧。"
+      }
+    ]
   },
   {
     "word": "To each their own",
     "explains": "各有所好",
-    "freq": 361
+    "freq": 361,
+    "examples": [
+      {
+        "english": "You like horror movies? To each their own.",
+        "chinese": "你喜欢恐怖片？各有所好。"
+      },
+      {
+        "english": "To each their own, but I prefer tea.",
+        "chinese": "各有所好，但我更喜欢茶。"
+      },
+      {
+        "english": "He said to each their own.",
+        "chinese": "他说各有所好。"
+      }
+    ]
   },
   {
     "word": "It's only a matter of time",
     "explains": "只是时间问题",
-    "freq": 317
+    "freq": 317,
+    "examples": [
+      {
+        "english": "He'll find out—it's only a matter of time.",
+        "chinese": "他会发现的——只是时间问题。"
+      },
+      {
+        "english": "It's only a matter of time before prices rise.",
+        "chinese": "价格上涨只是时间问题。"
+      },
+      {
+        "english": "She said it was only a matter of time.",
+        "chinese": "她说只是时间问题。"
+      }
+    ]
   },
   {
     "word": "All things considered",
     "explains": "综合来看",
-    "freq": 2370
+    "freq": 2370,
+    "examples": [
+      {
+        "english": "All things considered, the trip was worth it.",
+        "chinese": "综合来看，这次旅行值得。"
+      },
+      {
+        "english": "All things considered, we did well.",
+        "chinese": "综合来看，我们做得不错。"
+      },
+      {
+        "english": "He said all things considered, it was fine.",
+        "chinese": "他说综合来看还可以。"
+      }
+    ]
   },
   {
     "word": "That said",
     "explains": "话虽这么说",
-    "freq": 126
+    "freq": 126,
+    "examples": [
+      {
+        "english": "It's expensive. That said, the quality is great.",
+        "chinese": "很贵。话虽这么说，质量很好。"
+      },
+      {
+        "english": "That said, we still need a backup plan.",
+        "chinese": "话虽这么说，我们仍需要备用方案。"
+      },
+      {
+        "english": "She said that said, the plan was risky.",
+        "chinese": "她说话虽这么说，计划有风险。"
+      }
+    ]
   },
   {
     "word": "Mind you",
     "explains": "话说回来",
-    "freq": 258
+    "freq": 258,
+    "examples": [
+      {
+        "english": "It's cheap. Mind you, it's also small.",
+        "chinese": "很便宜。话说回来，也很小。"
+      },
+      {
+        "english": "Mind you, the last train leaves at ten.",
+        "chinese": "话说回来，末班车十点开。"
+      },
+      {
+        "english": "He said mind you, it was late.",
+        "chinese": "他说话说回来，当时很晚了。"
+      }
+    ]
   },
   {
     "word": "No offense",
     "explains": "无意冒犯",
-    "freq": 3539
+    "freq": 3539,
+    "examples": [
+      {
+        "english": "No offense, but your idea won't work.",
+        "chinese": "无意冒犯，但你的想法行不通。"
+      },
+      {
+        "english": "No offense, I just prefer to work alone.",
+        "chinese": "无意冒犯，我只是更喜欢独自工作。"
+      },
+      {
+        "english": "She said no offense and smiled.",
+        "chinese": "她说无意冒犯并笑了。"
+      }
+    ]
   },
   {
     "word": "With all due respect",
     "explains": "恕我直言",
-    "freq": 1417
+    "freq": 1417,
+    "examples": [
+      {
+        "english": "With all due respect, I disagree.",
+        "chinese": "恕我直言，我不同意。"
+      },
+      {
+        "english": "With all due respect, the plan needs more work.",
+        "chinese": "恕我直言，计划还需完善。"
+      },
+      {
+        "english": "He said with all due respect, he had doubts.",
+        "chinese": "他恕直言他有疑虑。"
+      }
+    ]
   },
   {
     "word": "To put it mildly",
     "explains": "说得客气点",
-    "freq": 17737
+    "freq": 17737,
+    "examples": [
+      {
+        "english": "The trip was, to put it mildly, a disaster.",
+        "chinese": "这次旅行，说得客气点，是场灾难。"
+      },
+      {
+        "english": "To put it mildly, we were disappointed.",
+        "chinese": "说得客气点，我们很失望。"
+      },
+      {
+        "english": "She said to put it mildly, it was bad.",
+        "chinese": "她说客气点说很糟。"
+      }
+    ]
   },
   {
     "word": "So to speak",
     "explains": "可以这么讲",
-    "freq": 472
+    "freq": 472,
+    "examples": [
+      {
+        "english": "He's the captain of the team, so to speak.",
+        "chinese": "可以说他是团队的队长。"
+      },
+      {
+        "english": "We're in the same boat, so to speak.",
+        "chinese": "可以说我们处境相同。"
+      },
+      {
+        "english": "He said it was a mess, so to speak.",
+        "chinese": "他说可以说是乱成一团。"
+      }
+    ]
   },
   {
     "word": "The thing is",
     "explains": "问题是这样的",
-    "freq": 138
+    "freq": 138,
+    "examples": [
+      {
+        "english": "The thing is, we don't have enough time.",
+        "chinese": "问题是，我们时间不够。"
+      },
+      {
+        "english": "The thing is, I forgot my wallet.",
+        "chinese": "问题是，我忘带钱包了。"
+      },
+      {
+        "english": "She said the thing was the cost.",
+        "chinese": "她说问题是成本。"
+      }
+    ]
   },
   {
     "word": "The catch is",
     "explains": "但麻烦在于",
-    "freq": 636
+    "freq": 636,
+    "examples": [
+      {
+        "english": "The offer is great. The catch is the deadline.",
+        "chinese": "报价很好。但麻烦在于截止日期。"
+      },
+      {
+        "english": "The catch is you have to work weekends.",
+        "chinese": "麻烦在于你得周末工作。"
+      },
+      {
+        "english": "He said the catch was the travel.",
+        "chinese": "他说麻烦在于要出差。"
+      }
+    ]
   },
   {
     "word": "Here's the thing",
     "explains": "是这么回事",
-    "freq": 138
+    "freq": 138,
+    "examples": [
+      {
+        "english": "Here's the thing—we can't afford it.",
+        "chinese": "是这么回事——我们买不起。"
+      },
+      {
+        "english": "Here's the thing: the client wants it tomorrow.",
+        "chinese": "是这么回事：客户明天要。"
+      },
+      {
+        "english": "She said here's the thing, it was too late.",
+        "chinese": "她说事情是这样，太晚了。"
+      }
+    ]
   },
   {
     "word": "You're missing the point",
     "explains": "你没抓到重点",
-    "freq": 729
+    "freq": 729,
+    "examples": [
+      {
+        "english": "You're missing the point—it's not about money.",
+        "chinese": "你没抓到重点——这不是钱的问题。"
+      },
+      {
+        "english": "You're missing the point of the exercise.",
+        "chinese": "你没抓到练习的重点。"
+      },
+      {
+        "english": "He said I was missing the point.",
+        "chinese": "他说我没抓到重点。"
+      }
+    ]
   },
   {
     "word": "Get to the point",
     "explains": "说重点吧",
-    "freq": 416
+    "freq": 416,
+    "examples": [
+      {
+        "english": "Get to the point—what do you want?",
+        "chinese": "说重点——你想要什么？"
+      },
+      {
+        "english": "Get to the point; I don't have much time.",
+        "chinese": "说重点；我没多少时间。"
+      },
+      {
+        "english": "She said get to the point.",
+        "chinese": "她说说重点吧。"
+      }
+    ]
   },
   {
     "word": "You lost me",
     "explains": "我被你说糊涂了",
-    "freq": 349
+    "freq": 349,
+    "examples": [
+      {
+        "english": "You lost me at the second step.",
+        "chinese": "第二步我就被你说糊涂了。"
+      },
+      {
+        "english": "You lost me—can you explain again?",
+        "chinese": "你把我说糊涂了——能再解释吗？"
+      },
+      {
+        "english": "He said I'd lost him.",
+        "chinese": "他说我把他讲糊涂了。"
+      }
+    ]
   },
   {
     "word": "I don't buy it",
     "explains": "我可不信",
-    "freq": 511
+    "freq": 511,
+    "examples": [
+      {
+        "english": "He said he was sick—I don't buy it.",
+        "chinese": "他说他病了——我可不信。"
+      },
+      {
+        "english": "I don't buy it; the story doesn't add up.",
+        "chinese": "我可不信；这说法说不通。"
+      },
+      {
+        "english": "She said she didn't buy it.",
+        "chinese": "她说她不信。"
+      }
+    ]
   },
   {
     "word": "That's ridiculous",
     "explains": "太离谱了",
-    "freq": 1336
+    "freq": 1336,
+    "examples": [
+      {
+        "english": "Paying that much is ridiculous.",
+        "chinese": "付那么多太离谱了。"
+      },
+      {
+        "english": "That's ridiculous—nobody would do that.",
+        "chinese": "太离谱了——没人会那样做。"
+      },
+      {
+        "english": "He said that was ridiculous.",
+        "chinese": "他说太离谱了。"
+      }
+    ]
   },
   {
     "word": "I can't argue with that",
     "explains": "这话我反驳不了",
-    "freq": 2897
+    "freq": 2897,
+    "examples": [
+      {
+        "english": "You're right—I can't argue with that.",
+        "chinese": "你说得对——我反驳不了。"
+      },
+      {
+        "english": "I can't argue with that logic.",
+        "chinese": "这逻辑我反驳不了。"
+      },
+      {
+        "english": "She said she couldn't argue with that.",
+        "chinese": "她说她反驳不了。"
+      }
+    ]
   },
   {
     "word": "Now you're talking",
     "explains": "这才像话嘛",
-    "freq": 244
+    "freq": 244,
+    "examples": [
+      {
+        "english": "A free upgrade? Now you're talking!",
+        "chinese": "免费升级？这才像话嘛！"
+      },
+      {
+        "english": "Now you're talking—let's do it.",
+        "chinese": "这才像话——我们做吧。"
+      },
+      {
+        "english": "He said now you're talking.",
+        "chinese": "他说这才像话嘛。"
+      }
+    ]
   },
   {
     "word": "I'm all ears",
     "explains": "我洗耳恭听",
-    "freq": 1861
+    "freq": 1861,
+    "examples": [
+      {
+        "english": "Tell me your idea—I'm all ears.",
+        "chinese": "说说你的想法——我洗耳恭听。"
+      },
+      {
+        "english": "I'm all ears; go ahead.",
+        "chinese": "我洗耳恭听；请讲。"
+      },
+      {
+        "english": "She said she was all ears.",
+        "chinese": "她说她洗耳恭听。"
+      }
+    ]
   },
   {
     "word": "You read my mind",
     "explains": "你说到我心坎里了",
-    "freq": 462
+    "freq": 462,
+    "examples": [
+      {
+        "english": "I was just about to say that—you read my mind.",
+        "chinese": "我正要那么说——你说到我心坎里了。"
+      },
+      {
+        "english": "You read my mind; I wanted pizza too.",
+        "chinese": "你说到我心坎里；我也想吃披萨。"
+      },
+      {
+        "english": "He said I'd read his mind.",
+        "chinese": "他说我说到他心坎里了。"
+      }
+    ]
   },
   {
     "word": "We're on the same page",
     "explains": "我们想一块儿去了",
-    "freq": 1860
+    "freq": 1860,
+    "examples": [
+      {
+        "english": "We're on the same page about the deadline.",
+        "chinese": "关于截止日期我们想一块儿去了。"
+      },
+      {
+        "english": "Good—we're on the same page.",
+        "chinese": "好——我们意见一致。"
+      },
+      {
+        "english": "She said they were on the same page.",
+        "chinese": "她说他们想法一致。"
+      }
+    ]
   },
   {
     "word": "My lips are sealed",
     "explains": "我一定守口如瓶",
-    "freq": 4325
+    "freq": 4325,
+    "examples": [
+      {
+        "english": "Don't worry—my lips are sealed.",
+        "chinese": "别担心——我一定守口如瓶。"
+      },
+      {
+        "english": "My lips are sealed; I won't tell anyone.",
+        "chinese": "我守口如瓶；不会告诉任何人。"
+      },
+      {
+        "english": "He said his lips were sealed.",
+        "chinese": "他说他守口如瓶。"
+      }
+    ]
   },
   {
     "word": "Keep it to yourself",
     "explains": "你自己知道就行",
-    "freq": 268
+    "freq": 268,
+    "examples": [
+      {
+        "english": "I'll tell you, but keep it to yourself.",
+        "chinese": "我告诉你，但你自己知道就行。"
+      },
+      {
+        "english": "Keep it to yourself for now.",
+        "chinese": "暂时你自己知道就行。"
+      },
+      {
+        "english": "She said to keep it to myself.",
+        "chinese": "她说我自己知道就行。"
+      }
+    ]
   },
   {
     "word": "I pulled an all-nighter",
     "explains": "我熬了个通宵",
-    "freq": 1445
+    "freq": 1445,
+    "examples": [
+      {
+        "english": "I pulled an all-nighter to finish the report.",
+        "chinese": "我熬了个通宵完成报告。"
+      },
+      {
+        "english": "I pulled an all-nighter before the exam.",
+        "chinese": "考试前我熬了个通宵。"
+      },
+      {
+        "english": "He said he'd pulled an all-nighter.",
+        "chinese": "他说他熬了个通宵。"
+      }
+    ]
   },
   {
     "word": "I stayed up all night",
     "explains": "我一夜没睡",
-    "freq": 1695
+    "freq": 1695,
+    "examples": [
+      {
+        "english": "I stayed up all night watching the series.",
+        "chinese": "我一夜没睡追剧。"
+      },
+      {
+        "english": "I stayed up all night with the baby.",
+        "chinese": "我陪宝宝一夜没睡。"
+      },
+      {
+        "english": "She said she'd stayed up all night.",
+        "chinese": "她说她一夜没睡。"
+      }
+    ]
   },
   {
     "word": "It's been a long day",
     "explains": "今天真是漫长的一天",
-    "freq": 182
+    "freq": 182,
+    "examples": [
+      {
+        "english": "I'm going to bed—it's been a long day.",
+        "chinese": "我要睡了——今天真是漫长的一天。"
+      },
+      {
+        "english": "It's been a long day, but we finished.",
+        "chinese": "今天真是漫长，但我们完成了。"
+      },
+      {
+        "english": "He said it had been a long day.",
+        "chinese": "他说今天真是漫长的一天。"
+      }
+    ]
   },
   {
     "word": "I could use a break",
     "explains": "我真该歇歇了",
-    "freq": 486
+    "freq": 486,
+    "examples": [
+      {
+        "english": "I've worked for hours—I could use a break.",
+        "chinese": "我工作几小时了——真该歇歇了。"
+      },
+      {
+        "english": "I could use a break and some coffee.",
+        "chinese": "我真该歇歇喝点咖啡。"
+      },
+      {
+        "english": "She said she could use a break.",
+        "chinese": "她说她真该歇歇了。"
+      }
+    ]
   },
   {
     "word": "Consider it done",
     "explains": "包在我身上",
-    "freq": 1367
+    "freq": 1367,
+    "examples": [
+      {
+        "english": "Book the tickets? Consider it done.",
+        "chinese": "订票？包在我身上。"
+      },
+      {
+        "english": "Consider it done—I'll call them now.",
+        "chinese": "包在我身上——我现在打电话。"
+      },
+      {
+        "english": "He said consider it done.",
+        "chinese": "他说包在他身上。"
+      }
+    ]
   },
   {
     "word": "That'll do",
     "explains": "这样就可以了",
-    "freq": 24
+    "freq": 24,
+    "examples": [
+      {
+        "english": "Put the box here—that'll do.",
+        "chinese": "把箱子放这——这样就可以了。"
+      },
+      {
+        "english": "That'll do for now; we can improve later.",
+        "chinese": "目前这样可以；以后再改进。"
+      },
+      {
+        "english": "She said that would do.",
+        "chinese": "她说这样就可以了。"
+      }
+    ]
   },
   {
     "word": "Close enough",
     "explains": "差不多了",
-    "freq": 431
+    "freq": 431,
+    "examples": [
+      {
+        "english": "The estimate is close enough for now.",
+        "chinese": "目前这个估算差不多了。"
+      },
+      {
+        "english": "Close enough—let's go with it.",
+        "chinese": "差不多了——就用这个吧。"
+      },
+      {
+        "english": "He said it was close enough.",
+        "chinese": "他说差不多了。"
+      }
+    ]
   },
   {
     "word": "Good enough",
     "explains": "够用了",
-    "freq": 222
+    "freq": 222,
+    "examples": [
+      {
+        "english": "The draft is good enough to send.",
+        "chinese": "草稿够用了可以发。"
+      },
+      {
+        "english": "Good enough—we can polish it later.",
+        "chinese": "够用了——以后再润色。"
+      },
+      {
+        "english": "She said it was good enough.",
+        "chinese": "她说够用了。"
+      }
+    ]
   },
   {
     "word": "It can wait",
     "explains": "这事不急",
-    "freq": 159
+    "freq": 159,
+    "examples": [
+      {
+        "english": "Don't rush—it can wait until tomorrow.",
+        "chinese": "别急——这事不急可以等明天。"
+      },
+      {
+        "english": "It can wait; let's have lunch first.",
+        "chinese": "这事不急；先吃午饭吧。"
+      },
+      {
+        "english": "He said it could wait.",
+        "chinese": "他说这事不急。"
+      }
+    ]
   },
   {
     "word": "Down to the wire",
     "explains": "到最后关头了",
-    "freq": 2598
+    "freq": 2598,
+    "examples": [
+      {
+        "english": "We finished the project down to the wire.",
+        "chinese": "我们到最后一刻才完成项目。"
+      },
+      {
+        "english": "It's down to the wire, but we'll make it.",
+        "chinese": "到最后关头了，但我们能赶上。"
+      },
+      {
+        "english": "She said it went down to the wire.",
+        "chinese": "她说拖到了最后关头。"
+      }
+    ]
   },
   {
     "word": "It's in the bag",
     "explains": "十拿九稳了",
-    "freq": 801
+    "freq": 801,
+    "examples": [
+      {
+        "english": "The deal is signed—it's in the bag.",
+        "chinese": "合同签了——十拿九稳了。"
+      },
+      {
+        "english": "Don't worry, the job is in the bag.",
+        "chinese": "别担心，工作十拿九稳。"
+      },
+      {
+        "english": "He said it was in the bag.",
+        "chinese": "他说十拿九稳了。"
+      }
+    ]
   },
   {
     "word": "It's a long way to go",
     "explains": "还有很长的路要走",
-    "freq": 182
+    "freq": 182,
+    "examples": [
+      {
+        "english": "We've started, but it's a long way to go.",
+        "chinese": "我们开始了，但还有很长的路要走。"
+      },
+      {
+        "english": "It's a long way to go before we finish.",
+        "chinese": "离完成还有很长的路要走。"
+      },
+      {
+        "english": "She said it was a long way to go.",
+        "chinese": "她说还有很长的路要走。"
+      }
+    ]
   }
 ]

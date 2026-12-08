@@ -2,950 +2,2850 @@
   {
     "word": "I'm on it",
     "explains": "我接手了 / 正在处理",
-    "freq": 21
+    "freq": 21,
+    "examples": [
+      {
+        "english": "I'm on it—I'll update the ticket in ten minutes.",
+        "chinese": "我接手了——十分钟后更新工单。"
+      },
+      {
+        "english": "The bug report is high priority. I'm on it.",
+        "chinese": "这个 bug 报告优先级高，我正在处理。"
+      }
+    ]
   },
   {
     "word": "I'm looking into it",
     "explains": "我在查",
-    "freq": 250
+    "freq": 250,
+    "examples": [
+      {
+        "english": "I'm looking into it and will report back.",
+        "chinese": "我在查，会反馈结果。"
+      },
+      {
+        "english": "I'm looking into it—the logs look suspicious.",
+        "chinese": "我在查——日志有点可疑。"
+      }
+    ]
   },
   {
     "word": "Let me take a look",
     "explains": "我看一下",
-    "freq": 90
+    "freq": 90,
+    "examples": [
+      {
+        "english": "Let me take a look at the config first.",
+        "chinese": "我先看一下配置。"
+      },
+      {
+        "english": "Let me take a look and get back to you.",
+        "chinese": "我看一下再回复你。"
+      }
+    ]
   },
   {
     "word": "Let me check",
     "explains": "我确认一下",
-    "freq": 410
+    "freq": 410,
+    "examples": [
+      {
+        "english": "Let me check the deployment status.",
+        "chinese": "我确认一下部署状态。"
+      },
+      {
+        "english": "Let me check whether the branch is up to date.",
+        "chinese": "我确认一下分支是否最新。"
+      }
+    ]
   },
   {
     "word": "On my way",
     "explains": "我马上去",
-    "freq": 112
+    "freq": 112,
+    "examples": [
+      {
+        "english": "On my way—I'll be in the meeting room in two minutes.",
+        "chinese": "我马上去——两分钟后到会议室。"
+      },
+      {
+        "english": "On my way, sorry I'm late.",
+        "chinese": "我这就去，抱歉迟了。"
+      }
+    ]
   },
   {
     "word": "Got it",
     "explains": "收到",
-    "freq": 65
+    "freq": 65,
+    "examples": [
+      {
+        "english": "Got it—I'll squash the commits before pushing.",
+        "chinese": "收到——推送前我会压缩提交。"
+      },
+      {
+        "english": "Got it, thanks for the clarification.",
+        "chinese": "收到，谢谢澄清。"
+      }
+    ]
   },
   {
     "word": "Sounds good",
     "explains": "可以，就这么办",
-    "freq": 587
+    "freq": 587,
+    "examples": [
+      {
+        "english": "Sounds good—let's merge after CI turns green.",
+        "chinese": "可以——CI 变绿后合并。"
+      },
+      {
+        "english": "Sounds good to me; I'll update the docs.",
+        "chinese": "我没问题；我会更新文档。"
+      }
+    ]
   },
   {
     "word": "Makes sense",
     "explains": "有道理",
-    "freq": 638
+    "freq": 638,
+    "examples": [
+      {
+        "english": "Makes sense—the cache was stale.",
+        "chinese": "有道理——是缓存过期了。"
+      },
+      {
+        "english": "Makes sense to split it into two PRs.",
+        "chinese": "拆成两个 PR 有道理。"
+      }
+    ]
   },
   {
     "word": "Good catch",
     "explains": "好眼力（指出得好）",
-    "freq": 636
+    "freq": 636,
+    "examples": [
+      {
+        "english": "Good catch—the null check was missing.",
+        "chinese": "好眼力——少了空值检查。"
+      },
+      {
+        "english": "Good catch! I didn't notice the typo.",
+        "chinese": "抓得好！我没注意到拼写错误。"
+      }
+    ]
   },
   {
     "word": "Nice catch",
     "explains": "抓得好（发现得好）",
-    "freq": 636
+    "freq": 636,
+    "examples": [
+      {
+        "english": "Nice catch—that would have broken production.",
+        "chinese": "抓得好——那会搞坏生产环境。"
+      },
+      {
+        "english": "Nice catch on the off-by-one error.",
+        "chinese": "抓到了那个差一错误，不错。"
+      }
+    ]
   },
   {
     "word": "Good catch, I'll fix it",
     "explains": "抓得好，我来修",
-    "freq": 925
+    "freq": 925,
+    "examples": [
+      {
+        "english": "Good catch, I'll fix it before merging.",
+        "chinese": "抓得好，我合并前修掉。"
+      },
+      {
+        "english": "Good catch, I'll fix it and add a test.",
+        "chinese": "抓得好，我修掉并补个测试。"
+      }
+    ]
   },
   {
     "word": "LGTM",
-    "explains": "我这边没问题（Looks good to me）"
+    "explains": "我这边没问题（Looks good to me）",
+    "examples": [
+      {
+        "english": "LGTM—feel free to merge.",
+        "chinese": "我这边没问题——可以合并。"
+      },
+      {
+        "english": "LGTM, just one small comment.",
+        "chinese": "我这边没问题，只有一个小意见。"
+      }
+    ]
   },
   {
     "word": "Approve with nit",
     "explains": "小问题不影响通过",
-    "freq": 36757
+    "freq": 36757,
+    "examples": [
+      {
+        "english": "Approve with nit—rename this variable later.",
+        "chinese": "小问题不影响通过——变量名以后再改。"
+      },
+      {
+        "english": "Approve with nit; the logic is fine.",
+        "chinese": "小问题不影响通过；逻辑没问题。"
+      }
+    ]
   },
   {
     "word": "Push your changes",
     "explains": "把你的改动推上去",
-    "freq": 1838
+    "freq": 1838,
+    "examples": [
+      {
+        "english": "Push your changes and open a PR.",
+        "chinese": "把你的改动推上去并开个 PR。"
+      },
+      {
+        "english": "Push your changes before the branch gets stale.",
+        "chinese": "分支变旧前把改动推上去。"
+      }
+    ]
   },
   {
     "word": "Pull the latest",
     "explains": "拉取最新代码",
-    "freq": 2753
+    "freq": 2753,
+    "examples": [
+      {
+        "english": "Pull the latest before you start working.",
+        "chinese": "开始工作前先拉最新代码。"
+      },
+      {
+        "english": "Pull the latest from main to avoid conflicts.",
+        "chinese": "从主干拉最新代码避免冲突。"
+      }
+    ]
   },
   {
     "word": "Pull in my branch",
     "explains": "把我的分支合进来",
-    "freq": 3905
+    "freq": 3905,
+    "examples": [
+      {
+        "english": "Pull in my branch to test the fix.",
+        "chinese": "把我的分支合进来测试修复。"
+      },
+      {
+        "english": "Pull in my branch and rerun the tests.",
+        "chinese": "把我的分支合进来重跑测试。"
+      }
+    ]
   },
   {
     "word": "Pick up my branch",
     "explains": "接上我的分支",
-    "freq": 3905
+    "freq": 3905,
+    "examples": [
+      {
+        "english": "Pick up my branch where I left off.",
+        "chinese": "接着我的分支继续做。"
+      },
+      {
+        "english": "Pick up my branch and finish the last part.",
+        "chinese": "接上我的分支完成最后部分。"
+      }
+    ]
   },
   {
     "word": "Rebase onto main",
     "explains": "把分支变基到主干",
-    "freq": 1581
+    "freq": 1581,
+    "examples": [
+      {
+        "english": "Rebase onto main before merging.",
+        "chinese": "合并前先变基到主干。"
+      },
+      {
+        "english": "Rebase onto main to get the latest changes.",
+        "chinese": "变基到主干拿最新改动。"
+      }
+    ]
   },
   {
     "word": "Squash the commits",
     "explains": "把提交压成一个",
-    "freq": 17714
+    "freq": 17714,
+    "examples": [
+      {
+        "english": "Squash the commits into one clean history.",
+        "chinese": "把提交压成一个干净的历史。"
+      },
+      {
+        "english": "Squash the commits before opening the PR.",
+        "chinese": "开 PR 前把提交压一下。"
+      }
+    ]
   },
   {
     "word": "Squash and merge",
     "explains": "压缩合并",
-    "freq": 11637
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "I'll squash and merge once CI is green.",
+        "chinese": "CI 绿了我就压缩合并。"
+      },
+      {
+        "english": "Squash and merge keeps the history tidy.",
+        "chinese": "压缩合并让历史保持整洁。"
+      }
+    ]
   },
   {
     "word": "Fast-forward merge",
     "explains": "快进合并",
-    "freq": 11637
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "A fast-forward merge is fine here.",
+        "chinese": "这里快进合并就行。"
+      },
+      {
+        "english": "Use a fast-forward merge since there are no conflicts.",
+        "chinese": "没有冲突，用快进合并吧。"
+      }
+    ]
   },
   {
     "word": "Cherry-pick that commit",
     "explains": "摘取那个提交",
-    "freq": 4436
+    "freq": 4436,
+    "examples": [
+      {
+        "english": "Cherry-pick that commit into the release branch.",
+        "chinese": "把那个提交摘到发布分支。"
+      },
+      {
+        "english": "Cherry-pick that commit to fix the hotfix branch.",
+        "chinese": "摘取那个提交修复热修分支。"
+      }
+    ]
   },
   {
     "word": "Revert that commit",
     "explains": "回滚那个提交",
-    "freq": 25248
+    "freq": 25248,
+    "examples": [
+      {
+        "english": "Revert that commit—it broke the build.",
+        "chinese": "回滚那个提交——它搞坏了构建。"
+      },
+      {
+        "english": "Revert that commit and redeploy.",
+        "chinese": "回滚那个提交并重新部署。"
+      }
+    ]
   },
   {
     "word": "Let's merge this",
     "explains": "合并这个吧",
-    "freq": 11637
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "Tests pass—let's merge this.",
+        "chinese": "测试通过——合并这个吧。"
+      },
+      {
+        "english": "Let's merge this and move to the next issue.",
+        "chinese": "合并这个然后处理下一个问题。"
+      }
+    ]
   },
   {
     "word": "This needs a review",
     "explains": "这个需要评审",
-    "freq": 3845
+    "freq": 3845,
+    "examples": [
+      {
+        "english": "This needs a review before it can go in.",
+        "chinese": "这个合入前需要评审。"
+      },
+      {
+        "english": "This needs a review from someone on the core team.",
+        "chinese": "这个需要核心团队成员评审。"
+      }
+    ]
   },
   {
     "word": "Can you review my PR?",
     "explains": "能帮我看看这个 PR 吗",
-    "freq": 8218
+    "freq": 8218,
+    "examples": [
+      {
+        "english": "Can you review my PR when you have time?",
+        "chinese": "你有空能看看我的 PR 吗？"
+      },
+      {
+        "english": "Can you review my PR? It's a small change.",
+        "chinese": "能看看我的 PR 吗？改动很小。"
+      }
+    ]
   },
   {
     "word": "Mind reviewing this?",
     "explains": "方便评审这个吗",
-    "freq": 15029
+    "freq": 15029,
+    "examples": [
+      {
+        "english": "Mind reviewing this before I merge?",
+        "chinese": "合并前方便看下这个吗？"
+      },
+      {
+        "english": "Mind reviewing this? It touches the auth code.",
+        "chinese": "方便评审吗？涉及认证代码。"
+      }
+    ]
   },
   {
     "word": "I'm blocking on this",
     "explains": "我卡在这个上了",
-    "freq": 6971
+    "freq": 6971,
+    "examples": [
+      {
+        "english": "I'm blocking on this PR—can someone review it?",
+        "chinese": "我卡在这个 PR 上——有人能看下吗？"
+      },
+      {
+        "english": "I'm blocking on this dependency update.",
+        "chinese": "我卡在这个依赖更新上。"
+      }
+    ]
   },
   {
     "word": "I'm blocked by this",
     "explains": "我被这个阻塞了",
-    "freq": 5088
+    "freq": 5088,
+    "examples": [
+      {
+        "english": "I'm blocked by this failing test.",
+        "chinese": "我被这个失败的测试阻塞了。"
+      },
+      {
+        "english": "I'm blocked by a missing API key.",
+        "chinese": "我被缺失的 API 密钥卡住了。"
+      }
+    ]
   },
   {
     "word": "I'm stuck on this",
     "explains": "我卡在这里了",
-    "freq": 1081
+    "freq": 1081,
+    "examples": [
+      {
+        "english": "I'm stuck on this error—any hints?",
+        "chinese": "我卡在这个报错上了——有提示吗？"
+      },
+      {
+        "english": "I'm stuck on this migration script.",
+        "chinese": "我卡在这个迁移脚本上了。"
+      }
+    ]
   },
   {
     "word": "Unblock me",
     "explains": "帮我解个卡",
-    "freq": 49381
+    "freq": 49381,
+    "examples": [
+      {
+        "english": "Can you unblock me by approving the access request?",
+        "chinese": "能批一下访问申请帮我解卡吗？"
+      },
+      {
+        "english": "Unblock me on this ticket when you can.",
+        "chinese": "有空帮我把这个工单解卡。"
+      }
+    ]
   },
   {
     "word": "Can you unblock me?",
     "explains": "能帮我解个卡吗",
-    "freq": 49381
+    "freq": 49381,
+    "examples": [
+      {
+        "english": "Can you unblock me? I need the staging credentials.",
+        "chinese": "能帮我解卡吗？我需要预发环境凭证。"
+      },
+      {
+        "english": "Can you unblock me on the review?",
+        "chinese": "能在评审上帮我解卡吗？"
+      }
+    ]
   },
   {
     "word": "I'm pinged out",
     "explains": "我这边没人响应",
-    "freq": 36556
+    "freq": 36556,
+    "examples": [
+      {
+        "english": "I'm pinged out—I can't focus on code.",
+        "chinese": "我这边被消息轰炸，没法专心写代码。"
+      },
+      {
+        "english": "I'm pinged out today, so replies may be slow.",
+        "chinese": "我今天消息太多，回复可能慢。"
+      }
+    ]
   },
   {
     "word": "Ping me",
     "explains": "提醒我",
-    "freq": 8189
+    "freq": 8189,
+    "examples": [
+      {
+        "english": "Ping me when the deploy is done.",
+        "chinese": "部署完成叫我一下。"
+      },
+      {
+        "english": "Ping me if you need a second opinion.",
+        "chinese": "需要第二意见就叫我。"
+      }
+    ]
   },
   {
     "word": "Ping me when it's done",
     "explains": "好了叫我一下",
-    "freq": 8189
+    "freq": 8189,
+    "examples": [
+      {
+        "english": "Ping me when it's done and I'll test it.",
+        "chinese": "好了叫我，我来测。"
+      },
+      {
+        "english": "Ping me when it's done so I can close the ticket.",
+        "chinese": "好了叫我，我来关工单。"
+      }
+    ]
   },
   {
     "word": "Pinging you on this",
     "explains": "这事我拉你一起看",
-    "freq": 29867
+    "freq": 29867,
+    "examples": [
+      {
+        "english": "Pinging you on this because you own the module.",
+        "chinese": "这事拉你一起看，因为模块是你负责的。"
+      },
+      {
+        "english": "Pinging you on this to get your input.",
+        "chinese": "这事拉你一起看，想听你意见。"
+      }
+    ]
   },
   {
     "word": "Loop me in",
     "explains": "把我加进这个事",
-    "freq": 6197
+    "freq": 6197,
+    "examples": [
+      {
+        "english": "Loop me in on the design discussion.",
+        "chinese": "把设计讨论拉我进群。"
+      },
+      {
+        "english": "Please loop me in on any breaking changes.",
+        "chinese": "有破坏性变更请通知我。"
+      }
+    ]
   },
   {
     "word": "Loop me in on this",
     "explains": "这事让我知道一下",
-    "freq": 6197
+    "freq": 6197,
+    "examples": [
+      {
+        "english": "Loop me in on this thread—I need the context.",
+        "chinese": "这事让我参与，我需要上下文。"
+      },
+      {
+        "english": "Loop me in on this decision early.",
+        "chinese": "这个决定早点让我知道。"
+      }
+    ]
   },
   {
     "word": "Keep me in the loop",
     "explains": "有进展同步我",
-    "freq": 6197
+    "freq": 6197,
+    "examples": [
+      {
+        "english": "Keep me in the loop about the release date.",
+        "chinese": "发布日期有变化同步我。"
+      },
+      {
+        "english": "Keep me in the loop if priorities change.",
+        "chinese": "优先级变化的话同步我。"
+      }
+    ]
   },
   {
     "word": "Keep me posted",
     "explains": "进展随时同步我",
-    "freq": 4633
+    "freq": 4633,
+    "examples": [
+      {
+        "english": "Keep me posted on how the migration goes.",
+        "chinese": "迁移进展随时同步我。"
+      },
+      {
+        "english": "Keep me posted if anything breaks.",
+        "chinese": "有东西坏了随时告诉我。"
+      }
+    ]
   },
   {
     "word": "I'll keep you posted",
     "explains": "我会同步进展",
-    "freq": 4633
+    "freq": 4633,
+    "examples": [
+      {
+        "english": "I'll keep you posted as soon as I know more.",
+        "chinese": "有更多消息我第一时间同步你。"
+      },
+      {
+        "english": "I'll keep you posted on the fix status.",
+        "chinese": "修复状态我会同步你。"
+      }
+    ]
   },
   {
     "word": "I'll keep you updated",
     "explains": "我会更新你",
-    "freq": 13269
+    "freq": 13269,
+    "examples": [
+      {
+        "english": "I'll keep you updated on the release progress.",
+        "chinese": "发布进展我会持续更新你。"
+      },
+      {
+        "english": "I'll keep you updated if the timeline slips.",
+        "chinese": "时间线有变我会持续更新你。"
+      }
+    ]
   },
   {
     "word": "I'll update you",
     "explains": "有情况我告诉你",
-    "freq": 6063
+    "freq": 6063,
+    "examples": [
+      {
+        "english": "I'll update you after the meeting.",
+        "chinese": "会后我告诉你情况。"
+      },
+      {
+        "english": "I'll update you once the logs are in.",
+        "chinese": "日志到了我更新你。"
+      }
+    ]
   },
   {
     "word": "Let me know if you need anything",
     "explains": "需要啥跟我说",
-    "freq": 143
+    "freq": 143,
+    "examples": [
+      {
+        "english": "Let me know if you need anything for the deploy.",
+        "chinese": "部署需要什么跟我说。"
+      },
+      {
+        "english": "Let me know if you need anything from my side.",
+        "chinese": "我这边需要什么配合跟我说。"
+      }
+    ]
   },
   {
     "word": "Let me know how it goes",
     "explains": "进展如何告诉我",
-    "freq": 470
+    "freq": 470,
+    "examples": [
+      {
+        "english": "Let me know how it goes with the migration.",
+        "chinese": "迁移进展如何告诉我。"
+      },
+      {
+        "english": "Let me know how it goes and whether we need a rollback.",
+        "chinese": "告诉我进展如何、要不要回滚。"
+      }
+    ]
   },
   {
     "word": "Let me know if anything's off",
     "explains": "有任何不对告诉我",
-    "freq": 129
+    "freq": 129,
+    "examples": [
+      {
+        "english": "Let me know if anything's off in the logs.",
+        "chinese": "日志有不对的告诉我。"
+      },
+      {
+        "english": "Let me know if anything's off with the numbers.",
+        "chinese": "数字有异常告诉我。"
+      }
+    ]
   },
   {
     "word": "Holler if you need help",
     "explains": "需要帮忙就喊我",
-    "freq": 10932
+    "freq": 10932,
+    "examples": [
+      {
+        "english": "Holler if you need help with the setup.",
+        "chinese": "配置需要帮忙就喊我。"
+      },
+      {
+        "english": "Holler if you need help debugging that.",
+        "chinese": "调试那个需要帮忙就喊我。"
+      }
+    ]
   },
   {
     "word": "Shout if you're stuck",
     "explains": "卡住了就说",
-    "freq": 2926
+    "freq": 2926,
+    "examples": [
+      {
+        "english": "Shout if you're stuck for more than an hour.",
+        "chinese": "卡住超过一小时就说。"
+      },
+      {
+        "english": "Shout if you're stuck on the migration.",
+        "chinese": "迁移卡住了就说。"
+      }
+    ]
   },
   {
     "word": "Holler me if you're stuck",
     "explains": "卡住喊我一声",
-    "freq": 10932
+    "freq": 10932,
+    "examples": [
+      {
+        "english": "Holler me if you're stuck on the config.",
+        "chinese": "配置卡住了喊我一声。"
+      },
+      {
+        "english": "Holler me if you're stuck and I'll pair with you.",
+        "chinese": "卡住了喊我，我们一起搞。"
+      }
+    ]
   },
   {
     "word": "Shout out if something's wrong",
     "explains": "有问题就说",
-    "freq": 2926
+    "freq": 2926,
+    "examples": [
+      {
+        "english": "Shout out if something's wrong with the build.",
+        "chinese": "构建有问题就说。"
+      },
+      {
+        "english": "Shout out if something's wrong in staging.",
+        "chinese": "预发有问题就说。"
+      }
+    ]
   },
   {
     "word": "I'll leave it to you",
     "explains": "这个交给你了",
-    "freq": 184
+    "freq": 184,
+    "examples": [
+      {
+        "english": "I'll leave it to you to decide the naming.",
+        "chinese": "命名你来定。"
+      },
+      {
+        "english": "I'll leave it to you to handle the release.",
+        "chinese": "发布交给你处理。"
+      }
+    ]
   },
   {
     "word": "Leave it to me",
     "explains": "交给我吧",
-    "freq": 184
+    "freq": 184,
+    "examples": [
+      {
+        "english": "Leave it to me—I'll coordinate with the team.",
+        "chinese": "交给我——我和团队协调。"
+      },
+      {
+        "english": "Leave it to me; I'll have it done by Friday.",
+        "chinese": "交给我；周五前完成。"
+      }
+    ]
   },
   {
     "word": "I'll take this one",
     "explains": "这条我接了",
-    "freq": 90
+    "freq": 90,
+    "examples": [
+      {
+        "english": "I'll take this one since I'm most familiar with it.",
+        "chinese": "这条我接了，因为我最熟。"
+      },
+      {
+        "english": "I'll take this one—I have some context.",
+        "chinese": "这条我接——我有些背景信息。"
+      }
+    ]
   },
   {
     "word": "I'll pick this up",
     "explains": "我来接这个",
-    "freq": 552
+    "freq": 552,
+    "examples": [
+      {
+        "english": "I'll pick this up after the standup.",
+        "chinese": "站会后我来接这个。"
+      },
+      {
+        "english": "I'll pick this up and get back to you.",
+        "chinese": "我来接这个，之后回复你。"
+      }
+    ]
   },
   {
     "word": "I'll own this",
     "explains": "我来负责这个",
-    "freq": 239
+    "freq": 239,
+    "examples": [
+      {
+        "english": "I'll own this and make sure it ships.",
+        "chinese": "我来负责这个，确保上线。"
+      },
+      {
+        "english": "I'll own this through the next release.",
+        "chinese": "这个我负责到下个版本。"
+      }
+    ]
   },
   {
     "word": "I own this area",
     "explains": "这块是我的",
-    "freq": 873
+    "freq": 873,
+    "examples": [
+      {
+        "english": "I own this area, so ping me for changes.",
+        "chinese": "这块是我负责的，改动叫我。"
+      },
+      {
+        "english": "I own this area—let me review the change.",
+        "chinese": "这块归我，让我评审一下改动。"
+      }
+    ]
   },
   {
     "word": "Who owns this?",
     "explains": "这块谁负责",
-    "freq": 3343
+    "freq": 3343,
+    "examples": [
+      {
+        "english": "Who owns this module? I need a review.",
+        "chinese": "这个模块谁负责？我需要评审。"
+      },
+      {
+        "english": "Who owns this service? It's throwing errors.",
+        "chinese": "这个服务谁负责？在报错。"
+      }
+    ]
   },
   {
     "word": "Who's on this?",
     "explains": "这个谁在做",
-    "freq": 21
+    "freq": 21,
+    "examples": [
+      {
+        "english": "Who's on this ticket this sprint?",
+        "chinese": "这个迭代谁在做这个工单？"
+      },
+      {
+        "english": "Who's on this bug right now?",
+        "chinese": "现在这个 bug 谁在做？"
+      }
+    ]
   },
   {
     "word": "Who's driving this?",
     "explains": "这个谁主导",
-    "freq": 1043
+    "freq": 1043,
+    "examples": [
+      {
+        "english": "Who's driving this project?",
+        "chinese": "这个项目谁主导？"
+      },
+      {
+        "english": "Who's driving this migration?",
+        "chinese": "这次迁移谁主导？"
+      }
+    ]
   },
   {
     "word": "I'm driving this",
     "explains": "我来主导这个",
-    "freq": 1043
+    "freq": 1043,
+    "examples": [
+      {
+        "english": "I'm driving this migration, so ask me anything.",
+        "chinese": "这次迁移我主导，有事问我。"
+      },
+      {
+        "english": "I'm driving this and will post updates.",
+        "chinese": "我来主导，会发进展。"
+      }
+    ]
   },
   {
     "word": "I'm carrying this",
     "explains": "我在扛这个",
-    "freq": 2074
+    "freq": 2074,
+    "examples": [
+      {
+        "english": "I'm carrying this feature alone right now.",
+        "chinese": "这个功能现在只有我在扛。"
+      },
+      {
+        "english": "I'm carrying this on-call shift this week.",
+        "chinese": "这周的值班我在扛。"
+      }
+    ]
   },
   {
     "word": "I've been carrying this",
     "explains": "这一直是我在扛",
-    "freq": 2074
+    "freq": 2074,
+    "examples": [
+      {
+        "english": "I've been carrying this for months without help.",
+        "chinese": "这东西我扛了好几个月没人帮。"
+      },
+      {
+        "english": "I've been carrying this area since the last owner left.",
+        "chinese": "上任负责人走后这块一直是我在扛。"
+      }
+    ]
   },
   {
     "word": "I'm drowning in tickets",
     "explains": "我被工单淹了",
-    "freq": 5848
+    "freq": 5848,
+    "examples": [
+      {
+        "english": "I'm drowning in tickets and can't take more.",
+        "chinese": "我被工单淹了，接不了更多。"
+      },
+      {
+        "english": "I'm drowning in tickets this sprint.",
+        "chinese": "这个迭代我被工单淹了。"
+      }
+    ]
   },
   {
     "word": "I'm swamped",
     "explains": "我忙不过来",
-    "freq": 16842
+    "freq": 16842,
+    "examples": [
+      {
+        "english": "I'm swamped today—can we sync tomorrow?",
+        "chinese": "我今天忙不过来——明天同步行吗？"
+      },
+      {
+        "english": "I'm swamped with code review requests.",
+        "chinese": "我被代码评审请求压满了。"
+      }
+    ]
   },
   {
     "word": "I'm slammed",
     "explains": "我忙得脚不沾地",
-    "freq": 10727
+    "freq": 10727,
+    "examples": [
+      {
+        "english": "I'm slammed this week but can help next week.",
+        "chinese": "我这周忙得脚不沾地，下周能帮。"
+      },
+      {
+        "english": "I'm slammed with the release, so replies will lag.",
+        "chinese": "我忙发布，回复会慢。"
+      }
+    ]
   },
   {
     "word": "I'm buried",
     "explains": "我被压得喘不过气",
-    "freq": 1833
+    "freq": 1833,
+    "examples": [
+      {
+        "english": "I'm buried in debugging this outage.",
+        "chinese": "我被这个故障的调试压得喘不过气。"
+      },
+      {
+        "english": "I'm buried with work until Friday.",
+        "chinese": "周五前我被工作压得喘不过气。"
+      }
+    ]
   },
   {
     "word": "I'm underwater",
     "explains": "我忙爆了",
-    "freq": 6435
+    "freq": 6435,
+    "examples": [
+      {
+        "english": "I'm underwater with the migration—can someone help?",
+        "chinese": "我忙爆了迁移——有人能帮吗？"
+      },
+      {
+        "english": "I'm underwater this month.",
+        "chinese": "我这个月忙爆了。"
+      }
+    ]
   },
   {
     "word": "I'm at capacity",
     "explains": "我排满了",
-    "freq": 5607
+    "freq": 5607,
+    "examples": [
+      {
+        "english": "I'm at capacity, so I can't take the new task.",
+        "chinese": "我排满了，接不了新任务。"
+      },
+      {
+        "english": "I'm at capacity for this sprint.",
+        "chinese": "这个迭代我排满了。"
+      }
+    ]
   },
   {
     "word": "I'm maxed out",
     "explains": "我满了",
-    "freq": 24157
+    "freq": 24157,
+    "examples": [
+      {
+        "english": "I'm maxed out on context switching today.",
+        "chinese": "我今天被上下文切换耗尽了。"
+      },
+      {
+        "english": "I'm maxed out—please reassign it.",
+        "chinese": "我满了——请转给别人。"
+      }
+    ]
   },
   {
     "word": "My plate is full",
     "explains": "我手上活满了",
-    "freq": 2105
+    "freq": 2105,
+    "examples": [
+      {
+        "english": "My plate is full this week, sorry.",
+        "chinese": "我这周手上活满了，抱歉。"
+      },
+      {
+        "english": "My plate is full already, so I'll pass.",
+        "chinese": "我手上已经满了，就不接了。"
+      }
+    ]
   },
   {
     "word": "My plate is full already",
     "explains": "我手上已经满了",
-    "freq": 2105
+    "freq": 2105,
+    "examples": [
+      {
+        "english": "My plate is full already—ask the other team.",
+        "chinese": "我手上已经满了——问问另一个团队。"
+      },
+      {
+        "english": "My plate is full already this sprint.",
+        "chinese": "这个迭代我手上已经满了。"
+      }
+    ]
   },
   {
     "word": "I'm spread thin",
     "explains": "我分身乏术",
-    "freq": 2734
+    "freq": 2734,
+    "examples": [
+      {
+        "english": "I'm spread thin across three projects.",
+        "chinese": "我分身乏术，管着三个项目。"
+      },
+      {
+        "english": "I'm spread thin, so quality may suffer.",
+        "chinese": "我分身乏术，质量可能受影响。"
+      }
+    ]
   },
   {
     "word": "I'm stretched thin",
     "explains": "我分身乏术",
-    "freq": 9744
+    "freq": 9744,
+    "examples": [
+      {
+        "english": "I'm stretched thin with two releases at once.",
+        "chinese": "同时两个发布，我分身乏术。"
+      },
+      {
+        "english": "I'm stretched thin and need backup.",
+        "chinese": "我分身乏术，需要支援。"
+      }
+    ]
   },
   {
     "word": "I don't have bandwidth for this",
     "explains": "我腾不出精力做这个",
-    "freq": 39548
+    "freq": 39548,
+    "examples": [
+      {
+        "english": "I don't have bandwidth for this until next week.",
+        "chinese": "下周前我腾不出精力做这个。"
+      },
+      {
+        "english": "I don't have bandwidth for this right now, sorry.",
+        "chinese": "我现在腾不出精力，抱歉。"
+      }
+    ]
   },
   {
     "word": "I have no bandwidth right now",
     "explains": "我现在没空",
-    "freq": 39548
+    "freq": 39548,
+    "examples": [
+      {
+        "english": "I have no bandwidth right now—can we defer?",
+        "chinese": "我现在没空——能推迟吗？"
+      },
+      {
+        "english": "I have no bandwidth right now with the outage.",
+        "chinese": "故障处理中我现在没空。"
+      }
+    ]
   },
   {
     "word": "I've got zero bandwidth",
     "explains": "我现在一点空都没有",
-    "freq": 39548
+    "freq": 39548,
+    "examples": [
+      {
+        "english": "I've got zero bandwidth this sprint.",
+        "chinese": "这个迭代我一点空都没有。"
+      },
+      {
+        "english": "I've got zero bandwidth until the release is out.",
+        "chinese": "发布前我一点空都没有。"
+      }
+    ]
   },
   {
     "word": "I've got zero context on this",
     "explains": "这事我完全没底",
-    "freq": 8058
+    "freq": 8058,
+    "examples": [
+      {
+        "english": "I've got zero context on this service—who owns it?",
+        "chinese": "这个服务我完全没底——谁负责？"
+      },
+      {
+        "english": "I've got zero context on this ticket.",
+        "chinese": "这个工单我完全没底。"
+      }
+    ]
   },
   {
     "word": "I'm in over my head",
     "explains": "这事我驾驭不了",
-    "freq": 290
+    "freq": 290,
+    "examples": [
+      {
+        "english": "I'm in over my head with this distributed system.",
+        "chinese": "这个分布式系统我驾驭不了。"
+      },
+      {
+        "english": "I'm in over my head—can I get a mentor?",
+        "chinese": "这事我驾驭不了——能给我个导师吗？"
+      }
+    ]
   },
   {
     "word": "I'm above my pay grade",
     "explains": "这事超出我能力范围",
-    "freq": 2426
+    "freq": 2426,
+    "examples": [
+      {
+        "english": "That decision is above my pay grade.",
+        "chinese": "那个决定超出我能力范围。"
+      },
+      {
+        "english": "Architecture choices are above my pay grade.",
+        "chinese": "架构选择超出我能力范围。"
+      }
+    ]
   },
   {
     "word": "It's out of my hands",
     "explains": "这事不在我这边",
-    "freq": 411
+    "freq": 411,
+    "examples": [
+      {
+        "english": "The release date is out of my hands now.",
+        "chinese": "发布日期现在不在我这边。"
+      },
+      {
+        "english": "It's out of my hands—the legal team decides.",
+        "chinese": "这事不在我这边——法务决定。"
+      }
+    ]
   },
   {
     "word": "It's out of my scope",
     "explains": "这事不在我的范围",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "That's out of my scope—ask the platform team.",
+        "chinese": "那不在我的范围——问平台团队。"
+      },
+      {
+        "english": "It's out of my scope for this sprint.",
+        "chinese": "这个迭代不在我的范围。"
+      }
+    ]
   },
   {
     "word": "That's out of scope",
     "explains": "这超出范围了",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "That's out of scope for this release.",
+        "chinese": "这超出本次发布范围了。"
+      },
+      {
+        "english": "That's out of scope—let's track it separately.",
+        "chinese": "这超出范围了——单独跟踪吧。"
+      }
+    ]
   },
   {
     "word": "That's a scope creep",
     "explains": "这算范围蔓延",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "Adding a new feature now is scope creep.",
+        "chinese": "现在加新功能算是范围蔓延。"
+      },
+      {
+        "english": "That's a scope creep; let's note it for later.",
+        "chinese": "这算范围蔓延；先记下来以后做。"
+      }
+    ]
   },
   {
     "word": "That's scope creep",
     "explains": "这算范围蔓延",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "That's scope creep—let's keep the original plan.",
+        "chinese": "这算范围蔓延——保持原计划。"
+      },
+      {
+        "english": "That's scope creep and will delay the release.",
+        "chinese": "这算范围蔓延，会拖延发布。"
+      }
+    ]
   },
   {
     "word": "That's a can of worms",
     "explains": "这事很麻烦",
-    "freq": 6836
+    "freq": 6836,
+    "examples": [
+      {
+        "english": "Refactoring the auth layer is a can of worms.",
+        "chinese": "重构认证层这事很麻烦。"
+      },
+      {
+        "english": "That's a can of worms; let's document the risks.",
+        "chinese": "这事很麻烦；把风险记下来吧。"
+      }
+    ]
   },
   {
     "word": "That's a rabbit hole",
     "explains": "这是个坑，钻下去出不来",
-    "freq": 3082
+    "freq": 3082,
+    "examples": [
+      {
+        "english": "Optimizing the compiler is a rabbit hole.",
+        "chinese": "优化编译器是个无底洞。"
+      },
+      {
+        "english": "That's a rabbit hole—let's stay focused.",
+        "chinese": "这是个坑——保持专注。"
+      }
+    ]
   },
   {
     "word": "We're going down a rabbit hole",
     "explains": "我们要钻牛角尖了",
-    "freq": 3082
+    "freq": 3082,
+    "examples": [
+      {
+        "english": "We're going down a rabbit hole with this edge case.",
+        "chinese": "我们在这个边界情况上钻牛角尖了。"
+      },
+      {
+        "english": "We're going down a rabbit hole—let's step back.",
+        "chinese": "我们钻牛角尖了——退一步看。"
+      }
+    ]
   },
   {
     "word": "Let's not go down that rabbit hole",
     "explains": "别在这个坑里耗着",
-    "freq": 3082
+    "freq": 3082,
+    "examples": [
+      {
+        "english": "Let's not go down that rabbit hole right now.",
+        "chinese": "现在别在这个坑里耗着。"
+      },
+      {
+        "english": "Let's not go down that rabbit hole; it's out of scope.",
+        "chinese": "别钻那个牛角尖；超出范围了。"
+      }
+    ]
   },
   {
     "word": "Let's not go down this rabbit hole",
     "explains": "别在这上面钻牛角尖",
-    "freq": 3082
+    "freq": 3082,
+    "examples": [
+      {
+        "english": "Let's not go down this rabbit hole during the demo.",
+        "chinese": "演示时别在这上面钻牛角尖。"
+      },
+      {
+        "english": "Let's not go down this rabbit hole—file a ticket.",
+        "chinese": "别钻牛角尖了——开个工单。"
+      }
+    ]
   },
   {
     "word": "Let's park this for now",
     "explains": "这事先放一放",
-    "freq": 933
+    "freq": 933,
+    "examples": [
+      {
+        "english": "Let's park this for now and revisit after the release.",
+        "chinese": "这事先放一放，发布后再看。"
+      },
+      {
+        "english": "Let's park this for now—we're out of time.",
+        "chinese": "这事先放一放——没时间了。"
+      }
+    ]
   },
   {
     "word": "Let's table this",
     "explains": "这事先搁置",
-    "freq": 816
+    "freq": 816,
+    "examples": [
+      {
+        "english": "Let's table this until the next meeting.",
+        "chinese": "这事先搁置到下次会议。"
+      },
+      {
+        "english": "Let's table this; we don't have enough data.",
+        "chinese": "这事先搁置；数据不够。"
+      }
+    ]
   },
   {
     "word": "Let's put this on hold",
     "explains": "这事先挂起",
-    "freq": 295
+    "freq": 295,
+    "examples": [
+      {
+        "english": "Let's put this on hold until the migration is done.",
+        "chinese": "这事挂起到迁移完成。"
+      },
+      {
+        "english": "Let's put this on hold and focus on the bug.",
+        "chinese": "这事挂起，先专注这个 bug。"
+      }
+    ]
   },
   {
     "word": "Let's defer this",
     "explains": "这事往后推",
-    "freq": 25386
+    "freq": 25386,
+    "examples": [
+      {
+        "english": "Let's defer this to the next quarter.",
+        "chinese": "这事往后推到下季度。"
+      },
+      {
+        "english": "Let's defer this until the API is stable.",
+        "chinese": "这事推到 API 稳定后。"
+      }
+    ]
   },
   {
     "word": "Let's punt on this",
     "explains": "这事先别管",
-    "freq": 28956
+    "freq": 28956,
+    "examples": [
+      {
+        "english": "Let's punt on this and see if it still matters next week.",
+        "chinese": "这事先别管，看下周还重不重要。"
+      },
+      {
+        "english": "Let's punt on this decision for now.",
+        "chinese": "这个决定先别管。"
+      }
+    ]
   },
   {
     "word": "Let's punt this to next sprint",
     "explains": "这事推到下个迭代",
-    "freq": 28956
+    "freq": 28956,
+    "examples": [
+      {
+        "english": "Let's punt this to next sprint and ship now.",
+        "chinese": "这事推到下个迭代，现在先上线。"
+      },
+      {
+        "english": "Let's punt this to next sprint given the risk.",
+        "chinese": "考虑到风险，推到下个迭代。"
+      }
+    ]
   },
   {
     "word": "Let's move this to the backlog",
     "explains": "这事挪到待办池",
-    "freq": 37831
+    "freq": 37831,
+    "examples": [
+      {
+        "english": "Let's move this to the backlog and prioritize later.",
+        "chinese": "这事挪到待办池以后再排优先级。"
+      },
+      {
+        "english": "Let's move this to the backlog for now.",
+        "chinese": "这事先挪到待办池。"
+      }
+    ]
   },
   {
     "word": "Let's kick this back",
     "explains": "这事退回去",
-    "freq": 1237
+    "freq": 1237,
+    "examples": [
+      {
+        "english": "Let's kick this back to the author for more tests.",
+        "chinese": "这事退回去让作者补测试。"
+      },
+      {
+        "english": "Let's kick this back—the requirements changed.",
+        "chinese": "这事退回去——需求变了。"
+      }
+    ]
   },
   {
     "word": "Let's punt it back",
     "explains": "这事踢回去",
-    "freq": 28956
+    "freq": 28956,
+    "examples": [
+      {
+        "english": "Let's punt it back to the product team.",
+        "chinese": "这事踢回产品团队。"
+      },
+      {
+        "english": "Let's punt it back and ask for clearer requirements.",
+        "chinese": "踢回去，要更清晰的需求。"
+      }
+    ]
   },
   {
     "word": "Let's not boil the ocean",
     "explains": "别想一口吃成胖子",
-    "freq": 7194
+    "freq": 7194,
+    "examples": [
+      {
+        "english": "Let's not boil the ocean—start with one market.",
+        "chinese": "别想一口吃成胖子——先做一个市场。"
+      },
+      {
+        "english": "Let's not boil the ocean on the first release.",
+        "chinese": "第一个版本别想着全做。"
+      }
+    ]
   },
   {
     "word": "Let's not reinvent the wheel",
     "explains": "别重复造轮子",
-    "freq": 25087
+    "freq": 25087,
+    "examples": [
+      {
+        "english": "Let's not reinvent the wheel—use the existing library.",
+        "chinese": "别重复造轮子——用现成的库。"
+      },
+      {
+        "english": "Let's not reinvent the wheel for a simple form.",
+        "chinese": "简单表单别重复造轮子。"
+      }
+    ]
   },
   {
     "word": "Don't reinvent the wheel",
     "explains": "别重复造轮子",
-    "freq": 25087
+    "freq": 25087,
+    "examples": [
+      {
+        "english": "Don't reinvent the wheel; we already have a utility.",
+        "chinese": "别重复造轮子；我们已有工具函数。"
+      },
+      {
+        "english": "Don't reinvent the wheel just to rename it.",
+        "chinese": "别为了改个名重复造轮子。"
+      }
+    ]
   },
   {
     "word": "Let's not solve this the hard way",
     "explains": "别走弯路",
-    "freq": 2308
+    "freq": 2308,
+    "examples": [
+      {
+        "english": "Let's not solve this the hard way—call the API.",
+        "chinese": "别走弯路——直接调 API。"
+      },
+      {
+        "english": "Let's not solve this the hard way if a config works.",
+        "chinese": "配置能解决就别走弯路。"
+      }
+    ]
   },
   {
     "word": "Let's take the easy route",
     "explains": "走简单那条路",
-    "freq": 2475
+    "freq": 2475,
+    "examples": [
+      {
+        "english": "Let's take the easy route and reuse the component.",
+        "chinese": "走简单那条路，复用组件。"
+      },
+      {
+        "english": "Let's take the easy route for the prototype.",
+        "chinese": "原型就走简单路线。"
+      }
+    ]
   },
   {
     "word": "Let's take the easy way out",
     "explains": "咱走捷径",
-    "freq": 408
+    "freq": 408,
+    "examples": [
+      {
+        "english": "Let's take the easy way out and skip the refactor.",
+        "chinese": "咱走捷径，先不重构。"
+      },
+      {
+        "english": "Let's take the easy way out for now and document it.",
+        "chinese": "先走捷径，记下来。"
+      }
+    ]
   },
   {
     "word": "Let's ship the dumb version",
     "explains": "先上个糙版",
-    "freq": 2937
+    "freq": 2937,
+    "examples": [
+      {
+        "english": "Let's ship the dumb version and learn from users.",
+        "chinese": "先上个糙版，从用户那学习。"
+      },
+      {
+        "english": "Let's ship the dumb version—we can polish later.",
+        "chinese": "先上个糙版——以后润色。"
+      }
+    ]
   },
   {
     "word": "Let's ship the ugly version",
     "explains": "先上个丑版",
-    "freq": 2937
+    "freq": 2937,
+    "examples": [
+      {
+        "english": "Let's ship the ugly version to test the demand.",
+        "chinese": "先上个丑版测试需求。"
+      },
+      {
+        "english": "Let's ship the ugly version behind a flag.",
+        "chinese": "丑版放在开关后先上。"
+      }
+    ]
   },
   {
     "word": "Let's ship it as-is",
     "explains": "就这样发",
-    "freq": 757
+    "freq": 757,
+    "examples": [
+      {
+        "english": "Tests pass—let's ship it as-is.",
+        "chinese": "测试过了——就这样发。"
+      },
+      {
+        "english": "Let's ship it as-is and iterate next week.",
+        "chinese": "就这样发，下周再迭代。"
+      }
+    ]
   },
   {
     "word": "Let's ship it as is",
     "explains": "就这样发",
-    "freq": 757
+    "freq": 757,
+    "examples": [
+      {
+        "english": "Let's ship it as is; the risk is low.",
+        "chinese": "就这样发；风险低。"
+      },
+      {
+        "english": "Let's ship it as is and monitor closely.",
+        "chinese": "就这样发，密切监控。"
+      }
+    ]
   },
   {
     "word": "Let's ship and iterate",
     "explains": "先发再迭代",
-    "freq": 757
+    "freq": 757,
+    "examples": [
+      {
+        "english": "Let's ship and iterate based on feedback.",
+        "chinese": "先发再根据反馈迭代。"
+      },
+      {
+        "english": "Let's ship and iterate rather than wait.",
+        "chinese": "先发再迭代，别等。"
+      }
+    ]
   },
   {
     "word": "Let's ship it and iterate",
     "explains": "先发再迭代",
-    "freq": 757
+    "freq": 757,
+    "examples": [
+      {
+        "english": "Let's ship it and iterate on the UI later.",
+        "chinese": "先发，UI 以后再迭代。"
+      },
+      {
+        "english": "Let's ship it and iterate with real users.",
+        "chinese": "先发，用真实用户迭代。"
+      }
+    ]
   },
   {
     "word": "Let's iterate on this",
     "explains": "这个我们迭代着改",
-    "freq": 21
+    "freq": 21,
+    "examples": [
+      {
+        "english": "Let's iterate on this design next sprint.",
+        "chinese": "这个设计下个迭代迭代改。"
+      },
+      {
+        "english": "Let's iterate on this after the first release.",
+        "chinese": "第一次发布后再迭代这个。"
+      }
+    ]
   },
   {
     "word": "Let's iterate later",
     "explains": "这个以后迭代",
-    "freq": 363
+    "freq": 363,
+    "examples": [
+      {
+        "english": "Let's iterate later once we have metrics.",
+        "chinese": "有指标后再迭代。"
+      },
+      {
+        "english": "Let's iterate later; the deadline is close.",
+        "chinese": "以后再迭代；截止日近了。"
+      }
+    ]
   },
   {
     "word": "Let's revisit this later",
     "explains": "这个以后再看",
-    "freq": 20820
+    "freq": 20820,
+    "examples": [
+      {
+        "english": "Let's revisit this later when we have more data.",
+        "chinese": "有更多数据后再看。"
+      },
+      {
+        "english": "Let's revisit this later in the quarter.",
+        "chinese": "这季度晚些再看。"
+      }
+    ]
   },
   {
     "word": "Let's circle back on this",
     "explains": "这事回头再议",
-    "freq": 2600
+    "freq": 2600,
+    "examples": [
+      {
+        "english": "Let's circle back on this after the standup.",
+        "chinese": "站会后回头再议。"
+      },
+      {
+        "english": "Let's circle back on this next week.",
+        "chinese": "下周回头再议。"
+      }
+    ]
   },
   {
     "word": "Let's circle back",
     "explains": "回头再聊",
-    "freq": 2600
+    "freq": 2600,
+    "examples": [
+      {
+        "english": "Let's circle back once the deploy is stable.",
+        "chinese": "部署稳定后回头再聊。"
+      },
+      {
+        "english": "Let's circle back after lunch.",
+        "chinese": "午饭后回头再聊。"
+      }
+    ]
   },
   {
     "word": "Let's circle back tomorrow",
     "explains": "明天再聊",
-    "freq": 2600
+    "freq": 2600,
+    "examples": [
+      {
+        "english": "Let's circle back tomorrow with fresh eyes.",
+        "chinese": "明天换个状态再聊。"
+      },
+      {
+        "english": "Let's circle back tomorrow after the review.",
+        "chinese": "评审后明天再聊。"
+      }
+    ]
   },
   {
     "word": "Let's revisit this",
     "explains": "这个我们再聊一次",
-    "freq": 20820
+    "freq": 20820,
+    "examples": [
+      {
+        "english": "Let's revisit this when the API changes.",
+        "chinese": "API 变更时我们再聊这个。"
+      },
+      {
+        "english": "Let's revisit this decision next quarter.",
+        "chinese": "下季度再议这个决定。"
+      }
+    ]
   },
   {
     "word": "Let's discuss this offline",
     "explains": "这个线下聊",
-    "freq": 18595
+    "freq": 18595,
+    "examples": [
+      {
+        "english": "Let's discuss this offline to keep the meeting short.",
+        "chinese": "这个线下聊，让会议短点。"
+      },
+      {
+        "english": "Let's discuss this offline with the security team.",
+        "chinese": "这个和安全团队线下聊。"
+      }
+    ]
   },
   {
     "word": "Let's take this offline",
     "explains": "这个线下聊",
-    "freq": 18595
+    "freq": 18595,
+    "examples": [
+      {
+        "english": "Let's take this offline and bring a proposal.",
+        "chinese": "这个线下聊，带个方案回来。"
+      },
+      {
+        "english": "Let's take this offline; it's a rabbit hole.",
+        "chinese": "这个线下聊；是个无底洞。"
+      }
+    ]
   },
   {
     "word": "Let's take this out of the meeting",
     "explains": "这个别在会上聊",
-    "freq": 633
+    "freq": 633,
+    "examples": [
+      {
+        "english": "Let's take this out of the meeting and handle it async.",
+        "chinese": "这个别在会上聊，异步处理。"
+      },
+      {
+        "english": "Let's take this out of the meeting—we're off track.",
+        "chinese": "这个别在会上聊——跑题了。"
+      }
+    ]
   },
   {
     "word": "Let's do this separately",
     "explains": "这个单独聊",
-    "freq": 9963
+    "freq": 9963,
+    "examples": [
+      {
+        "english": "Let's do this separately from the main refactor.",
+        "chinese": "这个和主重构分开做。"
+      },
+      {
+        "english": "Let's do this separately and keep the PR small.",
+        "chinese": "这个单独做，保持 PR 小。"
+      }
+    ]
   },
   {
     "word": "Let's handle this separately",
     "explains": "这个单独处理",
-    "freq": 9963
+    "freq": 9963,
+    "examples": [
+      {
+        "english": "Let's handle this separately in its own ticket.",
+        "chinese": "这个单独开个工单处理。"
+      },
+      {
+        "english": "Let's handle this separately to avoid blocking.",
+        "chinese": "这个单独处理避免阻塞。"
+      }
+    ]
   },
   {
     "word": "Let's break this down",
     "explains": "这个我们拆一下",
-    "freq": 486
+    "freq": 486,
+    "examples": [
+      {
+        "english": "Let's break this down into smaller tasks.",
+        "chinese": "这个我们拆成小任务。"
+      },
+      {
+        "english": "Let's break this down before estimating.",
+        "chinese": "估算前先拆一下。"
+      }
+    ]
   },
   {
     "word": "Let's break this into pieces",
     "explains": "这个拆成几块",
-    "freq": 1615
+    "freq": 1615,
+    "examples": [
+      {
+        "english": "Let's break this into pieces we can ship weekly.",
+        "chinese": "拆成能每周发的小块。"
+      },
+      {
+        "english": "Let's break this into pieces and parallelize.",
+        "chinese": "拆成几块并行做。"
+      }
+    ]
   },
   {
     "word": "Let's split this up",
     "explains": "这个拆一下",
-    "freq": 1745
+    "freq": 1745,
+    "examples": [
+      {
+        "english": "Let's split this up between the two of us.",
+        "chinese": "这个我们俩分一下。"
+      },
+      {
+        "english": "Let's split this up by module.",
+        "chinese": "按模块拆一下。"
+      }
+    ]
   },
   {
     "word": "Let's scope this down",
     "explains": "这个收窄范围",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "Let's scope this down to the core flow.",
+        "chinese": "把范围收窄到核心流程。"
+      },
+      {
+        "english": "Let's scope this down to fit the sprint.",
+        "chinese": "收窄范围以适应迭代。"
+      }
+    ]
   },
   {
     "word": "Let's narrow the scope",
     "explains": "把范围缩小",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "Let's narrow the scope to one user type.",
+        "chinese": "把范围缩小到一类用户。"
+      },
+      {
+        "english": "Let's narrow the scope and cut the export feature.",
+        "chinese": "缩小范围，砍掉导出功能。"
+      }
+    ]
   },
   {
     "word": "Let's cut the scope",
     "explains": "砍范围",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "Let's cut the scope to hit the date.",
+        "chinese": "砍范围以赶上日期。"
+      },
+      {
+        "english": "Let's cut the scope and defer the dashboard.",
+        "chinese": "砍范围，仪表盘往后推。"
+      }
+    ]
   },
   {
     "word": "Let's trim this down",
     "explains": "这个精简一下",
-    "freq": 9790
+    "freq": 9790,
+    "examples": [
+      {
+        "english": "Let's trim this down to the essentials.",
+        "chinese": "这个精简到核心。"
+      },
+      {
+        "english": "Let's trim this down before the review.",
+        "chinese": "评审前精简一下。"
+      }
+    ]
   },
   {
     "word": "Let's simplify this",
     "explains": "这个简化一下",
-    "freq": 24006
+    "freq": 24006,
+    "examples": [
+      {
+        "english": "Let's simplify this API before it ships.",
+        "chinese": "上线前把这个 API 简化。"
+      },
+      {
+        "english": "Let's simplify this logic—it's too clever.",
+        "chinese": "简化这段逻辑——太炫技了。"
+      }
+    ]
   },
   {
     "word": "Let's dumb it down",
     "explains": "这个搞简单点",
-    "freq": 1659
+    "freq": 1659,
+    "examples": [
+      {
+        "english": "Let's dumb it down for the MVP.",
+        "chinese": "MVP 阶段搞简单点。"
+      },
+      {
+        "english": "Let's dumb it down and add features later.",
+        "chinese": "搞简单点，以后加功能。"
+      }
+    ]
   },
   {
     "word": "Let's keep it simple",
     "explains": "保持简单",
-    "freq": 847
+    "freq": 847,
+    "examples": [
+      {
+        "english": "Let's keep it simple and use a single file.",
+        "chinese": "保持简单，用一个文件。"
+      },
+      {
+        "english": "Let's keep it simple for the first version.",
+        "chinese": "第一版保持简单。"
+      }
+    ]
   },
   {
     "word": "Let's go simple",
     "explains": "走简单方案",
-    "freq": 847
+    "freq": 847,
+    "examples": [
+      {
+        "english": "Let's go simple and skip the queue.",
+        "chinese": "走简单方案，先不用队列。"
+      },
+      {
+        "english": "Let's go simple to reduce risk.",
+        "chinese": "走简单方案降低风险。"
+      }
+    ]
   },
   {
     "word": "Let's not over-engineer this",
     "explains": "别过度设计",
-    "freq": 3638
+    "freq": 3638,
+    "examples": [
+      {
+        "english": "Let's not over-engineer this—a loop is enough.",
+        "chinese": "别过度设计——一个循环够用。"
+      },
+      {
+        "english": "Let's not over-engineer this with a plugin system.",
+        "chinese": "别用插件系统过度设计。"
+      }
+    ]
   },
   {
     "word": "Let's not over-engineer it",
     "explains": "别过度设计",
-    "freq": 3638
+    "freq": 3638,
+    "examples": [
+      {
+        "english": "Let's not over-engineer it; users need a button.",
+        "chinese": "别过度设计；用户只需要个按钮。"
+      },
+      {
+        "english": "Let's not over-engineer it for a one-off task.",
+        "chinese": "一次性任务别过度设计。"
+      }
+    ]
   },
   {
     "word": "Don't over-engineer this",
     "explains": "别把这个搞复杂",
-    "freq": 3638
+    "freq": 3638,
+    "examples": [
+      {
+        "english": "Don't over-engineer this; the deadline is Friday.",
+        "chinese": "别把这个搞复杂；周五截止。"
+      },
+      {
+        "english": "Don't over-engineer this with unnecessary abstraction.",
+        "chinese": "别用不必要的抽象搞复杂。"
+      }
+    ]
   },
   {
     "word": "Don't over-engineer it",
     "explains": "别过度设计",
-    "freq": 3638
+    "freq": 3638,
+    "examples": [
+      {
+        "english": "Don't over-engineer it—just read the file.",
+        "chinese": "别过度设计——读文件就行。"
+      },
+      {
+        "english": "Don't over-engineer it before we know the requirements.",
+        "chinese": "需求没定前别过度设计。"
+      }
+    ]
   },
   {
     "word": "Let's not boil the ocean on this",
     "explains": "这事别想着一次做全",
-    "freq": 7194
+    "freq": 7194,
+    "examples": [
+      {
+        "english": "Let's not boil the ocean on this; start with one use case.",
+        "chinese": "这事别想着一次做全；先做一个用例。"
+      },
+      {
+        "english": "Let's not boil the ocean on this feature.",
+        "chinese": "这个功能别想着一次做全。"
+      }
+    ]
   },
   {
     "word": "Let's not scope this too big",
     "explains": "别把这个搞太大",
-    "freq": 9019
+    "freq": 9019,
+    "examples": [
+      {
+        "english": "Let's not scope this too big for the first sprint.",
+        "chinese": "第一个迭代别把这个搞太大。"
+      },
+      {
+        "english": "Let's not scope this too big or we'll miss the date.",
+        "chinese": "别搞太大否则赶不上日期。"
+      }
+    ]
   },
   {
     "word": "Let's ship the MVP",
     "explains": "先出个 MVP",
-    "freq": 30081
+    "freq": 30081,
+    "examples": [
+      {
+        "english": "Let's ship the MVP and measure demand.",
+        "chinese": "先出个 MVP 测需求。"
+      },
+      {
+        "english": "Let's ship the MVP with just login.",
+        "chinese": "先出个只有登录的 MVP。"
+      }
+    ]
   },
   {
     "word": "Let's ship an MVP",
     "explains": "先出个 MVP",
-    "freq": 30081
+    "freq": 30081,
+    "examples": [
+      {
+        "english": "Let's ship an MVP to get feedback early.",
+        "chinese": "先出个 MVP 早点拿反馈。"
+      },
+      {
+        "english": "Let's ship an MVP before the conference.",
+        "chinese": "大会前先出个 MVP。"
+      }
+    ]
   },
   {
     "word": "Let's ship a first version",
     "explains": "先出个第一版",
-    "freq": 2937
+    "freq": 2937,
+    "examples": [
+      {
+        "english": "Let's ship a first version and iterate.",
+        "chinese": "先出个第一版再迭代。"
+      },
+      {
+        "english": "Let's ship a first version to the internal team.",
+        "chinese": "先给内部团队出个第一版。"
+      }
+    ]
   },
   {
     "word": "Let's get something working",
     "explains": "先弄个能跑的",
-    "freq": 377
+    "freq": 377,
+    "examples": [
+      {
+        "english": "Let's get something working before optimizing.",
+        "chinese": "先弄个能跑的再优化。"
+      },
+      {
+        "english": "Let's get something working end to end.",
+        "chinese": "先弄个端到端能跑的。"
+      }
+    ]
   },
   {
     "word": "Let's get something running",
     "explains": "先弄个能跑的",
-    "freq": 565
+    "freq": 565,
+    "examples": [
+      {
+        "english": "Let's get something running locally first.",
+        "chinese": "先在本地弄个能跑的。"
+      },
+      {
+        "english": "Let's get something running and then refactor.",
+        "chinese": "先弄个能跑的再重构。"
+      }
+    ]
   },
   {
     "word": "Let's get it working first",
     "explains": "先让它跑起来",
-    "freq": 377
+    "freq": 377,
+    "examples": [
+      {
+        "english": "Let's get it working first, then worry about style.",
+        "chinese": "先让它跑起来，再管风格。"
+      },
+      {
+        "english": "Let's get it working first and clean up later.",
+        "chinese": "先让它跑起来，以后清理。"
+      }
+    ]
   },
   {
     "word": "Let's make it work first",
     "explains": "先让它能用",
-    "freq": 151
+    "freq": 151,
+    "examples": [
+      {
+        "english": "Let's make it work first, then make it right.",
+        "chinese": "先让它能用，再做好。"
+      },
+      {
+        "english": "Let's make it work first for the demo.",
+        "chinese": "演示先让它能用。"
+      }
+    ]
   },
   {
     "word": "Let's make it work, then make it right",
     "explains": "先能用，再做好",
-    "freq": 151
+    "freq": 151,
+    "examples": [
+      {
+        "english": "Let's make it work, then make it right—ship a draft.",
+        "chinese": "先能用，再做好——先发草稿。"
+      },
+      {
+        "english": "Let's make it work, then make it right with tests.",
+        "chinese": "先能用，再补测试做好。"
+      }
+    ]
   },
   {
     "word": "Let's make it work, then make it fast",
     "explains": "先能用，再做快",
-    "freq": 624
+    "freq": 624,
+    "examples": [
+      {
+        "english": "Let's make it work, then make it fast.",
+        "chinese": "先能用，再做快。"
+      },
+      {
+        "english": "Let's make it work, then make it fast with caching.",
+        "chinese": "先能用，再用缓存做快。"
+      }
+    ]
   },
   {
     "word": "Let's make it right",
     "explains": "把它做对",
-    "freq": 114
+    "freq": 114,
+    "examples": [
+      {
+        "english": "Let's make it right before we ship.",
+        "chinese": "上线前把它做对。"
+      },
+      {
+        "english": "Let's make it right and add the missing validation.",
+        "chinese": "把它做对，补上缺失的校验。"
+      }
+    ]
   },
   {
     "word": "Let's make it fast",
     "explains": "把它做快",
-    "freq": 624
+    "freq": 624,
+    "examples": [
+      {
+        "english": "Let's make it fast after we confirm the bottleneck.",
+        "chinese": "确认瓶颈后再做快。"
+      },
+      {
+        "english": "Let's make it fast with an index.",
+        "chinese": "加索引把它做快。"
+      }
+    ]
   },
   {
     "word": "Let's make it fast, then make it right",
     "explains": "先做快，再做对",
-    "freq": 624
+    "freq": 624,
+    "examples": [
+      {
+        "english": "Let's make it fast, then make it right for the prototype.",
+        "chinese": "原型先做快，再做对。"
+      },
+      {
+        "english": "Let's make it fast, then make it right before launch.",
+        "chinese": "上线前先做快再做对。"
+      }
+    ]
   },
   {
     "word": "Let's not prematurely optimize",
     "explains": "别过早优化",
-    "freq": 22384
+    "freq": 22384,
+    "examples": [
+      {
+        "english": "Let's not prematurely optimize without data.",
+        "chinese": "没有数据别过早优化。"
+      },
+      {
+        "english": "Let's not prematurely optimize the parser.",
+        "chinese": "别过早优化解析器。"
+      }
+    ]
   },
   {
     "word": "Don't prematurely optimize",
     "explains": "别过早优化",
-    "freq": 22384
+    "freq": 22384,
+    "examples": [
+      {
+        "english": "Don't prematurely optimize; profile first.",
+        "chinese": "别过早优化；先做性能分析。"
+      },
+      {
+        "english": "Don't prematurely optimize a function nobody calls.",
+        "chinese": "没人调用的函数别过早优化。"
+      }
+    ]
   },
   {
     "word": "Let's not optimize for this yet",
     "explains": "这个先别优化",
-    "freq": 306
+    "freq": 306,
+    "examples": [
+      {
+        "english": "Let's not optimize for this yet; usage is low.",
+        "chinese": "这个先别优化；使用率低。"
+      },
+      {
+        "english": "Let's not optimize for this yet until it's slow.",
+        "chinese": "不慢就先别优化。"
+      }
+    ]
   },
   {
     "word": "Let's profile it first",
     "explains": "先做性能分析",
-    "freq": 3559
+    "freq": 3559,
+    "examples": [
+      {
+        "english": "Let's profile it first to find the hot path.",
+        "chinese": "先做性能分析找热点。"
+      },
+      {
+        "english": "Let's profile it first before changing the code.",
+        "chinese": "改代码前先做性能分析。"
+      }
+    ]
   },
   {
     "word": "Let's measure first",
     "explains": "先量化",
-    "freq": 4060
+    "freq": 4060,
+    "examples": [
+      {
+        "english": "Let's measure first and then decide.",
+        "chinese": "先量化再决定。"
+      },
+      {
+        "english": "Let's measure first; intuition is often wrong.",
+        "chinese": "先量化；直觉常错。"
+      }
+    ]
   },
   {
     "word": "Let's measure, don't guess",
     "explains": "先量化，别瞎猜",
-    "freq": 4060
+    "freq": 4060,
+    "examples": [
+      {
+        "english": "Let's measure, don't guess—add metrics.",
+        "chinese": "先量化别瞎猜——加指标。"
+      },
+      {
+        "english": "Let's measure, don't guess about the latency.",
+        "chinese": "延迟先量化别瞎猜。"
+      }
+    ]
   },
   {
     "word": "Let's take a look at the numbers",
     "explains": "看看数据",
-    "freq": 1570
+    "freq": 1570,
+    "examples": [
+      {
+        "english": "Let's take a look at the numbers before the meeting.",
+        "chinese": "开会前看看数据。"
+      },
+      {
+        "english": "Let's take a look at the numbers from last week.",
+        "chinese": "看看上周的数据。"
+      }
+    ]
   },
   {
     "word": "Let's take a look at the metrics",
     "explains": "看看指标",
-    "freq": 90
+    "freq": 90,
+    "examples": [
+      {
+        "english": "Let's take a look at the metrics after the deploy.",
+        "chinese": "部署后看看指标。"
+      },
+      {
+        "english": "Let's take a look at the metrics for latency.",
+        "chinese": "看看延迟指标。"
+      }
+    ]
   },
   {
     "word": "Let's take a look at the logs",
     "explains": "看看日志",
-    "freq": 8954
+    "freq": 8954,
+    "examples": [
+      {
+        "english": "Let's take a look at the logs from the failed job.",
+        "chinese": "看看失败任务的日志。"
+      },
+      {
+        "english": "Let's take a look at the logs before guessing.",
+        "chinese": "别猜，先看日志。"
+      }
+    ]
   },
   {
     "word": "Let's take a look at the stack trace",
     "explains": "看看堆栈",
-    "freq": 6964
+    "freq": 6964,
+    "examples": [
+      {
+        "english": "Let's take a look at the stack trace for the null pointer.",
+        "chinese": "看看空指针的堆栈。"
+      },
+      {
+        "english": "Let's take a look at the stack trace first.",
+        "chinese": "先看看堆栈。"
+      }
+    ]
   },
   {
     "word": "Let's read the traceback",
     "explains": "看看报错回溯",
-    "freq": 462
+    "freq": 462,
+    "examples": [
+      {
+        "english": "Let's read the traceback from the bottom up.",
+        "chinese": "从下往上读报错回溯。"
+      },
+      {
+        "english": "Let's read the traceback before changing anything.",
+        "chinese": "改任何东西前先读回溯。"
+      }
+    ]
   },
   {
     "word": "Let's read the error",
     "explains": "看看报错",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "Let's read the error carefully—it says the port is taken.",
+        "chinese": "仔细看报错——说端口被占用。"
+      },
+      {
+        "english": "Let's read the error message before searching online.",
+        "chinese": "上网搜之前先读报错。"
+      }
+    ]
   },
   {
     "word": "Let's see what it actually says",
     "explains": "看看它到底怎么说",
-    "freq": 356
+    "freq": 356,
+    "examples": [
+      {
+        "english": "Let's see what it actually says, not what we assume.",
+        "chinese": "看看它到底怎么说，别想当然。"
+      },
+      {
+        "english": "Let's see what it actually says in the response body.",
+        "chinese": "看看响应体里到底写了什么。"
+      }
+    ]
   },
   {
     "word": "Let's see what's going on",
     "explains": "看看到底怎么回事",
-    "freq": 79
+    "freq": 79,
+    "examples": [
+      {
+        "english": "Let's see what's going on in the staging logs.",
+        "chinese": "看看预发日志里怎么回事。"
+      },
+      {
+        "english": "Let's see what's going on with the queue.",
+        "chinese": "看看队列怎么回事。"
+      }
+    ]
   },
   {
     "word": "Let's see what's happening",
     "explains": "看看发生了啥",
-    "freq": 731
+    "freq": 731,
+    "examples": [
+      {
+        "english": "Let's see what's happening with the workers.",
+        "chinese": "看看 worker 发生了什么。"
+      },
+      {
+        "english": "Let's see what's happening under load.",
+        "chinese": "看看负载下发生了什么。"
+      }
+    ]
   },
   {
     "word": "Let's see what's going wrong",
     "explains": "看看哪里出问题",
-    "freq": 227
+    "freq": 227,
+    "examples": [
+      {
+        "english": "Let's see what's going wrong in the retry logic.",
+        "chinese": "看看重试逻辑哪里出问题。"
+      },
+      {
+        "english": "Let's see what's going wrong with the cache.",
+        "chinese": "看看缓存哪里出问题。"
+      }
+    ]
   },
   {
     "word": "Let's figure this out",
     "explains": "把这个弄清楚",
-    "freq": 714
+    "freq": 714,
+    "examples": [
+      {
+        "english": "Let's figure this out together.",
+        "chinese": "我们一起把这个弄清楚。"
+      },
+      {
+        "english": "Let's figure this out before the release.",
+        "chinese": "发布前把这个弄清楚。"
+      }
+    ]
   },
   {
     "word": "Let's figure out what's going on",
     "explains": "搞清怎么回事",
-    "freq": 714
+    "freq": 714,
+    "examples": [
+      {
+        "english": "Let's figure out what's going on with the deploy.",
+        "chinese": "搞清部署怎么回事。"
+      },
+      {
+        "english": "Let's figure out what's going on in this trace.",
+        "chinese": "搞清这个调用链怎么回事。"
+      }
+    ]
   },
   {
     "word": "Let's find the root cause",
     "explains": "查一下根因",
-    "freq": 4429
+    "freq": 4429,
+    "examples": [
+      {
+        "english": "Let's find the root cause, not just the symptom.",
+        "chinese": "查根因，不要只治标。"
+      },
+      {
+        "english": "Let's find the root cause before rolling back.",
+        "chinese": "回滚前先查根因。"
+      }
+    ]
   },
   {
     "word": "Let's track this down",
     "explains": "把这个追出来",
-    "freq": 1268
+    "freq": 1268,
+    "examples": [
+      {
+        "english": "Let's track this down with bisect.",
+        "chinese": "用二分把这个追出来。"
+      },
+      {
+        "english": "Let's track this down to the exact commit.",
+        "chinese": "追到具体那个提交。"
+      }
+    ]
   },
   {
     "word": "Let's chase this down",
     "explains": "把这个追出来",
-    "freq": 2079
+    "freq": 2079,
+    "examples": [
+      {
+        "english": "Let's chase this down in the staging environment.",
+        "chinese": "在预发环境把这个追出来。"
+      },
+      {
+        "english": "Let's chase this down before it hits production.",
+        "chinese": "上生产前把这个追出来。"
+      }
+    ]
   },
   {
     "word": "Let's dig in",
     "explains": "深入看一下",
-    "freq": 1828
+    "freq": 1828,
+    "examples": [
+      {
+        "english": "Let's dig in and read the code path.",
+        "chinese": "深入看一下代码路径。"
+      },
+      {
+        "english": "Let's dig in after lunch.",
+        "chinese": "午饭后深入看一下。"
+      }
+    ]
   },
   {
     "word": "Let's dig into this",
     "explains": "深入看下这个",
-    "freq": 1828
+    "freq": 1828,
+    "examples": [
+      {
+        "english": "Let's dig into this slow query.",
+        "chinese": "深入看下这个慢查询。"
+      },
+      {
+        "english": "Let's dig into this memory graph.",
+        "chinese": "深入看下这个内存图。"
+      }
+    ]
   },
   {
     "word": "Let's drill down",
     "explains": "往下钻",
-    "freq": 3672
+    "freq": 3672,
+    "examples": [
+      {
+        "english": "Let's drill down into the error logs.",
+        "chinese": "往下钻看错误日志。"
+      },
+      {
+        "english": "Let's drill down by region.",
+        "chinese": "按地区往下钻。"
+      }
+    ]
   },
   {
     "word": "Let's drill into this",
     "explains": "深入看下这个",
-    "freq": 3672
+    "freq": 3672,
+    "examples": [
+      {
+        "english": "Let's drill into this specific request.",
+        "chinese": "深入看下这个具体请求。"
+      },
+      {
+        "english": "Let's drill into this cache miss.",
+        "chinese": "深入看下这个缓存未命中。"
+      }
+    ]
   },
   {
     "word": "Let's dig deeper",
     "explains": "再深一层",
-    "freq": 3697
+    "freq": 3697,
+    "examples": [
+      {
+        "english": "Let's dig deeper into why it fails at scale.",
+        "chinese": "再深一层看为什么规模上去就失败。"
+      },
+      {
+        "english": "Let's dig deeper before blaming the database.",
+        "chinese": "别急着怪数据库，再深一层。"
+      }
+    ]
   },
   {
     "word": "Let's go deeper",
     "explains": "再深一层",
-    "freq": 3697
+    "freq": 3697,
+    "examples": [
+      {
+        "english": "Let's go deeper on the async flow.",
+        "chinese": "再深一层看异步流程。"
+      },
+      {
+        "english": "Let's go deeper on the race condition.",
+        "chinese": "再深一层看竞态。"
+      }
+    ]
   },
   {
     "word": "Let's go down to the source",
     "explains": "追到源码",
-    "freq": 2150
+    "freq": 2150,
+    "examples": [
+      {
+        "english": "Let's go down to the source of the event.",
+        "chinese": "追到事件源头。"
+      },
+      {
+        "english": "Let's go down to the source code of the library.",
+        "chinese": "追到库的源码。"
+      }
+    ]
   },
   {
     "word": "Let's trace it back",
     "explains": "回溯一下",
-    "freq": 2477
+    "freq": 2477,
+    "examples": [
+      {
+        "english": "Let's trace it back through the call stack.",
+        "chinese": "通过调用栈回溯一下。"
+      },
+      {
+        "english": "Let's trace it back to the request.",
+        "chinese": "回溯到那个请求。"
+      }
+    ]
   },
   {
     "word": "Let's trace it to the source",
     "explains": "回溯到源头",
-    "freq": 2477
+    "freq": 2477,
+    "examples": [
+      {
+        "english": "Let's trace it to the source of the duplicate events.",
+        "chinese": "回溯到重复事件的源头。"
+      },
+      {
+        "english": "Let's trace it to the source before fixing.",
+        "chinese": "修之前回溯到源头。"
+      }
+    ]
   },
   {
     "word": "Let's trace it to the root",
     "explains": "回溯到根",
-    "freq": 4429
+    "freq": 4429,
+    "examples": [
+      {
+        "english": "Let's trace it to the root of the memory leak.",
+        "chinese": "回溯到内存泄漏的根。"
+      },
+      {
+        "english": "Let's trace it to the root cause quickly.",
+        "chinese": "尽快回溯到根因。"
+      }
+    ]
   },
   {
     "word": "Let's trace it back to the commit",
     "explains": "回溯到那个提交",
-    "freq": 2659
+    "freq": 2659,
+    "examples": [
+      {
+        "english": "Let's trace it back to the commit that added the flag.",
+        "chinese": "回溯到加开关的那个提交。"
+      },
+      {
+        "english": "Let's trace it back to the commit with git log.",
+        "chinese": "用 git log 回溯到那个提交。"
+      }
+    ]
   },
   {
     "word": "Let's bisect for it",
     "explains": "二分查找一下",
-    "freq": 19
+    "freq": 19,
+    "examples": [
+      {
+        "english": "Let's bisect for it—the range is small.",
+        "chinese": "二分查找一下——范围小。"
+      },
+      {
+        "english": "Let's bisect for it between the two releases.",
+        "chinese": "在两个版本之间二分查。"
+      }
+    ]
   },
   {
     "word": "Let's bisect this",
     "explains": "二分查一下",
-    "freq": 17
+    "freq": 17,
+    "examples": [
+      {
+        "english": "Let's bisect this to find the first bad commit.",
+        "chinese": "二分查第一个坏提交。"
+      },
+      {
+        "english": "Let's bisect this regression.",
+        "chinese": "二分查这个回归。"
+      }
+    ]
   },
   {
     "word": "Let's git bisect",
     "explains": "用 git 二分查一下",
-    "freq": 13094
+    "freq": 13094,
+    "examples": [
+      {
+        "english": "Let's git bisect between v1.2 and v1.3.",
+        "chinese": "在 v1.2 和 v1.3 之间用 git 二分查。"
+      },
+      {
+        "english": "Let's git bisect to save time.",
+        "chinese": "用 git 二分查省时间。"
+      }
+    ]
   },
   {
     "word": "Let's bisect to find the bad commit",
     "explains": "二分查出那个坏提交",
-    "freq": 2659
+    "freq": 2659,
+    "examples": [
+      {
+        "english": "Let's bisect to find the bad commit in the range.",
+        "chinese": "二分查出范围内那个坏提交。"
+      },
+      {
+        "english": "Let's bisect to find the bad commit quickly.",
+        "chinese": "尽快二分查出坏提交。"
+      }
+    ]
   },
   {
     "word": "Let's bisect to find the first bad commit",
     "explains": "二分查出第一个坏提交",
-    "freq": 2659
+    "freq": 2659,
+    "examples": [
+      {
+        "english": "Let's bisect to find the first bad commit.",
+        "chinese": "二分查出第一个坏提交。"
+      },
+      {
+        "english": "Let's bisect to find the first bad commit in main.",
+        "chinese": "在主干上二分查出第一个坏提交。"
+      }
+    ]
   },
   {
     "word": "Let's bisect the regression",
     "explains": "二分查回归",
-    "freq": 21076
+    "freq": 21076,
+    "examples": [
+      {
+        "english": "Let's bisect the regression since last week.",
+        "chinese": "二分查上周以来的回归。"
+      },
+      {
+        "english": "Let's bisect the regression in the nightly build.",
+        "chinese": "在每夜构建里二分查回归。"
+      }
+    ]
   },
   {
     "word": "Let's bisect the history",
     "explains": "二分历史",
-    "freq": 802
+    "freq": 802,
+    "examples": [
+      {
+        "english": "Let's bisect the history to narrow it down.",
+        "chinese": "二分历史缩小范围。"
+      },
+      {
+        "english": "Let's bisect the history of this file.",
+        "chinese": "二分这个文件的历史。"
+      }
+    ]
   }
 ]

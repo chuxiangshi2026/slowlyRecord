@@ -2,1321 +2,5017 @@
   {
     "word": "How's it going?",
     "explains": "【寒暄】最近怎么样？｜句型：How's it going? 比 How are you? 更随意",
-    "freq": 79
+    "freq": 79,
+    "examples": [
+      {
+        "english": "Hey Tom, how's it going at the new job?",
+        "chinese": "嘿汤姆，新工作怎么样？"
+      },
+      {
+        "english": "How's it going? Long time no talk.",
+        "chinese": "最近怎么样？好久没聊了。"
+      },
+      {
+        "english": "She asked how it was going with his studies.",
+        "chinese": "她问他学习怎么样。"
+      }
+    ]
   },
   {
     "word": "Long time no see!",
     "explains": "【寒暄】好久不见！｜口语固定说法，不用于正式场合",
-    "freq": 182
+    "freq": 182,
+    "examples": [
+      {
+        "english": "Long time no see! You look great.",
+        "chinese": "好久不见！你气色真好。"
+      },
+      {
+        "english": "Long time no see—how have you been?",
+        "chinese": "好久不见——最近好吗？"
+      },
+      {
+        "english": "He smiled and said, long time no see.",
+        "chinese": "他笑着说好久不见。"
+      }
+    ]
   },
   {
     "word": "What have you been up to?",
     "explains": "【寒暄】你最近在忙什么？｜句型：have been up to 最近在做",
-    "freq": 94
+    "freq": 94,
+    "examples": [
+      {
+        "english": "What have you been up to since graduation?",
+        "chinese": "毕业后你都在忙什么？"
+      },
+      {
+        "english": "So what have you been up to lately?",
+        "chinese": "你最近都在忙些什么？"
+      },
+      {
+        "english": "She asked what I had been up to.",
+        "chinese": "她问我最近在忙什么。"
+      }
+    ]
   },
   {
     "word": "Not much, just busy with work.",
     "explains": "【寒暄】没什么，就是忙工作。｜回答 What have you been up to?",
-    "freq": 748
+    "freq": 748,
+    "examples": [
+      {
+        "english": "What are you doing these days? — Not much, just busy with work.",
+        "chinese": "你最近做什么？——没什么，就是忙工作。"
+      },
+      {
+        "english": "Not much, just busy with work and family.",
+        "chinese": "没什么，就是忙工作和家庭。"
+      },
+      {
+        "english": "He replied not much, just busy with work.",
+        "chinese": "他回答说没什么，就是忙工作。"
+      }
+    ]
   },
   {
     "word": "Say hi to your family for me.",
     "explains": "【寒暄】替我向家人问好。｜句型：say hi to sb for me",
-    "freq": 271
+    "freq": 271,
+    "examples": [
+      {
+        "english": "Say hi to your family for me when you get home.",
+        "chinese": "回家替我向家人问好。"
+      },
+      {
+        "english": "Please say hi to your parents for me.",
+        "chinese": "请代我向你父母问好。"
+      },
+      {
+        "english": "She asked me to say hi to her family for her.",
+        "chinese": "她让我替她向家人问好。"
+      }
+    ]
   },
   {
     "word": "Have a good one!",
     "explains": "【告别】祝你今天顺利！｜口语告别，等于 Have a good day",
-    "freq": 71
+    "freq": 71,
+    "examples": [
+      {
+        "english": "See you later—have a good one!",
+        "chinese": "回头见——祝你今天顺利！"
+      },
+      {
+        "english": "Thanks for the coffee; have a good one!",
+        "chinese": "谢谢咖啡；祝顺利！"
+      },
+      {
+        "english": "He waved and said, have a good one!",
+        "chinese": "他挥手说祝你顺利！"
+      }
+    ]
   },
   {
     "word": "Take care!",
     "explains": "【告别】保重！｜最常用的轻松告别",
-    "freq": 248
+    "freq": 248,
+    "examples": [
+      {
+        "english": "Take care—see you next week.",
+        "chinese": "保重——下周见。"
+      },
+      {
+        "english": "Bye, take care of yourself!",
+        "chinese": "拜拜，照顾好自己！"
+      },
+      {
+        "english": "She hugged me and said take care.",
+        "chinese": "她拥抱我说保重。"
+      }
+    ]
   },
   {
     "word": "Catch you later.",
     "explains": "【告别】回头聊。｜口语告别，熟人之间用",
-    "freq": 636
+    "freq": 636,
+    "examples": [
+      {
+        "english": "I have to run—catch you later.",
+        "chinese": "我得走了——回头聊。"
+      },
+      {
+        "english": "Catch you later at the gym.",
+        "chinese": "健身房回头见。"
+      },
+      {
+        "english": "He said catch you later and left.",
+        "chinese": "他说回头聊就走了。"
+      }
+    ]
   },
   {
     "word": "I'd better get going.",
     "explains": "【结束对话】我得走了。｜句型：had better + 动词原形",
-    "freq": 174
+    "freq": 174,
+    "examples": [
+      {
+        "english": "It's late; I'd better get going.",
+        "chinese": "很晚了；我得走了。"
+      },
+      {
+        "english": "I'd better get going before the traffic gets bad.",
+        "chinese": "趁堵车前我得走了。"
+      },
+      {
+        "english": "She said she'd better get going.",
+        "chinese": "她说她得走了。"
+      }
+    ]
   },
   {
     "word": "It was nice talking to you.",
     "explains": "【结束对话】跟你聊得很开心。｜句型：It was nice doing sth",
-    "freq": 244
+    "freq": 244,
+    "examples": [
+      {
+        "english": "It was nice talking to you—let's do it again.",
+        "chinese": "跟你聊得很开心——下次再聊。"
+      },
+      {
+        "english": "It was nice talking to you at the party.",
+        "chinese": "聚会上跟你聊得很开心。"
+      },
+      {
+        "english": "He said it was nice talking to me and left.",
+        "chinese": "他说跟我聊得很开心然后就走了。"
+      }
+    ]
   },
   {
     "word": "Could you give me a hand with this?",
     "explains": "【请求】能帮我弄一下这个吗？｜句型：give sb a hand with sth",
-    "freq": 367
+    "freq": 367,
+    "examples": [
+      {
+        "english": "Could you give me a hand with these boxes?",
+        "chinese": "能帮我搬这些箱子吗？"
+      },
+      {
+        "english": "Could you give me a hand with the table?",
+        "chinese": "能帮我弄一下桌子吗？"
+      },
+      {
+        "english": "She asked me to give her a hand with the luggage.",
+        "chinese": "她让我帮她弄行李。"
+      }
+    ]
   },
   {
     "word": "Would you mind opening the window?",
     "explains": "【委婉请求】你介意开一下窗吗？｜句型：Would you mind + doing?",
-    "freq": 1691
+    "freq": 1691,
+    "examples": [
+      {
+        "english": "Would you mind opening the window? It's hot.",
+        "chinese": "介意开下窗吗？很热。"
+      },
+      {
+        "english": "Would you mind opening the window a little?",
+        "chinese": "介意把窗开小一点吗？"
+      },
+      {
+        "english": "He asked if I would mind opening the window.",
+        "chinese": "他问我是否介意开窗。"
+      }
+    ]
   },
   {
     "word": "Do you think you could help me move this?",
     "explains": "【委婉请求】你能帮我搬一下这个吗？｜句型：Do you think you could + 动词原形?",
-    "freq": 278
+    "freq": 278,
+    "examples": [
+      {
+        "english": "Do you think you could help me move this sofa?",
+        "chinese": "你能帮我搬这个沙发吗？"
+      },
+      {
+        "english": "Do you think you could help me move these chairs?",
+        "chinese": "你能帮我搬这些椅子吗？"
+      },
+      {
+        "english": "She asked if I could help her move the desk.",
+        "chinese": "她问我能否帮她搬桌子。"
+      }
+    ]
   },
   {
     "word": "I was wondering if you could help me.",
     "explains": "【极委婉请求】我在想你能不能帮我一下。｜句型：I was wondering if...",
-    "freq": 1369
+    "freq": 1369,
+    "examples": [
+      {
+        "english": "I was wondering if you could help me with the form.",
+        "chinese": "我在想你能不能帮我填表。"
+      },
+      {
+        "english": "I was wondering if you could help me find the station.",
+        "chinese": "我在想你能不能帮我找到车站。"
+      },
+      {
+        "english": "He said he was wondering if I could help him.",
+        "chinese": "他说想知道我能否帮他。"
+      }
+    ]
   },
   {
     "word": "Can I ask you a favor?",
     "explains": "【请求】能请你帮个忙吗？｜搭配：ask sb a favor",
-    "freq": 1186
+    "freq": 1186,
+    "examples": [
+      {
+        "english": "Can I ask you a favor? I need a ride.",
+        "chinese": "能请你帮个忙吗？我需要搭车。"
+      },
+      {
+        "english": "Can I ask you a favor—can you cover my shift?",
+        "chinese": "能请你帮个忙吗——能替我班吗？"
+      },
+      {
+        "english": "She asked if she could ask me a favor.",
+        "chinese": "她问能否请我帮个忙。"
+      }
+    ]
   },
   {
     "word": "Could I borrow your charger for a minute?",
     "explains": "【借物】能借你的充电器用一下吗？｜句型：borrow sth for a minute",
-    "freq": 15131
+    "freq": 15131,
+    "examples": [
+      {
+        "english": "Could I borrow your charger for a minute? My phone is dead.",
+        "chinese": "能借你的充电器用一下吗？我手机没电了。"
+      },
+      {
+        "english": "Could I borrow your charger for a minute, please?",
+        "chinese": "能借你充电器用一下吗？"
+      },
+      {
+        "english": "He asked if he could borrow my charger for a minute.",
+        "chinese": "他问能否借我充电器用一下。"
+      }
+    ]
   },
   {
     "word": "Would it be OK if I sat here?",
     "explains": "【许可】我坐这儿可以吗？｜句型：Would it be OK if + 过去式?",
-    "freq": 2128
+    "freq": 2128,
+    "examples": [
+      {
+        "english": "Would it be OK if I sat here next to you?",
+        "chinese": "我坐你旁边可以吗？"
+      },
+      {
+        "english": "Would it be OK if I sat here until my friend comes?",
+        "chinese": "我坐这等我朋友可以吗？"
+      },
+      {
+        "english": "She asked if it would be OK to sit there.",
+        "chinese": "她问坐那里是否可以。"
+      }
+    ]
   },
   {
     "word": "Is it all right if I open the window?",
     "explains": "【许可】我开窗可以吗？｜句型：Is it all right if...?",
-    "freq": 982
+    "freq": 982,
+    "examples": [
+      {
+        "english": "Is it all right if I open the window a bit?",
+        "chinese": "我开点窗可以吗？"
+      },
+      {
+        "english": "Is it all right if I open the window now?",
+        "chinese": "我现在开窗可以吗？"
+      },
+      {
+        "english": "He asked if it was all right to open the window.",
+        "chinese": "他问开窗是否可以。"
+      }
+    ]
   },
   {
     "word": "I'd appreciate it if you could send it by Friday.",
     "explains": "【正式请求】如果能在周五前发给我，我会很感激。｜句型：I'd appreciate it if + 过去式",
-    "freq": 1725
+    "freq": 1725,
+    "examples": [
+      {
+        "english": "I'd appreciate it if you could send it by Friday.",
+        "chinese": "如果能在周五前发给我，我会很感激。"
+      },
+      {
+        "english": "I'd appreciate it if you could send the report by Friday.",
+        "chinese": "如果能在周五前发报告，我会很感激。"
+      },
+      {
+        "english": "She said she'd appreciate it if I could send it by Friday.",
+        "chinese": "她说如果我能周五前发，她会很感激。"
+      }
+    ]
   },
   {
     "word": "Please let me know if you need anything.",
     "explains": "【提供帮助】需要什么请告诉我。｜句型：let sb know",
-    "freq": 143
+    "freq": 143,
+    "examples": [
+      {
+        "english": "Please let me know if you need anything during your stay.",
+        "chinese": "住宿期间需要什么请告诉我。"
+      },
+      {
+        "english": "Please let me know if you need any help.",
+        "chinese": "需要帮忙请告诉我。"
+      },
+      {
+        "english": "The host said to let them know if we needed anything.",
+        "chinese": "主人说需要什么就告诉他们。"
+      }
+    ]
   },
   {
     "word": "Let me know if there's anything I can do.",
     "explains": "【提供帮助】有我能帮上忙的就说。｜句型：if there's anything I can do",
-    "freq": 143
+    "freq": 143,
+    "examples": [
+      {
+        "english": "Let me know if there's anything I can do to help.",
+        "chinese": "有我能帮忙的就说。"
+      },
+      {
+        "english": "Let me know if there's anything I can do for you.",
+        "chinese": "有我能为你做的就说。"
+      },
+      {
+        "english": "She told me to let her know if there was anything she could do.",
+        "chinese": "她让我告诉她有什么她能做的。"
+      }
+    ]
   },
   {
     "word": "No rush, whenever you have time.",
     "explains": "【减轻压力】不着急，你有空再说。｜口语：no rush",
-    "freq": 1908
+    "freq": 1908,
+    "examples": [
+      {
+        "english": "No rush—take your time and reply when you can.",
+        "chinese": "不着急——慢慢来有空再回。"
+      },
+      {
+        "english": "No rush, whenever you have time is fine.",
+        "chinese": "不着急，你有空就行。"
+      },
+      {
+        "english": "He said no rush, whenever I had time.",
+        "chinese": "他说不着急，我有空就行。"
+      }
+    ]
   },
   {
     "word": "Thanks a lot for your help.",
     "explains": "【感谢】非常感谢你的帮助。｜句型：thanks for + 名词/doing",
-    "freq": 209
+    "freq": 209,
+    "examples": [
+      {
+        "english": "Thanks a lot for your help with the move.",
+        "chinese": "非常感谢你帮忙搬家。"
+      },
+      {
+        "english": "Thanks a lot for your help yesterday.",
+        "chinese": "非常感谢你昨天的帮助。"
+      },
+      {
+        "english": "She said thanks a lot for my help.",
+        "chinese": "她说非常感谢我的帮助。"
+      }
+    ]
   },
   {
     "word": "I really appreciate it.",
     "explains": "【感谢】我真的很感激。｜搭配：appreciate it",
-    "freq": 1040
+    "freq": 1040,
+    "examples": [
+      {
+        "english": "You saved me—I really appreciate it.",
+        "chinese": "你救了我——我真的很感激。"
+      },
+      {
+        "english": "I really appreciate it that you came.",
+        "chinese": "你能来我真的很感激。"
+      },
+      {
+        "english": "He said he really appreciated it.",
+        "chinese": "他说他真的很感激。"
+      }
+    ]
   },
   {
     "word": "That's very kind of you.",
     "explains": "【感谢】你人真好。｜句型：That's kind of you.",
-    "freq": 211
+    "freq": 211,
+    "examples": [
+      {
+        "english": "You brought me dinner? That's very kind of you.",
+        "chinese": "你给我带晚饭？你人真好。"
+      },
+      {
+        "english": "That's very kind of you to say.",
+        "chinese": "你这么说真好。"
+      },
+      {
+        "english": "She said it was very kind of him to help.",
+        "chinese": "她说他帮忙真是太好了。"
+      }
+    ]
   },
   {
     "word": "I couldn't have done it without you.",
     "explains": "【感谢】没有你我做不到。｜句型：couldn't have done（对过去的虚拟）",
-    "freq": 273
+    "freq": 273,
+    "examples": [
+      {
+        "english": "I couldn't have done it without you—thank you.",
+        "chinese": "没有你我做不到——谢谢。"
+      },
+      {
+        "english": "I couldn't have finished the project without you.",
+        "chinese": "没有你我无法完成这个项目。"
+      },
+      {
+        "english": "She told him she couldn't have done it without him.",
+        "chinese": "她告诉他没他她做不到。"
+      }
+    ]
   },
   {
     "word": "Don't mention it.",
     "explains": "【回应感谢】别客气。｜固定回应",
-    "freq": 1263
+    "freq": 1263,
+    "examples": [
+      {
+        "english": "Thanks for the ride. — Don't mention it.",
+        "chinese": "谢谢载我。——别客气。"
+      },
+      {
+        "english": "Don't mention it; I was happy to help.",
+        "chinese": "别客气；我很乐意帮忙。"
+      },
+      {
+        "english": "He smiled and said don't mention it.",
+        "chinese": "他笑着说别客气。"
+      }
+    ]
   },
   {
     "word": "No problem at all.",
     "explains": "【回应感谢】完全没问题。｜固定回应",
-    "freq": 338
+    "freq": 338,
+    "examples": [
+      {
+        "english": "Sorry for the trouble. — No problem at all.",
+        "chinese": "抱歉麻烦你了。——完全没问题。"
+      },
+      {
+        "english": "No problem at all—I'll send it now.",
+        "chinese": "完全没问题——我现在就发。"
+      },
+      {
+        "english": "She said no problem at all and helped.",
+        "chinese": "她说完全没问题并帮了忙。"
+      }
+    ]
   },
   {
     "word": "Anytime.",
     "explains": "【回应感谢】随时（愿意帮忙）。｜固定回应",
-    "freq": 2947
+    "freq": 2947,
+    "examples": [
+      {
+        "english": "Thanks for listening. — Anytime.",
+        "chinese": "谢谢听我说。——随时。"
+      },
+      {
+        "english": "Anytime you need help, just call.",
+        "chinese": "随时需要帮忙就打电话。"
+      },
+      {
+        "english": "He replied anytime and smiled.",
+        "chinese": "他回答随时并笑了。"
+      }
+    ]
   },
   {
     "word": "It was the least I could do.",
     "explains": "【回应感谢】这是我应该做的。｜句型：the least I could do",
-    "freq": 444
+    "freq": 444,
+    "examples": [
+      {
+        "english": "You helped me so much. — It was the least I could do.",
+        "chinese": "你帮了我这么多。——这是我应该做的。"
+      },
+      {
+        "english": "It was the least I could do after all your help.",
+        "chinese": "你帮了我这么多，这是我该做的。"
+      },
+      {
+        "english": "She said it was the least she could do.",
+        "chinese": "她说这是她应该做的。"
+      }
+    ]
   },
   {
     "word": "I'm really sorry about that.",
     "explains": "【道歉】那件事我真的很抱歉。｜句型：be sorry about sth",
-    "freq": 127
+    "freq": 127,
+    "examples": [
+      {
+        "english": "I'm really sorry about that mistake.",
+        "chinese": "那件事我真的很抱歉。"
+      },
+      {
+        "english": "I'm really sorry about the delay.",
+        "chinese": "对延误我真的很抱歉。"
+      },
+      {
+        "english": "He said he was really sorry about it.",
+        "chinese": "他说他真的很抱歉。"
+      }
+    ]
   },
   {
     "word": "I apologize for the delay.",
     "explains": "【正式道歉】抱歉耽误了。｜句型：apologize for + 名词/doing",
-    "freq": 4046
+    "freq": 4046,
+    "examples": [
+      {
+        "english": "I apologize for the delay in replying.",
+        "chinese": "抱歉回复延误了。"
+      },
+      {
+        "english": "I apologize for the delay; the train was late.",
+        "chinese": "抱歉耽误了；火车晚点。"
+      },
+      {
+        "english": "She apologized for the delay in the delivery.",
+        "chinese": "她为配送延误道歉。"
+      }
+    ]
   },
   {
     "word": "It won't happen again.",
     "explains": "【道歉】不会再发生了。｜保证句式",
-    "freq": 395
+    "freq": 395,
+    "examples": [
+      {
+        "english": "I'm sorry—it won't happen again.",
+        "chinese": "对不起——不会再发生了。"
+      },
+      {
+        "english": "I promise it won't happen again.",
+        "chinese": "我保证不会再发生。"
+      },
+      {
+        "english": "He assured me it wouldn't happen again.",
+        "chinese": "他向我保证不会再发生。"
+      }
+    ]
   },
   {
     "word": "That was my fault.",
     "explains": "【担责】是我的错。｜口语担责",
-    "freq": 676
+    "freq": 676,
+    "examples": [
+      {
+        "english": "That was my fault—I sent the wrong file.",
+        "chinese": "是我的错——我发错了文件。"
+      },
+      {
+        "english": "That was my fault; I'll fix it.",
+        "chinese": "是我的错；我来修。"
+      },
+      {
+        "english": "She admitted that was her fault.",
+        "chinese": "她承认那是她的错。"
+      }
+    ]
   },
   {
     "word": "No worries.",
     "explains": "【回应道歉】没事。｜口语固定回应",
-    "freq": 3214
+    "freq": 3214,
+    "examples": [
+      {
+        "english": "Sorry I'm late. — No worries.",
+        "chinese": "抱歉迟到。——没事。"
+      },
+      {
+        "english": "No worries, we can start without him.",
+        "chinese": "没事，我们可以先开始。"
+      },
+      {
+        "english": "She said no worries and smiled.",
+        "chinese": "她笑着说没事。"
+      }
+    ]
   },
   {
     "word": "Don't worry about it.",
     "explains": "【回应道歉】别放在心上。｜句型：worry about sth",
-    "freq": 362
+    "freq": 362,
+    "examples": [
+      {
+        "english": "I broke a glass. — Don't worry about it.",
+        "chinese": "我打碎了杯子。——别放在心上。"
+      },
+      {
+        "english": "Don't worry about it; it happens.",
+        "chinese": "别放在心上；常有的事。"
+      },
+      {
+        "english": "He told me not to worry about it.",
+        "chinese": "他叫我别放在心上。"
+      }
+    ]
   },
   {
     "word": "It's totally fine.",
     "explains": "【回应道歉】完全没关系。｜口语回应",
-    "freq": 772
+    "freq": 772,
+    "examples": [
+      {
+        "english": "I spilled some water. — It's totally fine.",
+        "chinese": "我洒了点水。——完全没关系。"
+      },
+      {
+        "english": "It's totally fine to come a bit late.",
+        "chinese": "晚到一点完全没关系。"
+      },
+      {
+        "english": "She said it was totally fine and smiled.",
+        "chinese": "她笑着说完全没关系。"
+      }
+    ]
   },
   {
     "word": "I understand — these things happen.",
     "explains": "【回应道歉】我理解，这种事难免。｜安慰式回应",
-    "freq": 395
+    "freq": 395,
+    "examples": [
+      {
+        "english": "I'm sorry I forgot. — I understand—these things happen.",
+        "chinese": "抱歉我忘了。——我理解，这种事难免。"
+      },
+      {
+        "english": "I understand—these things happen, don't worry.",
+        "chinese": "我理解，这种事难免，别担心。"
+      },
+      {
+        "english": "She said she understood and these things happen.",
+        "chinese": "她说她理解，这种事难免。"
+      }
+    ]
   },
   {
     "word": "Do you feel like grabbing a coffee?",
     "explains": "【邀请】想去喝杯咖啡吗？｜句型：feel like + doing",
-    "freq": 8603
+    "freq": 8603,
+    "examples": [
+      {
+        "english": "Do you feel like grabbing a coffee after work?",
+        "chinese": "下班后想去喝杯咖啡吗？"
+      },
+      {
+        "english": "Do you feel like grabbing a coffee this afternoon?",
+        "chinese": "今天下午想去喝杯咖啡吗？"
+      },
+      {
+        "english": "He asked if I felt like grabbing a coffee.",
+        "chinese": "他问我是否想去喝咖啡。"
+      }
+    ]
   },
   {
     "word": "Are you free this Friday?",
     "explains": "【邀请】这周五你有空吗？｜搭配：be free",
-    "freq": 1725
+    "freq": 1725,
+    "examples": [
+      {
+        "english": "Are you free this Friday for dinner?",
+        "chinese": "这周五你有空吃晚饭吗？"
+      },
+      {
+        "english": "Are you free this Friday evening?",
+        "chinese": "这周五晚上你有空吗？"
+      },
+      {
+        "english": "She asked if I was free that Friday.",
+        "chinese": "她问我那个周五是否有空。"
+      }
+    ]
   },
   {
     "word": "We'd love to have you over for dinner.",
     "explains": "【邀请】我们很想请你来家里吃饭。｜句型：have sb over",
-    "freq": 560
+    "freq": 560,
+    "examples": [
+      {
+        "english": "We'd love to have you over for dinner on Saturday.",
+        "chinese": "我们很想请你周六来家里吃饭。"
+      },
+      {
+        "english": "We'd love to have you over for dinner sometime.",
+        "chinese": "我们很想找个时间请你来家吃饭。"
+      },
+      {
+        "english": "They said they'd love to have us over for dinner.",
+        "chinese": "他们说很想请我们去家里吃饭。"
+      }
+    ]
   },
   {
     "word": "I'd love to, thanks!",
     "explains": "【接受邀请】我很乐意，谢谢！｜句型：I'd love to.",
-    "freq": 209
+    "freq": 209,
+    "examples": [
+      {
+        "english": "Want to join us for lunch? — I'd love to, thanks!",
+        "chinese": "想跟我们一起吃午饭吗？——我很乐意，谢谢！"
+      },
+      {
+        "english": "I'd love to, thanks for inviting me.",
+        "chinese": "我很乐意，谢谢邀请。"
+      },
+      {
+        "english": "She said she'd love to and thanked me.",
+        "chinese": "她说她很乐意并谢了我。"
+      }
+    ]
   },
   {
     "word": "That sounds great.",
     "explains": "【接受邀请】听起来不错。｜口语接受",
-    "freq": 587
+    "freq": 587,
+    "examples": [
+      {
+        "english": "Dinner at seven? That sounds great.",
+        "chinese": "七点吃晚饭？听起来不错。"
+      },
+      {
+        "english": "That sounds great—count me in.",
+        "chinese": "听起来不错——算我一个。"
+      },
+      {
+        "english": "He said that sounded great and agreed.",
+        "chinese": "他说听起来不错并同意了。"
+      }
+    ]
   },
   {
     "word": "I'd love to, but I'm tied up that day.",
     "explains": "【委婉拒绝】我很想去，但那天有事。｜搭配：be tied up 忙得脱不开身",
-    "freq": 2276
+    "freq": 2276,
+    "examples": [
+      {
+        "english": "I'd love to, but I'm tied up that day.",
+        "chinese": "我很想去，但那天有事脱不开身。"
+      },
+      {
+        "english": "I'd love to, but I'm tied up with work that day.",
+        "chinese": "我很想去，但那天工作忙。"
+      },
+      {
+        "english": "She said she'd love to but was tied up that day.",
+        "chinese": "她说很想去但那天有事。"
+      }
+    ]
   },
   {
     "word": "Maybe another time.",
     "explains": "【拒绝】改天吧。｜委婉拒绝",
-    "freq": 234
+    "freq": 234,
+    "examples": [
+      {
+        "english": "Can't make it today—maybe another time.",
+        "chinese": "今天去不了——改天吧。"
+      },
+      {
+        "english": "Maybe another time; I'm busy this week.",
+        "chinese": "改天吧；我这周忙。"
+      },
+      {
+        "english": "He said maybe another time and waved.",
+        "chinese": "他说改天吧并挥挥手。"
+      }
+    ]
   },
   {
     "word": "I'll have to take a rain check.",
     "explains": "【委婉拒绝】我得改天了。｜习语：take a rain check",
-    "freq": 1358
+    "freq": 1358,
+    "examples": [
+      {
+        "english": "I'm sick, so I'll have to take a rain check.",
+        "chinese": "我病了，只好改天。"
+      },
+      {
+        "english": "I'll have to take a rain check on dinner tonight.",
+        "chinese": "今晚晚饭我得改天。"
+      },
+      {
+        "english": "She said she'd have to take a rain check.",
+        "chinese": "她说她得改天。"
+      }
+    ]
   },
   {
     "word": "Thanks for the invite, but I can't make it.",
     "explains": "【拒绝】谢谢邀请，但我来不了。｜搭配：make it 赶得上/能到场",
-    "freq": 1981
+    "freq": 1981,
+    "examples": [
+      {
+        "english": "Thanks for the invite, but I can't make it.",
+        "chinese": "谢谢邀请，但我来不了。"
+      },
+      {
+        "english": "Thanks for the invite, but I can't make it that day.",
+        "chinese": "谢谢邀请，但那天我来不了。"
+      },
+      {
+        "english": "He thanked her for the invite but said he couldn't make it.",
+        "chinese": "他谢她邀请但说来不了。"
+      }
+    ]
   },
   {
     "word": "Count me in.",
     "explains": "【接受】算我一个。｜口语固定说法",
-    "freq": 872
+    "freq": 872,
+    "examples": [
+      {
+        "english": "We're playing basketball—count me in.",
+        "chinese": "我们打篮球——算我一个。"
+      },
+      {
+        "english": "Count me in for the trip!",
+        "chinese": "旅行算我一个！"
+      },
+      {
+        "english": "She said count me in and smiled.",
+        "chinese": "她说算我一个并笑了。"
+      }
+    ]
   },
   {
     "word": "You should probably get some rest.",
     "explains": "【建议】你最好休息一下。｜句型：should + 动词原形",
-    "freq": 453
+    "freq": 453,
+    "examples": [
+      {
+        "english": "You look tired—you should probably get some rest.",
+        "chinese": "你看起来很累——最好休息一下。"
+      },
+      {
+        "english": "You should probably get some rest before the exam.",
+        "chinese": "考试前你最好休息一下。"
+      },
+      {
+        "english": "The doctor said I should probably get some rest.",
+        "chinese": "医生说我最好休息一下。"
+      }
+    ]
   },
   {
     "word": "Why don't you try again tomorrow?",
     "explains": "【建议】你何不明天再试一次？｜句型：Why don't you...?",
-    "freq": 316
+    "freq": 316,
+    "examples": [
+      {
+        "english": "Why don't you try again tomorrow after a good sleep?",
+        "chinese": "何不好好睡一觉明天再试？"
+      },
+      {
+        "english": "Why don't you try again tomorrow morning?",
+        "chinese": "何不明天早上再试一次？"
+      },
+      {
+        "english": "She suggested I try again the next day.",
+        "chinese": "她建议我第二天再试。"
+      }
+    ]
   },
   {
     "word": "How about taking a taxi?",
     "explains": "【建议】打车怎么样？｜句型：How about + doing?",
-    "freq": 2211
+    "freq": 2211,
+    "examples": [
+      {
+        "english": "The bus is late—how about taking a taxi?",
+        "chinese": "公交晚了——打车怎么样？"
+      },
+      {
+        "english": "How about taking a taxi to the airport?",
+        "chinese": "打车去机场怎么样？"
+      },
+      {
+        "english": "He suggested taking a taxi instead.",
+        "chinese": "他建议改打车。"
+      }
+    ]
   },
   {
     "word": "I'd suggest booking in advance.",
     "explains": "【建议】我建议提前预订。｜句型：suggest + doing",
-    "freq": 10447
+    "freq": 10447,
+    "examples": [
+      {
+        "english": "I'd suggest booking in advance for the weekend.",
+        "chinese": "我建议周末提前预订。"
+      },
+      {
+        "english": "I'd suggest booking in advance to get a good price.",
+        "chinese": "我建议提前预订拿好价格。"
+      },
+      {
+        "english": "She suggested booking in advance.",
+        "chinese": "她建议提前预订。"
+      }
+    ]
   },
   {
     "word": "It might be worth checking online.",
     "explains": "【委婉建议】也许值得上网查一下。｜句型：be worth doing",
-    "freq": 2728
+    "freq": 2728,
+    "examples": [
+      {
+        "english": "It might be worth checking online for discounts.",
+        "chinese": "也许值得上网查查折扣。"
+      },
+      {
+        "english": "It might be worth checking online before you buy.",
+        "chinese": "买之前也许值得上网看看。"
+      },
+      {
+        "english": "He said it might be worth checking online.",
+        "chinese": "他说也许值得上网查。"
+      }
+    ]
   },
   {
     "word": "You'd better not miss the last train.",
     "explains": "【劝告】你最好不要错过末班车。｜句型：had better not do",
-    "freq": 787
+    "freq": 787,
+    "examples": [
+      {
+        "english": "You'd better not miss the last train—it's late.",
+        "chinese": "你最好不要错过末班车——很晚了。"
+      },
+      {
+        "english": "You'd better not miss the last train home.",
+        "chinese": "你最好不要错过回家的末班车。"
+      },
+      {
+        "english": "She warned me not to miss the last train.",
+        "chinese": "她警告我别错过末班车。"
+      }
+    ]
   },
   {
     "word": "If I were you, I'd wait a bit.",
     "explains": "【虚拟建议】如果我是你，我会再等等。｜句型：If I were you, I'd...",
-    "freq": 303
+    "freq": 303,
+    "examples": [
+      {
+        "english": "If I were you, I'd wait a bit before buying.",
+        "chinese": "如果我是你，我会等一等再买。"
+      },
+      {
+        "english": "If I were you, I'd wait a bit and compare prices.",
+        "chinese": "如果我是你，我会等等比较价格。"
+      },
+      {
+        "english": "He said if he were me, he'd wait a bit.",
+        "chinese": "他说如果是我他会等一等。"
+      }
+    ]
   },
   {
     "word": "Make sure you keep the receipt.",
     "explains": "【提醒】记得保留收据。｜句型：make sure + 从句",
-    "freq": 5728
+    "freq": 5728,
+    "examples": [
+      {
+        "english": "Make sure you keep the receipt for the warranty.",
+        "chinese": "记得保留收据以备保修。"
+      },
+      {
+        "english": "Make sure you keep the receipt in case you return it.",
+        "chinese": "记得保留收据以防退货。"
+      },
+      {
+        "english": "She reminded me to keep the receipt.",
+        "chinese": "她提醒我保留收据。"
+      }
+    ]
   },
   {
     "word": "Don't forget to lock the door.",
     "explains": "【提醒】别忘了锁门。｜句型：forget to do 别忘了做",
-    "freq": 1270
+    "freq": 1270,
+    "examples": [
+      {
+        "english": "Don't forget to lock the door when you leave.",
+        "chinese": "离开时别忘了锁门。"
+      },
+      {
+        "english": "Don't forget to lock the door before bed.",
+        "chinese": "睡前别忘了锁门。"
+      },
+      {
+        "english": "He reminded me not to forget to lock the door.",
+        "chinese": "他提醒我别忘了锁门。"
+      }
+    ]
   },
   {
     "word": "It's up to you.",
     "explains": "【决定】由你决定。｜句型：be up to sb",
-    "freq": 52
+    "freq": 52,
+    "examples": [
+      {
+        "english": "Where shall we eat? — It's up to you.",
+        "chinese": "我们去哪吃？——由你决定。"
+      },
+      {
+        "english": "It's up to you whether we go or stay.",
+        "chinese": "去还是留由你决定。"
+      },
+      {
+        "english": "She said it was up to me to decide.",
+        "chinese": "她说由我决定。"
+      }
+    ]
   },
   {
     "word": "In my opinion, it's worth the money.",
     "explains": "【观点】在我看来，这钱花得值。｜句型：In my opinion, ...",
-    "freq": 1632
+    "freq": 1632,
+    "examples": [
+      {
+        "english": "In my opinion, it's worth the money.",
+        "chinese": "在我看来，这钱花得值。"
+      },
+      {
+        "english": "In my opinion, the ticket is worth the money.",
+        "chinese": "在我看来，这张票值这个价。"
+      },
+      {
+        "english": "He said in his opinion it was worth the money.",
+        "chinese": "他说在他看来这钱花得值。"
+      }
+    ]
   },
   {
     "word": "As far as I'm concerned, it's not a big deal.",
     "explains": "【观点】就我而言，这没什么大不了的。｜句型：as far as I'm concerned",
-    "freq": 1582
+    "freq": 1582,
+    "examples": [
+      {
+        "english": "As far as I'm concerned, it's not a big deal.",
+        "chinese": "就我而言，这没什么大不了的。"
+      },
+      {
+        "english": "As far as I'm concerned, the delay isn't a big deal.",
+        "chinese": "就我而言，延误不算大事。"
+      },
+      {
+        "english": "She said as far as she was concerned it wasn't a big deal.",
+        "chinese": "她说就她而言这没什么大不了。"
+      }
+    ]
   },
   {
     "word": "I see your point, but I don't quite agree.",
     "explains": "【委婉反对】我明白你的意思，但我不太同意。｜句型：see sb's point",
-    "freq": 903
+    "freq": 903,
+    "examples": [
+      {
+        "english": "I see your point, but I don't quite agree.",
+        "chinese": "我明白你的意思，但我不太同意。"
+      },
+      {
+        "english": "I see your point, but I don't quite agree with the plan.",
+        "chinese": "我明白你的意思，但我不太同意这个计划。"
+      },
+      {
+        "english": "He said he saw my point but didn't quite agree.",
+        "chinese": "他说他明白我的意思但不太同意。"
+      }
+    ]
   },
   {
     "word": "That's a fair point.",
     "explains": "【认可观点】说得有道理。｜搭配：a fair point",
-    "freq": 841
+    "freq": 841,
+    "examples": [
+      {
+        "english": "That's a fair point—I hadn't considered it.",
+        "chinese": "说得有道理——我没考虑到。"
+      },
+      {
+        "english": "That's a fair point about the cost.",
+        "chinese": "关于成本这点说得有道理。"
+      },
+      {
+        "english": "She said that was a fair point and nodded.",
+        "chinese": "她说有道理并点头。"
+      }
+    ]
   },
   {
     "word": "I couldn't agree more.",
     "explains": "【强烈同意】我完全同意。｜句型：couldn't agree more",
-    "freq": 903
+    "freq": 903,
+    "examples": [
+      {
+        "english": "We should start early. — I couldn't agree more.",
+        "chinese": "我们应该早点开始。——我完全同意。"
+      },
+      {
+        "english": "I couldn't agree more with your view.",
+        "chinese": "我完全同意你的看法。"
+      },
+      {
+        "english": "He said he couldn't agree more.",
+        "chinese": "他说他完全同意。"
+      }
+    ]
   },
   {
     "word": "I'm not sure about that.",
     "explains": "【委婉反对】我不太确定。｜礼貌表达异议",
-    "freq": 137
+    "freq": 137,
+    "examples": [
+      {
+        "english": "I'm not sure about that plan.",
+        "chinese": "我对那个计划不太确定。"
+      },
+      {
+        "english": "I'm not sure about that—it sounds risky.",
+        "chinese": "我不太确定——听起来有风险。"
+      },
+      {
+        "english": "She said she wasn't sure about that.",
+        "chinese": "她说她不太确定。"
+      }
+    ]
   },
   {
     "word": "It depends.",
     "explains": "【谨慎回答】看情况。｜句型：depend on...",
-    "freq": 2048
+    "freq": 2048,
+    "examples": [
+      {
+        "english": "Can you come? — It depends.",
+        "chinese": "你能来吗？——看情况。"
+      },
+      {
+        "english": "It depends on how much it costs.",
+        "chinese": "这取决于费用多少。"
+      },
+      {
+        "english": "He said it depended on the weather.",
+        "chinese": "他说这取决于天气。"
+      }
+    ]
   },
   {
     "word": "There's something in what you say.",
     "explains": "【部分同意】你说的有一定道理。｜句型：there's something in...",
-    "freq": 108
+    "freq": 108,
+    "examples": [
+      {
+        "english": "There's something in what you say—let me think.",
+        "chinese": "你说得有道理——让我想想。"
+      },
+      {
+        "english": "There's something in what you say about the timing.",
+        "chinese": "关于时机你说得有一定道理。"
+      },
+      {
+        "english": "He admitted there was something in what I said.",
+        "chinese": "他承认我说得有道理。"
+      }
+    ]
   },
   {
     "word": "Let's agree to disagree.",
     "explains": "【保留分歧】咱们求同存异吧。｜固定说法",
-    "freq": 5217
+    "freq": 5217,
+    "examples": [
+      {
+        "english": "We'll never convince each other—let's agree to disagree.",
+        "chinese": "我们谁也说服不了谁——求同存异吧。"
+      },
+      {
+        "english": "Let's agree to disagree and move on.",
+        "chinese": "求同存异继续吧。"
+      },
+      {
+        "english": "They agreed to disagree about politics.",
+        "chinese": "他们在政治上求同存异。"
+      }
+    ]
   },
   {
     "word": "To be honest, I have mixed feelings about it.",
     "explains": "【表达感受】说实话，我对此感觉复杂。｜搭配：mixed feelings",
-    "freq": 2769
+    "freq": 2769,
+    "examples": [
+      {
+        "english": "To be honest, I have mixed feelings about the move.",
+        "chinese": "说实话，我对搬家感觉复杂。"
+      },
+      {
+        "english": "To be honest, I have mixed feelings about this job.",
+        "chinese": "说实话，我对这份工作感觉复杂。"
+      },
+      {
+        "english": "She said to be honest she had mixed feelings about it.",
+        "chinese": "她说实话对此感觉复杂。"
+      }
+    ]
   },
   {
     "word": "I'm leaning towards the first option.",
     "explains": "【倾向】我倾向于第一个方案。｜句型：lean towards",
-    "freq": 9225
+    "freq": 9225,
+    "examples": [
+      {
+        "english": "I'm leaning towards the first option for the price.",
+        "chinese": "因价格我倾向于第一个方案。"
+      },
+      {
+        "english": "I'm leaning towards the first option, but let me think.",
+        "chinese": "我倾向于第一个方案，但让我想想。"
+      },
+      {
+        "english": "He said he was leaning towards the first option.",
+        "chinese": "他说他倾向于第一个方案。"
+      }
+    ]
   },
   {
     "word": "On the whole, I think it's a good idea.",
     "explains": "【总结观点】总的来说，我觉得这是个好主意。｜句型：on the whole",
-    "freq": 308
+    "freq": 308,
+    "examples": [
+      {
+        "english": "On the whole, I think it's a good idea.",
+        "chinese": "总的来说我觉得这是个好主意。"
+      },
+      {
+        "english": "On the whole, I think it's a good idea to wait.",
+        "chinese": "总的来说我觉得等等是好主意。"
+      },
+      {
+        "english": "She said on the whole it was a good idea.",
+        "chinese": "她说总的来说这是个好主意。"
+      }
+    ]
   },
   {
     "word": "That makes sense to me.",
     "explains": "【同意】我觉得这说得通。｜搭配：make sense",
-    "freq": 638
+    "freq": 638,
+    "examples": [
+      {
+        "english": "So we split the cost? That makes sense to me.",
+        "chinese": "所以我们分摊费用？我觉得说得通。"
+      },
+      {
+        "english": "That makes sense to me—let's do it that way.",
+        "chinese": "我觉得说得通——就那样办吧。"
+      },
+      {
+        "english": "He said it made sense to him.",
+        "chinese": "他说他觉得说得通。"
+      }
+    ]
   },
   {
     "word": "I beg to differ.",
     "explains": "【正式反对】恕我不同意。｜正式场合的反对",
-    "freq": 12573
+    "freq": 12573,
+    "examples": [
+      {
+        "english": "I beg to differ—the data shows otherwise.",
+        "chinese": "恕我不同意——数据表明并非如此。"
+      },
+      {
+        "english": "I beg to differ on that point.",
+        "chinese": "在那一点上恕我不同意。"
+      },
+      {
+        "english": "He said politely, I beg to differ.",
+        "chinese": "他礼貌地说恕我不同意。"
+      }
+    ]
   },
   {
     "word": "Could you tell me where the nearest bank is?",
     "explains": "【问路】能告诉我最近的银行在哪吗？｜句型：Could you tell me + 宾语从句?",
-    "freq": 5690
+    "freq": 5690,
+    "examples": [
+      {
+        "english": "Could you tell me where the nearest bank is?",
+        "chinese": "能告诉我最近的银行在哪吗？"
+      },
+      {
+        "english": "Could you tell me where the nearest bank is around here?",
+        "chinese": "能告诉我附近最近的银行在哪吗？"
+      },
+      {
+        "english": "She asked where the nearest bank was.",
+        "chinese": "她问最近的银行在哪。"
+      }
+    ]
   },
   {
     "word": "Do you happen to know if this bus goes downtown?",
     "explains": "【询问】你知道这趟公交去市中心吗？｜句型：happen to know",
-    "freq": 3362
+    "freq": 3362,
+    "examples": [
+      {
+        "english": "Do you happen to know if this bus goes downtown?",
+        "chinese": "你知道这趟公交去市中心吗？"
+      },
+      {
+        "english": "Do you happen to know if this bus goes downtown at night?",
+        "chinese": "你知道这趟公交晚上去市中心吗？"
+      },
+      {
+        "english": "He asked if I happened to know whether the bus went downtown.",
+        "chinese": "他问我是否知道公交去不去市中心。"
+      }
+    ]
   },
   {
     "word": "I'm not sure I follow you.",
     "explains": "【澄清】我不太明白你的意思。｜搭配：follow sb 听懂某人",
-    "freq": 637
+    "freq": 637,
+    "examples": [
+      {
+        "english": "I'm not sure I follow you—can you explain?",
+        "chinese": "我不太明白你的意思——能解释一下吗？"
+      },
+      {
+        "english": "I'm not sure I follow you; which part is the problem?",
+        "chinese": "我不太明白；是哪部分有问题？"
+      },
+      {
+        "english": "She said she wasn't sure she followed me.",
+        "chinese": "她说她不太明白我的意思。"
+      }
+    ]
   },
   {
     "word": "What exactly do you mean by that?",
     "explains": "【澄清】你具体是什么意思？｜句型：What do you mean by...?",
-    "freq": 384
+    "freq": 384,
+    "examples": [
+      {
+        "english": "What exactly do you mean by that comment?",
+        "chinese": "你那句评论具体什么意思？"
+      },
+      {
+        "english": "What exactly do you mean by 'soon'?",
+        "chinese": "你说的「很快」具体指多久？"
+      },
+      {
+        "english": "He asked what exactly I meant by that.",
+        "chinese": "他问我那具体是什么意思。"
+      }
+    ]
   },
   {
     "word": "Could you say that again, please?",
     "explains": "【没听清】请再说一遍好吗？｜礼貌请求",
-    "freq": 154
+    "freq": 154,
+    "examples": [
+      {
+        "english": "Could you say that again, please? It was noisy.",
+        "chinese": "请再说一遍好吗？太吵了。"
+      },
+      {
+        "english": "Could you say that again, please? I missed it.",
+        "chinese": "请再说一遍好吗？我没听到。"
+      },
+      {
+        "english": "She asked me to say that again, please.",
+        "chinese": "她请我再说一遍。"
+      }
+    ]
   },
   {
     "word": "Sorry, I didn't catch that.",
     "explains": "【没听清】抱歉，我没听清。｜搭配：catch 听清",
-    "freq": 636
+    "freq": 636,
+    "examples": [
+      {
+        "english": "Sorry, I didn't catch that—could you repeat?",
+        "chinese": "抱歉我没听清——能重复吗？"
+      },
+      {
+        "english": "Sorry, I didn't catch that last part.",
+        "chinese": "抱歉最后那部分我没听清。"
+      },
+      {
+        "english": "He said sorry, he didn't catch that.",
+        "chinese": "他说抱歉没听清。"
+      }
+    ]
   },
   {
     "word": "Just to confirm, the meeting is at three, right?",
     "explains": "【确认】确认一下，会议是三点，对吧？｜句型：just to confirm",
-    "freq": 3103
+    "freq": 3103,
+    "examples": [
+      {
+        "english": "Just to confirm, the meeting is at three, right?",
+        "chinese": "确认一下，会议是三点，对吧？"
+      },
+      {
+        "english": "Just to confirm, the meeting is at three in room B, right?",
+        "chinese": "确认一下，会议是三点在 B 室，对吧？"
+      },
+      {
+        "english": "She asked just to confirm that the meeting was at three.",
+        "chinese": "她确认会议是不是三点。"
+      }
+    ]
   },
   {
     "word": "Let me get this straight.",
     "explains": "【确认理解】我把这事弄清楚。｜习语：get sth straight",
-    "freq": 677
+    "freq": 677,
+    "examples": [
+      {
+        "english": "Let me get this straight—you want to cancel?",
+        "chinese": "我把这事弄清楚——你想取消？"
+      },
+      {
+        "english": "Let me get this straight: you paid, but got nothing?",
+        "chinese": "我把这事弄清楚：你付了钱却没拿到东西？"
+      },
+      {
+        "english": "He said let me get this straight and repeated the facts.",
+        "chinese": "他说让我弄清楚并复述了事实。"
+      }
+    ]
   },
   {
     "word": "So what you're saying is…",
     "explains": "【复述确认】所以你的意思是……｜句型：what you're saying is...",
-    "freq": 332
+    "freq": 332,
+    "examples": [
+      {
+        "english": "So what you're saying is we need more time?",
+        "chinese": "所以你的意思是我们需要更多时间？"
+      },
+      {
+        "english": "So what you're saying is the plan won't work.",
+        "chinese": "所以你的意思是计划行不通。"
+      },
+      {
+        "english": "She asked, so what you're saying is we should wait.",
+        "chinese": "她问所以你的意思是我们应该等。"
+      }
+    ]
   },
   {
     "word": "Correct me if I'm wrong.",
     "explains": "【确认】如果我说错了请纠正。｜固定说法",
-    "freq": 1418
+    "freq": 1418,
+    "examples": [
+      {
+        "english": "Correct me if I'm wrong, but you're new here?",
+        "chinese": "如果我说错了请纠正，你是新来的吧？"
+      },
+      {
+        "english": "Correct me if I'm wrong, but the deadline is Friday.",
+        "chinese": "如果我说错了请纠正，截止日期是周五。"
+      },
+      {
+        "english": "He said correct me if I'm wrong about the schedule.",
+        "chinese": "他说关于日程如果他说错了请纠正。"
+      }
+    ]
   },
   {
     "word": "Does that make sense?",
     "explains": "【确认对方理解】这样说你能理解吗？｜搭配：make sense",
-    "freq": 638
+    "freq": 638,
+    "examples": [
+      {
+        "english": "We'll start at nine—does that make sense?",
+        "chinese": "我们九点开始——这样说你能理解吗？"
+      },
+      {
+        "english": "Does that make sense to everyone?",
+        "chinese": "大家都能理解吗？"
+      },
+      {
+        "english": "She asked if that made sense to us.",
+        "chinese": "她问我们是否理解。"
+      }
+    ]
   },
   {
     "word": "Am I making myself clear?",
     "explains": "【确认】我说明白了吗？｜句型：make oneself clear",
-    "freq": 540
+    "freq": 540,
+    "examples": [
+      {
+        "english": "No phones during the exam—am I making myself clear?",
+        "chinese": "考试期间不准用手机——我说明白了吗？"
+      },
+      {
+        "english": "Am I making myself clear about the rules?",
+        "chinese": "关于规则我说明白了吗？"
+      },
+      {
+        "english": "He asked if he was making himself clear.",
+        "chinese": "他问他是否说明白了。"
+      }
+    ]
   },
   {
     "word": "I'm just looking, thanks.",
     "explains": "【购物】我先看看，谢谢。｜固定说法：just looking",
-    "freq": 250
+    "freq": 250,
+    "examples": [
+      {
+        "english": "Can I help you? — I'm just looking, thanks.",
+        "chinese": "需要帮忙吗？——我先看看，谢谢。"
+      },
+      {
+        "english": "I'm just looking, thanks—I'll call you if I need help.",
+        "chinese": "我先看看，谢谢——需要时我叫你。"
+      },
+      {
+        "english": "She told the clerk she was just looking.",
+        "chinese": "她告诉店员她只是看看。"
+      }
+    ]
   },
   {
     "word": "How much is this?",
     "explains": "【询价】这个多少钱？｜最基础的询价句",
-    "freq": 135
+    "freq": 135,
+    "examples": [
+      {
+        "english": "How much is this jacket?",
+        "chinese": "这件夹克多少钱？"
+      },
+      {
+        "english": "Excuse me, how much is this?",
+        "chinese": "打扰一下，这个多少钱？"
+      },
+      {
+        "english": "He asked how much the bag was.",
+        "chinese": "他问包多少钱。"
+      }
+    ]
   },
   {
     "word": "Do you have this in a smaller size?",
     "explains": "【尺码】这个有小一号的吗？｜句型：have sth in a size",
-    "freq": 3299
+    "freq": 3299,
+    "examples": [
+      {
+        "english": "Do you have this in a smaller size?",
+        "chinese": "这个有小一号的吗？"
+      },
+      {
+        "english": "Do you have this in a smaller size in blue?",
+        "chinese": "这个蓝色有小一号的吗？"
+      },
+      {
+        "english": "She asked if they had it in a smaller size.",
+        "chinese": "她问有没有小一号的。"
+      }
+    ]
   },
   {
     "word": "Can I try this on?",
     "explains": "【试穿】我可以试穿吗？｜短语动词：try on",
-    "freq": 252
+    "freq": 252,
+    "examples": [
+      {
+        "english": "Can I try this on before buying?",
+        "chinese": "买之前我可以试穿吗？"
+      },
+      {
+        "english": "Can I try this on in the fitting room?",
+        "chinese": "我能在试衣间试穿吗？"
+      },
+      {
+        "english": "He asked if he could try the jacket on.",
+        "chinese": "他问能否试穿那件夹克。"
+      }
+    ]
   },
   {
     "word": "Where's the fitting room?",
     "explains": "【购物】试衣间在哪？｜固定说法",
-    "freq": 6714
+    "freq": 6714,
+    "examples": [
+      {
+        "english": "Where's the fitting room in this store?",
+        "chinese": "这家店的试衣间在哪？"
+      },
+      {
+        "english": "Excuse me, where's the fitting room?",
+        "chinese": "打扰一下，试衣间在哪？"
+      },
+      {
+        "english": "She asked a clerk where the fitting room was.",
+        "chinese": "她问店员试衣间在哪。"
+      }
+    ]
   },
   {
     "word": "Is this on sale?",
     "explains": "【折扣】这个打折吗？｜搭配：on sale",
-    "freq": 2419
+    "freq": 2419,
+    "examples": [
+      {
+        "english": "Is this on sale this week?",
+        "chinese": "这个本周打折吗？"
+      },
+      {
+        "english": "Is this on sale or full price?",
+        "chinese": "这是打折还是原价？"
+      },
+      {
+        "english": "He asked if the shoes were on sale.",
+        "chinese": "他问鞋子是否打折。"
+      }
+    ]
   },
   {
     "word": "Can I get a discount?",
     "explains": "【讲价】能便宜点吗？｜搭配：get a discount",
-    "freq": 6438
+    "freq": 6438,
+    "examples": [
+      {
+        "english": "Can I get a discount if I buy two?",
+        "chinese": "买两个能便宜点吗？"
+      },
+      {
+        "english": "Can I get a discount for cash?",
+        "chinese": "付现金能便宜点吗？"
+      },
+      {
+        "english": "She asked if there was any discount.",
+        "chinese": "她问是否有折扣。"
+      }
+    ]
   },
   {
     "word": "I'll take it.",
     "explains": "【购买】我要了。｜购物固定说法",
-    "freq": 90
+    "freq": 90,
+    "examples": [
+      {
+        "english": "It fits perfectly—I'll take it.",
+        "chinese": "很合身——我要了。"
+      },
+      {
+        "english": "I'll take it, please wrap it up.",
+        "chinese": "我要了，请包起来。"
+      },
+      {
+        "english": "He decided to take the blue one.",
+        "chinese": "他决定要蓝色的。"
+      }
+    ]
   },
   {
     "word": "Can I pay by card?",
     "explains": "【支付】可以刷卡吗？｜句型：pay by + 支付方式",
-    "freq": 963
+    "freq": 963,
+    "examples": [
+      {
+        "english": "Can I pay by card here?",
+        "chinese": "这里可以刷卡吗？"
+      },
+      {
+        "english": "Can I pay by card or only cash?",
+        "chinese": "能刷卡还是只能付现？"
+      },
+      {
+        "english": "He asked if he could pay by card.",
+        "chinese": "他问能否刷卡。"
+      }
+    ]
   },
   {
     "word": "Could I have a receipt?",
     "explains": "【收据】能给我收据吗？｜句型：Could I have...?",
-    "freq": 5728
+    "freq": 5728,
+    "examples": [
+      {
+        "english": "Could I have a receipt, please?",
+        "chinese": "能给我收据吗？"
+      },
+      {
+        "english": "Could I have a receipt for the return?",
+        "chinese": "能给我退货用的收据吗？"
+      },
+      {
+        "english": "She asked for a receipt after paying.",
+        "chinese": "付钱后她要了收据。"
+      }
+    ]
   },
   {
     "word": "I'd like to return this.",
     "explains": "【退货】我想退这个。｜句型：I'd like to + 动词原形",
-    "freq": 667
+    "freq": 667,
+    "examples": [
+      {
+        "english": "I'd like to return this shirt—it doesn't fit.",
+        "chinese": "我想退这件衬衫——不合身。"
+      },
+      {
+        "english": "I'd like to return this and get a refund.",
+        "chinese": "我想退这个并退款。"
+      },
+      {
+        "english": "He said he'd like to return the item.",
+        "chinese": "他说想退这件商品。"
+      }
+    ]
   },
   {
     "word": "It doesn't fit. Can I exchange it?",
     "explains": "【换货】不合身，能换吗？｜搭配：fit / exchange",
-    "freq": 2372
+    "freq": 2372,
+    "examples": [
+      {
+        "english": "It doesn't fit. Can I exchange it for a larger one?",
+        "chinese": "不合身，能换个大的吗？"
+      },
+      {
+        "english": "It doesn't fit. Can I exchange it for another color?",
+        "chinese": "不合身，能换个颜色吗？"
+      },
+      {
+        "english": "She said it didn't fit and asked to exchange it.",
+        "chinese": "她说不合身并要求换货。"
+      }
+    ]
   },
   {
     "word": "A table for two, please.",
     "explains": "【餐厅】两位。｜句型：a table for + 人数",
-    "freq": 816
+    "freq": 816,
+    "examples": [
+      {
+        "english": "A table for two, please—by the window.",
+        "chinese": "两位，靠窗。"
+      },
+      {
+        "english": "A table for two, please. We don't have a reservation.",
+        "chinese": "两位，我们没有预订。"
+      },
+      {
+        "english": "He asked for a table for two.",
+        "chinese": "他要了一张两人桌。"
+      }
+    ]
   },
   {
     "word": "Could I see the menu?",
     "explains": "【餐厅】能看下菜单吗？｜句型：Could I see...?",
-    "freq": 4328
+    "freq": 4328,
+    "examples": [
+      {
+        "english": "Could I see the menu, please?",
+        "chinese": "能看下菜单吗？"
+      },
+      {
+        "english": "Could I see the menu and the wine list?",
+        "chinese": "能看下菜单和酒单吗？"
+      },
+      {
+        "english": "She asked the waiter for the menu.",
+        "chinese": "她向服务员要菜单。"
+      }
+    ]
   },
   {
     "word": "What do you recommend?",
     "explains": "【点餐】你推荐什么？｜搭配：recommend",
-    "freq": 4040
+    "freq": 4040,
+    "examples": [
+      {
+        "english": "What do you recommend for a first visit?",
+        "chinese": "第一次来你推荐什么？"
+      },
+      {
+        "english": "What do you recommend as a main dish?",
+        "chinese": "主菜你推荐什么？"
+      },
+      {
+        "english": "He asked the waiter what he recommended.",
+        "chinese": "他问服务员推荐什么。"
+      }
+    ]
   },
   {
     "word": "I'll have the chicken, please.",
     "explains": "【点餐】我要鸡肉。｜句型：I'll have + 菜名",
-    "freq": 1224
+    "freq": 1224,
+    "examples": [
+      {
+        "english": "I'll have the chicken, please—no sauce.",
+        "chinese": "我要鸡肉，不要酱。"
+      },
+      {
+        "english": "I'll have the chicken and a salad, please.",
+        "chinese": "我要鸡肉和沙拉。"
+      },
+      {
+        "english": "She said she'd have the chicken.",
+        "chinese": "她说她要鸡肉。"
+      }
+    ]
   },
   {
     "word": "Could I get that without onions?",
     "explains": "【特殊要求】那个不要洋葱可以吗？｜句型：without + 名词",
-    "freq": 7593
+    "freq": 7593,
+    "examples": [
+      {
+        "english": "Could I get that without onions, please?",
+        "chinese": "那个不要洋葱可以吗？"
+      },
+      {
+        "english": "Could I get that without onions and extra sauce?",
+        "chinese": "那个不要洋葱多加酱可以吗？"
+      },
+      {
+        "english": "He asked if he could get it without onions.",
+        "chinese": "他问能否不加洋葱。"
+      }
+    ]
   },
   {
     "word": "I'm allergic to nuts.",
     "explains": "【过敏】我对坚果过敏。｜句型：be allergic to",
-    "freq": 5567
+    "freq": 5567,
+    "examples": [
+      {
+        "english": "I'm allergic to nuts—does this dish contain any?",
+        "chinese": "我对坚果过敏——这菜含坚果吗？"
+      },
+      {
+        "english": "I'm allergic to nuts, so please check the ingredients.",
+        "chinese": "我对坚果过敏，请检查配料。"
+      },
+      {
+        "english": "She told the waiter she was allergic to nuts.",
+        "chinese": "她告诉服务员她对坚果过敏。"
+      }
+    ]
   },
   {
     "word": "Could we get some more water?",
     "explains": "【加菜】能再给点水吗？｜句型：get some more...",
-    "freq": 378
+    "freq": 378,
+    "examples": [
+      {
+        "english": "Could we get some more water, please?",
+        "chinese": "能再给点水吗？"
+      },
+      {
+        "english": "Could we get some more water and bread?",
+        "chinese": "能再给点水和面包吗？"
+      },
+      {
+        "english": "He asked the waiter for more water.",
+        "chinese": "他向服务员要更多水。"
+      }
+    ]
   },
   {
     "word": "This isn't what I ordered.",
     "explains": "【上错菜】这不是我点的。｜句型：what I ordered",
-    "freq": 1749
+    "freq": 1749,
+    "examples": [
+      {
+        "english": "This isn't what I ordered—I asked for soup.",
+        "chinese": "这不是我点的——我要的是汤。"
+      },
+      {
+        "english": "This isn't what I ordered; can you check?",
+        "chinese": "这不是我点的；能查一下吗？"
+      },
+      {
+        "english": "She told the waiter it wasn't what she ordered.",
+        "chinese": "她告诉服务员这不是她点的。"
+      }
+    ]
   },
   {
     "word": "Could we have the bill, please?",
     "explains": "【结账】请结账。｜英式 bill，美式 check",
-    "freq": 835
+    "freq": 835,
+    "examples": [
+      {
+        "english": "Could we have the bill, please? We're ready.",
+        "chinese": "请结账？我们好了。"
+      },
+      {
+        "english": "Could we have the bill, please? We're in a hurry.",
+        "chinese": "请结账？我们赶时间。"
+      },
+      {
+        "english": "He asked for the bill after dessert.",
+        "chinese": "甜点后他要了账单。"
+      }
+    ]
   },
   {
     "word": "Is service included?",
     "explains": "【结账】含服务费吗？｜句型：be included",
-    "freq": 5397
+    "freq": 5397,
+    "examples": [
+      {
+        "english": "Is service included in the price?",
+        "chinese": "价格含服务费吗？"
+      },
+      {
+        "english": "Is service included, or should we tip?",
+        "chinese": "含服务费吗，还是要给小费？"
+      },
+      {
+        "english": "She asked if service was included.",
+        "chinese": "她问是否含服务费。"
+      }
+    ]
   },
   {
     "word": "Can I get this to go?",
     "explains": "【外带】这个能打包吗？｜美式 to go，英式 takeaway",
-    "freq": 47
+    "freq": 47,
+    "examples": [
+      {
+        "english": "Can I get this to go, please?",
+        "chinese": "这个能打包吗？"
+      },
+      {
+        "english": "Can I get this to go? I'm in a hurry.",
+        "chinese": "这个能打包吗？我赶时间。"
+      },
+      {
+        "english": "He asked if he could get the meal to go.",
+        "chinese": "他问饭菜能否打包。"
+      }
+    ]
   },
   {
     "word": "It was delicious, thank you.",
     "explains": "【用餐评价】很好吃，谢谢。｜简单评价",
-    "freq": 2018
+    "freq": 2018,
+    "examples": [
+      {
+        "english": "It was delicious, thank you—compliments to the chef.",
+        "chinese": "很好吃，谢谢——向厨师致意。"
+      },
+      {
+        "english": "It was delicious, thank you. We'll come again.",
+        "chinese": "很好吃，谢谢。我们会再来。"
+      },
+      {
+        "english": "She told the waiter it was delicious.",
+        "chinese": "她告诉服务员很好吃。"
+      }
+    ]
   },
   {
     "word": "I have a reservation under the name Li.",
     "explains": "【入住】我有预订，姓李。｜句型：under the name + 姓氏",
-    "freq": 5703
+    "freq": 5703,
+    "examples": [
+      {
+        "english": "I have a reservation under the name Li.",
+        "chinese": "我有预订，姓李。"
+      },
+      {
+        "english": "I have a reservation under the name Li for two nights.",
+        "chinese": "我用李的名字订了两晚。"
+      },
+      {
+        "english": "He told the clerk he had a reservation under Li.",
+        "chinese": "他告诉前台他用李的名字预订了。"
+      }
+    ]
   },
   {
     "word": "I'd like to check in.",
     "explains": "【入住】我想办入住。｜短语动词：check in",
-    "freq": 410
+    "freq": 410,
+    "examples": [
+      {
+        "english": "I'd like to check in, please—here's my ID.",
+        "chinese": "我想办入住——这是我的证件。"
+      },
+      {
+        "english": "I'd like to check in for two nights.",
+        "chinese": "我想办入住住两晚。"
+      },
+      {
+        "english": "She said she'd like to check in.",
+        "chinese": "她说她想办入住。"
+      }
+    ]
   },
   {
     "word": "What time is check-out?",
     "explains": "【退房】几点退房？｜固定说法",
-    "freq": 410
+    "freq": 410,
+    "examples": [
+      {
+        "english": "What time is check-out tomorrow?",
+        "chinese": "明天几点退房？"
+      },
+      {
+        "english": "What time is check-out? We have a late flight.",
+        "chinese": "几点退房？我们的航班晚。"
+      },
+      {
+        "english": "He asked what time check-out was.",
+        "chinese": "他问几点退房。"
+      }
+    ]
   },
   {
     "word": "Could I have a late check-out?",
     "explains": "【请求】能延迟退房吗？｜搭配：late check-out",
-    "freq": 410
+    "freq": 410,
+    "examples": [
+      {
+        "english": "Could I have a late check-out at two?",
+        "chinese": "能延迟到两点退房吗？"
+      },
+      {
+        "english": "Could I have a late check-out, please?",
+        "chinese": "能延迟退房吗？"
+      },
+      {
+        "english": "She asked for a late check-out.",
+        "chinese": "她请求延迟退房。"
+      }
+    ]
   },
   {
     "word": "Is breakfast included?",
     "explains": "【酒店】含早餐吗？｜句型：be included",
-    "freq": 5397
+    "freq": 5397,
+    "examples": [
+      {
+        "english": "Is breakfast included in the room rate?",
+        "chinese": "房费含早餐吗？"
+      },
+      {
+        "english": "Is breakfast included, and what time is it?",
+        "chinese": "含早餐吗，几点开始？"
+      },
+      {
+        "english": "He asked if breakfast was included.",
+        "chinese": "他问是否含早餐。"
+      }
+    ]
   },
   {
     "word": "The air conditioner isn't working.",
     "explains": "【投诉】空调坏了。｜句型：sth isn't working",
-    "freq": 15041
+    "freq": 15041,
+    "examples": [
+      {
+        "english": "The air conditioner isn't working in my room.",
+        "chinese": "我房间的空调坏了。"
+      },
+      {
+        "english": "The air conditioner isn't working—could you send someone?",
+        "chinese": "空调坏了——能派人来吗？"
+      },
+      {
+        "english": "She told the front desk the air conditioner wasn't working.",
+        "chinese": "她告诉前台空调坏了。"
+      }
+    ]
   },
   {
     "word": "Could you send someone up to fix it?",
     "explains": "【请求】能派人上来修吗？｜句型：send sb up to do",
-    "freq": 925
+    "freq": 925,
+    "examples": [
+      {
+        "english": "Could you send someone up to fix it?",
+        "chinese": "能派人上来修吗？"
+      },
+      {
+        "english": "Could you send someone up to fix it soon?",
+        "chinese": "能尽快派人上来修吗？"
+      },
+      {
+        "english": "He asked them to send someone up to fix it.",
+        "chinese": "他让他们派人上来修。"
+      }
+    ]
   },
   {
     "word": "Could I get an extra towel?",
     "explains": "【请求】能多给一条毛巾吗？｜句型：an extra + 名词",
-    "freq": 4297
+    "freq": 4297,
+    "examples": [
+      {
+        "english": "Could I get an extra towel, please?",
+        "chinese": "能多给一条毛巾吗？"
+      },
+      {
+        "english": "Could I get an extra towel and a pillow?",
+        "chinese": "能多给一条毛巾和枕头吗？"
+      },
+      {
+        "english": "She asked for an extra towel.",
+        "chinese": "她要多一条毛巾。"
+      }
+    ]
   },
   {
     "word": "Could I leave my luggage here until noon?",
     "explains": "【寄存】我能把行李寄存到中午吗？｜句型：leave sth here until...",
-    "freq": 4518
+    "freq": 4518,
+    "examples": [
+      {
+        "english": "Could I leave my luggage here until noon?",
+        "chinese": "我能把行李寄存到中午吗？"
+      },
+      {
+        "english": "Could I leave my luggage here until noon tomorrow?",
+        "chinese": "我能把行李寄存到明天中午吗？"
+      },
+      {
+        "english": "He asked if he could leave his luggage there until noon.",
+        "chinese": "他问能否把行李寄存到中午。"
+      }
+    ]
   },
   {
     "word": "I'd like to check out.",
     "explains": "【退房】我要退房。｜短语动词：check out",
-    "freq": 410
+    "freq": 410,
+    "examples": [
+      {
+        "english": "I'd like to check out, please.",
+        "chinese": "我要退房。"
+      },
+      {
+        "english": "I'd like to check out and get my deposit back.",
+        "chinese": "我要退房并拿回押金。"
+      },
+      {
+        "english": "She said she'd like to check out.",
+        "chinese": "她说她要退房。"
+      }
+    ]
   },
   {
     "word": "Excuse me, how do I get to the station?",
     "explains": "【问路】请问去车站怎么走？｜句型：How do I get to...?",
-    "freq": 806
+    "freq": 806,
+    "examples": [
+      {
+        "english": "Excuse me, how do I get to the station from here?",
+        "chinese": "请问去车站怎么走？"
+      },
+      {
+        "english": "Excuse me, how do I get to the central station?",
+        "chinese": "请问去中央车站怎么走？"
+      },
+      {
+        "english": "He asked how to get to the station.",
+        "chinese": "他问怎么去车站。"
+      }
+    ]
   },
   {
     "word": "Is it within walking distance?",
     "explains": "【距离】走路能到吗？｜搭配：within walking distance",
-    "freq": 1701
+    "freq": 1701,
+    "examples": [
+      {
+        "english": "Is the museum within walking distance?",
+        "chinese": "博物馆走路能到吗？"
+      },
+      {
+        "english": "Is it within walking distance from the hotel?",
+        "chinese": "从酒店走路能到吗？"
+      },
+      {
+        "english": "She asked if the park was within walking distance.",
+        "chinese": "她问公园走路能否到。"
+      }
+    ]
   },
   {
     "word": "Which way is the exit?",
     "explains": "【方向】出口在哪边？｜句型：Which way is...?",
-    "freq": 3147
+    "freq": 3147,
+    "examples": [
+      {
+        "english": "Which way is the exit, please?",
+        "chinese": "请问出口在哪边？"
+      },
+      {
+        "english": "Which way is the exit from this platform?",
+        "chinese": "这个站台的出口在哪边？"
+      },
+      {
+        "english": "He asked which way the exit was.",
+        "chinese": "他问出口在哪边。"
+      }
+    ]
   },
   {
     "word": "Go straight and turn left at the corner.",
     "explains": "【指路】直走，在拐角左转。｜祈使句指路",
-    "freq": 1413
+    "freq": 1413,
+    "examples": [
+      {
+        "english": "Go straight and turn left at the corner; the bank is there.",
+        "chinese": "直走拐角左转；银行就在那。"
+      },
+      {
+        "english": "Go straight and turn left at the corner to reach the park.",
+        "chinese": "直走拐角左转就到公园。"
+      },
+      {
+        "english": "She told me to go straight and turn left at the corner.",
+        "chinese": "她告诉我直走拐角左转。"
+      }
+    ]
   },
   {
     "word": "It's about a ten-minute walk.",
     "explains": "【距离】大约走十分钟。｜复合形容词：a ten-minute walk",
-    "freq": 620
+    "freq": 620,
+    "examples": [
+      {
+        "english": "The station? It's about a ten-minute walk.",
+        "chinese": "车站？大约走十分钟。"
+      },
+      {
+        "english": "It's about a ten-minute walk from here.",
+        "chinese": "从这里走大约十分钟。"
+      },
+      {
+        "english": "He said it was about a ten-minute walk.",
+        "chinese": "他说大约走十分钟。"
+      }
+    ]
   },
   {
     "word": "Does this bus go to the city center?",
     "explains": "【公交】这趟车去市中心吗？｜句型：Does this bus go to...?",
-    "freq": 1535
+    "freq": 1535,
+    "examples": [
+      {
+        "english": "Does this bus go to the city center?",
+        "chinese": "这趟车去市中心吗？"
+      },
+      {
+        "english": "Does this bus go to the city center or the station?",
+        "chinese": "这趟车是去市中心还是车站？"
+      },
+      {
+        "english": "She asked if the bus went to the city center.",
+        "chinese": "她问这趟车去不去市中心。"
+      }
+    ]
   },
   {
     "word": "How many stops is it?",
     "explains": "【公交】有几站？｜句型：How many stops...?",
-    "freq": 2007
+    "freq": 2007,
+    "examples": [
+      {
+        "english": "How many stops is it to the museum?",
+        "chinese": "到博物馆有几站？"
+      },
+      {
+        "english": "How many stops is it if I get off at the last one?",
+        "chinese": "如果坐到终点有几站？"
+      },
+      {
+        "english": "He asked how many stops it was.",
+        "chinese": "他问有几站。"
+      }
+    ]
   },
   {
     "word": "Where do I transfer?",
     "explains": "【换乘】我在哪换乘？｜动词：transfer",
-    "freq": 2816
+    "freq": 2816,
+    "examples": [
+      {
+        "english": "Where do I transfer for Line 4?",
+        "chinese": "换乘 4 号线在哪换？"
+      },
+      {
+        "english": "Where do I transfer to get to the airport?",
+        "chinese": "去机场在哪换乘？"
+      },
+      {
+        "english": "She asked where to transfer.",
+        "chinese": "她问在哪换乘。"
+      }
+    ]
   },
   {
     "word": "I'd like to go to this address.",
     "explains": "【打车】我想去这个地址。｜句型：I'd like to go to...",
-    "freq": 1141
+    "freq": 1141,
+    "examples": [
+      {
+        "english": "I'd like to go to this address, please.",
+        "chinese": "我想去这个地址。"
+      },
+      {
+        "english": "I'd like to go to this address as fast as possible.",
+        "chinese": "我想尽快去这个地址。"
+      },
+      {
+        "english": "He showed the driver the address.",
+        "chinese": "他把地址给司机看。"
+      }
+    ]
   },
   {
     "word": "Could you drop me off here?",
     "explains": "【打车】能在这儿让我下车吗？｜短语动词：drop sb off",
-    "freq": 689
+    "freq": 689,
+    "examples": [
+      {
+        "english": "Could you drop me off here, please?",
+        "chinese": "能在这儿让我下车吗？"
+      },
+      {
+        "english": "Could you drop me off here at the corner?",
+        "chinese": "能在这个拐角让我下车吗？"
+      },
+      {
+        "english": "She asked the driver to drop her off there.",
+        "chinese": "她让司机在那让她下车。"
+      }
+    ]
   },
   {
     "word": "How long will it take?",
     "explains": "【时间】要多久？｜句型：How long will it take?",
-    "freq": 182
+    "freq": 182,
+    "examples": [
+      {
+        "english": "How long will it take to get there?",
+        "chinese": "到那里要多久？"
+      },
+      {
+        "english": "How long will it take by taxi?",
+        "chinese": "打车要多久？"
+      },
+      {
+        "english": "He asked how long it would take.",
+        "chinese": "他问要多久。"
+      }
+    ]
   },
   {
     "word": "I think I'm lost.",
     "explains": "【迷路】我好像迷路了。｜搭配：be lost",
-    "freq": 349
+    "freq": 349,
+    "examples": [
+      {
+        "english": "I think I'm lost—can you help me?",
+        "chinese": "我好像迷路了——能帮我吗？"
+      },
+      {
+        "english": "I think I'm lost; where am I on the map?",
+        "chinese": "我好像迷路了；我在地图哪里？"
+      },
+      {
+        "english": "She told the policeman she thought she was lost.",
+        "chinese": "她告诉警察她好像迷路了。"
+      }
+    ]
   },
   {
     "word": "Where is the check-in counter?",
     "explains": "【机场】值机柜台在哪？｜固定说法",
-    "freq": 4165
+    "freq": 4165,
+    "examples": [
+      {
+        "english": "Where is the check-in counter for this airline?",
+        "chinese": "这家航空公司的值机柜台在哪？"
+      },
+      {
+        "english": "Where is the check-in counter for flight 302?",
+        "chinese": "302 航班的柜台在哪？"
+      },
+      {
+        "english": "He asked where the check-in counter was.",
+        "chinese": "他问值机柜台在哪。"
+      }
+    ]
   },
   {
     "word": "I'd like a window seat, please.",
     "explains": "【值机】我想要靠窗座位。｜搭配：a window seat",
-    "freq": 990
+    "freq": 990,
+    "examples": [
+      {
+        "english": "I'd like a window seat, please.",
+        "chinese": "我想要靠窗座位。"
+      },
+      {
+        "english": "I'd like a window seat if one is available.",
+        "chinese": "如果有的话我想要靠窗座位。"
+      },
+      {
+        "english": "She asked for a window seat.",
+        "chinese": "她要靠窗座位。"
+      }
+    ]
   },
   {
     "word": "Is this flight on time?",
     "explains": "【航班】这班飞机准点吗？｜搭配：on time",
-    "freq": 1320
+    "freq": 1320,
+    "examples": [
+      {
+        "english": "Is this flight on time?",
+        "chinese": "这班飞机准点吗？"
+      },
+      {
+        "english": "Is this flight on time or delayed?",
+        "chinese": "这班飞机准点还是延误？"
+      },
+      {
+        "english": "He asked if the flight was on time.",
+        "chinese": "他问航班是否准点。"
+      }
+    ]
   },
   {
     "word": "My flight has been delayed.",
     "explains": "【航班】我的航班延误了。｜被动完成时",
-    "freq": 6777
+    "freq": 6777,
+    "examples": [
+      {
+        "english": "My flight has been delayed by two hours.",
+        "chinese": "我的航班延误了两小时。"
+      },
+      {
+        "english": "My flight has been delayed, so I'll miss the connection.",
+        "chinese": "航班延误了，我会错过转机。"
+      },
+      {
+        "english": "She said her flight had been delayed.",
+        "chinese": "她说她的航班延误了。"
+      }
+    ]
   },
   {
     "word": "I've missed my connecting flight.",
     "explains": "【航班】我错过转机了。｜搭配：connecting flight",
-    "freq": 8903
+    "freq": 8903,
+    "examples": [
+      {
+        "english": "I've missed my connecting flight—what can I do?",
+        "chinese": "我错过转机了——怎么办？"
+      },
+      {
+        "english": "I've missed my connecting flight because of the delay.",
+        "chinese": "因延误我错过转机了。"
+      },
+      {
+        "english": "He told the staff he'd missed his connecting flight.",
+        "chinese": "他告诉工作人员他错过了转机。"
+      }
+    ]
   },
   {
     "word": "Where can I pick up my luggage?",
     "explains": "【行李】在哪取行李？｜短语动词：pick up",
-    "freq": 4518
+    "freq": 4518,
+    "examples": [
+      {
+        "english": "Where can I pick up my luggage?",
+        "chinese": "在哪取行李？"
+      },
+      {
+        "english": "Where can I pick up my luggage for flight 302?",
+        "chinese": "302 航班的行李在哪取？"
+      },
+      {
+        "english": "She asked where to pick up her luggage.",
+        "chinese": "她问在哪取行李。"
+      }
+    ]
   },
   {
     "word": "My suitcase hasn't arrived.",
     "explains": "【行李】我的行李箱没到。｜现在完成时否定",
-    "freq": 4208
+    "freq": 4208,
+    "examples": [
+      {
+        "english": "My suitcase hasn't arrived from the flight.",
+        "chinese": "我的行李箱没随航班到。"
+      },
+      {
+        "english": "My suitcase hasn't arrived—can you check?",
+        "chinese": "我的行李箱没到——能查一下吗？"
+      },
+      {
+        "english": "He reported that his suitcase hadn't arrived.",
+        "chinese": "他报告说行李箱没到。"
+      }
+    ]
   },
   {
     "word": "I'm here on vacation.",
     "explains": "【海关】我来度假。｜搭配：on vacation",
-    "freq": 2184
+    "freq": 2184,
+    "examples": [
+      {
+        "english": "I'm here on vacation for a week.",
+        "chinese": "我来度假一周。"
+      },
+      {
+        "english": "I'm here on vacation with my family.",
+        "chinese": "我和家人来度假。"
+      },
+      {
+        "english": "He told the officer he was there on vacation.",
+        "chinese": "他告诉官员他来度假。"
+      }
+    ]
   },
   {
     "word": "I have nothing to declare.",
     "explains": "【海关】我没有需要申报的。｜句型：have nothing to + 动词",
-    "freq": 5282
+    "freq": 5282,
+    "examples": [
+      {
+        "english": "I have nothing to declare.",
+        "chinese": "我没有需要申报的。"
+      },
+      {
+        "english": "I have nothing to declare—just clothes and gifts.",
+        "chinese": "我没有要申报的——只有衣服和礼物。"
+      },
+      {
+        "english": "She told customs she had nothing to declare.",
+        "chinese": "她告诉海关她没有要申报的。"
+      }
+    ]
   },
   {
     "word": "Do I need to fill out this form?",
     "explains": "【表格】需要填这张表吗？｜短语动词：fill out",
-    "freq": 1594
+    "freq": 1594,
+    "examples": [
+      {
+        "english": "Do I need to fill out this form for the visa?",
+        "chinese": "签证要填这张表吗？"
+      },
+      {
+        "english": "Do I need to fill out this form in English?",
+        "chinese": "这表要用英文填吗？"
+      },
+      {
+        "english": "He asked if he needed to fill out the form.",
+        "chinese": "他问是否需要填表。"
+      }
+    ]
   },
   {
     "word": "Help!",
     "explains": "【紧急】救命！｜最直接的求救",
-    "freq": 140
+    "freq": 140,
+    "examples": [
+      {
+        "english": "Help! Someone call an ambulance!",
+        "chinese": "救命！快叫救护车！"
+      },
+      {
+        "english": "Help! My bag was stolen!",
+        "chinese": "救命！我的包被偷了！"
+      },
+      {
+        "english": "She shouted help when she saw the accident.",
+        "chinese": "看到事故她大喊救命。"
+      }
+    ]
   },
   {
     "word": "Call an ambulance, please!",
     "explains": "【紧急】请叫救护车！｜搭配：call an ambulance",
-    "freq": 2454
+    "freq": 2454,
+    "examples": [
+      {
+        "english": "Call an ambulance, please—he's hurt!",
+        "chinese": "请叫救护车——他受伤了！"
+      },
+      {
+        "english": "Call an ambulance, please, quickly!",
+        "chinese": "请快叫救护车！"
+      },
+      {
+        "english": "He shouted to call an ambulance.",
+        "chinese": "他大喊叫救护车。"
+      }
+    ]
   },
   {
     "word": "There's been an accident.",
     "explains": "【紧急】出事故了。｜句型：There's been + 名词",
-    "freq": 893
+    "freq": 893,
+    "examples": [
+      {
+        "english": "There's been an accident at the corner.",
+        "chinese": "拐角处出事故了。"
+      },
+      {
+        "english": "There's been an accident—please send help.",
+        "chinese": "出事故了——请派人来。"
+      },
+      {
+        "english": "She called and said there had been an accident.",
+        "chinese": "她打电话说发生了事故。"
+      }
+    ]
   },
   {
     "word": "I need a doctor.",
     "explains": "【就医】我需要医生。｜简单求助",
-    "freq": 371
+    "freq": 371,
+    "examples": [
+      {
+        "english": "I need a doctor—I feel dizzy.",
+        "chinese": "我需要医生——我头晕。"
+      },
+      {
+        "english": "I need a doctor; it's an emergency.",
+        "chinese": "我需要医生；是急症。"
+      },
+      {
+        "english": "He told the staff he needed a doctor.",
+        "chinese": "他告诉工作人员他需要医生。"
+      }
+    ]
   },
   {
     "word": "I've lost my passport.",
     "explains": "【丢失】我护照丢了。｜现在完成时表结果",
-    "freq": 3506
+    "freq": 3506,
+    "examples": [
+      {
+        "english": "I've lost my passport—what should I do?",
+        "chinese": "我护照丢了——该怎么办？"
+      },
+      {
+        "english": "I've lost my passport and my wallet.",
+        "chinese": "我护照和钱包都丢了。"
+      },
+      {
+        "english": "She reported that she'd lost her passport.",
+        "chinese": "她报告说护照丢了。"
+      }
+    ]
   },
   {
     "word": "My wallet was stolen.",
     "explains": "【被盗】我钱包被偷了。｜被动语态",
-    "freq": 2925
+    "freq": 2925,
+    "examples": [
+      {
+        "english": "My wallet was stolen on the bus.",
+        "chinese": "我钱包在公交上被偷了。"
+      },
+      {
+        "english": "My wallet was stolen—can I get a police report?",
+        "chinese": "我钱包被偷了——能开报警记录吗？"
+      },
+      {
+        "english": "He told the police his wallet had been stolen.",
+        "chinese": "他告诉警察钱包被偷了。"
+      }
+    ]
   },
   {
     "word": "Could you call the police?",
     "explains": "【报警】能报警吗？｜句型：Could you...?",
-    "freq": 350
+    "freq": 350,
+    "examples": [
+      {
+        "english": "Could you call the police, please?",
+        "chinese": "能报警吗？"
+      },
+      {
+        "english": "Could you call the police? Someone is following me.",
+        "chinese": "能报警吗？有人跟着我。"
+      },
+      {
+        "english": "She asked a passerby to call the police.",
+        "chinese": "她请路人报警。"
+      }
+    ]
   },
   {
     "word": "Is there a pharmacy nearby?",
     "explains": "【药店】附近有药店吗？｜句型：Is there... nearby?",
-    "freq": 8679
+    "freq": 8679,
+    "examples": [
+      {
+        "english": "Is there a pharmacy nearby that's open now?",
+        "chinese": "附近有现在开着的药店吗？"
+      },
+      {
+        "english": "Is there a pharmacy nearby? I need medicine.",
+        "chinese": "附近有药店吗？我需要药。"
+      },
+      {
+        "english": "He asked if there was a pharmacy nearby.",
+        "chinese": "他问附近有没有药店。"
+      }
+    ]
   },
   {
     "word": "I'm having chest pain.",
     "explains": "【就医】我胸口疼。｜句型：have + 症状",
-    "freq": 1829
+    "freq": 1829,
+    "examples": [
+      {
+        "english": "I'm having chest pain and trouble breathing.",
+        "chinese": "我胸口疼还喘不上气。"
+      },
+      {
+        "english": "I'm having chest pain—it started an hour ago.",
+        "chinese": "我胸口疼——一小时前开始的。"
+      },
+      {
+        "english": "She told the doctor she was having chest pain.",
+        "chinese": "她告诉医生她胸口疼。"
+      }
+    ]
   },
   {
     "word": "I'm allergic to penicillin.",
     "explains": "【就医】我对青霉素过敏。｜句型：be allergic to",
-    "freq": 16741
+    "freq": 16741,
+    "examples": [
+      {
+        "english": "I'm allergic to penicillin—is there another option?",
+        "chinese": "我对青霉素过敏——有别的选择吗？"
+      },
+      {
+        "english": "I'm allergic to penicillin, so please note it.",
+        "chinese": "我对青霉素过敏，请记录。"
+      },
+      {
+        "english": "He told the doctor he was allergic to penicillin.",
+        "chinese": "他告诉医生他对青霉素过敏。"
+      }
+    ]
   },
   {
     "word": "I don't feel well.",
     "explains": "【就医】我不舒服。｜句型：feel well",
-    "freq": 192
+    "freq": 192,
+    "examples": [
+      {
+        "english": "I don't feel well—I need to lie down.",
+        "chinese": "我不舒服——需要躺下。"
+      },
+      {
+        "english": "I don't feel well since this morning.",
+        "chinese": "我从早上就不舒服。"
+      },
+      {
+        "english": "She said she didn't feel well and went home.",
+        "chinese": "她说不舒服就回家了。"
+      }
+    ]
   },
   {
     "word": "I have a headache and a sore throat.",
     "explains": "【症状】我头疼、嗓子疼。｜句型：have a + 症状",
-    "freq": 4440
+    "freq": 4440,
+    "examples": [
+      {
+        "english": "I have a headache and a sore throat.",
+        "chinese": "我头疼嗓子疼。"
+      },
+      {
+        "english": "I have a headache and a sore throat for three days.",
+        "chinese": "我头疼嗓子疼三天了。"
+      },
+      {
+        "english": "He told the doctor he had a headache and a sore throat.",
+        "chinese": "他告诉医生他头疼嗓子疼。"
+      }
+    ]
   },
   {
     "word": "It hurts when I move my arm.",
     "explains": "【症状】我动胳膊就疼。｜句型：It hurts when...",
-    "freq": 1591
+    "freq": 1591,
+    "examples": [
+      {
+        "english": "It hurts when I move my arm like this.",
+        "chinese": "我这样动胳膊就疼。"
+      },
+      {
+        "english": "It hurts when I move my arm above my head.",
+        "chinese": "我把胳膊举过头顶就疼。"
+      },
+      {
+        "english": "She said it hurt when she moved her arm.",
+        "chinese": "她说动胳膊时疼。"
+      }
+    ]
   },
   {
     "word": "I've had a fever since yesterday.",
     "explains": "【症状】我从昨天开始发烧。｜句型：have had + since",
-    "freq": 2835
+    "freq": 2835,
+    "examples": [
+      {
+        "english": "I've had a fever since yesterday evening.",
+        "chinese": "我从昨晚开始发烧。"
+      },
+      {
+        "english": "I've had a fever since yesterday and feel weak.",
+        "chinese": "我从昨天发烧还觉得虚弱。"
+      },
+      {
+        "english": "He told the doctor he'd had a fever since yesterday.",
+        "chinese": "他告诉医生他从昨天开始发烧。"
+      }
+    ]
   },
   {
     "word": "How often should I take this medicine?",
     "explains": "【用药】这药多久吃一次？｜句型：How often should I...?",
-    "freq": 1763
+    "freq": 1763,
+    "examples": [
+      {
+        "english": "How often should I take this medicine?",
+        "chinese": "这药我多久吃一次？"
+      },
+      {
+        "english": "How often should I take this medicine—before or after meals?",
+        "chinese": "这药多久吃一次——饭前还是饭后？"
+      },
+      {
+        "english": "She asked how often to take the medicine.",
+        "chinese": "她问药多久吃一次。"
+      }
+    ]
   },
   {
     "word": "Are there any side effects?",
     "explains": "【用药】有副作用吗？｜搭配：side effects",
-    "freq": 3332
+    "freq": 3332,
+    "examples": [
+      {
+        "english": "Are there any side effects I should know about?",
+        "chinese": "有什么我该知道的副作用吗？"
+      },
+      {
+        "english": "Are there any side effects with this medicine?",
+        "chinese": "这药有副作用吗？"
+      },
+      {
+        "english": "He asked if there were any side effects.",
+        "chinese": "他问是否有副作用。"
+      }
+    ]
   },
   {
     "word": "Do I need a prescription?",
     "explains": "【药店】需要处方吗？｜名词：prescription",
-    "freq": 6124
+    "freq": 6124,
+    "examples": [
+      {
+        "english": "Do I need a prescription for this medicine?",
+        "chinese": "这药需要处方吗？"
+      },
+      {
+        "english": "Do I need a prescription or can I buy it here?",
+        "chinese": "需要处方还是能直接买？"
+      },
+      {
+        "english": "She asked if a prescription was needed.",
+        "chinese": "她问是否需要处方。"
+      }
+    ]
   },
   {
     "word": "Can I take this with food?",
     "explains": "【用药】这个可以随餐吃吗？｜句型：take sth with food",
-    "freq": 533
+    "freq": 533,
+    "examples": [
+      {
+        "english": "Can I take this with food or on an empty stomach?",
+        "chinese": "这药能随餐吃还是空腹？"
+      },
+      {
+        "english": "Can I take this with food? I have a sensitive stomach.",
+        "chinese": "这能随餐吃吗？我胃不好。"
+      },
+      {
+        "english": "He asked if he could take it with food.",
+        "chinese": "他问能否随餐吃。"
+      }
+    ]
   },
   {
     "word": "I'm feeling much better now.",
     "explains": "【恢复】我现在好多了。｜比较级 better",
-    "freq": 553
+    "freq": 553,
+    "examples": [
+      {
+        "english": "I'm feeling much better now, thanks.",
+        "chinese": "我现在好多了，谢谢。"
+      },
+      {
+        "english": "I'm feeling much better now after the medicine.",
+        "chinese": "吃药后我现在好多了。"
+      },
+      {
+        "english": "She said she was feeling much better.",
+        "chinese": "她说她好多了。"
+      }
+    ]
   },
   {
     "word": "Take care of yourself.",
     "explains": "【关心】照顾好自己。｜固定说法",
-    "freq": 268
+    "freq": 268,
+    "examples": [
+      {
+        "english": "Take care of yourself and get some rest.",
+        "chinese": "照顾好自己多休息。"
+      },
+      {
+        "english": "Take care of yourself while you're away.",
+        "chinese": "外出时照顾好自己。"
+      },
+      {
+        "english": "He told me to take care of myself.",
+        "chinese": "他叫我照顾好自己。"
+      }
+    ]
   },
   {
     "word": "I'd like to open an account.",
     "explains": "【银行】我想开个账户。｜搭配：open an account",
-    "freq": 1467
+    "freq": 1467,
+    "examples": [
+      {
+        "english": "I'd like to open an account with this bank.",
+        "chinese": "我想在这家银行开个账户。"
+      },
+      {
+        "english": "I'd like to open an account—what do I need?",
+        "chinese": "我想开户——需要什么？"
+      },
+      {
+        "english": "She said she'd like to open an account.",
+        "chinese": "她说她想开个账户。"
+      }
+    ]
   },
   {
     "word": "I'd like to withdraw some cash.",
     "explains": "【银行】我想取点现金。｜搭配：withdraw cash",
-    "freq": 5694
+    "freq": 5694,
+    "examples": [
+      {
+        "english": "I'd like to withdraw some cash from my account.",
+        "chinese": "我想从账户取点现金。"
+      },
+      {
+        "english": "I'd like to withdraw some cash—two hundred dollars.",
+        "chinese": "我想取点现金——两百美元。"
+      },
+      {
+        "english": "He asked to withdraw some cash.",
+        "chinese": "他要求取点现金。"
+      }
+    ]
   },
   {
     "word": "What's the exchange rate today?",
     "explains": "【换汇】今天汇率多少？｜搭配：exchange rate",
-    "freq": 2372
+    "freq": 2372,
+    "examples": [
+      {
+        "english": "What's the exchange rate today for US dollars?",
+        "chinese": "今天美元汇率多少？"
+      },
+      {
+        "english": "What's the exchange rate today at this bank?",
+        "chinese": "这家银行今天汇率多少？"
+      },
+      {
+        "english": "She asked what the exchange rate was.",
+        "chinese": "她问汇率多少。"
+      }
+    ]
   },
   {
     "word": "Could you break this bill?",
     "explains": "【换零钱】能把这个钱破开吗？｜搭配：break a bill",
-    "freq": 835
+    "freq": 835,
+    "examples": [
+      {
+        "english": "Could you break this bill into smaller notes?",
+        "chinese": "能把这个钱破成零钱吗？"
+      },
+      {
+        "english": "Could you break this bill? I need change.",
+        "chinese": "能破开这张钱吗？我需要零钱。"
+      },
+      {
+        "english": "He asked the cashier to break the bill.",
+        "chinese": "他让收银员破开钱。"
+      }
+    ]
   },
   {
     "word": "My card was declined.",
     "explains": "【支付】我的卡被拒了。｜搭配：be declined",
-    "freq": 12561
+    "freq": 12561,
+    "examples": [
+      {
+        "english": "My card was declined—can I try another one?",
+        "chinese": "我的卡被拒了——能换一张试吗？"
+      },
+      {
+        "english": "My card was declined but I have enough money.",
+        "chinese": "我的卡被拒了但我有钱。"
+      },
+      {
+        "english": "She said her card had been declined.",
+        "chinese": "她说她的卡被拒了。"
+      }
+    ]
   },
   {
     "word": "Could you speak up a little?",
     "explains": "【电话】能大声一点吗？｜短语动词：speak up",
-    "freq": 472
+    "freq": 472,
+    "examples": [
+      {
+        "english": "Could you speak up a little? I can't hear you.",
+        "chinese": "能大声一点吗？我听不见。"
+      },
+      {
+        "english": "Could you speak up a little on the phone?",
+        "chinese": "电话里能大声一点吗？"
+      },
+      {
+        "english": "He asked me to speak up a little.",
+        "chinese": "他让我大声一点。"
+      }
+    ]
   },
   {
     "word": "The line is breaking up.",
     "explains": "【电话】信号断断续续。｜短语动词：break up",
-    "freq": 1528
+    "freq": 1528,
+    "examples": [
+      {
+        "english": "The line is breaking up—can you call again?",
+        "chinese": "信号断断续续——能再打一次吗？"
+      },
+      {
+        "english": "The line is breaking up, so I'll text you.",
+        "chinese": "信号不好，我发短信给你。"
+      },
+      {
+        "english": "She said the line was breaking up.",
+        "chinese": "她说信号断断续续。"
+      }
+    ]
   },
   {
     "word": "I'll call you back in a minute.",
     "explains": "【电话】我一会儿回你电话。｜短语动词：call sb back",
-    "freq": 387
+    "freq": 387,
+    "examples": [
+      {
+        "english": "I'm driving—I'll call you back in a minute.",
+        "chinese": "我在开车——一会儿回你电话。"
+      },
+      {
+        "english": "I'll call you back in a minute; someone is at the door.",
+        "chinese": "我一会儿回你；有人敲门。"
+      },
+      {
+        "english": "He said he'd call back in a minute.",
+        "chinese": "他说一会儿回电话。"
+      }
+    ]
   },
   {
     "word": "Could you send me the address by text?",
     "explains": "【短信】能把地址发短信给我吗？｜句型：by text",
-    "freq": 2253
+    "freq": 2253,
+    "examples": [
+      {
+        "english": "Could you send me the address by text?",
+        "chinese": "能把地址发短信给我吗？"
+      },
+      {
+        "english": "Could you send me the address by text so I don't forget?",
+        "chinese": "能把地址发短信给我免得我忘了吗？"
+      },
+      {
+        "english": "She asked me to send the address by text.",
+        "chinese": "她让我把地址发短信。"
+      }
+    ]
   },
   {
     "word": "What's the Wi-Fi password?",
     "explains": "【网络】Wi-Fi 密码是多少？｜日常必问句",
-    "freq": 11544
+    "freq": 11544,
+    "examples": [
+      {
+        "english": "What's the Wi-Fi password for the café?",
+        "chinese": "咖啡馆的 Wi-Fi 密码是多少？"
+      },
+      {
+        "english": "What's the Wi-Fi password? I need to check email.",
+        "chinese": "Wi-Fi 密码是多少？我要查邮件。"
+      },
+      {
+        "english": "He asked the waiter for the Wi-Fi password.",
+        "chinese": "他向服务员要 Wi-Fi 密码。"
+      }
+    ]
   },
   {
     "word": "The internet isn't working.",
     "explains": "【网络】网连不上。｜句型：sth isn't working",
-    "freq": 2347
+    "freq": 2347,
+    "examples": [
+      {
+        "english": "The internet isn't working in my room.",
+        "chinese": "我房间的网络连不上。"
+      },
+      {
+        "english": "The internet isn't working—can you reset it?",
+        "chinese": "网络断了——能重启一下吗？"
+      },
+      {
+        "english": "She told the staff the internet wasn't working.",
+        "chinese": "她告诉工作人员网络断了。"
+      }
+    ]
   },
   {
     "word": "Could you help me set this up?",
     "explains": "【服务】能帮我设置一下吗？｜短语动词：set up",
-    "freq": 439
+    "freq": 439,
+    "examples": [
+      {
+        "english": "Could you help me set this up on my phone?",
+        "chinese": "能帮我在手机上设置一下吗？"
+      },
+      {
+        "english": "Could you help me set this up? I can't find the button.",
+        "chinese": "能帮我设置一下吗？我找不到按钮。"
+      },
+      {
+        "english": "He asked me to help him set it up.",
+        "chinese": "他请我帮他设置。"
+      }
+    ]
   },
   {
     "word": "Could you take a picture of us?",
     "explains": "【拍照】能帮我们拍张照吗？｜句型：take a picture of sb",
-    "freq": 700
+    "freq": 700,
+    "examples": [
+      {
+        "english": "Could you take a picture of us in front of the tower?",
+        "chinese": "能帮我们在塔前拍张照吗？"
+      },
+      {
+        "english": "Could you take a picture of us, please?",
+        "chinese": "能帮我们拍张照吗？"
+      },
+      {
+        "english": "She asked a tourist to take a picture of them.",
+        "chinese": "她请游客帮他们拍照。"
+      }
+    ]
   },
   {
     "word": "Is photography allowed here?",
     "explains": "【规定】这里可以拍照吗？｜句型：be allowed",
-    "freq": 6350
+    "freq": 6350,
+    "examples": [
+      {
+        "english": "Is photography allowed here without a permit?",
+        "chinese": "这里不用许可就能拍照吗？"
+      },
+      {
+        "english": "Is photography allowed here? I didn't see a sign.",
+        "chinese": "这里可以拍照吗？我没看到标志。"
+      },
+      {
+        "english": "He asked if photography was allowed there.",
+        "chinese": "他问那里是否可以拍照。"
+      }
+    ]
   },
   {
     "word": "What's the best time to visit?",
     "explains": "【观光】什么时候去最好？｜句型：the best time to do",
-    "freq": 979
+    "freq": 979,
+    "examples": [
+      {
+        "english": "What's the best time to visit the museum?",
+        "chinese": "什么时候参观博物馆最好？"
+      },
+      {
+        "english": "What's the best time to visit to avoid crowds?",
+        "chinese": "什么时候去能避开人群？"
+      },
+      {
+        "english": "She asked what the best time to visit was.",
+        "chinese": "她问什么时候去最好。"
+      }
+    ]
   },
   {
     "word": "Is it worth visiting?",
     "explains": "【观光】值得去吗？｜句型：be worth doing",
-    "freq": 3246
+    "freq": 3246,
+    "examples": [
+      {
+        "english": "Is the old castle worth visiting?",
+        "chinese": "那座古堡值得去吗？"
+      },
+      {
+        "english": "Is it worth visiting if we only have an hour?",
+        "chinese": "只有一小时的话值得去吗？"
+      },
+      {
+        "english": "He asked if the market was worth visiting.",
+        "chinese": "他问市场是否值得去。"
+      }
+    ]
   },
   {
     "word": "How much is admission?",
     "explains": "【门票】门票多少钱？｜名词：admission",
-    "freq": 8667
+    "freq": 8667,
+    "examples": [
+      {
+        "english": "How much is admission for adults?",
+        "chinese": "成人门票多少钱？"
+      },
+      {
+        "english": "How much is admission? Is there a student discount?",
+        "chinese": "门票多少钱？有学生折扣吗？"
+      },
+      {
+        "english": "She asked how much admission was.",
+        "chinese": "她问门票多少钱。"
+      }
+    ]
   },
   {
     "word": "Is there an English guide?",
     "explains": "【观光】有英文导游吗？｜句型：Is there...?",
-    "freq": 2814
+    "freq": 2814,
+    "examples": [
+      {
+        "english": "Is there an English guide available?",
+        "chinese": "有英文导游吗？"
+      },
+      {
+        "english": "Is there an English guide or an audio tour?",
+        "chinese": "有英文导游或语音导览吗？"
+      },
+      {
+        "english": "He asked if there was an English guide.",
+        "chinese": "他问是否有英文导游。"
+      }
+    ]
   },
   {
     "word": "I'd like a one-day pass.",
     "explains": "【票务】我想要一日通票。｜搭配：a one-day pass",
-    "freq": 741
+    "freq": 741,
+    "examples": [
+      {
+        "english": "I'd like a one-day pass for the metro.",
+        "chinese": "我想要地铁一日通票。"
+      },
+      {
+        "english": "I'd like a one-day pass for the museum.",
+        "chinese": "我想要博物馆一日通票。"
+      },
+      {
+        "english": "She asked for a one-day pass.",
+        "chinese": "她要一日通票。"
+      }
+    ]
   },
   {
     "word": "Could you recommend a good local restaurant?",
     "explains": "【推荐】能推荐一家好的本地餐厅吗？｜搭配：local restaurant",
-    "freq": 4040
+    "freq": 4040,
+    "examples": [
+      {
+        "english": "Could you recommend a good local restaurant near here?",
+        "chinese": "能推荐附近一家好的本地餐厅吗？"
+      },
+      {
+        "english": "Could you recommend a good local restaurant that's not too expensive?",
+        "chinese": "能推荐一家不太贵的本地餐厅吗？"
+      },
+      {
+        "english": "He asked the hotel staff to recommend a local restaurant.",
+        "chinese": "他请酒店员工推荐本地餐厅。"
+      }
+    ]
   },
   {
     "word": "I'm here for three days.",
     "explains": "【行程】我在这儿待三天。｜句型：for + 时间段",
-    "freq": 314
+    "freq": 314,
+    "examples": [
+      {
+        "english": "I'm here for three days on business.",
+        "chinese": "我来这出差三天。"
+      },
+      {
+        "english": "I'm here for three days—what should I see?",
+        "chinese": "我来这三天——该看什么？"
+      },
+      {
+        "english": "She told him she was there for three days.",
+        "chinese": "她告诉他她在那待三天。"
+      }
+    ]
   },
   {
     "word": "This place is breathtaking.",
     "explains": "【感叹】这地方美得惊人。｜形容词：breathtaking",
-    "freq": 16588
+    "freq": 16588,
+    "examples": [
+      {
+        "english": "This place is breathtaking—look at the view!",
+        "chinese": "这地方美得惊人——看这景色！"
+      },
+      {
+        "english": "This place is breathtaking at sunset.",
+        "chinese": "这地方日落时美得惊人。"
+      },
+      {
+        "english": "He said this place was breathtaking.",
+        "chinese": "他说这地方美得惊人。"
+      }
+    ]
   },
   {
     "word": "What time works for you?",
     "explains": "【约时间】你什么时间方便？｜句型：work for sb",
-    "freq": 721
+    "freq": 721,
+    "examples": [
+      {
+        "english": "What time works for you tomorrow?",
+        "chinese": "你明天什么时间方便？"
+      },
+      {
+        "english": "What time works for you for the call?",
+        "chinese": "通话你什么时间方便？"
+      },
+      {
+        "english": "She asked what time worked for me.",
+        "chinese": "她问我什么时间方便。"
+      }
+    ]
   },
   {
     "word": "Let's meet at half past six.",
     "explains": "【约时间】我们六点半见。｜时间表达：half past six",
-    "freq": 596
+    "freq": 596,
+    "examples": [
+      {
+        "english": "Let's meet at half past six by the entrance.",
+        "chinese": "我们六点半在入口见。"
+      },
+      {
+        "english": "Let's meet at half past six for dinner.",
+        "chinese": "我们六点半见面吃晚饭。"
+      },
+      {
+        "english": "He suggested meeting at half past six.",
+        "chinese": "他建议六点半见。"
+      }
+    ]
   },
   {
     "word": "Sorry, I'm running late.",
     "explains": "【迟到】抱歉，我要迟到了。｜句型：be running late",
-    "freq": 565
+    "freq": 565,
+    "examples": [
+      {
+        "english": "Sorry, I'm running late—start without me.",
+        "chinese": "抱歉我要迟到了——你们先开始。"
+      },
+      {
+        "english": "Sorry, I'm running late by ten minutes.",
+        "chinese": "抱歉我要晚十分钟。"
+      },
+      {
+        "english": "She texted sorry, she was running late.",
+        "chinese": "她发消息说抱歉要迟到了。"
+      }
+    ]
   },
   {
     "word": "I'll be there in ten minutes.",
     "explains": "【时间】我十分钟后到。｜句型：in + 时间段（将来）",
-    "freq": 620
+    "freq": 620,
+    "examples": [
+      {
+        "english": "I'll be there in ten minutes, I promise.",
+        "chinese": "我十分钟后到，我保证。"
+      },
+      {
+        "english": "I'll be there in ten minutes—save me a seat.",
+        "chinese": "我十分钟后到——给我留个位子。"
+      },
+      {
+        "english": "He said he'd be there in ten minutes.",
+        "chinese": "他说他十分钟后到。"
+      }
+    ]
   },
   {
     "word": "It's freezing today, isn't it?",
     "explains": "【天气】今天冷死了，是吧？｜反义疑问句拉近关系",
-    "freq": 4018
+    "freq": 4018,
+    "examples": [
+      {
+        "english": "It's freezing today, isn't it? Let's stay inside.",
+        "chinese": "今天冷死了，是吧？我们待屋里吧。"
+      },
+      {
+        "english": "It's freezing today, isn't it? I need a thicker coat.",
+        "chinese": "今天冷死了，是吧？我需要更厚的外套。"
+      },
+      {
+        "english": "She said it was freezing that day, wasn't it.",
+        "chinese": "她说那天冷死了，是吧。"
+      }
+    ]
   },
   {
     "word": "It looks like it's going to rain.",
     "explains": "【天气】看样子要下雨了。｜句型：look like + 从句",
-    "freq": 1358
+    "freq": 1358,
+    "examples": [
+      {
+        "english": "It looks like it's going to rain—take an umbrella.",
+        "chinese": "看样子要下雨了——带把伞。"
+      },
+      {
+        "english": "It looks like it's going to rain any minute.",
+        "chinese": "看样子随时要下雨。"
+      },
+      {
+        "english": "He said it looked like it was going to rain.",
+        "chinese": "他说看样子要下雨。"
+      }
+    ]
   },
   {
     "word": "What's the weather like tomorrow?",
     "explains": "【天气】明天天气怎么样？｜句型：What's ... like?",
-    "freq": 1773
+    "freq": 1773,
+    "examples": [
+      {
+        "english": "What's the weather like tomorrow in Beijing?",
+        "chinese": "北京明天天气怎么样？"
+      },
+      {
+        "english": "What's the weather like tomorrow? Should I bring a coat?",
+        "chinese": "明天天气怎么样？要带外套吗？"
+      },
+      {
+        "english": "She asked what the weather would be like tomorrow.",
+        "chinese": "她问明天天气怎么样。"
+      }
+    ]
   },
   {
     "word": "We couldn't ask for better weather.",
     "explains": "【天气】天气再好不过了。｜句型：couldn't ask for better",
-    "freq": 1773
+    "freq": 1773,
+    "examples": [
+      {
+        "english": "We couldn't ask for better weather for the picnic.",
+        "chinese": "野餐的天气再好不过了。"
+      },
+      {
+        "english": "We couldn't ask for better weather today.",
+        "chinese": "今天的天气再好不过了。"
+      },
+      {
+        "english": "He said they couldn't ask for better weather.",
+        "chinese": "他说天气再好不过了。"
+      }
+    ]
   },
   {
     "word": "How was your weekend?",
     "explains": "【闲聊】周末过得怎么样？｜寒暄常用",
-    "freq": 1368
+    "freq": 1368,
+    "examples": [
+      {
+        "english": "How was your weekend? Did you do anything fun?",
+        "chinese": "周末过得怎么样？做了什么好玩的事吗？"
+      },
+      {
+        "english": "How was your weekend at the beach?",
+        "chinese": "你在海边过周末怎么样？"
+      },
+      {
+        "english": "She asked how my weekend was.",
+        "chinese": "她问我周末怎么样。"
+      }
+    ]
   },
   {
     "word": "Same as usual.",
     "explains": "【闲聊】老样子。｜口语回答",
-    "freq": 1638
+    "freq": 1638,
+    "examples": [
+      {
+        "english": "How was your day? — Same as usual.",
+        "chinese": "你今天怎么样？——老样子。"
+      },
+      {
+        "english": "Same as usual—work and home.",
+        "chinese": "老样子——工作和家。"
+      },
+      {
+        "english": "He said it was the same as usual.",
+        "chinese": "他说老样子。"
+      }
+    ]
   },
   {
     "word": "I'm over the moon about it.",
     "explains": "【情绪】我为此高兴坏了。｜习语：over the moon",
-    "freq": 1138
+    "freq": 1138,
+    "examples": [
+      {
+        "english": "I got the scholarship—I'm over the moon about it.",
+        "chinese": "我拿到奖学金了——高兴坏了。"
+      },
+      {
+        "english": "I'm over the moon about the new baby.",
+        "chinese": "我为新生儿高兴坏了。"
+      },
+      {
+        "english": "She said she was over the moon about it.",
+        "chinese": "她说她为此高兴坏了。"
+      }
+    ]
   },
   {
     "word": "I'm a bit under the weather.",
     "explains": "【状态】我有点不舒服。｜习语：under the weather",
-    "freq": 1773
+    "freq": 1773,
+    "examples": [
+      {
+        "english": "I'm a bit under the weather, so I'll skip the party.",
+        "chinese": "我有点不舒服，所以不去聚会了。"
+      },
+      {
+        "english": "I'm a bit under the weather today—nothing serious.",
+        "chinese": "我今天有点不舒服——不严重。"
+      },
+      {
+        "english": "He said he was a bit under the weather.",
+        "chinese": "他说他有点不舒服。"
+      }
+    ]
   },
   {
     "word": "That's a relief.",
     "explains": "【情绪】总算放心了。｜名词：relief",
-    "freq": 3462
+    "freq": 3462,
+    "examples": [
+      {
+        "english": "The test was negative? That's a relief.",
+        "chinese": "检测是阴性？总算放心了。"
+      },
+      {
+        "english": "That's a relief—I thought I lost my keys.",
+        "chinese": "总算放心了——我以为钥匙丢了。"
+      },
+      {
+        "english": "She said that was a relief.",
+        "chinese": "她说总算放心了。"
+      }
+    ]
   },
   {
     "word": "I can't stand the noise.",
     "explains": "【厌恶】我受不了这噪音。｜句型：can't stand sth",
-    "freq": 1666
+    "freq": 1666,
+    "examples": [
+      {
+        "english": "I can't stand the noise from the street.",
+        "chinese": "我受不了街上的噪音。"
+      },
+      {
+        "english": "I can't stand the noise when I'm working.",
+        "chinese": "工作时我受不了噪音。"
+      },
+      {
+        "english": "He said he couldn't stand the noise.",
+        "chinese": "他说他受不了噪音。"
+      }
+    ]
   },
   {
     "word": "I'm fed up with waiting.",
     "explains": "【不满】我等烦了。｜句型：be fed up with",
-    "freq": 2655
+    "freq": 2655,
+    "examples": [
+      {
+        "english": "I'm fed up with waiting for the bus.",
+        "chinese": "我等公交等烦了。"
+      },
+      {
+        "english": "I'm fed up with waiting for his replies.",
+        "chinese": "我等他回复等烦了。"
+      },
+      {
+        "english": "She said she was fed up with waiting.",
+        "chinese": "她说她等烦了。"
+      }
+    ]
   },
   {
     "word": "It's not as bad as it looks.",
     "explains": "【比较】没看上去那么糟。｜句型：not as + 形容词 + as",
-    "freq": 335
+    "freq": 335,
+    "examples": [
+      {
+        "english": "The cut is deep, but it's not as bad as it looks.",
+        "chinese": "伤口很深，但没看上去那么糟。"
+      },
+      {
+        "english": "Don't worry—the exam is not as bad as it looks.",
+        "chinese": "别担心——考试没看上去那么难。"
+      },
+      {
+        "english": "He said it wasn't as bad as it looked.",
+        "chinese": "他说没看上去那么糟。"
+      }
+    ]
   },
   {
     "word": "The more you practice, the better you get.",
     "explains": "【比较】练得越多，进步越大。｜句型：the more..., the more...",
-    "freq": 1476
+    "freq": 1476,
+    "examples": [
+      {
+        "english": "The more you practice, the better you get at piano.",
+        "chinese": "练琴越多进步越大。"
+      },
+      {
+        "english": "The more you practice, the better you get at speaking.",
+        "chinese": "练得越多口语越好。"
+      },
+      {
+        "english": "She told him the more he practiced, the better he'd get.",
+        "chinese": "她告诉他练得越多进步越大。"
+      }
+    ]
   },
   {
     "word": "It's far more expensive than I expected.",
     "explains": "【比较】比我想的贵多了。｜far + 比较级",
-    "freq": 1873
+    "freq": 1873,
+    "examples": [
+      {
+        "english": "The hotel is far more expensive than I expected.",
+        "chinese": "酒店比我想的贵多了。"
+      },
+      {
+        "english": "It's far more expensive than I expected for a small town.",
+        "chinese": "小镇上这比我想的贵多了。"
+      },
+      {
+        "english": "He said it was far more expensive than expected.",
+        "chinese": "他说比预想的贵多了。"
+      }
+    ]
   },
   {
     "word": "This one is slightly cheaper.",
     "explains": "【比较】这个稍微便宜点。｜slightly + 比较级",
-    "freq": 6814
+    "freq": 6814,
+    "examples": [
+      {
+        "english": "This one is slightly cheaper but also smaller.",
+        "chinese": "这个稍微便宜但也小一点。"
+      },
+      {
+        "english": "This one is slightly cheaper—shall we take it?",
+        "chinese": "这个稍微便宜——我们买这个吧？"
+      },
+      {
+        "english": "She said that one was slightly cheaper.",
+        "chinese": "她说那个稍微便宜。"
+      }
+    ]
   },
   {
     "word": "Nothing beats a home-cooked meal.",
     "explains": "【比较】什么都比不上家常菜。｜句型：nothing beats...",
-    "freq": 3804
+    "freq": 3804,
+    "examples": [
+      {
+        "english": "Nothing beats a home-cooked meal after a long trip.",
+        "chinese": "长途旅行后没什么比得上家常菜。"
+      },
+      {
+        "english": "Nothing beats a home-cooked meal on a cold night.",
+        "chinese": "寒夜没什么比得上家常菜。"
+      },
+      {
+        "english": "He said nothing beats a home-cooked meal.",
+        "chinese": "他说没什么比得上家常菜。"
+      }
+    ]
   },
   {
     "word": "If it rains, we'll stay home.",
     "explains": "【条件】如果下雨，我们就待在家。｜主将从现：if + 一般现在时，主句用将来时",
-    "freq": 6675
+    "freq": 6675,
+    "examples": [
+      {
+        "english": "If it rains, we'll stay home and watch a movie.",
+        "chinese": "如果下雨我们就待在家看电影。"
+      },
+      {
+        "english": "If it rains, we'll stay home instead of hiking.",
+        "chinese": "如果下雨我们就不去徒步待在家。"
+      },
+      {
+        "english": "She said if it rained, they'd stay home.",
+        "chinese": "她说如果下雨他们就待在家。"
+      }
+    ]
   },
   {
     "word": "Unless you hurry, you'll miss the train.",
     "explains": "【条件】除非你快点，否则赶不上火车。｜连词：unless = if not",
-    "freq": 787
+    "freq": 787,
+    "examples": [
+      {
+        "english": "Unless you hurry, you'll miss the train.",
+        "chinese": "除非你快点，否则赶不上火车。"
+      },
+      {
+        "english": "Unless you hurry, you'll miss the last bus.",
+        "chinese": "除非你快点，否则赶不上末班车。"
+      },
+      {
+        "english": "He warned that unless I hurried, I'd miss the train.",
+        "chinese": "他警告我除非快点否则赶不上火车。"
+      }
+    ]
   },
   {
     "word": "As long as you're happy, I'm happy.",
     "explains": "【条件】只要你开心，我就开心。｜连词：as long as",
-    "freq": 296
+    "freq": 296,
+    "examples": [
+      {
+        "english": "As long as you're happy, I'm happy with your choice.",
+        "chinese": "只要你开心，我就满意你的选择。"
+      },
+      {
+        "english": "As long as you're happy, I'm happy—do what you love.",
+        "chinese": "只要你开心我就开心——做你喜欢的。"
+      },
+      {
+        "english": "She said as long as he was happy, she was happy.",
+        "chinese": "她说只要他开心她就开心。"
+      }
+    ]
   },
   {
     "word": "I stayed home because I felt sick.",
     "explains": "【原因】我因为不舒服待在家。｜连词：because",
-    "freq": 1695
+    "freq": 1695,
+    "examples": [
+      {
+        "english": "I stayed home because I felt sick this morning.",
+        "chinese": "今早我不舒服所以待在家。"
+      },
+      {
+        "english": "I stayed home because I felt sick and didn't want to spread it.",
+        "chinese": "我不舒服待在家以免传染。"
+      },
+      {
+        "english": "He said he'd stayed home because he felt sick.",
+        "chinese": "他说他不舒服所以待在家。"
+      }
+    ]
   },
   {
     "word": "Since you're here, let's start.",
     "explains": "【原因】既然你来了，我们就开始吧。｜连词：since 既然",
-    "freq": 312
+    "freq": 312,
+    "examples": [
+      {
+        "english": "Since you're here, let's start the meeting.",
+        "chinese": "既然你来了我们开始开会吧。"
+      },
+      {
+        "english": "Since you're here, let's talk about the plan.",
+        "chinese": "既然你来了我们谈谈计划。"
+      },
+      {
+        "english": "She said since I was there, we could start.",
+        "chinese": "她说既然我在那就开始吧。"
+      }
+    ]
   },
   {
     "word": "Thanks to your help, we finished on time.",
     "explains": "【原因】多亏你帮忙，我们按时完成了。｜短语：thanks to",
-    "freq": 840
+    "freq": 840,
+    "examples": [
+      {
+        "english": "Thanks to your help, we finished on time.",
+        "chinese": "多亏你帮忙我们按时完成了。"
+      },
+      {
+        "english": "Thanks to your help, the event was a success.",
+        "chinese": "多亏你帮忙活动成功了。"
+      },
+      {
+        "english": "He said thanks to my help, they finished on time.",
+        "chinese": "他说多亏我帮忙他们按时完成了。"
+      }
+    ]
   },
   {
     "word": "Even though it was late, she kept working.",
     "explains": "【让步】尽管很晚了，她还在工作。｜连词：even though",
-    "freq": 745
+    "freq": 745,
+    "examples": [
+      {
+        "english": "Even though it was late, she kept working on the report.",
+        "chinese": "尽管很晚了她还在写报告。"
+      },
+      {
+        "english": "Even though it was late, she kept working without a break.",
+        "chinese": "尽管很晚了她还在不停工作。"
+      },
+      {
+        "english": "He said even though it was late, she kept working.",
+        "chinese": "他说尽管很晚了她还在工作。"
+      }
+    ]
   },
   {
     "word": "No matter what happens, stay calm.",
     "explains": "【让步】无论发生什么，保持冷静。｜句型：no matter what",
-    "freq": 685
+    "freq": 685,
+    "examples": [
+      {
+        "english": "No matter what happens, stay calm and think.",
+        "chinese": "无论发生什么保持冷静思考。"
+      },
+      {
+        "english": "No matter what happens, stay calm and call me.",
+        "chinese": "无论发生什么都保持冷静给我打电话。"
+      },
+      {
+        "english": "She told us no matter what happened, to stay calm.",
+        "chinese": "她告诉我们无论发生什么都保持冷静。"
+      }
+    ]
   },
   {
     "word": "Although it's expensive, it's worth it.",
     "explains": "【让步】虽然贵，但值得。｜连词：although",
-    "freq": 1873
+    "freq": 1873,
+    "examples": [
+      {
+        "english": "Although it's expensive, it's worth it for the quality.",
+        "chinese": "虽然贵，但质量值得。"
+      },
+      {
+        "english": "Although it's expensive, it's worth it in the long run.",
+        "chinese": "虽然贵，但长远看值得。"
+      },
+      {
+        "english": "He said although it was expensive, it was worth it.",
+        "chinese": "他说虽然贵但值得。"
+      }
+    ]
   },
   {
     "word": "I came early so that I could get a good seat.",
     "explains": "【目的】我早来是为了占个好座位。｜句型：so that + 从句",
-    "freq": 990
+    "freq": 990,
+    "examples": [
+      {
+        "english": "I came early so that I could get a good seat.",
+        "chinese": "我早来是为了占个好座位。"
+      },
+      {
+        "english": "I came early so that I could talk to you before the meeting.",
+        "chinese": "我早来是为了会前跟你说句话。"
+      },
+      {
+        "english": "She said she'd come early so that she could get a good seat.",
+        "chinese": "她说她早来是为了占好座位。"
+      }
+    ]
   },
   {
     "word": "In order to save time, we took a taxi.",
     "explains": "【目的】为了省时间，我们打了车。｜短语：in order to + 动词",
-    "freq": 2211
+    "freq": 2211,
+    "examples": [
+      {
+        "english": "In order to save time, we took a taxi to the station.",
+        "chinese": "为了省时间我们打车去车站。"
+      },
+      {
+        "english": "In order to save time, we ordered food online.",
+        "chinese": "为了省时间我们在网上点餐。"
+      },
+      {
+        "english": "He said in order to save time, they took a taxi.",
+        "chinese": "他说为了省时间他们打了车。"
+      }
+    ]
   },
   {
     "word": "It's too heavy for me to lift.",
     "explains": "【结果】太重了，我搬不动。｜句型：too + 形容词 + for sb + to do",
-    "freq": 1647
+    "freq": 1647,
+    "examples": [
+      {
+        "english": "The box is too heavy for me to lift alone.",
+        "chinese": "这箱子太重我一人搬不动。"
+      },
+      {
+        "english": "It's too heavy for me to lift—can you help?",
+        "chinese": "太重了我搬不动——能帮忙吗？"
+      },
+      {
+        "english": "She said it was too heavy for her to lift.",
+        "chinese": "她说太重了她搬不动。"
+      }
+    ]
   },
   {
     "word": "I've been to Japan twice.",
     "explains": "【经历】我去过日本两次。｜句型：have been to（去过已回来）",
-    "freq": 2391
+    "freq": 2391,
+    "examples": [
+      {
+        "english": "I've been to Japan twice on business.",
+        "chinese": "我去过日本两次出差。"
+      },
+      {
+        "english": "I've been to Japan twice, both times in spring.",
+        "chinese": "我去过日本两次，都是春天。"
+      },
+      {
+        "english": "He said he'd been to Japan twice.",
+        "chinese": "他说他去过日本两次。"
+      }
+    ]
   },
   {
     "word": "I've never tried sushi before.",
     "explains": "【经历】我以前没吃过寿司。｜句型：never ... before",
-    "freq": 7210
+    "freq": 7210,
+    "examples": [
+      {
+        "english": "I've never tried sushi before—what do you recommend?",
+        "chinese": "我以前没吃过寿司——你推荐什么？"
+      },
+      {
+        "english": "I've never tried sushi before, so I'm nervous.",
+        "chinese": "我以前没吃过寿司，有点紧张。"
+      },
+      {
+        "english": "She said she'd never tried sushi before.",
+        "chinese": "她说她以前没吃过寿司。"
+      }
+    ]
   },
   {
     "word": "I used to live in Shanghai.",
     "explains": "【过去习惯】我以前住在上海。｜句型：used to do（现在不再）",
-    "freq": 7025
+    "freq": 7025,
+    "examples": [
+      {
+        "english": "I used to live in Shanghai when I was a child.",
+        "chinese": "我小时候住在上海。"
+      },
+      {
+        "english": "I used to live in Shanghai, but now I'm in Beijing.",
+        "chinese": "我以前住上海，现在在北京。"
+      },
+      {
+        "english": "He said he used to live in Shanghai.",
+        "chinese": "他说他以前住上海。"
+      }
+    ]
   },
   {
     "word": "I'm used to getting up early.",
     "explains": "【习惯】我习惯早起。｜句型：be used to + doing",
-    "freq": 694
+    "freq": 694,
+    "examples": [
+      {
+        "english": "I'm used to getting up early for work.",
+        "chinese": "我习惯早起上班。"
+      },
+      {
+        "english": "I'm used to getting up early, so six is fine.",
+        "chinese": "我习惯早起，六点没问题。"
+      },
+      {
+        "english": "She said she was used to getting up early.",
+        "chinese": "她说她习惯早起。"
+      }
+    ]
   },
   {
     "word": "I was about to leave when you called.",
     "explains": "【过去将来】你打电话时我正要走。｜句型：be about to do when...",
-    "freq": 291
+    "freq": 291,
+    "examples": [
+      {
+        "english": "I was about to leave when you called—perfect timing.",
+        "chinese": "你打电话时我正要走——来得正好。"
+      },
+      {
+        "english": "I was about to leave when you called, so I stayed.",
+        "chinese": "你打电话时我正要走，所以我留下了。"
+      },
+      {
+        "english": "He said he was about to leave when I called.",
+        "chinese": "他说我打电话时他正要走。"
+      }
+    ]
   },
   {
     "word": "I've just finished the report.",
     "explains": "【完成】我刚完成报告。｜just + 现在完成时",
-    "freq": 840
+    "freq": 840,
+    "examples": [
+      {
+        "english": "I've just finished the report—sending it now.",
+        "chinese": "我刚写完报告——现在发。"
+      },
+      {
+        "english": "I've just finished the report, so I can help you.",
+        "chinese": "我刚写完报告，可以帮你。"
+      },
+      {
+        "english": "She said she'd just finished the report.",
+        "chinese": "她说她刚写完报告。"
+      }
+    ]
   },
   {
     "word": "By the time I arrived, the meeting had ended.",
     "explains": "【过去完成】我到的时候会议已经结束了。｜句型：by the time + 过去完成时",
-    "freq": 1629
+    "freq": 1629,
+    "examples": [
+      {
+        "english": "By the time I arrived, the meeting had ended.",
+        "chinese": "我到的时候会议已经结束了。"
+      },
+      {
+        "english": "By the time I arrived, everyone had left.",
+        "chinese": "我到的时候大家都走了。"
+      },
+      {
+        "english": "He said by the time he arrived, the meeting had ended.",
+        "chinese": "他说他到的时候会议已经结束了。"
+      }
+    ]
   },
   {
     "word": "I'll have finished it by Friday.",
     "explains": "【将来完成】周五前我会完成。｜句型：will have done + by",
-    "freq": 1725
+    "freq": 1725,
+    "examples": [
+      {
+        "english": "I'll have finished it by Friday, I promise.",
+        "chinese": "我保证周五前完成。"
+      },
+      {
+        "english": "I'll have finished it by Friday if nothing comes up.",
+        "chinese": "如果没别的事我周五前能完成。"
+      },
+      {
+        "english": "She said she'd have finished it by Friday.",
+        "chinese": "她说她周五前会完成。"
+      }
+    ]
   },
   {
     "word": "She's been working here for five years.",
     "explains": "【持续】她在这儿工作五年了。｜句型：have been doing + for",
-    "freq": 397
+    "freq": 397,
+    "examples": [
+      {
+        "english": "She's been working here for five years.",
+        "chinese": "她在这儿工作五年了。"
+      },
+      {
+        "english": "She's been working here for five years and knows everyone.",
+        "chinese": "她在这工作五年了，认识所有人。"
+      },
+      {
+        "english": "He said she'd been working there for five years.",
+        "chinese": "他说她在那工作五年了。"
+      }
+    ]
   },
   {
     "word": "It's the first time I've seen this.",
     "explains": "【首次】这是我第一次见。｜句型：It's the first time + 现在完成时",
-    "freq": 280
+    "freq": 280,
+    "examples": [
+      {
+        "english": "It's the first time I've seen this kind of bird.",
+        "chinese": "这是我第一次见这种鸟。"
+      },
+      {
+        "english": "It's the first time I've seen this movie—it's great.",
+        "chinese": "这是我第一次看这部电影——很棒。"
+      },
+      {
+        "english": "She said it was the first time she'd seen this.",
+        "chinese": "她说这是她第一次见。"
+      }
+    ]
   },
   {
     "word": "The package will be delivered tomorrow.",
     "explains": "【被动】包裹明天送达。｜一般将来时被动：will be done",
-    "freq": 3136
+    "freq": 3136,
+    "examples": [
+      {
+        "english": "The package will be delivered tomorrow morning.",
+        "chinese": "包裹明天上午送达。"
+      },
+      {
+        "english": "The package will be delivered tomorrow, according to the tracking.",
+        "chinese": "物流显示包裹明天送达。"
+      },
+      {
+        "english": "He said the package would be delivered tomorrow.",
+        "chinese": "他说包裹明天送达。"
+      }
+    ]
   },
   {
     "word": "The road is being repaired.",
     "explains": "【被动进行】路正在修。｜现在进行时被动：is being done",
-    "freq": 9367
+    "freq": 9367,
+    "examples": [
+      {
+        "english": "The road is being repaired, so take another route.",
+        "chinese": "路在修，走别的路线。"
+      },
+      {
+        "english": "The road is being repaired and will reopen next week.",
+        "chinese": "路在修，下周重开。"
+      },
+      {
+        "english": "She said the road was being repaired.",
+        "chinese": "她说路在修。"
+      }
+    ]
   },
   {
     "word": "It is said that the building is haunted.",
     "explains": "【据说】据说这栋楼闹鬼。｜句型：It is said that...",
-    "freq": 5369
+    "freq": 5369,
+    "examples": [
+      {
+        "english": "It is said that the building is haunted.",
+        "chinese": "据说这栋楼闹鬼。"
+      },
+      {
+        "english": "It is said that the building is haunted, so nobody lives there.",
+        "chinese": "据说这楼闹鬼，所以没人住。"
+      },
+      {
+        "english": "He told us it was said that the building was haunted.",
+        "chinese": "他告诉我们据说这楼闹鬼。"
+      }
+    ]
   },
   {
     "word": "Mistakes were made.",
     "explains": "【被动/回避施事】犯了错误。｜不点明责任人的被动表达",
-    "freq": 2387
+    "freq": 2387,
+    "examples": [
+      {
+        "english": "Mistakes were made, and we apologize.",
+        "chinese": "犯了错误，我们道歉。"
+      },
+      {
+        "english": "Mistakes were made during the process, but we fixed them.",
+        "chinese": "过程中犯了错误，但我们改正了。"
+      },
+      {
+        "english": "He admitted that mistakes were made.",
+        "chinese": "他承认犯了错误。"
+      }
+    ]
   },
   {
     "word": "You're requested to arrive ten minutes early.",
     "explains": "【正式通知】请提前十分钟到。｜句型：be requested to do",
-    "freq": 4850
+    "freq": 4850,
+    "examples": [
+      {
+        "english": "You're requested to arrive ten minutes early for the interview.",
+        "chinese": "面试请提前十分钟到。"
+      },
+      {
+        "english": "You're requested to arrive ten minutes early and bring your ID.",
+        "chinese": "请提前十分钟到并带证件。"
+      },
+      {
+        "english": "She said we were requested to arrive ten minutes early.",
+        "chinese": "她说要求我们提前十分钟到。"
+      }
+    ]
   },
   {
     "word": "The results will be announced next week.",
     "explains": "【被动】结果下周公布。｜一般将来时被动",
-    "freq": 5604
+    "freq": 5604,
+    "examples": [
+      {
+        "english": "The results will be announced next week on the website.",
+        "chinese": "结果下周在网站公布。"
+      },
+      {
+        "english": "The results will be announced next week, so be patient.",
+        "chinese": "结果下周公布，耐心等待。"
+      },
+      {
+        "english": "He said the results would be announced next week.",
+        "chinese": "他说结果下周公布。"
+      }
+    ]
   },
   {
     "word": "This needs to be handled carefully.",
     "explains": "【被动/需要】这需要小心处理。｜句型：need to be done",
-    "freq": 4620
+    "freq": 4620,
+    "examples": [
+      {
+        "english": "This needs to be handled carefully—it's fragile.",
+        "chinese": "这需要小心处理——易碎。"
+      },
+      {
+        "english": "This needs to be handled carefully to avoid mistakes.",
+        "chinese": "这需要小心处理以免出错。"
+      },
+      {
+        "english": "She said it needed to be handled carefully.",
+        "chinese": "她说这需要小心处理。"
+      }
+    ]
   },
   {
     "word": "Nothing was damaged.",
     "explains": "【被动否定】没有东西损坏。｜被动语态否定",
-    "freq": 4202
+    "freq": 4202,
+    "examples": [
+      {
+        "english": "Nothing was damaged in the accident, luckily.",
+        "chinese": "幸运的是事故中没有东西损坏。"
+      },
+      {
+        "english": "Nothing was damaged, so we can reuse the boxes.",
+        "chinese": "什么都没坏，我们可以重复使用箱子。"
+      },
+      {
+        "english": "He said nothing was damaged.",
+        "chinese": "他说没有东西损坏。"
+      }
+    ]
   },
   {
     "word": "What a beautiful day!",
     "explains": "【感叹】多美好的一天！｜句型：What a + 形容词 + 名词!",
-    "freq": 370
+    "freq": 370,
+    "examples": [
+      {
+        "english": "What a beautiful day for a walk!",
+        "chinese": "多美好的一天，适合散步！"
+      },
+      {
+        "english": "What a beautiful day—let's go to the park.",
+        "chinese": "多美好的一天——我们去公园吧。"
+      },
+      {
+        "english": "She said what a beautiful day it was.",
+        "chinese": "她说多么美好的一天。"
+      }
+    ]
   },
   {
     "word": "How kind of you!",
     "explains": "【感叹】你真好！｜句型：How + 形容词!",
-    "freq": 211
+    "freq": 211,
+    "examples": [
+      {
+        "english": "You saved me a seat—how kind of you!",
+        "chinese": "你给我留了座位——你真好！"
+      },
+      {
+        "english": "How kind of you to bring flowers!",
+        "chinese": "你带花来真好！"
+      },
+      {
+        "english": "She said how kind of him it was.",
+        "chinese": "她说他真好。"
+      }
+    ]
   },
   {
     "word": "Never have I seen such a crowd.",
     "explains": "【倒装】我从没见过这么多人。｜否定词置句首引起倒装",
-    "freq": 1292
+    "freq": 1292,
+    "examples": [
+      {
+        "english": "Never have I seen such a crowd at the station.",
+        "chinese": "我从没见过车站这么多人。"
+      },
+      {
+        "english": "Never have I seen such a crowd for a book signing.",
+        "chinese": "我从没见过签售会这么多人。"
+      },
+      {
+        "english": "He said never had he seen such a crowd.",
+        "chinese": "他说他从没见过这么多人。"
+      }
+    ]
   },
   {
     "word": "Not only is he smart, but he's also kind.",
     "explains": "【倒装】他不仅聪明，还很善良。｜句型：Not only is..., but also...",
-    "freq": 911
+    "freq": 911,
+    "examples": [
+      {
+        "english": "Not only is he smart, but he's also kind.",
+        "chinese": "他不仅聪明还很善良。"
+      },
+      {
+        "english": "Not only is she a good singer, but she's also a great dancer.",
+        "chinese": "她不仅歌唱得好舞也跳得好。"
+      },
+      {
+        "english": "They said not only was he smart, but he was also kind.",
+        "chinese": "他们说他不只聪明还很善良。"
+      }
+    ]
   },
   {
     "word": "It was John who broke the window.",
     "explains": "【强调】是约翰打碎了窗户。｜强调句：It was ... who...",
-    "freq": 982
+    "freq": 982,
+    "examples": [
+      {
+        "english": "It was John who broke the window, not me.",
+        "chinese": "是约翰打碎了窗户，不是我。"
+      },
+      {
+        "english": "It was John who broke the window with his football.",
+        "chinese": "是约翰用足球打碎了窗户。"
+      },
+      {
+        "english": "She said it was John who had broken the window.",
+        "chinese": "她说是约翰打碎了窗户。"
+      }
+    ]
   },
   {
     "word": "What I need is a good sleep.",
     "explains": "【强调】我需要的是好好睡一觉。｜句型：What I need is...",
-    "freq": 425
+    "freq": 425,
+    "examples": [
+      {
+        "english": "What I need is a good sleep—I'm exhausted.",
+        "chinese": "我需要的是好好睡一觉——我累坏了。"
+      },
+      {
+        "english": "What I need is a good sleep and some coffee.",
+        "chinese": "我需要好好睡一觉和喝点咖啡。"
+      },
+      {
+        "english": "He said what he needed was a good sleep.",
+        "chinese": "他说他需要好好睡一觉。"
+      }
+    ]
   },
   {
     "word": "There's no way I'm giving up.",
     "explains": "【强调】我绝不会放弃。｜口语：no way",
-    "freq": 709
+    "freq": 709,
+    "examples": [
+      {
+        "english": "There's no way I'm giving up now—I'm almost there.",
+        "chinese": "我绝不会现在放弃——我快成功了。"
+      },
+      {
+        "english": "There's no way I'm giving up on this project.",
+        "chinese": "我绝不会放弃这个项目。"
+      },
+      {
+        "english": "She said there was no way she was giving up.",
+        "chinese": "她说她绝不会放弃。"
+      }
+    ]
   },
   {
     "word": "The sooner, the better.",
     "explains": "【比较/省略】越早越好。｜句型：the + 比较级, the + 比较级",
-    "freq": 1856
+    "freq": 1856,
+    "examples": [
+      {
+        "english": "Can you come earlier? The sooner, the better.",
+        "chinese": "你能早点来吗？越早越好。"
+      },
+      {
+        "english": "Let's start now—the sooner, the better.",
+        "chinese": "我们现在开始吧——越早越好。"
+      },
+      {
+        "english": "He said the sooner the better for the repair.",
+        "chinese": "他说维修越早越好。"
+      }
+    ]
   },
   {
     "word": "Could we push the meeting to three?",
     "explains": "【改期】会议能推到三点吗？｜搭配：push sth to",
-    "freq": 1065
+    "freq": 1065,
+    "examples": [
+      {
+        "english": "Could we push the meeting to three this afternoon?",
+        "chinese": "会议能推到今天下午三点吗？"
+      },
+      {
+        "english": "Could we push the meeting to three instead of two?",
+        "chinese": "会议能从两点推到三点吗？"
+      },
+      {
+        "english": "She asked if we could push the meeting to three.",
+        "chinese": "她问能否把会议推到三点。"
+      }
+    ]
   },
   {
     "word": "I'm afraid I can't make it.",
     "explains": "【缺席】恐怕我去不了。｜委婉：I'm afraid + 从句",
-    "freq": 424
+    "freq": 424,
+    "examples": [
+      {
+        "english": "I'm afraid I can't make it to dinner tonight.",
+        "chinese": "恐怕今晚晚饭我去不了。"
+      },
+      {
+        "english": "I'm afraid I can't make it—something came up.",
+        "chinese": "恐怕我去不了——临时有事。"
+      },
+      {
+        "english": "He said he was afraid he couldn't make it.",
+        "chinese": "他说恐怕他去不了。"
+      }
+    ]
   },
   {
     "word": "Let's get started.",
     "explains": "【会议】我们开始吧。｜口语开场",
-    "freq": 465
+    "freq": 465,
+    "examples": [
+      {
+        "english": "Everyone's here—let's get started.",
+        "chinese": "大家都到了——我们开始吧。"
+      },
+      {
+        "english": "Let's get started before it gets too late.",
+        "chinese": "趁不太晚我们开始吧。"
+      },
+      {
+        "english": "She said let's get started and opened the file.",
+        "chinese": "她说我们开始吧并打开了文件。"
+      }
+    ]
   },
   {
     "word": "Could you walk me through it?",
     "explains": "【讲解】你能带我过一遍吗？｜短语动词：walk sb through",
-    "freq": 489
+    "freq": 489,
+    "examples": [
+      {
+        "english": "Could you walk me through the process step by step?",
+        "chinese": "能带我一步步过一遍流程吗？"
+      },
+      {
+        "english": "Could you walk me through how to use this app?",
+        "chinese": "能带我过一遍怎么用这个应用吗？"
+      },
+      {
+        "english": "He asked me to walk him through it.",
+        "chinese": "他让我带他过一遍。"
+      }
+    ]
   },
   {
     "word": "Let's circle back to that later.",
     "explains": "【会议】那个我们稍后再谈。｜短语动词：circle back to",
-    "freq": 2600
+    "freq": 2600,
+    "examples": [
+      {
+        "english": "Let's circle back to that later—we have other topics.",
+        "chinese": "那个我们稍后再谈——还有其他议题。"
+      },
+      {
+        "english": "Let's circle back to that later after the budget discussion.",
+        "chinese": "预算讨论后我们再谈那个。"
+      },
+      {
+        "english": "She said let's circle back to that later.",
+        "chinese": "她说那个稍后再谈。"
+      }
+    ]
   },
   {
     "word": "Just to make sure we're on the same page…",
     "explains": "【对齐】确认一下我们理解一致……｜习语：on the same page",
-    "freq": 1860
+    "freq": 1860,
+    "examples": [
+      {
+        "english": "Just to make sure we're on the same page, the deadline is Friday.",
+        "chinese": "确认一下我们理解一致，截止日期是周五。"
+      },
+      {
+        "english": "Just to make sure we're on the same page, you handle the design.",
+        "chinese": "确认一下，你负责设计。"
+      },
+      {
+        "english": "He said just to make sure they were on the same page.",
+        "chinese": "他说确认一下大家理解一致。"
+      }
+    ]
   },
   {
     "word": "I'll follow up by email.",
     "explains": "【跟进】我会邮件跟进。｜短语动词：follow up",
-    "freq": 5521
+    "freq": 5521,
+    "examples": [
+      {
+        "english": "I'll follow up by email with the details.",
+        "chinese": "我会邮件跟进细节。"
+      },
+      {
+        "english": "I'll follow up by email tomorrow morning.",
+        "chinese": "我明天上午邮件跟进。"
+      },
+      {
+        "english": "She said she'd follow up by email.",
+        "chinese": "她说她会邮件跟进。"
+      }
+    ]
   },
   {
     "word": "Could you send over the details?",
     "explains": "【请求】能把细节发给我吗？｜短语动词：send over",
-    "freq": 1839
+    "freq": 1839,
+    "examples": [
+      {
+        "english": "Could you send over the details by tomorrow?",
+        "chinese": "能在明天前把细节发给我吗？"
+      },
+      {
+        "english": "Could you send over the details of the offer?",
+        "chinese": "能把报价细节发给我吗？"
+      },
+      {
+        "english": "He asked me to send over the details.",
+        "chinese": "他让我把细节发过去。"
+      }
+    ]
   },
   {
     "word": "Let's take this offline.",
     "explains": "【会议】这个我们私下再聊。｜习语：take sth offline",
-    "freq": 18595
+    "freq": 18595,
+    "examples": [
+      {
+        "english": "Let's take this offline and discuss it privately.",
+        "chinese": "这个我们私下再聊。"
+      },
+      {
+        "english": "Let's take this offline after the meeting.",
+        "chinese": "会后我们私下谈这个。"
+      },
+      {
+        "english": "She suggested taking it offline.",
+        "chinese": "她建议私下谈。"
+      }
+    ]
   },
   {
     "word": "Thanks everyone for your time.",
     "explains": "【会议结束】谢谢大家的时间。｜会议收尾",
-    "freq": 321
+    "freq": 321,
+    "examples": [
+      {
+        "english": "Thanks everyone for your time—see you next week.",
+        "chinese": "谢谢大家的时间——下周见。"
+      },
+      {
+        "english": "Thanks everyone for your time and input.",
+        "chinese": "谢谢大家的时间和意见。"
+      },
+      {
+        "english": "He closed with thanks everyone for your time.",
+        "chinese": "他以谢谢大家的时间结束。"
+      }
+    ]
   },
   {
     "word": "I'm majoring in computer science.",
     "explains": "【学习】我主修计算机科学。｜搭配：major in",
-    "freq": 39111
+    "freq": 39111,
+    "examples": [
+      {
+        "english": "I'm majoring in computer science at university.",
+        "chinese": "我在大学主修计算机科学。"
+      },
+      {
+        "english": "I'm majoring in computer science and minoring in math.",
+        "chinese": "我主修计算机辅修数学。"
+      },
+      {
+        "english": "She said she was majoring in computer science.",
+        "chinese": "她说她主修计算机科学。"
+      }
+    ]
   },
   {
     "word": "I'm preparing for an exam.",
     "explains": "【学习】我在备考。｜搭配：prepare for",
-    "freq": 4210
+    "freq": 4210,
+    "examples": [
+      {
+        "english": "I'm preparing for an exam next week, so I'm busy.",
+        "chinese": "我下周考试在备考，所以很忙。"
+      },
+      {
+        "english": "I'm preparing for an exam—can we meet later?",
+        "chinese": "我在备考——晚点见行吗？"
+      },
+      {
+        "english": "He said he was preparing for an exam.",
+        "chinese": "他说他在备考。"
+      }
+    ]
   },
   {
     "word": "Could you explain this again?",
     "explains": "【学习】能再讲一遍吗？｜请求解释",
-    "freq": 695
+    "freq": 695,
+    "examples": [
+      {
+        "english": "Could you explain this again more slowly?",
+        "chinese": "能再慢一点解释一遍吗？"
+      },
+      {
+        "english": "Could you explain this again with an example?",
+        "chinese": "能再举个例子解释一遍吗？"
+      },
+      {
+        "english": "She asked me to explain it again.",
+        "chinese": "她让我再解释一遍。"
+      }
+    ]
   },
   {
     "word": "I didn't quite get the last part.",
     "explains": "【学习】最后一部分我没太懂。｜搭配：get 理解",
-    "freq": 428
+    "freq": 428,
+    "examples": [
+      {
+        "english": "I didn't quite get the last part—could you repeat?",
+        "chinese": "最后一部分我没太懂——能重复吗？"
+      },
+      {
+        "english": "I didn't quite get the last part about the formula.",
+        "chinese": "关于公式的最后部分我没太懂。"
+      },
+      {
+        "english": "He said he didn't quite get the last part.",
+        "chinese": "他说最后一部分没太懂。"
+      }
+    ]
   },
   {
     "word": "Practice makes perfect.",
     "explains": "【谚语】熟能生巧。｜固定谚语",
-    "freq": 1476
+    "freq": 1476,
+    "examples": [
+      {
+        "english": "Keep going—practice makes perfect.",
+        "chinese": "继续——熟能生巧。"
+      },
+      {
+        "english": "Practice makes perfect, so don't give up.",
+        "chinese": "熟能生巧，别放弃。"
+      },
+      {
+        "english": "She believes practice makes perfect.",
+        "chinese": "她相信熟能生巧。"
+      }
+    ]
   },
   {
     "word": "I learn best by doing.",
     "explains": "【学习方式】我通过动手学得最好。｜句型：by + doing",
-    "freq": 691
+    "freq": 691,
+    "examples": [
+      {
+        "english": "I learn best by doing, not by reading.",
+        "chinese": "我通过动手学得最好，不是看书。"
+      },
+      {
+        "english": "I learn best by doing, so let me try.",
+        "chinese": "我动手学得最好，让我试试。"
+      },
+      {
+        "english": "He said he learned best by doing.",
+        "chinese": "他说他动手学得最好。"
+      }
+    ]
   },
   {
     "word": "I'm thinking of taking a course online.",
     "explains": "【计划】我在考虑上网课。｜句型：think of + doing",
-    "freq": 2728
+    "freq": 2728,
+    "examples": [
+      {
+        "english": "I'm thinking of taking a course online in programming.",
+        "chinese": "我在考虑上网课学编程。"
+      },
+      {
+        "english": "I'm thinking of taking a course online to improve my English.",
+        "chinese": "我在考虑上网课提高英语。"
+      },
+      {
+        "english": "She said she was thinking of taking a course online.",
+        "chinese": "她说她在考虑上网课。"
+      }
+    ]
   },
   {
     "word": "How did you do on the test?",
     "explains": "【考试】你考得怎么样？｜搭配：do on a test",
-    "freq": 850
+    "freq": 850,
+    "examples": [
+      {
+        "english": "How did you do on the test yesterday?",
+        "chinese": "你昨天考得怎么样？"
+      },
+      {
+        "english": "How did you do on the test—did you pass?",
+        "chinese": "考得怎么样——过了吗？"
+      },
+      {
+        "english": "He asked how I did on the test.",
+        "chinese": "他问我考得怎么样。"
+      }
+    ]
   },
   {
     "word": "Can you hear me now?",
     "explains": "【视频通话】现在能听见吗？｜通话确认",
-    "freq": 236
+    "freq": 236,
+    "examples": [
+      {
+        "english": "Can you hear me now? I changed my headset.",
+        "chinese": "现在能听见吗？我换了耳机。"
+      },
+      {
+        "english": "Can you hear me now? The connection was bad.",
+        "chinese": "现在能听见吗？刚才信号不好。"
+      },
+      {
+        "english": "She asked if I could hear her now.",
+        "chinese": "她问我现在能否听见。"
+      }
+    ]
   },
   {
     "word": "You're on mute.",
     "explains": "【视频通话】你静音了。｜搭配：on mute",
-    "freq": 8693
+    "freq": 8693,
+    "examples": [
+      {
+        "english": "You're on mute—we can't hear you.",
+        "chinese": "你静音了——我们听不见。"
+      },
+      {
+        "english": "You're on mute, so please unmute yourself.",
+        "chinese": "你静音了，请取消静音。"
+      },
+      {
+        "english": "He told her she was on mute.",
+        "chinese": "他告诉她她静音了。"
+      }
+    ]
   },
   {
     "word": "Sorry, my connection dropped.",
     "explains": "【网络】抱歉，我掉线了。｜动词：drop 掉线",
-    "freq": 1901
+    "freq": 1901,
+    "examples": [
+      {
+        "english": "Sorry, my connection dropped—what did I miss?",
+        "chinese": "抱歉我掉线了——错过了什么？"
+      },
+      {
+        "english": "Sorry, my connection dropped in the middle.",
+        "chinese": "抱歉我中途掉线了。"
+      },
+      {
+        "english": "She said sorry, her connection had dropped.",
+        "chinese": "她说抱歉她掉线了。"
+      }
+    ]
   },
   {
     "word": "Let me share my screen.",
     "explains": "【会议】我共享一下屏幕。｜搭配：share screen",
-    "freq": 2533
+    "freq": 2533,
+    "examples": [
+      {
+        "english": "Let me share my screen so you can see the chart.",
+        "chinese": "我共享屏幕你们看图表。"
+      },
+      {
+        "english": "Let me share my screen and show the design.",
+        "chinese": "我共享屏幕展示设计。"
+      },
+      {
+        "english": "He said let him share his screen.",
+        "chinese": "他说让他共享屏幕。"
+      }
+    ]
   },
   {
     "word": "I'll send you the link.",
     "explains": "【网络】我把链接发你。｜简单承诺",
-    "freq": 3167
+    "freq": 3167,
+    "examples": [
+      {
+        "english": "I'll send you the link before the meeting.",
+        "chinese": "会前我把链接发你。"
+      },
+      {
+        "english": "I'll send you the link to the document.",
+        "chinese": "我把文档链接发你。"
+      },
+      {
+        "english": "She said she'd send me the link.",
+        "chinese": "她说会把链接发我。"
+      }
+    ]
   },
   {
     "word": "Did you get my message?",
     "explains": "【消息】你收到我的消息了吗？｜确认送达",
-    "freq": 813
+    "freq": 813,
+    "examples": [
+      {
+        "english": "Did you get my message about the change?",
+        "chinese": "你收到我关于变更的消息了吗？"
+      },
+      {
+        "english": "Did you get my message? I sent it this morning.",
+        "chinese": "你收到我的消息了吗？我早上发的。"
+      },
+      {
+        "english": "He asked if I'd got his message.",
+        "chinese": "他问我是否收到他的消息。"
+      }
+    ]
   }
 ]

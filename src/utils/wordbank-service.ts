@@ -95,6 +95,8 @@ export interface LoadStrategy {
   priority: 'local' | 'online';   // 加载策略
   useCache: boolean;              // 是否使用缓存
   timeout: number;                // 超时时间(ms)
+  /** 词库变体：'examples' = 带例句版（远程 CDN），缺省 = 本地标准版 */
+  variant?: 'examples';
 }
 
 // 默认加载策略：仅使用本地词库
@@ -103,6 +105,15 @@ export const DEFAULT_STRATEGY: LoadStrategy = {
   useCache: true,
   timeout: 5000,
 };
+
+/**
+ * 支持远程「带例句版」的词库（大词库不随包附带例句，按需从 CDN 加载）。
+ * 本地文件仍是标准版（无例句），只有显式指定 variant:'examples' 时才走远程。
+ * 商店包关闭远程兜底，商店用户只能用本地标准版（审核合规）。
+ */
+export const EXAMPLES_VARIANT_BANKS: ReadonlySet<WordBankType> = new Set<WordBankType>([
+  'level8', 'toefl', 'gre', 'sat', 'kaoyan', 'ielts',
+]);
 
 // 词库信息列表（从本地 wordbanks 目录加载）
 // 商店版只打包基础词库（考试词汇、多语言分级、核心短语）；
@@ -207,6 +218,11 @@ const CACHE_KEY_PREFIX = 'wordbank_cache_v3_';  // 更新版本号使旧缓存�
 const CACHE_EXPIRY = 7 * 24 * 60 * 60 * 1000; // 7天过期
 const MIN_WORDBANK_SIZE = 20; // 最小有效词库大小，小于此值认为缓存无效
 
+/** 缓存 key：变体版加后缀隔离，避免与标准版互相污染 */
+function cacheKeyOf(type: WordBankType, variant?: 'examples'): string {
+  return CACHE_KEY_PREFIX + type + (variant === 'examples' ? '_examples' : '');
+}
+
 interface CacheData {
   timestamp: number;
   words: Word[];
@@ -215,9 +231,9 @@ interface CacheData {
 /**
  * 从缓存获取词库
  */
-function getFromCache(type: WordBankType): Word[] | null {
+function getFromCache(type: WordBankType, variant?: 'examples'): Word[] | null {
   try {
-    const cacheKey = CACHE_KEY_PREFIX + type;
+    const cacheKey = cacheKeyOf(type, variant);
     const cached = localStorage.getItem(cacheKey);
     if (!cached) return null;
 
@@ -248,9 +264,9 @@ function getFromCache(type: WordBankType): Word[] | null {
 /**
  * 保存到缓存
  */
-function saveToCache(type: WordBankType, words: Word[]): void {
+function saveToCache(type: WordBankType, words: Word[], variant?: 'examples'): void {
   try {
-    const cacheKey = CACHE_KEY_PREFIX + type;
+    const cacheKey = cacheKeyOf(type, variant);
     const data: CacheData = {
       timestamp: Date.now(),
       words,
@@ -303,11 +319,14 @@ async function loadLocalWordBank(type: WordBankType): Promise<Word[] | null> {
 /**
  * 从远程 CDN 按需加载词库（未注册远程地址的类型直接返回 null）
  */
-async function loadRemoteWordBank(type: WordBankType): Promise<Word[] | null> {
-  if (!REMOTE_ENABLED_TYPES.has(type)) return null;
-  const remoteUrl = `${REMOTE_WORDBANK_BASE}/${type}.json`;
+async function loadRemoteWordBank(type: WordBankType, variant?: 'examples'): Promise<Word[] | null> {
+  // 带例句版：大词库按需从 CDN 拉取；标准版：仅白名单内词库兜底
+  const isExamples = variant === 'examples';
+  if (isExamples ? !EXAMPLES_VARIANT_BANKS.has(type) : !REMOTE_ENABLED_TYPES.has(type)) return null;
+  const fileName = isExamples ? `${type}-examples` : type;
+  const remoteUrl = `${REMOTE_WORDBANK_BASE}/${fileName}.json`;
   try {
-    console.log(`[WordBank] 尝试远程加载词库: ${type} from ${remoteUrl}`);
+    console.log(`[WordBank] 尝试远程加载词库: ${type}${isExamples ? '(带例句)' : ''} from ${remoteUrl}`);
     const response = await fetch(remoteUrl, { method: 'GET', headers: { 'Accept': 'application/json' } });
     if (!response.ok) {
       console.warn(`[WordBank] 远程词库请求失败: ${response.status} ${response.statusText}`);
@@ -370,9 +389,9 @@ function loadRootsFromAffixData(): Word[] {
 }
 
 /**
- * 获取词库（仅使用本地词库）
+ * 获取词库
  * @param type 词库类型
- * @param strategy 加载策略配置
+ * @param strategy 加载策略配置（variant:'examples' 走 CDN 加载带例句版）
  * @returns 单词列表
  */
 export async function fetchWordBank(
@@ -389,21 +408,35 @@ export async function fetchWordBank(
     return words;
   }
 
-  // 先检查缓存
+  // 先检查缓存（变体版用独立 key）
   if (config.useCache) {
-    const cached = getFromCache(type);
+    const cached = getFromCache(type, config.variant);
     if (cached) {
-      console.log(`[WordBank] 使用缓存: ${type}, 单词数: ${cached.length}`);
+      console.log(`[WordBank] 使用缓存: ${type}${config.variant ? '/' + config.variant : ''}, 单词数: ${cached.length}`);
       return cached;
     }
   }
 
-  // 仅加载本地词库
+  // 带例句版：优先 CDN（本地标准版无例句，不满足需求）。商店包无此入口。
+  if (config.variant === 'examples' && !IS_STORE_PACKAGE) {
+    const remoteWords = await loadRemoteWordBank(type, config.variant);
+    if (remoteWords && remoteWords.length > 0) {
+      if (config.useCache) {
+        saveToCache(type, remoteWords, config.variant);
+      }
+      console.log(`[WordBank] 返回带例句词库: ${type}, 单词数: ${remoteWords.length}`);
+      return remoteWords;
+    }
+    // CDN 失败：退回本地标准版（无例句但可用）
+    console.warn(`[WordBank] 带例句版加载失败，退回本地标准版: ${type}`);
+  }
+
+  // 加载本地词库
   let words = await loadLocalWordBank(type);
 
-  // 本地缺失且属于远程兜底类型时，尝试 CDN 按需下载。
+  // 本地缺失且属于远程兜底类型时，尝试 CDN 按需下载（标准版）。
   // 商店包关闭该兜底：只使用随包审核过的本地基础词库，避免从 CDN 拉取未随包内容（版权风险）。
-  if (!IS_STORE_PACKAGE && (!words || words.length === 0)) {
+  if (!IS_STORE_PACKAGE && config.variant !== 'examples' && (!words || words.length === 0)) {
     const remoteWords = await loadRemoteWordBank(type);
     if (remoteWords && remoteWords.length > 0) {
       if (config.useCache) {
@@ -414,9 +447,9 @@ export async function fetchWordBank(
   }
 
   if (words && words.length > 0) {
-    // 保存到缓存
+    // 保存到缓存（带例句版回退时用变体 key，避免污染标准版缓存）
     if (config.useCache) {
-      saveToCache(type, words);
+      saveToCache(type, words, config.variant);
     }
     console.log(`[WordBank] 返回本地词库: ${type}, 单词数: ${words.length}`);
     return words;
@@ -447,6 +480,12 @@ function normalizeWords(data: any[]): Word[] {
       : (item.translation || item.meaning || item.explains || ''),
     itemType: item.itemType || inferItemType(item.word || item.text || ''),
     freq: typeof item.freq === 'number' && item.freq > 0 ? item.freq : undefined,
+    // 内置词库例句（自编原创/公有领域口径）：透传供列表展示；旧词库或脏数据无有效例句时保持缺省
+    examples: (() => {
+      if (!Array.isArray(item.examples)) return undefined
+      const valid = item.examples.filter((e: any) => e && typeof e.english === 'string' && typeof e.chinese === 'string')
+      return valid.length > 0 ? valid : undefined
+    })(),
     isReview: true,  // 新导入的词默认为待复习状态
     ctime: new Date(),
     learnDate: new Date(),

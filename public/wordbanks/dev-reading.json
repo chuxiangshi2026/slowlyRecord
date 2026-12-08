@@ -2,815 +2,2455 @@
   {
     "word": "Let me check the docs.",
     "explains": "我查下文档",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "Let me check the docs before I answer.",
+        "chinese": "我查下文档再回答。"
+      },
+      {
+        "english": "Let me check the docs for the exact parameter order.",
+        "chinese": "我查下文档确认参数顺序。"
+      }
+    ]
   },
   {
     "word": "How to use this API?",
     "explains": "这个 API 怎么用？",
-    "freq": 310
+    "freq": 310,
+    "examples": [
+      {
+        "english": "How to use this API for batch requests?",
+        "chinese": "这个 API 怎么批量请求？"
+      },
+      {
+        "english": "How to use this API without an API key?",
+        "chinese": "这个 API 不用密钥怎么用？"
+      }
+    ]
   },
   {
     "word": "See the README for details.",
     "explains": "详见 README",
-    "freq": 1839
+    "freq": 1839,
+    "examples": [
+      {
+        "english": "See the README for details on the setup.",
+        "chinese": "配置细节详见 README。"
+      },
+      {
+        "english": "See the README for details about environment variables.",
+        "chinese": "环境变量细节详见 README。"
+      }
+    ]
   },
   {
     "word": "Follow the steps below.",
     "explains": "按以下步骤操作",
-    "freq": 2373
+    "freq": 2373,
+    "examples": [
+      {
+        "english": "Follow the steps below to install it.",
+        "chinese": "按以下步骤安装。"
+      },
+      {
+        "english": "Follow the steps below to migrate the data.",
+        "chinese": "按以下步骤迁移数据。"
+      }
+    ]
   },
   {
     "word": "Prerequisites:",
-    "explains": "前置条件："
+    "explains": "前置条件：",
+    "examples": [
+      {
+        "english": "Prerequisites: Node 18 and a working database.",
+        "chinese": "前置条件：Node 18 和可用的数据库。"
+      },
+      {
+        "english": "Prerequisites: an API key and network access.",
+        "chinese": "前置条件：API 密钥和网络访问。"
+      }
+    ]
   },
   {
     "word": "Installation:",
     "explains": "安装：",
-    "freq": 15086
+    "freq": 15086,
+    "examples": [
+      {
+        "english": "Installation: run npm install and copy the config.",
+        "chinese": "安装：运行 npm install 并复制配置。"
+      },
+      {
+        "english": "Installation: download the binary and add it to PATH.",
+        "chinese": "安装：下载二进制并加入 PATH。"
+      }
+    ]
   },
   {
     "word": "Quick start",
     "explains": "快速开始",
-    "freq": 712
+    "freq": 712,
+    "examples": [
+      {
+        "english": "Quick start: three commands and you're running.",
+        "chinese": "快速开始：三条命令就跑起来。"
+      },
+      {
+        "english": "Quick start is in the first section of the docs.",
+        "chinese": "快速开始在文档第一节。"
+      }
+    ]
   },
   {
     "word": "Get started in 5 minutes.",
     "explains": "5 分钟上手",
-    "freq": 465
+    "freq": 465,
+    "examples": [
+      {
+        "english": "Get started in 5 minutes with the template.",
+        "chinese": "用模板 5 分钟上手。"
+      },
+      {
+        "english": "Get started in 5 minutes—no config needed.",
+        "chinese": "5 分钟上手——不用配置。"
+      }
+    ]
   },
   {
     "word": "Configuration options",
     "explains": "配置项",
-    "freq": 23893
+    "freq": 23893,
+    "examples": [
+      {
+        "english": "Configuration options are listed in section two.",
+        "chinese": "配置项在第二节列出。"
+      },
+      {
+        "english": "Configuration options include timeout and retries.",
+        "chinese": "配置项包括超时和重试。"
+      }
+    ]
   },
   {
     "word": "Default values",
     "explains": "默认值",
-    "freq": 10880
+    "freq": 10880,
+    "examples": [
+      {
+        "english": "Default values are shown in the table.",
+        "chinese": "默认值在表格里。"
+      },
+      {
+        "english": "Default values may differ per version.",
+        "chinese": "默认值可能因版本不同。"
+      }
+    ]
   },
   {
     "word": "Environment variables",
     "explains": "环境变量",
-    "freq": 19298
+    "freq": 19298,
+    "examples": [
+      {
+        "english": "Environment variables are read at startup.",
+        "chinese": "环境变量在启动时读取。"
+      },
+      {
+        "english": "Environment variables should not be committed.",
+        "chinese": "环境变量不应提交到仓库。"
+      }
+    ]
   },
   {
     "word": "See also",
     "explains": "参见",
-    "freq": 301
+    "freq": 301,
+    "examples": [
+      {
+        "english": "See also the migration guide.",
+        "chinese": "参见迁移指南。"
+      },
+      {
+        "english": "See also the related section on caching.",
+        "chinese": "参见缓存的相关系节。"
+      }
+    ]
   },
   {
     "word": "Related topics",
     "explains": "相关主题",
-    "freq": 18039
+    "freq": 18039,
+    "examples": [
+      {
+        "english": "Related topics are linked at the bottom.",
+        "chinese": "相关主题在底部链接。"
+      },
+      {
+        "english": "Related topics include authentication and retries.",
+        "chinese": "相关主题包括认证和重试。"
+      }
+    ]
   },
   {
     "word": "Full API reference",
     "explains": "完整 API 参考",
-    "freq": 5385
+    "freq": 5385,
+    "examples": [
+      {
+        "english": "Full API reference is on the website.",
+        "chinese": "完整 API 参考在网站上。"
+      },
+      {
+        "english": "Full API reference includes all methods.",
+        "chinese": "完整 API 参考包含所有方法。"
+      }
+    ]
   },
   {
     "word": "Method signature",
     "explains": "方法签名",
-    "freq": 4293
+    "freq": 4293,
+    "examples": [
+      {
+        "english": "Method signature is shown below the heading.",
+        "chinese": "方法签名在标题下方。"
+      },
+      {
+        "english": "Method signature takes two arguments.",
+        "chinese": "方法签名接收两个参数。"
+      }
+    ]
   },
   {
     "word": "Parameters",
     "explains": "参数",
-    "freq": 13297
+    "freq": 13297,
+    "examples": [
+      {
+        "english": "Parameters are documented in the table.",
+        "chinese": "参数在表格里记录。"
+      },
+      {
+        "english": "Parameters are optional unless marked required.",
+        "chinese": "除非标为必填，参数都是可选的。"
+      }
+    ]
   },
   {
     "word": "Return value",
     "explains": "返回值",
-    "freq": 2205
+    "freq": 2205,
+    "examples": [
+      {
+        "english": "Return value is a promise of the result.",
+        "chinese": "返回值是结果的 Promise。"
+      },
+      {
+        "english": "Return value is null when nothing matches.",
+        "chinese": "无匹配时返回值为 null。"
+      }
+    ]
   },
   {
     "word": "Arguments",
     "explains": "参数（函数入参）",
-    "freq": 7435
+    "freq": 7435,
+    "examples": [
+      {
+        "english": "Arguments are passed in order.",
+        "chinese": "参数按顺序传入。"
+      },
+      {
+        "english": "Arguments can be omitted after the second.",
+        "chinese": "第二个之后参数可省略。"
+      }
+    ]
   },
   {
     "word": "Optional parameter",
     "explains": "可选参数",
-    "freq": 31345
+    "freq": 31345,
+    "examples": [
+      {
+        "english": "Optional parameter defaults to false.",
+        "chinese": "可选参数默认 false。"
+      },
+      {
+        "english": "Optional parameter controls the cache behavior.",
+        "chinese": "可选参数控制缓存行为。"
+      }
+    ]
   },
   {
     "word": "Required parameter",
     "explains": "必填参数",
-    "freq": 31345
+    "freq": 31345,
+    "examples": [
+      {
+        "english": "Required parameter must be a string.",
+        "chinese": "必填参数必须是字符串。"
+      },
+      {
+        "english": "Required parameter is missing, hence the error.",
+        "chinese": "缺必填参数，所以报错。"
+      }
+    ]
   },
   {
     "word": "Side effects",
     "explains": "副作用",
-    "freq": 3332
+    "freq": 3332,
+    "examples": [
+      {
+        "english": "Side effects include writing to disk.",
+        "chinese": "副作用包括写磁盘。"
+      },
+      {
+        "english": "Side effects are documented in the notes.",
+        "chinese": "副作用在备注里记录。"
+      }
+    ]
   },
   {
     "word": "Raises",
     "explains": "抛出的异常",
-    "freq": 10265
+    "freq": 10265,
+    "examples": [
+      {
+        "english": "Raises a TypeError if the input is not a string.",
+        "chinese": "输入非字符串时抛出 TypeError。"
+      },
+      {
+        "english": "Raises an exception on network failure.",
+        "chinese": "网络失败时抛出异常。"
+      }
+    ]
   },
   {
     "word": "Raises an exception when ...",
     "explains": "当...时抛出异常",
-    "freq": 10265
+    "freq": 10265,
+    "examples": [
+      {
+        "english": "Raises an exception when the file is missing.",
+        "chinese": "文件缺失时抛出异常。"
+      },
+      {
+        "english": "Raises an exception when the token expires.",
+        "chinese": "token 过期时抛出异常。"
+      }
+    ]
   },
   {
     "word": "Throws if the input is null.",
     "explains": "输入为 null 时抛错",
-    "freq": 25903
+    "freq": 25903,
+    "examples": [
+      {
+        "english": "Throws if the input is null, so guard it.",
+        "chinese": "输入为 null 时抛错，先防护。"
+      },
+      {
+        "english": "Throws if the input is null in strict mode.",
+        "chinese": "严格模式下输入为 null 时抛错。"
+      }
+    ]
   },
   {
     "word": "Supported platforms",
     "explains": "支持平台",
-    "freq": 22674
+    "freq": 22674,
+    "examples": [
+      {
+        "english": "Supported platforms are macOS, Linux and Windows.",
+        "chinese": "支持平台有 macOS、Linux 和 Windows。"
+      },
+      {
+        "english": "Supported platforms exclude 32-bit systems.",
+        "chinese": "支持平台不含 32 位系统。"
+      }
+    ]
   },
   {
     "word": "Browser compatibility",
     "explains": "浏览器兼容性",
-    "freq": 33072
+    "freq": 33072,
+    "examples": [
+      {
+        "english": "Browser compatibility covers the last two versions.",
+        "chinese": "浏览器兼容性覆盖最近两个版本。"
+      },
+      {
+        "english": "Browser compatibility is listed in the badge.",
+        "chinese": "浏览器兼容性在徽章里列出。"
+      }
+    ]
   },
   {
     "word": "Requires Node 18+.",
     "explains": "需要 Node 18 及以上",
-    "freq": 27351
+    "freq": 27351,
+    "examples": [
+      {
+        "english": "Requires Node 18+ because of the fetch API.",
+        "chinese": "因 fetch API 需要 Node 18 以上。"
+      },
+      {
+        "english": "Requires Node 18+ for the newer crypto.",
+        "chinese": "需要 Node 18 以上用新加密库。"
+      }
+    ]
   },
   {
     "word": "Compatible with ...",
     "explains": "兼容...",
-    "freq": 13982
+    "freq": 13982,
+    "examples": [
+      {
+        "english": "Compatible with Vue 3 and React 18.",
+        "chinese": "兼容 Vue 3 和 React 18。"
+      },
+      {
+        "english": "Compatible with the previous major version.",
+        "chinese": "兼容上个主版本。"
+      }
+    ]
   },
   {
     "word": "Deprecation notice",
     "explains": "弃用公告",
-    "freq": 1188
+    "freq": 1188,
+    "examples": [
+      {
+        "english": "Deprecation notice: use the new client instead.",
+        "chinese": "弃用公告：改用新客户端。"
+      },
+      {
+        "english": "Deprecation notice was added in the changelog.",
+        "chinese": "弃用公告已加入变更日志。"
+      }
+    ]
   },
   {
     "word": "Deprecated since v2.0.",
     "explains": "自 v2.0 起弃用",
-    "freq": 5132
+    "freq": 5132,
+    "examples": [
+      {
+        "english": "Deprecated since v2.0, removal in v3.",
+        "chinese": "自 v2.0 起弃用，v3 移除。"
+      },
+      {
+        "english": "Deprecated since v2.0 but still works.",
+        "chinese": "自 v2.0 弃用但仍可用。"
+      }
+    ]
   },
   {
     "word": "Use X instead of Y.",
     "explains": "用 X 代替 Y",
-    "freq": 3459
+    "freq": 3459,
+    "examples": [
+      {
+        "english": "Use fetch instead of axios for this call.",
+        "chinese": "这个调用用 fetch 代替 axios。"
+      },
+      {
+        "english": "Use the new hook instead of the old one.",
+        "chinese": "用新钩子代替旧的。"
+      }
+    ]
   },
   {
     "word": "Breaking changes",
     "explains": "破坏性变更",
-    "freq": 1838
+    "freq": 1838,
+    "examples": [
+      {
+        "english": "Breaking changes are listed at the top.",
+        "chinese": "破坏性变更列在顶部。"
+      },
+      {
+        "english": "Breaking changes require a major version bump.",
+        "chinese": "破坏性变更需要升主版本号。"
+      }
+    ]
   },
   {
     "word": "Changelog",
-    "explains": "变更日志"
+    "explains": "变更日志",
+    "examples": [
+      {
+        "english": "Changelog is updated with every release.",
+        "chinese": "变更日志每次发布都更新。"
+      },
+      {
+        "english": "Changelog has the fix in 1.2.3.",
+        "chinese": "变更日志显示 1.2.3 有修复。"
+      }
+    ]
   },
   {
     "word": "Release notes",
     "explains": "发布说明",
-    "freq": 2356
+    "freq": 2356,
+    "examples": [
+      {
+        "english": "Release notes describe the new features.",
+        "chinese": "发布说明描述新功能。"
+      },
+      {
+        "english": "Release notes mention the security fix.",
+        "chinese": "发布说明提到安全修复。"
+      }
+    ]
   },
   {
     "word": "Known issues",
     "explains": "已知问题",
-    "freq": 2296
+    "freq": 2296,
+    "examples": [
+      {
+        "english": "Known issues are tracked in the wiki.",
+        "chinese": "已知问题在 wiki 里跟踪。"
+      },
+      {
+        "english": "Known issues include a memory leak on Windows.",
+        "chinese": "已知问题包括 Windows 内存泄漏。"
+      }
+    ]
   },
   {
     "word": "Workarounds",
-    "explains": "变通方案"
+    "explains": "变通方案",
+    "examples": [
+      {
+        "english": "Workarounds are listed below the issue.",
+        "chinese": "变通方案列在问题下方。"
+      },
+      {
+        "english": "Workarounds exist for the older browsers.",
+        "chinese": "旧浏览器有变通方案。"
+      }
+    ]
   },
   {
     "word": "Frequently asked questions",
     "explains": "常见问题",
-    "freq": 9581
+    "freq": 9581,
+    "examples": [
+      {
+        "english": "Frequently asked questions are in the FAQ page.",
+        "chinese": "常见问题在 FAQ 页。"
+      },
+      {
+        "english": "Frequently asked questions cover billing.",
+        "chinese": "常见问题涵盖计费。"
+      }
+    ]
   },
   {
     "word": "Troubleshooting",
-    "explains": "故障排查"
+    "explains": "故障排查",
+    "examples": [
+      {
+        "english": "Troubleshooting section covers common errors.",
+        "chinese": "故障排查章节涵盖常见错误。"
+      },
+      {
+        "english": "Troubleshooting starts with checking the logs.",
+        "chinese": "故障排查从看日志开始。"
+      }
+    ]
   },
   {
     "word": "How to fix ...",
     "explains": "如何修复...",
-    "freq": 925
+    "freq": 925,
+    "examples": [
+      {
+        "english": "How to fix the port conflict error?",
+        "chinese": "端口冲突错误如何修复？"
+      },
+      {
+        "english": "How to fix a broken lockfile?",
+        "chinese": "损坏的锁文件如何修复？"
+      }
+    ]
   },
   {
     "word": "Common errors",
     "explains": "常见错误",
-    "freq": 12917
+    "freq": 12917,
+    "examples": [
+      {
+        "english": "Common errors are listed with fixes.",
+        "chinese": "常见错误及修复方法已列出。"
+      },
+      {
+        "english": "Common errors include the 401 and 429.",
+        "chinese": "常见错误包括 401 和 429。"
+      }
+    ]
   },
   {
     "word": "Search the docs.",
     "explains": "搜索文档",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "Search the docs before asking in the chat.",
+        "chinese": "在群里问之前先搜文档。"
+      },
+      {
+        "english": "Search the docs with the exact error message.",
+        "chinese": "用准确报错搜文档。"
+      }
+    ]
   },
   {
     "word": "Full-text search",
     "explains": "全文搜索",
-    "freq": 2253
+    "freq": 2253,
+    "examples": [
+      {
+        "english": "Full-text search works across all pages.",
+        "chinese": "全文搜索覆盖所有页面。"
+      },
+      {
+        "english": "Full-text search doesn't index code blocks.",
+        "chinese": "全文搜索不索引代码块。"
+      }
+    ]
   },
   {
     "word": "The docs are outdated.",
     "explains": "文档过时了",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "The docs are outdated for the new API.",
+        "chinese": "文档对新 API 已过时。"
+      },
+      {
+        "english": "The docs are outdated, so check the source.",
+        "chinese": "文档过时了，看源码吧。"
+      }
+    ]
   },
   {
     "word": "Docs don't match the code.",
     "explains": "文档和代码不一致",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "Docs don't match the code after the refactor.",
+        "chinese": "重构后文档和代码不一致。"
+      },
+      {
+        "english": "Docs don't match the code about the default value.",
+        "chinese": "文档和代码在默认值上不一致。"
+      }
+    ]
   },
   {
     "word": "The example doesn't work.",
     "explains": "示例跑不通",
-    "freq": 1543
+    "freq": 1543,
+    "examples": [
+      {
+        "english": "The example doesn't work with the latest version.",
+        "chinese": "示例在最新版本跑不通。"
+      },
+      {
+        "english": "The example doesn't work because of a missing import.",
+        "chinese": "示例因缺导入跑不通。"
+      }
+    ]
   },
   {
     "word": "I couldn't find it in the docs.",
     "explains": "文档里没找到",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "I couldn't find it in the docs—maybe undocumented.",
+        "chinese": "文档里没找到——可能没写。"
+      },
+      {
+        "english": "I couldn't find it in the docs, so I read the source.",
+        "chinese": "文档里没找到，我读了源码。"
+      }
+    ]
   },
   {
     "word": "Is this still supported?",
     "explains": "这个还支持吗？",
-    "freq": 7143
+    "freq": 7143,
+    "examples": [
+      {
+        "english": "Is this still supported in v3?",
+        "chinese": "这个在 v3 还支持吗？"
+      },
+      {
+        "english": "Is this still supported or should we migrate?",
+        "chinese": "这个还支持吗，还是要迁移？"
+      }
+    ]
   },
   {
     "word": "How do I get this working?",
     "explains": "怎么让它跑起来？",
-    "freq": 377
+    "freq": 377,
+    "examples": [
+      {
+        "english": "How do I get this working on Windows?",
+        "chinese": "怎么让它在 Windows 上跑起来？"
+      },
+      {
+        "english": "How do I get this working with a proxy?",
+        "chinese": "怎么让它配合代理跑起来？"
+      }
+    ]
   },
   {
     "word": "What's the recommended approach?",
     "explains": "推荐做法是什么？",
-    "freq": 6904
+    "freq": 6904,
+    "examples": [
+      {
+        "english": "What's the recommended approach for pagination?",
+        "chinese": "分页推荐做法是什么？"
+      },
+      {
+        "english": "What's the recommended approach for error handling?",
+        "chinese": "错误处理推荐做法是什么？"
+      }
+    ]
   },
   {
     "word": "Best practices for ...",
     "explains": "…的最佳实践",
-    "freq": 11174
+    "freq": 11174,
+    "examples": [
+      {
+        "english": "Best practices for caching are in the guide.",
+        "chinese": "缓存最佳实践在指南里。"
+      },
+      {
+        "english": "Best practices for logging avoid sensitive data.",
+        "chinese": "日志最佳实践避免敏感数据。"
+      }
+    ]
   },
   {
     "word": "Anti-patterns",
     "explains": "反模式",
-    "freq": 19748
+    "freq": 19748,
+    "examples": [
+      {
+        "english": "Anti-patterns include nested promises.",
+        "chinese": "反模式包括嵌套 Promise。"
+      },
+      {
+        "english": "Anti-patterns are listed with examples.",
+        "chinese": "反模式及其示例已列出。"
+      }
+    ]
   },
   {
     "word": "Gotchas",
-    "explains": "坑点"
+    "explains": "坑点",
+    "examples": [
+      {
+        "english": "Gotchas include the off-by-one in pagination.",
+        "chinese": "坑点包括分页的差一错误。"
+      },
+      {
+        "english": "Gotchas are documented at the end.",
+        "chinese": "坑点在文末记录。"
+      }
+    ]
   },
   {
     "word": "Caveats",
-    "explains": "注意事项"
+    "explains": "注意事项",
+    "examples": [
+      {
+        "english": "Caveats include the 1MB payload limit.",
+        "chinese": "注意事项包括 1MB 请求体限制。"
+      },
+      {
+        "english": "Caveats are listed before the examples.",
+        "chinese": "注意事项列在示例前。"
+      }
+    ]
   },
   {
     "word": "Performance tips",
     "explains": "性能优化提示",
-    "freq": 5304
+    "freq": 5304,
+    "examples": [
+      {
+        "english": "Performance tips include batching the writes.",
+        "chinese": "性能优化提示包括批量写入。"
+      },
+      {
+        "english": "Performance tips are at the end of the guide.",
+        "chinese": "性能优化提示在指南末尾。"
+      }
+    ]
   },
   {
     "word": "Memory usage",
     "explains": "内存占用",
-    "freq": 22839
+    "freq": 22839,
+    "examples": [
+      {
+        "english": "Memory usage grows with the cache size.",
+        "chinese": "内存占用随缓存大小增长。"
+      },
+      {
+        "english": "Memory usage is shown in the dashboard.",
+        "chinese": "内存占用在仪表盘显示。"
+      }
+    ]
   },
   {
     "word": "Security considerations",
     "explains": "安全注意事项",
-    "freq": 24843
+    "freq": 24843,
+    "examples": [
+      {
+        "english": "Security considerations cover token storage.",
+        "chinese": "安全注意事项涵盖 token 存储。"
+      },
+      {
+        "english": "Security considerations are in a separate page.",
+        "chinese": "安全注意事项在单独页面。"
+      }
+    ]
   },
   {
     "word": "License",
     "explains": "许可证",
-    "freq": 2197
+    "freq": 2197,
+    "examples": [
+      {
+        "english": "License is MIT, so commercial use is fine.",
+        "chinese": "许可证是 MIT，商用没问题。"
+      },
+      {
+        "english": "License is in the LICENSE file.",
+        "chinese": "许可证在 LICENSE 文件里。"
+      }
+    ]
   },
   {
     "word": "MIT licensed.",
     "explains": "MIT 许可",
-    "freq": 13614
+    "freq": 13614,
+    "examples": [
+      {
+        "english": "MIT licensed, so you can fork it freely.",
+        "chinese": "MIT 许可，可以自由 fork。"
+      },
+      {
+        "english": "MIT licensed with no warranty.",
+        "chinese": "MIT 许可，无担保。"
+      }
+    ]
   },
   {
     "word": "Contributing guide",
     "explains": "贡献指南",
-    "freq": 19243
+    "freq": 19243,
+    "examples": [
+      {
+        "english": "Contributing guide explains the PR process.",
+        "chinese": "贡献指南解释了 PR 流程。"
+      },
+      {
+        "english": "Contributing guide asks for tests with each PR.",
+        "chinese": "贡献指南要求每个 PR 带测试。"
+      }
+    ]
   },
   {
     "word": "Code of conduct",
     "explains": "行为准则",
-    "freq": 4361
+    "freq": 4361,
+    "examples": [
+      {
+        "english": "Code of conduct applies to all contributors.",
+        "chinese": "行为准则适用于所有贡献者。"
+      },
+      {
+        "english": "Code of conduct is enforced by the maintainers.",
+        "chinese": "行为准则由维护者执行。"
+      }
+    ]
   },
   {
     "word": "How to contribute",
     "explains": "如何贡献",
-    "freq": 9233
+    "freq": 9233,
+    "examples": [
+      {
+        "english": "How to contribute: fork, branch, open a PR.",
+        "chinese": "如何贡献：fork、建分支、开 PR。"
+      },
+      {
+        "english": "How to contribute is explained in CONTRIBUTING.md.",
+        "chinese": "如何贡献在 CONTRIBUTING.md 里说明。"
+      }
+    ]
   },
   {
     "word": "Pull requests welcome.",
     "explains": "欢迎提交 PR",
-    "freq": 7654
+    "freq": 7654,
+    "examples": [
+      {
+        "english": "Pull requests welcome for bug fixes.",
+        "chinese": "欢迎提交 bug 修复 PR。"
+      },
+      {
+        "english": "Pull requests welcome, but please add tests.",
+        "chinese": "欢迎 PR，但请加测试。"
+      }
+    ]
   },
   {
     "word": "Good first issue",
     "explains": "适合新手入门的 issue",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "This is a good first issue for newcomers.",
+        "chinese": "这是适合新手入门的 issue。"
+      },
+      {
+        "english": "We labeled it as a good first issue.",
+        "chinese": "我们把它标为适合新手。"
+      }
+    ]
   },
   {
     "word": "Help wanted",
     "explains": "求助中",
-    "freq": 210
+    "freq": 210,
+    "examples": [
+      {
+        "english": "This task is help wanted—any takers?",
+        "chinese": "这个任务求助中——有人接吗？"
+      },
+      {
+        "english": "Help wanted on the docs rewrite.",
+        "chinese": "文档重写求助中。"
+      }
+    ]
   },
   {
     "word": "Open a new issue",
     "explains": "提一个新 issue",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "Open a new issue with the repro steps.",
+        "chinese": "带上复现步骤开个新 issue。"
+      },
+      {
+        "english": "Open a new issue instead of commenting here.",
+        "chinese": "另开 issue，别在这评论。"
+      }
+    ]
   },
   {
     "word": "Please provide a minimal repro.",
     "explains": "请提供最小复现",
-    "freq": 12802
+    "freq": 12802,
+    "examples": [
+      {
+        "english": "Please provide a minimal repro we can run.",
+        "chinese": "请提供我们能跑的最小复现。"
+      },
+      {
+        "english": "Please provide a minimal repro in a repo.",
+        "chinese": "请在仓库里提供最小复现。"
+      }
+    ]
   },
   {
     "word": "Steps to reproduce",
     "explains": "复现步骤",
-    "freq": 14976
+    "freq": 14976,
+    "examples": [
+      {
+        "english": "Steps to reproduce: click, scroll, crash.",
+        "chinese": "复现步骤：点击、滚动、崩溃。"
+      },
+      {
+        "english": "Steps to reproduce are listed above.",
+        "chinese": "复现步骤列在上面。"
+      }
+    ]
   },
   {
     "word": "Expected behavior",
     "explains": "期望行为",
-    "freq": 2767
+    "freq": 2767,
+    "examples": [
+      {
+        "english": "Expected behavior: the list updates immediately.",
+        "chinese": "期望行为：列表立即更新。"
+      },
+      {
+        "english": "Expected behavior is described in the ticket.",
+        "chinese": "期望行为在工单里描述。"
+      }
+    ]
   },
   {
     "word": "Actual behavior",
     "explains": "实际行为",
-    "freq": 2767
+    "freq": 2767,
+    "examples": [
+      {
+        "english": "Actual behavior: the page freezes.",
+        "chinese": "实际行为：页面冻结。"
+      },
+      {
+        "english": "Actual behavior differs on mobile.",
+        "chinese": "实际行为在移动端不同。"
+      }
+    ]
   },
   {
     "word": "Environment",
     "explains": "环境（issue 模板字段）",
-    "freq": 3263
+    "freq": 3263,
+    "examples": [
+      {
+        "english": "Environment: Windows 11, Node 20, Chrome 120.",
+        "chinese": "环境：Windows 11、Node 20、Chrome 120。"
+      },
+      {
+        "english": "Environment details help us reproduce it.",
+        "chinese": "环境细节帮我们复现。"
+      }
+    ]
   },
   {
     "word": "Stack trace",
     "explains": "堆栈",
-    "freq": 6964
+    "freq": 6964,
+    "examples": [
+      {
+        "english": "Stack trace points to the parser.",
+        "chinese": "堆栈指向解析器。"
+      },
+      {
+        "english": "Stack trace is attached below.",
+        "chinese": "堆栈附在下面。"
+      }
+    ]
   },
   {
     "word": "Console output",
     "explains": "控制台输出",
-    "freq": 12706
+    "freq": 12706,
+    "examples": [
+      {
+        "english": "Console output shows the network error.",
+        "chinese": "控制台输出显示网络错误。"
+      },
+      {
+        "english": "Console output is empty, which is odd.",
+        "chinese": "控制台输出为空，很奇怪。"
+      }
+    ]
   },
   {
     "word": "Screenshot attached.",
     "explains": "已附截图",
-    "freq": 3792
+    "freq": 3792,
+    "examples": [
+      {
+        "english": "Screenshot attached to show the layout bug.",
+        "chinese": "已附截图展示布局问题。"
+      },
+      {
+        "english": "Screenshot attached with the error highlighted.",
+        "chinese": "已附截图并高亮错误。"
+      }
+    ]
   },
   {
     "word": "Video walkthrough",
     "explains": "视频演示",
-    "freq": 1280
+    "freq": 1280,
+    "examples": [
+      {
+        "english": "Video walkthrough shows the exact steps.",
+        "chinese": "视频演示展示了确切步骤。"
+      },
+      {
+        "english": "Video walkthrough is linked in the issue.",
+        "chinese": "视频演示在 issue 里链接。"
+      }
+    ]
   },
   {
     "word": "Reproduced locally.",
     "explains": "本地复现成功",
-    "freq": 35527
+    "freq": 35527,
+    "examples": [
+      {
+        "english": "Reproduced locally on the same version.",
+        "chinese": "同版本本地复现成功。"
+      },
+      {
+        "english": "Reproduced locally with the provided config.",
+        "chinese": "用提供的配置本地复现成功。"
+      }
+    ]
   },
   {
     "word": "Cannot reproduce.",
     "explains": "无法复现",
-    "freq": 14976
+    "freq": 14976,
+    "examples": [
+      {
+        "english": "Cannot reproduce with the current build.",
+        "chinese": "当前构建无法复现。"
+      },
+      {
+        "english": "Cannot reproduce on macOS, only Windows.",
+        "chinese": "macOS 无法复现，只在 Windows。"
+      }
+    ]
   },
   {
     "word": "Works on my machine.",
     "explains": "我机器上正常（潜台词：你的机器有问题）",
-    "freq": 997
+    "freq": 997,
+    "examples": [
+      {
+        "english": "Works on my machine, so it may be environment specific.",
+        "chinese": "我机器上正常，可能特定环境。"
+      },
+      {
+        "english": "Works on my machine after a fresh install.",
+        "chinese": "全新安装后我机器上正常。"
+      }
+    ]
   },
   {
     "word": "Search GitHub issues first.",
     "explains": "先搜一下 GitHub issues",
-    "freq": 2296
+    "freq": 2296,
+    "examples": [
+      {
+        "english": "Search GitHub issues first before filing.",
+        "chinese": "提交前先搜 GitHub issues。"
+      },
+      {
+        "english": "Search GitHub issues first—this may be a duplicate.",
+        "chinese": "先搜 issues——可能是重复的。"
+      }
+    ]
   },
   {
     "word": "Duplicate of #123.",
     "explains": "和 #123 重复",
-    "freq": 12565
+    "freq": 12565,
+    "examples": [
+      {
+        "english": "Duplicate of #123, so closing this one.",
+        "chinese": "和 #123 重复，关闭这个。"
+      },
+      {
+        "english": "Duplicate of #123; please follow that thread.",
+        "chinese": "和 #123 重复；请跟那个帖子。"
+      }
+    ]
   },
   {
     "word": "Fixed in #456.",
     "explains": "在 #456 修复",
-    "freq": 2041
+    "freq": 2041,
+    "examples": [
+      {
+        "english": "Fixed in #456, so upgrade to the latest.",
+        "chinese": "在 #456 修复，升级到最新。"
+      },
+      {
+        "english": "Fixed in #456 and released in 1.2.3.",
+        "chinese": "在 #456 修复并在 1.2.3 发布。"
+      }
+    ]
   },
   {
     "word": "Closed as stale.",
     "explains": "因长期无响应关闭",
-    "freq": 12719
+    "freq": 12719,
+    "examples": [
+      {
+        "english": "Closed as stale due to no response.",
+        "chinese": "因无响应按过期关闭。"
+      },
+      {
+        "english": "Closed as stale, but reopen if needed.",
+        "chinese": "按过期关闭，需要可重开。"
+      }
+    ]
   },
   {
     "word": "Pinned comment",
     "explains": "置顶评论",
-    "freq": 9600
+    "freq": 9600,
+    "examples": [
+      {
+        "english": "Pinned comment has the workaround.",
+        "chinese": "置顶评论有变通方案。"
+      },
+      {
+        "english": "Pinned comment explains the current status.",
+        "chinese": "置顶评论说明当前状态。"
+      }
+    ]
   },
   {
     "word": "The maintainer replied.",
     "explains": "维护者回复了",
-    "freq": 10540
+    "freq": 10540,
+    "examples": [
+      {
+        "english": "The maintainer replied with a fix plan.",
+        "chinese": "维护者回复了修复计划。"
+      },
+      {
+        "english": "The maintainer replied asking for a repro.",
+        "chinese": "维护者回复要求复现。"
+      }
+    ]
   },
   {
     "word": "Upvote this issue.",
     "explains": "给这个 issue 顶一下",
-    "freq": 1704
+    "freq": 1704,
+    "examples": [
+      {
+        "english": "Upvote this issue if you hit the same bug.",
+        "chinese": "遇到同样 bug 给这个 issue 顶一下。"
+      },
+      {
+        "english": "Upvote this issue to raise its priority.",
+        "chinese": "给这个 issue 顶一下提高优先级。"
+      }
+    ]
   },
   {
     "word": "Star this repo.",
     "explains": "给这个仓库点个星",
-    "freq": 29430
+    "freq": 29430,
+    "examples": [
+      {
+        "english": "Star this repo if it helped you.",
+        "chinese": "有帮助就给仓库点个星。"
+      },
+      {
+        "english": "Star this repo to support development.",
+        "chinese": "点星支持开发。"
+      }
+    ]
   },
   {
     "word": "Fork me on GitHub.",
     "explains": "在 GitHub 上 fork 我",
-    "freq": 6308
+    "freq": 6308,
+    "examples": [
+      {
+        "english": "Fork me on GitHub and send a PR.",
+        "chinese": "在 GitHub 上 fork 我并提 PR。"
+      },
+      {
+        "english": "Fork me on GitHub to customize it.",
+        "chinese": "在 GitHub 上 fork 定制。"
+      }
+    ]
   },
   {
     "word": "Run the benchmark.",
     "explains": "跑一下压测",
-    "freq": 44747
+    "freq": 44747,
+    "examples": [
+      {
+        "english": "Run the benchmark before and after the change.",
+        "chinese": "改动前后都跑一下压测。"
+      },
+      {
+        "english": "Run the benchmark on the staging server.",
+        "chinese": "在预发服务器跑压测。"
+      }
+    ]
   },
   {
     "word": "Read the release notes.",
     "explains": "读一下发布说明",
-    "freq": 2356
+    "freq": 2356,
+    "examples": [
+      {
+        "english": "Read the release notes before upgrading.",
+        "chinese": "升级前读发布说明。"
+      },
+      {
+        "english": "Read the release notes for the breaking change.",
+        "chinese": "读发布说明了解破坏性变更。"
+      }
+    ]
   },
   {
     "word": "Check the migration guide.",
     "explains": "看下迁移指南",
-    "freq": 16892
+    "freq": 16892,
+    "examples": [
+      {
+        "english": "Check the migration guide for v3.",
+        "chinese": "看 v3 迁移指南。"
+      },
+      {
+        "english": "Check the migration guide before you upgrade.",
+        "chinese": "升级前看迁移指南。"
+      }
+    ]
   },
   {
     "word": "Follow the upgrade path.",
     "explains": "按升级路径操作",
-    "freq": 11747
+    "freq": 11747,
+    "examples": [
+      {
+        "english": "Follow the upgrade path one major at a time.",
+        "chinese": "按升级路径一次升一个主版本。"
+      },
+      {
+        "english": "Follow the upgrade path to avoid breaking changes.",
+        "chinese": "按升级路径避免破坏性变更。"
+      }
+    ]
   },
   {
     "word": "Skip a major version.",
     "explains": "跳过一个大版本",
-    "freq": 3289
+    "freq": 3289,
+    "examples": [
+      {
+        "english": "Skip a major version only if you test carefully.",
+        "chinese": "跳主版本要仔细测试。"
+      },
+      {
+        "english": "Skip a major version may lose migrations.",
+        "chinese": "跳主版本可能丢迁移。"
+      }
+    ]
   },
   {
     "word": "Long-term support (LTS)",
     "explains": "长期支持版",
-    "freq": 32425
+    "freq": 32425,
+    "examples": [
+      {
+        "english": "Use the LTS release for production.",
+        "chinese": "生产用长期支持版。"
+      },
+      {
+        "english": "Long-term support (LTS) lasts three years.",
+        "chinese": "长期支持版维护三年。"
+      }
+    ]
   },
   {
     "word": "End of life (EOL)",
     "explains": "停止维护",
-    "freq": 331
+    "freq": 331,
+    "examples": [
+      {
+        "english": "This version reached end of life last month.",
+        "chinese": "这个版本上个月停止维护。"
+      },
+      {
+        "english": "End of life (EOL) means no more patches.",
+        "chinese": "停止维护意味着不再打补丁。"
+      }
+    ]
   },
   {
     "word": "Community edition",
     "explains": "社区版",
-    "freq": 7447
+    "freq": 7447,
+    "examples": [
+      {
+        "english": "The community edition is free for small teams.",
+        "chinese": "社区版对小团队免费。"
+      },
+      {
+        "english": "Community edition lacks SSO.",
+        "chinese": "社区版没有 SSO。"
+      }
+    ]
   },
   {
     "word": "Enterprise edition",
     "explains": "企业版",
-    "freq": 7447
+    "freq": 7447,
+    "examples": [
+      {
+        "english": "Enterprise edition adds audit logs.",
+        "chinese": "企业版增加审计日志。"
+      },
+      {
+        "english": "Enterprise edition includes support.",
+        "chinese": "企业版含支持服务。"
+      }
+    ]
   },
   {
     "word": "Trial available",
     "explains": "提供试用",
-    "freq": 2202
+    "freq": 2202,
+    "examples": [
+      {
+        "english": "A 14-day trial is available.",
+        "chinese": "提供 14 天试用。"
+      },
+      {
+        "english": "Trial available without a credit card.",
+        "chinese": "试用不需要信用卡。"
+      }
+    ]
   },
   {
     "word": "Self-hosted option",
     "explains": "支持自托管",
-    "freq": 20203
+    "freq": 20203,
+    "examples": [
+      {
+        "english": "A self-hosted option is available for privacy.",
+        "chinese": "出于隐私提供自托管选项。"
+      },
+      {
+        "english": "Self-hosted option requires Docker.",
+        "chinese": "自托管需要 Docker。"
+      }
+    ]
   },
   {
     "word": "Managed service",
     "explains": "托管服务",
-    "freq": 2140
+    "freq": 2140,
+    "examples": [
+      {
+        "english": "The managed service handles scaling for you.",
+        "chinese": "托管服务替你处理扩展。"
+      },
+      {
+        "english": "Managed service is priced per seat.",
+        "chinese": "托管服务按席位计价。"
+      }
+    ]
   },
   {
     "word": "Cloud-hosted",
     "explains": "云端托管",
-    "freq": 20203
+    "freq": 20203,
+    "examples": [
+      {
+        "english": "Cloud-hosted means no server maintenance.",
+        "chinese": "云端托管意味着不用维护服务器。"
+      },
+      {
+        "english": "Cloud-hosted data lives in the EU region.",
+        "chinese": "云端托管数据在欧盟区域。"
+      }
+    ]
   },
   {
     "word": "Deploy to production",
     "explains": "部署到生产环境",
-    "freq": 12028
+    "freq": 12028,
+    "examples": [
+      {
+        "english": "Deploy to production after the smoke test.",
+        "chinese": "冒烟测试后部署到生产。"
+      },
+      {
+        "english": "Deploy to production during the maintenance window.",
+        "chinese": "维护窗口内部署到生产。"
+      }
+    ]
   },
   {
     "word": "Sandbox environment",
     "explains": "沙箱环境",
-    "freq": 25369
+    "freq": 25369,
+    "examples": [
+      {
+        "english": "Test the integration in the sandbox environment.",
+        "chinese": "在沙箱环境测试集成。"
+      },
+      {
+        "english": "Sandbox environment uses fake data.",
+        "chinese": "沙箱环境用假数据。"
+      }
+    ]
   },
   {
     "word": "Mock server",
     "explains": "模拟服务",
-    "freq": 8513
+    "freq": 8513,
+    "examples": [
+      {
+        "english": "Use a mock server for the local tests.",
+        "chinese": "本地测试用模拟服务。"
+      },
+      {
+        "english": "The mock server returns fixed responses.",
+        "chinese": "模拟服务返回固定响应。"
+      }
+    ]
   },
   {
     "word": "Staging environment",
     "explains": "预发布环境",
-    "freq": 14599
+    "freq": 14599,
+    "examples": [
+      {
+        "english": "Staging environment mirrors production.",
+        "chinese": "预发布环境镜像生产。"
+      },
+      {
+        "english": "Test the migration in the staging environment.",
+        "chinese": "在预发环境测试迁移。"
+      }
+    ]
   },
   {
     "word": "Rollback plan",
     "explains": "回滚方案",
-    "freq": 559
+    "freq": 559,
+    "examples": [
+      {
+        "english": "Have a rollback plan before the migration.",
+        "chinese": "迁移前准备回滚方案。"
+      },
+      {
+        "english": "The rollback plan was tested last week.",
+        "chinese": "回滚方案上周测过。"
+      }
+    ]
   },
   {
     "word": "This section explains how authentication works.",
     "explains": "本节说明认证如何工作。",
-    "freq": 42569
+    "freq": 42569,
+    "examples": [
+      {
+        "english": "This section explains how authentication works with tokens.",
+        "chinese": "本节说明认证如何用 token 工作。"
+      },
+      {
+        "english": "This section explains how authentication works in the SDK.",
+        "chinese": "本节说明 SDK 里认证如何工作。"
+      }
+    ]
   },
   {
     "word": "The following example shows a basic request.",
     "explains": "下面的示例展示一个基本请求。",
-    "freq": 3257
+    "freq": 3257,
+    "examples": [
+      {
+        "english": "The following example shows a basic request with a header.",
+        "chinese": "下面的示例展示带请求头的基本请求。"
+      },
+      {
+        "english": "The following example shows a basic request using curl.",
+        "chinese": "下面的示例展示用 curl 的基本请求。"
+      }
+    ]
   },
   {
     "word": "Replace the placeholder with your own key.",
     "explains": "用你自己的 key 替换占位符。",
-    "freq": 3287
+    "freq": 3287,
+    "examples": [
+      {
+        "english": "Replace the placeholder with your own key before running.",
+        "chinese": "运行前用你自己的 key 替换占位符。"
+      },
+      {
+        "english": "Replace the placeholder with your own key from the dashboard.",
+        "chinese": "用仪表盘的 key 替换占位符。"
+      }
+    ]
   },
   {
     "word": "The parameter is optional and defaults to false.",
     "explains": "该参数可选，默认 false。",
-    "freq": 31345
+    "freq": 31345,
+    "examples": [
+      {
+        "english": "The parameter is optional and defaults to false.",
+        "chinese": "该参数可选，默认 false。"
+      },
+      {
+        "english": "The parameter is optional and defaults to false in v2.",
+        "chinese": "该参数在 v2 可选默认 false。"
+      }
+    ]
   },
   {
     "word": "Pass the value as a string.",
     "explains": "以字符串形式传值。",
-    "freq": 3820
+    "freq": 3820,
+    "examples": [
+      {
+        "english": "Pass the value as a string, not a number.",
+        "chinese": "以字符串形式传值，不是数字。"
+      },
+      {
+        "english": "Pass the value as a string with quotes.",
+        "chinese": "带引号以字符串形式传值。"
+      }
+    ]
   },
   {
     "word": "The function returns a promise.",
     "explains": "该函数返回 Promise。",
-    "freq": 4133
+    "freq": 4133,
+    "examples": [
+      {
+        "english": "The function returns a promise you must await.",
+        "chinese": "该函数返回需要 await 的 Promise。"
+      },
+      {
+        "english": "The function returns a promise that rejects on error.",
+        "chinese": "该函数返回出错时拒绝的 Promise。"
+      }
+    ]
   },
   {
     "word": "This method mutates the original array.",
     "explains": "该方法会修改原数组。",
-    "freq": 11876
+    "freq": 11876,
+    "examples": [
+      {
+        "english": "This method mutates the original array, so clone it.",
+        "chinese": "该方法会修改原数组，先克隆。"
+      },
+      {
+        "english": "This method mutates the original array in place.",
+        "chinese": "该方法原地修改原数组。"
+      }
+    ]
   },
   {
     "word": "The callback is invoked once per item.",
     "explains": "回调对每一项调用一次。",
-    "freq": 32253
+    "freq": 32253,
+    "examples": [
+      {
+        "english": "The callback is invoked once per item in the list.",
+        "chinese": "回调对列表每一项调用一次。"
+      },
+      {
+        "english": "The callback is invoked once per item, not per batch.",
+        "chinese": "回调对每项调用一次，不是每批。"
+      }
+    ]
   },
   {
     "word": "This is only supported in modern browsers.",
     "explains": "仅现代浏览器支持。",
-    "freq": 7143
+    "freq": 7143,
+    "examples": [
+      {
+        "english": "This is only supported in modern browsers with ES2020.",
+        "chinese": "仅支持 ES2020 的现代浏览器。"
+      },
+      {
+        "english": "This is only supported in modern browsers, not IE.",
+        "chinese": "仅现代浏览器支持，不含 IE。"
+      }
+    ]
   },
   {
     "word": "The API is rate-limited.",
     "explains": "该 API 有速率限制。",
-    "freq": 4264
+    "freq": 4264,
+    "examples": [
+      {
+        "english": "The API is rate-limited to 100 requests per minute.",
+        "chinese": "该 API 限制每分钟 100 请求。"
+      },
+      {
+        "english": "The API is rate-limited, so add backoff.",
+        "chinese": "该 API 有速率限制，加重试退避。"
+      }
+    ]
   },
   {
     "word": "Requests must include an auth header.",
     "explains": "请求必须带认证头。",
-    "freq": 24839
+    "freq": 24839,
+    "examples": [
+      {
+        "english": "Requests must include an auth header with the token.",
+        "chinese": "请求必须带 token 的认证头。"
+      },
+      {
+        "english": "Requests must include an auth header or get 401.",
+        "chinese": "不带认证头会返回 401。"
+      }
+    ]
   },
   {
     "word": "The response is cached for 60 seconds.",
     "explains": "响应缓存 60 秒。",
-    "freq": 3148
+    "freq": 3148,
+    "examples": [
+      {
+        "english": "The response is cached for 60 seconds at the edge.",
+        "chinese": "响应在边缘缓存 60 秒。"
+      },
+      {
+        "english": "The response is cached for 60 seconds, so be patient.",
+        "chinese": "响应缓存 60 秒，耐心等。"
+      }
+    ]
   },
   {
     "word": "Errors are returned as JSON.",
     "explains": "错误以 JSON 返回。",
-    "freq": 12917
+    "freq": 12917,
+    "examples": [
+      {
+        "english": "Errors are returned as JSON with a code.",
+        "chinese": "错误以带 code 的 JSON 返回。"
+      },
+      {
+        "english": "Errors are returned as JSON, not HTML.",
+        "chinese": "错误以 JSON 返回，不是 HTML。"
+      }
+    ]
   },
   {
     "word": "See the example folder for a full setup.",
     "explains": "完整配置见 example 目录。",
-    "freq": 12882
+    "freq": 12882,
+    "examples": [
+      {
+        "english": "See the example folder for a full setup with Docker.",
+        "chinese": "完整 Docker 配置见 example 目录。"
+      },
+      {
+        "english": "See the example folder for a full setup guide.",
+        "chinese": "完整配置指南见 example 目录。"
+      }
+    ]
   },
   {
     "word": "Check the troubleshooting section first.",
     "explains": "先看故障排查章节。",
-    "freq": 2414
+    "freq": 2414,
+    "examples": [
+      {
+        "english": "Check the troubleshooting section first before asking.",
+        "chinese": "问之前先看故障排查章节。"
+      },
+      {
+        "english": "Check the troubleshooting section first for the timeout.",
+        "chinese": "超时问题先看故障排查。"
+      }
+    ]
   },
   {
     "word": "This guide assumes basic knowledge of Git.",
     "explains": "本指南假定你懂 Git 基础。",
-    "freq": 19945
+    "freq": 19945,
+    "examples": [
+      {
+        "english": "This guide assumes basic knowledge of Git and Docker.",
+        "chinese": "本指南假定你懂 Git 和 Docker 基础。"
+      },
+      {
+        "english": "This guide assumes basic knowledge of Git, so brush up.",
+        "chinese": "本指南假定你懂 Git 基础，先复习。"
+      }
+    ]
   },
   {
     "word": "You can skip this step if…",
     "explains": "如果……可以跳过这一步。",
-    "freq": 3289
+    "freq": 3289,
+    "examples": [
+      {
+        "english": "You can skip this step if you already have an account.",
+        "chinese": "已有账号可跳过这一步。"
+      },
+      {
+        "english": "You can skip this step if you use the Docker image.",
+        "chinese": "用 Docker 镜像可跳过这一步。"
+      }
+    ]
   },
   {
     "word": "Make sure the port is not in use.",
     "explains": "确保端口没被占用。",
-    "freq": 3212
+    "freq": 3212,
+    "examples": [
+      {
+        "english": "Make sure the port is not in use before starting.",
+        "chinese": "启动前确保端口没被占用。"
+      },
+      {
+        "english": "Make sure the port is not in use by another process.",
+        "chinese": "确保端口没被其他进程占用。"
+      }
+    ]
   },
   {
     "word": "Restart the server after changing the config.",
     "explains": "改配置后重启服务。",
-    "freq": 18004
+    "freq": 18004,
+    "examples": [
+      {
+        "english": "Restart the server after changing the config file.",
+        "chinese": "改配置文件后重启服务。"
+      },
+      {
+        "english": "Restart the server after changing the config, or it won't apply.",
+        "chinese": "改配置后重启服务，否则不生效。"
+      }
+    ]
   },
   {
     "word": "The command prints the current version.",
     "explains": "该命令打印当前版本。",
-    "freq": 3132
+    "freq": 3132,
+    "examples": [
+      {
+        "english": "The command prints the current version and build hash.",
+        "chinese": "该命令打印当前版本和构建哈希。"
+      },
+      {
+        "english": "The command prints the current version to stdout.",
+        "chinese": "该命令把当前版本打印到标准输出。"
+      }
+    ]
   },
   {
     "word": "Run the tests before opening a PR.",
     "explains": "开 PR 前先跑测试。",
-    "freq": 8218
+    "freq": 8218,
+    "examples": [
+      {
+        "english": "Run the tests before opening a PR, please.",
+        "chinese": "开 PR 前请先跑测试。"
+      },
+      {
+        "english": "Run the tests before opening a PR to save review time.",
+        "chinese": "开 PR 前跑测试省评审时间。"
+      }
+    ]
   },
   {
     "word": "The docs are generated from the source.",
     "explains": "文档由源码生成。",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "The docs are generated from the source comments.",
+        "chinese": "文档由源码注释生成。"
+      },
+      {
+        "english": "The docs are generated from the source, don't edit them.",
+        "chinese": "文档由源码生成，别直接改。"
+      }
+    ]
   },
   {
     "word": "The comment above the function explains the logic.",
     "explains": "函数上方的注释解释了逻辑。",
-    "freq": 5575
+    "freq": 5575,
+    "examples": [
+      {
+        "english": "The comment above the function explains the retry logic.",
+        "chinese": "函数上方的注释解释了重试逻辑。"
+      },
+      {
+        "english": "The comment above the function explains the edge case.",
+        "chinese": "函数上方的注释解释了边界情况。"
+      }
+    ]
   },
   {
     "word": "The inline comment marks a TODO.",
     "explains": "行内注释标了 TODO。",
-    "freq": 25269
+    "freq": 25269,
+    "examples": [
+      {
+        "english": "The inline comment marks a TODO for the cache.",
+        "chinese": "行内注释标了缓存的 TODO。"
+      },
+      {
+        "english": "The inline comment marks a TODO we should address.",
+        "chinese": "行内注释标了该处理的 TODO。"
+      }
+    ]
   },
   {
     "word": "This snippet is copy-paste ready.",
     "explains": "这段代码可直接复制使用。",
-    "freq": 10642
+    "freq": 10642,
+    "examples": [
+      {
+        "english": "This snippet is copy-paste ready with your key.",
+        "chinese": "填上 key 这段代码可直接复制。"
+      },
+      {
+        "english": "This snippet is copy-paste ready for Node.",
+        "chinese": "这段代码 Node 可直接复制。"
+      }
+    ]
   },
   {
     "word": "The code sample is out of date.",
     "explains": "代码示例过时了。",
-    "freq": 3392
+    "freq": 3392,
+    "examples": [
+      {
+        "english": "The code sample is out of date for v3.",
+        "chinese": "代码示例对 v3 已过时。"
+      },
+      {
+        "english": "The code sample is out of date, check the source.",
+        "chinese": "代码示例过时了，看源码。"
+      }
+    ]
   },
   {
     "word": "The example omits error handling.",
     "explains": "示例省略了错误处理。",
-    "freq": 4966
+    "freq": 4966,
+    "examples": [
+      {
+        "english": "The example omits error handling for brevity.",
+        "chinese": "为简洁示例省略了错误处理。"
+      },
+      {
+        "english": "The example omits error handling, so add try/catch.",
+        "chinese": "示例省略了错误处理，加 try/catch。"
+      }
+    ]
   },
   {
     "word": "This is a simplified version of the real code.",
     "explains": "这是真实代码的简化版。",
-    "freq": 35976
+    "freq": 35976,
+    "examples": [
+      {
+        "english": "This is a simplified version of the real code in production.",
+        "chinese": "这是生产真实代码的简化版。"
+      },
+      {
+        "english": "This is a simplified version of the real code for the demo.",
+        "chinese": "这是演示用真实代码的简化版。"
+      }
+    ]
   },
   {
     "word": "The blog post walks through the design.",
     "explains": "这篇博客讲解了设计。",
-    "freq": 8496
+    "freq": 8496,
+    "examples": [
+      {
+        "english": "The blog post walks through the design decisions.",
+        "chinese": "这篇博客讲解了设计决策。"
+      },
+      {
+        "english": "The blog post walks through the design with diagrams.",
+        "chinese": "这篇博客配图讲解了设计。"
+      }
+    ]
   },
   {
     "word": "The author compares three approaches.",
     "explains": "作者比较了三种方案。",
-    "freq": 23817
+    "freq": 23817,
+    "examples": [
+      {
+        "english": "The author compares three approaches to caching.",
+        "chinese": "作者比较了三种缓存方案。"
+      },
+      {
+        "english": "The author compares three approaches with benchmarks.",
+        "chinese": "作者用基准数据比较了三种方案。"
+      }
+    ]
   },
   {
     "word": "The benchmark results are at the bottom.",
     "explains": "基准测试结果在文末。",
-    "freq": 44747
+    "freq": 44747,
+    "examples": [
+      {
+        "english": "The benchmark results are at the bottom of the post.",
+        "chinese": "基准测试结果在文末。"
+      },
+      {
+        "english": "The benchmark results are at the bottom with charts.",
+        "chinese": "基准测试结果配图表在文末。"
+      }
+    ]
   },
   {
     "word": "The article links to the original paper.",
     "explains": "文章链接到原始论文。",
-    "freq": 8379
+    "freq": 8379,
+    "examples": [
+      {
+        "english": "The article links to the original paper on arXiv.",
+        "chinese": "文章链接到 arXiv 上的原始论文。"
+      },
+      {
+        "english": "The article links to the original paper for details.",
+        "chinese": "文章链接到原始论文看细节。"
+      }
+    ]
   },
   {
     "word": "The newsletter covers weekly releases.",
     "explains": "邮件简报汇总每周发布。",
-    "freq": 23950
+    "freq": 23950,
+    "examples": [
+      {
+        "english": "The newsletter covers weekly releases and tips.",
+        "chinese": "邮件简报汇总每周发布和技巧。"
+      },
+      {
+        "english": "The newsletter covers weekly releases, subscribe here.",
+        "chinese": "邮件简报汇总每周发布，在此订阅。"
+      }
+    ]
   },
   {
     "word": "I found this on Hacker News.",
     "explains": "我在 Hacker News 上看到的。",
-    "freq": 10325
+    "freq": 10325,
+    "examples": [
+      {
+        "english": "I found this on Hacker News this morning.",
+        "chinese": "我今早在 Hacker News 上看到的。"
+      },
+      {
+        "english": "I found this on Hacker News and it's worth a read.",
+        "chinese": "我在 HN 看到的，值得一读。"
+      }
+    ]
   },
   {
     "word": "The discussion in the comments is worth reading.",
     "explains": "评论区的讨论值得一看。",
-    "freq": 6683
+    "freq": 6683,
+    "examples": [
+      {
+        "english": "The discussion in the comments is worth reading.",
+        "chinese": "评论区的讨论值得一看。"
+      },
+      {
+        "english": "The discussion in the comments has good counterpoints.",
+        "chinese": "评论区有好的反方观点。"
+      }
+    ]
   },
   {
     "word": "The thread has some useful benchmarks.",
     "explains": "这个帖子有些有用的基准数据。",
-    "freq": 6362
+    "freq": 6362,
+    "examples": [
+      {
+        "english": "The thread has some useful benchmarks for the DB.",
+        "chinese": "这个帖子有数据库的有用基准数据。"
+      },
+      {
+        "english": "The thread has some useful benchmarks in the replies.",
+        "chinese": "回复里有有用的基准数据。"
+      }
+    ]
   },
   {
     "word": "The video is a good introduction.",
     "explains": "这个视频是很好的入门。",
-    "freq": 8529
+    "freq": 8529,
+    "examples": [
+      {
+        "english": "The video is a good introduction to the framework.",
+        "chinese": "这个视频是框架的很好入门。"
+      },
+      {
+        "english": "The video is a good introduction for beginners.",
+        "chinese": "这个视频对初学者是很好的入门。"
+      }
+    ]
   },
   {
     "word": "Skip to 12:30 for the demo.",
     "explains": "演示从 12:30 开始（可跳过前面）。",
-    "freq": 9851
+    "freq": 9851,
+    "examples": [
+      {
+        "english": "Skip to 12:30 for the demo if you're in a hurry.",
+        "chinese": "赶时间的话演示从 12:30 开始。"
+      },
+      {
+        "english": "Skip to 12:30 for the demo part.",
+        "chinese": "直接跳到 12:30 看演示。"
+      }
+    ]
   },
   {
     "word": "The slides are available online.",
     "explains": "幻灯片可以在线获取。",
-    "freq": 11811
+    "freq": 11811,
+    "examples": [
+      {
+        "english": "The slides are available online after the talk.",
+        "chinese": "演讲后幻灯片可以在线获取。"
+      },
+      {
+        "english": "The slides are available online with notes.",
+        "chinese": "幻灯片带备注可在线获取。"
+      }
+    ]
   },
   {
     "word": "Search the error message in quotes.",
     "explains": "用引号搜索报错信息。",
-    "freq": 15676
+    "freq": 15676,
+    "examples": [
+      {
+        "english": "Search the error message in quotes to get exact matches.",
+        "chinese": "用引号搜报错信息获得精确匹配。"
+      },
+      {
+        "english": "Search the error message in quotes, not just keywords.",
+        "chinese": "用引号搜报错，别只用关键词。"
+      }
+    ]
   },
   {
     "word": "Add the site name to narrow the results.",
     "explains": "加上站点名缩小结果范围。",
-    "freq": 4956
+    "freq": 4956,
+    "examples": [
+      {
+        "english": "Add the site name to narrow the results to official docs.",
+        "chinese": "加站点名缩小到官方文档。"
+      },
+      {
+        "english": "Add the site name to narrow the results, e.g. site:github.com.",
+        "chinese": "加站点名缩小结果，如 site:github.com。"
+      }
+    ]
   },
   {
     "word": "The first result is usually the official docs.",
     "explains": "第一个结果通常是官方文档。",
-    "freq": 25355
+    "freq": 25355,
+    "examples": [
+      {
+        "english": "The first result is usually the official docs, check it.",
+        "chinese": "第一个结果通常是官方文档，看它。"
+      },
+      {
+        "english": "The first result is usually the official docs, not a blog.",
+        "chinese": "第一个结果通常是官方文档，不是博客。"
+      }
+    ]
   },
   {
     "word": "Check the date before trusting the answer.",
     "explains": "采信答案前先看日期。",
-    "freq": 6829
+    "freq": 6829,
+    "examples": [
+      {
+        "english": "Check the date before trusting the answer on Stack Overflow.",
+        "chinese": "采信 Stack Overflow 答案前先看日期。"
+      },
+      {
+        "english": "Check the date before trusting the answer—it may be old.",
+        "chinese": "采信前看日期——可能很旧。"
+      }
+    ]
   },
   {
     "word": "This answer is outdated.",
     "explains": "这个答案过时了。",
-    "freq": 16875
+    "freq": 16875,
+    "examples": [
+      {
+        "english": "This answer is outdated for the new version.",
+        "chinese": "这个答案对新版本过时了。"
+      },
+      {
+        "english": "This answer is outdated, so read the comments.",
+        "chinese": "这个答案过时了，看评论。"
+      }
+    ]
   },
   {
     "word": "The accepted answer still works.",
     "explains": "采纳的答案仍然有效。",
-    "freq": 2681
+    "freq": 2681,
+    "examples": [
+      {
+        "english": "The accepted answer still works on the latest version.",
+        "chinese": "采纳的答案在最新版本仍有效。"
+      },
+      {
+        "english": "The accepted answer still works, so no need to dig.",
+        "chinese": "采纳的答案仍有效，不用再挖。"
+      }
+    ]
   },
   {
     "word": "Read the comments for caveats.",
     "explains": "看评论里的注意事项。",
-    "freq": 6683
+    "freq": 6683,
+    "examples": [
+      {
+        "english": "Read the comments for caveats before copying.",
+        "chinese": "复制前看评论里的注意事项。"
+      },
+      {
+        "english": "Read the comments for caveats about the workaround.",
+        "chinese": "看评论里关于变通方案的注意事项。"
+      }
+    ]
   },
   {
     "word": "The version matters here.",
     "explains": "这里版本很关键。",
-    "freq": 2937
+    "freq": 2937,
+    "examples": [
+      {
+        "english": "The version matters here—v2 behaves differently.",
+        "chinese": "这里版本很关键——v2 行为不同。"
+      },
+      {
+        "english": "The version matters here, so check yours first.",
+        "chinese": "这里版本很关键，先看你的。"
+      }
+    ]
   },
   {
     "word": "This applies to v2 and above.",
     "explains": "适用于 v2 及以上。",
-    "freq": 11352
+    "freq": 11352,
+    "examples": [
+      {
+        "english": "This applies to v2 and above only.",
+        "chinese": "仅适用于 v2 及以上。"
+      },
+      {
+        "english": "This applies to v2 and above, not v1.",
+        "chinese": "适用于 v2 及以上，不含 v1。"
+      }
+    ]
   },
   {
     "word": "The behavior changed in v3.",
     "explains": "行为在 v3 变了。",
-    "freq": 5132
+    "freq": 5132,
+    "examples": [
+      {
+        "english": "The behavior changed in v3, so read the migration guide.",
+        "chinese": "行为在 v3 变了，读迁移指南。"
+      },
+      {
+        "english": "The behavior changed in v3 for the default value.",
+        "chinese": "默认值行为在 v3 变了。"
+      }
+    ]
   },
   {
     "word": "The old API is still supported.",
     "explains": "旧 API 仍受支持。",
-    "freq": 7143
+    "freq": 7143,
+    "examples": [
+      {
+        "english": "The old API is still supported until v4.",
+        "chinese": "旧 API 支持到 v4。"
+      },
+      {
+        "english": "The old API is still supported but deprecated.",
+        "chinese": "旧 API 仍支持但已弃用。"
+      }
+    ]
   },
   {
     "word": "Use the stable channel for production.",
     "explains": "生产环境用稳定版通道。",
-    "freq": 3591
+    "freq": 3591,
+    "examples": [
+      {
+        "english": "Use the stable channel for production, not nightly.",
+        "chinese": "生产用稳定版通道，不用每夜版。"
+      },
+      {
+        "english": "Use the stable channel for production deployments.",
+        "chinese": "生产部署用稳定版通道。"
+      }
+    ]
   },
   {
     "word": "Nightly builds may be unstable.",
     "explains": "每夜构建可能不稳定。",
-    "freq": 18470
+    "freq": 18470,
+    "examples": [
+      {
+        "english": "Nightly builds may be unstable, so avoid them in prod.",
+        "chinese": "每夜构建可能不稳定，生产别用。"
+      },
+      {
+        "english": "Nightly builds may be unstable but have the fix.",
+        "chinese": "每夜构建可能不稳定但有修复。"
+      }
+    ]
   },
   {
     "word": "Check the release channel before installing.",
     "explains": "安装前确认发布通道。",
-    "freq": 20621
+    "freq": 20621,
+    "examples": [
+      {
+        "english": "Check the release channel before installing the package.",
+        "chinese": "安装包前确认发布通道。"
+      },
+      {
+        "english": "Check the release channel before installing to avoid surprises.",
+        "chinese": "安装前确认通道以免意外。"
+      }
+    ]
   },
   {
     "word": "The issue tracker is the best place to ask.",
     "explains": "issue 区最适合提问。",
-    "freq": 11282
+    "freq": 11282,
+    "examples": [
+      {
+        "english": "The issue tracker is the best place to ask about bugs.",
+        "chinese": "issue 区最适合问 bug。"
+      },
+      {
+        "english": "The issue tracker is the best place to ask, not email.",
+        "chinese": "issue 区最适合提问，不是邮件。"
+      }
+    ]
   },
   {
     "word": "Search before opening a new thread.",
     "explains": "开新帖前先搜索。",
-    "freq": 6362
+    "freq": 6362,
+    "examples": [
+      {
+        "english": "Search before opening a new thread to avoid duplicates.",
+        "chinese": "开新帖前先搜索避免重复。"
+      },
+      {
+        "english": "Search before opening a new thread, please.",
+        "chinese": "开新帖前请先搜索。"
+      }
+    ]
   },
   {
     "word": "The wiki has a FAQ.",
     "explains": "Wiki 有常见问题。",
-    "freq": 48232
+    "freq": 48232,
+    "examples": [
+      {
+        "english": "The wiki has a FAQ for common setup issues.",
+        "chinese": "wiki 有常见配置问题的 FAQ。"
+      },
+      {
+        "english": "The wiki has a FAQ, start there.",
+        "chinese": "wiki 有 FAQ，从那里开始。"
+      }
+    ]
   },
   {
     "word": "The forum is more active than the mailing list.",
     "explains": "论坛比邮件列表活跃。",
-    "freq": 22768
+    "freq": 22768,
+    "examples": [
+      {
+        "english": "The forum is more active than the mailing list.",
+        "chinese": "论坛比邮件列表活跃。"
+      },
+      {
+        "english": "The forum is more active than the mailing list these days.",
+        "chinese": "如今论坛比邮件列表活跃。"
+      }
+    ]
   },
   {
     "word": "The maintainers respond quickly.",
     "explains": "维护者回复很快。",
-    "freq": 3585
+    "freq": 3585,
+    "examples": [
+      {
+        "english": "The maintainers respond quickly to issues.",
+        "chinese": "维护者对 issue 回复很快。"
+      },
+      {
+        "english": "The maintainers respond quickly on weekdays.",
+        "chinese": "维护者工作日回复很快。"
+      }
+    ]
   },
   {
     "word": "Star the repo if you find it useful.",
     "explains": "觉得有用就点个 star。",
-    "freq": 29430
+    "freq": 29430,
+    "examples": [
+      {
+        "english": "Star the repo if you find it useful.",
+        "chinese": "觉得有用就点个 star。"
+      },
+      {
+        "english": "Star the repo if you find it useful—it helps visibility.",
+        "chinese": "点星有帮助曝光。"
+      }
+    ]
   },
   {
     "word": "Watch releases to get notified.",
     "explains": "关注 release 获取通知。",
-    "freq": 13223
+    "freq": 13223,
+    "examples": [
+      {
+        "english": "Watch releases to get notified of new versions.",
+        "chinese": "关注 release 获取新版本通知。"
+      },
+      {
+        "english": "Watch releases to get notified about security fixes.",
+        "chinese": "关注 release 获取安全修复通知。"
+      }
+    ]
   }
 ]

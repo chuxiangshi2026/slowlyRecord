@@ -366,6 +366,58 @@ describe('wordbank-service', () => {
       expect(result[1].freq).toBeUndefined()
       expect(result[2].freq).toBeUndefined()
     })
+
+    it('normalizeWords 应透传内置词库的例句（examples 数组）', async () => {
+      const mockWords = [
+        {
+          word: 'shop',
+          explains: '购物',
+          examples: [
+            { english: 'I go shopping every weekend.', chinese: '我每周末去购物。' },
+            { english: 'Let us shop around first.', chinese: '我们先货比三家。' },
+          ],
+        },
+        {
+          word: 'no-examples',
+          explains: '无例句',
+          examples: [{ english: 'missing chinese' }],
+        },
+      ]
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ words: mockWords })
+      })
+
+      const result = await fetchWordBank('shopping')
+
+      expect(result[0].examples).toEqual(mockWords[0].examples)
+      expect(result[1].examples).toBeUndefined()
+    })
+
+    it('variant:examples 应从 CDN 加载带例句版且缓存与标准版隔离', async () => {
+      const exWords = Array(30).fill(null).map((_, i) => ({
+        word: `word${i}`,
+        explains: `释义${i}`,
+        examples: [{ english: `Example ${i}`, chinese: `例句${i}` }],
+      }))
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ words: exWords })
+      })
+
+      const result = await fetchWordBank('gre', { variant: 'examples' })
+
+      expect(result.length).toBe(30)
+      expect(result[0].examples?.[0]?.english).toBe('Example 0')
+      // CDN URL 应指向 -examples.json
+      expect(fetchMock).toHaveBeenCalledWith(
+        expect.stringContaining('/gre-examples.json'),
+        expect.anything()
+      )
+      // 变体缓存独立 key，标准版缓存不应被污染
+      expect(localStorage.getItem('wordbank_cache_v3_gre_examples')).not.toBeNull()
+      expect(localStorage.getItem('wordbank_cache_v3_gre')).toBeNull()
+    })
   })
 
   describe('fetchWordBankLegacy', () => {

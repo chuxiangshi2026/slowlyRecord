@@ -2,1246 +2,4732 @@
   {
     "word": "a blessing in disguise",
     "explains": "塞翁失马，焉知非福；因祸得福",
-    "freq": 5631
+    "freq": 5631,
+    "examples": [
+      {
+        "english": "Losing that job was a blessing in disguise—I found a better one.",
+        "chinese": "失去那份工作因祸得福——我找到了更好的。"
+      },
+      {
+        "english": "The delay was a blessing in disguise; we avoided the storm.",
+        "chinese": "延误反倒成了好事，我们躲过了暴风雨。"
+      },
+      {
+        "english": "At first it seemed bad, but it turned out to be a blessing in disguise.",
+        "chinese": "起初似乎很糟，结果是塞翁失马。"
+      }
+    ]
   },
   {
     "word": "a bolt from the blue",
     "explains": "晴天霹雳；出乎意料的事情",
-    "freq": 6610
+    "freq": 6610,
+    "examples": [
+      {
+        "english": "The news of his resignation came like a bolt from the blue.",
+        "chinese": "他辞职的消息犹如晴天霹雳。"
+      },
+      {
+        "english": "Her sudden departure was a bolt from the blue for everyone.",
+        "chinese": "她的突然离开对大家来说都是晴天霹雳。"
+      },
+      {
+        "english": "The test result hit me like a bolt from the blue.",
+        "chinese": "测试结果对我来说是个晴天霹雳。"
+      }
+    ]
   },
   {
     "word": "a dime a dozen",
     "explains": "多得很；不稀罕；不值钱",
-    "freq": 5444
+    "freq": 5444,
+    "examples": [
+      {
+        "english": "Cheap phone cases are a dime a dozen in this market.",
+        "chinese": "便宜手机壳在这个市场多得是。"
+      },
+      {
+        "english": "Good singers are a dime a dozen, but great ones are rare.",
+        "chinese": "好歌手多得很，但伟大的歌手很少。"
+      },
+      {
+        "english": "Those souvenirs are a dime a dozen—don't overpay.",
+        "chinese": "那些纪念品不值钱——别买贵了。"
+      }
+    ]
   },
   {
     "word": "a fish out of water",
     "explains": "如鱼离水；感到不适应",
-    "freq": 888
+    "freq": 888,
+    "examples": [
+      {
+        "english": "On his first day at the new school, he felt like a fish out of water.",
+        "chinese": "第一天到新学校他感到很不适应。"
+      },
+      {
+        "english": "At the formal dinner, I was a fish out of water.",
+        "chinese": "在正式晚宴上我像个局外人。"
+      },
+      {
+        "english": "She was a fish out of water in the big city at first.",
+        "chinese": "一开始她在这个大城市很不自在。"
+      }
+    ]
   },
   {
     "word": "a piece of cake",
     "explains": "小菜一碟；轻而易举",
-    "freq": 1494
+    "freq": 1494,
+    "examples": [
+      {
+        "english": "The puzzle was a piece of cake for him.",
+        "chinese": "这个拼图对他来说小菜一碟。"
+      },
+      {
+        "english": "Don't worry—the test is a piece of cake.",
+        "chinese": "别担心——考试小菜一碟。"
+      },
+      {
+        "english": "Cooking dinner for two is a piece of cake.",
+        "chinese": "做两人份晚饭轻而易举。"
+      }
+    ]
   },
   {
     "word": "a slap on the wrist",
     "explains": "轻微的处罚；象征性的惩罚",
-    "freq": 5240
+    "freq": 5240,
+    "examples": [
+      {
+        "english": "The punishment was just a slap on the wrist for such a serious error.",
+        "chinese": "对这么严重的错误只是象征性惩罚。"
+      },
+      {
+        "english": "He got a slap on the wrist for arriving late.",
+        "chinese": "他因为迟到受到了轻微处罚。"
+      },
+      {
+        "english": "The fine was a slap on the wrist, not a real deterrent.",
+        "chinese": "罚款只是象征性的，起不到真正的威慑作用。"
+      }
+    ]
   },
   {
     "word": "a stone's throw",
     "explains": "一箭之遥；很近的距离",
-    "freq": 699
+    "freq": 699,
+    "examples": [
+      {
+        "english": "The school is a stone's throw from my house.",
+        "chinese": "学校离我家只有一箭之遥。"
+      },
+      {
+        "english": "The café is just a stone's throw away.",
+        "chinese": "咖啡馆就在附近。"
+      },
+      {
+        "english": "They live within a stone's throw of the station.",
+        "chinese": "他们住得离车站很近。"
+      }
+    ]
   },
   {
     "word": "a tough nut to crack",
     "explains": "难以对付的人或事",
-    "freq": 4261
+    "freq": 4261,
+    "examples": [
+      {
+        "english": "This math problem is a tough nut to crack.",
+        "chinese": "这道数学题不好解决。"
+      },
+      {
+        "english": "He's a tough nut to crack—he never reveals anything.",
+        "chinese": "他很难对付——从不透露任何事。"
+      },
+      {
+        "english": "Getting a visa here can be a tough nut to crack.",
+        "chinese": "在这里办签证可不是件容易的事。"
+      }
+    ]
   },
   {
     "word": "actions speak louder than words",
     "explains": "行动胜于空谈",
-    "freq": 4619
+    "freq": 4619,
+    "examples": [
+      {
+        "english": "He promised to help but didn't—actions speak louder than words.",
+        "chinese": "他答应帮忙却没做——行动胜于空谈。"
+      },
+      {
+        "english": "Actions speak louder than words, so just start doing it.",
+        "chinese": "行动胜于空谈，所以开始做吧。"
+      },
+      {
+        "english": "She believed actions speak louder than words and showed it.",
+        "chinese": "她相信行动胜于言辞并用行动证明。"
+      }
+    ]
   },
   {
     "word": "add insult to injury",
     "explains": "雪上加霜；更糟的是",
-    "freq": 4014
+    "freq": 4014,
+    "examples": [
+      {
+        "english": "He was late and, to add insult to injury, forgot the documents.",
+        "chinese": "他迟到了，更糟的是还忘了文件。"
+      },
+      {
+        "english": "They cancelled the flight and added insult to injury by losing my luggage.",
+        "chinese": "他们取消了航班，还弄丢了我的行李，雪上加霜。"
+      },
+      {
+        "english": "To add insult to injury, it started to rain.",
+        "chinese": "更糟糕的是开始下雨了。"
+      }
+    ]
   },
   {
     "word": "against the clock",
     "explains": "争分夺秒；赶时间",
-    "freq": 1941
+    "freq": 1941,
+    "examples": [
+      {
+        "english": "We worked against the clock to finish the report.",
+        "chinese": "我们争分夺秒完成报告。"
+      },
+      {
+        "english": "The team was racing against the clock before the deadline.",
+        "chinese": "团队在截止前争分夺秒。"
+      },
+      {
+        "english": "Against the clock, she still managed to submit on time.",
+        "chinese": "尽管时间紧迫她还是按时提交了。"
+      }
+    ]
   },
   {
     "word": "all ears",
     "explains": "洗耳恭听；全神贯注地听",
-    "freq": 1861
+    "freq": 1861,
+    "examples": [
+      {
+        "english": "Tell me what happened—I'm all ears.",
+        "chinese": "告诉我发生了什么——我洗耳恭听。"
+      },
+      {
+        "english": "When she mentioned a secret, we were all ears.",
+        "chinese": "她提到一个秘密时我们都竖起耳朵。"
+      },
+      {
+        "english": "Go ahead with your story, I'm all ears.",
+        "chinese": "继续讲你的故事，我听着呢。"
+      }
+    ]
   },
   {
     "word": "all thumbs",
     "explains": "笨手笨脚",
-    "freq": 9400
+    "freq": 9400,
+    "examples": [
+      {
+        "english": "I'm all thumbs when it comes to fixing things.",
+        "chinese": "修东西我笨手笨脚的。"
+      },
+      {
+        "english": "He was all thumbs trying to wrap the gift.",
+        "chinese": "他包礼物时笨手笨脚。"
+      },
+      {
+        "english": "I'm all thumbs at tying knots.",
+        "chinese": "我打结很笨拙。"
+      }
+    ]
   },
   {
     "word": "an arm and a leg",
     "explains": "昂贵的代价；一大笔钱",
-    "freq": 1271
+    "freq": 1271,
+    "examples": [
+      {
+        "english": "That watch costs an arm and a leg.",
+        "chinese": "那块表贵得离谱。"
+      },
+      {
+        "english": "Repairing the roof will cost an arm and a leg.",
+        "chinese": "修屋顶要花一大笔钱。"
+      },
+      {
+        "english": "I'd love the trip, but it costs an arm and a leg.",
+        "chinese": "我很想去旅行，但费用太高了。"
+      }
+    ]
   },
   {
     "word": "apple of my eye",
     "explains": "掌上明珠；心头肉",
-    "freq": 2628
+    "freq": 2628,
+    "examples": [
+      {
+        "english": "His daughter is the apple of his eye.",
+        "chinese": "他女儿是他的掌上明珠。"
+      },
+      {
+        "english": "This little dog is the apple of my eye.",
+        "chinese": "这只小狗是我的心头肉。"
+      },
+      {
+        "english": "She treats her grandson like the apple of her eye.",
+        "chinese": "她把孙子当成心肝宝贝。"
+      }
+    ]
   },
   {
     "word": "at the drop of a hat",
     "explains": "立刻；毫不犹豫地",
-    "freq": 1410
+    "freq": 1410,
+    "examples": [
+      {
+        "english": "He'll help you at the drop of a hat.",
+        "chinese": "他会毫不犹豫地帮你。"
+      },
+      {
+        "english": "She changes her mind at the drop of a hat.",
+        "chinese": "她随时都会改变主意。"
+      },
+      {
+        "english": "He was ready to leave at the drop of a hat.",
+        "chinese": "他随时准备出发。"
+      }
+    ]
   },
   {
     "word": "back to square one",
     "explains": "回到原点；从头再来",
-    "freq": 1929
+    "freq": 1929,
+    "examples": [
+      {
+        "english": "The plan failed, so we're back to square one.",
+        "chinese": "计划失败了，我们得从头再来。"
+      },
+      {
+        "english": "The computer crashed and I'm back to square one.",
+        "chinese": "电脑死机了，我得重新开始。"
+      },
+      {
+        "english": "After the rejections, his job search went back to square one.",
+        "chinese": "被拒后他的求职又回到了原点。"
+      }
+    ]
   },
   {
     "word": "back to the drawing board",
     "explains": "从头开始；重新策划",
-    "freq": 3080
+    "freq": 3080,
+    "examples": [
+      {
+        "english": "The design didn't work—back to the drawing board.",
+        "chinese": "设计行不通——得重新策划。"
+      },
+      {
+        "english": "Our idea failed, so it's back to the drawing board.",
+        "chinese": "我们的想法失败了，得重新来过。"
+      },
+      {
+        "english": "The client rejected it, so we went back to the drawing board.",
+        "chinese": "客户否决了，我们只好重新设计。"
+      }
+    ]
   },
   {
     "word": "ballpark figure",
     "explains": "大概的数字；约数",
-    "freq": 18683
+    "freq": 18683,
+    "examples": [
+      {
+        "english": "Can you give me a ballpark figure for the repairs?",
+        "chinese": "你能给我一个维修费的大概数字吗？"
+      },
+      {
+        "english": "I only need a ballpark figure, not an exact quote.",
+        "chinese": "我只要大概数字，不用精确报价。"
+      },
+      {
+        "english": "As a ballpark figure, it's about five thousand.",
+        "chinese": "粗略估计大约五千。"
+      }
+    ]
   },
   {
     "word": "barking up the wrong tree",
     "explains": "找错对象；搞错方向",
-    "freq": 2714
+    "freq": 2714,
+    "examples": [
+      {
+        "english": "If you think I took the money, you're barking up the wrong tree.",
+        "chinese": "如果你以为是我拿了钱，那你找错人了。"
+      },
+      {
+        "english": "He's looking in the wrong place—barking up the wrong tree.",
+        "chinese": "他找错地方了——方向不对。"
+      },
+      {
+        "english": "We were barking up the wrong tree until she told us the truth.",
+        "chinese": "在她告诉我们真相前我们一直搞错了方向。"
+      }
+    ]
   },
   {
     "word": "beat around the bush",
     "explains": "拐弯抹角；旁敲侧击",
-    "freq": 3598
+    "freq": 3598,
+    "examples": [
+      {
+        "english": "Stop beating around the bush and tell me the truth.",
+        "chinese": "别拐弯抹角，告诉我实话。"
+      },
+      {
+        "english": "He beat around the bush instead of answering directly.",
+        "chinese": "他拐弯抹角而不是直接回答。"
+      },
+      {
+        "english": "Don't beat around the bush—just say what you mean.",
+        "chinese": "别绕弯子——直说吧。"
+      }
+    ]
   },
   {
     "word": "behind the scenes",
     "explains": "幕后；暗中",
-    "freq": 4352
+    "freq": 4352,
+    "examples": [
+      {
+        "english": "A lot of work happens behind the scenes at a concert.",
+        "chinese": "音乐会背后有很多工作。"
+      },
+      {
+        "english": "She worked behind the scenes to organize the event.",
+        "chinese": "她在幕后组织这次活动。"
+      },
+      {
+        "english": "Behind the scenes, the team solved many problems.",
+        "chinese": "幕后团队解决了很多问题。"
+      }
+    ]
   },
   {
     "word": "best of both worlds",
     "explains": "两全其美",
-    "freq": 4587
+    "freq": 4587,
+    "examples": [
+      {
+        "english": "Working from home gives me the best of both worlds.",
+        "chinese": "在家工作让我两全其美。"
+      },
+      {
+        "english": "This phone has the best of both worlds—good camera and long battery.",
+        "chinese": "这手机两全其美——相机好电池耐用。"
+      },
+      {
+        "english": "Living near the city gives us the best of both worlds.",
+        "chinese": "住在城市附近让我们两全其美。"
+      }
+    ]
   },
   {
     "word": "birds of a feather flock together",
     "explains": "物以类聚，人以群分",
-    "freq": 8331
+    "freq": 8331,
+    "examples": [
+      {
+        "english": "Birds of a feather flock together—his friends all love football.",
+        "chinese": "物以类聚——他的朋友都爱足球。"
+      },
+      {
+        "english": "The two artists became friends; birds of a feather flock together.",
+        "chinese": "两位艺术家成了朋友，真是物以类聚。"
+      },
+      {
+        "english": "Birds of a feather flock together, so choose your friends wisely.",
+        "chinese": "物以类聚，所以谨慎交友。"
+      }
+    ]
   },
   {
     "word": "bite off more than you can chew",
     "explains": "贪多嚼不烂；自不量力",
-    "freq": 5833
+    "freq": 5833,
+    "examples": [
+      {
+        "english": "Don't bite off more than you can chew—take one task at a time.",
+        "chinese": "别贪多嚼不烂——一次做一件事。"
+      },
+      {
+        "english": "He bit off more than he could chew by taking five courses.",
+        "chinese": "他选了五门课，有点自不量力。"
+      },
+      {
+        "english": "I bit off more than I could chew with this project.",
+        "chinese": "这个项目我接得有点太多。"
+      }
+    ]
   },
   {
     "word": "bite the bullet",
     "explains": "咬紧牙关；硬着头皮面对",
-    "freq": 1724
+    "freq": 1724,
+    "examples": [
+      {
+        "english": "He bit the bullet and told his boss the truth.",
+        "chinese": "他咬紧牙关告诉了老板真相。"
+      },
+      {
+        "english": "We have to bite the bullet and pay the fine.",
+        "chinese": "我们只好硬着头皮交罚款。"
+      },
+      {
+        "english": "She bit the bullet and went to the dentist.",
+        "chinese": "她硬着头皮去了牙医那里。"
+      }
+    ]
   },
   {
     "word": "break a leg",
     "explains": "祝你好运（用于演出前）",
-    "freq": 1271
+    "freq": 1271,
+    "examples": [
+      {
+        "english": "You're on stage tonight? Break a leg!",
+        "chinese": "你今晚上台？祝你好运！"
+      },
+      {
+        "english": "Break a leg on your presentation tomorrow!",
+        "chinese": "明天演讲祝你好运！"
+      },
+      {
+        "english": "She told him break a leg before the audition.",
+        "chinese": "试演前她祝他好运。"
+      }
+    ]
   },
   {
     "word": "break the ice",
     "explains": "打破沉默；打破僵局",
-    "freq": 951
+    "freq": 951,
+    "examples": [
+      {
+        "english": "He told a joke to break the ice at the meeting.",
+        "chinese": "他讲了个笑话打破会议僵局。"
+      },
+      {
+        "english": "We played a game to break the ice on the first day.",
+        "chinese": "第一天我们玩游戏打破沉默。"
+      },
+      {
+        "english": "A simple question can break the ice between strangers.",
+        "chinese": "一个简单问题能打破陌生人之间的沉默。"
+      }
+    ]
   },
   {
     "word": "burn bridges",
     "explains": "破釜沉舟；断绝后路",
-    "freq": 7547
+    "freq": 7547,
+    "examples": [
+      {
+        "english": "Don't burn bridges when you quit a job.",
+        "chinese": "辞职时不要断绝后路。"
+      },
+      {
+        "english": "He burned bridges with his former colleagues.",
+        "chinese": "他和前同事们断绝了关系。"
+      },
+      {
+        "english": "Burning bridges may hurt you later.",
+        "chinese": "断绝后路以后可能会害了自己。"
+      }
+    ]
   },
   {
     "word": "burn the candle at both ends",
     "explains": "过度消耗精力；起早贪黑",
-    "freq": 5118
+    "freq": 5118,
+    "examples": [
+      {
+        "english": "Working all day and studying all night is burning the candle at both ends.",
+        "chinese": "白天工作晚上学习是过度消耗精力。"
+      },
+      {
+        "english": "She's been burning the candle at both ends and looks exhausted.",
+        "chinese": "她一直起早贪黑，看起来很累。"
+      },
+      {
+        "english": "You can't burn the candle at both ends forever.",
+        "chinese": "你不能永远这样透支精力。"
+      }
+    ]
   },
   {
     "word": "burn the midnight oil",
     "explains": "挑灯夜读；开夜车",
-    "freq": 2166
+    "freq": 2166,
+    "examples": [
+      {
+        "english": "I burned the midnight oil to finish the report.",
+        "chinese": "我熬夜完成了报告。"
+      },
+      {
+        "english": "Students often burn the midnight oil before exams.",
+        "chinese": "学生考前常开夜车。"
+      },
+      {
+        "english": "He burned the midnight oil preparing for the presentation.",
+        "chinese": "他熬夜准备演讲。"
+      }
+    ]
   },
   {
     "word": "by heart",
     "explains": "背诵；牢记",
-    "freq": 359
+    "freq": 359,
+    "examples": [
+      {
+        "english": "I learned the poem by heart.",
+        "chinese": "我把这首诗背下来了。"
+      },
+      {
+        "english": "She knows all the words by heart.",
+        "chinese": "她把所有歌词都背熟了。"
+      },
+      {
+        "english": "He recited the speech by heart.",
+        "chinese": "他凭记忆背诵了演讲。"
+      }
+    ]
   },
   {
     "word": "by the skin of your teeth",
     "explains": "侥幸；差一点就没",
-    "freq": 1553
+    "freq": 1553,
+    "examples": [
+      {
+        "english": "I caught the train by the skin of my teeth.",
+        "chinese": "我差点就赶不上火车了。"
+      },
+      {
+        "english": "He passed the exam by the skin of his teeth.",
+        "chinese": "他勉强通过了考试。"
+      },
+      {
+        "english": "We won the game by the skin of our teeth.",
+        "chinese": "我们险胜了比赛。"
+      }
+    ]
   },
   {
     "word": "call it a day",
     "explains": "收工；今天就到这里",
-    "freq": 161
+    "freq": 161,
+    "examples": [
+      {
+        "english": "We're tired—let's call it a day.",
+        "chinese": "我们累了——今天到这吧。"
+      },
+      {
+        "english": "It's getting dark; let's call it a day.",
+        "chinese": "天黑了，收工吧。"
+      },
+      {
+        "english": "After hours of work they called it a day.",
+        "chinese": "工作几小时后他们收工了。"
+      }
+    ]
   },
   {
     "word": "calm before the storm",
     "explains": "暴风雨前的平静",
-    "freq": 1865
+    "freq": 1865,
+    "examples": [
+      {
+        "english": "The quiet office was the calm before the storm.",
+        "chinese": "安静的办公室是暴风雨前的平静。"
+      },
+      {
+        "english": "Everything seemed fine—the calm before the storm.",
+        "chinese": "一切看起来正常——暴风雨前的平静。"
+      },
+      {
+        "english": "It was the calm before the storm; trouble came soon.",
+        "chinese": "那是暴风雨前的平静，麻烦很快来了。"
+      }
+    ]
   },
   {
     "word": "cat got your tongue",
     "explains": "哑口无言；怎么不说话了",
-    "freq": 1936
+    "freq": 1936,
+    "examples": [
+      {
+        "english": "Why aren't you talking? Cat got your tongue?",
+        "chinese": "你怎么不说话？哑巴了？"
+      },
+      {
+        "english": "She asked him if a cat had got his tongue.",
+        "chinese": "她问他怎么不吭声。"
+      },
+      {
+        "english": "Cat got your tongue? Just tell me the answer.",
+        "chinese": "怎么不说话？告诉我答案就行。"
+      }
+    ]
   },
   {
     "word": "change of heart",
     "explains": "改变主意；回心转意",
-    "freq": 393
+    "freq": 393,
+    "examples": [
+      {
+        "english": "He had a change of heart and decided to stay.",
+        "chinese": "他改变了主意决定留下。"
+      },
+      {
+        "english": "Her change of heart surprised everyone.",
+        "chinese": "她回心转意让大家都很惊讶。"
+      },
+      {
+        "english": "Did you have a change of heart about the trip?",
+        "chinese": "你对旅行改变主意了吗？"
+      }
+    ]
   },
   {
     "word": "chip on your shoulder",
     "explains": "好斗；心怀不满",
-    "freq": 3178
+    "freq": 3178,
+    "examples": [
+      {
+        "english": "He has a chip on his shoulder because he was fired.",
+        "chinese": "他被解雇后心怀不满。"
+      },
+      {
+        "english": "Don't take it personally—he's got a chip on his shoulder.",
+        "chinese": "别往心里去——他总是好斗。"
+      },
+      {
+        "english": "She tried to get rid of the chip on her shoulder.",
+        "chinese": "她试着放下心中的不满。"
+      }
+    ]
   },
   {
     "word": "clear as mud",
     "explains": "一点也不清楚；令人费解",
-    "freq": 3468
+    "freq": 3468,
+    "examples": [
+      {
+        "english": "The instructions were as clear as mud.",
+        "chinese": "说明一点都不清楚。"
+      },
+      {
+        "english": "His explanation was clear as mud to me.",
+        "chinese": "他的解释我完全听不懂。"
+      },
+      {
+        "english": "That answer is clear as mud—can you repeat it?",
+        "chinese": "那回答含糊不清——能再说一遍吗？"
+      }
+    ]
   },
   {
     "word": "cost an arm and a leg",
     "explains": "价格昂贵",
-    "freq": 1298
+    "freq": 1298,
+    "examples": [
+      {
+        "english": "That car will cost you an arm and a leg.",
+        "chinese": "那辆车会花你一大笔钱。"
+      },
+      {
+        "english": "Living in this city costs an arm and a leg.",
+        "chinese": "在这个城市生活开销很大。"
+      },
+      {
+        "english": "The repair cost an arm and a leg.",
+        "chinese": "维修费用贵得离谱。"
+      }
+    ]
   },
   {
     "word": "couch potato",
     "explains": "电视迷；懒散的人",
-    "freq": 4374
+    "freq": 4374,
+    "examples": [
+      {
+        "english": "He's a couch potato who watches TV all day.",
+        "chinese": "他是个整天看电视的懒汉。"
+      },
+      {
+        "english": "I used to be a couch potato, but now I exercise.",
+        "chinese": "我以前是电视迷，现在锻炼了。"
+      },
+      {
+        "english": "Don't be a couch potato—go outside!",
+        "chinese": "别当懒虫——出去走走！"
+      }
+    ]
   },
   {
     "word": "cross that bridge when you come to it",
     "explains": "船到桥头自然直",
-    "freq": 1521
+    "freq": 1521,
+    "examples": [
+      {
+        "english": "Don't worry about it now—cross that bridge when you come to it.",
+        "chinese": "现在别担心——船到桥头自然直。"
+      },
+      {
+        "english": "We'll deal with the problem when we get there.",
+        "chinese": "到那时再处理这个问题。"
+      },
+      {
+        "english": "I'll cross that bridge when I come to it.",
+        "chinese": "到时候再说吧。"
+      }
+    ]
   },
   {
     "word": "cry over spilt milk",
     "explains": "覆水难收；为已经发生的事后悔",
-    "freq": 20836
+    "freq": 20836,
+    "examples": [
+      {
+        "english": "It's done—don't cry over spilt milk.",
+        "chinese": "事情已经发生了——覆水难收。"
+      },
+      {
+        "english": "There's no use crying over spilt milk, so move on.",
+        "chinese": "后悔没用，继续前进吧。"
+      },
+      {
+        "english": "He cried over spilt milk for days after the mistake.",
+        "chinese": "犯错后他懊悔了好几天。"
+      }
+    ]
   },
   {
     "word": "cry wolf",
     "explains": "狼来了；发假警报",
-    "freq": 2361
+    "freq": 2361,
+    "examples": [
+      {
+        "english": "He cried wolf so often that no one believed him when it mattered.",
+        "chinese": "他总发假警报，真正出事时没人相信他。"
+      },
+      {
+        "english": "Don't cry wolf—this problem is real.",
+        "chinese": "别危言耸听——这个问题是真的。"
+      },
+      {
+        "english": "The boy who cried wolf is a famous story.",
+        "chinese": "狼来了是个著名故事。"
+      }
+    ]
   },
   {
     "word": "curiosity killed the cat",
     "explains": "好奇害死猫",
-    "freq": 5686
+    "freq": 5686,
+    "examples": [
+      {
+        "english": "Don't ask so many questions—curiosity killed the cat.",
+        "chinese": "别问那么多——好奇害死猫。"
+      },
+      {
+        "english": "He peeked into the dangerous room; curiosity killed the cat.",
+        "chinese": "他偷看危险的房间，真是好奇害死猫。"
+      },
+      {
+        "english": "Curiosity killed the cat, so be careful what you explore.",
+        "chinese": "好奇害死猫，探索时要小心。"
+      }
+    ]
   },
   {
     "word": "cut corners",
     "explains": "偷工减料；走捷径",
-    "freq": 6673
+    "freq": 6673,
+    "examples": [
+      {
+        "english": "Don't cut corners on safety.",
+        "chinese": "安全上不能偷工减料。"
+      },
+      {
+        "english": "The builder cut corners and the wall collapsed.",
+        "chinese": "建筑商偷工减料，墙塌了。"
+      },
+      {
+        "english": "We can't cut corners if we want quality.",
+        "chinese": "想要质量就不能走捷径。"
+      }
+    ]
   },
   {
     "word": "cut to the chase",
     "explains": "开门见山；直奔主题",
-    "freq": 2079
+    "freq": 2079,
+    "examples": [
+      {
+        "english": "Let's cut to the chase—what's your offer?",
+        "chinese": "我们开门见山——你的报价是多少？"
+      },
+      {
+        "english": "Cut to the chase, I don't have much time.",
+        "chinese": "直奔主题吧，我没多少时间。"
+      },
+      {
+        "english": "He cut to the chase and explained the problem.",
+        "chinese": "他直截了当解释了问题。"
+      }
+    ]
   },
   {
     "word": "don't count your chickens before they hatch",
     "explains": "不要高兴得太早",
-    "freq": 5982
+    "freq": 5982,
+    "examples": [
+      {
+        "english": "Don't count your chickens before they hatch—the deal isn't final.",
+        "chinese": "别高兴太早——交易还没定。"
+      },
+      {
+        "english": "He spent the bonus before getting it; don't count your chickens.",
+        "chinese": "他奖金还没到手就花了，太早了。"
+      },
+      {
+        "english": "We may win, but don't count your chickens before they hatch.",
+        "chinese": "我们可能赢，但别高兴得太早。"
+      }
+    ]
   },
   {
     "word": "don't put all your eggs in one basket",
     "explains": "不要孤注一掷",
-    "freq": 4553
+    "freq": 4553,
+    "examples": [
+      {
+        "english": "Invest in different funds—don't put all your eggs in one basket.",
+        "chinese": "投资不同基金——别孤注一掷。"
+      },
+      {
+        "english": "Don't put all your eggs in one basket; apply to several schools.",
+        "chinese": "别孤注一掷，申请几所学校。"
+      },
+      {
+        "english": "She learned not to put all her eggs in one basket.",
+        "chinese": "她学会了不把希望全押在一件事上。"
+      }
+    ]
   },
   {
     "word": "down to earth",
     "explains": "务实的；脚踏实地的",
-    "freq": 597
+    "freq": 597,
+    "examples": [
+      {
+        "english": "She's very down to earth despite her success.",
+        "chinese": "尽管成功她还是很务实。"
+      },
+      {
+        "english": "I appreciate his down to earth attitude.",
+        "chinese": "我喜欢他脚踏实地的态度。"
+      },
+      {
+        "english": "He gave a down to earth explanation of the problem.",
+        "chinese": "他务实解释了这个问题。"
+      }
+    ]
   },
   {
     "word": "draw a blank",
     "explains": "一无所获；想不起来",
-    "freq": 4992
+    "freq": 4992,
+    "examples": [
+      {
+        "english": "I tried to remember his name but drew a blank.",
+        "chinese": "我努力想他的名字但想不起来。"
+      },
+      {
+        "english": "The search drew a blank—no useful information.",
+        "chinese": "搜索一无所获——没有有用信息。"
+      },
+      {
+        "english": "When asked about the date, she drew a blank.",
+        "chinese": "被问到日期时她一片空白。"
+      }
+    ]
   },
   {
     "word": "drop in the bucket",
     "explains": "九牛一毛；沧海一粟",
-    "freq": 4057
+    "freq": 4057,
+    "examples": [
+      {
+        "english": "My donation is just a drop in the bucket.",
+        "chinese": "我的捐款只是九牛一毛。"
+      },
+      {
+        "english": "Compared to the total cost, that amount is a drop in the bucket.",
+        "chinese": "与总成本相比，那笔钱只是沧海一粟。"
+      },
+      {
+        "english": "One person's effort may seem like a drop in the bucket.",
+        "chinese": "一个人的努力可能看起来微不足道。"
+      }
+    ]
   },
   {
     "word": "easier said than done",
     "explains": "说起来容易做起来难",
-    "freq": 1588
+    "freq": 1588,
+    "examples": [
+      {
+        "english": "Losing weight is easier said than done.",
+        "chinese": "减肥说起来容易做起来难。"
+      },
+      {
+        "english": "Starting a business is easier said than done.",
+        "chinese": "创业说起来容易做起来难。"
+      },
+      {
+        "english": "I know it sounds simple, but it's easier said than done.",
+        "chinese": "我知道听起来简单，但做起来难。"
+      }
+    ]
   },
   {
     "word": "elephant in the room",
     "explains": "显而易见却被回避的问题",
-    "freq": 3774
+    "freq": 3774,
+    "examples": [
+      {
+        "english": "Nobody mentioned the elephant in the room—the budget problem.",
+        "chinese": "没人提那个显而易见的问题——预算。"
+      },
+      {
+        "english": "The elephant in the room was his dishonesty.",
+        "chinese": "大家回避的问题是他的不诚实。"
+      },
+      {
+        "english": "Let's address the elephant in the room directly.",
+        "chinese": "我们直接讨论那个回避的问题吧。"
+      }
+    ]
   },
   {
     "word": "every cloud has a silver lining",
     "explains": "黑暗中总有一线光明",
-    "freq": 7928
+    "freq": 7928,
+    "examples": [
+      {
+        "english": "He lost his job but found a better one—every cloud has a silver lining.",
+        "chinese": "他失业了但找到更好的——黑暗中总有一线光明。"
+      },
+      {
+        "english": "Every cloud has a silver lining; this delay gave us time to rest.",
+        "chinese": "黑暗中总有一线光明，这次延误让我们得到休息。"
+      },
+      {
+        "english": "She believes every cloud has a silver lining.",
+        "chinese": "她相信黑暗中总有一线光明。"
+      }
+    ]
   },
   {
     "word": "face the music",
     "explains": "面对现实；承担后果",
-    "freq": 366
+    "freq": 366,
+    "examples": [
+      {
+        "english": "He was caught cheating and had to face the music.",
+        "chinese": "他作弊被抓，只好承担后果。"
+      },
+      {
+        "english": "You made the mistake—now face the music.",
+        "chinese": "你犯了错——现在面对现实吧。"
+      },
+      {
+        "english": "She faced the music and apologized to the team.",
+        "chinese": "她面对现实向团队道歉。"
+      }
+    ]
   },
   {
     "word": "feeling under the weather",
     "explains": "身体不舒服；有点小病",
-    "freq": 1773
+    "freq": 1773,
+    "examples": [
+      {
+        "english": "I'm feeling under the weather, so I'll stay home.",
+        "chinese": "我有点不舒服，所以待在家。"
+      },
+      {
+        "english": "She was feeling under the weather and skipped the party.",
+        "chinese": "她身体不适没去聚会。"
+      },
+      {
+        "english": "Are you feeling under the weather today?",
+        "chinese": "你今天身体不舒服吗？"
+      }
+    ]
   },
   {
     "word": "fill in the blanks",
     "explains": "填补空白；补充信息",
-    "freq": 12795
+    "freq": 12795,
+    "examples": [
+      {
+        "english": "Please fill in the blanks on the form.",
+        "chinese": "请填写表格中的空白处。"
+      },
+      {
+        "english": "We filled in the missing details later.",
+        "chinese": "我们后来补上了遗漏的信息。"
+      },
+      {
+        "english": "The teacher asked us to fill in the blanks.",
+        "chinese": "老师让我们填空。"
+      }
+    ]
   },
   {
     "word": "find your feet",
     "explains": "站稳脚跟；适应新环境",
-    "freq": 702
+    "freq": 702,
+    "examples": [
+      {
+        "english": "It took me months to find my feet in the new job.",
+        "chinese": "我花了几个月才适应新工作。"
+      },
+      {
+        "english": "She's still finding her feet at the company.",
+        "chinese": "她还在适应公司环境。"
+      },
+      {
+        "english": "New students need time to find their feet.",
+        "chinese": "新生需要时间适应。"
+      }
+    ]
   },
   {
     "word": "fish for compliments",
     "explains": "讨要夸奖",
-    "freq": 7061
+    "freq": 7061,
+    "examples": [
+      {
+        "english": "She's just fishing for compliments about her new dress.",
+        "chinese": "她只是想让人夸她的新裙子。"
+      },
+      {
+        "english": "Stop fishing for compliments—just accept the praise.",
+        "chinese": "别故意讨夸——接受赞美就行。"
+      },
+      {
+        "english": "He fished for compliments by showing his photos.",
+        "chinese": "他展示照片来讨要称赞。"
+      }
+    ]
   },
   {
     "word": "fit as a fiddle",
     "explains": "非常健康；精神饱满",
-    "freq": 10700
+    "freq": 10700,
+    "examples": [
+      {
+        "english": "He's ninety but fit as a fiddle.",
+        "chinese": "他九十岁了但身体很健康。"
+      },
+      {
+        "english": "After a good night's sleep, I feel fit as a fiddle.",
+        "chinese": "睡了个好觉后我精神饱满。"
+      },
+      {
+        "english": "She looks fit as a fiddle after exercising.",
+        "chinese": "锻炼后她看起来很健康。"
+      }
+    ]
   },
   {
     "word": "food for thought",
     "explains": "引人深思的东西",
-    "freq": 533
+    "freq": 533,
+    "examples": [
+      {
+        "english": "That article gave me food for thought.",
+        "chinese": "那篇文章引人深思。"
+      },
+      {
+        "english": "His comment was food for thought.",
+        "chinese": "他的话值得思考。"
+      },
+      {
+        "english": "The documentary is real food for thought.",
+        "chinese": "这部纪录片发人深省。"
+      }
+    ]
   },
   {
     "word": "from scratch",
     "explains": "从零开始；白手起家",
-    "freq": 3107
+    "freq": 3107,
+    "examples": [
+      {
+        "english": "We built the whole website from scratch.",
+        "chinese": "我们从零开始建了整个网站。"
+      },
+      {
+        "english": "She learned to cook from scratch.",
+        "chinese": "她从零开始学做饭。"
+      },
+      {
+        "english": "The company started from scratch in a small garage.",
+        "chinese": "公司在小车库里白手起家。"
+      }
+    ]
   },
   {
     "word": "get a kick out of something",
     "explains": "从…中得到乐趣",
-    "freq": 1237
+    "freq": 1237,
+    "examples": [
+      {
+        "english": "I get a kick out of watching kids play.",
+        "chinese": "我看孩子玩觉得很开心。"
+      },
+      {
+        "english": "She gets a kick out of solving puzzles.",
+        "chinese": "她解谜很有乐趣。"
+      },
+      {
+        "english": "He gets a kick out of telling stories.",
+        "chinese": "他讲故事很享受。"
+      }
+    ]
   },
   {
     "word": "get cold feet",
     "explains": "临阵退缩；害怕",
-    "freq": 702
+    "freq": 702,
+    "examples": [
+      {
+        "english": "He got cold feet before the interview.",
+        "chinese": "面试前他临阵退缩了。"
+      },
+      {
+        "english": "Don't get cold feet—you're well prepared.",
+        "chinese": "别害怕——你准备得很充分。"
+      },
+      {
+        "english": "She got cold feet about moving abroad.",
+        "chinese": "她对出国犹豫退缩了。"
+      }
+    ]
   },
   {
     "word": "get out of hand",
     "explains": "失控；无法控制",
-    "freq": 367
+    "freq": 367,
+    "examples": [
+      {
+        "english": "The argument got out of hand quickly.",
+        "chinese": "争吵很快失控了。"
+      },
+      {
+        "english": "Don't let the situation get out of hand.",
+        "chinese": "别让局面失控。"
+      },
+      {
+        "english": "The party got out of hand when the police came.",
+        "chinese": "警察来时派对已经失控。"
+      }
+    ]
   },
   {
     "word": "get the ball rolling",
     "explains": "开始行动；启动",
-    "freq": 2848
+    "freq": 2848,
+    "examples": [
+      {
+        "english": "Let's get the ball rolling on this project.",
+        "chinese": "我们启动这个项目吧。"
+      },
+      {
+        "english": "She sent the first email to get the ball rolling.",
+        "chinese": "她发了第一封邮件来启动事情。"
+      },
+      {
+        "english": "Now that we're ready, let's get the ball rolling.",
+        "chinese": "既然准备好了，我们开始吧。"
+      }
+    ]
   },
   {
     "word": "give someone the benefit of the doubt",
     "explains": "相信某人是无辜的；往好处想",
-    "freq": 3335
+    "freq": 3335,
+    "examples": [
+      {
+        "english": "Give him the benefit of the doubt—he may have a reason.",
+        "chinese": "往好处想他——也许他有原因。"
+      },
+      {
+        "english": "I gave her the benefit of the doubt and waited.",
+        "chinese": "我选择相信她并等待。"
+      },
+      {
+        "english": "We should give him the benefit of the doubt until we know more.",
+        "chinese": "在了解更多前我们应先相信他。"
+      }
+    ]
   },
   {
     "word": "go Dutch",
     "explains": "AA制；各付各的",
-    "freq": 4338
+    "freq": 4338,
+    "examples": [
+      {
+        "english": "On the first date, they decided to go Dutch.",
+        "chinese": "第一次约会他们决定 AA 制。"
+      },
+      {
+        "english": "Let's go Dutch on the bill tonight.",
+        "chinese": "今晚账单我们各付各的吧。"
+      },
+      {
+        "english": "In some countries, friends usually go Dutch.",
+        "chinese": "在一些国家朋友通常各付各的。"
+      }
+    ]
   },
   {
     "word": "go the extra mile",
     "explains": "加倍努力；不遗余力",
-    "freq": 3105
+    "freq": 3105,
+    "examples": [
+      {
+        "english": "The hotel staff go the extra mile for guests.",
+        "chinese": "酒店员工为客人不遗余力。"
+      },
+      {
+        "english": "She always goes the extra mile in her work.",
+        "chinese": "她工作总是加倍努力。"
+      },
+      {
+        "english": "If you go the extra mile, customers notice.",
+        "chinese": "如果你多付出一点，顾客会注意到。"
+      }
+    ]
   },
   {
     "word": "grease someone's palm",
     "explains": "贿赂某人",
-    "freq": 7577
+    "freq": 7577,
+    "examples": [
+      {
+        "english": "He greased the official's palm to get the permit.",
+        "chinese": "他贿赂官员以获得许可。"
+      },
+      {
+        "english": "You can't grease palms here—it's illegal.",
+        "chinese": "这里不能行贿——是违法的。"
+      },
+      {
+        "english": "The official refused to have his palm greased.",
+        "chinese": "那位官员拒绝受贿。"
+      }
+    ]
   },
   {
     "word": "green with envy",
     "explains": "非常嫉妒；眼红",
-    "freq": 4929
+    "freq": 4929,
+    "examples": [
+      {
+        "english": "She was green with envy when she saw my new car.",
+        "chinese": "看到我的新车她非常嫉妒。"
+      },
+      {
+        "english": "He was green with envy at his colleague's promotion.",
+        "chinese": "他对同事的升职眼红。"
+      },
+      {
+        "english": "I was green with envy during their holiday photos.",
+        "chinese": "看他们度假照片我很羡慕。"
+      }
+    ]
   },
   {
     "word": "hit the books",
     "explains": "用功读书；啃书",
-    "freq": 1172
+    "freq": 1172,
+    "examples": [
+      {
+        "english": "I need to hit the books for the final exam.",
+        "chinese": "我得为期末啃书了。"
+      },
+      {
+        "english": "She hit the books every evening before the test.",
+        "chinese": "考试前她每晚用功。"
+      },
+      {
+        "english": "He spent the weekend hitting the books.",
+        "chinese": "他周末都在用功读书。"
+      }
+    ]
   },
   {
     "word": "hit the hay",
     "explains": "睡觉；就寝",
-    "freq": 7012
+    "freq": 7012,
+    "examples": [
+      {
+        "english": "It's midnight—let's hit the hay.",
+        "chinese": "午夜了——我们睡吧。"
+      },
+      {
+        "english": "I'm tired, so I'm going to hit the hay.",
+        "chinese": "我累了，要去睡觉了。"
+      },
+      {
+        "english": "They hit the hay early before the long trip.",
+        "chinese": "长途旅行前他们早睡了。"
+      }
+    ]
   },
   {
     "word": "hit the nail on the head",
     "explains": "说到点子上；一针见血",
-    "freq": 3261
+    "freq": 3261,
+    "examples": [
+      {
+        "english": "You hit the nail on the head with that comment.",
+        "chinese": "你那句话说到点子上了。"
+      },
+      {
+        "english": "He hit the nail on the head about the cause of the problem.",
+        "chinese": "他一针见血指出了问题原因。"
+      },
+      {
+        "english": "Her analysis hit the nail on the head.",
+        "chinese": "她的分析一针见血。"
+      }
+    ]
   },
   {
     "word": "hit the sack",
     "explains": "睡觉",
-    "freq": 4172
+    "freq": 4172,
+    "examples": [
+      {
+        "english": "I'm exhausted—I'm hitting the sack.",
+        "chinese": "我累坏了——要睡觉了。"
+      },
+      {
+        "english": "Let's hit the sack; we leave early tomorrow.",
+        "chinese": "我们睡吧，明天早出发。"
+      },
+      {
+        "english": "He hit the sack right after dinner.",
+        "chinese": "他晚饭后就睡了。"
+      }
+    ]
   },
   {
     "word": "in hot water",
     "explains": "陷入困境；有麻烦",
-    "freq": 547
+    "freq": 547,
+    "examples": [
+      {
+        "english": "He's in hot water for missing the deadline.",
+        "chinese": "他因错过截止日期陷入麻烦。"
+      },
+      {
+        "english": "She got in hot water with the manager.",
+        "chinese": "她惹麻烦了，和经理关系紧张。"
+      },
+      {
+        "english": "Don't get in hot water again.",
+        "chinese": "别再惹麻烦了。"
+      }
+    ]
   },
   {
     "word": "in the heat of the moment",
     "explains": "一时冲动；在气头上",
-    "freq": 1637
+    "freq": 1637,
+    "examples": [
+      {
+        "english": "In the heat of the moment, he said something rude.",
+        "chinese": "一气之下他说了粗鲁的话。"
+      },
+      {
+        "english": "She agreed in the heat of the moment and regretted it later.",
+        "chinese": "她一时冲动答应了，后来后悔。"
+      },
+      {
+        "english": "Decisions made in the heat of the moment can be wrong.",
+        "chinese": "一时冲动做的决定可能是错的。"
+      }
+    ]
   },
   {
     "word": "it takes two to tango",
     "explains": "一个巴掌拍不响",
-    "freq": 7899
+    "freq": 7899,
+    "examples": [
+      {
+        "english": "The argument was both their faults—it takes two to tango.",
+        "chinese": "争吵是双方的错——一个巴掌拍不响。"
+      },
+      {
+        "english": "In a disagreement, it takes two to tango.",
+        "chinese": "争执是双方的事。"
+      },
+      {
+        "english": "Don't blame only him—it takes two to tango.",
+        "chinese": "别只怪他——一个巴掌拍不响。"
+      }
+    ]
   },
   {
     "word": "jump on the bandwagon",
     "explains": "跟风；随大流",
-    "freq": 38728
+    "freq": 38728,
+    "examples": [
+      {
+        "english": "Everyone is jumping on the bandwagon to buy that phone.",
+        "chinese": "大家都在跟风买那部手机。"
+      },
+      {
+        "english": "Companies jumped on the bandwagon of remote work.",
+        "chinese": "公司纷纷跟风远程办公。"
+      },
+      {
+        "english": "He jumped on the bandwagon after the trend became popular.",
+        "chinese": "潮流流行后他也跟风。"
+      }
+    ]
   },
   {
     "word": "keep your chin up",
     "explains": "不要气馁；振作起来",
-    "freq": 3984
+    "freq": 3984,
+    "examples": [
+      {
+        "english": "Keep your chin up—things will get better.",
+        "chinese": "振作起来——一切会好起来的。"
+      },
+      {
+        "english": "I know it's hard, but keep your chin up.",
+        "chinese": "我知道很难，但别气馁。"
+      },
+      {
+        "english": "She kept her chin up after the rejection.",
+        "chinese": "被拒后她没有气馁。"
+      }
+    ]
   },
   {
     "word": "keep your fingers crossed",
     "explains": "祈求好运；祝好运",
-    "freq": 2868
+    "freq": 2868,
+    "examples": [
+      {
+        "english": "Keep your fingers crossed for my interview.",
+        "chinese": "祝我面试好运。"
+      },
+      {
+        "english": "I'm keeping my fingers crossed that the flight isn't cancelled.",
+        "chinese": "我祈求航班别取消。"
+      },
+      {
+        "english": "We kept our fingers crossed during the announcement.",
+        "chinese": "宣布结果时我们屏息祈祷。"
+      }
+    ]
   },
   {
     "word": "kill two birds with one stone",
     "explains": "一石二鸟；一举两得",
-    "freq": 1669
+    "freq": 1669,
+    "examples": [
+      {
+        "english": "I visited my mom and did shopping—killing two birds with one stone.",
+        "chinese": "我看了妈妈又买了东西——一举两得。"
+      },
+      {
+        "english": "Biking to work kills two birds with one stone: exercise and saving money.",
+        "chinese": "骑车上班一石二鸟：锻炼又省钱。"
+      },
+      {
+        "english": "He killed two birds with one stone by combining the trips.",
+        "chinese": "他合并行程一举两得。"
+      }
+    ]
   },
   {
     "word": "last straw",
     "explains": "最后一根稻草；忍无可忍",
-    "freq": 6162
+    "freq": 6162,
+    "examples": [
+      {
+        "english": "His rude comment was the last straw—I left.",
+        "chinese": "他的无礼评论是最后一根稻草——我离开了。"
+      },
+      {
+        "english": "The delay was the last straw after days of problems.",
+        "chinese": "连续几天出问题后这次延误让人忍无可忍。"
+      },
+      {
+        "english": "When he lied again, that was the last straw.",
+        "chinese": "他再次撒谎时我忍无可忍。"
+      }
+    ]
   },
   {
     "word": "let sleeping dogs lie",
     "explains": "不要惹事生非；别自找麻烦",
-    "freq": 1334
+    "freq": 1334,
+    "examples": [
+      {
+        "english": "Don't bring up the old argument—let sleeping dogs lie.",
+        "chinese": "别提旧争执——别自找麻烦。"
+      },
+      {
+        "english": "He decided to let sleeping dogs lie and said nothing.",
+        "chinese": "他决定不惹事，什么也没说。"
+      },
+      {
+        "english": "Sometimes it's best to let sleeping dogs lie.",
+        "chinese": "有时最好别翻旧账。"
+      }
+    ]
   },
   {
     "word": "let the cat out of the bag",
     "explains": "泄密；露馅",
-    "freq": 1041
+    "freq": 1041,
+    "examples": [
+      {
+        "english": "He let the cat out of the bag about the surprise party.",
+        "chinese": "他泄露了惊喜派对的消息。"
+      },
+      {
+        "english": "She let the cat out of the bag by accident.",
+        "chinese": "她无意中说漏了嘴。"
+      },
+      {
+        "english": "Don't let the cat out of the bag before the announcement.",
+        "chinese": "宣布前别泄密。"
+      }
+    ]
   },
   {
     "word": "live and learn",
     "explains": "活到老学到老",
-    "freq": 691
+    "freq": 691,
+    "examples": [
+      {
+        "english": "I didn't know that—well, live and learn.",
+        "chinese": "我不知道这个——活到老学到老。"
+      },
+      {
+        "english": "He made a mistake and said live and learn.",
+        "chinese": "他犯了错说吃一堑长一智。"
+      },
+      {
+        "english": "Live and learn—you can't know everything.",
+        "chinese": "活到老学到老——你不可能什么都知道。"
+      }
+    ]
   },
   {
     "word": "long story short",
     "explains": "长话短说",
-    "freq": 862
+    "freq": 862,
+    "examples": [
+      {
+        "english": "Long story short, we missed the train.",
+        "chinese": "长话短说，我们错过了火车。"
+      },
+      {
+        "english": "Long story short, he got the job.",
+        "chinese": "长话短说，他得到工作了。"
+      },
+      {
+        "english": "Long story short, the plan didn't work.",
+        "chinese": "简而言之计划行不通。"
+      }
+    ]
   },
   {
     "word": "make a long story short",
     "explains": "长话短说；简而言之",
-    "freq": 862
+    "freq": 862,
+    "examples": [
+      {
+        "english": "To make a long story short, we decided to stay.",
+        "chinese": "长话短说，我们决定留下。"
+      },
+      {
+        "english": "I'll make a long story short—the answer is no.",
+        "chinese": "我长话短说——答案是不行。"
+      },
+      {
+        "english": "Let me make a long story short and explain the result.",
+        "chinese": "我简单说一下结果。"
+      }
+    ]
   },
   {
     "word": "make ends meet",
     "explains": "收支平衡；勉强糊口",
-    "freq": 1698
+    "freq": 1698,
+    "examples": [
+      {
+        "english": "He works two jobs to make ends meet.",
+        "chinese": "他打两份工勉强糊口。"
+      },
+      {
+        "english": "With prices rising, it's hard to make ends meet.",
+        "chinese": "物价上涨，收支平衡很难。"
+      },
+      {
+        "english": "She budgets carefully to make ends meet.",
+        "chinese": "她仔细记账以维持收支平衡。"
+      }
+    ]
   },
   {
     "word": "miss the boat",
     "explains": "错失机会",
-    "freq": 884
+    "freq": 884,
+    "examples": [
+      {
+        "english": "I missed the boat on that investment opportunity.",
+        "chinese": "我错过了那个投资机会。"
+      },
+      {
+        "english": "Apply now—don't miss the boat.",
+        "chinese": "现在申请——别错过机会。"
+      },
+      {
+        "english": "He missed the boat because he waited too long.",
+        "chinese": "他因等太久错失了机会。"
+      }
+    ]
   },
   {
     "word": "neck of the woods",
     "explains": "附近地区；一带",
-    "freq": 2000
+    "freq": 2000,
+    "examples": [
+      {
+        "english": "Do you live in this neck of the woods?",
+        "chinese": "你住在这一带吗？"
+      },
+      {
+        "english": "I grew up in this neck of the woods.",
+        "chinese": "我在这一带长大。"
+      },
+      {
+        "english": "There's a good café in this neck of the woods.",
+        "chinese": "这一带有家不错的咖啡馆。"
+      }
+    ]
   },
   {
     "word": "no pain no gain",
     "explains": "不劳无获",
-    "freq": 3162
+    "freq": 3162,
+    "examples": [
+      {
+        "english": "Keep training—no pain, no gain.",
+        "chinese": "继续训练——不劳无获。"
+      },
+      {
+        "english": "No pain no gain, so don't give up.",
+        "chinese": "不劳无获，别放弃。"
+      },
+      {
+        "english": "He believes in no pain no gain and works hard.",
+        "chinese": "他相信不劳无获并努力付出。"
+      }
+    ]
   },
   {
     "word": "not my cup of tea",
     "explains": "非我所爱；不合口味",
-    "freq": 1438
+    "freq": 1438,
+    "examples": [
+      {
+        "english": "Horror movies are not my cup of tea.",
+        "chinese": "恐怖片不是我的菜。"
+      },
+      {
+        "english": "Coffee is not my cup of tea—I prefer juice.",
+        "chinese": "咖啡不合我口味——我喜欢果汁。"
+      },
+      {
+        "english": "That kind of music isn't my cup of tea.",
+        "chinese": "那种音乐我不太喜欢。"
+      }
+    ]
   },
   {
     "word": "off the hook",
     "explains": "脱离困境；摆脱责任",
-    "freq": 2231
+    "freq": 2231,
+    "examples": [
+      {
+        "english": "He was let off the hook because of lack of evidence.",
+        "chinese": "因证据不足他被免于追责。"
+      },
+      {
+        "english": "I need to get off the hook—can you cover for me?",
+        "chinese": "我需要脱身——你能帮我打掩护吗？"
+      },
+      {
+        "english": "The manager got him off the hook this time.",
+        "chinese": "经理这次放了他一马。"
+      }
+    ]
   },
   {
     "word": "off the record",
     "explains": "非正式的；不供发表",
-    "freq": 913
+    "freq": 913,
+    "examples": [
+      {
+        "english": "Off the record, he's going to resign.",
+        "chinese": "不供发表地说，他要辞职了。"
+      },
+      {
+        "english": "Let me tell you off the record what happened.",
+        "chinese": "私下告诉你发生了什么。"
+      },
+      {
+        "english": "He said it off the record, so don't quote him.",
+        "chinese": "他是私下说的，别引用。"
+      }
+    ]
   },
   {
     "word": "on cloud nine",
     "explains": "非常开心；欣喜若狂",
-    "freq": 3479
+    "freq": 3479,
+    "examples": [
+      {
+        "english": "She was on cloud nine after hearing the news.",
+        "chinese": "听到消息她欣喜若狂。"
+      },
+      {
+        "english": "He was on cloud nine when he won the prize.",
+        "chinese": "获奖时他高兴极了。"
+      },
+      {
+        "english": "I was on cloud nine all week after the promotion.",
+        "chinese": "升职后我整周都很开心。"
+      }
+    ]
   },
   {
     "word": "on the ball",
     "explains": "机灵；敏锐；干练",
-    "freq": 880
+    "freq": 880,
+    "examples": [
+      {
+        "english": "She's really on the ball at work.",
+        "chinese": "她工作很机灵能干。"
+      },
+      {
+        "english": "Be on the ball—the client may call any minute.",
+        "chinese": "机灵点——客户随时可能打电话。"
+      },
+      {
+        "english": "The young manager is very much on the ball.",
+        "chinese": "这位年轻经理非常干练。"
+      }
+    ]
   },
   {
     "word": "on the fence",
     "explains": "骑墙观望；犹豫不决",
-    "freq": 3418
+    "freq": 3418,
+    "examples": [
+      {
+        "english": "I'm on the fence about accepting the offer.",
+        "chinese": "我对是否接受提议犹豫不决。"
+      },
+      {
+        "english": "He's still on the fence about which car to buy.",
+        "chinese": "他还在犹豫买哪辆车。"
+      },
+      {
+        "english": "Don't sit on the fence—make a decision.",
+        "chinese": "别骑墙观望——做决定吧。"
+      }
+    ]
   },
   {
     "word": "on the same page",
     "explains": "意见一致；达成共识",
-    "freq": 1860
+    "freq": 1860,
+    "examples": [
+      {
+        "english": "Before we start, let's make sure we're on the same page.",
+        "chinese": "开始前我们先确认意见一致。"
+      },
+      {
+        "english": "The whole team is on the same page now.",
+        "chinese": "现在整个团队达成共识了。"
+      },
+      {
+        "english": "We need to get on the same page about the deadline.",
+        "chinese": "关于截止日期我们需要达成一致。"
+      }
+    ]
   },
   {
     "word": "once in a blue moon",
     "explains": "千载难逢；极为罕见",
-    "freq": 1138
+    "freq": 1138,
+    "examples": [
+      {
+        "english": "I eat fast food once in a blue moon.",
+        "chinese": "我极少吃快餐。"
+      },
+      {
+        "english": "He calls me once in a blue moon.",
+        "chinese": "他难得给我打一次电话。"
+      },
+      {
+        "english": "Once in a blue moon we go to the cinema.",
+        "chinese": "我们偶尔才去看电影。"
+      }
+    ]
   },
   {
     "word": "out of the blue",
     "explains": "突然地；意外地",
-    "freq": 803
+    "freq": 803,
+    "examples": [
+      {
+        "english": "Out of the blue, he called me after ten years.",
+        "chinese": "突然间，他十年后给我打了电话。"
+      },
+      {
+        "english": "The offer came out of the blue.",
+        "chinese": "这个提议来得很突然。"
+      },
+      {
+        "english": "She appeared out of the blue at the party.",
+        "chinese": "她突然出现在聚会上。"
+      }
+    ]
   },
   {
     "word": "over the moon",
     "explains": "非常高兴；欣喜若狂",
-    "freq": 1138
+    "freq": 1138,
+    "examples": [
+      {
+        "english": "She was over the moon about her exam results.",
+        "chinese": "她对考试成绩非常高兴。"
+      },
+      {
+        "english": "We were over the moon when we heard the news.",
+        "chinese": "听到消息我们欣喜若狂。"
+      },
+      {
+        "english": "He was over the moon to see his family again.",
+        "chinese": "再见到家人他非常开心。"
+      }
+    ]
   },
   {
     "word": "paint the town red",
     "explains": "狂欢；尽情玩乐",
-    "freq": 1799
+    "freq": 1799,
+    "examples": [
+      {
+        "english": "We painted the town red after graduation.",
+        "chinese": "毕业后我们狂欢了一场。"
+      },
+      {
+        "english": "They went out to paint the town red on Friday night.",
+        "chinese": "周五晚上他们出去尽情玩乐。"
+      },
+      {
+        "english": "Let's paint the town red—we deserve it!",
+        "chinese": "我们狂欢一下——这是应得的！"
+      }
+    ]
   },
   {
     "word": "piece of cake",
     "explains": "小菜一碟",
-    "freq": 1494
+    "freq": 1494,
+    "examples": [
+      {
+        "english": "That test was a piece of cake.",
+        "chinese": "那考试小菜一碟。"
+      },
+      {
+        "english": "Fixing it is a piece of cake for a mechanic.",
+        "chinese": "对修理工来说修这个很容易。"
+      },
+      {
+        "english": "Don't worry—it's a piece of cake.",
+        "chinese": "别担心——小事一桩。"
+      }
+    ]
   },
   {
     "word": "play it by ear",
     "explains": "见机行事；随机应变",
-    "freq": 2235
+    "freq": 2235,
+    "examples": [
+      {
+        "english": "We don't have a plan—let's play it by ear.",
+        "chinese": "我们没有计划——见机行事吧。"
+      },
+      {
+        "english": "I'll play it by ear and see how things go.",
+        "chinese": "我会随机应变看情况。"
+      },
+      {
+        "english": "He played it by ear during the negotiation.",
+        "chinese": "谈判中他见机行事。"
+      }
+    ]
   },
   {
     "word": "pull someone's leg",
     "explains": "开某人玩笑；逗某人",
-    "freq": 1271
+    "freq": 1271,
+    "examples": [
+      {
+        "english": "Are you serious? — No, I'm pulling your leg.",
+        "chinese": "你当真？——不，我逗你玩呢。"
+      },
+      {
+        "english": "He pulled my leg about winning the lottery.",
+        "chinese": "他拿我中彩票的事开玩笑。"
+      },
+      {
+        "english": "Don't pull her leg—she'll believe it.",
+        "chinese": "别逗她——她会当真的。"
+      }
+    ]
   },
   {
     "word": "pull yourself together",
     "explains": "振作起来；冷静下来",
-    "freq": 663
+    "freq": 663,
+    "examples": [
+      {
+        "english": "Pull yourself together—we need to act now.",
+        "chinese": "振作起来——我们现在得行动。"
+      },
+      {
+        "english": "He was nervous, but he pulled himself together.",
+        "chinese": "他很紧张但还是冷静下来了。"
+      },
+      {
+        "english": "She told him to pull himself together before the interview.",
+        "chinese": "面试前她叫他振作起来。"
+      }
+    ]
   },
   {
     "word": "put all your eggs in one basket",
     "explains": "孤注一掷",
-    "freq": 4553
+    "freq": 4553,
+    "examples": [
+      {
+        "english": "Invest in several companies—don't put all your eggs in one basket.",
+        "chinese": "投资几家公司——别孤注一掷。"
+      },
+      {
+        "english": "Don't put all your eggs in one basket; have a backup plan.",
+        "chinese": "别孤注一掷，要有备用方案。"
+      },
+      {
+        "english": "He put all his eggs in one basket and lost everything.",
+        "chinese": "他孤注一掷结果损失惨重。"
+      }
+    ]
   },
   {
     "word": "put yourself in someone's shoes",
     "explains": "设身处地",
-    "freq": 1114
+    "freq": 1114,
+    "examples": [
+      {
+        "english": "Put yourself in my shoes—what would you do?",
+        "chinese": "设身处地为我想想——你会怎么做？"
+      },
+      {
+        "english": "Try putting yourself in her shoes before judging.",
+        "chinese": "评判前先设身处地为她想想。"
+      },
+      {
+        "english": "He put himself in the customer's shoes and solved the problem.",
+        "chinese": "他站在顾客角度解决了问题。"
+      }
+    ]
   },
   {
     "word": "rain cats and dogs",
     "explains": "倾盆大雨",
-    "freq": 3076
+    "freq": 3076,
+    "examples": [
+      {
+        "english": "It was raining cats and dogs when we left.",
+        "chinese": "我们离开时下着倾盆大雨。"
+      },
+      {
+        "english": "It rained cats and dogs all afternoon.",
+        "chinese": "整个下午下着瓢泼大雨。"
+      },
+      {
+        "english": "We got wet because it was raining cats and dogs.",
+        "chinese": "因为大雨我们淋湿了。"
+      }
+    ]
   },
   {
     "word": "read between the lines",
     "explains": "体会言外之意",
-    "freq": 1739
+    "freq": 1739,
+    "examples": [
+      {
+        "english": "Read between the lines—he's not happy with the plan.",
+        "chinese": "体会言外之意——他对计划不满意。"
+      },
+      {
+        "english": "She read between the lines and understood the warning.",
+        "chinese": "她听懂了话里的警告。"
+      },
+      {
+        "english": "You need to read between the lines in his email.",
+        "chinese": "你要看出他邮件里的言外之意。"
+      }
+    ]
   },
   {
     "word": "ring a bell",
     "explains": "听起来耳熟",
-    "freq": 1216
+    "freq": 1216,
+    "examples": [
+      {
+        "english": "That name rings a bell—have we met?",
+        "chinese": "那个名字听起来耳熟——我们见过吗？"
+      },
+      {
+        "english": "The tune rang a bell from my childhood.",
+        "chinese": "那旋律让我想起童年。"
+      },
+      {
+        "english": "Does this address ring a bell to you?",
+        "chinese": "这个地址你听着耳熟吗？"
+      }
+    ]
   },
   {
     "word": "rule of thumb",
     "explains": "经验法则；粗略估算",
-    "freq": 5262
+    "freq": 5262,
+    "examples": [
+      {
+        "english": "As a rule of thumb, arrive ten minutes early.",
+        "chinese": "经验法则是提前十分钟到。"
+      },
+      {
+        "english": "A good rule of thumb is to save ten percent of your income.",
+        "chinese": "一个经验法则是存收入的百分之十。"
+      },
+      {
+        "english": "By rule of thumb, the trip takes about two hours.",
+        "chinese": "按经验估计旅程约两小时。"
+      }
+    ]
   },
   {
     "word": "save for a rainy day",
     "explains": "未雨绸缪；存钱以备不时之需",
-    "freq": 9557
+    "freq": 9557,
+    "examples": [
+      {
+        "english": "I save part of my salary for a rainy day.",
+        "chinese": "我把部分工资存起来以备不时之需。"
+      },
+      {
+        "english": "Save some money for a rainy day—you never know.",
+        "chinese": "存点钱以备不时之需——谁知道呢。"
+      },
+      {
+        "english": "She kept the extra cash for a rainy day.",
+        "chinese": "她把多余的钱存着以防万一。"
+      }
+    ]
   },
   {
     "word": "see eye to eye",
     "explains": "看法一致；意见相同",
-    "freq": 711
+    "freq": 711,
+    "examples": [
+      {
+        "english": "We don't see eye to eye on politics.",
+        "chinese": "我们在政治问题上看法不同。"
+      },
+      {
+        "english": "The two managers finally saw eye to eye.",
+        "chinese": "两位经理终于意见一致了。"
+      },
+      {
+        "english": "Do you see eye to eye with him on this?",
+        "chinese": "在这件事上你和他看法一致吗？"
+      }
+    ]
   },
   {
     "word": "sit on the fence",
     "explains": "骑墙观望；保持中立",
-    "freq": 3418
+    "freq": 3418,
+    "examples": [
+      {
+        "english": "He's sitting on the fence and won't choose.",
+        "chinese": "他骑墙观望不肯选边。"
+      },
+      {
+        "english": "Stop sitting on the fence and make a decision.",
+        "chinese": "别犹豫不决，做决定吧。"
+      },
+      {
+        "english": "Voters are sitting on the fence until the debate.",
+        "chinese": "选民在辩论前保持观望。"
+      }
+    ]
   },
   {
     "word": "six of one half a dozen of the other",
     "explains": "半斤八两；差不多",
-    "freq": 2746
+    "freq": 2746,
+    "examples": [
+      {
+        "english": "Choose either one—it's six of one, half a dozen of the other.",
+        "chinese": "选哪个都行——半斤八两。"
+      },
+      {
+        "english": "The two options are six of one and half a dozen of the other.",
+        "chinese": "两个选项差不多。"
+      },
+      {
+        "english": "It doesn't matter which—they're six of one, half a dozen of the other.",
+        "chinese": "无所谓选哪个——都一样。"
+      }
+    ]
   },
   {
     "word": "speak of the devil",
     "explains": "说曹操曹操就到",
-    "freq": 1400
+    "freq": 1400,
+    "examples": [
+      {
+        "english": "Speak of the devil! We were just talking about you.",
+        "chinese": "说曹操曹操就到！我们刚说到你。"
+      },
+      {
+        "english": "Speak of the devil—here comes the manager.",
+        "chinese": "说曹操曹操到——经理来了。"
+      },
+      {
+        "english": "We mentioned him and, speak of the devil, he called.",
+        "chinese": "我们提到他，正说着他就打电话来了。"
+      }
+    ]
   },
   {
     "word": "spill the beans",
     "explains": "泄密；说漏嘴",
-    "freq": 5414
+    "freq": 5414,
+    "examples": [
+      {
+        "english": "Come on, spill the beans—what happened?",
+        "chinese": "快说吧——发生什么了？"
+      },
+      {
+        "english": "He spilled the beans about the surprise gift.",
+        "chinese": "他说漏嘴泄露了惊喜礼物。"
+      },
+      {
+        "english": "Don't spill the beans before the announcement.",
+        "chinese": "宣布前别泄密。"
+      }
+    ]
   },
   {
     "word": "steal someone's thunder",
     "explains": "抢风头；抢功劳",
-    "freq": 2570
+    "freq": 2570,
+    "examples": [
+      {
+        "english": "He stole my thunder by announcing the news first.",
+        "chinese": "他抢先宣布消息抢了我的风头。"
+      },
+      {
+        "english": "She stole the show with her performance.",
+        "chinese": "她的表演抢了风头。"
+      },
+      {
+        "english": "I didn't want to steal his thunder at the meeting.",
+        "chinese": "我不想在他发言时抢风头。"
+      }
+    ]
   },
   {
     "word": "step up your game",
     "explains": "加把劲；表现更好",
-    "freq": 692
+    "freq": 692,
+    "examples": [
+      {
+        "english": "You need to step up your game if you want to win.",
+        "chinese": "想赢就得加把劲。"
+      },
+      {
+        "english": "The team stepped up its game in the second half.",
+        "chinese": "团队下半场表现更好了。"
+      },
+      {
+        "english": "Competition is tough—step up your game.",
+        "chinese": "竞争激烈——要更加努力。"
+      }
+    ]
   },
   {
     "word": "stick out like a sore thumb",
     "explains": "鹤立鸡群；非常显眼",
-    "freq": 5262
+    "freq": 5262,
+    "examples": [
+      {
+        "english": "He stuck out like a sore thumb in his bright suit.",
+        "chinese": "他穿亮色西装非常显眼。"
+      },
+      {
+        "english": "The new building sticks out like a sore thumb here.",
+        "chinese": "新楼在这里显得格格不入。"
+      },
+      {
+        "english": "With my accent, I stuck out like a sore thumb.",
+        "chinese": "因为口音我显得很突出。"
+      }
+    ]
   },
   {
     "word": "strike while the iron is hot",
     "explains": "趁热打铁",
-    "freq": 2213
+    "freq": 2213,
+    "examples": [
+      {
+        "english": "Strike while the iron is hot—apply for the job now.",
+        "chinese": "趁热打铁——现在就申请那份工作。"
+      },
+      {
+        "english": "They struck while the iron was hot and closed the deal.",
+        "chinese": "他们趁热打铁达成了交易。"
+      },
+      {
+        "english": "Interest is high—strike while the iron is hot.",
+        "chinese": "现在兴趣浓厚——趁热打铁。"
+      }
+    ]
   },
   {
     "word": "take it easy",
     "explains": "放轻松；别紧张",
-    "freq": 408
+    "freq": 408,
+    "examples": [
+      {
+        "english": "Take it easy—there's no need to rush.",
+        "chinese": "放轻松——不用着急。"
+      },
+      {
+        "english": "After the exam, take it easy for a while.",
+        "chinese": "考试后放松一下。"
+      },
+      {
+        "english": "He told me to take it easy and rest.",
+        "chinese": "他让我放松休息。"
+      }
+    ]
   },
   {
     "word": "take it with a grain of salt",
     "explains": "半信半疑；持保留态度",
-    "freq": 6454
+    "freq": 6454,
+    "examples": [
+      {
+        "english": "Take his advice with a grain of salt—he's not an expert.",
+        "chinese": "他的建议半信半疑——他不是专家。"
+      },
+      {
+        "english": "I took the rumor with a grain of salt.",
+        "chinese": "我对谣言持保留态度。"
+      },
+      {
+        "english": "Take everything he says with a grain of salt.",
+        "chinese": "对他说的话都要打个折扣。"
+      }
+    ]
   },
   {
     "word": "the ball is in your court",
     "explains": "看你的了；轮到你行动",
-    "freq": 880
+    "freq": 880,
+    "examples": [
+      {
+        "english": "I've apologized—the ball is in your court now.",
+        "chinese": "我道歉了——现在看你的了。"
+      },
+      {
+        "english": "We made the offer; the ball is in their court.",
+        "chinese": "我们报价了，现在轮到他们行动。"
+      },
+      {
+        "english": "The ball is in your court—will you accept?",
+        "chinese": "看你的了——你接受吗？"
+      }
+    ]
   },
   {
     "word": "the best of both worlds",
     "explains": "两全其美",
-    "freq": 4587
+    "freq": 4587,
+    "examples": [
+      {
+        "english": "Remote work gives her the best of both worlds.",
+        "chinese": "远程工作让她两全其美。"
+      },
+      {
+        "english": "This phone offers the best of both worlds: power and portability.",
+        "chinese": "这手机两全其美：性能强又便携。"
+      },
+      {
+        "english": "Living near the park gives us the best of both worlds.",
+        "chinese": "住在公园附近让我们两全其美。"
+      }
+    ]
   },
   {
     "word": "the devil is in the details",
     "explains": "细节决定成败",
-    "freq": 1839
+    "freq": 1839,
+    "examples": [
+      {
+        "english": "The plan looks good, but the devil is in the details.",
+        "chinese": "计划看起来不错，但细节决定成败。"
+      },
+      {
+        "english": "Don't rush—the devil is in the details.",
+        "chinese": "别急——细节很关键。"
+      },
+      {
+        "english": "He reviewed the contract carefully; the devil is in the details.",
+        "chinese": "他仔细审合同，因为细节决定成败。"
+      }
+    ]
   },
   {
     "word": "the early bird catches the worm",
     "explains": "早起的鸟儿有虫吃",
-    "freq": 7072
+    "freq": 7072,
+    "examples": [
+      {
+        "english": "The early bird catches the worm—arrive before the crowd.",
+        "chinese": "早起的鸟儿有虫吃——在人群前到。"
+      },
+      {
+        "english": "He got the best seat because the early bird catches the worm.",
+        "chinese": "他因为早到得到了最好的座位。"
+      },
+      {
+        "english": "If you want the discount, remember the early bird catches the worm.",
+        "chinese": "想要折扣记住早起的鸟儿有虫吃。"
+      }
+    ]
   },
   {
     "word": "the tip of the iceberg",
     "explains": "冰山一角",
-    "freq": 13475
+    "freq": 13475,
+    "examples": [
+      {
+        "english": "The problem we see is just the tip of the iceberg.",
+        "chinese": "我们看到的问题只是冰山一角。"
+      },
+      {
+        "english": "These complaints are the tip of a much bigger problem.",
+        "chinese": "这些投诉是更大问题的冰山一角。"
+      },
+      {
+        "english": "What he revealed was only the tip of the iceberg.",
+        "chinese": "他透露的只是冰山一角。"
+      }
+    ]
   },
   {
     "word": "through thick and thin",
     "explains": "同甘共苦；不顾艰难",
-    "freq": 3255
+    "freq": 3255,
+    "examples": [
+      {
+        "english": "They stayed together through thick and thin.",
+        "chinese": "他们同甘共苦一直在一起。"
+      },
+      {
+        "english": "A true friend supports you through thick and thin.",
+        "chinese": "真正的朋友无论顺境逆境都支持你。"
+      },
+      {
+        "english": "The company survived through thick and thin.",
+        "chinese": "公司历经艰难存活下来。"
+      }
+    ]
   },
   {
     "word": "time flies",
     "explains": "时光飞逝",
-    "freq": 3491
+    "freq": 3491,
+    "examples": [
+      {
+        "english": "Time flies—it's already December!",
+        "chinese": "时光飞逝——已经十二月了！"
+      },
+      {
+        "english": "Time flies when you're having fun.",
+        "chinese": "快乐时光过得快。"
+      },
+      {
+        "english": "He said time flies and looked at his watch.",
+        "chinese": "他说时光飞逝并看了看表。"
+      }
+    ]
   },
   {
     "word": "to make a long story short",
     "explains": "长话短说",
-    "freq": 862
+    "freq": 862,
+    "examples": [
+      {
+        "english": "To make a long story short, we got the contract.",
+        "chinese": "长话短说，我们拿到合同了。"
+      },
+      {
+        "english": "I'll make it short—the answer is yes.",
+        "chinese": "我简单说——答案是同意。"
+      },
+      {
+        "english": "To make a long story short, it didn't work out.",
+        "chinese": "简而言之没成功。"
+      }
+    ]
   },
   {
     "word": "turn a blind eye",
     "explains": "视而不见；睁一只眼闭一只眼",
-    "freq": 1436
+    "freq": 1436,
+    "examples": [
+      {
+        "english": "The manager turned a blind eye to the late arrivals.",
+        "chinese": "经理对迟到视而不见。"
+      },
+      {
+        "english": "He turned a blind eye to the problem for months.",
+        "chinese": "他对这个问题睁一只眼闭一只眼好几个月。"
+      },
+      {
+        "english": "We can't turn a blind eye to safety violations.",
+        "chinese": "我们不能对安全违规视而不见。"
+      }
+    ]
   },
   {
     "word": "turn a deaf ear",
     "explains": "充耳不闻",
-    "freq": 3537
+    "freq": 3537,
+    "examples": [
+      {
+        "english": "He turned a deaf ear to all our complaints.",
+        "chinese": "他对我们所有抱怨充耳不闻。"
+      },
+      {
+        "english": "She turned a deaf ear to his advice.",
+        "chinese": "她对他的建议充耳不闻。"
+      },
+      {
+        "english": "Don't turn a deaf ear to warnings.",
+        "chinese": "别对警告充耳不闻。"
+      }
+    ]
   },
   {
     "word": "under the weather",
     "explains": "身体不适",
-    "freq": 1773
+    "freq": 1773,
+    "examples": [
+      {
+        "english": "I'm a bit under the weather today.",
+        "chinese": "我今天有点不舒服。"
+      },
+      {
+        "english": "She stayed home because she was under the weather.",
+        "chinese": "她因为身体不适待在家。"
+      },
+      {
+        "english": "He felt under the weather after the flight.",
+        "chinese": "飞行后他感觉不太舒服。"
+      }
+    ]
   },
   {
     "word": "up in the air",
     "explains": "悬而未决",
-    "freq": 619
+    "freq": 619,
+    "examples": [
+      {
+        "english": "Our holiday plans are still up in the air.",
+        "chinese": "我们的假期计划还没定。"
+      },
+      {
+        "english": "The decision is up in the air until tomorrow.",
+        "chinese": "决定悬而未决到明天。"
+      },
+      {
+        "english": "Everything is up in the air right now.",
+        "chinese": "现在一切都悬而未决。"
+      }
+    ]
   },
   {
     "word": "water under the bridge",
     "explains": "覆水难收；过去的事",
-    "freq": 1521
+    "freq": 1521,
+    "examples": [
+      {
+        "english": "We had a fight, but it's water under the bridge now.",
+        "chinese": "我们吵过架，但都过去了。"
+      },
+      {
+        "english": "Let's forget it—it's water under the bridge.",
+        "chinese": "忘了吧——过去的事了。"
+      },
+      {
+        "english": "That mistake is water under the bridge; move on.",
+        "chinese": "那个错误已经过去了，继续前进。"
+      }
+    ]
   },
   {
     "word": "when pigs fly",
     "explains": "绝无可能；太阳从西边出来",
-    "freq": 3613
+    "freq": 3613,
+    "examples": [
+      {
+        "english": "He'll apologize when pigs fly.",
+        "chinese": "他道歉？太阳从西边出来。"
+      },
+      {
+        "english": "When pigs fly will this ever be finished.",
+        "chinese": "这事根本不可能完成。"
+      },
+      {
+        "english": "I'll believe that story when pigs fly.",
+        "chinese": "那个故事我才不信呢。"
+      }
+    ]
   },
   {
     "word": "with flying colors",
     "explains": "出色地；以优异成绩",
-    "freq": 3987
+    "freq": 3987,
+    "examples": [
+      {
+        "english": "She passed the exam with flying colors.",
+        "chinese": "她以优异成绩通过了考试。"
+      },
+      {
+        "english": "He completed the training with flying colors.",
+        "chinese": "他出色完成了培训。"
+      },
+      {
+        "english": "The team handled the crisis with flying colors.",
+        "chinese": "团队出色应对了危机。"
+      }
+    ]
   },
   {
     "word": "you can't judge a book by its cover",
     "explains": "不要以貌取人",
-    "freq": 981
+    "freq": 981,
+    "examples": [
+      {
+        "english": "He looks rough, but he's very kind—don't judge a book by its cover.",
+        "chinese": "他看起来粗犷但很善良——不要以貌取人。"
+      },
+      {
+        "english": "Don't judge a book by its cover; give the app a try.",
+        "chinese": "不要以貌取人，试试这个应用。"
+      },
+      {
+        "english": "The old shop looks small but has great food—you can't judge a book by its cover.",
+        "chinese": "老店看起来小但食物很棒——不能只看外表。"
+      }
+    ]
   },
   {
     "word": "a penny for your thoughts",
     "explains": "你在想什么呢",
-    "freq": 2301
+    "freq": 2301,
+    "examples": [
+      {
+        "english": "You're quiet—a penny for your thoughts?",
+        "chinese": "你很安静——在想什么呢？"
+      },
+      {
+        "english": "A penny for your thoughts—what are you planning?",
+        "chinese": "你在想什么——有什么计划？"
+      },
+      {
+        "english": "She looked thoughtful, so I said a penny for your thoughts.",
+        "chinese": "她若有所思，我问她在想什么。"
+      }
+    ]
   },
   {
     "word": "a picture is worth a thousand words",
     "explains": "一图胜千言",
-    "freq": 1093
+    "freq": 1093,
+    "examples": [
+      {
+        "english": "Show me the design—a picture is worth a thousand words.",
+        "chinese": "给我看设计——一图胜千言。"
+      },
+      {
+        "english": "A picture is worth a thousand words, so let me show you.",
+        "chinese": "一图胜千言，我给你看。"
+      },
+      {
+        "english": "The chart explains it better; a picture is worth a thousand words.",
+        "chinese": "图表解释得更清楚，一图胜千言。"
+      }
+    ]
   },
   {
     "word": "a sitting duck",
     "explains": "易受攻击的目标",
-    "freq": 2631
+    "freq": 2631,
+    "examples": [
+      {
+        "english": "Without cover, we were sitting ducks.",
+        "chinese": "没有掩护我们成了活靶子。"
+      },
+      {
+        "english": "The company is a sitting duck for competitors.",
+        "chinese": "公司是竞争对手的易攻击目标。"
+      },
+      {
+        "english": "Leaving your bag open makes it a sitting duck for thieves.",
+        "chinese": "包敞开着是小偷的容易目标。"
+      }
+    ]
   },
   {
     "word": "all that glitters is not gold",
     "explains": "闪光的未必都是金子",
-    "freq": 41992
+    "freq": 41992,
+    "examples": [
+      {
+        "english": "The job pays well, but all that glitters is not gold.",
+        "chinese": "工作薪水高，但闪光的未必都是金子。"
+      },
+      {
+        "english": "All that glitters is not gold—check the quality.",
+        "chinese": "闪光的未必是金子——检查质量。"
+      },
+      {
+        "english": "He learned that all that glitters is not gold after the scam.",
+        "chinese": "受骗后他明白了闪光的不都是金子。"
+      }
+    ]
   },
   {
     "word": "as the crow flies",
     "explains": "直线距离",
-    "freq": 6298
+    "freq": 6298,
+    "examples": [
+      {
+        "english": "The village is ten miles away as the crow flies.",
+        "chinese": "那村子直线距离十英里。"
+      },
+      {
+        "english": "As the crow flies it's close, but the road is long.",
+        "chinese": "直线距离近，但路很长。"
+      },
+      {
+        "english": "The lake is two kilometers as the crow flies.",
+        "chinese": "湖的直线距离是两公里。"
+      }
+    ]
   },
   {
     "word": "backseat driver",
     "explains": "多管闲事的人；指手画脚的人",
-    "freq": 12742
+    "freq": 12742,
+    "examples": [
+      {
+        "english": "He's a backseat driver who keeps telling me how to drive.",
+        "chinese": "他是个指手画脚的人，一直教我怎么开车。"
+      },
+      {
+        "english": "Don't be a backseat driver—let me handle it.",
+        "chinese": "别多管闲事——让我来处理。"
+      },
+      {
+        "english": "My uncle is a backseat driver on every trip.",
+        "chinese": "我叔叔每次旅行都要指手画脚。"
+      }
+    ]
   },
   {
     "word": "bad apple",
     "explains": "害群之马",
-    "freq": 2628
+    "freq": 2628,
+    "examples": [
+      {
+        "english": "One bad apple can spoil the whole team.",
+        "chinese": "一个害群之马会毁掉整个团队。"
+      },
+      {
+        "english": "He's the bad apple in our department.",
+        "chinese": "他是我们部门的害群之马。"
+      },
+      {
+        "english": "Remove the bad apple before it causes more trouble.",
+        "chinese": "在惹更多麻烦前清除害群之马。"
+      }
+    ]
   },
   {
     "word": "bend over backwards",
     "explains": "竭尽全力；想方设法",
-    "freq": 4317
+    "freq": 4317,
+    "examples": [
+      {
+        "english": "They bent over backwards to make us comfortable.",
+        "chinese": "他们竭尽全力让我们舒服。"
+      },
+      {
+        "english": "She bent over backwards to help her friend.",
+        "chinese": "她想方设法帮助朋友。"
+      },
+      {
+        "english": "We'll bend over backwards to meet your needs.",
+        "chinese": "我们会不遗余力满足你的需求。"
+      }
+    ]
   },
   {
     "word": "bite your tongue",
     "explains": "忍住不说；保持沉默",
-    "freq": 1936
+    "freq": 1936,
+    "examples": [
+      {
+        "english": "I wanted to argue, but I bit my tongue.",
+        "chinese": "我想争辩但忍住了。"
+      },
+      {
+        "english": "Bite your tongue—don't say something rude.",
+        "chinese": "忍住别说粗鲁的话。"
+      },
+      {
+        "english": "She bit her tongue during the meeting.",
+        "chinese": "会议上她忍住没说话。"
+      }
+    ]
   },
   {
     "word": "blow off steam",
     "explains": "发泄情绪；释放压力",
-    "freq": 4417
+    "freq": 4417,
+    "examples": [
+      {
+        "english": "He goes running to blow off steam after work.",
+        "chinese": "他下班后跑步释放压力。"
+      },
+      {
+        "english": "I need to blow off steam—let's go for a walk.",
+        "chinese": "我需要发泄——我们去走走。"
+      },
+      {
+        "english": "She blew off steam by shouting into a pillow.",
+        "chinese": "她对枕头大喊来发泄情绪。"
+      }
+    ]
   },
   {
     "word": "breathe a sigh of relief",
     "explains": "松了一口气",
-    "freq": 5482
+    "freq": 5482,
+    "examples": [
+      {
+        "english": "We breathed a sigh of relief when the test came back negative.",
+        "chinese": "检测结果阴性时我们松了一口气。"
+      },
+      {
+        "english": "He breathed a sigh of relief after passing the exam.",
+        "chinese": "通过考试后他松了一口气。"
+      },
+      {
+        "english": "She breathed a sigh of relief when the storm passed.",
+        "chinese": "暴风雨过去后她松了一口气。"
+      }
+    ]
   },
   {
     "word": "bring home the bacon",
     "explains": "养家糊口；赚钱",
-    "freq": 4336
+    "freq": 4336,
+    "examples": [
+      {
+        "english": "He works hard to bring home the bacon.",
+        "chinese": "他努力工作养家糊口。"
+      },
+      {
+        "english": "In their family, she brings home the bacon.",
+        "chinese": "他们家由她赚钱养家。"
+      },
+      {
+        "english": "Many people bring home the bacon through freelancing.",
+        "chinese": "很多人靠自由职业谋生。"
+      }
+    ]
   },
   {
     "word": "bury the hatchet",
     "explains": "言归于好；和解",
-    "freq": 14303
+    "freq": 14303,
+    "examples": [
+      {
+        "english": "After years of conflict, they finally buried the hatchet.",
+        "chinese": "多年冲突后他们终于言归于好。"
+      },
+      {
+        "english": "The two neighbours buried the hatchet and became friends.",
+        "chinese": "两个邻居和解成了朋友。"
+      },
+      {
+        "english": "Let's bury the hatchet and work together.",
+        "chinese": "我们和解一起工作吧。"
+      }
+    ]
   },
   {
     "word": "butter someone up",
     "explains": "拍马屁；奉承某人",
-    "freq": 3015
+    "freq": 3015,
+    "examples": [
+      {
+        "english": "He buttered her up before asking for a favor.",
+        "chinese": "他先拍她马屁再请求帮忙。"
+      },
+      {
+        "english": "Don't butter me up—just tell me what you want.",
+        "chinese": "别奉承我——直接说你想要什么。"
+      },
+      {
+        "english": "She buttered up the teacher to get a better grade.",
+        "chinese": "她向老师拍马屁想得高分。"
+      }
+    ]
   },
   {
     "word": "can't see the forest for the trees",
     "explains": "见木不见林；只关注细节忽略整体",
-    "freq": 1906
+    "freq": 1906,
+    "examples": [
+      {
+        "english": "He focuses on details and can't see the forest for the trees.",
+        "chinese": "他只关注细节，见木不见林。"
+      },
+      {
+        "english": "Don't get lost in data—can't see the forest for the trees.",
+        "chinese": "别迷失在数据里而忽略整体。"
+      },
+      {
+        "english": "She analysed every word but missed the main point—can't see the forest for the trees.",
+        "chinese": "她分析每个词却忽略了重点。"
+      }
+    ]
   },
   {
     "word": "caught between a rock and a hard place",
     "explains": "进退两难",
-    "freq": 819
+    "freq": 819,
+    "examples": [
+      {
+        "english": "I'm caught between a rock and a hard place—I can't say no to my boss.",
+        "chinese": "我进退两难——不能拒绝老板。"
+      },
+      {
+        "english": "He was caught between a rock and a hard place on the deal.",
+        "chinese": "他在交易上进退两难。"
+      },
+      {
+        "english": "She felt caught between a rock and a hard place with two deadlines.",
+        "chinese": "两个截止日期让她进退两难。"
+      }
+    ]
   },
   {
     "word": "chase rainbows",
     "explains": "追逐不切实际的东西",
-    "freq": 18421
+    "freq": 18421,
+    "examples": [
+      {
+        "english": "Stop chasing rainbows and focus on reality.",
+        "chinese": "别追逐不切实际的东西，面对现实。"
+      },
+      {
+        "english": "He's chasing rainbows with that business idea.",
+        "chinese": "他在追逐那个不切实际的商业点子。"
+      },
+      {
+        "english": "Many young people chase rainbows when choosing careers.",
+        "chinese": "很多年轻人择业时追逐幻想。"
+      }
+    ]
   },
   {
     "word": "chew the fat",
     "explains": "闲聊；聊天",
-    "freq": 5833
+    "freq": 5833,
+    "examples": [
+      {
+        "english": "We sat and chewed the fat for hours.",
+        "chinese": "我们坐着闲聊了几小时。"
+      },
+      {
+        "english": "They chewed the fat over coffee.",
+        "chinese": "他们喝咖啡闲聊。"
+      },
+      {
+        "english": "Old friends like to chew the fat about the past.",
+        "chinese": "老朋友喜欢聊过去。"
+      }
+    ]
   },
   {
     "word": "come full circle",
     "explains": "回到原点；循环",
-    "freq": 2600
+    "freq": 2600,
+    "examples": [
+      {
+        "english": "The trend has come full circle—old styles are back.",
+        "chinese": "潮流兜了一圈——老款式又回来了。"
+      },
+      {
+        "english": "His career came full circle when he returned to his first company.",
+        "chinese": "他回到第一家工作过的公司，兜了一圈。"
+      },
+      {
+        "english": "The argument came full circle and we were back where we started.",
+        "chinese": "争论兜了一圈我们回到了原点。"
+      }
+    ]
   },
   {
     "word": "cut the mustard",
     "explains": "达到要求；符合标准",
-    "freq": 7793
+    "freq": 7793,
+    "examples": [
+      {
+        "english": "The new employee didn't cut the mustard and was let go.",
+        "chinese": "新员工达不到要求被辞退了。"
+      },
+      {
+        "english": "This phone cuts the mustard for basic tasks.",
+        "chinese": "这手机应付基本任务还行。"
+      },
+      {
+        "english": "If you can't cut the mustard, someone else will.",
+        "chinese": "如果你不符合要求，会有别人来做。"
+      }
+    ]
   },
   {
     "word": "day in and day out",
     "explains": "日复一日",
-    "freq": 149
+    "freq": 149,
+    "examples": [
+      {
+        "english": "She does the same work day in and day out.",
+        "chinese": "她日复一日做同样的工作。"
+      },
+      {
+        "english": "Day in and day out, he practises the piano.",
+        "chinese": "他日复一日练琴。"
+      },
+      {
+        "english": "It's the same routine day in and day out.",
+        "chinese": "日复一日都是同样的例行公事。"
+      }
+    ]
   },
   {
     "word": "do someone a good turn",
     "explains": "帮某人一个忙",
-    "freq": 352
+    "freq": 352,
+    "examples": [
+      {
+        "english": "He did me a good turn by lending me his car.",
+        "chinese": "他借我车帮了我一个大忙。"
+      },
+      {
+        "english": "She did a good turn for the neighbour by watering her plants.",
+        "chinese": "她帮邻居浇花做了件好事。"
+      },
+      {
+        "english": "Do someone a good turn today—it feels great.",
+        "chinese": "今天帮别人一个忙——感觉很好。"
+      }
+    ]
   },
   {
     "word": "eat your heart out",
     "explains": "羡慕去吧；嫉妒吧",
-    "freq": 373
+    "freq": 373,
+    "examples": [
+      {
+        "english": "Eat your heart out—I got the tickets!",
+        "chinese": "羡慕去吧——我买到票了！"
+      },
+      {
+        "english": "She showed off her new dress, eating her heart out.",
+        "chinese": "她炫耀新裙子让人羡慕。"
+      },
+      {
+        "english": "Eat your heart out, but don't be jealous.",
+        "chinese": "羡慕可以，但别嫉妒。"
+      }
+    ]
   },
   {
     "word": "empty nest",
     "explains": "空巢（子女离家后的家庭）",
-    "freq": 4183
+    "freq": 4183,
+    "examples": [
+      {
+        "english": "After the kids left, they had an empty nest.",
+        "chinese": "孩子离开后他们成了空巢。"
+      },
+      {
+        "english": "She found the empty nest hard at first.",
+        "chinese": "一开始她很难适应空巢生活。"
+      },
+      {
+        "english": "Empty nest doesn't mean lonely—enjoy the freedom.",
+        "chinese": "空巢不等于孤独——享受自由吧。"
+      }
+    ]
   },
   {
     "word": "every dog has its day",
     "explains": "凡人皆有得意日",
-    "freq": 538
+    "freq": 538,
+    "examples": [
+      {
+        "english": "He finally won—every dog has its day.",
+        "chinese": "他终于赢了——凡人皆有得意日。"
+      },
+      {
+        "english": "Every dog has its day, so keep trying.",
+        "chinese": "人人都有出头日，继续努力。"
+      },
+      {
+        "english": "After years of failure, she had her day.",
+        "chinese": "多年失败后她终于出头了。"
+      }
+    ]
   },
   {
     "word": "fall on deaf ears",
     "explains": "被当作耳旁风；充耳不闻",
-    "freq": 3537
+    "freq": 3537,
+    "examples": [
+      {
+        "english": "My warnings fell on deaf ears.",
+        "chinese": "我的警告被当作耳旁风。"
+      },
+      {
+        "english": "His request for help fell on deaf ears.",
+        "chinese": "他的求助无人理会。"
+      },
+      {
+        "english": "She complained, but it fell on deaf ears.",
+        "chinese": "她抱怨了但没人听。"
+      }
+    ]
   },
   {
     "word": "get your act together",
     "explains": "振作起来；有条理地做事",
-    "freq": 722
+    "freq": 722,
+    "examples": [
+      {
+        "english": "Get your act together—the client is arriving.",
+        "chinese": "振作起来——客户要到了。"
+      },
+      {
+        "english": "He needs to get his act together before the presentation.",
+        "chinese": "演讲前他得把状态调整好。"
+      },
+      {
+        "english": "She finally got her act together and finished the work.",
+        "chinese": "她终于有条理地完成了工作。"
+      }
+    ]
   },
   {
     "word": "give the cold shoulder",
     "explains": "冷落；不理睬",
-    "freq": 2523
+    "freq": 2523,
+    "examples": [
+      {
+        "english": "She gave him the cold shoulder after the argument.",
+        "chinese": "争吵后她冷落了他。"
+      },
+      {
+        "english": "He gave me the cold shoulder at the party.",
+        "chinese": "聚会上他对我很冷淡。"
+      },
+      {
+        "english": "Don't give her the cold shoulder—she's sorry.",
+        "chinese": "别冷落她——她很抱歉。"
+      }
+    ]
   },
   {
     "word": "go with the flow",
     "explains": "顺其自然；随大流",
-    "freq": 3383
+    "freq": 3383,
+    "examples": [
+      {
+        "english": "I don't have a plan—I just go with the flow.",
+        "chinese": "我没有计划——顺其自然。"
+      },
+      {
+        "english": "She goes with the flow and adapts easily.",
+        "chinese": "她随遇而安适应力强。"
+      },
+      {
+        "english": "Sometimes it's best to go with the flow.",
+        "chinese": "有时顺其自然最好。"
+      }
+    ]
   },
   {
     "word": "handwriting on the wall",
     "explains": "不祥之兆；征兆",
-    "freq": 7232
+    "freq": 7232,
+    "examples": [
+      {
+        "english": "The falling sales were the handwriting on the wall.",
+        "chinese": "销量下滑是不祥之兆。"
+      },
+      {
+        "english": "He saw the handwriting on the wall and quit before the layoffs.",
+        "chinese": "他看到不祥之兆在裁员前辞职了。"
+      },
+      {
+        "english": "The handwriting on the wall was clear—the company was in trouble.",
+        "chinese": "征兆很明显——公司有麻烦了。"
+      }
+    ]
   },
   {
     "word": "have a sweet tooth",
     "explains": "爱吃甜食",
-    "freq": 3968
+    "freq": 3968,
+    "examples": [
+      {
+        "english": "I have a sweet tooth—I can't resist chocolate.",
+        "chinese": "我爱吃甜食——抵挡不住巧克力。"
+      },
+      {
+        "english": "She has a sweet tooth and always orders dessert.",
+        "chinese": "她爱吃甜食总点甜点。"
+      },
+      {
+        "english": "Kids usually have a sweet tooth.",
+        "chinese": "孩子通常爱吃甜食。"
+      }
+    ]
   },
   {
     "word": "have your hands full",
     "explains": "忙得不可开交",
-    "freq": 526
+    "freq": 526,
+    "examples": [
+      {
+        "english": "I have my hands full with three kids.",
+        "chinese": "带三个孩子我忙得不可开交。"
+      },
+      {
+        "english": "She has her hands full at work this week.",
+        "chinese": "她这周工作很忙。"
+      },
+      {
+        "english": "Sorry, I can't help—I have my hands full.",
+        "chinese": "抱歉帮不了——我手头很忙。"
+      }
+    ]
   },
   {
     "word": "head over heels",
     "explains": "完全地；深深地（爱上）",
-    "freq": 4844
+    "freq": 4844,
+    "examples": [
+      {
+        "english": "He's head over heels in love with her.",
+        "chinese": "他深深地爱上了她。"
+      },
+      {
+        "english": "She fell head over heels for the city.",
+        "chinese": "她完全爱上了这座城市。"
+      },
+      {
+        "english": "They're head over heels and always together.",
+        "chinese": "他们热恋中总是形影不离。"
+      }
+    ]
   },
   {
     "word": "hold your horses",
     "explains": "慢点；别急",
-    "freq": 1731
+    "freq": 1731,
+    "examples": [
+      {
+        "english": "Hold your horses—we haven't decided yet.",
+        "chinese": "别急——我们还没决定。"
+      },
+      {
+        "english": "Hold your horses, let me explain first.",
+        "chinese": "慢点，先让我解释。"
+      },
+      {
+        "english": "He told the kids to hold their horses before crossing.",
+        "chinese": "过马路前他叫孩子们慢点。"
+      }
+    ]
   },
   {
     "word": "in the long run",
     "explains": "从长远来看",
-    "freq": 322
+    "freq": 322,
+    "examples": [
+      {
+        "english": "In the long run, exercise is good for you.",
+        "chinese": "从长远来看运动有益健康。"
+      },
+      {
+        "english": "In the long run, this investment will pay off.",
+        "chinese": "长远来看这笔投资会有回报。"
+      },
+      {
+        "english": "In the long run, honesty is the best policy.",
+        "chinese": "从长远看诚实是上策。"
+      }
+    ]
   },
   {
     "word": "in the nick of time",
     "explains": "刚好及时",
-    "freq": 1181
+    "freq": 1181,
+    "examples": [
+      {
+        "english": "The ambulance arrived in the nick of time.",
+        "chinese": "救护车刚好及时赶到。"
+      },
+      {
+        "english": "He caught the train in the nick of time.",
+        "chinese": "他刚好赶上火车。"
+      },
+      {
+        "english": "The doctor arrived in the nick of time to save him.",
+        "chinese": "医生及时赶到救了他。"
+      }
+    ]
   },
   {
     "word": "ivory tower",
     "explains": "象牙塔；脱离现实的小天地",
-    "freq": 12000
+    "freq": 12000,
+    "examples": [
+      {
+        "english": "The university is seen as an ivory tower detached from reality.",
+        "chinese": "大学被视为脱离现实的象牙塔。"
+      },
+      {
+        "english": "He lives in an ivory tower and doesn't understand daily struggles.",
+        "chinese": "他生活在象牙塔里不懂日常疾苦。"
+      },
+      {
+        "english": "The debate stayed in an ivory tower, far from real life.",
+        "chinese": "讨论停留在象牙塔里脱离现实。"
+      }
+    ]
   },
   {
     "word": "jack of all trades",
     "explains": "万事通；多面手",
-    "freq": 15873
+    "freq": 15873,
+    "examples": [
+      {
+        "english": "He's a jack of all trades—he can fix anything.",
+        "chinese": "他是个多面手——什么都会修。"
+      },
+      {
+        "english": "She's a jack of all trades at the office.",
+        "chinese": "她在办公室是个万事通。"
+      },
+      {
+        "english": "Jack of all trades, master of none—that's me.",
+        "chinese": "样样通样样松——那就是我。"
+      }
+    ]
   },
   {
     "word": "keep your head above water",
     "explains": "勉强维持；不负债",
-    "freq": 1272
+    "freq": 1272,
+    "examples": [
+      {
+        "english": "With rising costs, it's hard to keep my head above water.",
+        "chinese": "成本上涨，勉强维持很困难。"
+      },
+      {
+        "english": "He works extra hours to keep his head above water.",
+        "chinese": "他加班勉强维持生计。"
+      },
+      {
+        "english": "The company is struggling to keep its head above water.",
+        "chinese": "公司正艰难维持不负债。"
+      }
+    ]
   },
   {
     "word": "know the ropes",
     "explains": "懂行；熟悉门道",
-    "freq": 6822
+    "freq": 6822,
+    "examples": [
+      {
+        "english": "She knows the ropes here—ask her for help.",
+        "chinese": "她熟悉这里的门道——问她吧。"
+      },
+      {
+        "english": "It took me a month to know the ropes.",
+        "chinese": "我花了一个月才熟悉业务。"
+      },
+      {
+        "english": "He knows the ropes of the industry.",
+        "chinese": "他懂这行的规矩。"
+      }
+    ]
   },
   {
     "word": "leave no stone unturned",
     "explains": "千方百计；不遗余力",
-    "freq": 28692
+    "freq": 28692,
+    "examples": [
+      {
+        "english": "The police left no stone unturned in the investigation.",
+        "chinese": "警方千方百计调查此案。"
+      },
+      {
+        "english": "We'll leave no stone unturned to find the best solution.",
+        "chinese": "我们会不遗余力找最佳方案。"
+      },
+      {
+        "english": "She left no stone unturned preparing for the exam.",
+        "chinese": "她为考试不遗余力准备。"
+      }
+    ]
   },
   {
     "word": "let bygones be bygones",
     "explains": "既往不咎；过去的就让它过去",
-    "freq": 13459
+    "freq": 13459,
+    "examples": [
+      {
+        "english": "We argued, but let's let bygones be bygones.",
+        "chinese": "我们吵过架，但过去的就让它过去。"
+      },
+      {
+        "english": "Let bygones be bygones and work together.",
+        "chinese": "既往不咎一起工作吧。"
+      },
+      {
+        "english": "They decided to let bygones be bygones after the meeting.",
+        "chinese": "会后他们决定既往不咎。"
+      }
+    ]
   },
   {
     "word": "like father like son",
     "explains": "有其父必有其子",
-    "freq": 251
+    "freq": 251,
+    "examples": [
+      {
+        "english": "Like father like son—both love fishing.",
+        "chinese": "有其父必有其子——都爱钓鱼。"
+      },
+      {
+        "english": "He's as stubborn as his dad—like father like son.",
+        "chinese": "他和他爸一样固执——有其父必有其子。"
+      },
+      {
+        "english": "Like father like son, they both became doctors.",
+        "chinese": "有其父必有其子，他们都成了医生。"
+      }
+    ]
   },
   {
     "word": "lion's share",
     "explains": "最大的份额；绝大部分",
-    "freq": 959
+    "freq": 959,
+    "examples": [
+      {
+        "english": "He took the lion's share of the credit.",
+        "chinese": "他拿走了绝大部分功劳。"
+      },
+      {
+        "english": "The eldest son inherited the lion's share.",
+        "chinese": "长子继承了最大份额。"
+      },
+      {
+        "english": "The company got the lion's share of the market.",
+        "chinese": "公司占据了市场的绝大部分。"
+      }
+    ]
   },
   {
     "word": "make a mountain out of a molehill",
     "explains": "小题大做",
-    "freq": 48223
+    "freq": 48223,
+    "examples": [
+      {
+        "english": "Don't make a mountain out of a molehill—it's a small problem.",
+        "chinese": "别小题大做——这是个小问题。"
+      },
+      {
+        "english": "She made a mountain out of a molehill over a late email.",
+        "chinese": "她为一封迟到的邮件小题大做。"
+      },
+      {
+        "english": "He tends to make a mountain out of a molehill.",
+        "chinese": "他总爱小题大做。"
+      }
+    ]
   },
   {
     "word": "method to my madness",
     "explains": "看似疯狂实则有理",
-    "freq": 4293
+    "freq": 4293,
+    "examples": [
+      {
+        "english": "There's a method to my madness—trust me.",
+        "chinese": "我看似疯狂实则有道理——相信我。"
+      },
+      {
+        "english": "She had a method to her madness in organizing the trip.",
+        "chinese": "她安排旅行看似混乱实则有章法。"
+      },
+      {
+        "english": "He seemed disorganized, but there was a method to his madness.",
+        "chinese": "他看起来杂乱，其实自有章法。"
+      }
+    ]
   },
   {
     "word": "money doesn't grow on trees",
     "explains": "钱不是大风刮来的",
-    "freq": 1906
+    "freq": 1906,
+    "examples": [
+      {
+        "english": "Stop spending—money doesn't grow on trees!",
+        "chinese": "别乱花——钱不是大风刮来的！"
+      },
+      {
+        "english": "He told his kids money doesn't grow on trees.",
+        "chinese": "他告诉孩子钱来得不容易。"
+      },
+      {
+        "english": "Money doesn't grow on trees, so save what you can.",
+        "chinese": "钱不会从树上长出来，能省就省。"
+      }
+    ]
   },
   {
     "word": "new kid on the block",
     "explains": "新来的人；新人",
-    "freq": 1823
+    "freq": 1823,
+    "examples": [
+      {
+        "english": "He's the new kid on the block at the office.",
+        "chinese": "他是办公室的新人。"
+      },
+      {
+        "english": "The new kid on the block is already popular.",
+        "chinese": "这位新人已经很受欢迎了。"
+      },
+      {
+        "english": "Being the new kid on the block takes time.",
+        "chinese": "当新人需要时间适应。"
+      }
+    ]
   },
   {
     "word": "nip it in the bud",
     "explains": "防患于未然；扼杀在萌芽中",
-    "freq": 11668
+    "freq": 11668,
+    "examples": [
+      {
+        "english": "Stop the rumor before it spreads—nip it in the bud.",
+        "chinese": "在谣言传播前扼杀它。"
+      },
+      {
+        "english": "She nipped the problem in the bud early.",
+        "chinese": "她早早把问题扼杀在萌芽中。"
+      },
+      {
+        "english": "We should nip bad habits in the bud.",
+        "chinese": "我们应该把坏习惯扼杀在萌芽中。"
+      }
+    ]
   },
   {
     "word": "once bitten twice shy",
     "explains": "一朝被蛇咬，十年怕井绳",
-    "freq": 7851
+    "freq": 7851,
+    "examples": [
+      {
+        "english": "After being cheated, he's once bitten twice shy.",
+        "chinese": "被骗过一次后他变得格外谨慎。"
+      },
+      {
+        "english": "Once bitten twice shy—she won't trust that site again.",
+        "chinese": "一朝被蛇咬十年怕井绳——她不会再信那个网站。"
+      },
+      {
+        "english": "He's once bitten twice shy about investments now.",
+        "chinese": "投资上他现在变得小心谨慎。"
+      }
+    ]
   },
   {
     "word": "out of the frying pan into the fire",
     "explains": "跳出油锅又入火坑；每况愈下",
-    "freq": 12627
+    "freq": 12627,
+    "examples": [
+      {
+        "english": "He left a bad job for a worse one—out of the frying pan into the fire.",
+        "chinese": "他换了个更糟的工作——每况愈下。"
+      },
+      {
+        "english": "Quitting without a plan is out of the frying pan into the fire.",
+        "chinese": "没计划就辞职是跳出油锅又入火坑。"
+      },
+      {
+        "english": "They hoped to escape the debt but went from the frying pan into the fire.",
+        "chinese": "他们想摆脱债务却每况愈下。"
+      }
+    ]
   },
   {
     "word": "play devil's advocate",
     "explains": "故意唱反调；从反面考虑",
-    "freq": 9773
+    "freq": 9773,
+    "examples": [
+      {
+        "english": "Let me play devil's advocate and argue against the plan.",
+        "chinese": "让我故意唱反调反对这个计划。"
+      },
+      {
+        "english": "She played devil's advocate in the discussion.",
+        "chinese": "她在讨论中从反面考虑。"
+      },
+      {
+        "english": "Playing devil's advocate helps us see the risks.",
+        "chinese": "故意唱反调帮我们看到风险。"
+      }
+    ]
   },
   {
     "word": "practice what you preach",
     "explains": "以身作则；言行一致",
-    "freq": 9756
+    "freq": 9756,
+    "examples": [
+      {
+        "english": "He tells others to exercise but never does—he doesn't practice what he preaches.",
+        "chinese": "他劝别人锻炼自己却不——言行不一。"
+      },
+      {
+        "english": "If you want respect, practice what you preach.",
+        "chinese": "想被尊重就以身作则。"
+      },
+      {
+        "english": "She practices what she preaches about honesty.",
+        "chinese": "她在诚实方面言行一致。"
+      }
+    ]
   },
   {
     "word": "put the cart before the horse",
     "explains": "本末倒置",
-    "freq": 4504
+    "freq": 4504,
+    "examples": [
+      {
+        "english": "Buying furniture before measuring the room is putting the cart before the horse.",
+        "chinese": "没量房间就买家具是本末倒置。"
+      },
+      {
+        "english": "They put the cart before the horse by marketing before making the product.",
+        "chinese": "产品没做出来就营销是本末倒置。"
+      },
+      {
+        "english": "Don't put the cart before the horse—finish the plan first.",
+        "chinese": "别本末倒置——先完成计划。"
+      }
+    ]
   },
   {
     "word": "rob Peter to pay Paul",
     "explains": "拆东墙补西墙",
-    "freq": 2216
+    "freq": 2216,
+    "examples": [
+      {
+        "english": "Borrowing from one card to pay another is robbing Peter to pay Paul.",
+        "chinese": "借一张卡还另一张是拆东墙补西墙。"
+      },
+      {
+        "english": "The company robbed Peter to pay Paul to cover the debt.",
+        "chinese": "公司拆东墙补西墙来还债。"
+      },
+      {
+        "english": "That's not a solution—it's just robbing Peter to pay Paul.",
+        "chinese": "那不是解决办法——只是拆东墙补西墙。"
+      }
+    ]
   },
   {
     "word": "rock the boat",
     "explains": "捣乱；打破平衡",
-    "freq": 884
+    "freq": 884,
+    "examples": [
+      {
+        "english": "Don't rock the boat—things are going well.",
+        "chinese": "别捣乱——一切顺利。"
+      },
+      {
+        "english": "He rocked the boat by questioning the manager publicly.",
+        "chinese": "他公开质疑经理打破了平衡。"
+      },
+      {
+        "english": "She didn't want to rock the boat before the merger.",
+        "chinese": "合并前她不想打破现状。"
+      }
+    ]
   },
   {
     "word": "rub salt in the wound",
     "explains": "雪上加霜；伤口上撒盐",
-    "freq": 4050
+    "freq": 4050,
+    "examples": [
+      {
+        "english": "After he failed, his colleague rubbed salt in the wound.",
+        "chinese": "他失败后同事伤口上撒盐。"
+      },
+      {
+        "english": "Losing the job was bad enough; the criticism rubbed salt in the wound.",
+        "chinese": "失业已经够糟，批评更是雪上加霜。"
+      },
+      {
+        "english": "Don't rub salt in the wound—just comfort him.",
+        "chinese": "别雪上加霜——安慰他就好。"
+      }
+    ]
   },
   {
     "word": "skeleton in the closet",
     "explains": "不可告人的秘密",
-    "freq": 7947
+    "freq": 7947,
+    "examples": [
+      {
+        "english": "Every family has a skeleton in the closet.",
+        "chinese": "每个家庭都有不可告人的秘密。"
+      },
+      {
+        "english": "The politician had a skeleton in his closet.",
+        "chinese": "那位政客有不可告人的秘密。"
+      },
+      {
+        "english": "The company's past had a few skeletons in the closet.",
+        "chinese": "公司过去有些不可告人的秘密。"
+      }
+    ]
   },
   {
     "word": "smooth sailing",
     "explains": "一帆风顺",
-    "freq": 5862
+    "freq": 5862,
+    "examples": [
+      {
+        "english": "Once we got the permit, it was smooth sailing.",
+        "chinese": "拿到许可后一切一帆风顺。"
+      },
+      {
+        "english": "The project has been smooth sailing so far.",
+        "chinese": "项目到目前为止一帆风顺。"
+      },
+      {
+        "english": "After the initial problems, it was smooth sailing.",
+        "chinese": "最初的问题过后就一帆风顺了。"
+      }
+    ]
   },
   {
     "word": "steal the show",
     "explains": "抢风头；最引人注目",
-    "freq": 1235
+    "freq": 1235,
+    "examples": [
+      {
+        "english": "The supporting actor stole the show.",
+        "chinese": "配角抢了风头。"
+      },
+      {
+        "english": "Her performance stole the show at the concert.",
+        "chinese": "她的表演在音乐会上最引人注目。"
+      },
+      {
+        "english": "The new product stole the show at the exhibition.",
+        "chinese": "新产品在展会上抢尽风头。"
+      }
+    ]
   },
   {
     "word": "take the bull by the horns",
     "explains": "勇敢面对困难",
-    "freq": 5193
+    "freq": 5193,
+    "examples": [
+      {
+        "english": "He took the bull by the horns and confronted the problem.",
+        "chinese": "他勇敢面对困难直面问题。"
+      },
+      {
+        "english": "She took the bull by the horns and started her own business.",
+        "chinese": "她勇敢做起自己的生意。"
+      },
+      {
+        "english": "Take the bull by the horns—don't wait for permission.",
+        "chinese": "勇敢去做——别等许可。"
+      }
+    ]
   },
   {
     "word": "the grass is always greener on the other side",
     "explains": "这山望着那山高",
-    "freq": 22306
+    "freq": 22306,
+    "examples": [
+      {
+        "english": "He keeps changing jobs—the grass is always greener on the other side.",
+        "chinese": "他不停换工作——这山望着那山高。"
+      },
+      {
+        "english": "Don't envy others; the grass is always greener on the other side.",
+        "chinese": "别羡慕别人，这山望着那山高。"
+      },
+      {
+        "english": "She thought another city would be better, but the grass is always greener.",
+        "chinese": "她以为另一个城市更好，但其实是这山望着那山高。"
+      }
+    ]
   },
   {
     "word": "the shoe is on the other foot",
     "explains": "情况反转；角色互换",
-    "freq": 2826
+    "freq": 2826,
+    "examples": [
+      {
+        "english": "He used to mock others; now the shoe is on the other foot.",
+        "chinese": "他以前嘲笑别人，现在角色互换了。"
+      },
+      {
+        "english": "After the promotion, the shoe was on the other foot and he was my boss.",
+        "chinese": "升职后角色互换他成了我老板。"
+      },
+      {
+        "english": "Now the shoe is on the other foot—you need my help.",
+        "chinese": "现在轮到你求助我了。"
+      }
+    ]
   },
   {
     "word": "the whole nine yards",
     "explains": "全部；一应俱全",
-    "freq": 4206
+    "freq": 4206,
+    "examples": [
+      {
+        "english": "We did the whole nine yards for the party.",
+        "chinese": "聚会上我们准备了一应俱全。"
+      },
+      {
+        "english": "He told me the whole nine yards about the trip.",
+        "chinese": "他把旅行的事一五一十告诉了我。"
+      },
+      {
+        "english": "She wants the whole nine yards for her wedding.",
+        "chinese": "她想要婚礼一切俱全。"
+      }
+    ]
   },
   {
     "word": "there's no smoke without fire",
     "explains": "无风不起浪",
-    "freq": 1185
+    "freq": 1185,
+    "examples": [
+      {
+        "english": "People say he's dishonest—there's no smoke without fire.",
+        "chinese": "人们说他不可信——无风不起浪。"
+      },
+      {
+        "english": "The rumor must have some truth; there's no smoke without fire.",
+        "chinese": "传言总有几分真——无风不起浪。"
+      },
+      {
+        "english": "There's no smoke without fire, so investigate the claims.",
+        "chinese": "无风不起浪，调查一下这些说法。"
+      }
+    ]
   },
   {
     "word": "throw in the towel",
     "explains": "认输；放弃",
-    "freq": 4297
+    "freq": 4297,
+    "examples": [
+      {
+        "english": "After many failures, he threw in the towel.",
+        "chinese": "多次失败后他认输了。"
+      },
+      {
+        "english": "Don't throw in the towel—you're close to success.",
+        "chinese": "别放弃——你快成功了。"
+      },
+      {
+        "english": "She threw in the towel and left the competition.",
+        "chinese": "她弃权离开了比赛。"
+      }
+    ]
   },
   {
     "word": "tie the knot",
     "explains": "结婚；喜结连理",
-    "freq": 7767
+    "freq": 7767,
+    "examples": [
+      {
+        "english": "They tied the knot in a small ceremony.",
+        "chinese": "他们在小型仪式上结婚了。"
+      },
+      {
+        "english": "After ten years together, they finally tied the knot.",
+        "chinese": "在一起十年后他们终于结婚了。"
+      },
+      {
+        "english": "When are you two tying the knot?",
+        "chinese": "你们俩什么时候结婚？"
+      }
+    ]
   },
   {
     "word": "tighten your belt",
     "explains": "勒紧裤腰带；省吃俭用",
-    "freq": 10980
+    "freq": 10980,
+    "examples": [
+      {
+        "english": "With prices rising, we all need to tighten our belts.",
+        "chinese": "物价上涨我们都得勒紧裤腰带。"
+      },
+      {
+        "english": "The company tightened its belts during the crisis.",
+        "chinese": "危机期间公司紧缩开支。"
+      },
+      {
+        "english": "I'll tighten my belt until I find a new job.",
+        "chinese": "找到新工作前我会省吃俭用。"
+      }
+    ]
   },
   {
     "word": "too many cooks spoil the broth",
     "explains": "人多手杂；厨子多了烧坏汤",
-    "freq": 14081
+    "freq": 14081,
+    "examples": [
+      {
+        "english": "Everyone wanted to decide—too many cooks spoil the broth.",
+        "chinese": "每个人都想做决定——人多手杂。"
+      },
+      {
+        "english": "Let one person lead; too many cooks spoil the broth.",
+        "chinese": "让一个人负责，人多反误事。"
+      },
+      {
+        "english": "The project failed because too many cooks spoiled the broth.",
+        "chinese": "项目因为多人插手而失败。"
+      }
+    ]
   },
   {
     "word": "two sides of the same coin",
     "explains": "一个硬币的两面",
-    "freq": 4167
+    "freq": 4167,
+    "examples": [
+      {
+        "english": "Success and failure are two sides of the same coin.",
+        "chinese": "成功与失败是一个硬币的两面。"
+      },
+      {
+        "english": "Freedom and responsibility are two sides of the same coin.",
+        "chinese": "自由与责任是同一个硬币的两面。"
+      },
+      {
+        "english": "He sees risk and opportunity as two sides of the same coin.",
+        "chinese": "他把风险和机遇看作硬币的两面。"
+      }
+    ]
   },
   {
     "word": "walk on eggshells",
     "explains": "如履薄冰；小心翼翼",
-    "freq": 35570
+    "freq": 35570,
+    "examples": [
+      {
+        "english": "I had to walk on eggshells around him today.",
+        "chinese": "今天在他身边我得小心翼翼。"
+      },
+      {
+        "english": "She walked on eggshells after the argument.",
+        "chinese": "争吵后她说话做事很小心。"
+      },
+      {
+        "english": "Walking on eggshells at work is exhausting.",
+        "chinese": "在工作中如履薄冰很累。"
+      }
+    ]
   },
   {
     "word": "weather the storm",
     "explains": "渡过难关；经受住风暴",
-    "freq": 1865
+    "freq": 1865,
+    "examples": [
+      {
+        "english": "The company weathered the economic storm.",
+        "chinese": "公司渡过了经济风暴。"
+      },
+      {
+        "english": "We weathered the storm together as a family.",
+        "chinese": "我们全家一起渡过了难关。"
+      },
+      {
+        "english": "She weathered the storm and came out stronger.",
+        "chinese": "她经受住风暴变得更坚强。"
+      }
+    ]
   },
   {
     "word": "what goes around comes around",
     "explains": "善有善报，恶有恶报",
-    "freq": 470
+    "freq": 470,
+    "examples": [
+      {
+        "english": "He was rude to others, and what goes around comes around—now no one helps him.",
+        "chinese": "他对别人无礼，报应来了——现在没人帮他。"
+      },
+      {
+        "english": "What goes around comes around, so be kind.",
+        "chinese": "善有善报，所以要善良。"
+      },
+      {
+        "english": "She believes what goes around comes around.",
+        "chinese": "她相信因果报应。"
+      }
+    ]
   },
   {
     "word": "whole new ball game",
     "explains": "全新的局面",
-    "freq": 880
+    "freq": 880,
+    "examples": [
+      {
+        "english": "Once we moved abroad, it was a whole new ball game.",
+        "chinese": "出国后完全是全新的局面。"
+      },
+      {
+        "english": "With the new manager, it's a whole new ball game.",
+        "chinese": "换了经理后完全是新局面。"
+      },
+      {
+        "english": "The internet changed everything—a whole new ball game.",
+        "chinese": "互联网改变了一切——全新的局面。"
+      }
+    ]
   },
   {
     "word": "would not hurt a fly",
     "explains": "心地善良；连苍蝇都不伤害",
-    "freq": 964
+    "freq": 964,
+    "examples": [
+      {
+        "english": "He wouldn't hurt a fly—he's so gentle.",
+        "chinese": "他连苍蝇都不忍伤害——非常温柔。"
+      },
+      {
+        "english": "Don't be afraid of him; he wouldn't hurt a fly.",
+        "chinese": "别怕他，他很善良。"
+      },
+      {
+        "english": "The old man looks tough but wouldn't hurt a fly.",
+        "chinese": "老人看起来粗犷但心地善良。"
+      }
+    ]
   },
   {
     "word": "you reap what you sow",
     "explains": "种瓜得瓜，种豆得豆",
-    "freq": 14399
+    "freq": 14399,
+    "examples": [
+      {
+        "english": "He cheated and lost the trust of others—you reap what you sow.",
+        "chinese": "他欺骗别人失去了信任——种瓜得瓜。"
+      },
+      {
+        "english": "You reap what you sow, so work hard now.",
+        "chinese": "种瓜得瓜，所以现在努力。"
+      },
+      {
+        "english": "She believes you reap what you sow in life.",
+        "chinese": "她相信人生种什么因得什么果。"
+      }
+    ]
   },
   {
     "word": "zero tolerance",
     "explains": "零容忍",
-    "freq": 11036
+    "freq": 11036,
+    "examples": [
+      {
+        "english": "The school has zero tolerance for cheating.",
+        "chinese": "学校对作弊零容忍。"
+      },
+      {
+        "english": "Our company has zero tolerance for discrimination.",
+        "chinese": "公司对歧视零容忍。"
+      },
+      {
+        "english": "The policy is zero tolerance for violence.",
+        "chinese": "这项政策对暴力零容忍。"
+      }
+    ]
   },
   {
     "word": "make sense",
     "explains": "有道理；讲得通；有意义",
-    "freq": 638
+    "freq": 638,
+    "examples": [
+      {
+        "english": "Your explanation makes sense now.",
+        "chinese": "你的解释现在说得通了。"
+      },
+      {
+        "english": "It doesn't make sense to buy a car if you can't drive.",
+        "chinese": "不会开车买车没意义。"
+      },
+      {
+        "english": "Does this schedule make sense to you?",
+        "chinese": "这个日程安排对你合理吗？"
+      }
+    ]
   },
   {
     "word": "make sure",
     "explains": "确保；确认",
-    "freq": 137
+    "freq": 137,
+    "examples": [
+      {
+        "english": "Make sure you lock the door before leaving.",
+        "chinese": "离开前确保锁门。"
+      },
+      {
+        "english": "I made sure the tickets were booked.",
+        "chinese": "我确认票订好了。"
+      },
+      {
+        "english": "Make sure to bring your passport.",
+        "chinese": "务必带上护照。"
+      }
+    ]
   },
   {
     "word": "make a difference",
     "explains": "有影响；起重要作用",
-    "freq": 1063
+    "freq": 1063,
+    "examples": [
+      {
+        "english": "One person can make a difference.",
+        "chinese": "一个人也能带来改变。"
+      },
+      {
+        "english": "Your support made a big difference to us.",
+        "chinese": "你的支持对我们意义重大。"
+      },
+      {
+        "english": "Recycling makes a difference to the environment.",
+        "chinese": "回收对环境有影响。"
+      }
+    ]
   },
   {
     "word": "make a living",
     "explains": "谋生；维持生计",
-    "freq": 554
+    "freq": 554,
+    "examples": [
+      {
+        "english": "He makes a living by selling handmade furniture.",
+        "chinese": "他靠卖手工家具谋生。"
+      },
+      {
+        "english": "She makes a living as a freelance writer.",
+        "chinese": "她以自由撰稿为生。"
+      },
+      {
+        "english": "It's hard to make a living in this city.",
+        "chinese": "在这座城市谋生很难。"
+      }
+    ]
   },
   {
     "word": "keep an eye on",
     "explains": "留意；照看",
-    "freq": 711
+    "freq": 711,
+    "examples": [
+      {
+        "english": "Keep an eye on the kids while I cook.",
+        "chinese": "我做饭时你照看一下孩子。"
+      },
+      {
+        "english": "Could you keep an eye on my bag for a moment?",
+        "chinese": "能帮我看下包吗？"
+      },
+      {
+        "english": "We kept an eye on the weather during the trip.",
+        "chinese": "旅行中我们留意天气。"
+      }
+    ]
   },
   {
     "word": "keep your word",
     "explains": "遵守诺言",
-    "freq": 436
+    "freq": 436,
+    "examples": [
+      {
+        "english": "He always keeps his word—you can trust him.",
+        "chinese": "他总是遵守诺言——可以信任他。"
+      },
+      {
+        "english": "I promise to help, and I'll keep my word.",
+        "chinese": "我答应帮忙，会信守诺言。"
+      },
+      {
+        "english": "She kept her word and returned the money.",
+        "chinese": "她信守诺言还了钱。"
+      }
+    ]
   },
   {
     "word": "stay in touch",
     "explains": "保持联系",
-    "freq": 600
+    "freq": 600,
+    "examples": [
+      {
+        "english": "We stayed in touch after graduation.",
+        "chinese": "毕业后我们保持联系。"
+      },
+      {
+        "english": "Let's stay in touch by email.",
+        "chinese": "我们通过邮件保持联系吧。"
+      },
+      {
+        "english": "They promised to stay in touch forever.",
+        "chinese": "他们承诺永远保持联系。"
+      }
+    ]
   },
   {
     "word": "hit the road",
     "explains": "出发；上路",
-    "freq": 684
+    "freq": 684,
+    "examples": [
+      {
+        "english": "It's getting late—let's hit the road.",
+        "chinese": "天晚了——我们出发吧。"
+      },
+      {
+        "english": "We hit the road at six in the morning.",
+        "chinese": "我们早上六点上路。"
+      },
+      {
+        "english": "After breakfast, they hit the road again.",
+        "chinese": "早饭后他们又上路了。"
+      }
+    ]
   },
   {
     "word": "lose face",
     "explains": "丢脸；失面子",
-    "freq": 557
+    "freq": 557,
+    "examples": [
+      {
+        "english": "He apologized to avoid losing face.",
+        "chinese": "他道歉以避免丢脸。"
+      },
+      {
+        "english": "The mistake made him lose face in front of his team.",
+        "chinese": "这个错误让他在团队面前丢脸。"
+      },
+      {
+        "english": "Don't be afraid to ask—you won't lose face.",
+        "chinese": "别怕提问——不会丢脸的。"
+      }
+    ]
   },
   {
     "word": "practice makes perfect",
     "explains": "熟能生巧",
-    "freq": 1476
+    "freq": 1476,
+    "examples": [
+      {
+        "english": "Keep practising—practice makes perfect.",
+        "chinese": "继续练——熟能生巧。"
+      },
+      {
+        "english": "Practice makes perfect, so don't give up.",
+        "chinese": "熟能生巧，别放弃。"
+      },
+      {
+        "english": "She got better because of practice makes perfect.",
+        "chinese": "她因为熟能生巧进步了。"
+      }
+    ]
   },
   {
     "word": "first come first served",
     "explains": "先到先得",
-    "freq": 2406
+    "freq": 2406,
+    "examples": [
+      {
+        "english": "Tickets are first come, first served.",
+        "chinese": "门票先到先得。"
+      },
+      {
+        "english": "Seats are first come first served—arrive early.",
+        "chinese": "座位先到先得——早点来。"
+      },
+      {
+        "english": "It's first come first served, so don't be late.",
+        "chinese": "先到先得，别迟到。"
+      }
+    ]
   },
   {
     "word": "the sky is the limit",
     "explains": "没有限制；一切皆有可能",
-    "freq": 3424
+    "freq": 3424,
+    "examples": [
+      {
+        "english": "With your talent, the sky is the limit.",
+        "chinese": "凭你的才华前途无量。"
+      },
+      {
+        "english": "For young entrepreneurs, the sky is the limit.",
+        "chinese": "对年轻创业者来说一切皆有可能。"
+      },
+      {
+        "english": "Don't set limits—the sky is the limit.",
+        "chinese": "别设限——一切皆有可能。"
+      }
+    ]
   },
   {
     "word": "trial and error",
     "explains": "试错法；反复试验",
-    "freq": 4694
+    "freq": 4694,
+    "examples": [
+      {
+        "english": "We found the solution through trial and error.",
+        "chinese": "我们通过反复试验找到了解决办法。"
+      },
+      {
+        "english": "Learning a language involves trial and error.",
+        "chinese": "学语言需要试错。"
+      },
+      {
+        "english": "Trial and error led to the final design.",
+        "chinese": "反复试验得出了最终设计。"
+      }
+    ]
   },
   {
     "word": "word of mouth",
     "explains": "口口相传；口碑",
-    "freq": 771
+    "freq": 771,
+    "examples": [
+      {
+        "english": "The restaurant became popular by word of mouth.",
+        "chinese": "这家餐厅靠口碑火了起来。"
+      },
+      {
+        "english": "Good news spreads by word of mouth.",
+        "chinese": "好消息靠口口相传。"
+      },
+      {
+        "english": "We found the hotel through word of mouth.",
+        "chinese": "我们靠口碑找到了那家酒店。"
+      }
+    ]
   },
   {
     "word": "by the book",
     "explains": "按规定；按规矩",
-    "freq": 572
+    "freq": 572,
+    "examples": [
+      {
+        "english": "He does everything by the book.",
+        "chinese": "他做事按规矩来。"
+      },
+      {
+        "english": "We can't make exceptions—we have to go by the book.",
+        "chinese": "不能破例——得按规定办。"
+      },
+      {
+        "english": "She followed the instructions by the book.",
+        "chinese": "她严格按说明操作。"
+      }
+    ]
   },
   {
     "word": "double-edged sword",
     "explains": "双刃剑",
-    "freq": 43760
+    "freq": 43760,
+    "examples": [
+      {
+        "english": "Social media is a double-edged sword.",
+        "chinese": "社交媒体是把双刃剑。"
+      },
+      {
+        "english": "Fame can be a double-edged sword.",
+        "chinese": "名声可能是把双刃剑。"
+      },
+      {
+        "english": "Technology is a double-edged sword for education.",
+        "chinese": "科技对教育是把双刃剑。"
+      }
+    ]
   },
   {
     "word": "get down to business",
     "explains": "开始干正事；言归正传",
-    "freq": 353
+    "freq": 353,
+    "examples": [
+      {
+        "english": "Enough chatting—let's get down to business.",
+        "chinese": "闲聊够了——我们言归正传。"
+      },
+      {
+        "english": "After coffee, they got down to business.",
+        "chinese": "喝完咖啡他们开始谈正事。"
+      },
+      {
+        "english": "Let's get down to business and solve the problem.",
+        "chinese": "我们开始干正事解决问题吧。"
+      }
+    ]
   },
   {
     "word": "set in stone",
     "explains": "一成不变；板上钉钉",
-    "freq": 1364
+    "freq": 1364,
+    "examples": [
+      {
+        "english": "The plan isn't set in stone—we can change it.",
+        "chinese": "计划不是一成不变的——可以改。"
+      },
+      {
+        "english": "The date is set in stone; we can't move it.",
+        "chinese": "日期定了不能改。"
+      },
+      {
+        "english": "Don't treat the rules as set in stone.",
+        "chinese": "别把规则当成不可改变。"
+      }
+    ]
   },
   {
     "word": "think outside the box",
     "explains": "跳出框框思考",
-    "freq": 851
+    "freq": 851,
+    "examples": [
+      {
+        "english": "We need to think outside the box to solve this.",
+        "chinese": "我们需要跳出框框思考来解决这事。"
+      },
+      {
+        "english": "The company encourages employees to think outside the box.",
+        "chinese": "公司鼓励员工创新思考。"
+      },
+      {
+        "english": "She thinks outside the box and finds new ideas.",
+        "chinese": "她跳出常规想出新点子。"
+      }
+    ]
   },
   {
     "word": "turn over a new leaf",
     "explains": "改过自新；重新开始",
-    "freq": 5736
+    "freq": 5736,
+    "examples": [
+      {
+        "english": "After the mistake, he turned over a new leaf.",
+        "chinese": "犯错后他改过自新。"
+      },
+      {
+        "english": "In the new year, I'll turn over a new leaf and exercise.",
+        "chinese": "新年我要重新开始锻炼身体。"
+      },
+      {
+        "english": "She turned over a new leaf and stopped smoking.",
+        "chinese": "她重新开始戒烟了。"
+      }
+    ]
   },
   {
     "word": "break the bank",
     "explains": "倾家荡产；太贵",
-    "freq": 917
+    "freq": 917,
+    "examples": [
+      {
+        "english": "This gift won't break the bank.",
+        "chinese": "这份礼物不会太贵。"
+      },
+      {
+        "english": "Don't buy a car that breaks the bank.",
+        "chinese": "别买让你倾家荡产的车。"
+      },
+      {
+        "english": "I want to treat you, but not break the bank.",
+        "chinese": "我想请你但不想花太多。"
+      }
+    ]
   },
   {
     "word": "take your breath away",
     "explains": "令人屏息；惊叹",
-    "freq": 1497
+    "freq": 1497,
+    "examples": [
+      {
+        "english": "The view from the mountain took my breath away.",
+        "chinese": "山上的景色令人屏息。"
+      },
+      {
+        "english": "Her performance took our breath away.",
+        "chinese": "她的表演让我们惊叹。"
+      },
+      {
+        "english": "The sunset was beautiful enough to take your breath away.",
+        "chinese": "日落美得令人屏息。"
+      }
+    ]
   },
   {
     "word": "take a rain check",
     "explains": "改天；改日再约",
-    "freq": 1358
+    "freq": 1358,
+    "examples": [
+      {
+        "english": "Can I take a rain check on dinner tonight?",
+        "chinese": "今晚吃饭能改天吗？"
+      },
+      {
+        "english": "I'm sick—can I take a rain check?",
+        "chinese": "我病了——能改天吗？"
+      },
+      {
+        "english": "She took a rain check on the invitation.",
+        "chinese": "她把邀请改期了。"
+      }
+    ]
   },
   {
     "word": "the bottom line",
     "explains": "关键是；底线；盈亏",
-    "freq": 1388
+    "freq": 1388,
+    "examples": [
+      {
+        "english": "The bottom line is we can't afford it.",
+        "chinese": "关键是买不起。"
+      },
+      {
+        "english": "The bottom line is customer satisfaction.",
+        "chinese": "底线是客户满意度。"
+      },
+      {
+        "english": "Let's look at the bottom line before deciding.",
+        "chinese": "决定前我们看看盈亏。"
+      }
+    ]
   },
   {
     "word": "fair and square",
     "explains": "公正地；光明正大地",
-    "freq": 1929
+    "freq": 1929,
+    "examples": [
+      {
+        "english": "He won the competition fair and square.",
+        "chinese": "他光明正大地赢得了比赛。"
+      },
+      {
+        "english": "We made the deal fair and square.",
+        "chinese": "我们公平地达成了交易。"
+      },
+      {
+        "english": "I earned it fair and square—no cheating.",
+        "chinese": "我光明正大赢得的——没作弊。"
+      }
+    ]
   },
   {
     "word": "save the day",
     "explains": "挽救局面；扭转乾坤",
-    "freq": 528
+    "freq": 528,
+    "examples": [
+      {
+        "english": "He saved the day by fixing the printer before the meeting.",
+        "chinese": "他在会前修好打印机挽救了局面。"
+      },
+      {
+        "english": "Her idea saved the day when the plan failed.",
+        "chinese": "计划失败时她的主意扭转了局面。"
+      },
+      {
+        "english": "The extra battery saved the day during the trip.",
+        "chinese": "旅行中备用电池帮了大忙。"
+      }
+    ]
   },
   {
     "word": "on the go",
     "explains": "忙个不停；活跃着",
-    "freq": 47
+    "freq": 47,
+    "examples": [
+      {
+        "english": "She's always on the go—never sits still.",
+        "chinese": "她总是忙个不停——从不闲着。"
+      },
+      {
+        "english": "I'm on the go all day, so I need good shoes.",
+        "chinese": "我整天奔波，所以需要好鞋。"
+      },
+      {
+        "english": "He's a man on the go, always travelling.",
+        "chinese": "他是个忙碌的人，总在旅行。"
+      }
+    ]
   },
   {
     "word": "out of the ordinary",
     "explains": "不寻常的；非凡的",
-    "freq": 2384
+    "freq": 2384,
+    "examples": [
+      {
+        "english": "The gift was something out of the ordinary.",
+        "chinese": "这份礼物很不寻常。"
+      },
+      {
+        "english": "Nothing out of the ordinary happened today.",
+        "chinese": "今天没什么特别的事。"
+      },
+      {
+        "english": "Her outfit was quite out of the ordinary.",
+        "chinese": "她的穿着相当非凡。"
+      }
+    ]
   },
   {
     "word": "par for the course",
     "explains": "意料之中的事；不出所料",
-    "freq": 11709
+    "freq": 11709,
+    "examples": [
+      {
+        "english": "Rain in April is par for the course here.",
+        "chinese": "四月下雨在这里很正常。"
+      },
+      {
+        "english": "Delays are par for the course on this route.",
+        "chinese": "这条线路延误是常态。"
+      },
+      {
+        "english": "For him, working late is par for the course.",
+        "chinese": "对他来说加班是常事。"
+      }
+    ]
   },
   {
     "word": "rise and shine",
     "explains": "起床了；快起来",
-    "freq": 2892
+    "freq": 2892,
+    "examples": [
+      {
+        "english": "Rise and shine—it's time for school!",
+        "chinese": "起床了——该上学了！"
+      },
+      {
+        "english": "Come on, rise and shine—the bus is coming.",
+        "chinese": "快点起床——公交车来了。"
+      },
+      {
+        "english": "She said rise and shine with a smile.",
+        "chinese": "她微笑着说快起床。"
+      }
+    ]
   }
 ]

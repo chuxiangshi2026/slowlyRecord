@@ -797,12 +797,13 @@ export async function updateWordBankWords(id: string, words: Word[]): Promise<bo
  * 从内置词库导入到指定词库
  */
 export async function importFromBuiltinWordBank(
-  targetBankId: string, 
-  builtinBankType: string
+  targetBankId: string,
+  builtinBankType: string,
+  options: { variant?: 'examples' } = {}
 ): Promise<{ success: boolean; count: number; error?: string }> {
   try {
-    console.log(`[WordBankManager] 开始导入词库: ${builtinBankType} -> ${targetBankId}`);
-    
+    console.log(`[WordBankManager] 开始导入词库: ${builtinBankType}${options.variant ? '/' + options.variant : ''} -> ${targetBankId}`);
+
     const { fetchWordBank, WORDBANK_LIST } = await import('./wordbank-service');
     
     // 验证词库类型是否有效
@@ -812,8 +813,12 @@ export async function importFromBuiltinWordBank(
       return { success: false, count: 0, error: `无效的词库类型: ${builtinBankType}` };
     }
     
-    // 使用本地词库策略
-    const words = await fetchWordBank(builtinBankType as any, { priority: 'local', useCache: true });
+    // 使用本地词库策略；带例句版走 CDN 变体（商店包自动退回本地标准版）
+    const words = await fetchWordBank(builtinBankType as any, {
+      priority: 'local',
+      useCache: true,
+      variant: options.variant,
+    });
     
     console.log(`[WordBankManager] 获取到 ${words.length} 个单词`);
     

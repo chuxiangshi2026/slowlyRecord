@@ -4,8 +4,10 @@
  * 英语词库读取 mobile/wordbank-json/，多语言与口语句库（spoken-*）复用 public/wordbanks/。
  * jsDelivr 自动缓存 GitHub 内容，国内有 CDN 节点，比 raw.githubusercontent.com 稳定。
  * 首次下载后缓存到本地 storage，之后离线可用。
+ * 主域在境内部分运营商网络不通（手机流量尤甚），下载/清单统一经 cdnUrlVariants 按
+ * 主域 → jsd.onmicrosoft.cn → fastly.jsdelivr.net 依次重试（与音频链路一致的容灾）。
  *
- * 域名白名单：小程序后台需把 https://cdn.jsdelivr.net 加入 downloadFile 合法域名。
+ * 域名白名单：小程序后台需把 jsDelivr 主域与两个镜像域都加入 downloadFile 合法域名（已配置）。
  */
 
 const JSDELIVR_BASE = 'https://cdn.jsdelivr.net/gh/chuxiangshi2026/slowlyRecord@master/mobile/wordbank-json'
@@ -18,6 +20,7 @@ const CHUNK_SIZE = 800 * 1024
 
 /** 词库清单条目（与 index.json 一致） */
 import { splitStringByUtf8Bytes } from '@/adapters/index'
+import { cdnUrlVariants } from '@/utils/cdn-mirror'
 import { getProfile, type LanguageCode } from '@/utils/language'
 // 随包内置的清单快照（约 5KB）：首屏先展示，远端刷新只负责更新，弱网/慢 CDN 时不再空白
 import bundledIndexJson from '../../wordbank-json/index.json'
@@ -238,20 +241,16 @@ export function removeCachedWordBank(id: string): void {
   } catch { /* ignore */ }
 }
 
-/** 下载词库 JSON（带进度回调），成功后写入缓存 */
-export function downloadWordBank(
-  id: string,
-  onProgress?: (percent: number) => void,
-): Promise<any[]> {
+/** 单次下载（一个 URL）；retryable=true 的错误换镜像域可能有效，false 的（如解析失败）重试无意义 */
+function downloadOnce(url: string, onProgress?: (percent: number) => void): Promise<{ data: any[]; raw: string }> {
   return new Promise((resolve, reject) => {
-    const base = PUBLIC_HOSTED_BANKS.some(bank => bank.id === id) ? PUBLIC_WORDBANK_BASE : JSDELIVR_BASE
-    const url = `${base}/${id}.json`
+    const rejectRetryable = (e: Error) => { (e as any).retryable = true; reject(e) }
     const task = uni.downloadFile({
       url,
       success: (res) => {
         if (res.statusCode !== 200) {
-          // 403/429 多为 jsDelivr 对同一出口 IP 的限流，提示重试比只报数字有用
-          reject(new Error(res.statusCode === 403 || res.statusCode === 429
+          // 403/429 多为 jsDelivr 对同一出口 IP 的限流，换镜像域通常可绕过
+          rejectRetryable(new Error(res.statusCode === 403 || res.statusCode === 429
             ? `下载被限流（${res.statusCode}），请稍后重试`
             : `下载失败（${res.statusCode}）`))
           return
@@ -266,33 +265,78 @@ export function downloadWordBank(
               if (!Array.isArray(data)) throw new Error('格式错误')
               // 空词库（如历史遗留的 newConcept.json = []）不能当成下载成功，否则会被标记已下载并导入 0 词
               if (data.length === 0) throw new Error('词库文件为空')
-              // 写缓存（超 1MB 自动分块，level8 等大词库整存必然写失败）
-              try {
-                saveCacheWithChunks(id, readRes.data as string)
-              } catch {
-                // 缓存写失败不阻塞，下次重新下
-              }
-              resolve(data)
+              resolve({ data, raw: readRes.data as string })
             } catch (e: any) {
+              // 内容类错误：各镜像同一份内容，重试结果一样，直接失败
               reject(new Error(`解析失败：${e.message}`))
             }
           },
-          fail: () => reject(new Error('读取下载文件失败')),
+          fail: () => rejectRetryable(new Error('读取下载文件失败')),
         })
       },
       fail: (err) => {
         const msg = err.errMsg || ''
-        if (msg.includes('domain') || msg.includes('url not')) {
-          reject(new Error('请先在小程序后台把 https://cdn.jsdelivr.net 加入 downloadFile 合法域名'))
-        } else {
-          reject(new Error(`下载失败：${msg}`))
-        }
+        // 网络层失败（主域不通/超时/未加白名单）：换镜像域重试
+        rejectRetryable(new Error(msg.includes('domain') || msg.includes('url not')
+          ? '请先在小程序后台把 jsDelivr 主域与镜像域加入 downloadFile 合法域名'
+          : `下载失败：${msg}`))
       },
     })
     if (onProgress && task && typeof task.onProgressUpdate === 'function') {
       task.onProgressUpdate((res) => onProgress(res.progress))
     }
   })
+}
+
+/**
+ * 带例句版词库白名单（大词库不随包附带例句，按需从 CDN 下载）。
+ * 合成 id 规则：${baseId}-ex，对应文件 ${baseId}-examples.json，缓存 key 独立隔离。
+ */
+export const EXAMPLES_VARIANT_BANK_IDS: ReadonlySet<string> = new Set([
+  'level8', 'toefl', 'gre', 'sat', 'kaoyan', 'ielts',
+])
+
+/** 合成 id（xxx-ex）→ 实际词库 id；用于分类/音频等依赖原始 id 的场景 */
+export function baseBankId(id: string): string {
+  return id.endsWith('-ex') ? id.slice(0, -3) : id
+}
+
+/** 是否带例句版合成 id */
+export function isExamplesVariantId(id: string): boolean {
+  return id.endsWith('-ex') && EXAMPLES_VARIANT_BANK_IDS.has(baseBankId(id))
+}
+
+/**
+ * 下载词库 JSON（带进度回调），成功后写入缓存。
+ * jsDelivr 主域在境内部分运营商网络（尤其手机流量）不通，按 主域 → 镜像域 依次重试（与音频链路一致）。
+ */
+export async function downloadWordBank(
+  id: string,
+  onProgress?: (percent: number) => void,
+): Promise<any[]> {
+  const isExamples = isExamplesVariantId(id)
+  const baseId = baseBankId(id)
+  // 带例句版文件名 ${baseId}-examples.json；缓存 key 用合成 id 天然隔离
+  const fileName = isExamples ? `${baseId}-examples` : id
+  const base = PUBLIC_HOSTED_BANKS.some(bank => bank.id === baseId) ? PUBLIC_WORDBANK_BASE : JSDELIVR_BASE
+  const urls = cdnUrlVariants(`${base}/${fileName}.json`)
+  let lastError: Error | null = null
+  for (const url of urls) {
+    try {
+      const { data, raw } = await downloadOnce(url, onProgress)
+      // 写缓存（超 1MB 自动分块，level8 等大词库整存必然写失败）
+      try {
+        saveCacheWithChunks(id, raw)
+      } catch {
+        // 缓存写失败不阻塞，下次重新下
+      }
+      return data
+    } catch (e: any) {
+      lastError = e
+      if (!e?.retryable) break
+    }
+  }
+  throw lastError ?? new Error('下载失败')
 }
 
 /** 获取词库：优先本地缓存，未缓存则下载 */
@@ -382,14 +426,23 @@ function readCachedIndex(): RemoteWordBankInfo[] | null {
  * 清单此前只走 request，缺 request 域名时整页刷不出来；现改为 downloadFile 优先、request 兜底，
  * 两者都失败再退回上次成功的清单。
  */
+/** 远端清单成功：补齐托管词库并缓存，供下次网络失败时兜底 */
+function mergeAndCacheIndex(data: RemoteWordBankInfo[]): RemoteWordBankInfo[] {
+  const list = mergeIndex(data)
+  try { uni.setStorageSync(INDEX_CACHE_KEY, JSON.stringify(list)) } catch { /* 超配额时忽略，不影响本次展示 */ }
+  return list
+}
+
 export async function fetchRemoteIndex(): Promise<RemoteWordBankInfo[] | null> {
-  const url = `${JSDELIVR_BASE}/index.json`
-  let data = await fetchJsonByDownload(url)
-  if (!Array.isArray(data)) data = await fetchJsonByRequest(url)
-  if (Array.isArray(data)) {
-    const list = mergeIndex(data as RemoteWordBankInfo[])
-    try { uni.setStorageSync(INDEX_CACHE_KEY, JSON.stringify(list)) } catch { /* 超配额时忽略，不影响本次展示 */ }
-    return list
+  // 主域不通时依次换镜像域；downloadFile 通道优先（词库文件本来就走这条域名白名单）
+  const urls = cdnUrlVariants(`${JSDELIVR_BASE}/index.json`)
+  for (const url of urls) {
+    const data = await fetchJsonByDownload(url)
+    if (Array.isArray(data)) return mergeAndCacheIndex(data as RemoteWordBankInfo[])
+  }
+  for (const url of urls) {
+    const data = await fetchJsonByRequest(url)
+    if (Array.isArray(data)) return mergeAndCacheIndex(data as RemoteWordBankInfo[])
   }
   return readCachedIndex() ?? getBundledIndex()
 }

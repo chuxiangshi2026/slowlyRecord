@@ -21,31 +21,31 @@
     "id": "cet4",
     "name": "四级词汇",
     "wordCount": 3739,
-    "sizeKB": 305
+    "sizeKB": 1046
   },
   {
     "id": "cet6",
     "name": "六级词汇",
     "wordCount": 2078,
-    "sizeKB": 172
+    "sizeKB": 620
   },
   {
     "id": "collocations",
     "name": "常用搭配",
     "wordCount": 277,
-    "sizeKB": 15
+    "sizeKB": 98
   },
   {
     "id": "common-phrases",
     "name": "常用短语",
     "wordCount": 307,
-    "sizeKB": 17
+    "sizeKB": 111
   },
   {
     "id": "idioms",
     "name": "成语习语",
     "wordCount": 249,
-    "sizeKB": 17
+    "sizeKB": 104
   },
   {
     "id": "ielts",
@@ -63,19 +63,19 @@
     "id": "oral-advanced",
     "name": "口语高阶",
     "wordCount": 105,
-    "sizeKB": 6
+    "sizeKB": 38
   },
   {
     "id": "oral-basic",
     "name": "口语入门",
     "wordCount": 100,
-    "sizeKB": 5
+    "sizeKB": 33
   },
   {
     "id": "oral-intermediate",
     "name": "口语进阶",
     "wordCount": 98,
-    "sizeKB": 6
+    "sizeKB": 36
   },
   {
     "id": "phrasal-verbs",
@@ -141,19 +141,19 @@
     "id": "gaokao",
     "name": "高考词汇",
     "wordCount": 3746,
-    "sizeKB": 416
+    "sizeKB": 1384
   },
   {
     "id": "zhongkao",
     "name": "中考词汇",
     "wordCount": 1780,
-    "sizeKB": 195
+    "sizeKB": 632
   },
   {
     "id": "sentence-patterns",
     "name": "典型句式与场景句型",
     "wordCount": 264,
-    "sizeKB": 40
+    "sizeKB": 152
   },
   {
     "id": "tech-vocab",
@@ -165,31 +165,31 @@
     "id": "dev-phrases",
     "name": "程序员场景短句",
     "wordCount": 190,
-    "sizeKB": 19
+    "sizeKB": 74
   },
   {
     "id": "dev-status",
     "name": "开发状态短句",
     "wordCount": 118,
-    "sizeKB": 11
+    "sizeKB": 45
   },
   {
     "id": "dev-debugging",
     "name": "排 bug 与性能",
     "wordCount": 193,
-    "sizeKB": 19
+    "sizeKB": 76
   },
   {
     "id": "dev-reading",
     "name": "看文档与查资料",
     "wordCount": 164,
-    "sizeKB": 17
+    "sizeKB": 66
   },
   {
     "id": "dev-discussion",
     "name": "技术讨论与方案权衡",
     "wordCount": 119,
-    "sizeKB": 17
+    "sizeKB": 54
   },
   {
     "id": "dining",
@@ -201,12 +201,12 @@
     "id": "shopping",
     "name": "日常购物",
     "wordCount": 86,
-    "sizeKB": 9
+    "sizeKB": 46
   },
   {
     "id": "transport",
     "name": "日常交通出行",
     "wordCount": 105,
-    "sizeKB": 11
+    "sizeKB": 55
   }
 ]
