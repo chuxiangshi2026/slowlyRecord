@@ -3,10 +3,11 @@
 
 只接收 POST /collect，校验后按天追加到本机 JSONL；不写任何云日志服务。
 - 只允许 POST /collect，其余写路径/方法直接 404/405，不落业务日志
-- 每 IP 每分钟 120 条，超出 429
-- 单请求 ≤32KB；data 按事件名白名单收口，单值 ≤500 字符、总量 ≤2KB
+- 每 IP 每分钟 120 条，超出 429；限流表 IP 键上限 2 万，超出先清过期项再丢一半
+- 单请求 ≤32KB；单连接 15s 读超时；data 按事件名白名单收口，单值 ≤500 字符、总量 ≤2KB
 - 日志按天切分，保留 90 天
 - GET /stats 看板、GET /stats/data 聚合 JSON（仅回环监听，公网不可达）
+- 正式指标排除 test.*/probe.*/transport.probe 与 test 版本事件，原始日志仍保留
 
 部署（腾讯云 CVM，与 shop-nginx 同机）：
 - 代码放 /opt/slowrecap-stats/collector.py，systemd 单元 slowrecap-stats.service
@@ -31,6 +32,7 @@ NAME_RE = re.compile(r"^[a-z][a-z0-9]*(\.[a-z0-9_]+){1,3}$")
 # 与 src/adapters/platform.ts 的 Platform 取值保持一致；未登记的一律落 unknown
 PLATFORMS = {"utools", "electron", "web", "mp-weixin", "mp-douyin", "app-android", "app-ios"}
 RATE_LIMIT_PER_MIN = 120
+MAX_TRACKED_IPS = 20000  # 限流表上限：轮换 IP 会不断新增键，必须有界
 RETENTION_DAYS = 90
 PANEL_HOST = "127.0.0.1"    # 看板：只走 SSH 隧道，公网与同机容器均不可达
 BRIDGE_HOST = "172.21.0.1"  # 采集：shop-nginx 容器经 Docker 网桥反代
@@ -96,6 +98,7 @@ footer{padding:12px 22px;color:var(--muted);font-size:12px}
 <section><h2>按天</h2><div id="daily"></div></section>
 <section><h2>事件 Top</h2><div id="events"></div></section>
 <section><h2>平台 / 版本</h2><div id="platforms"></div><div id="versions" style="margin-top:10px"></div></section>
+<section><h2>平台活跃（按安装去重）</h2><div id="platformActivity" style="overflow-x:auto"></div></section>
 <section><h2>页面 Top</h2><div id="pages"></div></section>
 <section><h2>最近事件</h2><div id="recent"></div></section>
 </main>
@@ -113,7 +116,7 @@ async function load(){
   const r=await fetch('/stats/data',{cache:'no-store'});
   if(!r.ok){document.getElementById('meta').textContent='加载失败 '+r.status;return}
   const d=await r.json();
-  document.getElementById('meta').textContent=`近 ${d.days} 天 · 更新于 ${d.generatedAt}`;
+  document.getElementById('meta').textContent=`近 ${d.days} 天 · 更新于 ${d.generatedAt} · 已排除 ${d.excludedEvents} 条测试/探针`;
   document.getElementById('kpis').innerHTML=[
     ['事件总数',d.total],['独立安装',d.uniques],['独立会话',d.sessions],['今日事件',d.today],['页面数',d.pageCount]
   ].map(([k,v])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join('');
@@ -121,6 +124,8 @@ async function load(){
   bars(document.getElementById('events'),d.byEvent);
   bars(document.getElementById('platforms'),d.byPlatform);
   bars(document.getElementById('versions'),d.byVersion);
+  document.getElementById('platformActivity').innerHTML='<table><tr><td>平台</td><td class="n">事件</td><td class="n">安装</td><td class="n">会话</td><td class="n">启动</td><td class="n">添词</td><td class="n">专注</td><td class="n">跨天回访</td></tr>'+
+    d.platformStats.map(p=>`<tr><td>${esc(p.platform)}</td><td class="n">${p.events}</td><td class="n">${p.installs}</td><td class="n">${p.sessions}</td><td class="n">${p.launchInstalls}</td><td class="n">${p.wordAddInstalls}</td><td class="n">${p.focusInstalls}</td><td class="n">${p.repeatDayInstalls}</td></tr>`).join('')+'</table>';
   bars(document.getElementById('pages'),d.topPages);
   document.getElementById('recent').innerHTML='<table>'+d.recent.map(e=>
     `<tr><td class="mono">${esc(e.t)}</td><td>${esc(e.name)} · ${esc(e.platform)} v${esc(e.version)}<br><span class="mono">${esc(e.path)}</span></td></tr>`
@@ -133,7 +138,16 @@ load();setInterval(load,60000);
 def allow_request(ip):
     now = time.time()
     with _lock:
-        arr = _hits.setdefault(ip, [])
+        arr = _hits.get(ip)
+        if arr is None:
+            if len(_hits) >= MAX_TRACKED_IPS:
+                # 键只在被访问时才会清理，先清过期项，仍超上限再丢一半，保证内存有界
+                for k in [k for k, v in _hits.items() if not v or now - v[-1] >= 60]:
+                    _hits.pop(k, None)
+                if len(_hits) >= MAX_TRACKED_IPS:
+                    for k in list(_hits)[: MAX_TRACKED_IPS // 2]:
+                        _hits.pop(k, None)
+            arr = _hits[ip] = []
         arr[:] = [t for t in arr if now - t < 60]
         if len(arr) >= RATE_LIMIT_PER_MIN:
             return False
@@ -216,15 +230,23 @@ def load_stats(days=90):
     return out
 
 
+def is_test_or_probe(e):
+    name = str(e.get("name") or "")
+    return (name.startswith(("test.", "probe.")) or name == "transport.probe"
+            or str(e.get("appVersion") or "") == "test")
+
+
 def build_stats(days=90):
     cached = _stats_cache.get(days)
     now_ts = time.time()
     if cached and cached[0] > now_ts:
         return cached[1]
-    events = load_stats(days)
+    all_events = load_stats(days)
+    events = [e for e in all_events if not is_test_or_probe(e)]
     today = datetime.now().strftime("%Y-%m-%d")
     by_day, by_event, by_platform, by_version, by_page = {}, {}, {}, {}, {}
     installs, sessions, today_count = set(), set(), 0
+    platform_activity = {}
     for e in events:
         name = str(e.get("name") or "unknown")
         platform = str(e.get("platform") or "unknown")
@@ -240,15 +262,46 @@ def build_stats(days=90):
         by_version[version] = by_version.get(version, 0) + 1
         page = path_only(e.get("url"))
         by_page[page] = by_page.get(page, 0) + 1
+        activity = platform_activity.setdefault(platform, {
+            "events": 0, "installs": set(), "sessions": set(), "launch": set(),
+            "word_add": set(), "focus": set(), "days": {}, "active_days": set(),
+        })
+        activity["events"] += 1
+        activity["active_days"].add(day)
         iid = e.get("installId")
         if iid:
-            installs.add(str(iid))
+            iid = str(iid)
+            installs.add(iid)
+            activity["installs"].add(iid)
+            activity["days"].setdefault(iid, set()).add(day)
+            if name == "app.launch":
+                activity["launch"].add(iid)
+            elif name == "word.add":
+                activity["word_add"].add(iid)
+            elif name == "feature.focus_open":
+                activity["focus"].add(iid)
         sid = e.get("sessionId")
         if sid:
-            sessions.add(str(sid))
+            sid = str(sid)
+            sessions.add(sid)
+            activity["sessions"].add(sid)
         if day == today:
             today_count += 1
     top = lambda d, n=12: sorted(d.items(), key=lambda kv: kv[1], reverse=True)[:n]
+    platform_stats = sorted((
+        {
+            "platform": platform,
+            "events": activity["events"],
+            "installs": len(activity["installs"]),
+            "sessions": len(activity["sessions"]),
+            "launchInstalls": len(activity["launch"]),
+            "wordAddInstalls": len(activity["word_add"]),
+            "focusInstalls": len(activity["focus"]),
+            "repeatDayInstalls": sum(len(days) >= 2 for days in activity["days"].values()),
+            "activeDays": len(activity["active_days"]),
+        }
+        for platform, activity in platform_activity.items()
+    ), key=lambda item: (-item["events"], item["platform"]))
     recent = sorted(events, key=lambda e: e.get("ts") or 0, reverse=True)[:60]
     payload = {
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -257,11 +310,13 @@ def build_stats(days=90):
         "today": today_count,
         "uniques": len(installs),
         "sessions": len(sessions),
+        "excludedEvents": len(all_events) - len(events),
         "pageCount": len(by_page),
         "byDay": sorted(by_day.items())[-days:],
         "byEvent": top(by_event),
         "byPlatform": top(by_platform, 6),
         "byVersion": top(by_version, 8),
+        "platformStats": platform_stats,
         "topPages": top(by_page, 12),
         "recent": [
             {
@@ -282,6 +337,7 @@ def build_stats(days=90):
 class Handler(BaseHTTPRequestHandler):
     server_version = "slowrecap-stats"
     sys_version = ""
+    timeout = 15  # 单连接读超时（socketserver 在 setup() 里生效），防慢连接长期占线程
 
     def log_message(self, fmt, *args):
         pass  # 不写访问日志，避免无谓磁盘增长
