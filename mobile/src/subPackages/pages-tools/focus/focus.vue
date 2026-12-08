@@ -26,6 +26,20 @@
         </view>
       </view>
       <view class="setting-row">
+        <text class="setting-label">顺序</text>
+        <view class="setting-chips">
+          <view
+            v-for="o in FOCUS_ORDERS"
+            :key="o.value"
+            class="chip"
+            :class="{ on: settings.order === o.value }"
+            @click="setOrder(o.value)"
+          >
+            <text>{{ o.label }}</text>
+          </view>
+        </view>
+      </view>
+      <view class="setting-row">
         <text class="setting-label">自动翻页</text>
         <view class="setting-chips">
           <view
@@ -44,6 +58,14 @@
         <view class="setting-chips">
           <view class="chip" :class="{ on: settings.autoPlay }" @click="toggleAutoPlay">
             <text>{{ settings.autoPlay ? '开' : '关' }}</text>
+          </view>
+        </view>
+      </view>
+      <view class="setting-row">
+        <text class="setting-label">自动记住</text>
+        <view class="setting-chips">
+          <view class="chip" :class="{ on: settings.autoMark }" @click="toggleAutoMark">
+            <text>{{ settings.autoMark ? '开' : '关' }}</text>
           </view>
         </view>
       </view>
@@ -79,7 +101,7 @@
         <text class="setting-label">盲操作</text>
         <view class="setting-chips">
           <view class="chip" :class="{ on: settings.tapMark }" @click="toggleTapMark">
-            <text>双击记住</text>
+            <text>双击记住 / 长按永久</text>
           </view>
           <view class="chip" :class="{ on: settings.shakeMark }" @click="toggleShakeMark">
             <text>摇一摇记住</text>
@@ -110,6 +132,15 @@
           </view>
         </view>
       </view>
+      <!-- 锁屏显示释义：控制中心/锁屏媒体面板的副标题显示中文（默认副标题为词库名） -->
+      <view v-if="settings.mode === 'listen'" class="setting-row">
+        <text class="setting-label">锁屏显示释义</text>
+        <view class="setting-chips">
+          <view class="chip" :class="{ on: settings.lockScreenMeaning }" @click="toggleLockScreenMeaning">
+            <text>{{ settings.lockScreenMeaning ? '开' : '关' }}</text>
+          </view>
+        </view>
+      </view>
       <text class="settings-hint">当前词库：{{ bankName }} · 待复习 {{ wordList.length }} 词</text>
     </view>
 
@@ -123,7 +154,7 @@
 
     <!-- 标准模式：逐词轮播（释义直接显示，无需点击揭示） -->
     <view v-else-if="settings.mode === 'standard' && currentWord" class="stage">
-      <view class="word-stage" @click="onStageTap">
+      <view class="word-stage" @click="onStageTap" @touchstart="onStageTouchStart" @touchend="onStageTouchEnd" @touchcancel="onStageTouchCancel">
         <text class="focus-word">{{ currentWord.word }}</text>
         <text v-if="currentWord.phonetic" class="focus-phonetic">{{ currentWord.phonetic }}</text>
         <text class="focus-meaning">{{ currentWord.meaning || '暂无释义' }}</text>
@@ -138,7 +169,7 @@
 
     <!-- 连播听词模式：自动连续播放单词发音，屏幕大字显示释义 -->
     <view v-else-if="settings.mode === 'listen' && currentWord" class="stage">
-      <view class="word-stage" @click="onStageTap">
+      <view class="word-stage" @click="onStageTap" @touchstart="onStageTouchStart" @touchend="onStageTouchEnd" @touchcancel="onStageTouchCancel">
         <text class="listen-state">{{ listenPlaying ? '🔊 连播中' : '⏸ 已暂停' }}</text>
         <text class="focus-word">{{ currentWord.word }}</text>
         <text v-if="currentWord.phonetic" class="focus-phonetic">{{ currentWord.phonetic }}</text>
@@ -191,7 +222,7 @@
       </view>
     </view>
 
-    <!-- 盲操作轻反馈：双击/摇一摇/耳机标记记住（不用 toast，避免连点排队） -->
+    <!-- 盲操作轻反馈：双击/摇一摇标记记住（不用 toast，避免连点排队） -->
     <view v-if="markFlash" class="mark-flash">
       <text>✓ 已记住</text>
     </view>
@@ -228,6 +259,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { onHide } from '@dcloudio/uni-app'
 import { useMobileWords, type MobileWord } from '@/stores/useMobileWords'
 import { getTtsAdapter } from '@/adapters/index'
 import { speakWord, stopSpeaking, prefetchWords } from '@/utils/word-audio'
@@ -235,6 +267,9 @@ import { ListenPlayer } from './listen-play'
 import { BackgroundWordPlayer } from './bg-audio-player'
 import { normalizeForCompare } from '@/utils/language'
 import { buildChineseAudioUrls, splitChineseSpeechText } from '@/utils/youdao-tts'
+import { saveSession, loadSession, clearSession } from './focus-session'
+import { applyFocusOrder, isFocusOrder, FOCUS_ORDERS, type FocusOrder } from './focus-order'
+import { isStageDoubleTap, isStageLongPress, STAGE_DOUBLE_TAP_MS, STAGE_LONG_PRESS_MS } from './focus-tap'
 
 const wordsStore = useMobileWords()
 
@@ -248,12 +283,15 @@ type FocusMode = 'standard' | 'spelling' | 'dictation' | 'listen'
 
 interface FocusSettings {
   mode: FocusMode
+  order: FocusOrder       // 取词顺序：默认 / 随机 / 薄弱优先 / 字母序
   intervalSec: number     // 标准模式自动翻页间隔，0 = 手动
   listenPauseSec: number  // 听词模式词间停顿（秒）
   autoPlay: boolean       // 自动发音
+  autoMark: boolean       // 自动切词（自动翻页/自动发音推进/连播）时记为「记住了」
   repeatCount: number     // 每词发音遍数
   speechRate: number      // 发音语速（0.5–2.0）
   readMeaning: boolean    // 听词模式：单词播完后读中文释义
+  lockScreenMeaning: boolean // 听词模式：锁屏/控制中心副标题显示中文释义（默认只显示单词）
   tapMark: boolean        // 双击屏幕 = 记住（盲操作）
   shakeMark: boolean      // 摇一摇 = 记住（盲操作）
 }
@@ -298,21 +336,24 @@ function loadSettings(): FocusSettings {
     if (raw && typeof raw === 'object') {
       return {
         mode: ['standard', 'spelling', 'dictation', 'listen'].includes(raw.mode) ? raw.mode : 'standard',
+        order: isFocusOrder(raw.order) ? raw.order : 'default',
         intervalSec: typeof raw.intervalSec === 'number' ? raw.intervalSec : 0,
         // 旧版本用 intervalSec 兼作听词停顿：无独立设置时沿用原秒数，否则取默认 1.5s
         listenPauseSec: typeof raw.listenPauseSec === 'number'
           ? raw.listenPauseSec
           : (typeof raw.intervalSec === 'number' && raw.intervalSec > 0 ? raw.intervalSec : 1.5),
         autoPlay: !!raw.autoPlay,
+        autoMark: typeof raw.autoMark === 'boolean' ? raw.autoMark : true,
         repeatCount: typeof raw.repeatCount === 'number' && raw.repeatCount >= 1 ? Math.floor(raw.repeatCount) : 1,
         speechRate: typeof raw.speechRate === 'number' && raw.speechRate >= 0.5 && raw.speechRate <= 2 ? raw.speechRate : 1,
         readMeaning: typeof raw.readMeaning === 'boolean' ? raw.readMeaning : true,
+        lockScreenMeaning: typeof raw.lockScreenMeaning === 'boolean' ? raw.lockScreenMeaning : false,
         tapMark: typeof raw.tapMark === 'boolean' ? raw.tapMark : true,
         shakeMark: typeof raw.shakeMark === 'boolean' ? raw.shakeMark : true
       }
     }
   } catch {}
-  return { mode: 'standard', intervalSec: 0, listenPauseSec: 1.5, autoPlay: true, repeatCount: 1, speechRate: 1, readMeaning: true, tapMark: true, shakeMark: true }
+  return { mode: 'standard', order: 'default', intervalSec: 0, listenPauseSec: 1.5, autoPlay: true, autoMark: true, repeatCount: 1, speechRate: 1, readMeaning: true, lockScreenMeaning: false, tapMark: true, shakeMark: true }
 }
 
 const settings = ref<FocusSettings>(loadSettings())
@@ -350,6 +391,35 @@ function setMode(mode: FocusMode) {
   resetWordState()
 }
 
+/** 按当前顺序设置重建词单并从头开始（首次进入/切换顺序/再来一轮共用）；无待复习词返回 false */
+function startFreshRound(): boolean {
+  const list = applyFocusOrder([...wordsStore.reviewWords], settings.value.order)
+  if (list.length === 0) return false
+  clearSession()
+  wordList.value = list
+  currentIndex.value = 0
+  rememberCount.value = 0
+  forgetCount.value = 0
+  skipCount.value = 0
+  showComplete.value = false
+  resetWordState()
+  return true
+}
+
+/** 切换取词顺序：旧队列顺序作废，按新顺序从头开始；随机档每点一次重洗一次 */
+function setOrder(order: FocusOrder) {
+  if (settings.value.order === order && order !== 'random') return
+  settings.value.order = order
+  persistSettings()
+  if (startFreshRound()) {
+    uni.showToast({ title: '已按新顺序开始', icon: 'none' })
+  } else {
+    // 没有待复习词：只落设置，空状态照常显示
+    wordList.value = []
+    clearSession()
+  }
+}
+
 /** 防熄屏只保到非听词模式：听词走后台音频，锁屏/息屏应可继续连播（常亮反而费电且挡住息屏听） */
 function applyKeepScreenOn() {
   try {
@@ -385,6 +455,11 @@ function toggleAutoPlay() {
   if (settings.value.autoPlay) playCurrent()
 }
 
+function toggleAutoMark() {
+  settings.value.autoMark = !settings.value.autoMark
+  persistSettings()
+}
+
 function toggleTapMark() {
   settings.value.tapMark = !settings.value.tapMark
   persistSettings()
@@ -393,6 +468,12 @@ function toggleTapMark() {
 function toggleReadMeaning() {
   settings.value.readMeaning = !settings.value.readMeaning
   persistSettings()
+}
+
+function toggleLockScreenMeaning() {
+  settings.value.lockScreenMeaning = !settings.value.lockScreenMeaning
+  persistSettings()
+  syncNowPlaying()
 }
 
 function toggleShakeMark() {
@@ -431,14 +512,23 @@ function clearAutoTimer() {
   }
 }
 
-/** 标准模式自动翻页：释义恒显示，到点直接切下一词 */
+/** 标准模式自动翻页：释义恒显示，到点直接切下一词；开启「自动记住」时按记住了记录 */
 function scheduleAutoTimer() {
   clearAutoTimer()
   if (settings.value.mode !== 'standard' || settings.value.intervalSec <= 0) return
   if (!currentWord.value || showComplete.value) return
   autoTimer = setTimeout(() => {
-    advance(false)
+    markAutoRemember()
+    advance(settings.value.autoMark)
   }, settings.value.intervalSec * 1000)
+}
+
+/** 自动切词时按「记住了」记录：与手动按钮同一 SRS 口径 */
+function markAutoRemember() {
+  const word = currentWord.value
+  if (!word || !settings.value.autoMark) return
+  wordsStore.markAsRemembered(word.id)
+  rememberCount.value++
 }
 
 // ========== 发音（全局统一入口：播前停旧音、代际防抢跑、预取下一词） ==========
@@ -473,6 +563,8 @@ function playCurrent(userInitiated = false, repeatLeft = settings.value.repeatCo
 function advanceByAudio() {
   if (!settings.value.autoPlay || showComplete.value) return
   if (settings.value.mode !== 'standard' && settings.value.mode !== 'dictation') return
+  // 拼写/听写模式发音只是题面，用户还没作答，不能替用户记「记住了」
+  if (settings.value.mode === 'standard') markAutoRemember()
   clearAutoTimer()
   if (currentIndex.value < wordList.value.length - 1) {
     currentIndex.value++
@@ -482,7 +574,7 @@ function advanceByAudio() {
   }
 }
 
-// ========== 连播听词（微信端走 BackgroundAudioManager：锁屏/退后台仍可连播，锁屏与耳机按键映射为复习操作；其他平台回退亮屏连播） ==========
+// ========== 连播听词（微信端走 BackgroundAudioManager：锁屏/退后台仍可连播，锁屏与耳机按键控制上一/下一词；其他平台回退亮屏连播） ==========
 let listenPlayer: ListenPlayer | null = null
 const listenPlaying = ref(false)
 /** 后台音频是否生效（决定听词页提示语与锁屏连播能力） */
@@ -494,7 +586,7 @@ let lastProgrammaticStopAt = 0
 
 const listenHint = computed(() =>
   bgAudioActive.value
-    ? '锁屏/耳机可控：⏭=记住，⏮=重听，双击/摇一摇=记住'
+    ? '双击/摇一摇 = 记住'
     : '亮屏连播，锁屏/退后台会中断'
 )
 
@@ -503,14 +595,9 @@ function getOrCreateBgPlayer(): BackgroundWordPlayer | null {
   if (!BackgroundWordPlayer.isSupported()) return null
   const player = new BackgroundWordPlayer(
     {
-      // 锁屏/耳机「下一首」= 记住了并切下一词；「上一首」= 重听当前词
-      onNext: () => markListenRemember(),
-      onPrev: () => {
-        if (listenPlayer) {
-          listenPlayer.prev()
-          listenPlaying.value = listenPlayer.isPlaying
-        }
-      },
+      // 锁屏/耳机「下一首」= 切到下一词，「上一首」= 回到上一词：纯导航，不做 SRS 判定
+      onNext: () => listenNext(),
+      onPrev: () => listenPrev(),
       onPlay: () => {
         // 锁屏/耳机按播放：连播链处于暂停时续播当前词（正常起播也会触发，此时 isPlaying 已为 true 不重复调度）
         if (listenPlayer && !listenPlayer.isPlaying) listenPlayer.resume()
@@ -536,7 +623,25 @@ function getOrCreateBgPlayer(): BackgroundWordPlayer | null {
   return player
 }
 
-/** 听词模式「记住」标记：双击/摇一摇/耳机下一首共用；标记 SRS 后切到下一词 */
+/** 锁屏副标题最多展示的释义字数（超出截断，避免把长释义挤进控制中心） */
+const NOW_PLAYING_MEANING_MAX = 24
+
+/** 同步锁屏/控制中心元数据：只在切词时调用，元数据不随每条音频改写（否则锁屏标题会闪） */
+function syncNowPlaying() {
+  const word = currentWord.value
+  if (!bgAudioActive.value || !word) return
+  const meaning = (word.meaning || '').replace(/\s+/g, ' ').trim()
+  bgPlayer?.setNowPlaying({
+    title: word.word,
+    // 开关关闭时副标题显示词库名（锁屏必须有内容，不用空串）
+    singer: settings.value.lockScreenMeaning && meaning
+      ? (meaning.length > NOW_PLAYING_MEANING_MAX ? `${meaning.slice(0, NOW_PLAYING_MEANING_MAX)}…` : meaning)
+      : bankName.value,
+    epname: `${bankName.value} · ${currentIndex.value + 1}/${wordList.value.length}`
+  })
+}
+
+/** 听词模式「记住」标记：双击/摇一摇共用；标记 SRS 后切到下一词 */
 function markListenRemember() {
   if (settings.value.mode !== 'listen' || showComplete.value) return
   const word = wordList.value[currentIndex.value]
@@ -572,18 +677,89 @@ function quickMarkRemember() {
   }
 }
 
-// 双击检测：小程序无双击事件，按时间窗口手动判定；单击不做任何事，避免误触
+// 点击判定：单击 = 发音（听词模式为暂停/继续），双击 = 记住。
+// 小程序无双击事件，单击动作延迟到双击窗口结束后再执行，避免双击的第一下先响一声
 let lastStageTapAt = 0
-function onStageTap() {
-  if (!settings.value.tapMark) return
-  if (settings.value.mode !== 'standard' && settings.value.mode !== 'listen') return
-  const now = Date.now()
-  if (now - lastStageTapAt < 350) {
-    lastStageTapAt = 0
-    quickMarkRemember()
-  } else {
-    lastStageTapAt = now
+let singleTapTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearSingleTap() {
+  if (singleTapTimer) {
+    clearTimeout(singleTapTimer)
+    singleTapTimer = null
   }
+}
+
+function onStageTap() {
+  if (settings.value.mode !== 'standard' && settings.value.mode !== 'listen') return
+  if (showComplete.value) return
+  // 长按已触发（部分平台长按后仍会补发一次 tap）：吞掉这次点击
+  if (stageLongPressFired) {
+    stageLongPressFired = false
+    return
+  }
+  const now = Date.now()
+  if (settings.value.tapMark && isStageDoubleTap(now, lastStageTapAt)) {
+    lastStageTapAt = 0
+    clearSingleTap()
+    quickMarkRemember()
+    return
+  }
+  lastStageTapAt = now
+  clearSingleTap()
+  singleTapTimer = setTimeout(() => {
+    singleTapTimer = null
+    if (showComplete.value) return
+    if (settings.value.mode === 'standard') {
+      playCurrent(true)
+    } else {
+      toggleListenPlay()
+    }
+  }, STAGE_DOUBLE_TAP_MS)
+}
+
+// 长按 600ms = 永久记住（与双击 350ms 窗口拉开，避免手势互相误判）
+let stageTouchStartAt = 0
+let stageLongPressTimer: ReturnType<typeof setTimeout> | null = null
+let stageLongPressFired = false
+
+function clearLongPress() {
+  if (stageLongPressTimer) {
+    clearTimeout(stageLongPressTimer)
+    stageLongPressTimer = null
+  }
+}
+
+function onStageTouchStart() {
+  if (settings.value.mode !== 'standard' && settings.value.mode !== 'listen') return
+  if (showComplete.value || !settings.value.tapMark) return
+  stageLongPressFired = false
+  stageTouchStartAt = Date.now()
+  clearLongPress()
+  stageLongPressTimer = setTimeout(() => {
+    stageLongPressTimer = null
+    stageLongPressFired = true
+    clearSingleTap()
+    markPermanent()
+  }, STAGE_LONG_PRESS_MS)
+}
+
+function onStageTouchEnd() {
+  const held = stageTouchStartAt ? Date.now() - stageTouchStartAt : 0
+  clearLongPress()
+  stageTouchStartAt = 0
+  // 兜底：计时器被系统节流时，松手按实际按住时长补判
+  if (!stageLongPressFired && settings.value.tapMark && isStageLongPress(held)) {
+    stageLongPressFired = true
+    clearSingleTap()
+    markPermanent()
+  }
+}
+
+/** 触摸被打断（来电/滚动接管）：只清理状态，不判定长按 */
+function onStageTouchCancel() {
+  clearLongPress()
+  stageTouchStartAt = 0
+  stageLongPressFired = false
 }
 
 // 摇一摇检测（仅前台亮屏可用；锁屏请用锁屏/耳机按键）
@@ -627,7 +803,10 @@ function startListen() {
     bg || getTtsAdapter(),
     listenPauseMs,
     {
-      onIndexChange: (i) => { currentIndex.value = i },
+      onIndexChange: (i) => {
+        currentIndex.value = i
+        syncNowPlaying()
+      },
       onFinished: () => {
         listenPlaying.value = false
         showComplete.value = true
@@ -635,15 +814,26 @@ function startListen() {
       onError: () => {
         // 连播失败静默跳过该词（降噪：不弹 toast），只留控制台告警便于排查
         console.warn('ListenPlayer: 单词发音全部音源失败，已跳过')
+      },
+      onAutoAdvance: (i) => {
+        if (!settings.value.autoMark) return
+        const word = wordList.value[i]
+        if (!word) return
+        wordsStore.markAsRemembered(word.id)
+        rememberCount.value++
       }
     },
     wordsStore.currentLanguage,
     () => settings.value.speechRate,
     () => settings.value.repeatCount,
     wordList.value.map(w => w.speechBankId),
-    buildMeaningUnits
+    buildMeaningUnits,
+    // 从当前下标起播：恢复上次进度（或切出重进听词模式）时从断点继续连播
+    currentIndex.value
   )
   listenPlaying.value = true
+  // 起播前先写好锁屏元数据（title 为必填，且首条音频起播后再改会闪）
+  syncNowPlaying()
   listenPlayer.start()
 }
 
@@ -700,6 +890,7 @@ function resetWordState() {
   isCorrect.value = false
   played.value = false
   clearAutoTimer()
+  clearSingleTap()
   stopListenPlayer()
   if (settings.value.mode === 'listen') {
     // 进入/重开听词：从当前下标自动连播
@@ -731,6 +922,36 @@ function markCurrent(remembered: boolean) {
     forgetCount.value++
   }
   advance(true)
+}
+
+/** 长按舞台：跳过剩余等级，直接标记为永久记住（12 级，之后不再复习） */
+function markPermanent() {
+  const word = currentWord.value
+  if (!word || showComplete.value) return
+  uni.showModal({
+    title: '永久记住',
+    content: `「${word.word}」之后不再进入复习，确定吗？`,
+    confirmText: '永久记住',
+    success: (res) => {
+      if (!res.confirm) {
+        // 取消后释放手势标记，避免下一次点击被吞
+        stageLongPressFired = false
+        return
+      }
+      wordsStore.updateWordLevel(word.id, 12)
+      rememberCount.value++
+      flashMark()
+      uni.showToast({ title: '已永久记住', icon: 'none' })
+      if (settings.value.mode === 'listen') {
+        if (listenPlayer) {
+          listenPlayer.next()
+          listenPlaying.value = listenPlayer.isPlaying
+        }
+      } else {
+        advance(true)
+      }
+    },
+  })
 }
 
 /** 拼写/听写判定 */
@@ -785,22 +1006,54 @@ function nextWord() {
 }
 
 function restart() {
-  showComplete.value = false
-  currentIndex.value = 0
-  rememberCount.value = 0
-  forgetCount.value = 0
-  skipCount.value = 0
-  // 重新拉取最新的待复习列表（本轮标记会改变队列）
-  wordList.value = [...wordsStore.reviewWords]
-  if (wordList.value.length === 0) {
+  // 重新拉取最新的待复习列表（本轮标记会改变队列），并按顺序设置重排
+  if (!startFreshRound()) {
     uni.showToast({ title: '没有待复习单词了', icon: 'none' })
     exitFocus()
+  }
+}
+
+// ========== 会话进度快照（退出/切后台后再次进入可续学） ==========
+/** 保存进度快照；本轮已完成时改为清除快照（下次进入是全新队列） */
+function persistSession() {
+  if (showComplete.value || wordList.value.length === 0) {
+    clearSession()
     return
   }
-  resetWordState()
+  saveSession({
+    bankId: wordsStore.currentBankId,
+    wordIds: wordList.value.map(w => w.id),
+    currentIndex: currentIndex.value,
+    rememberCount: rememberCount.value,
+    forgetCount: forgetCount.value,
+    skipCount: skipCount.value
+  })
+}
+
+/** 尝试恢复上次退出的会话进度：词库一致且快照词条仍可解析才恢复，成功返回 true */
+function restoreSession(): boolean {
+  const snap = loadSession()
+  if (!snap || snap.bankId !== wordsStore.currentBankId) {
+    if (snap) clearSession()
+    return false
+  }
+  const byId = new Map(wordsStore.words.map(w => [w.id, w]))
+  const resolved = snap.wordIds.map(id => byId.get(id)).filter((w): w is MobileWord => !!w)
+  if (resolved.length === 0) {
+    clearSession()
+    return false
+  }
+  wordList.value = resolved
+  currentIndex.value = Math.max(0, Math.min(snap.currentIndex, resolved.length - 1))
+  rememberCount.value = snap.rememberCount
+  forgetCount.value = snap.forgetCount
+  skipCount.value = snap.skipCount
+  uni.showToast({ title: '已恢复上次进度', icon: 'none' })
+  return true
 }
 
 function exitFocus() {
+  persistSession()
   clearAutoTimer()
   stopListenPlayer()
   try { getTtsAdapter().stop() } catch { /* 静默 */ }
@@ -816,12 +1069,22 @@ onMounted(async () => {
   measureCapsule()
   // 数据由首页加载，这里兜底调用（幂等）
   await wordsStore.loadWords()
-  wordList.value = [...wordsStore.reviewWords]
+  // 优先恢复上次退出的会话进度；无有效快照则按顺序设置从全新待复习队列开始
+  if (!restoreSession()) {
+    wordList.value = applyFocusOrder([...wordsStore.reviewWords], settings.value.order)
+  }
   resetWordState()
 })
 
+// 页面切后台（用户直接退回桌面/切换小程序）时落盘进度，微信强杀也能续学
+onHide(() => {
+  persistSession()
+})
+
 onUnmounted(() => {
+  persistSession()
   clearAutoTimer()
+  clearSingleTap()
   stopListenPlayer()
   try { getTtsAdapter().stop() } catch { /* 静默 */ }
   try { uni.offAccelerometerChange?.(onAccelerometer) } catch {}

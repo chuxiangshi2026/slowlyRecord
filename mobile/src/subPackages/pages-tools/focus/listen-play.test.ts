@@ -62,6 +62,38 @@ describe('ListenPlayer', () => {
     expect(p.isPlaying).toBe(false)
   })
 
+  it('播放完成后自动推进时回调 onAutoAdvance，手动上/下一个不触发', async () => {
+    const player: WordAudioPlayer = {
+      playAudio: () => Promise.resolve()
+    }
+    const onAutoAdvance = vi.fn()
+    const p = new ListenPlayer(['apple', 'banana', 'cherry'], player, () => 1000, { onAutoAdvance })
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(onAutoAdvance).not.toHaveBeenCalled()
+
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(onAutoAdvance).toHaveBeenCalledTimes(1)
+    expect(onAutoAdvance).toHaveBeenLastCalledWith(0)
+
+    p.next()
+    p.prev()
+    expect(onAutoAdvance).toHaveBeenCalledTimes(1)
+  })
+
+  it('音源全部失败跳过该词时不触发 onAutoAdvance', async () => {
+    const player: WordAudioPlayer = {
+      playAudio: () => Promise.reject(new Error('network'))
+    }
+    const onAutoAdvance = vi.fn()
+    const p = new ListenPlayer(['apple'], player, () => 1000, { onAutoAdvance })
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(onAutoAdvance).not.toHaveBeenCalled()
+  })
+
   it('首选音源失败时应回退到兜底音源', async () => {
     const played: string[] = []
     const player: WordAudioPlayer = {
@@ -248,6 +280,34 @@ describe('ListenPlayer', () => {
     await vi.advanceTimersByTimeAsync(5000)
     expect(onFinished).not.toHaveBeenCalled()
     expect(onIndexChange).not.toHaveBeenCalled()
+  })
+
+  it('startIndex 从断点起播，越界自动钳制', async () => {
+    const played: string[] = []
+    const player: WordAudioPlayer = {
+      playAudio: (url) => { played.push(url); return Promise.resolve() }
+    }
+    const onIndexChange = vi.fn()
+    const p = new ListenPlayer(['apple', 'banana', 'cherry'], player, () => 1000, { onIndexChange }, 'en', () => 1, () => 1, [], undefined, 1)
+
+    expect(p.currentIndex).toBe(1)
+    p.start()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(played[0]).toContain('banana')
+    // prev 仍可回退到断点之前的词
+    p.prev()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(p.currentIndex).toBe(0)
+    expect(played[played.length - 1]).toContain('apple')
+    p.destroy()
+
+    // 越界钳制：超过末位取末位，负数取 0
+    const clamped = new ListenPlayer(['apple', 'banana'], player, () => 1000, {}, 'en', () => 1, () => 1, [], undefined, 99)
+    expect(clamped.currentIndex).toBe(1)
+    clamped.destroy()
+    const negative = new ListenPlayer(['apple', 'banana'], player, () => 1000, {}, 'en', () => 1, () => 1, [], undefined, -5)
+    expect(negative.currentIndex).toBe(0)
+    negative.destroy()
   })
 
   it('播放和预取都使用会话语言', () => {

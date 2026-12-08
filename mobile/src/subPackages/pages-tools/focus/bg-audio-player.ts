@@ -4,19 +4,25 @@
  * 1. 锁屏/退后台仍可播放（需在 app.json 声明 requiredBackgroundModes: ["audio"]）；
  * 2. 锁屏界面与耳机媒体按键（播放/暂停/上一首/下一首）会派发事件，由页面映射为复习操作；
  * 3. 事件监听全局只能注册（无 off 方法），全部事件在构造时注册一次，经 pending 派发给当前播放。
+ * 4. 锁屏封面为静态图手机内资源 /static/focus-cover.jpg（scripts/render-focus-cover.cjs 生成），元数据由 setNowPlaying 按词更新。
  * 实现 ListenPlayer 的 WordAudioPlayer 接口，可与 TtsAdapter 互换。
  */
 
-import { parseAudioCacheWord } from '@/adapters/index'
-
 export interface BgRemoteCallbacks {
-  /** 锁屏/耳机「下一首」：页面映射为「记住了并切下一词」 */
+  /** 锁屏/耳机「下一首」：页面映射为「切到下一词」 */
   onNext?: () => void
-  /** 「上一首」：页面映射为「重听当前词」 */
+  /** 「上一首」：页面映射为「回到上一词」 */
   onPrev?: () => void
   onPlay?: () => void
   onPause?: () => void
   onStop?: () => void
+}
+
+/** 锁屏/控制中心展示的元数据 */
+export interface BgNowPlaying {
+  title: string
+  singer?: string
+  epname?: string
 }
 
 /** 无进展看门狗：加载/卡顿时长上限（与 InnerAudioContext 播放器同策略） */
@@ -49,6 +55,8 @@ export class BackgroundWordPlayer {
       return
     }
     const bg = this.bg
+    // 固定封面（iOS 会缓存封面图，整个会话不变；换图需改文件名）
+    try { bg.coverImgUrl = '/static/focus-cover.jpg' } catch { /* 低版本基础库不支持本地封面，静默 */ }
     bg.onEnded(() => this.settleOk())
     bg.onError((err: any) => this.settleErr(err instanceof Error ? err : new Error(err?.errMsg || 'bg audio error')))
     bg.onCanplay(() => {
@@ -117,6 +125,17 @@ export class BackgroundWordPlayer {
     } catch { /* 预取失败静默 */ }
   }
 
+  /** 更新锁屏/控制中心元数据：只在切词时调用（每条音频都改写 title 会让锁屏标题闪烁） */
+  setNowPlaying(meta: BgNowPlaying): void {
+    const bg = this.bg
+    if (!bg) return
+    try {
+      if (meta.title) bg.title = meta.title
+      if (meta.singer) bg.singer = meta.singer
+      if (meta.epname) bg.epname = meta.epname
+    } catch { /* 低版本基础库字段只读时静默 */ }
+  }
+
   playAudio(url: string, options?: { rate?: number }): Promise<void> {
     const bg = this.bg
     if (!bg) return Promise.reject(new Error('background audio unavailable'))
@@ -130,12 +149,8 @@ export class BackgroundWordPlayer {
       }, BG_PLAY_TIMEOUT)
       this.pending = { gen, resolve, reject, timer }
       try {
-        // title 为必填，缺失会直接报错不发声；用单词文本，锁屏界面同时展示
-        // （直链 URL 派生的 url: 前缀 key 不当标题展示）
-        const cacheWord = parseAudioCacheWord(url)
-        bg.title = cacheWord && !cacheWord.startsWith('url:') ? cacheWord : '慢记专注'
-        bg.epname = '慢记'
-        bg.singer = '专注连播'
+        // title 为必填，缺失会直接报错不发声；正常由 setNowPlaying 在切词时写入，这里兜底首次起播
+        if (!bg.title) bg.title = '慢记专注'
         bg.src = url
         // 设置 src 后自动加载播放（无需显式 play）
       } catch (e) {

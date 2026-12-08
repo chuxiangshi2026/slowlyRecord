@@ -20,6 +20,8 @@ export interface ListenPlayCallbacks {
   onFinished?: () => void
   /** 某词所有音源均播放失败（已自动跳过） */
   onError?: (index: number) => void
+  /** 单词播放完成后自动推进（不含手动上/下一个；音源失败跳过不触发），参数为刚播完的词下标 */
+  onAutoAdvance?: (prevIndex: number) => void
 }
 
 export class ListenPlayer {
@@ -49,8 +51,13 @@ export class ListenPlayer {
     /** 与 words 对齐的预合成音频词库 id（口语句库词条优先播录音，缺失位置传 undefined） */
     private readonly speechBankIds: (string | undefined)[] = [],
     /** 释义（中文翻译）发音：返回按顺序播放的多个「音源回退链」单元，空数组表示该词不读释义 */
-    private readonly getMeaningUnits?: (index: number) => string[][]
-  ) {}
+    private readonly getMeaningUnits?: (index: number) => string[][],
+    /** 起始下标：恢复上次进度时从断点起播（越界自动钳制到有效范围），默认 0 */
+    startIndex: number = 0
+  ) {
+    const maxIndex = Math.max(0, words.length - 1)
+    this.index = Math.max(0, Math.min(Math.trunc(startIndex) || 0, maxIndex))
+  }
 
   get currentIndex(): number {
     return this.index
@@ -185,6 +192,7 @@ export class ListenPlayer {
     this.pauseTimer = setTimeout(() => {
       this.pauseTimer = null
       if (session !== this.session || !this.playing) return
+      this.callbacks.onAutoAdvance?.(this.index)
       this.advance()
     }, Math.max(0, this.getPauseMs()))
   }
