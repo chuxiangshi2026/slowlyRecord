@@ -90,7 +90,7 @@ export const useTheme = defineStore('theme', () => {
       Promise.resolve(uni.setTabBarStyle({
         color: dark ? '#77847e' : '#999999',
         selectedColor: dark ? '#83c5a8' : '#52796f',
-        backgroundColor: dark ? '#151a18' : '#FFFFFF',
+        backgroundColor: dark ? '#151a18' : '#eaf1ea',
         borderStyle: dark ? 'white' : 'black',
       })).catch(() => { /* 非 tabBar 环境时忽略 */ })
     } catch { /* 非 tabBar 环境时忽略 */ }

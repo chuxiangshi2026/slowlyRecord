@@ -78,7 +78,7 @@
                 <text class="start-emoji">📐</text>
                 <view class="start-info">
                   <text class="start-name">知识库</text>
-                  <text class="start-desc">数学公式、元素周期表等 35 个知识包</text>
+                  <text class="start-desc">数学公式、元素周期表等 93 个知识包</text>
                 </view>
                 <text class="start-action plain">去看看</text>
               </view>
