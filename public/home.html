@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#52796f">
+<title>慢记 SlowRecap · 按遗忘曲线复习的记忆训练工具</title>
+<meta name="description" content="慢记是一款本地优先的记忆训练工具：按艾宾浩斯遗忘曲线安排到点复习，支持单词、诗词古文、长数字、公式与卡片记忆，电脑手机进度同步。可在线体验，也可安装 uTools 插件、桌面版或微信小程序。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://slowrecap.cn/home.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="慢记 SlowRecap · 按遗忘曲线复习的记忆训练工具">
+<meta property="og:description" content="把要学的东西按遗忘曲线安排到最该复习的时刻出现，每天几分钟把到期的内容过掉。">
+<meta property="og:url" content="https://slowrecap.cn/home.html">
+<!--
+  Web 官方首页（静态页，不经 SPA 路由）：
+  - 本页由 Vite 从 public/ 原样拷贝到 dist-web/，经 /home.html 访问；
+  - 备案页脚与 index.html 的 #site-beian 保持一致（ICP / 公安备案 / 联系邮箱）；
+  - 配色变量沿用 src/assets/styles/theme.scss 的 --utools-* 值（亮/暗两套），不写死业务色。
+-->
+<style>
+  /* 与 theme.scss 亮/暗两套取值保持一致，静态页内自建变量 */
+  :root {
+    --utools-bg-primary: #eaf1ea;
+    --utools-bg-card: #f6faf6;
+    --utools-bg-input: #ffffff;
+    --utools-text-primary: #262626;
+    --utools-text-secondary: #595959;
+    --utools-text-tertiary: #8c8c8c;
+    --utools-text-inverse: #ffffff;
+    --utools-border-divider: #e8e8e8;
+    --utools-bg-overlay: rgba(0, 0, 0, 0.45);
+    --utools-primary: #52796f;
+    --utools-primary-hover: #688e83;
+    --utools-primary-light: #edf3f1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --utools-bg-primary: #1e1e1e;
+      --utools-bg-card: #2d2d30;
+      --utools-bg-input: #3c3c3c;
+      --utools-text-primary: #e0e0e0;
+      --utools-text-secondary: #b0b0b0;
+      --utools-text-tertiary: #808080;
+      --utools-text-inverse: #1e1e1e;
+      --utools-border-divider: #3e3e42;
+      --utools-bg-overlay: rgba(0, 0, 0, 0.65);
+      --utools-primary: #83c5a8;
+      --utools-primary-hover: #9bd4bd;
+      --utools-primary-light: #2e4038;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--utools-bg-primary);
+    color: var(--utools-text-primary);
+    font: 15px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  a { color: var(--utools-primary); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+
+  /* 顶部导航 */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--utools-bg-primary);
+    border-bottom: 1px solid var(--utools-border-divider);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+  .nav-brand { font-size: 17px; font-weight: 700; color: var(--utools-text-primary); text-decoration: none; }
+  .nav-brand em { font-style: normal; color: var(--utools-primary); }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; }
+  .nav-links a { color: var(--utools-text-secondary); text-decoration: none; }
+  .nav-links a:hover { color: var(--utools-primary); }
+
+  /* 首屏 */
+  .hero { text-align: center; padding: 64px 0 40px; }
+  .hero h1 { font-size: 30px; line-height: 1.35; margin: 0 0 14px; }
+  .hero .tagline { font-size: 16px; color: var(--utools-text-secondary); max-width: 640px; margin: 0 auto 10px; }
+  .hero .points { font-size: 13px; color: var(--utools-text-tertiary); margin: 0 0 26px; }
+  .btn {
+    display: inline-block; margin: 0 6px 10px; padding: 10px 22px;
+    border-radius: 8px; font-size: 15px; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--utools-primary); color: var(--utools-text-inverse); }
+  .btn-primary:hover { background: var(--utools-primary-hover); }
+  .btn-plain { border-color: var(--utools-primary); color: var(--utools-primary); background: transparent; }
+  .btn-plain:hover { background: var(--utools-primary-light); }
+
+  /* 截图展示 */
+  .shots { padding: 18px 0 8px; }
+  .shot {
+    margin: 0 0 34px; padding: 14px; border-radius: 14px;
+    background: var(--utools-bg-card); border: 1px solid var(--utools-border-divider);
+  }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--utools-border-divider); }
+  .shot figcaption { margin-top: 10px; font-size: 13px; color: var(--utools-text-secondary); text-align: center; }
+
+  section { padding: 26px 0 6px; }
+  section h2 { font-size: 21px; margin: 0 0 6px; color: var(--utools-primary); }
+  section .lead { font-size: 14px; color: var(--utools-text-secondary); margin: 0 0 18px; }
+
+  /* 下载渠道卡片 */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 16px; border-radius: 12px;
+    background: var(--utools-bg-card); border: 1px solid var(--utools-border-divider);
+  }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card .desc { margin: 0; font-size: 13px; color: var(--utools-text-secondary); flex: 1; }
+  .card .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .card .actions .btn { margin: 0; padding: 7px 14px; font-size: 13px; }
+  .minicode { align-self: center; width: 128px; height: 128px; border-radius: 8px; background: var(--utools-bg-input); border: 1px solid var(--utools-border-divider); }
+
+  /* 小程序码点击放大：原生 dialog 弹层（showModal 自带 Esc/返回手势关闭与焦点归还，不写自定义遮罩） */
+  .minicode-btn {
+    align-self: center; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 8px;
+  }
+  .minicode-btn:focus-visible { outline: 2px solid var(--utools-primary); outline-offset: 2px; }
+  /* 宽度随视口收缩，窄屏不横向溢出 */
+  .minicode-dialog {
+    margin: auto; padding: 0; width: min(92vw, 340px); max-width: 92vw;
+    border: 1px solid var(--utools-border-divider); border-radius: 12px;
+    background: var(--utools-bg-card); color: var(--utools-text-primary);
+  }
+  /* 不认识 <dialog> 的老 WebView 不会按 [open] 隐藏，显式补一条关闭态守卫 */
+  .minicode-dialog:not([open]) { display: none; }
+  .minicode-dialog::backdrop { background: var(--utools-bg-overlay); }
+  .minicode-dialog-body {
+    display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px;
+    box-sizing: border-box;
+  }
+  .minicode-dialog-title { margin: 0; font-size: 15px; line-height: 1.4; text-align: center; }
+  .minicode-large {
+    display: block; width: 100%; max-width: 280px; height: auto;
+    border-radius: 8px; border: 1px solid var(--utools-border-divider); background: var(--utools-bg-input);
+  }
+  /* 触控友好：关闭按钮保持足够点按面积 */
+  .minicode-close { min-width: 96px; min-height: 38px; }
+
+  /* 使用说明与 GitHub */
+  .link-list { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .link-list a { text-decoration: none; }
+  .link-list a:hover { text-decoration: underline; }
+  .link-list span { color: var(--utools-text-tertiary); font-size: 13px; }
+
+  /* 页脚：备案口径与 index.html #site-beian 一致 */
+  footer {
+    margin-top: 40px; padding: 18px 0 30px;
+    border-top: 1px solid var(--utools-border-divider);
+    color: var(--utools-text-tertiary); font-size: 12px; text-align: center; line-height: 1.9;
+  }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .beian { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 6px; }
+  .beian a { display: inline-flex; align-items: center; gap: 3px; }
+  .beian img { width: auto; height: 14px; display: block; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 40px 0 28px; }
+    .hero h1 { font-size: 24px; }
+    .nav-links { gap: 12px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="/home.html">慢记 <em>SlowRecap</em></a>
+    <div class="nav-links">
+      <a href="#shots">功能截图</a>
+      <a href="#download">下载</a>
+      <a href="#manual">使用说明</a>
+      <a href="https://github.com/chuxiangshi2026/slowlyRecord" target="_blank" rel="noopener" data-track="github" data-label="repo_nav">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <h1>把「要学的东西」按遗忘曲线<br>安排到最该复习的时刻出现</h1>
+  <p class="tagline">慢记（SlowRecap）是本地优先的记忆训练工具：你只需要每天花几分钟，把到期的内容过掉——单词、诗词古文、长数字、公式与卡片，电脑手机进度同步。</p>
+  <p class="points">13 级间隔重复 · 听写与专注模式 · OCR 截图取词 · 多引擎翻译 · 本地数据不出设备</p>
+  <div>
+    <a class="btn btn-primary" href="/?from=home#/word" data-track="web_open" data-label="hero">在线体验 Web 版</a>
+    <a class="btn btn-plain" href="#download">下载安装</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 功能截图：选自 docs/screenshots/web，压缩后存 public/static/ -->
+  <section class="shots" id="shots">
+    <figure class="shot">
+      <img src="/static/home-word-review.webp" alt="慢记单词复习：按记忆等级排期的单词卡片列表" loading="eager">
+      <figcaption>单词复习：按 13 级记忆等级排期，到点出现，认识 / 忘记一键标记</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/static/home-dictation.webp" alt="慢记拼写练习：按音标与释义默写单词" loading="lazy">
+      <figcaption>拼写练习：按音标与释义默写，检验是否真正记住</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/static/home-memory-palace.webp" alt="慢记记忆宫殿：用位置桩记忆知识条目" loading="lazy">
+      <figcaption>记忆宫殿：把知识条目挂到熟悉的位置桩上，按路线回忆</figcaption>
+    </figure>
+  </section>
+
+  <!-- 下载渠道 -->
+  <section id="download">
+    <h2>下载与安装</h2>
+    <p class="lead">任选一端开始，数据可经同步功能在多端间迁移。</p>
+    <div class="cards">
+      <div class="card">
+        <h3>uTools 插件</h3>
+        <p class="desc">Windows / macOS / Linux。安装 uTools 后，在插件市场搜索「慢记」即可安装；支持全局呼出与划词加入复习。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://u.tools/" target="_blank" rel="noopener" data-track="utools" data-label="home">uTools 官网</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>桌面版（Electron）</h3>
+        <p class="desc">独立运行的桌面客户端，Windows 安装包与便携版，在 GitHub Releases 下载。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/chuxiangshi2026/slowlyRecord/releases" target="_blank" rel="noopener" data-track="electron" data-label="home">GitHub Releases</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>微信小程序</h3>
+        <p class="desc">微信扫码，在手机上继续学习；与电脑端互传数据用应用内「同步」功能。</p>
+        <button type="button" class="minicode-btn" id="minicode-trigger" data-track="miniprogram" data-label="home" aria-label="放大查看微信小程序码">
+          <img class="minicode" src="/static/minicode.png" alt="慢记微信小程序码" loading="lazy">
+        </button>
+      </div>
+      <div class="card">
+        <h3>Web 网页版</h3>
+        <p class="desc">免安装，打开即用；数据保存在当前浏览器，换设备请使用导出备份或同步。</p>
+        <div class="actions">
+          <a class="btn btn-plain" href="/?from=home#/word" data-track="web_open" data-label="download_card">立即体验</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用说明：复用仓库现有手册，不另写 -->
+  <section id="manual">
+    <h2>使用说明</h2>
+    <p class="lead">完整手册与教程随仓库维护，以下入口直达最新版本。</p>
+    <div class="link-list">
+      <a href="https://github.com/chuxiangshi2026/slowlyRecord/tree/master/docs/user-manual" target="_blank" rel="noopener">用户手册（通用 / uTools / Web / 小程序） <span>docs/user-manual/</span></a>
+      <a href="https://github.com/chuxiangshi2026/slowlyRecord/blob/master/docs/tutorial.md" target="_blank" rel="noopener">系统学习教程：5 分钟上手与进阶路径 <span>docs/tutorial.md</span></a>
+      <a href="https://github.com/chuxiangshi2026/slowlyRecord/blob/master/docs/project-overview.md" target="_blank" rel="noopener">项目概览与平台说明 <span>docs/project-overview.md</span></a>
+      <a href="/privacy.html">隐私说明</a>
+    </div>
+  </section>
+
+  <!-- GitHub 仓库与反馈 -->
+  <section id="github">
+    <h2>开源与反馈</h2>
+    <p class="lead">慢记是开源项目，问题反馈与新功能建议请走 GitHub Issues。</p>
+    <div class="link-list">
+      <a href="https://github.com/chuxiangshi2026/slowlyRecord" target="_blank" rel="noopener" data-track="github" data-label="repo">GitHub 仓库 <span>github.com/chuxiangshi2026/slowlyRecord</span></a>
+      <a href="https://github.com/chuxiangshi2026/slowlyRecord/issues" target="_blank" rel="noopener" data-track="github" data-label="issues">Issues · 问题反馈与建议 <span>应用内「反馈问题」也可直接匿名提交</span></a>
+    </div>
+  </section>
+</div>
+
+<!-- 小程序码放大弹层：原生 dialog，showModal 自带 Esc/移动端返回手势关闭与焦点归还，无需自定义遮罩与焦点陷阱 -->
+<dialog id="minicode-dialog" class="minicode-dialog" aria-labelledby="minicode-dialog-title" closedby="any">
+  <div class="minicode-dialog-body">
+    <h1 class="minicode-dialog-title" id="minicode-dialog-title">微信扫码，在小程序继续学习</h1>
+    <img class="minicode-large" src="/static/minicode.png" alt="慢记微信小程序码（放大）">
+    <form method="dialog">
+      <button class="btn btn-primary minicode-close" type="submit" autofocus>关闭</button>
+    </form>
+  </div>
+</dialog>
+
+<footer>
+  <div>慢记 SlowRecap · 本地优先的间隔重复记忆工具</div>
+  <!-- 备案行：与 index.html #site-beian 同口径（ICP + 公安备案图标/编号 + 联系邮箱） -->
+  <div class="beian">
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026030152号-2</a>
+    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402058072" target="_blank" rel="noopener noreferrer"><img src="/static/beian.png" alt="公安备案">京公网安备11011402058072号</a>
+    <a href="mailto:chuxiangshi2026@qq.com">联系：chuxiangshi2026@qq.com</a>
+  </div>
+</footer>
+
+<script>
+/*
+ * 首页转化埋点：最小 fetch POST 到自建采集端点，事件信封与 src/utils/stats.ts 的 send 一致
+ * （ts/name/url/platform/appVersion/installId/sessionId，data 仅 label/value）。
+ * 合规口径与 stats.ts 相同：复用 sr_install_id 安装 ID 键；用户关闭统计（sr_stats_optout）
+ * 或本地调试（localhost）时不发送；埋点不含任何用户文本与页面输入内容。
+ */
+(function () {
+  'use strict';
+
+  var ENDPOINT = 'https://mp.slowrecap.cn/collect';
+  var INSTALL_ID_KEY = 'sr_install_id';
+  var OPTOUT_KEY = 'sr_stats_optout';
+  var PAGE_URL = '/home.html';
+  var sessionId = null;
+  var versionPromise = null;
+
+  // 与 stats.ts 一致：仅当用户显式关闭统计时停发；本页不读宿主 utools，固定 web 平台
+  function isOptedOut() {
+    try { return window.localStorage.getItem(OPTOUT_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  function isLocalDebug() {
+    var host = window.location.hostname;
+    return host === 'localhost' || host === '127.0.0.1';
+  }
+
+  // 与 stats.ts 同一键、同一截断规则：只在首次使用时本机生成一次随机 ID
+  function getInstallId() {
+    try {
+      var id = window.localStorage.getItem(INSTALL_ID_KEY);
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)).slice(0, 16);
+        window.localStorage.setItem(INSTALL_ID_KEY, id);
+      }
+      return id;
+    } catch (e) { return 'unknown'; }
+  }
+
+  // 会话 ID 仅存内存，页面加载即重置（与 stats.ts getSessionId 同口径）
+  function getSessionId() {
+    if (!sessionId) {
+      sessionId = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)).slice(0, 16);
+    }
+    return sessionId;
+  }
+
+  // 版本取站点根 plugin.json（Web 构建含此文件），失败回退 '0.0.0'，会话内缓存；
+  // 个别内嵌 webview 无 fetch 时直接回退，保证 send 永不抛异常
+  function getAppVersion() {
+    if (!versionPromise) {
+      versionPromise = (typeof fetch === 'function'
+        ? fetch('plugin.json').then(function (res) {
+            return res.ok ? res.json() : null;
+          })
+        : Promise.resolve(null)
+      ).then(function (json) {
+        return (json && json.version) || '0.0.0';
+      }).catch(function () { return '0.0.0'; });
+    }
+    return versionPromise;
+  }
+
+  // 发送一条事件；永不抛异常，失败静默（keepalive 保证点击跳转后仍能送达）
+  function send(name, data) {
+    if (isOptedOut() || isLocalDebug()) return;
+    try {
+      getAppVersion().then(function (version) {
+        var event = {
+          name: name,
+          url: PAGE_URL,
+          platform: 'web',
+          appVersion: version,
+          installId: getInstallId(),
+          sessionId: getSessionId(),
+          ts: Date.now()
+        };
+        if (data) event.data = data;
+        try {
+          fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(event),
+            keepalive: true
+          }).catch(function () { /* 静默 */ });
+        } catch (e) { /* 静默 */ }
+      });
+    } catch (e) { /* 静默 */ }
+  }
+
+  // 绑定带 data-track 的 CTA：事件名 handoff.<动作>，data 仅 label（来源位置）
+  function bindTracking() {
+    var nodes = document.querySelectorAll('[data-track]');
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].addEventListener('click', function () {
+        send('handoff.' + this.getAttribute('data-track'), { label: this.getAttribute('data-label') || 'home' });
+      });
+    }
+  }
+
+  bindTracking();
+
+  // 小程序码点击放大：原生 dialog 弹层；旧内嵌 webview 不支持 dialog 时退回新标签打开原图
+  var minicodeTrigger = document.getElementById('minicode-trigger');
+  var minicodeDialog = document.getElementById('minicode-dialog');
+  if (minicodeTrigger && minicodeDialog) {
+    minicodeTrigger.addEventListener('click', function () {
+      if (typeof minicodeDialog.showModal === 'function') {
+        minicodeDialog.showModal();
+      } else {
+        window.open('/static/minicode.png', '_blank');
+      }
+    });
+  }
+
+  // 首页浏览：page.view 与本站其他页面同口径，用于统计首页到达量
+  send('page.view');
+})();
+</script>
+</body>
+</html>

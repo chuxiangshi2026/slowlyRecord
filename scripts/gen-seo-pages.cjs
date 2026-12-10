@@ -23,10 +23,11 @@ const PREVIEW_WORDS = 100
 // 网站备案号：工信部下发的网站备案号（主体号后面的 -N 序号）。
 // 公安联网备案号与负责人联系方式：合规要求首页底部展示公安图标+编号并留畅通联系方式。
 // 未填写的项不渲染；公安图标放 public/static/beian.png。
+// 取值与 index.html #site-beian、public/home.html 页脚保持一致（三处同步，改动需一起改）。
 const ICP_BEIAN = '京ICP备2026030152号-2'
-const POLICE_BEIAN = ''
-const POLICE_BEIAN_CODE = ''
-const CONTACT_EMAIL = ''
+const POLICE_BEIAN = '京公网安备11011402058072号'
+const POLICE_BEIAN_CODE = '11011402058072'
+const CONTACT_EMAIL = 'chuxiangshi2026@qq.com'
 
 const BANKS = [
   { id: 'zhongkao', name: '中考词汇', desc: '1780 词 · 中考常见词表' },
@@ -282,6 +283,15 @@ function main() {
   const library = libraryPage(bankPages, poemPages)
   write('library.html', library)
   entries.unshift({ loc: '/library.html', lastmod: new Date().toISOString().slice(0, 10) })
+
+  // 官方首页 home.html 是 public/ 下的手写静态页（Vite 拷贝进 dist-web），
+  // 这里只负责把它登记进 sitemap，lastmod 跟随源文件修改时间
+  const homePage = path.join(ROOT, 'public/home.html')
+  if (fs.existsSync(homePage)) {
+    entries.unshift({ loc: '/home.html', lastmod: new Date(fs.statSync(homePage).mtimeMs).toISOString().slice(0, 10) })
+  } else {
+    console.warn('public/home.html 不存在，sitemap 未登记 /home.html')
+  }
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(e =>
     `  <url><loc>${esc(urlFor(e.loc))}</loc><lastmod>${e.lastmod}</lastmod></url>`

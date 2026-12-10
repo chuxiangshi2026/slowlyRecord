@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 专注窗（focus.html）行为 E2E：锁定隐藏、白噪音、会话续接。
+ * 专注窗（focus.html）行为 E2E：锁定隐藏、白噪音、会话续接、自定义快捷键。
  *
  * 用法：
  *   node scripts/e2e/focus-window.cjs                 # 测 public/focus.html（源码）
@@ -54,7 +54,8 @@ const NOW = Date.now()
 const WORDS = ['alpha', 'bravo', 'charlie'].map((text, i) => ({
   _id: `w${i + 1}`,
   text,
-  level: 1,
+  explains: [`释义${i + 1}`],
+  level: 5,
   learnDate: new Date(NOW - 10 * 86400000).toISOString(),
   ctime: new Date(NOW - 10 * 86400000).toISOString(),
 }))
@@ -66,9 +67,9 @@ const CHUNK = {
   words: WORDS,
 }
 
-/** 模拟 uTools 宿主：只提供词库分片，其他 API 一律 no-op */
-async function stubHost(page, snapshot) {
-  await page.evaluateOnNewDocument((chunk, snap) => {
+/** 模拟 uTools 宿主：只提供词库分片，其他 API 一律 no-op；可预置 sr-shortcuts 并挂钩 window.close */
+async function stubHost(page, snapshot, shortcutsRaw) {
+  await page.evaluateOnNewDocument((chunk, snap, sc) => {
     const docs = { [chunk._id]: chunk }
     const db = {
       get: id => docs[id] || null,
@@ -84,7 +85,10 @@ async function stubHost(page, snapshot) {
     })
     localStorage.setItem('slowly-record-current-wordbank', JSON.stringify('bank1'))
     if (snap) localStorage.setItem('slowly-record-focus-session', JSON.stringify(snap))
-  }, CHUNK, snapshot)
+    if (sc !== null && sc !== undefined) localStorage.setItem('sr-shortcuts', sc)
+    window.__closeCalls = 0
+    window.close = () => { window.__closeCalls++ }
+  }, CHUNK, snapshot, shortcutsRaw === undefined ? null : shortcutsRaw)
 }
 
 (async () => {
@@ -137,6 +141,37 @@ async function stubHost(page, snapshot) {
     await page.goto(base + query, { waitUntil: 'load' })
     await new Promise(r => setTimeout(r, 900))
   }
+  const pressCombo = async (page, modifiers, key) => {
+    for (const mod of modifiers) await page.keyboard.down(mod)
+    await page.keyboard.press(key)
+    for (const mod of [...modifiers].reverse()) await page.keyboard.up(mod)
+    await new Promise(r => setTimeout(r, 60))
+  }
+  const stateOf = page => page.evaluate(() => ({
+    counter: document.getElementById('counter').textContent,
+    word: document.getElementById('word').textContent,
+    level: typeof words !== 'undefined' && words[currentIndex] ? words[currentIndex].level : null,
+    explains: document.getElementById('explains').style.display,
+    locked: document.getElementById('app').classList.contains('locked'),
+    closeCalls: window.__closeCalls,
+    rememberedCalls: window.__rememberedCalls || 0,
+    forgotCalls: window.__forgotCalls || 0,
+    playCalls: window.__playCalls || 0,
+    confirmCalls: window.__confirmCalls || 0,
+  }))
+  const instrumentActions = page => page.evaluate(() => {
+    window.__rememberedCalls = 0
+    window.__forgotCalls = 0
+    window.__playCalls = 0
+    window.__confirmCalls = 0
+    const origRemembered = window.markRemembered
+    const origForgot = window.markForgot
+    const origPlay = window.playAudio
+    window.markRemembered = function(...args) { window.__rememberedCalls++; return origRemembered.apply(this, args) }
+    window.markForgot = function(...args) { window.__forgotCalls++; return origForgot.apply(this, args) }
+    window.playAudio = function(...args) { window.__playCalls++; return origPlay.apply(this, args) }
+    window.confirm = () => { window.__confirmCalls++; return false }
+  })
 
   // ===== 1. 锁定后只保留解锁按钮 =====
   console.log('\n[1/3] 锁定隐藏')
@@ -261,6 +296,299 @@ async function stubHost(page, snapshot) {
       check('切词场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
       await context.close()
     }
+  }
+
+  // ===== 4. 自定义快捷键 =====
+  console.log('\n[4/4] 自定义快捷键')
+  {
+    // 4.1 无 sr-shortcuts 配置：保持原有默认键位，单键不误触，守卫语义保留
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null)
+    await open(page, '?bankId=bank1&autoSpeak=0&listMode=3')
+    await instrumentActions(page)
+
+    await page.keyboard.press('r')
+    await new Promise(r => setTimeout(r, 60))
+    const plainR = await stateOf(page)
+    check('默认配置下单键 r 不触发认识', plainR.level === 5 && plainR.counter === '1/3' && plainR.rememberedCalls === 0)
+
+    await pressCombo(page, ['Shift'], 'r')
+    const shiftR = await stateOf(page)
+    check('默认 Shift+R 标记认识并前进', shiftR.rememberedCalls === 1 && shiftR.counter === '2/3' && shiftR.word === 'bravo',
+      `counter=${shiftR.counter}, calls=${shiftR.rememberedCalls}`)
+
+    await pressCombo(page, ['Shift'], 'f')
+    const shiftF = await stateOf(page)
+    const bravoLevel = await page.evaluate(() => words[1].level)
+    check('默认 Shift+F 标记忘记', shiftF.forgotCalls === 1 && bravoLevel === 1 && shiftF.counter === '3/3',
+      `bravoLevel=${bravoLevel}, calls=${shiftF.forgotCalls}`)
+
+    await pressCombo(page, ['Shift'], 't')
+    const shown = await stateOf(page)
+    await pressCombo(page, ['Shift'], 't')
+    const hidden = await stateOf(page)
+    check('默认 Shift+T 切换释义显隐', shown.explains === 'block' && hidden.explains === 'none')
+
+    await page.keyboard.press('ArrowLeft')
+    await new Promise(r => setTimeout(r, 60))
+    const prevState = await stateOf(page)
+    await page.keyboard.press('ArrowRight')
+    await new Promise(r => setTimeout(r, 60))
+    const nextState = await stateOf(page)
+    check('默认左右方向键切换单词', prevState.counter === '2/3' && nextState.counter === '3/3')
+
+    await pressCombo(page, ['Control'], 'l')
+    const lockedBefore = await stateOf(page)
+    await pressCombo(page, ['Shift'], 'r')
+    await page.keyboard.press('ArrowLeft')
+    await new Promise(r => setTimeout(r, 60))
+    const lockedAfter = await stateOf(page)
+    await pressCombo(page, ['Control'], 'l')
+    const unlockedAfter = await stateOf(page)
+    check('锁定时仅解锁键可用',
+      lockedBefore.locked && lockedAfter.locked && lockedAfter.rememberedCalls === 1 && lockedAfter.counter === '3/3' && !unlockedAfter.locked)
+
+    await page.evaluate(() => {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'R', shiftKey: true, isComposing: true, bubbles: true }))
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', repeat: true, bubbles: true }))
+    })
+    await new Promise(r => setTimeout(r, 60))
+    const guarded = await stateOf(page)
+    check('输入法组合期与长按连发被跳过', guarded.rememberedCalls === 1 && guarded.counter === '3/3')
+    check('默认键位场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    // 4.2 损坏 JSON 回退默认
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, '{broken-json')
+    await open(page, '?bankId=bank1&autoSpeak=0&listMode=3')
+    await instrumentActions(page)
+    await pressCombo(page, ['Shift'], 'r')
+    const after = await stateOf(page)
+    check('损坏的 sr-shortcuts 回退默认键位', after.rememberedCalls === 1 && after.counter === '2/3')
+    check('损坏配置场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    // 4.3 部分覆盖：未配置项与内置默认表合并兜底
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, JSON.stringify({ version: 1, bindings: { 'focus.translation': 't' } }))
+    await open(page, '?bankId=bank1&autoSpeak=0&listMode=3')
+    await instrumentActions(page)
+    await pressCombo(page, ['Shift'], 't')
+    const oldKey = await stateOf(page)
+    await page.keyboard.press('t')
+    await new Promise(r => setTimeout(r, 60))
+    const newKey = await stateOf(page)
+    await pressCombo(page, ['Shift'], 'r')
+    const fallback = await stateOf(page)
+    check('部分覆盖：新键 t 生效、原 Shift+T 失效、未覆盖项回退默认',
+      oldKey.explains === 'none' && newKey.explains === 'block' && fallback.rememberedCalls === 1)
+    check('部分覆盖场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    // 4.4 自定义单键 + 单项禁用 + 组合键重映射
+    const customBindings = {
+      version: 1,
+      bindings: {
+        'focus.remember': 'r',
+        'focus.forget': 'f',
+        'focus.play': '',
+        'focus.remembered': '',
+        'focus.translation': 'ctrl+alt+t',
+        'focus.lock': 'ctrl+shift+k',
+        'focus.next': 'd',
+        'focus.close': 'q',
+      },
+    }
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, JSON.stringify(customBindings))
+    await open(page, '?bankId=bank1&autoSpeak=0&listMode=3')
+    await instrumentActions(page)
+
+    await pressCombo(page, ['Shift'], 'p')
+    await page.keyboard.press('p')
+    await page.keyboard.press('ArrowDown')
+    await new Promise(r => setTimeout(r, 60))
+    const disabled = await stateOf(page)
+    check('禁用 focus.play / focus.remembered 后 Shift+P、P、ArrowDown 均不响应',
+      disabled.playCalls === 0 && disabled.confirmCalls === 0 && disabled.counter === '1/3')
+
+    await pressCombo(page, ['Shift'], 't')
+    const oldTrans = await stateOf(page)
+    await pressCombo(page, ['Control', 'Alt'], 't')
+    const newTrans = await stateOf(page)
+    check('focus.translation 重映射为 Ctrl+Alt+T', oldTrans.explains === 'none' && newTrans.explains === 'block')
+
+    await page.keyboard.press('ArrowRight')
+    await new Promise(r => setTimeout(r, 60))
+    const oldNext = await stateOf(page)
+    await page.keyboard.press('d')
+    await new Promise(r => setTimeout(r, 60))
+    const newNext = await stateOf(page)
+    await page.keyboard.press('ArrowLeft')
+    await new Promise(r => setTimeout(r, 60))
+    const defaultPrev = await stateOf(page)
+    check('focus.next 改为单键 d、focus.prev 缺省回退 ArrowLeft',
+      oldNext.counter === '1/3' && newNext.counter === '2/3' && defaultPrev.counter === '1/3')
+
+    await page.keyboard.press('r')
+    await new Promise(r => setTimeout(r, 60))
+    const plainRemember = await stateOf(page)
+    check('focus.remember 改为单键 r 生效', plainRemember.rememberedCalls === 1 && plainRemember.counter === '2/3')
+
+    await pressCombo(page, ['Control'], 'l')
+    const oldLock = await stateOf(page)
+    await pressCombo(page, ['Control', 'Shift'], 'k')
+    const lockedState = await stateOf(page)
+    await page.keyboard.press('d')
+    await pressCombo(page, ['Shift'], 'r')
+    await page.keyboard.press('r')
+    await new Promise(r => setTimeout(r, 60))
+    const lockedIgnored = await stateOf(page)
+    await pressCombo(page, ['Control', 'Shift'], 'k')
+    const unlockedState = await stateOf(page)
+    check('focus.lock 改为 Ctrl+Shift+K，锁定时单键被拦截',
+      !oldLock.locked && lockedState.locked && lockedIgnored.counter === '2/3' && lockedIgnored.rememberedCalls === 1 && !unlockedState.locked)
+
+    await page.keyboard.press('Escape')
+    await new Promise(r => setTimeout(r, 60))
+    const escState = await stateOf(page)
+    await page.keyboard.press('q')
+    await new Promise(r => setTimeout(r, 60))
+    const qState = await stateOf(page)
+    check('focus.close 改为 q 后 Esc 不关闭、q 关闭', escState.closeCalls === 0 && qState.closeCalls === 1)
+    check('自定义快捷键场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    // 4.5 听写输入框与拼写模式：已绑定的单键也不抢占输入
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, JSON.stringify({ version: 1, bindings: { 'focus.remember': 'a', 'focus.close': 'q' } }))
+    await open(page, '?bankId=bank1&autoSpeak=0&listMode=3')
+    await instrumentActions(page)
+    await page.click('#btn-spell')
+    await page.click('#btn-spell')
+    await new Promise(r => setTimeout(r, 100))
+    await page.keyboard.press('a')
+    await new Promise(r => setTimeout(r, 60))
+    const typing = await page.evaluate(() => ({
+      value: document.getElementById('dictation-input').value,
+      rememberedCalls: window.__rememberedCalls,
+      counter: document.getElementById('counter').textContent,
+    }))
+    check('听写输入框内单键 a 仅作为文本输入', typing.value === 'a' && typing.rememberedCalls === 0 && typing.counter === '1/3',
+      `value=${typing.value}, calls=${typing.rememberedCalls}`)
+
+    await page.keyboard.press('Escape')
+    await new Promise(r => setTimeout(r, 60))
+    const afterEsc = await page.evaluate(() => ({
+      dictationVisible: document.getElementById('dictation-input').style.display,
+      closeCalls: window.__closeCalls,
+    }))
+    await page.keyboard.press('q')
+    await new Promise(r => setTimeout(r, 60))
+    const afterQ = await page.evaluate(() => ({
+      dictationVisible: document.getElementById('dictation-input').style.display,
+      closeCalls: window.__closeCalls,
+    }))
+    check('听写输入框内重映射退出键 q 仅退出听写，Esc 不再退出也不关闭窗口',
+      afterEsc.dictationVisible === 'block' && afterEsc.closeCalls === 0 && afterQ.dictationVisible === 'none' && afterQ.closeCalls === 0)
+
+    await page.click('#btn-spell')
+    await page.keyboard.press('a')
+    await new Promise(r => setTimeout(r, 60))
+    const spelling = await page.evaluate(() => ({
+      spellMode: typeof spellMode !== 'undefined' && spellMode,
+      spellIndex: typeof spellIndex !== 'undefined' ? spellIndex : -1,
+      rememberedCalls: window.__rememberedCalls,
+    }))
+    check('拼写模式下单键优先用于拼写而非快捷键', spelling.spellMode && spelling.spellIndex === 1 && spelling.rememberedCalls === 0,
+      `spellMode=${spelling.spellMode}, spellIndex=${spelling.spellIndex}, calls=${spelling.rememberedCalls}`)
+    check('输入守卫场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    // 4.6 文本模式：不把正文按键当单词快捷键，文本控制键支持重映射
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, JSON.stringify({ version: 1, bindings: { 'focus.remember': 'r', 'focus.pause': 'p' } }))
+    await open(page, '?mode=text&articleId=a1&theme=light')
+    await page.evaluate(() => {
+      window.__textRemembered = 0
+      window.__textPlayToggles = 0
+      const origR = window.markRemembered
+      const origT = window.toggleTextPlay
+      window.markRemembered = function(...args) { window.__textRemembered++; return origR.apply(this, args) }
+      window.toggleTextPlay = function(...args) { window.__textPlayToggles++; return origT.apply(this, args) }
+    })
+    await page.keyboard.press('r')
+    await pressCombo(page, ['Shift'], 'r')
+    await page.keyboard.press('Space')
+    await page.keyboard.press('p')
+    await new Promise(r => setTimeout(r, 60))
+    const textState = await page.evaluate(() => ({
+      textMode: typeof textMode !== 'undefined' && textMode,
+      remembered: window.__textRemembered,
+      toggles: window.__textPlayToggles,
+    }))
+    check('文本模式不触发单词快捷键，focus.pause 重映射为 p',
+      textState.textMode && textState.remembered === 0 && textState.toggles === 1)
+    check('文本模式场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    // 4.7 同源第二页面模拟主窗口写 localStorage，验证 storage 事件热更新
+    const context = await browser.createBrowserContext()
+    const mainPage = await context.newPage()
+    const page = await context.newPage()
+    const pageErrors = []
+    page.on('pageerror', err => pageErrors.push(String(err).slice(0, 200)))
+    await stubHost(page, null)
+    await open(page, '?bankId=bank1&autoSpeak=0&listMode=3')
+    await open(mainPage, '?bankId=bank1&autoSpeak=0&listMode=3')
+    await instrumentActions(page)
+
+    const writeFromMain = value => mainPage.evaluate(v => {
+      if (v === null) localStorage.removeItem('sr-shortcuts')
+      else localStorage.setItem('sr-shortcuts', v)
+    }, value)
+    const syncWait = () => new Promise(r => setTimeout(r, 150))
+
+    await writeFromMain(JSON.stringify({ version: 1, bindings: { 'focus.remember': 'r', 'focus.play': '' } }))
+    await syncWait()
+    await page.bringToFront()
+    await pressCombo(page, ['Shift'], 'p')
+    await page.keyboard.press('r')
+    await new Promise(r => setTimeout(r, 80))
+    const hotCustom = await stateOf(page)
+    check('主窗口改键后专注窗热更新：单键 r 生效、Shift+P 禁用',
+      hotCustom.rememberedCalls === 1 && hotCustom.counter === '2/3' && hotCustom.playCalls === 0,
+      `counter=${hotCustom.counter}, remembered=${hotCustom.rememberedCalls}, play=${hotCustom.playCalls}`)
+
+    await writeFromMain('{bad-json')
+    await syncWait()
+    await pressCombo(page, ['Shift'], 'r')
+    await new Promise(r => setTimeout(r, 80))
+    const hotBroken = await stateOf(page)
+    check('热更新收到损坏配置时回退默认 Shift+R', hotBroken.rememberedCalls === 2 && hotBroken.counter === '3/3')
+
+    await writeFromMain(null)
+    await syncWait()
+    await page.keyboard.press('r')
+    await pressCombo(page, ['Shift'], 't')
+    await new Promise(r => setTimeout(r, 80))
+    const hotRemoved = await stateOf(page)
+    check('主窗口移除 sr-shortcuts 后专注窗恢复默认', hotRemoved.rememberedCalls === 2 && hotRemoved.explains === 'block')
+    check('热更新场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
   }
 
   await browser.close()

@@ -12,6 +12,8 @@
  *   4. 交互断言：双抽屉互斥、抽屉随路由关闭、Escape 关抽屉后页面不空白（B2 回归）
  *   5. 设置抽屉六分组全遍历（I1）、文本记忆「添加/导入」对话框默认内置库 tab（I2）
  *   6. 子路由冒烟：数字/音标/快捷键训练子页、宫殿编辑器、/selftest 诊断页 JSON 断言
+ *   7. 官方首页 home.html 小程序码放大弹层（原生 dialog）打开/关闭/可访问名称/窄屏不溢出断言，
+ *      以及老 WebView 不支持 showModal 时降级 window.open 原图的断言
  *
  * 退出码 = 失败检查数（0 表示全部通过）。CI 可直接使用。
  */
@@ -348,6 +350,90 @@ async function main() {
   await page.screenshot({ path: path.join(OUT_DIR, 'interaction-import-dialog.png') })
   await page.keyboard.press('Escape')
   await new Promise(r => setTimeout(r, 700))
+
+  // H1：官方首页 home.html 小程序码放大弹层（public/ 静态页，非 SPA 路由）
+  // 回归点：码图点击只有埋点没有可见行为；断言原生 dialog 打开/关闭与可访问名称
+  const homeUrl = base.replace(/\/index\.html$/, '/home.html')
+  const homeGotoErr = []
+  await page.goto(homeUrl, { waitUntil: 'networkidle2' }).catch(e => homeGotoErr.push(e.message))
+  await new Promise(r => setTimeout(r, 800))
+  const homeProbe = await page.evaluate(() => {
+    const dlg = document.querySelector('#minicode-dialog')
+    const trigger = document.querySelector('#minicode-trigger')
+    const labelEl = dlg?.getAttribute('aria-labelledby') ? document.getElementById(dlg.getAttribute('aria-labelledby')) : null
+    return {
+      gotoOk: location.pathname.endsWith('/home.html'),
+      hasDialog: !!dlg,
+      closedInitially: !!dlg && !dlg.open,
+      named: !!labelEl && (labelEl.textContent || '').trim().length > 0,
+      triggerNamed: !!trigger && (trigger.getAttribute('aria-label') || '').length > 0,
+    }
+  })
+  check('home: 小程序码弹层存在、初始关闭且具可访问名称', !homeGotoErr.length && homeProbe.gotoOk && homeProbe.hasDialog && homeProbe.closedInitially && homeProbe.named && homeProbe.triggerNamed, JSON.stringify(homeProbe))
+  await page.evaluate(() => document.querySelector('#minicode-trigger')?.click())
+  await new Promise(r => setTimeout(r, 500))
+  const opened = await page.evaluate(() => {
+    const dlg = document.querySelector('#minicode-dialog')
+    return { open: !!dlg?.open, focusInside: !!dlg && dlg.contains(document.activeElement) }
+  })
+  check('home: 点击小程序码打开弹层且焦点移入', opened.open && opened.focusInside, JSON.stringify(opened))
+  await page.keyboard.press('Escape')
+  await new Promise(r => setTimeout(r, 500))
+  check('home: Escape 关闭弹层', await page.evaluate(() => !document.querySelector('#minicode-dialog')?.open), '')
+  await page.evaluate(() => document.querySelector('#minicode-trigger')?.click())
+  await new Promise(r => setTimeout(r, 500))
+  await page.evaluate(() => document.querySelector('#minicode-dialog .minicode-close')?.click())
+  await new Promise(r => setTimeout(r, 500))
+  check('home: 关闭按钮关闭弹层', await page.evaluate(() => !document.querySelector('#minicode-dialog')?.open), '')
+  // 窄屏（375px）下弹层宽度随视口收缩，不产生横向滚动
+  await page.setViewport({ width: 375, height: 720 })
+  await page.evaluate(() => document.querySelector('#minicode-trigger')?.click())
+  await new Promise(r => setTimeout(r, 500))
+  const overflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, innerWidth: window.innerWidth }))
+  check('home: 窄屏弹层无横向溢出', overflow.scrollWidth <= overflow.innerWidth, JSON.stringify(overflow))
+  await page.keyboard.press('Escape')
+  await new Promise(r => setTimeout(r, 300))
+  await page.setViewport({ width: 1280, height: 800 })
+
+  // H2：不支持 showModal 的老 WebView 降级为 window.open 打开原图
+  // 独立 page + evaluateOnNewDocument：文档创建前抹掉 showModal 并 stub window.open，不污染上面的现代浏览器断言
+  const legacyPage = await browser.newPage()
+  await legacyPage.setViewport({ width: 1280, height: 800 })
+  await legacyPage.evaluateOnNewDocument(() => {
+    if (window.HTMLDialogElement) {
+      delete window.HTMLDialogElement.prototype.showModal
+      if (typeof window.HTMLDialogElement.prototype.showModal === 'function') {
+        window.HTMLDialogElement.prototype.showModal = undefined
+      }
+    }
+    window.__openCalls = []
+    window.open = function (...openArgs) {
+      window.__openCalls.push(openArgs)
+      return null
+    }
+  })
+  const legacyGotoErr = []
+  await legacyPage.goto(homeUrl, { waitUntil: 'networkidle2' }).catch(e => legacyGotoErr.push(e.message))
+  await new Promise(r => setTimeout(r, 800))
+  const legacyProbe = await legacyPage.evaluate(() => {
+    const dlg = document.querySelector('#minicode-dialog')
+    return {
+      gotoOk: location.pathname.endsWith('/home.html'),
+      showModalGone: typeof window.HTMLDialogElement?.prototype?.showModal !== 'function',
+      // 关闭态不得铺在页面上（老引擎不认识 <dialog> 时由 .minicode-dialog:not([open]) 兜底）
+      dialogHidden: !!dlg && getComputedStyle(dlg).display === 'none',
+    }
+  })
+  await legacyPage.evaluate(() => document.querySelector('#minicode-trigger')?.click())
+  await new Promise(r => setTimeout(r, 300))
+  const legacyCalls = await legacyPage.evaluate(() => window.__openCalls || [])
+  check(
+    'home: 不支持 showModal 时降级为 window.open 原图',
+    !legacyGotoErr.length && legacyProbe.gotoOk && legacyProbe.showModalGone && legacyProbe.dialogHidden
+      && legacyCalls.length > 0 && legacyCalls[0][0] === '/static/minicode.png',
+    JSON.stringify({ ...legacyProbe, calls: legacyCalls })
+  )
+  await legacyPage.close()
 
   // ── 汇总 ──────────────────────────────────────────────────────────
   const failed = results.filter(r => !r.ok)
