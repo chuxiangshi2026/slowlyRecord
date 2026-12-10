@@ -107,7 +107,7 @@ export const useWordsStore =
             const currentOcrPlatform = ref<OcrPlatform>(defaultOcrPlatform);
             const memoryFirmness = ref<MemoryFirmnessType>('正常');
             // 用户翻译api密钥（工厂函数：初始化与持久化恢复后的补齐共用同一份平台清单）
-            const createUserApiKeys = (): Record<TranslationPlatform, { appkey: string, key: string }> => ({
+            const createUserApiKeys = (): Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string }> => ({
                 glm: {appkey: '', key: ''},
                 tencent: {appkey: '', key: ''},
                 ali: {appkey: '', key: ''},
@@ -131,8 +131,9 @@ export const useWordsStore =
                 mymemory: {appkey: '', key: ''},
                 siliconflow: {appkey: '', key: ''},
                 local: {appkey: '', key: ''},
+                custom: {appkey: '', key: '', baseUrl: ''},
             })
-            const userApiKeys: Ref<Record<TranslationPlatform, { appkey: string, key: string }>> = ref(createUserApiKeys());
+            const userApiKeys: Ref<Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string }>> = ref(createUserApiKeys());
             // 内置免费翻译额度开关：默认关闭，由用户在设置里显式开启（内置额度消耗作者的共享密钥，
             // 涉及第三方服务条款与生成式 AI 合规，不应默认替用户发起请求）；首次开启时会弹窗告知数据流向
             const builtinFreeTranslate = ref(false);
@@ -347,7 +348,7 @@ export const useWordsStore =
                 addAndUpdateSetDb(userSet);
             }
 
-            function setUserApiKeys(userKeys: Record<TranslationPlatform, { appkey: string, key: string }>) {
+            function setUserApiKeys(userKeys: Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string }>) {
                 userApiKeys.value = userKeys;
                 normalizeUserApiKeys();
             }
@@ -881,10 +882,12 @@ export const useWordsStore =
                 userSet.scheduleReminder = { ...scheduleReminder.value };
                 addAndUpdateSetDb(userSet);
             }
-            function setApiKey(provider: TranslationPlatform, appkey: string, key: string) {
+            function setApiKey(provider: TranslationPlatform, appkey: string, key: string, baseUrl?: string) {
                 userApiKeys.value[provider] ??= { appkey: '', key: '' };
                 userApiKeys.value[provider].appkey = appkey;
                 userApiKeys.value[provider].key = key;
+                // 仅 custom 平台使用服务地址；其他平台传入 undefined 时保留原值
+                if (baseUrl !== undefined) userApiKeys.value[provider].baseUrl = baseUrl;
 
                 let userSet = getSetDb()
                 if (userSet) {
@@ -894,6 +897,7 @@ export const useWordsStore =
                     userSet.keys[provider] ??= {appkey: '', key: ''};
                     userSet.keys[provider].appkey = userApiKeys.value[provider].appkey;
                     userSet.keys[provider].key = userApiKeys.value[provider].key;
+                    if (baseUrl !== undefined) userSet.keys[provider].baseUrl = baseUrl;
                 } else {
                     userSet = initUserSet();
                     userSet.keys = userApiKeys.value;

@@ -31,7 +31,7 @@ const TRANSLATION_CACHE_PERSIST_DEBOUNCE_MS = 5000;
 // 内存缓存上限远高于持久化上限：命中率优先，持久化仅保留最近最热的一部分
 const TRANSLATION_CACHE_MAX = 5000;
 const TRANSLATION_CACHE_PERSIST_MAX = 1000;
-const AI_BATCH_PLATFORMS = new Set<TranslationPlatform>(['glm', 'deepseek', 'qwen', 'kimi', 'ollama', 'minimax', 'hunyuan', 'qiniu', 'spark', 'utoolsai'] as TranslationPlatform[]);
+const AI_BATCH_PLATFORMS = new Set<TranslationPlatform>(['glm', 'deepseek', 'qwen', 'kimi', 'ollama', 'minimax', 'hunyuan', 'qiniu', 'spark', 'utoolsai', 'custom'] as TranslationPlatform[]);
 const AI_BATCH_SIZE = 20;
 // 非 AI 平台的并发限制；批量回退路径必须保留，否则百度免费版 QPS=1 会被立即触发限流（54003）
 const NON_AI_CONCURRENCY: Record<string, number> = {
@@ -870,12 +870,30 @@ async function requestOllamaBatch(queries: string[], from: string, to: string): 
     return normalizeBatchAiResults(queries, parseBatchAiContent(content), 'ollama');
 }
 
+/** 自定义引擎：把用户填写的服务地址规范成 OpenAI 兼容的 chat/completions 端点 */
+function resolveCustomChatEndpoint(): string {
+    const baseUrl = useWordsStore().getApiKey('custom')?.baseUrl?.trim() || '';
+    if (!baseUrl) throw new Error('请先在设置中填写自定义服务的 API 地址');
+    const trimmed = baseUrl.replace(/\/+$/, '');
+    if (!/^https?:\/\//i.test(trimmed)) throw new Error('自定义服务地址需以 http:// 或 https:// 开头');
+    if (/\/chat\/completions$/i.test(trimmed)) return trimmed;
+    // 只填主机（如 https://api.openai.com）时补上 /v1；已带路径（如 .../v1）时只补 /chat/completions
+    return /^[a-z]+:\/\/[^/]+$/i.test(trimmed)
+        ? `${trimmed}/v1/chat/completions`
+        : `${trimmed}/chat/completions`;
+}
+
 async function translateBatchWithAi(queries: string[], platform: TranslationPlatform, from: string, to: string): Promise<TranslationResult[]> {
     if (platform === 'ollama') return requestOllamaBatch(queries, from, to);
     // uTools AI 无需用户配置 Key（消耗用户 uTools AI 能量），走独立通道
     if (platform === 'utoolsai') return requestUtoolsAiBatch(queries, from, to);
 
     const {appkey: apiKey, key: modelName} = getTranslationApiKey(platform);
+    if (platform === 'custom') {
+        if (!apiKey) throw new Error('请先配置自定义服务的 API Key');
+        if (!modelName) throw new Error('请填写自定义服务的模型 ID');
+        return requestOpenAiCompatibleBatch(resolveCustomChatEndpoint(), apiKey, modelName, queries, platform, from, to);
+    }
     if (!apiKey) throw new Error(`请先配置${platform} API Key`);
 
     if (platform === 'glm') {
@@ -1547,7 +1565,7 @@ export function translateWithPlatform(
 
 /** 对话式 LLM 引擎：生成含例句/记忆提示的结构化 JSON，耗时明显长于普通翻译 API，超时放宽到 30s */
 const LLM_TRANSLATE_PLATFORMS = new Set<TranslationPlatform>([
-    'bilibili', 'spark', 'glm', 'deepseek', 'qwen', 'kimi', 'minimax', 'hunyuan', 'utoolsai', 'ollama', 'siliconflow',
+    'bilibili', 'spark', 'glm', 'deepseek', 'qwen', 'kimi', 'minimax', 'hunyuan', 'utoolsai', 'ollama', 'siliconflow', 'custom',
 ]);
 
 /** 单个引擎的请求超时守卫：第三方接口悬挂时必须落到可见错误并继续降级，不能无限等待 */
@@ -1780,6 +1798,13 @@ async function translateWithPlatformOnce(
                     console.log('调用硅基流动Hunyuan-MT')
                     {
                         const r = await callSiliconflow(query, from, to);
+                        setCachedTranslation(query, currentPlatform, from, to, r);
+                        return r;
+                    }
+                case 'custom':
+                    console.log('调用自定义 OpenAI 兼容服务')
+                    {
+                        const r = (await translateBatchWithAi([query], currentPlatform, from, to))[0];
                         setCachedTranslation(query, currentPlatform, from, to, r);
                         return r;
                     }

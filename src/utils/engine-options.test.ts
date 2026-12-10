@@ -13,7 +13,7 @@ import {
 
 const translationPlatforms = [
   'spark', 'local', 'youdao', 'baidu', 'ali', 'google', 'mymemory', 'bing', 'glm', 'bilibili', 'utoolsai',
-  'deepl', 'azure', 'xftrans', 'siliconflow', 'deepseek', 'qwen', 'kimi', 'minimax', 'qiniu', 'ollama',
+  'deepl', 'azure', 'xftrans', 'siliconflow', 'deepseek', 'qwen', 'kimi', 'minimax', 'qiniu', 'ollama', 'custom',
 ]
 const ocrPlatforms = ['local', 'youdao', 'baidu', 'ali', 'bilibili', 'glm', 'utoolsai', 'siliconflow', 'deepseek']
 

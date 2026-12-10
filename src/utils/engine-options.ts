@@ -39,6 +39,7 @@ export const TRANSLATION_ENGINE_OPTIONS: EngineOption<TranslationPlatform>[] = [
   {value: 'minimax', label: 'MiniMax', kind: 'llm', config: 'required'},
   {value: 'qiniu', label: '七牛 AI', kind: 'llm', config: 'required'},
   {value: 'ollama', label: 'Ollama（需本地服务）', kind: 'llm', config: 'required'},
+  {value: 'custom', label: '自定义（OpenAI 兼容）', kind: 'llm', config: 'required'},
 ]
 
 export const OCR_ENGINE_OPTIONS: EngineOption<OcrPlatform>[] = [

@@ -12,7 +12,7 @@ globalThis.localStorage = {
 } as unknown as Storage
 
 // 可编程的密钥桩：getTranslationApiKey / hasCustomApiKey 都经 useWordsStore().getApiKey 读取
-const apiKeys: Record<string, { appkey: string, key: string }> = {}
+const apiKeys: Record<string, { appkey: string, key: string, baseUrl?: string }> = {}
 // 可编程的商店版开关桩：未设置时 builtinFreeTranslate 为 undefined（模拟旧版本持久化数据）
 const storeFlags: { builtinFreeTranslate?: boolean } = {}
 vi.mock('@/stores/words.ts', () => ({
@@ -74,6 +74,37 @@ describe('AI 翻译平台调用', () => {
     expect(req.url).toBe(url)
     expect(req.headers['Authorization']).toBe('Bearer test-api-key')
     expect(req.body.model).toBe(model)
+  })
+
+  it('custom 使用用户填写的服务地址与模型 ID，只在主机时补 /v1', async () => {
+    apiKeys.custom = { appkey: 'custom-key', key: 'gpt-4o-mini', baseUrl: 'https://gateway.example.com/' }
+    mockChatResponse(JSON.stringify([{ query: 'hello-custom', translation: '你好' }]))
+
+    const result = await translateWithPlatform('hello-custom', 'custom' as any, 'en', 'zh')
+
+    expect(result.success).toBe(true)
+    const req = lastRequest()
+    expect(req.url).toBe('https://gateway.example.com/v1/chat/completions')
+    expect(req.headers['Authorization']).toBe('Bearer custom-key')
+    expect(req.body.model).toBe('gpt-4o-mini')
+  })
+
+  it('custom 支持完整 chat/completions 地址', async () => {
+    apiKeys.custom = { appkey: 'custom-key', key: 'local-model', baseUrl: 'http://localhost:8000/v1/chat/completions' }
+    mockChatResponse(JSON.stringify([{ query: 'hello-custom-full', translation: '你好' }]))
+
+    await translateWithPlatform('hello-custom-full', 'custom' as any, 'en', 'zh')
+
+    expect(lastRequest().url).toBe('http://localhost:8000/v1/chat/completions')
+  })
+
+  it('custom 未填服务地址时返回明确错误', async () => {
+    apiKeys.custom = { appkey: 'custom-key', key: 'gpt-4o-mini', baseUrl: '' }
+
+    const result = await translateWithPlatform('hello-custom-missing', 'custom' as any, 'en', 'zh')
+
+    expect(result.success).toBe(false)
+    expect(result.errorMsg).toContain('API 地址')
   })
 
   it('bilibili 免费接口使用官方模型、单词级结构化 prompt 且无需鉴权', async () => {

@@ -1102,7 +1102,8 @@ describe('useWordsStore', () => {
         deepseek: { appkey: '', key: '' },
         qwen: { appkey: '', key: '' },
         kimi: { appkey: '', key: '' },
-        local: { appkey: '', key: '' }
+        local: { appkey: '', key: '' },
+        custom: { appkey: '', key: '', baseUrl: '' }
       }
 
       store.setUserApiKeys(keys)

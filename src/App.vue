@@ -223,12 +223,12 @@ async function handleUtoolsEnter(action: any) {
       if (isStoreLocalOnly()) {
         const storeKeys = wordsStore.userApiKeys;
         for (const [platform, entry] of Object.entries(setDb.keys)) {
-          const docEntry = entry as { appkey?: string; key?: string } | undefined;
+          const docEntry = entry as { appkey?: string; key?: string; baseUrl?: string } | undefined;
           if (!docEntry?.appkey?.trim() && !docEntry?.key?.trim()) continue;
-          const current = (storeKeys as Record<string, { appkey: string; key: string }>)[platform];
+          const current = (storeKeys as Record<string, { appkey: string; key: string; baseUrl?: string }>)[platform];
           if (!current || (!current.appkey?.trim() && !current.key?.trim())) {
-            (storeKeys as Record<string, { appkey: string; key: string }>)[platform] = {
-              appkey: docEntry.appkey || '', key: docEntry.key || '',
+            (storeKeys as Record<string, { appkey: string; key: string; baseUrl?: string }>)[platform] = {
+              appkey: docEntry.appkey || '', key: docEntry.key || '', baseUrl: docEntry.baseUrl || '',
             };
           }
         }
@@ -253,14 +253,15 @@ async function handleUtoolsEnter(action: any) {
         minimax: {appkey: '', key: ''},
         hunyuan: {appkey: '', key: ''},
         glm: {appkey: '', key: ''},
-        local: {appkey: '', key: ''}
+        local: {appkey: '', key: ''},
+        custom: {appkey: '', key: '', baseUrl: ''}
       };
 
       // 合并用户设置的密钥和默认值
       const mergedKeys = {
         ...defaultKeys,
         ...setDb.keys
-      } as Record<TranslationPlatform, { appkey: string; key: string }>;
+      } as Record<TranslationPlatform, { appkey: string; key: string; baseUrl?: string }>;
 
       // 静默升级已下线的模型名（仅替换与旧默认完全一致的内容，用户自定义模型不受影响）
       for (const entry of Object.values(mergedKeys)) {

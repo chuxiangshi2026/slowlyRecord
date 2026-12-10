@@ -36,6 +36,12 @@
                     @update:model-value="(val: string) => updateKey(engine.value, 'key', val)"
                     :placeholder="keyPlaceholders(engine.value).key" clearable/>
         </div>
+        <div v-if="engine.value === 'custom'" class="key-field">
+          <label>服务地址</label>
+          <el-input v-model="wordsStore.userApiKeys[engine.value].baseUrl"
+                    @update:model-value="(val: string) => updateKey(engine.value, 'baseUrl', val)"
+                    placeholder="如 https://api.openai.com/v1，也可填到 /chat/completions" clearable/>
+        </div>
         <div v-if="engine.value === 'siliconflow'" class="model-actions">
           <el-button size="small" :loading="siliconflowModelsLoading" @click="loadSiliconflowModels">获取可选模型</el-button>
           <span v-if="siliconflowModelsError" class="model-error">{{ siliconflowModelsError }}</span>
@@ -192,7 +198,7 @@ const runOcrTest = async (platform: OcrPlatform) => {
   }
 }
 
-const updateKey = (index: TranslationPlatform, field: 'appkey' | 'key', val: string) => {
+const updateKey = (index: TranslationPlatform, field: 'appkey' | 'key' | 'baseUrl', val: string) => {
   translationTestRuns[index] = (translationTestRuns[index] || 0) + 1
   translationTesting.value[index] = false
   delete translationTestResults.value[index]
@@ -200,8 +206,14 @@ const updateKey = (index: TranslationPlatform, field: 'appkey' | 'key', val: str
     siliconflowModels.value = []
     siliconflowModelsError.value = ''
   }
-  // 更新 store 中的 API 密钥
-  wordsStore.setApiKey(index, field === 'appkey' ? val : wordsStore.userApiKeys[index].appkey, field === 'key' ? val : wordsStore.userApiKeys[index].key);
+  // 更新 store 中的 API 密钥（baseUrl 仅 custom 平台使用）
+  const current = wordsStore.userApiKeys[index];
+  wordsStore.setApiKey(
+    index,
+    field === 'appkey' ? val : current.appkey,
+    field === 'key' ? val : current.key,
+    field === 'baseUrl' ? val : current.baseUrl,
+  );
 }
 const updateOcrKey = (index: OcrPlatform, field: 'appkey' | 'key', val: string) => {
   ocrTestRuns[index] = (ocrTestRuns[index] || 0) + 1
@@ -217,8 +229,8 @@ const updateOcrKey = (index: OcrPlatform, field: 'appkey' | 'key', val: string) 
 // 只需 AppKey、无需 SecretKey 的翻译引擎
 const singleKeyPlatforms = ['deepseek', 'qwen', 'kimi', 'glm', 'minimax', 'hunyuan', 'deepl', 'qiniu', 'spark']
 // AI 引擎的第二个字段是「模型名」，允许用户自定义模型版本（留空则用内置默认模型）
-const modelEditablePlatforms = ['deepseek', 'qwen', 'kimi', 'glm', 'minimax', 'hunyuan', 'qiniu', 'ollama', 'spark', 'siliconflow']
-type ApiKeyMap = Record<string, { appkey: string; key: string }>
+const modelEditablePlatforms = ['deepseek', 'qwen', 'kimi', 'glm', 'minimax', 'hunyuan', 'qiniu', 'ollama', 'spark', 'siliconflow', 'custom']
+type ApiKeyMap = Record<string, { appkey: string; key: string; baseUrl?: string }>
 
 const translationKeyEngines = computed(() =>
   Object.keys(wordsStore.userApiKeys)
@@ -235,13 +247,15 @@ const hasKey = (keys: ApiKeyMap, name: string) => !!(keys[name]?.appkey || keys[
 
 // 第二个字段的标题：AI 引擎是模型名，其余是 SecretKey
 const keyFieldLabel = (platform: string) =>
-  modelEditablePlatforms.includes(platform) ? '模型名（可选）' : 'SecretKey'
+  platform === 'custom' ? '模型 ID（必填）' : modelEditablePlatforms.includes(platform) ? '模型名（可选）' : 'SecretKey'
 
 // 第二个字段是否禁用：AI 引擎可编辑模型名，但使用内置共享 key 时锁死（防止改成付费模型扣内置 key 持有人的钱）
 const userAppkeyOf = (platform: string) =>
   (wordsStore.userApiKeys as ApiKeyMap)[platform]?.appkey?.trim()
 
 const keyFieldDisabled = (platform: string) => {
+  // 自定义引擎没有内置共享 key，模型 ID 不需要跟随 API Key 锁定
+  if (platform === 'custom') return false
   if (modelEditablePlatforms.includes(platform)) {
     return !userAppkeyOf(platform)
   }
@@ -254,6 +268,7 @@ const keyPlaceholders = (platform: string) => {
   if (platform === 'xftrans') return { appkey: '必填，APPID:APIKey（冒号分隔）', key: '必填，APISecret' }
   if (platform === 'spark') return { appkey: 'MaaS 平台填 ak- 开头的 APIKey；旧平台填 APIPassword', key: 'MaaS 必填服务卡片 modelId；旧平台留空默认 lite' }
   if (platform === 'siliconflow') return { appkey: '必填，硅基流动 API Key', key: '留空默认 tencent/Hunyuan-MT-7B' }
+  if (platform === 'custom') return { appkey: '必填，服务商 API Key', key: '必填，模型 ID，如 gpt-4o-mini' }
   if (modelEditablePlatforms.includes(platform)) {
     const defaultModel = (AppInfo as Record<string, { appkey: string; key: string }>)[platform]?.key
     const usingBuiltin = !userAppkeyOf(platform)

@@ -166,7 +166,7 @@ const handleFileImport = (event: Event) => {
         if (settings.keys) {
           Object.entries(settings.keys).forEach(([platform, keys]: [string, any]) => {
             if (keys.appkey !== undefined && keys.key !== undefined) {
-              wordsStore.setApiKey(platform as TranslationPlatform, keys.appkey, keys.key)
+              wordsStore.setApiKey(platform as TranslationPlatform, keys.appkey, keys.key, keys.baseUrl)
             }
           })
         }

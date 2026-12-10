@@ -18,6 +18,8 @@ export interface ShortcutsSwitchType {
 export type KeyType = Record<TranslationPlatform, {
     appkey: string;
     key: string;
+    /** 自定义引擎（custom）的服务地址；其余平台不使用 */
+    baseUrl?: string;
 }>;
 export type OcrKeyType = Record<OcrPlatform, {
     appkey: string;
