@@ -16,6 +16,21 @@ interface Window {
         clipboardWriteText: (text: string) => Promise<void>
         platform: string
         onGlobalShortcut: (callback: (action: string, text?: string) => void) => void
+        /** 读取当前全局快捷键生效表与最近一次注册失败项 */
+        getGlobalShortcuts?: () => Promise<{
+            bindings: Record<string, string>
+            failed: Array<{ action: string; accelerator?: string }>
+        }>
+        /** 应用新的全局快捷键；失败时主进程已回滚到上一组键位 */
+        setGlobalShortcut?: (bindings: Record<string, string>) => Promise<{
+            ok: boolean
+            failed: Array<{ action: string; accelerator?: string }>
+            bindings?: Record<string, string>
+        }>
+        /** 启动时全局快捷键注册失败的提示（监听注册前的通知会补发） */
+        onGlobalShortcutError?: (callback: (payload: {
+            failed: Array<{ action: string; accelerator?: string }>
+        }) => void) => void
         setWindowOpacity: (opacity: number) => Promise<void>
         getWindowOpacity: () => Promise<number>
         getCursorScreenPoint?: () => Promise<{ x: number; y: number } | null>

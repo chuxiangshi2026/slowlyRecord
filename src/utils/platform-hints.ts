@@ -5,27 +5,27 @@
  * 这类平台语义的文案必须按端区分，避免在桌面版里写"在 uTools 输入框输入…"。
  */
 import { isElectron, isUtools, isWeb } from '@/adapters/platform'
+import {
+  GLOBAL_SHORTCUT_ACTIONS,
+  mergeGlobalShortcutBindings,
+} from '@/utils/global-shortcuts'
+import { formatBinding } from '@/utils/shortcuts'
 
-/** 是否 macOS（mac 上 Electron 的 CommandOrControl 映射为 Cmd） */
-function isMac(): boolean {
-  return typeof navigator !== 'undefined' && /Mac/i.test(navigator.platform || '')
-}
+/** Electron 主进程注册的应用级全局快捷键（默认键位，真实生效值以用户配置为准） */
+export const APP_GLOBAL_SHORTCUTS = GLOBAL_SHORTCUT_ACTIONS.map(item => ({
+  keys: formatBinding(item.defaultBinding),
+  desc: item.label,
+}))
 
-/** Electron 主进程注册的应用级全局快捷键（与 electron/main.cjs 的 registerGlobalShortcuts 对应） */
-export const APP_GLOBAL_SHORTCUTS = [
-  { keys: 'Ctrl + Shift + W', desc: '显示 / 隐藏主窗口' },
-  { keys: 'Ctrl + Shift + S', desc: '截图翻译' },
-  { keys: 'Ctrl + Shift + T', desc: '划词翻译' },
-  { keys: 'Ctrl + Shift + A', desc: '划词添加' },
-]
-
-/** 按平台替换修饰键显示（mac 用 Cmd） */
-export function platformShortcutRows(): Array<{ desc: string; keys: string }> {
-  const mac = isMac()
-  return APP_GLOBAL_SHORTCUTS.map(({ keys, desc }) => ({
-    desc,
-    keys: mac ? keys.replace(/Ctrl/g, 'Cmd') : keys,
-  }))
+/**
+ * 按平台生成全局快捷键一览；传入用户覆盖表时展示生效键位（停用项不显示）。
+ * 键位展示统一走 formatBinding（mac 上 Ctrl 显示为 Cmd）。
+ */
+export function platformShortcutRows(bindings?: Record<string, string>): Array<{ desc: string; keys: string }> {
+  const effective = mergeGlobalShortcutBindings(bindings)
+  return GLOBAL_SHORTCUT_ACTIONS
+    .filter(item => effective[item.id])
+    .map(item => ({ desc: item.label, keys: formatBinding(effective[item.id]) }))
 }
 
 /**

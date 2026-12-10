@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import type { Word, TranslationPlatform, OcrPlatform, MemoryFirmnessType } from '@/types/words'
 
@@ -900,6 +900,143 @@ describe('useWordsStore', () => {
       expect(store.effectiveShortcutBindings['list.forget']).toBe('f')
       expect(store.effectiveShortcutBindings['dictation.play']).toBe('')
       expect(readWrittenShortcuts().bindings['list.forget']).toBe('f')
+    })
+  })
+
+  describe('globalShortcutBindings Electron 全局快捷键配置', () => {
+    const originalWindow = (globalThis as any).window
+    const setElectronApi = (api?: Record<string, unknown>) => {
+      ;(globalThis as any).window = api ? { electronAPI: api } : {}
+    }
+
+    afterEach(() => {
+      if (originalWindow === undefined) delete (globalThis as any).window
+      else (globalThis as any).window = originalWindow
+    })
+
+    it('默认覆盖为空，生效表等于现有默认键位', () => {
+      const store = useWordsStore()
+      expect(store.globalShortcutBindings).toEqual({})
+      expect(store.effectiveGlobalShortcutBindings).toEqual({
+        'toggle-window': 'ctrl+shift+w',
+        'screen-capture': 'ctrl+shift+s',
+        'quick-translate': 'ctrl+shift+t',
+        'word-select': 'ctrl+shift+a',
+      })
+    })
+
+    it('改键成功：先注册再落库，覆盖表与 user-set 同步', async () => {
+      const store = useWordsStore()
+      const setGlobalShortcut = vi.fn(async () => ({ok: true, failed: [] as any[]}))
+      setElectronApi({setGlobalShortcut})
+      const mockUserSet = { shortcutEnabled: true }
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet as any)
+      vi.mocked(addAndUpdateSetDb).mockResolvedValue({ ok: true } as any)
+
+      const res = await store.setGlobalShortcutBinding('quick-translate', 'Ctrl + Alt + K')
+
+      expect(res.ok).toBe(true)
+      expect(store.globalShortcutBindings).toEqual({ 'quick-translate': 'ctrl+alt+k' })
+      expect(store.effectiveGlobalShortcutBindings['quick-translate']).toBe('ctrl+alt+k')
+      expect(setGlobalShortcut).toHaveBeenCalledWith(expect.objectContaining({
+        'quick-translate': 'ctrl+alt+k',
+        'toggle-window': 'ctrl+shift+w',
+      }))
+      expect(mockUserSet).toHaveProperty('globalShortcutBindings', { 'quick-translate': 'ctrl+alt+k' })
+    })
+
+    it('注册失败：主进程已回滚，store 也回滚覆盖表且不落库', async () => {
+      const store = useWordsStore()
+      store.globalShortcutBindings = {'quick-translate': 'ctrl+alt+k'}
+      const setGlobalShortcut = vi.fn(async () => ({
+        ok: false,
+        failed: [{action: 'quick-translate', accelerator: 'ctrl+alt+u'}],
+      }))
+      setElectronApi({setGlobalShortcut})
+      vi.mocked(getSetDb).mockReturnValue({} as any)
+
+      const res = await store.setGlobalShortcutBinding('quick-translate', 'ctrl+alt+u')
+
+      expect(res.ok).toBe(false)
+      expect(res.message).toContain('划词翻译')
+      expect(store.globalShortcutBindings).toEqual({ 'quick-translate': 'ctrl+alt+k' })
+      expect(addAndUpdateSetDb).not.toHaveBeenCalled()
+    })
+
+    it('空字符串停用单项；设回默认键位清除覆盖', async () => {
+      const store = useWordsStore()
+      const setGlobalShortcut = vi.fn(async () => ({ok: true, failed: [] as any[]}))
+      setElectronApi({setGlobalShortcut})
+      vi.mocked(getSetDb).mockReturnValue({} as any)
+
+      await store.setGlobalShortcutBinding('screen-capture', '')
+      expect(store.globalShortcutBindings).toEqual({ 'screen-capture': '' })
+      expect(store.effectiveGlobalShortcutBindings['screen-capture']).toBe('')
+
+      await store.setGlobalShortcutBinding('screen-capture', 'ctrl+shift+s')
+      expect(store.globalShortcutBindings).toEqual({})
+      expect(store.effectiveGlobalShortcutBindings['screen-capture']).toBe('ctrl+shift+s')
+    })
+
+    it('拒绝危险/无修饰键位且不调用主进程', async () => {
+      const store = useWordsStore()
+      const setGlobalShortcut = vi.fn(async () => ({ok: true, failed: [] as any[]}))
+      setElectronApi({setGlobalShortcut})
+
+      const dangerous = await store.setGlobalShortcutBinding('toggle-window', 'ctrl+w')
+      const noModifier = await store.setGlobalShortcutBinding('toggle-window', 'w')
+
+      expect(dangerous.ok).toBe(false)
+      expect(noModifier.ok).toBe(false)
+      expect(store.globalShortcutBindings).toEqual({})
+      expect(setGlobalShortcut).not.toHaveBeenCalled()
+    })
+
+    it('resetGlobalShortcutBindings 恢复全部默认并推送主进程', async () => {
+      const store = useWordsStore()
+      store.globalShortcutBindings = {'toggle-window': 'ctrl+alt+t', 'screen-capture': ''}
+      const setGlobalShortcut = vi.fn(async () => ({ok: true, failed: [] as any[]}))
+      setElectronApi({setGlobalShortcut})
+      vi.mocked(getSetDb).mockReturnValue({} as any)
+
+      const res = await store.resetGlobalShortcutBindings()
+
+      expect(res.ok).toBe(true)
+      expect(store.globalShortcutBindings).toEqual({})
+      expect(setGlobalShortcut).toHaveBeenCalledWith({
+        'toggle-window': 'ctrl+shift+w',
+        'screen-capture': 'ctrl+shift+s',
+        'quick-translate': 'ctrl+shift+t',
+        'word-select': 'ctrl+shift+a',
+      })
+    })
+
+    it('syncGlobalShortcutsFromUserSet 清洗回填未知动作/危险键位', () => {
+      const store = useWordsStore()
+      vi.mocked(getSetDb).mockReturnValue({
+        globalShortcutBindings: {
+          'toggle-window': 'ctrl+alt+t',
+          'screen-capture': '',
+          'quick-translate': 'ctrl+w',
+          'bad.action': 'ctrl+b',
+        },
+      } as any)
+
+      store.syncGlobalShortcutsFromUserSet()
+
+      expect(store.globalShortcutBindings).toEqual({ 'toggle-window': 'ctrl+alt+t', 'screen-capture': '' })
+      expect(store.effectiveGlobalShortcutBindings['quick-translate']).toBe('ctrl+shift+t')
+    })
+
+    it('非 Electron 环境无 electronAPI 时改键只更新本地配置', async () => {
+      const store = useWordsStore()
+      setElectronApi()
+      vi.mocked(getSetDb).mockReturnValue({} as any)
+
+      const res = await store.setGlobalShortcutBinding('word-select', 'ctrl+alt+x')
+
+      expect(res.ok).toBe(true)
+      expect(store.effectiveGlobalShortcutBindings['word-select']).toBe('ctrl+alt+x')
     })
   })
 

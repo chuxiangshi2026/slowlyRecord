@@ -19,6 +19,19 @@ function bingRequest(url, options, body) {
 
 let bingPageCache = null
 
+// 启动时全局热键注册失败的通知可能早于渲染层监听（did-finish-load 早于 Vue 挂载），
+// 缓存最后一次负载，监听注册时补发，避免提示丢失
+let globalShortcutError = null
+const globalShortcutErrorCallbacks = []
+ipcRenderer.on('global-shortcut-error', (_event, payload) => {
+  globalShortcutError = payload
+  for (const callback of globalShortcutErrorCallbacks) {
+    try {
+      callback(payload)
+    } catch { /* 渲染层回调异常不影响其他监听 */ }
+  }
+})
+
 async function getBingPageToken() {
   if (bingPageCache && Date.now() < bingPageCache.expiresAt) return bingPageCache
   const res = await bingRequest('https://cn.bing.com/translator', {
@@ -115,6 +128,15 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // 全局快捷键监听
   onGlobalShortcut: (callback) => {
     ipcRenderer.on('global-shortcut', (_event, action, text) => callback(action, text))
+  },
+
+  // 全局快捷键配置：读取当前生效表 / 应用新键位（失败时主进程已回滚）/ 启动注册失败通知
+  getGlobalShortcuts: () => ipcRenderer.invoke('getGlobalShortcuts'),
+  setGlobalShortcut: (bindings) => ipcRenderer.invoke('setGlobalShortcut', bindings),
+  onGlobalShortcutError: (callback) => {
+    // 主进程在 did-finish-load 时推送，可能早于渲染层注册监听；这里缓存最新一次，注册时补发
+    if (globalShortcutError) callback(globalShortcutError)
+    globalShortcutErrorCallbacks.push(callback)
   },
 
   // ===== 子窗口管理（专注模式 / 输入法键盘悬浮窗） =====

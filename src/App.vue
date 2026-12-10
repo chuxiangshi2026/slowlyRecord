@@ -70,6 +70,7 @@ import {getNotificationAdapter} from "@/adapters/notification.ts";
 import {applyPersistedStatsPrefs} from "@/utils/stats";
 import {RETIRED_MODEL_NAMES} from "@/config.ts";
 import {isStoreLocalOnly} from "@/adapters/local-bulk-store";
+import {formatGlobalShortcutFailureMessage} from "@/utils/global-shortcuts";
 import type {OcrPlatform, TranslationPlatform} from "@/types/words";
 import {isUtools as checkIsUtools} from "@/adapters/platform";
 import {hideMainWindow, showMainWindow} from "@/adapters/window";
@@ -107,6 +108,15 @@ function reportEnterError(e: any) {
   ElMessage.warning('操作执行失败，请重试');
 }
 
+// Electron 全局热键注册失败提示去重：主进程 did-finish-load 的通知与渲染层启动推送可能命中同一批失败键位
+let lastGlobalShortcutFailureSignature = '';
+function notifyGlobalShortcutFailures(failed: Array<{ action: string }> | undefined, message: string) {
+  const signature = (failed || []).map(item => item.action).sort().join(',');
+  if (signature && signature === lastGlobalShortcutFailureSignature) return;
+  lastGlobalShortcutFailureSignature = signature;
+  ElMessage.warning(message);
+}
+
 // 接管 enter 事件：index.html 内联脚本早注册的队列转发到此停止（置 live 后其回调不再入队）
 ;(window as any).__pluginEnterLive = true
 ;(window as any).utools?.onPluginEnter?.(async (action: any) => {
@@ -132,6 +142,13 @@ if ((window as any).electronAPI?.onGlobalShortcut) {
         debugLog('截图翻译快捷键处理失败:', e);
       });
     }
+  });
+}
+
+// Electron 启动时全局热键可能已被其他程序占用：主进程在页面加载完成后推送失败项
+if ((window as any).electronAPI?.onGlobalShortcutError) {
+  (window as any).electronAPI.onGlobalShortcutError((payload: { failed?: Array<{ action: string; accelerator?: string }> }) => {
+    notifyGlobalShortcutFailures(payload?.failed, formatGlobalShortcutFailureMessage(payload?.failed));
   });
 }
 
@@ -1074,6 +1091,17 @@ onMounted(async () => {
       }
     } catch (e) {
       console.error('加载用户设置失败:', e);
+    }
+
+    // Electron：以 user-set 中恢复的全局快捷键配置为准推给主进程（启动时主进程先用本地缓存注册）；
+    // 注册失败时主进程已回滚，这里只负责提示，界面仍如实展示已保存的配置
+    if (window.electronAPI?.setGlobalShortcut) {
+      wordsStore.syncGlobalShortcutsFromUserSet();
+      void wordsStore.syncGlobalShortcutsToMain().then((res) => {
+        if (!res.ok) {
+          notifyGlobalShortcutFailures(res.failed, res.message || '全局快捷键注册失败，请在设置中更换键位');
+        }
+      });
     }
   }
 

@@ -39,8 +39,19 @@ import {
   writeEffectiveShortcutBindings,
   type ShortcutScope,
 } from "@/utils/shortcuts.ts";
+import {
+  formatGlobalShortcutFailureMessage,
+  getGlobalShortcutAction,
+  mergeGlobalShortcutBindings,
+  sanitizeGlobalShortcutOverrides,
+  validateGlobalShortcutBinding,
+  type GlobalShortcutFailure,
+} from "@/utils/global-shortcuts.ts";
 
-type UserSetWithShortcuts = UserSetType & { shortcutBindings?: Record<string, string> };
+type UserSetWithShortcuts = UserSetType & {
+    shortcutBindings?: Record<string, string>;
+    globalShortcutBindings?: Record<string, string>;
+};
 
 // 默认专注模式设置
 const defaultFocusMode: FocusModeSettings = {
@@ -179,6 +190,8 @@ export const useWordsStore =
                 appBg.value = {...defaultAppBg(), ...appBg.value};
                 // 启动时按水合后的覆盖表重写一次 sr-shortcuts（uTools 下同步从 user-set 补齐）
                 syncShortcutBindingsFromUserSet();
+                // Electron 全局快捷键覆盖表同样以 user-set 为准回填；注册由 App.vue 挂载后统一推送
+                syncGlobalShortcutsFromUserSet();
             }
             // 添加单词后自动退出插件
             const pluginStatus = ref(false);
@@ -188,6 +201,10 @@ export const useWordsStore =
             const shortcutBindings = ref<Record<string, string>>({});
             // 合并默认键位后的生效表，整体写入 localStorage['sr-shortcuts'] 供专注窗读取
             const effectiveShortcutBindings = computed(() => mergeShortcutBindings(shortcutBindings.value));
+            // Electron 应用级全局快捷键覆盖表：key 为动作 id（toggle-window 等），'' 表示停用该项；
+            // uTools/Web 无全局热键能力，字段仍随同步/备份走，换到 Electron 端才生效
+            const globalShortcutBindings = ref<Record<string, string>>({});
+            const effectiveGlobalShortcutBindings = computed(() => mergeGlobalShortcutBindings(globalShortcutBindings.value));
             // 主窗口透明度 (0.3 - 1.0)，仅 Electron 有效
             const mainWindowOpacity = ref(1.0);
             // 选中单词时自动发音
@@ -496,6 +513,115 @@ export const useWordsStore =
                     if (!scope || key.startsWith(`${scope}.`)) delete next[key];
                 }
                 applyShortcutOverrides(next);
+            }
+
+            // ==================== Electron 全局快捷键 ====================
+
+            function saveGlobalShortcutBindingsToUserSet(): Promise<unknown> {
+                try {
+                    let userSet = getSetDb() as UserSetWithShortcuts | null;
+                    if (!userSet) {
+                        userSet = initUserSet() as UserSetWithShortcuts;
+                    }
+                    userSet.globalShortcutBindings = {...globalShortcutBindings.value};
+                    return addAndUpdateSetDb(userSet)
+                        .catch((e) => {
+                            log.e('保存全局快捷键配置到数据库失败', e);
+                            return false;
+                        });
+                } catch (e) {
+                    log.e('保存全局快捷键配置失败', e);
+                    return Promise.resolve(false);
+                }
+            }
+
+            /** 从 user-set 回填全局快捷键覆盖（同步恢复/换机后不必等用户重新改键） */
+            function syncGlobalShortcutsFromUserSet() {
+                try {
+                    const userSet = getSetDb() as UserSetWithShortcuts | null;
+                    if (userSet?.globalShortcutBindings && typeof userSet.globalShortcutBindings === 'object') {
+                        const next = sanitizeGlobalShortcutOverrides(userSet.globalShortcutBindings);
+                        if (JSON.stringify(next) !== JSON.stringify(globalShortcutBindings.value)) {
+                            globalShortcutBindings.value = next;
+                        }
+                    }
+                } catch {
+                    // DB 适配器未就绪时沿用 localStorage 水合结果
+                }
+            }
+
+            /**
+             * 把当前生效表推给 Electron 主进程注册；uTools/Web 无此能力时静默跳过。
+             * 失败时主进程已回滚到上一组键位，这里只返回失败项供调用方提示/回滚界面状态。
+             */
+            async function syncGlobalShortcutsToMain(): Promise<{ ok: boolean; message?: string; failed?: GlobalShortcutFailure[] }> {
+                const api = typeof window !== 'undefined' ? window.electronAPI : undefined;
+                if (!api?.setGlobalShortcut) return {ok: true};
+                try {
+                    const result = await api.setGlobalShortcut({...effectiveGlobalShortcutBindings.value});
+                    if (result?.ok) return {ok: true};
+                    return {
+                        ok: false,
+                        failed: result?.failed || [],
+                        message: formatGlobalShortcutFailureMessage(result?.failed, false),
+                    };
+                } catch (e) {
+                    log.e('应用全局快捷键失败', e);
+                    return {ok: false, message: '全局快捷键注册失败，请稍后重试'};
+                }
+            }
+
+            /**
+             * 应用一组全局快捷键覆盖：先注册、成功后才落库；注册失败回滚内存/界面状态。
+             * 配置落库延迟到注册成功之后，避免主进程回滚后数据库里留下未生效的键位。
+             */
+            async function applyGlobalShortcutOverrides(
+                next: Record<string, string>,
+                previous: Record<string, string>,
+            ): Promise<{ ok: boolean; message?: string }> {
+                globalShortcutBindings.value = next;
+                const result = await syncGlobalShortcutsToMain();
+                if (result.ok) {
+                    void saveGlobalShortcutBindingsToUserSet();
+                    return {ok: true};
+                }
+                globalShortcutBindings.value = previous;
+                const message = result.failed?.length
+                    ? formatGlobalShortcutFailureMessage(result.failed, true)
+                    : (result.message || '全局快捷键注册失败，已恢复原设置');
+                return {ok: false, message};
+            }
+
+            /** 设置单个全局快捷键；binding 为 '' 表示停用该项，设回默认键位时自动清除覆盖 */
+            async function setGlobalShortcutBinding(actionId: string, binding: string): Promise<{ ok: boolean; message?: string }> {
+                const def = getGlobalShortcutAction(actionId);
+                if (!def) return {ok: false, message: '未知的全局快捷键动作'};
+                const previous = {...globalShortcutBindings.value};
+                const next = {...previous};
+                if (binding === '') {
+                    next[actionId] = '';
+                } else {
+                    const check = validateGlobalShortcutBinding(binding);
+                    if (!check.valid) return {ok: false, message: check.reason};
+                    if (check.binding === def.defaultBinding) {
+                        delete next[actionId];
+                    } else {
+                        next[actionId] = check.binding;
+                    }
+                }
+                return applyGlobalShortcutOverrides(next, previous);
+            }
+
+            /** 批量导入全局快捷键覆盖（配置导入/同步恢复用），失败时保持原配置 */
+            async function setGlobalShortcutBindings(overrides: Record<string, unknown>): Promise<{ ok: boolean; message?: string }> {
+                const previous = {...globalShortcutBindings.value};
+                return applyGlobalShortcutOverrides(sanitizeGlobalShortcutOverrides(overrides), previous);
+            }
+
+            /** 全部恢复默认全局快捷键 */
+            async function resetGlobalShortcutBindings(): Promise<{ ok: boolean; message?: string }> {
+                const previous = {...globalShortcutBindings.value};
+                return applyGlobalShortcutOverrides({}, previous);
             }
 
             /**
@@ -1258,6 +1384,8 @@ export const useWordsStore =
                 shortcutEnabled,
                 shortcutBindings,
                 effectiveShortcutBindings,
+                globalShortcutBindings,
+                effectiveGlobalShortcutBindings,
                 mainWindowOpacity,
                 autoSpeak,
                 eyeCare,
@@ -1282,6 +1410,11 @@ export const useWordsStore =
                 setShortcutBindings,
                 resetShortcutBindings,
                 syncShortcutBindingsFromUserSet,
+                setGlobalShortcutBinding,
+                setGlobalShortcutBindings,
+                resetGlobalShortcutBindings,
+                syncGlobalShortcutsFromUserSet,
+                syncGlobalShortcutsToMain,
                 setMainWindowOpacity,
                 applyRgbaOpacity,
                 setAutoSpeak,
@@ -1331,6 +1464,7 @@ export const useWordsStore =
                     'pluginStatus',
                     'shortcutEnabled',
                     'shortcutBindings',
+                    'globalShortcutBindings',
                     'mainWindowOpacity',
                     'autoSpeak',
                     'eyeCare',

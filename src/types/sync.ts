@@ -60,6 +60,8 @@ export interface SyncUserSettings {
   uiZoom?: number
   /** 页内快捷键用户覆盖表（'' 表示禁用该项，未列出的动作用默认键位）；可选，旧端收到忽略、旧包缺省保持本地值 */
   shortcutBindings?: Record<string, string>
+  /** Electron 应用级全局快捷键覆盖表（'' 表示停用该项）；可选，无全局能力的端收到忽略 */
+  globalShortcutBindings?: Record<string, string>
 }
 
 /** 文本记忆同步数据 */

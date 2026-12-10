@@ -62,6 +62,7 @@ const exportConfig = () => {
       pluginStatus: userSet.pluginStatus,
       shortcutEnabled: userSet.shortcutEnabled,
       shortcutBindings: (userSet as { shortcutBindings?: Record<string, string> }).shortcutBindings ?? {},
+      globalShortcutBindings: (userSet as { globalShortcutBindings?: Record<string, string> }).globalShortcutBindings ?? {},
       translationPlatform: userSet.translationPlatform,
       ocrPlatform: userSet.ocrPlatform,
       memoryFirmness: userSet.memoryFirmness,
@@ -120,9 +121,10 @@ const handleFileImport = (event: Event) => {
           cancelButtonText: '取消',
           type: 'warning'
         }
-      ).then(() => {
+      ).then(async () => {
         // 应用配置
         const settings = configData.settings
+        let globalShortcutImportFailed = false
 
         // 更新 store
         if (settings.pluginStatus !== undefined) {
@@ -133,6 +135,13 @@ const handleFileImport = (event: Event) => {
         }
         if (settings.shortcutBindings !== undefined) {
           wordsStore.setShortcutBindings(settings.shortcutBindings)
+        }
+        if (settings.globalShortcutBindings !== undefined) {
+          const result = await wordsStore.setGlobalShortcutBindings(settings.globalShortcutBindings)
+          if (!result.ok) {
+            globalShortcutImportFailed = true
+            ElMessage.warning(result.message || '全局快捷键注册失败，已保留原配置')
+          }
         }
         if (settings.translationPlatform) {
           wordsStore.setTranslationPlatform(settings.translationPlatform)
@@ -171,7 +180,7 @@ const handleFileImport = (event: Event) => {
           })
         }
 
-        ElMessage.success('配置导入成功')
+        ElMessage.success(globalShortcutImportFailed ? '配置导入成功（全局快捷键注册失败，已保留原键位）' : '配置导入成功')
       }).catch(() => {
         // 用户取消
       })

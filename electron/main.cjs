@@ -15,6 +15,9 @@ let tray = null
 // 窗口状态文件路径
 const windowStatePath = path.join(app.getPath('userData'), 'window-state.json')
 
+// 全局快捷键配置路径：渲染进程改键后经 IPC 写入，下次启动在窗口就绪前先按此注册
+const globalShortcutsPath = path.join(app.getPath('userData'), 'global-shortcuts.json')
+
 function loadWindowState() {
   try {
     if (fs.existsSync(windowStatePath)) {
@@ -69,6 +72,12 @@ function createWindow() {
   } else {
     mainWindow.loadFile(path.join(__dirname, 'index.html'))
   }
+
+  // 启动时热键可能因被其他程序占用而注册失败：页面就绪后通知渲染层提示用户
+  mainWindow.webContents.on('did-finish-load', () => {
+    if (pendingGlobalShortcutFailures.length === 0) return
+    mainWindow?.webContents.send('global-shortcut-error', {failed: pendingGlobalShortcutFailures})
+  })
 
   // 临时：打开 DevTools 便于调试白屏问题，调试完毕后删除此行
   // mainWindow.webContents.openDevTools()
@@ -168,43 +177,284 @@ app.whenReady().then(() => {
   })
 })
 
-function registerGlobalShortcuts() {
-  // Ctrl/Cmd + Shift + W: 显示/隐藏窗口
-  globalShortcut.register('CommandOrControl+Shift+W', () => {
-    if (mainWindow) {
-      if (mainWindow.isVisible()) {
-        mainWindow.hide()
-      } else {
-        mainWindow.show()
-        mainWindow.focus()
-      }
+// ==================== 应用级全局快捷键 ====================
+// 与 src/utils/global-shortcuts.ts 的动作清单/默认键位/校验规则保持一致；
+// 主进程侧独立实现是为了不依赖渲染层构建产物，也能在页面加载前完成注册。
+const GLOBAL_SHORTCUT_ACTIONS = [
+  { id: 'toggle-window', label: '显示 / 隐藏主窗口', defaultBinding: 'ctrl+shift+w' },
+  { id: 'screen-capture', label: '截图翻译', defaultBinding: 'ctrl+shift+s' },
+  { id: 'quick-translate', label: '划词翻译', defaultBinding: 'ctrl+shift+t' },
+  { id: 'word-select', label: '划词添加', defaultBinding: 'ctrl+shift+a' },
+]
+const GLOBAL_SHORTCUT_DEFAULT_BINDINGS = Object.fromEntries(
+  GLOBAL_SHORTCUT_ACTIONS.map(item => [item.id, item.defaultBinding]),
+)
+const ALLOWED_DEFAULT_GLOBAL_BINDINGS = new Set(Object.values(GLOBAL_SHORTCUT_DEFAULT_BINDINGS))
+// 会直接关窗/退出应用/刷新的组合（默认组合除外），禁止注册为全局热键
+const DANGEROUS_GLOBAL_BINDINGS = new Set([
+  'ctrl+w', 'ctrl+q', 'ctrl+n', 'ctrl+t', 'ctrl+r', 'ctrl+f5', 'alt+f4',
+  'meta+w', 'meta+q', 'meta+n', 'meta+t', 'meta+r',
+])
+const GLOBAL_NAMED_MAIN_KEYS = new Set([
+  'space', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown',
+  'escape', 'enter', 'backspace', 'delete', 'insert',
+  'home', 'end', 'pageup', 'pagedown', 'tab',
+])
+const GLOBAL_ACCELERATOR_KEY_NAMES = {
+  space: 'Space',
+  arrowleft: 'Left',
+  arrowright: 'Right',
+  arrowup: 'Up',
+  arrowdown: 'Down',
+  escape: 'Escape',
+  enter: 'Return',
+  backspace: 'Backspace',
+  delete: 'Delete',
+  insert: 'Insert',
+  home: 'Home',
+  end: 'End',
+  pageup: 'PageUp',
+  pagedown: 'PageDown',
+  tab: 'Tab',
+}
+const GLOBAL_IGNORED_MAIN_KEYS = new Set([
+  'control', 'alt', 'shift', 'meta', 'os', 'command', 'cmd', 'win', 'super', 'hyper',
+  'capslock', 'numlock', 'scrolllock', 'fn', 'fnlock', 'dead', 'unidentified', 'process',
+])
+
+// 当前已成功注册的键位：action → {binding, accelerator}
+let activeGlobalShortcuts = new Map()
+// 最近一次成功应用（或从配置文件载入）的生效表，getGlobalShortcuts 返回给渲染层
+let desiredGlobalShortcutBindings = { ...GLOBAL_SHORTCUT_DEFAULT_BINDINGS }
+// 启动注册失败项：did-finish-load 时推送给渲染层提示用户
+let pendingGlobalShortcutFailures = []
+
+function normalizeGlobalBinding(raw) {
+  if (typeof raw !== 'string') return ''
+  if (raw === ' ') return 'space'
+  const trimmed = raw.trim().toLowerCase()
+  if (!trimmed) return ''
+  const parts = trimmed.split('+').map(part => part.trim()).filter(Boolean)
+  if (parts.length === 0) return ''
+  let ctrl = false
+  let alt = false
+  let shift = false
+  let meta = false
+  let mainKey = ''
+  for (const part of parts) {
+    if (part === 'ctrl' || part === 'control') ctrl = true
+    else if (part === 'alt' || part === 'option') alt = true
+    else if (part === 'shift') shift = true
+    else if (part === 'meta' || part === 'cmd' || part === 'command' || part === 'win' || part === 'os') meta = true
+    else if (!mainKey) mainKey = part === 'esc' ? 'escape' : part
+    else return ''
+  }
+  if (!mainKey || GLOBAL_IGNORED_MAIN_KEYS.has(mainKey)) return ''
+  return `${ctrl ? 'ctrl+' : ''}${alt ? 'alt+' : ''}${shift ? 'shift+' : ''}${meta ? 'meta+' : ''}${mainKey}`
+}
+
+function isSupportedGlobalMainKey(mainKey) {
+  return /^[a-z0-9]$/.test(mainKey)
+    || /^f([1-9]|1\d|2[0-4])$/.test(mainKey)
+    || GLOBAL_NAMED_MAIN_KEYS.has(mainKey)
+}
+
+/** 校验键位：必须含 ctrl/alt/meta，主键受支持，且不是危险组合（默认组合放行） */
+function isAllowedGlobalBinding(binding) {
+  const parts = binding.split('+')
+  const mainKey = parts[parts.length - 1]
+  if (!isSupportedGlobalMainKey(mainKey)) return false
+  if (!parts.slice(0, -1).some(part => part === 'ctrl' || part === 'alt' || part === 'meta')) return false
+  if (ALLOWED_DEFAULT_GLOBAL_BINDINGS.has(binding)) return true
+  return !DANGEROUS_GLOBAL_BINDINGS.has(binding)
+}
+
+function mergeGlobalShortcutBindings(raw) {
+  const source = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}
+  const merged = { ...GLOBAL_SHORTCUT_DEFAULT_BINDINGS }
+  for (const def of GLOBAL_SHORTCUT_ACTIONS) {
+    if (!Object.prototype.hasOwnProperty.call(source, def.id)) continue
+    const value = source[def.id]
+    if (value === '') {
+      merged[def.id] = ''
+    } else if (typeof value === 'string') {
+      const normalized = normalizeGlobalBinding(value)
+      if (normalized && isAllowedGlobalBinding(normalized)) merged[def.id] = normalized
     }
-  })
+  }
+  return merged
+}
 
-  // Ctrl/Cmd + Shift + S: 触发截图翻译
-  globalShortcut.register('CommandOrControl+Shift+S', () => {
+function toElectronAccelerator(binding) {
+  if (!binding) return null
+  const parts = binding.split('+')
+  const mainKey = parts.pop()
+  const keyName = GLOBAL_ACCELERATOR_KEY_NAMES[mainKey]
+    || (/^[a-z0-9]$/.test(mainKey) || /^f\d{1,2}$/.test(mainKey) ? mainKey.toUpperCase() : null)
+  if (!keyName) return null
+  const modifiers = []
+  for (const part of parts) {
+    if (part === 'ctrl') modifiers.push('CommandOrControl')
+    else if (part === 'alt') modifiers.push('Alt')
+    else if (part === 'shift') modifiers.push('Shift')
+    else if (part === 'meta') modifiers.push(process.platform === 'darwin' ? 'Command' : 'Super')
+  }
+  return [...modifiers, keyName].join('+')
+}
+
+function loadGlobalShortcutConfig() {
+  try {
+    if (!fs.existsSync(globalShortcutsPath)) return null
+    return JSON.parse(fs.readFileSync(globalShortcutsPath, 'utf-8'))
+  } catch (e) {
+    console.error('[Electron] 读取全局快捷键配置失败，回退默认键位:', e)
+    return null
+  }
+}
+
+function saveGlobalShortcutConfig(bindings) {
+  try {
+    fs.writeFileSync(globalShortcutsPath, JSON.stringify({ version: 1, bindings }, null, 2), 'utf-8')
+    return true
+  } catch (e) {
+    console.error('[Electron] 保存全局快捷键配置失败:', e)
+    return false
+  }
+}
+
+function runGlobalShortcutAction(action) {
+  if (action === 'toggle-window') {
+    if (!mainWindow) {
+      createWindow()
+      return
+    }
+    if (mainWindow.isVisible()) {
+      mainWindow.hide()
+    } else {
+      mainWindow.show()
+      mainWindow.focus()
+    }
+    return
+  }
+  // 截图翻译不需要剪贴板；划词翻译/添加读取剪贴板文本一并下发，渲染进程复用 uTools 划词流
+  const text = action === 'screen-capture' ? '' : (clipboard.readText() || '')
+  if (action === 'screen-capture') {
     mainWindow?.webContents.send('global-shortcut', 'screen-capture')
-    mainWindow?.show()
-    mainWindow?.focus()
-  })
-
-  // Ctrl/Cmd + Shift + T: 划词快速翻译（读取剪贴板文本一并下发，渲染进程复用 uTools 划词流）
-  globalShortcut.register('CommandOrControl+Shift+T', () => {
-    const text = clipboard.readText() || ''
+  } else if (action === 'quick-translate') {
     mainWindow?.webContents.send('global-shortcut', 'quick-translate', text)
-    mainWindow?.show()
-    mainWindow?.focus()
-  })
-
-  // Ctrl/Cmd + Shift + A: 划词添加（剪贴板内容收进单词/句子库）
-  globalShortcut.register('CommandOrControl+Shift+A', () => {
-    const text = clipboard.readText() || ''
+  } else if (action === 'word-select') {
     mainWindow?.webContents.send('global-shortcut', 'word-select', text)
-    mainWindow?.show()
-    mainWindow?.focus()
-  })
+  }
+  mainWindow?.show()
+  mainWindow?.focus()
+}
 
-  console.log('[Electron] 全局快捷键已注册')
+/**
+ * 按生效表重新注册：先注销当前全部，再逐个注册。
+ * 返回 {ok, failed}；调用方负责在失败时回滚到上一组键位。
+ */
+function registerGlobalShortcutSet(bindings) {
+  for (const entry of activeGlobalShortcuts.values()) {
+    globalShortcut.unregister(entry.accelerator)
+  }
+  activeGlobalShortcuts = new Map()
+  const failed = []
+  const seen = new Set()
+  for (const def of GLOBAL_SHORTCUT_ACTIONS) {
+    const binding = bindings[def.id]
+    if (!binding) continue
+    if (seen.has(binding)) {
+      failed.push({ action: def.id, accelerator: binding })
+      continue
+    }
+    seen.add(binding)
+    const accelerator = toElectronAccelerator(binding)
+    if (!accelerator) {
+      failed.push({ action: def.id, accelerator: binding })
+      continue
+    }
+    let registered = false
+    try {
+      registered = globalShortcut.register(accelerator, () => runGlobalShortcutAction(def.id))
+    } catch (e) {
+      console.error(`[Electron] 注册全局快捷键 ${accelerator} 失败:`, e)
+    }
+    if (!registered) {
+      failed.push({ action: def.id, accelerator: binding })
+      continue
+    }
+    activeGlobalShortcuts.set(def.id, { binding, accelerator })
+  }
+  return { ok: failed.length === 0, failed }
+}
+
+/**
+ * IPC 传入的原始覆盖表里是否有非法键位：非法/危险/空键位必须明确拒绝，
+ * 不能像启动读取配置文件那样静默回退默认（否则渲染层会以为改键成功）。
+ */
+function collectInvalidGlobalBindings(rawBindings) {
+  const source = rawBindings && typeof rawBindings === 'object' && !Array.isArray(rawBindings) ? rawBindings : {}
+  const invalid = []
+  for (const def of GLOBAL_SHORTCUT_ACTIONS) {
+    if (!Object.prototype.hasOwnProperty.call(source, def.id)) continue
+    const value = source[def.id]
+    if (value === '') continue
+    if (typeof value !== 'string') {
+      invalid.push({ action: def.id })
+      continue
+    }
+    const normalized = normalizeGlobalBinding(value)
+    if (!normalized || !isAllowedGlobalBinding(normalized)) {
+      invalid.push({ action: def.id, accelerator: normalized || value })
+    }
+  }
+  return invalid
+}
+
+/**
+ * 应用一组新的全局快捷键（渲染进程改键/同步恢复都走这里）。
+ * 任一键位注册失败都会整体回滚到上一组已生效键位，且不写配置文件。
+ */
+function applyGlobalShortcutBindings(rawBindings) {
+  const invalid = collectInvalidGlobalBindings(rawBindings)
+  if (invalid.length > 0) {
+    pendingGlobalShortcutFailures = invalid
+    return { ok: false, failed: invalid, bindings: { ...desiredGlobalShortcutBindings } }
+  }
+
+  const next = mergeGlobalShortcutBindings(rawBindings)
+  const previous = new Map(activeGlobalShortcuts)
+  const result = registerGlobalShortcutSet(next)
+  if (result.ok) {
+    desiredGlobalShortcutBindings = next
+    pendingGlobalShortcutFailures = []
+    saveGlobalShortcutConfig(next)
+    return { ok: true, failed: [], bindings: next }
+  }
+
+  // 回滚：恢复改键前已成功注册的键位
+  const rollbackBindings = Object.fromEntries(
+    GLOBAL_SHORTCUT_ACTIONS.map(def => [def.id, previous.get(def.id)?.binding || '']),
+  )
+  const rollback = registerGlobalShortcutSet(rollbackBindings)
+  if (!rollback.ok) {
+    console.error('[Electron] 全局快捷键回滚失败:', rollback.failed)
+  }
+  pendingGlobalShortcutFailures = result.failed
+  return { ok: false, failed: result.failed, bindings: { ...desiredGlobalShortcutBindings } }
+}
+
+/** 启动时按配置文件注册；失败项等页面加载完成后通知渲染层 */
+function registerGlobalShortcuts() {
+  const saved = loadGlobalShortcutConfig()
+  desiredGlobalShortcutBindings = mergeGlobalShortcutBindings(saved?.bindings)
+  const result = registerGlobalShortcutSet(desiredGlobalShortcutBindings)
+  if (result.ok) {
+    console.log('[Electron] 全局快捷键已注册')
+    return
+  }
+  pendingGlobalShortcutFailures = result.failed
+  console.warn('[Electron] 部分全局快捷键注册失败（可能被其他程序占用）:', result.failed)
 }
 
 // 所有窗口关闭时不退出（由托盘控制）；托盘不可用时直接退出
@@ -226,6 +476,15 @@ app.on('will-quit', () => {
 })
 
 // ==================== IPC 处理 ====================
+
+// 读取当前全局快捷键（生效表 + 启动/最近一次注册失败项），供设置页与 E2E 断言
+ipcMain.handle('getGlobalShortcuts', () => ({
+  bindings: { ...desiredGlobalShortcutBindings },
+  failed: pendingGlobalShortcutFailures,
+}))
+
+// 应用新的全局快捷键：失败时主进程已回滚，返回 failed 供渲染层提示
+ipcMain.handle('setGlobalShortcut', (_event, bindings) => applyGlobalShortcutBindings(bindings))
 
 // 文件选择对话框
 ipcMain.handle('showOpenDialog', async (_event, options) => {

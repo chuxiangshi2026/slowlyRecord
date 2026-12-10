@@ -13,7 +13,12 @@ import ShortcutSection from './ShortcutSection.vue'
 import {useWordsStore} from '@/stores/words'
 import {SHORTCUTS_STORAGE_KEY} from '@/utils/shortcuts'
 
-vi.mock('@/adapters/platform', () => ({isUtools: () => false, isElectron: () => false, isWeb: () => true}))
+const platformState = vi.hoisted(() => ({ electron: false }))
+vi.mock('@/adapters/platform', () => ({
+  isUtools: () => false,
+  isElectron: () => platformState.electron,
+  isWeb: () => !platformState.electron,
+}))
 vi.mock('@/utils/user-set-db-util.ts', () => ({
   getSetDb: vi.fn(() => ({_id: 'user-set', shortcutEnabled: false})),
   addAndUpdateSetDb: vi.fn(async () => ({ok: true})),
@@ -253,5 +258,113 @@ describe('ShortcutSection.vue 快捷键自定义', () => {
     await flushPromises()
     expect(wrapper.findAll('.shortcut-row:not(.shortcut-row-head)')).toHaveLength(20)
     wrapper.unmount()
+  })
+
+  describe('Electron 全局快捷键', () => {
+    afterEach(() => {
+      platformState.electron = false
+      delete (window as any).electronAPI
+    })
+
+    function mountElectron() {
+      platformState.electron = true
+      const setGlobalShortcut = vi.fn(async () => ({ok: true, failed: [] as any[]}))
+      ;(window as any).electronAPI = {setGlobalShortcut}
+      const mounted = mountSection()
+      return {...mounted, setGlobalShortcut}
+    }
+
+    const globalRow = (wrapper: ReturnType<typeof mountSection>['wrapper'], label: string) =>
+      wrapper.find('.global-shortcut-list')
+        .findAll('.shortcut-row:not(.shortcut-row-head)')
+        .find(r => r.find('.col-label').text().includes(label))!
+
+    it('Electron 渲染 4 个可编辑全局快捷键行，Web 不渲染', () => {
+      const {wrapper} = mountSection()
+      expect(wrapper.find('.global-shortcut-list').exists()).toBe(false)
+      wrapper.unmount()
+
+      const electron = mountElectron()
+      const rows = electron.wrapper.findAll('.global-shortcut-list .shortcut-row:not(.shortcut-row-head)')
+      expect(rows).toHaveLength(4)
+      expect(globalRow(electron.wrapper, '划词翻译').find('.binding-button').text()).toBe('Ctrl + Shift + T')
+      expect(electron.wrapper.text()).toContain('必须包含 Ctrl / Alt / Cmd 修饰键')
+      electron.wrapper.unmount()
+    })
+
+    it('捕获组合键后立即调用主进程并写入 store', async () => {
+      const {wrapper, store, setGlobalShortcut} = mountElectron()
+      const row = globalRow(wrapper, '划词翻译')
+
+      await row.find('.binding-button').trigger('click')
+      await nextTick()
+      expect(row.find('.binding-capture').exists()).toBe(true)
+      pressCapture(row.find('.binding-capture').element, 'k', {ctrlKey: true, altKey: true})
+      await flushPromises()
+
+      expect(store.globalShortcutBindings).toEqual({ 'quick-translate': 'ctrl+alt+k' })
+      expect(setGlobalShortcut).toHaveBeenCalledWith(expect.objectContaining({'quick-translate': 'ctrl+alt+k'}))
+      expect(row.find('.binding-button').text()).toBe('Ctrl + Alt + K')
+      expect(ElMessage.success).toHaveBeenCalled()
+      wrapper.unmount()
+    })
+
+    it('拦截无修饰键与 ctrl+w，不调用主进程', async () => {
+      const {wrapper, store, setGlobalShortcut} = mountElectron()
+      const row = globalRow(wrapper, '显示 / 隐藏主窗口')
+
+      await row.find('.binding-button').trigger('click')
+      await nextTick()
+      pressCapture(row.find('.binding-capture').element, 'w')
+      pressCapture(row.find('.binding-capture').element, 'w', {ctrlKey: true})
+      await flushPromises()
+
+      expect(vi.mocked(ElMessage.warning).mock.calls.length).toBe(2)
+      expect(store.globalShortcutBindings).toEqual({})
+      expect(setGlobalShortcut).not.toHaveBeenCalled()
+      wrapper.unmount()
+    })
+
+    it('主进程注册失败时回滚显示并提示', async () => {
+      platformState.electron = true
+      const setGlobalShortcut = vi.fn(async () => ({
+        ok: false,
+        failed: [{action: 'quick-translate', accelerator: 'ctrl+alt+k'}],
+      }))
+      ;(window as any).electronAPI = {setGlobalShortcut}
+      const {wrapper, store} = mountSection()
+      const row = globalRow(wrapper, '划词翻译')
+
+      await row.find('.binding-button').trigger('click')
+      await nextTick()
+      pressCapture(row.find('.binding-capture').element, 'k', {ctrlKey: true, altKey: true})
+      await flushPromises()
+
+      expect(store.globalShortcutBindings).toEqual({})
+      expect(ElMessage.warning).toHaveBeenCalledWith(expect.stringContaining('已恢复原设置'))
+      // 注册失败时保持捕获态便于直接重试，取消后显示回滚后的默认键位
+      expect(row.find('.binding-capture').exists()).toBe(true)
+      await row.find('.capture-cancel').trigger('click')
+      await nextTick()
+      expect(row.find('.binding-button').text()).toBe('Ctrl + Shift + T')
+      wrapper.unmount()
+    })
+
+    it('单项开关停用写入空字符串，重新启用恢复默认键位', async () => {
+      const {wrapper, store, setGlobalShortcut} = mountElectron()
+      const row = globalRow(wrapper, '截图翻译')
+
+      await row.find('.el-switch').trigger('click')
+      await flushPromises()
+      expect(store.globalShortcutBindings).toEqual({ 'screen-capture': '' })
+      expect(row.find('.binding-button').text()).toBe('未设置')
+      expect(setGlobalShortcut).toHaveBeenLastCalledWith(expect.objectContaining({'screen-capture': ''}))
+
+      await row.find('.el-switch').trigger('click')
+      await flushPromises()
+      expect(store.globalShortcutBindings).toEqual({})
+      expect(row.find('.binding-button').text()).toBe('Ctrl + Shift + S')
+      wrapper.unmount()
+    })
   })
 })

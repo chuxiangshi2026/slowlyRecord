@@ -31,6 +31,7 @@ import { filterByTombstones, getTombstones, mergeTombstones, pruneTombstones, TO
 import { log } from '@/utils/logger'
 import { normalizeItemText } from '@/utils/text-utils'
 import { sanitizeShortcutOverrides, writeEffectiveShortcutBindings } from '@/utils/shortcuts'
+import { mergeGlobalShortcutBindings, sanitizeGlobalShortcutOverrides } from '@/utils/global-shortcuts'
 
 /** 兼容通道（XOR/WebDAV）上传前脱敏：不同步 API/OCR 密钥，保留其他设置 */
 export function stripSyncSecrets(data: SyncData): SyncData {
@@ -89,6 +90,7 @@ export async function collectSyncData(): Promise<SyncData> {
       pluginStatus: userSetDoc.pluginStatus ?? false,
       shortcutEnabled: userSetDoc.shortcutEnabled ?? false,
       shortcutBindings: sanitizeShortcutOverrides(userSetDoc.shortcutBindings),
+      globalShortcutBindings: sanitizeGlobalShortcutOverrides(userSetDoc.globalShortcutBindings),
       translationPlatform: userSetDoc.translationPlatform ?? 'glm',
       ocrPlatform: userSetDoc.ocrPlatform ?? 'local',
       memoryFirmness: userSetDoc.memoryFirmness ?? '正常',
@@ -755,6 +757,21 @@ async function restoreUserSettings(settings: SyncUserSettings) {
     const sanitized = sanitizeShortcutOverrides(settings.shortcutBindings)
     userSet.shortcutBindings = sanitized
     writeEffectiveShortcutBindings(sanitized)
+  }
+  // Electron 全局快捷键覆盖：旧端缺省保持本地值；携带时立即按恢复后的生效表重新注册
+  if (settings.globalShortcutBindings !== undefined) {
+    const sanitized = sanitizeGlobalShortcutOverrides(settings.globalShortcutBindings)
+    userSet.globalShortcutBindings = sanitized
+    if (typeof window !== 'undefined' && window.electronAPI?.setGlobalShortcut) {
+      try {
+        const applied = await window.electronAPI.setGlobalShortcut(mergeGlobalShortcutBindings(sanitized))
+        if (!applied?.ok) {
+          console.warn('[同步] 恢复的全局快捷键注册失败，主进程已回滚:', applied?.failed)
+        }
+      } catch (e) {
+        console.warn('[同步] 应用恢复的全局快捷键失败:', e)
+      }
+    }
   }
   // 显示类设置（旧端同步数据可能缺省，缺省保持本地值）
   if (settings.autoSpeak !== undefined) userSet.autoSpeak = settings.autoSpeak

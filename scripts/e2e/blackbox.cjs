@@ -314,6 +314,10 @@ async function main() {
       }))
     }
     check(`I1: 设置分组「${name}」可进入且面板非空`, panel.title === name && panel.bodyLen > 0, JSON.stringify(panel))
+    if (name === '快捷键') {
+      const hasGlobalShortcutUi = await page.evaluate(() => !!document.querySelector('.global-shortcut-list'))
+      check('I1: Web/uTools 页面不渲染 Electron 全局快捷键编辑区', !hasGlobalShortcutUi, '')
+    }
     if (name === '配置管理') await page.screenshot({ path: path.join(OUT_DIR, 'interaction-settings-config.png') })
     await page.evaluate(() => document.querySelector('.group-panel-back')?.click())
     await new Promise(r => setTimeout(r, 500))

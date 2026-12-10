@@ -81,6 +81,107 @@ async function main() {
     check('Electron: 主窗口出现且页面非空白', probe.bodyTextLen > 0 && probe.appChildren > 0, JSON.stringify(probe))
     await win.screenshot({ path: path.join(OUT_DIR, 'electron-first-window.png') })
 
+    // 全局快捷键：preload API 就绪、配置结构完整、非法键位被拒绝且不污染现有配置
+    const shortcutApi = await win.evaluate(() => ({
+      hasSet: typeof window.electronAPI?.setGlobalShortcut === 'function',
+      hasGet: typeof window.electronAPI?.getGlobalShortcuts === 'function',
+      hasErrorListener: typeof window.electronAPI?.onGlobalShortcutError === 'function',
+    }))
+    check(
+      'Electron: 全局快捷键 IPC 已暴露',
+      shortcutApi.hasSet && shortcutApi.hasGet && shortcutApi.hasErrorListener,
+      JSON.stringify(shortcutApi),
+    )
+
+    const shortcutsBefore = await win.evaluate(() => window.electronAPI?.getGlobalShortcuts?.())
+    const actionIds = ['toggle-window', 'screen-capture', 'quick-translate', 'word-select']
+    check(
+      'Electron: 全局快捷键配置含 4 个动作',
+      !!shortcutsBefore?.bindings && actionIds.every(id => typeof shortcutsBefore.bindings[id] === 'string'),
+      JSON.stringify(shortcutsBefore?.bindings),
+    )
+
+    const rejected = await win.evaluate(async () => {
+      const current = await window.electronAPI?.getGlobalShortcuts?.()
+      const payload = { ...(current?.bindings || {}), 'toggle-window': 'ctrl+w' }
+      const result = await window.electronAPI?.setGlobalShortcut?.(payload)
+      return { result, after: await window.electronAPI?.getGlobalShortcuts?.() }
+    })
+    check(
+      'Electron: 危险全局键位被拒绝并保持原配置',
+      rejected?.result?.ok === false
+        && rejected.result.failed?.some((item) => item.action === 'toggle-window')
+        && JSON.stringify(rejected.after?.bindings) === JSON.stringify(shortcutsBefore?.bindings),
+      JSON.stringify(rejected?.result),
+    )
+
+    // 撞键触发主进程「注册后失败 → 整体回滚」路径：两个动作绑定同一组合键
+    const conflict = await win.evaluate(async () => {
+      const current = await window.electronAPI?.getGlobalShortcuts?.()
+      const original = current?.bindings || {}
+      const payload = { ...original, 'toggle-window': 'ctrl+alt+shift+f11', 'screen-capture': 'ctrl+alt+shift+f11' }
+      const result = await window.electronAPI?.setGlobalShortcut?.(payload)
+      return { result, after: await window.electronAPI?.getGlobalShortcuts?.() }
+    })
+    check(
+      'Electron: 撞键注册失败后整体回滚且不落盘',
+      conflict?.result?.ok === false
+        && JSON.stringify(conflict.after?.bindings) === JSON.stringify(shortcutsBefore?.bindings),
+      JSON.stringify(conflict?.result),
+    )
+
+    // 合法改键立即生效，再恢复原配置（保持开发机/CI 现有键位不被测试污染）
+    const applyRestore = await win.evaluate(async (original) => {
+      const modified = { ...original, 'word-select': 'ctrl+alt+shift+f12' }
+      const applied = await window.electronAPI?.setGlobalShortcut?.(modified)
+      const afterApply = await window.electronAPI?.getGlobalShortcuts?.()
+      const restored = await window.electronAPI?.setGlobalShortcut?.(original)
+      const afterRestore = await window.electronAPI?.getGlobalShortcuts?.()
+      return { applied, afterApply, restored, afterRestore }
+    }, shortcutsBefore?.bindings)
+    check(
+      'Electron: 合法改键立即生效并可恢复原配置',
+      applyRestore?.applied?.ok === true
+        && applyRestore.afterApply?.bindings?.['word-select'] === 'ctrl+alt+shift+f12'
+        && applyRestore.restored?.ok === true
+        && JSON.stringify(applyRestore.afterRestore?.bindings) === JSON.stringify(shortcutsBefore?.bindings),
+      JSON.stringify({ applied: applyRestore?.applied, restored: applyRestore?.restored }),
+    )
+
+    // 设置页 Electron 专属全局快捷键编辑区：真实 Electron 环境下平台分支应渲染可编辑行
+    await win.evaluate(() => {
+      const h = [...document.querySelectorAll('.el-header span, .el-header div, .el-header button')]
+      h.find(el => (el.textContent || '').trim() === '⋯')?.click()
+    })
+    await new Promise(r => setTimeout(r, 1200))
+    const openShortcutSettings = async () => {
+      await win.evaluate(() => {
+        const entries = [...document.querySelectorAll('.group-entry')]
+        entries.find(e => e.querySelector('.group-entry-name')?.textContent?.trim() === '快捷键')?.click()
+      })
+      await new Promise(r => setTimeout(r, 700))
+      return win.evaluate(() => document.querySelector('.group-panel-title')?.textContent?.trim() || '')
+    }
+    let settingsTitle = await openShortcutSettings()
+    if (settingsTitle !== '快捷键') settingsTitle = await openShortcutSettings()
+    const globalUi = await win.evaluate(() => ({
+      title: document.querySelector('.group-panel-title')?.textContent?.trim() || '',
+      rows: [...document.querySelectorAll('.global-shortcut-list .shortcut-row:not(.shortcut-row-head)')]
+        .map(row => (row.querySelector('.col-label')?.textContent || '').trim()),
+      bindings: [...document.querySelectorAll('.global-shortcut-list .binding-button')]
+        .map(btn => (btn.textContent || '').trim()),
+    }))
+    check(
+      'Electron: 设置页渲染 4 个可编辑全局快捷键行',
+      globalUi.title === '快捷键'
+        && globalUi.rows.length === 4
+        && globalUi.rows.some(label => label.includes('显示 / 隐藏主窗口'))
+        && globalUi.bindings.some(text => text === 'Ctrl + Shift + W'),
+      JSON.stringify(globalUi),
+    )
+    await win.keyboard.press('Escape')
+    await new Promise(r => setTimeout(r, 600))
+
     for (const { route, expect } of ROUTES) {
       pageErrors.length = 0
       await win.evaluate(h => { location.hash = `#/${h}` }, route)

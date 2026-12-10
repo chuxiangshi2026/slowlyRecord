@@ -37,15 +37,67 @@
     </template>
     <template v-else-if="isElectronPlatform">
       <h5 style="text-align:center; margin-top: 12px;">应用全局快捷键</h5>
-      <div class="titles">
-        <span class="title">功能说明</span>
-        <span class="title">快捷键</span>
+      <div class="global-shortcut-list">
+        <div class="shortcut-row shortcut-row-head">
+          <span class="col-label">功能说明</span>
+          <span class="col-binding">快捷键</span>
+          <span class="col-switch">启用</span>
+        </div>
+        <div
+          v-for="item in GLOBAL_SHORTCUT_ACTIONS"
+          :key="`global.${item.id}`"
+          class="shortcut-row"
+          :class="{ 'is-disabled': !wordsStore.effectiveGlobalShortcutBindings[item.id] }"
+        >
+          <span class="col-label">
+            <span>{{ item.label }}</span>
+            <el-tag v-if="isGlobalModified(item.id)" size="small" type="info" effect="plain" class="modified-tag">
+              已自定义
+            </el-tag>
+          </span>
+
+          <div class="col-binding">
+            <div
+              v-if="capturingGlobalId === item.id"
+              :ref="setCaptureRef"
+              class="binding-capture"
+              tabindex="0"
+              role="button"
+              aria-label="请按下新的全局快捷键"
+              @keydown="onGlobalCaptureKeydown($event, item)"
+              @blur="cancelGlobalCapture"
+            >
+              <span class="capture-text">请按键…</span>
+              <span class="capture-cancel" @mousedown.prevent @click.stop="cancelGlobalCapture">取消</span>
+            </div>
+            <button
+              v-else
+              type="button"
+              class="binding-button"
+              :class="{ 'is-empty': !wordsStore.effectiveGlobalShortcutBindings[item.id] }"
+              :title="`点击修改「${item.label}」全局快捷键`"
+              @click="startGlobalCapture(item.id)"
+            >
+              {{ formatBinding(wordsStore.effectiveGlobalShortcutBindings[item.id]) }}
+            </button>
+          </div>
+
+          <div class="col-switch">
+            <el-switch
+              :model-value="!!wordsStore.effectiveGlobalShortcutBindings[item.id]"
+              size="small"
+              :loading="globalShortcutBusyId === item.id"
+              :aria-label="`启用/停用${item.label}`"
+              @change="(val: string | number | boolean) => toggleGlobalAction(item, Boolean(val))"
+            />
+          </div>
+        </div>
+        <div class="customize-toolbar global-toolbar">
+          <span class="customize-hint">必须包含 Ctrl / Alt / Cmd 修饰键；右侧开关可单独停用</span>
+          <el-button size="small" text type="primary" @click="resetGlobalAll">全部恢复默认</el-button>
+        </div>
       </div>
-      <div v-for="item in globalShortcutRows" :key="item.keys" class="titles">
-        <span class="shorcut-desc">{{ item.desc }}</span>
-        <span class="shorcut-desc">{{ item.keys }}</span>
-      </div>
-      <p class="scope-note">在任意程序中生效；关闭主窗口会最小化到托盘，托盘菜单可退出应用。</p>
+      <p class="scope-note">在任意程序中生效；修改后立即生效，注册失败会自动恢复原键位并提示。关闭主窗口会最小化到托盘，托盘菜单可退出应用。</p>
     </template>
     <p v-else class="scope-note">网页版仅在页面内使用快捷键；安装桌面版可使用全局唤醒、划词与截图快捷键。</p>
 
@@ -135,7 +187,6 @@
 import {nextTick, ref} from "vue";
 import {ElMessage} from "element-plus";
 import {isUtools, isElectron} from "@/adapters/platform";
-import {platformShortcutRows} from "@/utils/platform-hints";
 import {useWordsStore} from "@/stores/words.ts";
 import {
   SHORTCUT_ACTIONS,
@@ -146,18 +197,27 @@ import {
   type ShortcutActionDefinition,
   type ShortcutScope,
 } from "@/utils/shortcuts";
+import {
+  GLOBAL_SHORTCUT_ACTIONS,
+  findGlobalShortcutConflict,
+  normalizeGlobalShortcutEvent,
+  validateGlobalShortcutBinding,
+  type GlobalShortcutActionDefinition,
+} from "@/utils/global-shortcuts";
 
 const wordsStore = useWordsStore();
 
 const isUtoolsPlatform = isUtools();
 const isElectronPlatform = isElectron();
-const globalShortcutRows = platformShortcutRows();
 
 const activeCollapse = ref<string[]>([]);
 const capturingId = ref('');
+const capturingGlobalId = ref('');
+const globalShortcutBusyId = ref('');
 const captureEl = ref<HTMLElement | null>(null);
 // 单项停用后重新启用时，优先恢复本次会话内停用前的自定义键位
 const lastActiveBindings = new Map<string, string>();
+const lastActiveGlobalBindings = new Map<string, string>();
 
 const shortcutGroups: Array<{ scope: ShortcutScope; title: string; desc: string; actions: ShortcutActionDefinition[] }> = [
   {
@@ -202,6 +262,7 @@ const setCaptureRef = (el: Element | any) => {
 };
 
 const startCapture = async (actionId: string) => {
+  capturingGlobalId.value = '';
   capturingId.value = actionId;
   await nextTick();
   captureEl.value?.focus();
@@ -210,6 +271,90 @@ const startCapture = async (actionId: string) => {
 const cancelCapture = () => {
   capturingId.value = '';
   captureEl.value = null;
+};
+
+const startGlobalCapture = async (actionId: string) => {
+  capturingId.value = '';
+  capturingGlobalId.value = actionId;
+  await nextTick();
+  captureEl.value?.focus();
+};
+
+const cancelGlobalCapture = () => {
+  capturingGlobalId.value = '';
+  captureEl.value = null;
+};
+
+const isGlobalModified = (actionId: string) =>
+  Object.prototype.hasOwnProperty.call(wordsStore.globalShortcutBindings, actionId);
+
+const onGlobalCaptureKeydown = async (event: KeyboardEvent, item: GlobalShortcutActionDefinition) => {
+  if (event.key === 'Tab') return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (event.isComposing) return;
+
+  const binding = normalizeGlobalShortcutEvent(event);
+  if (!binding) return;
+
+  const check = validateGlobalShortcutBinding(binding);
+  if (!check.valid) {
+    ElMessage.warning(check.reason);
+    return;
+  }
+
+  const conflict = findGlobalShortcutConflict(wordsStore.effectiveGlobalShortcutBindings, check.binding, item.id);
+  if (conflict) {
+    ElMessage.warning(`「${formatBinding(check.binding)}」已被全局功能「${conflict.label}」占用，请换一个键位`);
+    return;
+  }
+
+  globalShortcutBusyId.value = item.id;
+  try {
+    const result = await wordsStore.setGlobalShortcutBinding(item.id, check.binding);
+    if (!result.ok) {
+      ElMessage.warning(result.message || '全局快捷键设置失败');
+      return;
+    }
+    lastActiveGlobalBindings.set(item.id, check.binding);
+    ElMessage.success(`「${item.label}」全局快捷键已设为 ${formatBinding(check.binding)}`);
+    cancelGlobalCapture();
+  } finally {
+    globalShortcutBusyId.value = '';
+  }
+};
+
+const toggleGlobalAction = async (item: GlobalShortcutActionDefinition, enabled: boolean) => {
+  const current = wordsStore.effectiveGlobalShortcutBindings[item.id];
+  const target = enabled
+    ? (lastActiveGlobalBindings.get(item.id) || item.defaultBinding)
+    : '';
+  if (!enabled && current) lastActiveGlobalBindings.set(item.id, current);
+
+  globalShortcutBusyId.value = item.id;
+  try {
+    const result = await wordsStore.setGlobalShortcutBinding(item.id, target);
+    if (!result.ok) {
+      ElMessage.warning(result.message || (enabled ? '启用失败' : '停用失败'));
+    }
+  } finally {
+    globalShortcutBusyId.value = '';
+  }
+};
+
+const resetGlobalAll = async () => {
+  globalShortcutBusyId.value = 'all';
+  try {
+    const result = await wordsStore.resetGlobalShortcutBindings();
+    if (!result.ok) {
+      ElMessage.warning(result.message || '恢复默认全局快捷键失败');
+      return;
+    }
+    lastActiveGlobalBindings.clear();
+    ElMessage.success('已恢复全部默认全局快捷键');
+  } finally {
+    globalShortcutBusyId.value = '';
+  }
 };
 
 const onCaptureKeydown = (event: KeyboardEvent, item: ShortcutActionDefinition) => {
@@ -361,6 +506,15 @@ const resetAll = () => {
     line-height: 1.5;
     color: var(--utools-text-tertiary);
   }
+}
+
+/* Electron 全局快捷键：与折叠区内的页内快捷键行共用视觉样式，仅补水平留白 */
+.global-shortcut-list {
+  margin: 0 20px;
+}
+
+.global-toolbar {
+  margin: 6px 0 0;
 }
 
 .shortcut-group {

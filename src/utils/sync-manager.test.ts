@@ -183,6 +183,33 @@ describe('sync-manager', () => {
       expect(serialized).not.toContain('ocr-key')
     })
 
+    it('同步负载包含清洗后的 globalShortcutBindings（保留停用项、丢弃危险键位）', async () => {
+      vi.mocked(getSetDb).mockReturnValue({
+        pluginStatus: true,
+        shortcutEnabled: true,
+        globalShortcutBindings: {
+          'toggle-window': 'ctrl+alt+t',
+          'screen-capture': '',
+          'quick-translate': 'ctrl+w',
+          'bad.action': 'ctrl+b',
+        },
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: {},
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { collectSyncData } = await loadModule()
+      const payload = await collectSyncData()
+
+      expect(payload.userSettings?.globalShortcutBindings).toEqual({
+        'toggle-window': 'ctrl+alt+t',
+        'screen-capture': '',
+      })
+    })
+
     it('数字记忆为空时应该返回 null', async () => {
       const { collectSyncData } = await loadModule()
       const result = await collectSyncData()
@@ -438,6 +465,94 @@ describe('sync-manager', () => {
       expect(result.userSettingsRestored).toBe(true)
       const saved = vi.mocked(addAndUpdateSetDb).mock.calls[0][0] as any
       expect(saved.shortcutBindings).toEqual({ 'list.remember': 'r' })
+    })
+
+    it('还原 globalShortcutBindings 时清洗脏数据并立即推给 Electron 主进程', async () => {
+      const setGlobalShortcut = vi.fn(async () => ({ok: true, failed: [] as any[]}))
+      ;(window as any).electronAPI = {setGlobalShortcut}
+      vi.mocked(getSetDb).mockReturnValue({
+        _id: 'user-set',
+        _rev: '1-local',
+        pluginStatus: true,
+        shortcutEnabled: true,
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: {},
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { restoreSyncData, DEFAULT_RESTORE_OPTIONS } = await loadModule()
+      const data: SyncData = {
+        ...createMockSyncData(),
+        userSettings: {
+          pluginStatus: true,
+          shortcutEnabled: true,
+          globalShortcutBindings: {
+            'toggle-window': 'Ctrl + Alt + T',
+            'screen-capture': '',
+            'quick-translate': 'ctrl+w',
+            'bad.action': 'ctrl+b',
+          },
+          translationPlatform: 'glm',
+          ocrPlatform: 'local',
+          memoryFirmness: '正常',
+          keys: {},
+          ocrKeys: {},
+          focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+        },
+      }
+
+      const result = await restoreSyncData(data, DEFAULT_RESTORE_OPTIONS)
+
+      expect(result.success).toBe(true)
+      const saved = vi.mocked(addAndUpdateSetDb).mock.calls[0][0] as any
+      expect(saved.globalShortcutBindings).toEqual({ 'toggle-window': 'ctrl+alt+t', 'screen-capture': '' })
+      expect(setGlobalShortcut).toHaveBeenCalledWith({
+        'toggle-window': 'ctrl+alt+t',
+        'screen-capture': '',
+        'quick-translate': 'ctrl+shift+t',
+        'word-select': 'ctrl+shift+a',
+      })
+      delete (window as any).electronAPI
+    })
+
+    it('旧版同步包缺省 globalShortcutBindings 时保留本地全局键位', async () => {
+      vi.mocked(getSetDb).mockReturnValue({
+        _id: 'user-set',
+        _rev: '1-local',
+        pluginStatus: true,
+        shortcutEnabled: true,
+        globalShortcutBindings: { 'word-select': 'ctrl+alt+x' },
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: {},
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { restoreSyncData, DEFAULT_RESTORE_OPTIONS } = await loadModule()
+      const data: SyncData = {
+        ...createMockSyncData(),
+        userSettings: {
+          pluginStatus: true,
+          shortcutEnabled: true,
+          translationPlatform: 'glm',
+          ocrPlatform: 'local',
+          memoryFirmness: '正常',
+          keys: {},
+          ocrKeys: {},
+          focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+        },
+      }
+
+      const result = await restoreSyncData(data, DEFAULT_RESTORE_OPTIONS)
+
+      expect(result.userSettingsRestored).toBe(true)
+      const saved = vi.mocked(addAndUpdateSetDb).mock.calls[0][0] as any
+      expect(saved.globalShortcutBindings).toEqual({ 'word-select': 'ctrl+alt+x' })
     })
 
     it('应该还原文本记忆', async () => {

@@ -81,6 +81,8 @@ export type UserSetType = DbDoc<{
     shortcutEnabled: boolean;
     /** 页内快捷键用户覆盖表：key 为动作 id（如 list.remember），'' 表示禁用该项，未列出的动作使用默认键位 */
     shortcutBindings?: Record<string, string>;
+    /** Electron 应用级全局快捷键覆盖表：key 为动作 id（如 toggle-window），'' 表示停用该项 */
+    globalShortcutBindings?: Record<string, string>;
     translationPlatform: TranslationPlatform;
     ocrPlatform: OcrPlatform;
     memoryFirmness: MemoryFirmnessType;
