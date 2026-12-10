@@ -1,14 +1,17 @@
 // @vitest-environment jsdom
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi, beforeEach } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
+import { createPinia, setActivePinia } from 'pinia'
 import MyListItem from './MyListItem.vue'
+import { useWordsStore } from '@/stores/words'
+import { useGoalStore } from '@/stores/goal'
 import type { Word } from '@/types/words'
 
 const mocks = vi.hoisted(() => ({ trackEvent: vi.fn() }))
 vi.mock('@/utils/stats', () => ({ trackEvent: mocks.trackEvent }))
 
-function makeWord(text: string): Word {
+function makeWord(text: string, overrides: Partial<Word> = {}): Word {
   return {
     _id: `word-${text}`,
     text,
@@ -23,6 +26,7 @@ function makeWord(text: string): Word {
     phonetic: '',
     remember: false,
     itemType: text.includes(' ') ? 'phrase' : 'word',
+    ...overrides,
   } as Word
 }
 
@@ -70,6 +74,87 @@ describe('MyListItem', () => {
     await wrapper.find('.icon-check').trigger('click')
 
     expect(mocks.trackEvent).toHaveBeenCalledWith('review', 'answer', 'remember')
+    wrapper.unmount()
+  })
+})
+
+describe('MyListItem 复习作答与每日目标', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  // 真实 pinia：goal store 计数真实累加；words store 的 addAndUpdateWord 打桩拦截 DB 写入
+  function setup(word: Word, disableActions = 0) {
+    setActivePinia(createPinia())
+    const wordsStore = useWordsStore()
+    wordsStore.words = [word]
+    const updateSpy = vi.spyOn(wordsStore, 'addAndUpdateWord').mockResolvedValue(undefined)
+    const goalStore = useGoalStore()
+    const wrapper = mount(MyListItem, {
+      props: { word, modelValue: word, disableActions },
+      global: { stubs: { 'el-tooltip': { template: '<span><slot /></span>' } } },
+    })
+    return { wrapper, updateSpy, goalStore }
+  }
+
+  it('disableActions=1（批量选择）时 forget 被拦截：不改词、不发 review.answer、目标计数不增', async () => {
+    const word = makeWord('blocked')
+    const { wrapper, updateSpy, goalStore } = setup(word, 1)
+
+    await wrapper.find('.icon-close').trigger('click')
+
+    expect(updateSpy).not.toHaveBeenCalled()
+    expect(goalStore.todayCount).toBe(0)
+    expect(mocks.trackEvent).not.toHaveBeenCalledWith('review', 'answer', 'forget')
+  })
+
+  it('disableActions=3（拼写练习）时 forget 同样被拦截', async () => {
+    const word = makeWord('blocked3')
+    const { wrapper, updateSpy, goalStore } = setup(word, 3)
+
+    await wrapper.find('.icon-close').trigger('click')
+
+    expect(updateSpy).not.toHaveBeenCalled()
+    expect(goalStore.todayCount).toBe(0)
+    expect(mocks.trackEvent).not.toHaveBeenCalledWith('review', 'answer', 'forget')
+  })
+
+  it('disableActions=2（已记完列表）保持既有行为：forget 仍生效（锁定现状，勿改）', async () => {
+    const word = makeWord('legacy2', { level: 5 })
+    const { wrapper, updateSpy, goalStore } = setup(word, 2)
+
+    await wrapper.find('.icon-close').trigger('click')
+
+    expect(updateSpy).toHaveBeenCalledWith(expect.objectContaining({ _id: word._id, level: 1 }))
+    expect(goalStore.todayCount).toBe(1)
+    expect(mocks.trackEvent).toHaveBeenCalledWith('review', 'answer', 'forget')
+  })
+
+  it('有效作答（disableActions=0）时 remember 与 forget 各累计 1 次今日目标', async () => {
+    const rememberWord = makeWord('valid-remember')
+    const a = setup(rememberWord, 0)
+    await a.wrapper.find('.icon-check').trigger('click')
+    expect(a.goalStore.todayCount).toBe(1)
+    expect(mocks.trackEvent).toHaveBeenCalledWith('review', 'answer', 'remember')
+    a.wrapper.unmount()
+
+    const forgetWord = makeWord('valid-forget', { level: 5 })
+    const b = setup(forgetWord, 0)
+    await b.wrapper.find('.icon-close').trigger('click')
+    expect(b.goalStore.todayCount).toBe(1)
+    expect(mocks.trackEvent).toHaveBeenCalledWith('review', 'answer', 'forget')
+    b.wrapper.unmount()
+  })
+  it('level 1 反复点「不认识」仍只计 1 次今日目标（单词留在待复习列表）', async () => {
+    const word = makeWord('level1-repeat', { level: 1 })
+    const { wrapper, goalStore } = setup(word, 0)
+
+    await wrapper.find('.icon-close').trigger('click')
+    await wrapper.find('.icon-close').trigger('click')
+    await wrapper.find('.icon-close').trigger('click')
+
+    expect(goalStore.todayCount).toBe(1)
+    expect(mocks.trackEvent).toHaveBeenCalledWith('review', 'answer', 'forget')
     wrapper.unmount()
   })
 })

@@ -25,6 +25,7 @@ const sensitiveData = {
   userSettings: {
     keys: { glm: { appkey: 'private-app', key: 'private-key' } },
     ocrKeys: { tencent: { appkey: 'private-ocr', key: 'private-ocr-key' } },
+    shortcutBindings: { 'list.remember': 'r', 'focus.close': '' },
   },
   textMemory: null,
   numberMemory: null,
@@ -58,6 +59,7 @@ describe('桌面同步码上传', () => {
     const uploaded = await readUploadedJson(fetchMock, 0, result.code!)
     expect(uploaded.userSettings.keys).toEqual({})
     expect(uploaded.userSettings.ocrKeys).toEqual({})
+    expect(uploaded.userSettings.shortcutBindings).toEqual({ 'list.remember': 'r', 'focus.close': '' })
     expect(JSON.stringify(uploaded)).not.toContain('private-key')
     expect(JSON.stringify(uploaded)).not.toContain('private-ocr-key')
   })

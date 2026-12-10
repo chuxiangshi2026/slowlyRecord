@@ -31,6 +31,16 @@ import {normalizeItemText, getItemKey} from "@/utils/text-utils";
 import {useSigninStore} from "@/stores/signin";
 import {recordTombstone} from "@/utils/sync-tombstone";
 import {clampLevel, isDue} from "@/utils/srs";
+import {
+  getShortcutAction,
+  mergeShortcutBindings,
+  sanitizeShortcutOverrides,
+  validateShortcutBinding,
+  writeEffectiveShortcutBindings,
+  type ShortcutScope,
+} from "@/utils/shortcuts.ts";
+
+type UserSetWithShortcuts = UserSetType & { shortcutBindings?: Record<string, string> };
 
 // 默认专注模式设置
 const defaultFocusMode: FocusModeSettings = {
@@ -77,8 +87,7 @@ export const useWordsStore =
             }
 
             const lastAddedWordText = ref('')    //记录最新添加的单词
-            const lastFocusWordText = ref('')    //需光标定位单词
-            const lastFocusWordIndex = ref(-1)   //需光标定位单词在过滤列表中的索引
+            const pendingLocateWordText = ref('')    //一次性当前词定位请求（按词文本匹配，Word.vue 消费后清空）
 
             // 新用户默认使用免 Key 的大模型引擎；已有持久化设置仍按原值恢复
             const defaultTranslationPlatform: TranslationPlatform = 'bilibili'
@@ -168,11 +177,17 @@ export const useWordsStore =
                 scheduleReminder.value = {...defaultScheduleReminder(), ...scheduleReminder.value};
                 // 同理补齐 appBg（旧数据无此字段）
                 appBg.value = {...defaultAppBg(), ...appBg.value};
+                // 启动时按水合后的覆盖表重写一次 sr-shortcuts（uTools 下同步从 user-set 补齐）
+                syncShortcutBindingsFromUserSet();
             }
             // 添加单词后自动退出插件
             const pluginStatus = ref(false);
             // 默认关闭快捷键
             const shortcutEnabled = ref(false);
+            // 页内快捷键用户覆盖表：key 为动作 id（如 list.remember），'' 表示禁用该项，未列出的动作使用默认键位
+            const shortcutBindings = ref<Record<string, string>>({});
+            // 合并默认键位后的生效表，整体写入 localStorage['sr-shortcuts'] 供专注窗读取
+            const effectiveShortcutBindings = computed(() => mergeShortcutBindings(shortcutBindings.value));
             // 主窗口透明度 (0.3 - 1.0)，仅 Electron 有效
             const mainWindowOpacity = ref(1.0);
             // 选中单词时自动发音
@@ -389,6 +404,98 @@ export const useWordsStore =
                     userSet.shortcutEnabled = enabled;
                 }
                 addAndUpdateSetDb(userSet);
+            }
+
+            // 本地刚改过快捷键且 user-set 异步落库尚未完成时，不用库内旧值覆盖内存
+            let shortcutLocalDirty = false;
+
+            function persistShortcutBindingsToLocal() {
+                writeEffectiveShortcutBindings(effectiveShortcutBindings.value);
+            }
+
+            function saveShortcutBindingsToUserSet(): Promise<unknown> {
+                try {
+                    let userSet = getSetDb() as UserSetWithShortcuts | null;
+                    if (!userSet) {
+                        userSet = initUserSet() as UserSetWithShortcuts;
+                    }
+                    userSet.shortcutBindings = {...shortcutBindings.value};
+                    shortcutLocalDirty = true;
+                    return addAndUpdateSetDb(userSet)
+                        .catch((e) => {
+                            log.e('保存快捷键配置到数据库失败', e);
+                            return false;
+                        })
+                        .finally(() => {
+                            shortcutLocalDirty = false;
+                        });
+                } catch (e) {
+                    shortcutLocalDirty = false;
+                    log.e('保存快捷键配置失败', e);
+                    return Promise.resolve(false);
+                }
+            }
+
+            function applyShortcutOverrides(next: Record<string, string>) {
+                shortcutBindings.value = next;
+                persistShortcutBindingsToLocal();
+                void saveShortcutBindingsToUserSet();
+            }
+
+            /**
+             * 从 user-set 回填快捷键覆盖（uTools 更新可能清空 localStorage；完整备份恢复后也经此生效），
+             * 并整体重写 localStorage['sr-shortcuts'] 供专注窗读取
+             */
+            function syncShortcutBindingsFromUserSet() {
+                if (shortcutLocalDirty) return;
+                try {
+                    const userSet = getSetDb() as UserSetWithShortcuts | null;
+                    if (userSet?.shortcutBindings && typeof userSet.shortcutBindings === 'object') {
+                        const next = sanitizeShortcutOverrides(userSet.shortcutBindings);
+                        if (JSON.stringify(next) !== JSON.stringify(shortcutBindings.value)) {
+                            shortcutBindings.value = next;
+                        }
+                    }
+                } catch {
+                    // DB 适配器未就绪时沿用 localStorage 水合结果
+                }
+                persistShortcutBindingsToLocal();
+            }
+
+            /**
+             * 设置单个页内快捷键；binding 为 '' 表示禁用该动作，设回默认键位时自动清除覆盖
+             */
+            function setShortcutBinding(actionId: string, binding: string): { ok: boolean; message?: string } {
+                const def = getShortcutAction(actionId);
+                if (!def) return {ok: false, message: '未知的快捷键动作'};
+                const next = {...shortcutBindings.value};
+                if (binding === '') {
+                    next[actionId] = '';
+                } else {
+                    const check = validateShortcutBinding(binding);
+                    if (!check.valid) return {ok: false, message: check.reason};
+                    if (check.binding === def.defaultBinding) {
+                        delete next[actionId];
+                    } else {
+                        next[actionId] = check.binding;
+                    }
+                }
+                applyShortcutOverrides(next);
+                return {ok: true};
+            }
+
+            /** 批量导入快捷键覆盖（仅保留已知动作的合法键位与 '' 禁用项） */
+            function setShortcutBindings(overrides: Record<string, unknown>) {
+                applyShortcutOverrides(sanitizeShortcutOverrides(overrides));
+            }
+
+            /** 恢复默认：传 scope 仅恢复该作用域，缺省恢复全部 */
+            function resetShortcutBindings(scope?: ShortcutScope) {
+                const next = {...shortcutBindings.value};
+                for (const key of Object.keys(next)) {
+                    if (!scope || key.startsWith(`${scope}.`)) delete next[key];
+                }
+                applyShortcutOverrides(next);
             }
 
             /**
@@ -748,6 +855,8 @@ export const useWordsStore =
                 if (_listWordsPromise) return _listWordsPromise;
                 _listWordsPromise = (async (): Promise<Word[]> => {
                   try {
+                    // 进入页面/插件重新进入时从 user-set 对齐快捷键覆盖并重写 sr-shortcuts
+                    syncShortcutBindingsFromUserSet()
                     // 确保词库信息已初始化
                     if (!currentWordBankId.value) {
                         await initWordBankInfo()
@@ -1137,8 +1246,7 @@ export const useWordsStore =
                 currentTranslationPlatform,
                 currentOcrPlatform,
                 memoryFirmness,
-                lastFocusWordText,
-                lastFocusWordIndex,
+                pendingLocateWordText,
                 hiddenExplain,
                 lastVisitedPage,
                 count,
@@ -1148,6 +1256,8 @@ export const useWordsStore =
                 forgetCount,
                 listMode,
                 shortcutEnabled,
+                shortcutBindings,
+                effectiveShortcutBindings,
                 mainWindowOpacity,
                 autoSpeak,
                 eyeCare,
@@ -1168,6 +1278,10 @@ export const useWordsStore =
                 setMemoryFirmness,
                 setUserApiKeys,
                 setShortcutEnabled,
+                setShortcutBinding,
+                setShortcutBindings,
+                resetShortcutBindings,
+                syncShortcutBindingsFromUserSet,
                 setMainWindowOpacity,
                 applyRgbaOpacity,
                 setAutoSpeak,
@@ -1216,6 +1330,7 @@ export const useWordsStore =
                     'memoryFirmness',
                     'pluginStatus',
                     'shortcutEnabled',
+                    'shortcutBindings',
                     'mainWindowOpacity',
                     'autoSpeak',
                     'eyeCare',

@@ -445,6 +445,39 @@ describe('uploadToWebDav', () => {
     expect(decoded.tombstones).toEqual({})
   })
 
+  it('WebDAV 备份保留 shortcutBindings 且剥离密钥', async () => {
+    const { collectSyncData } = await import('@/utils/sync-manager')
+    vi.mocked(collectSyncData).mockResolvedValueOnce({
+      ...fullSyncDataSample,
+      userSettings: {
+        pluginStatus: true,
+        shortcutEnabled: true,
+        shortcutBindings: { 'list.remember': 'r', 'focus.close': '' },
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: { glm: { appkey: 'private-app', key: 'private-key' } },
+        ocrKeys: { tencent: { appkey: 'private-ocr', key: 'private-ocr-key' } },
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      },
+    } as any)
+    let seenBody = ''
+    mockFetchOnce(async (_url: unknown, init: unknown) => {
+      seenBody = String((init as RequestInit).body)
+      return { ok: true, status: 201 }
+    })
+
+    const result = await uploadToWebDav(cfg)
+
+    expect(result.success).toBe(true)
+    const decoded = JSON.parse(decodeWebDavFile(seenBody, key))
+    expect(decoded.userSettings.shortcutBindings).toEqual({ 'list.remember': 'r', 'focus.close': '' })
+    expect(decoded.userSettings.keys).toEqual({})
+    expect(decoded.userSettings.ocrKeys).toEqual({})
+    expect(decodeWebDavFile(seenBody, key)).not.toContain('private-key')
+    expect(decodeWebDavFile(seenBody, key)).not.toContain('private-ocr-key')
+  })
+
   it('401 时返回应用密码错误提示', async () => {
     mockFetchOnce(async () => ({ ok: false, status: 401 }))
     const result = await uploadToWebDav(cfg)

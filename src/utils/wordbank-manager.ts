@@ -799,7 +799,7 @@ export async function updateWordBankWords(id: string, words: Word[]): Promise<bo
 export async function importFromBuiltinWordBank(
   targetBankId: string,
   builtinBankType: string,
-  options: { variant?: 'examples' } = {}
+  options: { variant?: 'examples'; limit?: number } = {}
 ): Promise<{ success: boolean; count: number; error?: string }> {
   try {
     console.log(`[WordBankManager] 开始导入词库: ${builtinBankType}${options.variant ? '/' + options.variant : ''} -> ${targetBankId}`);
@@ -814,14 +814,19 @@ export async function importFromBuiltinWordBank(
     }
     
     // 使用本地词库策略；带例句版走 CDN 变体（商店包自动退回本地标准版）
-    const words = await fetchWordBank(builtinBankType as any, {
+    const fetchedWords = await fetchWordBank(builtinBankType as any, {
       priority: 'local',
       useCache: true,
       variant: options.variant,
     });
-    
+
+    // limit：只导入前 N 词（如首启「轻量体验」取四级词库前 50 词），不影响全量导入调用方
+    const words = options.limit && options.limit > 0 && fetchedWords.length > options.limit
+      ? fetchedWords.slice(0, options.limit)
+      : fetchedWords;
+
     console.log(`[WordBankManager] 获取到 ${words.length} 个单词`);
-    
+
     if (words.length === 0) {
       return { success: false, count: 0, error: '词库为空或加载失败' };
     }

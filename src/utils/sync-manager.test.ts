@@ -77,8 +77,9 @@ const createMockDb = (): DbAdapter => {
 }
 
 import { getAllWordBanks, saveWordBank } from '@shared/utils/wordbank-manager'
-import { getSetDb } from '@shared/utils/user-set-db-util'
+import { addAndUpdateSetDb, getSetDb } from '@shared/utils/user-set-db-util'
 import { TOMBSTONES_DOC_ID } from '@shared/utils/sync-tombstone'
+import { mergeShortcutBindings } from '@shared/utils/shortcuts'
 import type { SyncData } from '@shared/types/sync'
 
 describe('sync-manager', () => {
@@ -90,6 +91,7 @@ describe('sync-manager', () => {
     resetPlatformCache()
     setPlatform('web')
     vi.resetAllMocks()
+    localStorage.clear()
   })
 
   afterEach(() => {
@@ -128,6 +130,13 @@ describe('sync-manager', () => {
       vi.mocked(getSetDb).mockReturnValue({
         pluginStatus: true,
         shortcutEnabled: false,
+        shortcutBindings: {
+          'list.remember': 'R',
+          'list.play': '',
+          'dictation.hint': 'shift+h',
+          'focus.close': 123,
+          'unknown.action': 'x',
+        },
         translationPlatform: 'test',
         ocrPlatform: 'local',
         memoryFirmness: '高',
@@ -142,6 +151,36 @@ describe('sync-manager', () => {
       expect(result.userSettings).not.toBeNull()
       expect(result.userSettings?.pluginStatus).toBe(true)
       expect(result.userSettings?.translationPlatform).toBe('test')
+      expect(result.userSettings?.shortcutBindings).toEqual({
+        'list.remember': 'r',
+        'list.play': '',
+      })
+    })
+
+    it('同步负载包含清洗后的 shortcutBindings 且不含密钥', async () => {
+      vi.mocked(getSetDb).mockReturnValue({
+        pluginStatus: true,
+        shortcutEnabled: true,
+        shortcutBindings: { 'list.remember': 'r', 'focus.close': '' },
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: { glm: { appkey: 'secret-app', key: 'secret-key' } },
+        ocrKeys: { tencent: { appkey: 'ocr-app', key: 'ocr-key' } },
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { collectSyncData, stripSyncSecrets } = await loadModule()
+      const payload = stripSyncSecrets(await collectSyncData())
+      const serialized = JSON.stringify(payload)
+
+      expect(payload.userSettings?.shortcutBindings).toEqual({ 'list.remember': 'r', 'focus.close': '' })
+      expect(payload.userSettings?.keys).toEqual({})
+      expect(payload.userSettings?.ocrKeys).toEqual({})
+      expect(serialized).not.toContain('secret-app')
+      expect(serialized).not.toContain('secret-key')
+      expect(serialized).not.toContain('ocr-app')
+      expect(serialized).not.toContain('ocr-key')
     })
 
     it('数字记忆为空时应该返回 null', async () => {
@@ -314,6 +353,91 @@ describe('sync-manager', () => {
       const result = await restoreSyncData(data, DEFAULT_RESTORE_OPTIONS)
 
       expect(result.userSettingsRestored).toBe(true)
+    })
+
+    it('还原 shortcutBindings 时清洗脏数据、刷新 sr-shortcuts 且不覆盖本地密钥', async () => {
+      vi.mocked(getSetDb).mockReturnValue({
+        _id: 'user-set',
+        _rev: '1-local',
+        pluginStatus: true,
+        shortcutEnabled: true,
+        shortcutBindings: { 'list.forget': 'f' },
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: { glm: { appkey: 'local-app', key: 'local-key' } },
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { restoreSyncData, DEFAULT_RESTORE_OPTIONS } = await loadModule()
+      const data: SyncData = {
+        ...createMockSyncData(),
+        userSettings: {
+          pluginStatus: true,
+          shortcutEnabled: true,
+          shortcutBindings: {
+            'list.remember': 'R',
+            'list.play': '',
+            'dictation.hint': 'shift+h',
+            'focus.close': 'ctrl',
+            'unknown.action': 'x',
+          },
+          translationPlatform: 'glm',
+          ocrPlatform: 'local',
+          memoryFirmness: '正常',
+          keys: {},
+          ocrKeys: {},
+          focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+        },
+      }
+
+      const result = await restoreSyncData(data, DEFAULT_RESTORE_OPTIONS)
+
+      expect(result.success).toBe(true)
+      expect(result.userSettingsRestored).toBe(true)
+      const saved = vi.mocked(addAndUpdateSetDb).mock.calls[0][0] as any
+      expect(saved.shortcutBindings).toEqual({ 'list.remember': 'r', 'list.play': '' })
+      expect(saved.keys.glm).toEqual({ appkey: 'local-app', key: 'local-key' })
+      const cached = JSON.parse(localStorage.getItem('sr-shortcuts')!)
+      expect(cached.bindings).toEqual(mergeShortcutBindings({ 'list.remember': 'r', 'list.play': '' }))
+    })
+
+    it('旧版同步包缺省 shortcutBindings 时保留本地自定义键位', async () => {
+      vi.mocked(getSetDb).mockReturnValue({
+        _id: 'user-set',
+        _rev: '1-local',
+        pluginStatus: true,
+        shortcutEnabled: true,
+        shortcutBindings: { 'list.remember': 'r' },
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: {},
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { restoreSyncData, DEFAULT_RESTORE_OPTIONS } = await loadModule()
+      const data: SyncData = {
+        ...createMockSyncData(),
+        userSettings: {
+          pluginStatus: true,
+          shortcutEnabled: true,
+          translationPlatform: 'glm',
+          ocrPlatform: 'local',
+          memoryFirmness: '正常',
+          keys: {},
+          ocrKeys: {},
+          focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+        },
+      }
+
+      const result = await restoreSyncData(data, DEFAULT_RESTORE_OPTIONS)
+
+      expect(result.userSettingsRestored).toBe(true)
+      const saved = vi.mocked(addAndUpdateSetDb).mock.calls[0][0] as any
+      expect(saved.shortcutBindings).toEqual({ 'list.remember': 'r' })
     })
 
     it('应该还原文本记忆', async () => {
@@ -1370,6 +1494,7 @@ describe('sync-manager 数字记忆还原（numberMemory scope）', () => {
       userSettings: {
         pluginStatus: true,
         shortcutEnabled: false,
+        shortcutBindings: { 'list.remember': 'r', 'focus.close': '' },
         translationPlatform: 'glm',
         ocrPlatform: 'local',
         memoryFirmness: '正常',
@@ -1382,6 +1507,7 @@ describe('sync-manager 数字记忆还原（numberMemory scope）', () => {
     const stripped = stripSyncSecrets(data as any)
 
     expect(stripped.userSettings?.translationPlatform).toBe('glm')
+    expect(stripped.userSettings?.shortcutBindings).toEqual({ 'list.remember': 'r', 'focus.close': '' })
     expect(stripped.userSettings?.keys).toEqual({})
     expect(stripped.userSettings?.ocrKeys).toEqual({})
     expect(data.userSettings.keys.glm.key).toBe('secret-key')

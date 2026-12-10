@@ -65,7 +65,7 @@ const addChineseEntry = async (originalText: string): Promise<{success: boolean,
     const entry = resolved.entry
     const wordText = entry.word
     log.i('中文加词', originalText, '->', wordText)
-    wordsStore.lastFocusWordText = wordText
+    wordsStore.pendingLocateWordText = wordText
 
     // 英文主词的音标尽量从本地词典补齐（中文主词没有音标）
     let phonetic = ''
@@ -138,7 +138,7 @@ const addWord = async (wordText: string): Promise<{success: boolean, message: st
     if (containsChinese(wordText) && wordsStore.currentLanguage === 'en') {
         return await addChineseEntry(wordText)
     }
-    wordsStore.lastFocusWordText=wordText
+    wordsStore.pendingLocateWordText=wordText
     let findWord = wordsStore.findWord(wordText)
     if (findWord) {
         console.log('待添加单词已存在');
@@ -296,7 +296,7 @@ const batchTranslateAndAddWords = async (
         ElMessage.warning(`以下 ${zhFailed.length} 条中文译英失败：${preview}${zhFailed.length > 5 ? ' 等' : ''}`);
     }
     if (latinWords.length === 0) return;
-    wordsStore.lastFocusWordText = <string>latinWords.at(-1)
+    wordsStore.pendingLocateWordText = <string>latinWords.at(-1)
 
     // 过滤掉已存在且有翻译的单词
     const wordsToProcess = latinWords.filter(wordText => {

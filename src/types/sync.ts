@@ -58,6 +58,8 @@ export interface SyncUserSettings {
   mainWindowOpacity?: number
   /** 界面字号档位（localStorage 持久化，随配置一并同步） */
   uiZoom?: number
+  /** 页内快捷键用户覆盖表（'' 表示禁用该项，未列出的动作用默认键位）；可选，旧端收到忽略、旧包缺省保持本地值 */
+  shortcutBindings?: Record<string, string>
 }
 
 /** 文本记忆同步数据 */

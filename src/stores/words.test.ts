@@ -808,6 +808,101 @@ describe('useWordsStore', () => {
     })
   })
 
+  describe('shortcutBindings 页内快捷键配置', () => {
+    const readWrittenShortcuts = () => {
+      const calls = vi.mocked(localStorage.setItem).mock.calls.filter(c => c[0] === 'sr-shortcuts')
+      expect(calls.length).toBeGreaterThan(0)
+      return JSON.parse(calls[calls.length - 1][1] as string)
+    }
+
+    it('默认覆盖为空，生效表等于默认键位', () => {
+      const store = useWordsStore()
+      expect(store.shortcutBindings).toEqual({})
+      expect(store.effectiveShortcutBindings['list.remember']).toBe('shift+r')
+      expect(store.effectiveShortcutBindings['dictation.play']).toBe('space')
+      expect(store.effectiveShortcutBindings['focus.lock']).toBe('ctrl+l')
+    })
+
+    it('setShortcutBinding 支持单字母覆盖并同步 user-set 与 sr-shortcuts 生效表', async () => {
+      const store = useWordsStore()
+      const mockUserSet = { shortcutEnabled: true }
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet as any)
+      vi.mocked(addAndUpdateSetDb).mockResolvedValue({ ok: true } as any)
+
+      const res = store.setShortcutBinding('list.remember', 'R')
+      expect(res.ok).toBe(true)
+      expect(store.shortcutBindings).toEqual({ 'list.remember': 'r' })
+      expect(store.effectiveShortcutBindings['list.remember']).toBe('r')
+      expect(store.effectiveShortcutBindings['list.forget']).toBe('shift+f')
+      expect(mockUserSet).toHaveProperty('shortcutBindings', { 'list.remember': 'r' })
+      expect(addAndUpdateSetDb).toHaveBeenCalledWith(mockUserSet)
+
+      const payload = readWrittenShortcuts()
+      expect(payload.version).toBe(1)
+      expect(payload.bindings['list.remember']).toBe('r')
+      expect(payload.bindings['list.forget']).toBe('shift+f')
+    })
+
+    it('空字符串禁用单项后生效表不回退默认，恢复默认键位时清除覆盖', () => {
+      const store = useWordsStore()
+      vi.mocked(getSetDb).mockReturnValue({} as any)
+
+      store.setShortcutBinding('list.play', '')
+      expect(store.shortcutBindings).toEqual({ 'list.play': '' })
+      expect(store.effectiveShortcutBindings['list.play']).toBe('')
+      expect(readWrittenShortcuts().bindings['list.play']).toBe('')
+
+      store.setShortcutBinding('list.remember', 'r')
+      expect(store.shortcutBindings).toEqual({ 'list.play': '', 'list.remember': 'r' })
+      store.setShortcutBinding('list.remember', 'shift+r')
+      expect(store.shortcutBindings).toEqual({ 'list.play': '' })
+      expect(store.effectiveShortcutBindings['list.remember']).toBe('shift+r')
+    })
+
+    it('拒绝危险键位且不修改现有配置', () => {
+      const store = useWordsStore()
+      const res = store.setShortcutBinding('list.remember', 'ctrl+w')
+      expect(res.ok).toBe(false)
+      expect(res.message).toBeTruthy()
+      expect(store.shortcutBindings).toEqual({})
+      expect(addAndUpdateSetDb).not.toHaveBeenCalled()
+    })
+
+    it('resetShortcutBindings 支持按作用域恢复与全部恢复', () => {
+      const store = useWordsStore()
+      vi.mocked(getSetDb).mockReturnValue({} as any)
+
+      store.setShortcutBindings({
+        'list.remember': 'r',
+        'dictation.hint': 'h',
+        'focus.close': 'q',
+      })
+      store.resetShortcutBindings('list')
+      expect(store.shortcutBindings).toEqual({ 'dictation.hint': 'h', 'focus.close': 'q' })
+      expect(store.effectiveShortcutBindings['list.remember']).toBe('shift+r')
+      expect(store.effectiveShortcutBindings['dictation.hint']).toBe('h')
+
+      store.resetShortcutBindings()
+      expect(store.shortcutBindings).toEqual({})
+      expect(store.effectiveShortcutBindings['dictation.hint']).toBe('shift+h')
+      expect(store.effectiveShortcutBindings['focus.close']).toBe('escape')
+    })
+
+    it('syncShortcutBindingsFromUserSet 从 user-set 回填覆盖（应对 localStorage 被清空）', () => {
+      const store = useWordsStore()
+      vi.mocked(getSetDb).mockReturnValue({
+        shortcutBindings: { 'list.forget': 'f', 'dictation.play': '', 'bad.key': 'x' },
+      } as any)
+
+      store.syncShortcutBindingsFromUserSet()
+
+      expect(store.shortcutBindings).toEqual({ 'list.forget': 'f', 'dictation.play': '' })
+      expect(store.effectiveShortcutBindings['list.forget']).toBe('f')
+      expect(store.effectiveShortcutBindings['dictation.play']).toBe('')
+      expect(readWrittenShortcuts().bindings['list.forget']).toBe('f')
+    })
+  })
+
   describe('setFocusMode', () => {
     it('应该部分更新专注模式设置并持久化', () => {
       const store = useWordsStore()

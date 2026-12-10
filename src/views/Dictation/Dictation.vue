@@ -291,6 +291,7 @@ import { isUtools } from '@/adapters/platform';
 import { showMainWindow } from '@/adapters/window';
 import { DEFAULT_INTERVALS } from '@/constants';
 import { computeLevelDown, isDue } from '@/utils/srs';
+import { getShortcutActionName, hasVisibleBlockingOverlay, isEditableShortcutTarget, matchAction } from '@/utils/shortcuts';
 import { FeatureEvents } from '@/utils/stats';
 import { saveDictationProgress, loadDictationProgress, clearDictationProgress } from '@/utils/dictation-progress';
 import DetailDrawer from '@/views/Word/components/DetailDrawer.vue';
@@ -1427,43 +1428,57 @@ function showHintDialog() {
 }
 
 // ========== 键盘快捷键 ==========
+const isDictationOverlayOpen = () => {
+  if (drawerVisible.value || filterPanelVisible.value || wordBankManagerVisible.value ||
+      createWordBankVisible.value || wordBankSelectVisible.value) {
+    return true;
+  }
+  return hasVisibleBlockingOverlay();
+};
+
+// 拼写输入框内：无修饰键的普通按键留给打字（单字母快捷键不在输入时抢键）；
+// 带修饰键的组合键以及 Space（发音）/Enter（跳过）保持原有听写快捷键行为
+function isTypingInEditableTarget(e: KeyboardEvent): boolean {
+  if (!isEditableShortcutTarget(e.target)) return false;
+  if (e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return false;
+  return e.key !== ' ' && e.key !== 'Enter';
+}
+
 function handleDictationKeydown(e: KeyboardEvent) {
   if (!wordsStore.shortcutEnabled) return;
+  if (isDictationOverlayOpen()) return;
+  if (isTypingInEditableTarget(e)) return;
+  if (e.isComposing) return;
+  if (e.repeat) return;
 
-  if (e.shiftKey && e.key.toLowerCase() === 'h') {
-    e.preventDefault();
-    showHintDialog();
-    return;
-  }
+  const matched = matchAction(wordsStore.effectiveShortcutBindings, 'dictation', e);
+  if (!matched) return;
 
-  if (e.shiftKey && e.key === 'ArrowLeft') {
-    e.preventDefault();
-    prevWord();
-    return;
-  }
-
-  if (e.shiftKey && e.key === 'ArrowRight') {
-    e.preventDefault();
-    handleSkip();
-    return;
-  }
-
-  if (e.key === ' ') {
-    e.preventDefault();
-    replayWord();
-    return;
-  }
-
-  if (e.key === 'Enter') {
-    e.preventDefault();
-    handleSkip();
-    return;
-  }
-
-  if (e.shiftKey && e.key.toLowerCase() === 'f') {
-    e.preventDefault();
-    handleForget();
-    return;
+  switch (getShortcutActionName(matched)) {
+    case 'hint':
+      e.preventDefault();
+      showHintDialog();
+      break;
+    case 'prev':
+      e.preventDefault();
+      prevWord();
+      break;
+    case 'next':
+      e.preventDefault();
+      handleSkip();
+      break;
+    case 'play':
+      e.preventDefault();
+      replayWord();
+      break;
+    case 'skip':
+      e.preventDefault();
+      handleSkip();
+      break;
+    case 'forget':
+      e.preventDefault();
+      handleForget();
+      break;
   }
 }
 </script>

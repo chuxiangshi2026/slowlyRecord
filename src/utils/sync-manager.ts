@@ -30,6 +30,7 @@ import { SENTENCES_DOC_ID } from '@/utils/sentence-db'
 import { filterByTombstones, getTombstones, mergeTombstones, pruneTombstones, TOMBSTONE_MAX_AGE_MS } from '@/utils/sync-tombstone'
 import { log } from '@/utils/logger'
 import { normalizeItemText } from '@/utils/text-utils'
+import { sanitizeShortcutOverrides, writeEffectiveShortcutBindings } from '@/utils/shortcuts'
 
 /** 兼容通道（XOR/WebDAV）上传前脱敏：不同步 API/OCR 密钥，保留其他设置 */
 export function stripSyncSecrets(data: SyncData): SyncData {
@@ -87,6 +88,7 @@ export async function collectSyncData(): Promise<SyncData> {
     userSettings = {
       pluginStatus: userSetDoc.pluginStatus ?? false,
       shortcutEnabled: userSetDoc.shortcutEnabled ?? false,
+      shortcutBindings: sanitizeShortcutOverrides(userSetDoc.shortcutBindings),
       translationPlatform: userSetDoc.translationPlatform ?? 'glm',
       ocrPlatform: userSetDoc.ocrPlatform ?? 'local',
       memoryFirmness: userSetDoc.memoryFirmness ?? '正常',
@@ -748,6 +750,12 @@ async function restoreUserSettings(settings: SyncUserSettings) {
   if (settings.memoryFirmness) userSet.memoryFirmness = settings.memoryFirmness as MemoryFirmnessType
   userSet.pluginStatus = settings.pluginStatus
   userSet.shortcutEnabled = settings.shortcutEnabled
+  // 页内快捷键覆盖：旧端同步包缺省该字段时保留本地配置；携带时先清洗再覆盖，并刷新专注窗读取的 sr-shortcuts
+  if (settings.shortcutBindings !== undefined) {
+    const sanitized = sanitizeShortcutOverrides(settings.shortcutBindings)
+    userSet.shortcutBindings = sanitized
+    writeEffectiveShortcutBindings(sanitized)
+  }
   // 显示类设置（旧端同步数据可能缺省，缺省保持本地值）
   if (settings.autoSpeak !== undefined) userSet.autoSpeak = settings.autoSpeak
   if (settings.eyeCare !== undefined) userSet.eyeCare = settings.eyeCare

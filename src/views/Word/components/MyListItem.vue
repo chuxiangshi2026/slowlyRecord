@@ -1,8 +1,8 @@
 <template>
 
   <!--ref="root"-->
-  <div class="list-item" :class="[{ 'shortcut-enabled': wordsStore.shortcutEnabled, 'first-item': isFocus }, densityClass]"
-       ref="itemRef" :data-word="cleanWordText" tabindex="0" @keydown="handleKeyDown" @click="onClick">
+  <div class="list-item" :class="[{ 'shortcut-enabled': wordsStore.shortcutEnabled, 'is-current': isCurrent }, densityClass]"
+       ref="itemRef" :data-word="cleanWordText" tabindex="0" @click="onClick">
 
     <p class="word">
       <!-- 彩色词根词缀显示，词组保留原始空格；悬停看全文/词根详情（原生 title 字号不可调，改用 el-tooltip） -->
@@ -32,9 +32,6 @@
         <el-tooltip class="box-item" effect="dark" content="播放" placement="top" popper-class="small-tooltip">
           <i class="iconfont icon-player iconHover" @click.stop="play"/>
         </el-tooltip>
-        <!-- 添加audio标签  -->
-
-        <audio ref="audioPlayer" hidden></audio>
         <el-tooltip class="box-item" effect="dark" content="释义" placement="top" popper-class="small-tooltip">
           <i class="iconfont icon-translate iconHover" @click="translation()"/>
         </el-tooltip>
@@ -57,7 +54,6 @@
       </div>
     </div>
     <div>
-<!--      hiddenExplain===word.text?word.explainedHidden: -->
       <div class="translation" :hidden="(showExplained===-1?!word.explainedHidden:showExplained) == 0">
         <!--             @keydown.ctrl.enter="saveExplanation"-->
         <div class="translate-editable" contenteditable="true"
@@ -84,7 +80,6 @@
 </template>
 
 <script setup lang="ts">
-import { getPronunciationUrlSync } from '@/utils/translation-api';
 import type {Word} from "@/types/words";
 import { analyzeWord, getComponentClass, generateDetailedTooltip, type WordComponent } from "@/utils/word-analysis";
 import { isPhrase } from "@/utils/text-utils";
@@ -101,36 +96,36 @@ const props = withDefaults(defineProps<{
   word: Word,
   disableActions?: number  //0 待复习  1已复习  2 已记完 3 全部
   showExplained?: number  //-1 显示原逻辑， 1显示全部 0 隐藏全部
-  isFirst?: boolean  // 是否是第一个元素
+  isCurrent?: boolean  // 是否为当前词（Word.vue 状态驱动，快捷键只作用于当前词）
   wordIndex?: number  // 在过滤后列表中的索引
-  // hiddenExplain?: string
 }>(), {
   disableActions: 0,
   showExplained: -1,
+  isCurrent: false,
   wordIndex: -1,
-  // hiddenExplain: ''
 });
 const wordModel = defineModel<Word>({required: true})
 
-const emit = defineEmits(['translation', 'remember', 'forget', 'delete', 'toggle-explained'])
+const emit = defineEmits(['translation', 'remember', 'forget', 'delete', 'toggle-explained', 'answered', 'activate'])
 
 // 删除锁，防止连续点击
 const isDeleting = ref(false)
 
 
 import {DEFAULT_INTERVALS} from "@/constants";
-import {clampLevel, computeLevelDown} from "@/utils/srs";
+import {clampLevel} from "@/utils/srs";
 // import {useUsersStore} from "@/stores/users.ts";
 import {useWordsStore} from "@/stores/words.ts";
-import {bufferToWave, downloadAndStoreAudio} from "@/utils/audio-util.ts";
-import {getSpeechAudioUrl, getSpeechAudioHash} from "@/utils/speech-audio.ts";
+import {useGoalStore} from '@/stores/goal';
 import {trackEvent} from "@/utils/stats";
-import {computed, nextTick, onMounted, ref, toRef} from "vue";
-import {ElMessage, ElMessageBox} from "element-plus";
+import {computed, ref} from "vue";
+import {applyForget, applyRemember, applyRemembered, playWordPronunciation} from "./word-item-actions";
 
 const wordsStore = useWordsStore();
 import {useUiStore} from "@/stores/ui.ts";
 const uiStore = useUiStore();
+// 每日目标：复习作答（认识/不认识）累计今日完成数
+const goalStore = useGoalStore();
 
 // 字号档位驱动的列表密度：小字号=紧凑（隐藏音标、释义截一行），大字号=宽松（音标常驻、释义最多三行）
 const densityClass = computed(() => {
@@ -138,8 +133,6 @@ const densityClass = computed(() => {
   if (uiStore.uiZoom >= 1.1) return 'density-comfort';
   return '';
 });
-// 是否处于焦点状态
-const isFocus = ref(false);
 
 // 显示音标（过滤掉URL，防止发音链接显示为音标）
 const displayPhonetic = computed(() => {
@@ -190,18 +183,6 @@ const wordTitleTip = computed(() => {
   if (isPhraseWord.value) return props.word.text;
   return wordComponentsTooltip.value;
 });
-onMounted(async () => {
-  // 如果是第一个元素，则自动获取焦点
-  if (props.isFirst) {
-    await nextTick(); // 确保DOM渲染完成
-    setTimeout(() => {
-      if (wordsStore.shortcutEnabled && itemRef.value) {
-        itemRef.value.focus();
-        isFocus.value = true;
-      }
-    }, 100); // 延迟确保DOM完全渲染
-  }
-});
 /*
    编辑释义+快捷键保存
  */
@@ -231,54 +212,13 @@ const handleKeydown = (event: KeyboardEvent) => {
 //   return savedStatus !== null ? savedStatus === 'true' : true; // 默认启用
 // };
 
-// 新增键盘事件处理
-const handleKeyDown = (event: KeyboardEvent) => {
-
-  // 检查快捷键是否启用
-  if (!wordsStore.shortcutEnabled) {
-    return;
-  }
-  // console.log("快捷键")
-  // 检查是否按下 Shift+R (记住)
-  if (event.shiftKey && event.key.toLowerCase() === 'r') {
-    console.log("shift+r快捷键被按下")
-    event.preventDefault();
-    remember();
-  }
-  // 检查是否按下 Shift+F (忘记)
-  else if (event.shiftKey && event.key.toLowerCase() === 'f') {
-    console.log("shift+f快捷键被按下")
-    event.preventDefault();
-    forget();
-  }
-  // 检查是否按下 Shift+P (发音)
-  else if (event.shiftKey && event.key.toLowerCase() === 'p') {
-    console.log("shift+p快捷键被按下")
-    event.preventDefault();
-    play();
-  }
-  // 检查是否按下 Shift+T (翻译)
-  else if (event.shiftKey && event.key.toLowerCase() === 't') {
-    console.log("shift+t快捷键被按下")
-    event.preventDefault();
-    translation();
-  }
-};
-
-// 点击事件处理 - 获取焦点
+// 点击事件处理 - 设当前词（由 Word.vue 统一推进，不再操作 DOM 焦点）
 const onClick = () => {
-  // 检查快捷键是否启用，只有启用时才获取焦点
-  if (wordsStore.shortcutEnabled && itemRef.value) {
-    itemRef.value.focus();
-  }
+  emit('activate', props.word._id);
   // 自动发音：选中单词时自动播放
   if (wordsStore.autoSpeak) {
     play();
   }
-};
-// 获得焦点时的处理
-const onFocus = () => {
-  console.log("组件获得焦点");
 };
 
 
@@ -303,291 +243,16 @@ const saveExplanation = (event: Event) => {
 }
 
 
-//不影响父组件的值 ，因为这个值不需要传回父组件
-// const hiddenExplain = ref(props.hiddenExplain);
-// const hiddenExplain = toRef(props, 'hiddenExplain');
-const hiddenExplain = ref('');
-// const hiddenExplain = ;
 // 翻译
 const translation = () => {
-  hiddenExplain.value = cleanWordText.value
   wordModel.value.explainedHidden = !wordModel.value.explainedHidden;
   emit('toggle-explained');
 }
 
 
-// 获取audio元素的引用
-const audioPlayer = ref<HTMLAudioElement | null>(null);
-const localAudioUrl = ref<string | null>(null);
-
-// 获取本地存储的音频 URL（只返回 Data URL，不返回 http URL）
-// skipPronunciation：speechAudio 词库跳过 pronunciation 字段快路径，只用哈希键缓存（换音色后旧缓存自动失效）
-const getLocalAudioUrl = (wordId: string, skipPronunciation: boolean = false): string | null => {
-  // 首先检查单词对象中的 pronunciation 字段是否包含 Data URL（已缓存的音频）
-  if (!skipPronunciation && props.word.pronunciation && props.word.pronunciation.startsWith('data:audio')) {
-    // 直接使用 Data URL
-    return props.word.pronunciation;
-  }
-
-  // 如果 pronunciation 是 http URL，说明未缓存，返回 null 让调用方下载
-  // 注意：如果存储的是百度 URL，也会返回 null，使用有道重新下载
-  if (props.word.pronunciation && props.word.pronunciation.startsWith('http')) {
-    // 检测并清理旧的百度 URL
-    if (props.word.pronunciation.includes('fanyi.baidu.com')) {
-      console.log('检测到旧的百度发音URL，将使用有道重新下载');
-    }
-    return null;
-  }
-
-  // 回退到 localStorage，转换为 Data URL
-  const stored = localStorage.getItem(`audio_${wordId}`);
-  if (stored) {
-    try {
-      const uint8Array = new Uint8Array(JSON.parse(stored));
-      // 检测音频类型（根据前几个字节）
-      let mimeType = 'audio/mpeg'; // 默认 MP3
-      if (uint8Array[0] === 0x52 && uint8Array[1] === 0x49 && uint8Array[2] === 0x46) {
-        mimeType = 'audio/wav'; // RIFF 头表示 WAV
-      }
-      // 转换为 Base64
-      let binary = '';
-      const bytes = new Uint8Array(uint8Array);
-      const len = bytes.byteLength;
-      for (let i = 0; i < len; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
-      const base64 = btoa(binary);
-      return `data:${mimeType};base64,${base64}`;
-    } catch (e) {
-      console.error('Failed to parse stored audio data:', e);
-    }
-  }
-  return null;
-};
-
-// 下载并存储音频文件
-/*const downloadAndStoreAudio = async (url: string, wordId: string) => {
-  try {
-    const response = await fetch(url);
-    const blob = await response.blob();
-
-    // 存储到 localStorage (注意：localStorage 有大小限制)
-    // const arrayBuffer = await blob.arrayBuffer();
-    // const uint8Array = new Uint8Array(arrayBuffer);
-    // localStorage.setItem(`audio_${wordId}`, JSON.stringify(Array.from(uint8Array)));
-
-
-    // 创建一个音频上下文用于处理音频
-    const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-
-    // 读取音频数据
-    const arrayBuffer = await blob.arrayBuffer();
-    const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
-
-    // 降低音频质量以减小文件大小
-    // 降低采样率到 22050Hz (标准是 44100Hz)
-    const targetSampleRate = 22050;
-    const offlineContext = new OfflineAudioContext(
-        audioBuffer.numberOfChannels,
-        (audioBuffer.duration * targetSampleRate) | 0,
-        targetSampleRate
-    );
-
-    // 创建源节点
-    const source = offlineContext.createBufferSource();
-    source.buffer = audioBuffer;
-    source.connect(offlineContext.destination);
-    source.start();
-
-    // 渲染降低采样率的音频
-    const renderedBuffer = await offlineContext.startRendering();
-
-    // 转换为 WAV 格式的 Blob
-    const wavBlob = bufferToWave(renderedBuffer, targetSampleRate);
-
-    // 存储到 localStorage (注意：localStorage 有大小限制)
-    const wavArrayBuffer = await wavBlob.arrayBuffer();
-    const uint8Array = new Uint8Array(wavArrayBuffer);
-    localStorage.setItem(`audio_${wordId}`, JSON.stringify(Array.from(uint8Array)));
-
-
-    // 同时存储到单词对象的 pronunciation 字段（base64编码）
-    const reader = new FileReader();
-    reader.onload = () => {
-      wordModel.value.pronunciation = reader.result as string;
-      // 更新数据库中的单词
-      wordsStore.addAndUpdateWord(wordModel.value);
-    };
-    reader.readAsDataURL(blob);
-    // 创建本地 URL
-    localAudioUrl.value = URL.createObjectURL(blob);
-  } catch (error) {
-    console.error('Failed to download and store audio:', error);
-  }
-};*/
-
-
-// 播放语音
-/*
+// 播放音频（实现共享自 word-item-actions，图标点击与页面快捷键行为一致）
 const play = () => {
-
-  if (audioPlayer.value) {
-    audioPlayer.value.play().catch(error => {
-      console.error('播放失败:', error);
-    });
-  }
-
-}
-*/
-
-// 添加一个变量来跟踪播放状态
-let isPlaying = false;
-// 播放音频
-const play = async () => {
-  // 防止重复点击造成的播放冲突
-  if (isPlaying) {
-    console.log('播放正在进行中，请稍后再试');
-    return;
-  }
-
-  isPlaying = true;
-  const wordId = cleanWordText.value;
-  try {
-    // speechAudio 词库：缓存键用内容哈希（含音色/语速），换音色后旧缓存自动失效
-    // 词条自带 speechBankId 标记优先（导入时打上），其次才是当前词库 id（直接以内置库为当前词库的场景）
-    const speechBankId = props.word.speechBankId || wordsStore.currentWordBankId;
-    const speechHash = getSpeechAudioHash(speechBankId, props.word.text);
-
-    // 先尝试从本地获取音频 URL
-    localAudioUrl.value = getLocalAudioUrl(speechHash ?? wordId, !!speechHash);
-    console.log('本地音频URL:', localAudioUrl.value ? '已缓存' : '未缓存');
-
-    // 播放音频：优先使用本地 Data URL
-    let audioSrc = localAudioUrl.value;
-
-    // 如果没有本地缓存，按优先级下载音频
-    if (!audioSrc) {
-      // 优先级0: 预生成口语连读音频（speechAudio 词库默认发音，不可关闭）
-      const speechUrl = getSpeechAudioUrl(speechBankId, props.word.text);
-      if (speechUrl && speechHash) {
-        const speechResult = await downloadAndStoreAudio(speechUrl, speechHash, false, 0);
-        if (speechResult) {
-          audioSrc = speechResult.dataUrl;
-          localAudioUrl.value = speechResult.dataUrl;
-          // 不写回 word.pronunciation：音色以哈希缓存为准，避免旧音色随词库文档残留
-          console.log('预生成连读音频下载成功，使用 Data URL 播放');
-        }
-      }
-    }
-
-    if (!audioSrc) {
-      console.log('没有本地缓存，开始下载音频...');
-
-      // 优先级1: 尝试 Edge TTS (音质最好)
-      try {
-        console.log('尝试 Edge TTS...');
-        const {speakWithEdgeTTS} = await import('@/utils/translation-api.ts');
-        const edgeSuccess = await speakWithEdgeTTS(props.word.text);
-        if (edgeSuccess) {
-          console.log('Edge TTS 播放成功');
-          isPlaying = false;
-          return;
-        }
-      } catch (error) {
-        console.log('Edge TTS 失败:', error);
-      }
-
-      // 优先级2: 有道在线 TTS（仅英语；其他语言跳过，直接走 Web Speech）
-      console.log('Edge TTS 不可用，尝试有道 TTS...');
-      const youdaoUrl = getPronunciationUrlSync(props.word.text);
-      const youdaoResult = youdaoUrl ? await downloadAndStoreAudio(youdaoUrl, wordId, false) : null;
-
-      if (youdaoResult) {
-        audioSrc = youdaoResult.dataUrl;
-        localAudioUrl.value = youdaoResult.dataUrl;
-        wordModel.value.pronunciation = youdaoResult.dataUrl;
-        wordsStore.addAndUpdateWord(wordModel.value);
-        console.log('有道 TTS 下载成功，使用 Data URL 播放');
-      } else {
-        // 优先级3: Web Speech API (离线备用)
-        console.warn('有道 TTS 也失败，尝试 Web Speech API...');
-        const {speakWithWebSpeech} = await import('@/utils/translation-api.ts');
-        const success = speakWithWebSpeech(props.word.text);
-        if (success) {
-          console.log('Web Speech API 播放成功');
-          isPlaying = false;
-          return;
-        }
-        // 所有方案都失败
-        ElMessage.error('发音播放失败，请检查网络连接');
-        isPlaying = false;
-        return;
-      }
-    }
-
-    console.log('播放音频源:', audioSrc.substring(0, 50) + '...');
-
-    if (audioPlayer.value && audioSrc) {
-      // 重置音频元素
-      audioPlayer.value.pause();
-      audioPlayer.value.currentTime = 0;
-      audioPlayer.value.src = audioSrc;
-
-      // 监听播放完成事件
-      const onEnded = () => {
-        console.log('音频播放完成');
-        isPlaying = false;
-        audioPlayer.value!.removeEventListener('ended', onEnded);
-      };
-
-      // 监听播放错误事件
-      const onError = (e: Event) => {
-        console.error('音频播放错误:', e);
-        isPlaying = false;
-        audioPlayer.value!.removeEventListener('ended', onEnded);
-        audioPlayer.value!.removeEventListener('error', onError);
-      };
-
-      audioPlayer.value.addEventListener('ended', onEnded);
-      audioPlayer.value.addEventListener('error', onError);
-
-      // 等待音频加载完成后再播放（带超时）
-      await new Promise((resolve, reject) => {
-        const timeout = setTimeout(() => {
-          reject(new Error('音频加载超时'));
-        }, 5000);
-
-        audioPlayer.value!.oncanplay = () => {
-          clearTimeout(timeout);
-          resolve(undefined);
-        };
-
-        audioPlayer.value!.onerror = () => {
-          clearTimeout(timeout);
-          reject(new Error('音频加载失败'));
-        };
-      });
-
-      await audioPlayer.value.play();
-      console.log('开始播放');
-    } else {
-      console.warn('音频源无效，无法播放');
-      isPlaying = false;
-    }
-  } catch (error) {
-    console.error('播放失败:', error);
-    // 最后尝试 Web Speech API
-    try {
-      const {speakWithWebSpeech} = await import('@/utils/translation-api.ts');
-      const success = speakWithWebSpeech(props.word.text);
-      if (success) {
-        console.log('Web Speech API 降级播放成功');
-      }
-    } catch (e) {
-      console.error('Web Speech API 也失败:', e);
-    }
-    isPlaying = false;
-  }
+  playWordPronunciation(props.word);
 };
 
 
@@ -609,44 +274,19 @@ const remember = () => {
     return;
   }
 
-  // 保存当前单词文本和索引，以便列表刷新后聚焦到下一个
-  wordsStore.lastFocusWordText = cleanWordText.value;
-  wordsStore.lastFocusWordIndex = props.wordIndex;
-
-  // 创建新对象而非直接修改原对象，确保 Vue 响应式系统能正确检测到变更
-  const updatedWord: Word = {
-    ...targetWord,
-    isReview: false,
-    explainedHidden: true,
-    learnDate: new Date(),
-  };
-
-  // 根据记忆牢固度决定升级速度
-  const firmness = wordsStore.memoryFirmness;
-  let levelIncrement = 1; // 默认正常：+1级
-  if (firmness === '较强') {
-    levelIncrement = 2; // 较强：+2级
-  } else if (firmness === '极强') {
-    levelIncrement = 3; // 极强：+3级
-  }
-  // 升级等级，但不超过12级
-  const currentLevel = Number(targetWord.level) || 1;
-  updatedWord.level = Math.min(currentLevel + levelIncrement, 12) as Word['level'];
-
-  // 升到满级时标记为已记住
-  if (updatedWord.level >= 12) {
-    updatedWord.remember = true;
-  }
-
-  console.log(`[认识] 记忆牢固度: ${firmness}, 提升: +${levelIncrement}级, 当前等级: ${updatedWord.level}`);
+  // SRS 更新由共享动作完成（与页面快捷键路径一致）
+  applyRemember(targetWord);
 
   // 同步回 wordModel，保持 v-model 一致
-  if (wordModel.value && wordModel.value._id === updatedWord._id) {
-    Object.assign(wordModel.value, updatedWord);
+  if (wordModel.value && wordModel.value._id === targetWord._id) {
+    Object.assign(wordModel.value, wordsStore.words.find(w => w._id === targetWord._id) || targetWord);
   }
 
-  wordsStore.addAndUpdateWord(updatedWord)
   trackEvent('review', 'answer', 'remember')
+  // 计入每日目标完成数（同一单词当日只计一次；达标鼓励与 goal.complete 埋点在 goal store / AppHeader 处理）
+  goalStore.recordReviewAnswer(targetWord._id)
+  // 由 Word.vue 统一推进当前词（记住后该词移出列表 → 落到同索引的后一个词）
+  emit('answered', {id: targetWord._id, index: props.wordIndex, action: 'remember'});
 }
 
 /**
@@ -663,42 +303,24 @@ const remembered = async () => {
     return;
   }
 
-  // 二次确认，避免误触直接满级
-  try {
-    await ElMessageBox.confirm('直接标记为已记住（满级 12），不再参与复习？', '已记完', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning',
-    });
-  } catch {
-    // 用户取消
-    return;
-  }
-
-  // 保存当前单词文本和索引，以便列表刷新后聚焦到下一个
-  wordsStore.lastFocusWordText = cleanWordText.value;
-  wordsStore.lastFocusWordIndex = props.wordIndex;
-
-  // 创建新对象而非直接修改原对象，确保 Vue 响应式系统能正确检测到变更
-  const updatedWord: Word = {
-    ...targetWord,
-    learnDate: new Date(),
-    level: 12 as Word['level'],
-    isReview: false,
-    explainedHidden: true,
-    remember: true,
-  };
+  // SRS 更新由共享动作完成（含二次确认弹窗）
+  const applied = await applyRemembered(targetWord);
+  if (!applied) return;
 
   // 同步回 wordModel
-  if (wordModel.value && wordModel.value._id === updatedWord._id) {
-    Object.assign(wordModel.value, updatedWord);
+  if (wordModel.value && wordModel.value._id === targetWord._id) {
+    Object.assign(wordModel.value, wordsStore.words.find(w => w._id === targetWord._id) || targetWord);
   }
 
-  wordsStore.addAndUpdateWord(updatedWord)
+  // 由 Word.vue 统一推进当前词
+  emit('answered', {id: targetWord._id, index: props.wordIndex, action: 'remembered'});
 }
 
 // 忘记
 const forget = () => {
+  // 与模板置灰规则一致：批量选择(1)与拼写练习(3)下要在此拦截；disableActions=2（已记完列表）既有行为不变
+  if (props.disableActions === 1 || props.disableActions === 3) return;
+
   // 通过 _id 直接定位 wordsStore.words 中的真实对象
   const targetWord = wordsStore.words.find(w => w._id === props.word._id);
   if (!targetWord) {
@@ -706,41 +328,19 @@ const forget = () => {
     return;
   }
 
-  console.log("忘记方法", targetWord)
-
-  // 保存当前单词文本和索引，以便列表刷新后聚焦到下一个
-  wordsStore.lastFocusWordText = cleanWordText.value;
-  wordsStore.lastFocusWordIndex = props.wordIndex;
-
-  // 创建新对象而非直接修改原对象，确保 Vue 响应式系统能正确检测到变更
-  const updatedWord: Word = { ...targetWord };
-
-  const currentLevel = Number(targetWord.level) || 1;
-  if (currentLevel > 1) {
-    // 与 srs.ts/听写统一：降级封顶 -4（12 级答错降到 8 级，不再清零回 1）
-    updatedWord.level = computeLevelDown(currentLevel) as Word['level'];
-    updatedWord.remember = false;
-    updatedWord.isReview = true;
-    updatedWord.learnDate = new Date();
-  } else {
-    // level 为 1 时无法继续降级，重置学习计时重新开始学习
-    console.log("1级单词忘记，重置学习计时")
-    updatedWord.learnDate = new Date();
-    // 保持原有 isReview 状态不变
-    ElMessage.info('已重新开始学习该词');
-  }
-  if (updatedWord.level < 12) {
-    updatedWord.remember = false;
-  }
-  updatedWord.explainedHidden = updatedWord.level !== 1;
+  // SRS 更新由共享动作完成（与页面快捷键路径一致）
+  applyForget(targetWord);
 
   // 同步回 wordModel
-  if (wordModel.value && wordModel.value._id === updatedWord._id) {
-    Object.assign(wordModel.value, updatedWord);
+  if (wordModel.value && wordModel.value._id === targetWord._id) {
+    Object.assign(wordModel.value, wordsStore.words.find(w => w._id === targetWord._id) || targetWord);
   }
 
-  wordsStore.addAndUpdateWord(updatedWord)
   trackEvent('review', 'answer', 'forget')
+  // 计入每日目标完成数（同一单词当日只计一次；达标鼓励与 goal.complete 埋点在 goal store / AppHeader 处理）
+  goalStore.recordReviewAnswer(targetWord._id)
+  // 忘记后词仍在列表中 → Word.vue 保持当前词不变
+  emit('answered', {id: targetWord._id, index: props.wordIndex, action: 'forget'});
 }
 // 删除单词
 const deleteWord = () => {
@@ -831,9 +431,12 @@ const deleteWord = () => {
   outline: none;
 }
 
-/* 第一个元素的样式 */
-.list-item.first-item {
-  border-color: var(--utools-primary);
+/* 当前词高亮：沿用原 .shortcut-enabled:focus 的焦点环样式
+   （is-current 类由 Word.vue 在快捷键启用且该词为当前词时挂上） */
+.list-item.is-current {
+  outline: 1px solid var(--utools-primary);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--utools-primary-light);
 }
 
 /* 词频排名标记：内置词库才有，弱化展示 */
@@ -928,6 +531,13 @@ const deleteWord = () => {
       white-space: normal;
     }
   }
+
+  /* 当前词展开完整释义（原 :focus 展开规则迁移，仅快捷键启用时 is-current 才生效） */
+  .list-item.is-current .translation .translate-editable {
+    max-height: none;
+    overflow: visible;
+    white-space: normal;
+  }
 }
 
 /* 大字号档：宽松模式——音标常驻、释义最多三行，减少同屏条数 */
@@ -944,6 +554,13 @@ const deleteWord = () => {
       -webkit-line-clamp: unset;
       overflow: visible;
     }
+  }
+
+  /* 当前词展开完整释义（原 :focus 展开规则迁移，仅快捷键启用时 is-current 才生效） */
+  .list-item.is-current .translation .translate-editable {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
   }
 }
 

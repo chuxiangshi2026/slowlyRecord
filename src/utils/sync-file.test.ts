@@ -217,9 +217,10 @@ describe('sync-file', () => {
       createElementSpy.mockRestore()
     })
 
-    it('JSON 同步文件导出前剥离密钥', async () => {
+    it('JSON 同步文件导出前剥离密钥但保留 shortcutBindings', async () => {
       mockSyncData.userSettings!.keys = { glm: { appkey: 'private-app', key: 'private-key' } } as any
       mockSyncData.userSettings!.ocrKeys = { tencent: { appkey: 'private-ocr', key: 'private-ocr-key' } } as any
+      mockSyncData.userSettings!.shortcutBindings = { 'list.remember': 'r', 'focus.close': '' }
       let exportedBlob: Blob | null = null
       const createUrlSpy = vi.spyOn(URL, 'createObjectURL').mockImplementation((blob) => {
         exportedBlob = blob
@@ -240,6 +241,7 @@ describe('sync-file', () => {
       const exported = JSON.parse(text)
       expect(exported.userSettings.keys).toEqual({})
       expect(exported.userSettings.ocrKeys).toEqual({})
+      expect(exported.userSettings.shortcutBindings).toEqual({ 'list.remember': 'r', 'focus.close': '' })
       expect(text).not.toContain('private-key')
       expect(text).not.toContain('private-ocr-key')
 
@@ -247,6 +249,7 @@ describe('sync-file', () => {
       createElementSpy.mockRestore()
       mockSyncData.userSettings!.keys = {}
       mockSyncData.userSettings!.ocrKeys = {}
+      delete mockSyncData.userSettings!.shortcutBindings
     })
 
     it('应该触发二进制格式下载', async () => {

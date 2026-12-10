@@ -2249,14 +2249,7 @@
       updateDisplay();
     }
 
-    // 听写输入检查
-    elDictationInput.addEventListener('keydown', function(e) {
-      if (!dictationMode || dictationChecking) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        exitDictationMode();
-      }
-    });
+    // 听写输入框按键统一交由 document 快捷键分发处理（避免冒泡后重复触发关闭窗口）
 
     // 点击占位符区域聚焦隐藏输入框
     document.getElementById('dictation-slots').addEventListener('click', function() {
@@ -3720,14 +3713,134 @@
 
 
     // ========== 键盘快捷键 ==========
+    // 与主窗口共享 localStorage('sr-shortcuts')：{ version: 1, bindings: Record<string, string> }
+    // bindings 为合并后的生效表，空字符串表示禁用；缺失或解析失败时回退默认键位
+    const FOCUS_SHORTCUTS_STORAGE_KEY = 'sr-shortcuts';
+    const DEFAULT_FOCUS_BINDINGS = {
+      'focus.remember': 'shift+r',
+      'focus.forget': 'shift+f',
+      'focus.play': 'shift+p',
+      'focus.translation': 'shift+t',
+      'focus.lock': 'ctrl+l',
+      'focus.prev': 'arrowleft',
+      'focus.next': 'arrowright',
+      'focus.remembered': 'arrowdown',
+      'focus.pause': 'space',
+      'focus.close': 'escape',
+    };
+    const BINDING_MODIFIER_KEYS = { control: true, alt: true, shift: true, meta: true };
+    const BINDING_KEY_ALIASES = {
+      ' ': 'space',
+      spacebar: 'space',
+      esc: 'escape',
+      left: 'arrowleft',
+      right: 'arrowright',
+      up: 'arrowup',
+      down: 'arrowdown',
+    };
+    let focusBindings = { ...DEFAULT_FOCUS_BINDINGS };
+
+    function normalizeBinding(event) {
+      if (!event) return '';
+      var rawKey = String(event.key || '').toLowerCase();
+      if (BINDING_MODIFIER_KEYS[rawKey]) return '';
+      var key = BINDING_KEY_ALIASES[rawKey] || rawKey;
+      if (!key || key === 'dead' || key === 'unidentified') return '';
+      var parts = [];
+      if (event.ctrlKey) parts.push('ctrl');
+      if (event.altKey) parts.push('alt');
+      if (event.shiftKey) parts.push('shift');
+      if (event.metaKey) parts.push('meta');
+      parts.push(key);
+      return parts.join('+');
+    }
+
+    function loadFocusBindings() {
+      var merged = { ...DEFAULT_FOCUS_BINDINGS };
+      try {
+        var raw = localStorage.getItem(FOCUS_SHORTCUTS_STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          var bindings = parsed && parsed.bindings;
+          if (bindings && typeof bindings === 'object') {
+            Object.keys(DEFAULT_FOCUS_BINDINGS).forEach(function(action) {
+              if (!Object.prototype.hasOwnProperty.call(bindings, action)) return;
+              var value = bindings[action];
+              if (typeof value !== 'string') return;
+              var normalized = value.trim().toLowerCase();
+              merged[action] = normalized ? (BINDING_KEY_ALIASES[normalized] || normalized) : '';
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('[专注模式] 读取快捷键配置失败，回退默认键位:', e);
+      }
+      focusBindings = merged;
+      return focusBindings;
+    }
+
+    function getFocusAction(event) {
+      var binding = normalizeBinding(event);
+      if (!binding) return '';
+      var actions = Object.keys(focusBindings);
+      for (var i = 0; i < actions.length; i++) {
+        if (focusBindings[actions[i]] === binding) return actions[i];
+      }
+      return '';
+    }
+
+    function isFormFieldTarget(target) {
+      if (!target || !target.tagName) return false;
+      var tag = target.tagName.toLowerCase();
+      return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable === true;
+    }
+
+    loadFocusBindings();
+
+    function goPrevWord() {
+      cancelAutoNext();
+      cancelRepeatSpeaking();
+      if (currentIndex > 0) { currentIndex--; updateDisplay(); }
+    }
+
+    function goNextWord() {
+      cancelAutoNext();
+      cancelRepeatSpeaking();
+      if (currentIndex < words.length - 1) { currentIndex++; updateDisplay(); }
+    }
+
+    function toggleFocusTranslation() {
+      showExplains = !showExplains;
+      updateDisplay();
+    }
+
+    function toggleAutoPlayPause() {
+      if (!autoNextEnabled) return;
+      if (autoPaused) { resumeAutoPlay(); } else { pauseAutoPlay(); }
+    }
+
     document.addEventListener('keydown', (e) => {
-      // 文本专注滚动模式：独立快捷键，不触发单词逻辑
+      // 中文输入法组合期与长按连发不触发快捷键
+      if (e.isComposing || e.keyCode === 229 || e.repeat) return;
+
+      var action = getFocusAction(e);
+
+      // 锁定状态下仅响应解锁键
+      if (isLocked) {
+        if (action === 'focus.lock') {
+          e.preventDefault();
+          setLocked(false);
+        }
+        return;
+      }
+
+      // 文本专注滚动模式：仅复用锁定/关闭/播放暂停/前后滚动，不触发单词逻辑
       if (textMode) {
-        if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); setLocked(!isLocked); return; }
-        if (e.key === 'Escape') { e.preventDefault(); window.close(); return; }
-        if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); toggleTextPlay(); return; }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); nudgeTextScroll(-1); return; }
-        if (e.key === 'ArrowRight') { e.preventDefault(); nudgeTextScroll(1); return; }
+        if (action === 'focus.lock') { e.preventDefault(); setLocked(!isLocked); return; }
+        if (action === 'focus.close') { e.preventDefault(); window.close(); return; }
+        if (action === 'focus.pause') { e.preventDefault(); toggleTextPlay(); return; }
+        if (action === 'focus.prev') { e.preventDefault(); nudgeTextScroll(-1); return; }
+        if (action === 'focus.next') { e.preventDefault(); nudgeTextScroll(1); return; }
         if (e.key === 'ArrowUp') { e.preventDefault(); changeTextSpeed(-1); return; }
         if (e.key === 'ArrowDown') { e.preventDefault(); changeTextSpeed(1); return; }
         if (e.key === '[') { e.preventDefault(); switchTextArticle(-1); return; }
@@ -3736,52 +3849,57 @@
         return;
       }
 
-      // 听写模式：输入框自行处理，仅拦截全局快捷键
-      if (dictationMode && !dictationChecking) {
-        // 让输入框处理大多数按键
-        if (e.target === elDictationInput) {
-          // Ctrl+L 锁定/解锁始终响应
-          if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) {
-            e.preventDefault();
-            setLocked(!isLocked);
-            return;
-          }
-          if (e.key === 'Escape') {
-            e.preventDefault();
-            exitDictationMode();
-          }
-          // 其他按键由输入框处理
-          return;
-        }
-      }
-
-      // 拼写模式：拦截字母按键进行拼写
-      if (spellMode) {
-        // Ctrl+L 锁定/解锁始终响应
-        if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) {
+      // 输入框/表单控件内不触发单键快捷键；听写输入阶段仅保留锁定与退出听写键
+      if (isFormFieldTarget(e.target)) {
+        if (action === 'focus.lock') {
           e.preventDefault();
           setLocked(!isLocked);
           return;
         }
-        // Esc 退出拼写模式
-        if (e.key === 'Escape') {
+        if (dictationMode && !dictationChecking && action === 'focus.close') {
+          e.preventDefault();
+          exitDictationMode();
+        }
+        return;
+      }
+
+      // 听写模式：仅响应锁定与退出听写，其余按键忽略
+      if (dictationMode && !dictationChecking) {
+        if (action === 'focus.lock') {
+          e.preventDefault();
+          setLocked(!isLocked);
+          return;
+        }
+        if (action === 'focus.close') {
+          e.preventDefault();
+          exitDictationMode();
+        }
+        return;
+      }
+
+      // 拼写模式：可打印单字符优先用于拼写，不抢占为快捷键
+      if (spellMode) {
+        if (action === 'focus.lock') {
+          e.preventDefault();
+          setLocked(!isLocked);
+          return;
+        }
+        if (action === 'focus.close') {
           e.preventDefault();
           exitSpellMode();
           return;
         }
-        // 左右箭头：切换单词并重置拼写进度（保持拼写模式）
-        if (e.key === 'ArrowLeft') {
+        var binding = normalizeBinding(e);
+        var isPlainChar = binding.indexOf('+') === -1 || binding.indexOf('shift+') === 0;
+        if (!isPlainChar && (action === 'focus.prev' || action === 'focus.next')) {
           e.preventDefault();
           cancelAutoNext();
           cancelRepeatSpeaking();
-          if (currentIndex > 0) { currentIndex--; spellIndex = 0; updateDisplay(); }
-          return;
-        }
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          cancelAutoNext();
-          cancelRepeatSpeaking();
-          if (currentIndex < words.length - 1) { currentIndex++; spellIndex = 0; updateDisplay(); }
+          if (action === 'focus.prev') {
+            if (currentIndex > 0) { currentIndex--; spellIndex = 0; updateDisplay(); }
+          } else {
+            if (currentIndex < words.length - 1) { currentIndex++; spellIndex = 0; updateDisplay(); }
+          }
           return;
         }
         // 只处理当前语言的有效拼写单键（英语 a-z；其他拉丁/西里尔语言按字母判定；日语禁用拼写模式）
@@ -3798,17 +3916,49 @@
         return;
       }
 
-      // 正常模式快捷键
-      if (e.shiftKey && e.key === 'R') { e.preventDefault(); markRemembered(); }
-      else if (e.shiftKey && e.key === 'F') { e.preventDefault(); markForgot(); }
-      else if (e.shiftKey && e.key === 'P') { e.preventDefault(); playAudio(); }
-      else if (e.shiftKey && e.key === 'T') { e.preventDefault(); showExplains = !showExplains; updateDisplay(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); cancelAutoNext(); cancelRepeatSpeaking(); if (currentIndex > 0) { currentIndex--; updateDisplay(); } }
-      else if (e.key === 'ArrowRight') { e.preventDefault(); cancelAutoNext(); cancelRepeatSpeaking(); if (currentIndex < words.length - 1) { currentIndex++; updateDisplay(); } }
-      else if (e.key === 'ArrowDown') { e.preventDefault(); markRemembered(true); }
-      else if (e.code === 'Space' || e.key === ' ') { e.preventDefault(); if (autoNextEnabled) { if (autoPaused) { resumeAutoPlay(); } else { pauseAutoPlay(); } } }
-      else if (e.key === 'Escape') { e.preventDefault(); window.close(); }
-      else if (e.ctrlKey && (e.key === 'l' || e.key === 'L')) { e.preventDefault(); setLocked(!isLocked); }
+      // 正常模式快捷键：按动作查表执行
+      switch (action) {
+        case 'focus.remember':
+          e.preventDefault();
+          markRemembered();
+          break;
+        case 'focus.forget':
+          e.preventDefault();
+          markForgot();
+          break;
+        case 'focus.play':
+          e.preventDefault();
+          playAudio();
+          break;
+        case 'focus.translation':
+          e.preventDefault();
+          toggleFocusTranslation();
+          break;
+        case 'focus.prev':
+          e.preventDefault();
+          goPrevWord();
+          break;
+        case 'focus.next':
+          e.preventDefault();
+          goNextWord();
+          break;
+        case 'focus.remembered':
+          e.preventDefault();
+          markRemembered(true);
+          break;
+        case 'focus.pause':
+          e.preventDefault();
+          toggleAutoPlayPause();
+          break;
+        case 'focus.close':
+          e.preventDefault();
+          window.close();
+          break;
+        case 'focus.lock':
+          e.preventDefault();
+          setLocked(!isLocked);
+          break;
+      }
     });
 
     // ========== 主题 ==========
@@ -4122,7 +4272,7 @@
       if (currentStyleSettings.whiteNoise) syncWhiteNoise();
     }, true);
 
-    // 监听 localStorage 跨窗口事件：主窗口改样式时即时应用
+    // 监听 localStorage 跨窗口事件：主窗口改样式或快捷键时即时应用
     window.addEventListener('storage', function(e) {
       if (e.key === 'slowly-record-focus-style' && e.newValue) {
         try {
@@ -4130,6 +4280,9 @@
         } catch (err) {
           console.warn('[专注模式] 解析 focus style 失败:', err);
         }
+      }
+      if (e.key === FOCUS_SHORTCUTS_STORAGE_KEY || e.key === null) {
+        loadFocusBindings();
       }
     });
 

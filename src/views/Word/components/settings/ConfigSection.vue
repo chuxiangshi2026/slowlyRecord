@@ -61,6 +61,7 @@ const exportConfig = () => {
     settings: {
       pluginStatus: userSet.pluginStatus,
       shortcutEnabled: userSet.shortcutEnabled,
+      shortcutBindings: (userSet as { shortcutBindings?: Record<string, string> }).shortcutBindings ?? {},
       translationPlatform: userSet.translationPlatform,
       ocrPlatform: userSet.ocrPlatform,
       memoryFirmness: userSet.memoryFirmness,
@@ -129,6 +130,9 @@ const handleFileImport = (event: Event) => {
         }
         if (settings.shortcutEnabled !== undefined) {
           wordsStore.setShortcutEnabled(settings.shortcutEnabled)
+        }
+        if (settings.shortcutBindings !== undefined) {
+          wordsStore.setShortcutBindings(settings.shortcutBindings)
         }
         if (settings.translationPlatform) {
           wordsStore.setTranslationPlatform(settings.translationPlatform)

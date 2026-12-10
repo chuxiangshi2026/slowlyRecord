@@ -678,4 +678,27 @@ describe('importFromBuiltinWordBank', () => {
     expect(repeated).toEqual({ success: true, count: 0 })
     expect((await getWordBank('target'))?.words).toHaveLength(2)
   })
+
+  it('limit 选项只导入前 N 词（体验词库），且不影响去重', async () => {
+    seedBanks([{ id: 'target', words: [] }])
+    mockFetchWordBank.mockResolvedValue([
+      makeWord({ _id: 'w1', text: 'apple' }),
+      makeWord({ _id: 'w2', text: 'banana' }),
+      makeWord({ _id: 'w3', text: 'cherry' }),
+      makeWord({ _id: 'w4', text: 'date' }),
+    ])
+
+    const result = await importFromBuiltinWordBank('target', 'cet4', { limit: 2 })
+
+    expect(result).toEqual({ success: true, count: 2 })
+    expect((await getWordBank('target'))?.words.map(word => word.text)).toEqual(['apple', 'banana'])
+    // 未传 limit 仍全量导入（其他调用方行为不变）
+    mockFetchWordBank.mockResolvedValue([
+      makeWord({ _id: 'w1', text: 'apple' }),
+      makeWord({ _id: 'w5', text: 'elderberry' }),
+    ])
+    const full = await importFromBuiltinWordBank('target', 'cet4')
+    expect(full.count).toBe(1)
+    expect((await getWordBank('target'))?.words.map(word => word.text)).toEqual(['apple', 'banana', 'elderberry'])
+  })
 })

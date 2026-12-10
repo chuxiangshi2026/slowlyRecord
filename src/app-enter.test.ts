@@ -41,7 +41,7 @@ const hoisted = vi.hoisted(() => ({
     userApiKeys: {} as Record<string, unknown>,
     userOcrApiKeys: {} as Record<string, unknown>,
     forgetCount: 0,
-    lastFocusWordText: '',
+    pendingLocateWordText: '',
     listWords: vi.fn(async () => []),
     applyAppBg: vi.fn(),
     applyEyeCareTheme: vi.fn(),

@@ -1,19 +1,37 @@
 <template>
   <transition name="fade">
-    <div v-if="visible" class="onboarding-overlay" @click.self="close">
+    <div v-if="visible" class="onboarding-overlay" @click.self="close()">
       <div class="onboarding-card">
         <!-- 关闭按钮 -->
-        <div class="close-btn" @click="close">×</div>
+        <div class="close-btn" @click="close()">×</div>
 
-        <!-- 第一屏：欢迎 + 导入词库 -->
+        <!-- 第一屏：欢迎 + 导入词库（导入是唯一主路径） -->
         <div v-if="currentScreen === 0" class="screen">
           <div class="hero">🧠</div>
           <h2>欢迎使用慢记</h2>
           <p class="slogan">基于艾宾浩斯遗忘曲线的记忆训练</p>
           <p class="slogan-sub">在快要忘记的时候提醒你复习</p>
 
+          <!-- 主推：轻量体验词库，第一天就能完成第一次复习 -->
+          <div class="starter-card" :class="{ disabled: importing !== '' }">
+            <span class="bank-emoji">🚀</span>
+            <div class="bank-info">
+              <div class="bank-name">{{ STARTER_BANK_NAME }}</div>
+              <div class="bank-desc">取自四级词库前 50 词 · 点卡片上的「认识 / 不认识」就能开始</div>
+            </div>
+          </div>
+          <el-button
+              class="starter-btn"
+              type="primary"
+              size="large"
+              :loading="importing === STARTER_BANK_ID"
+              :disabled="importing !== '' && importing !== STARTER_BANK_ID"
+              @click="importStarter()"
+          >{{ importing === STARTER_BANK_ID ? '导入中…' : '导入并开始复习' }}</el-button>
+
+          <!-- 次级：完整词库全量导入 -->
           <div class="bank-section">
-            <p class="section-title">从导入词库开始：</p>
+            <p class="section-title">或导入完整词库：</p>
             <div class="bank-list">
               <div
                 v-for="bank in recommendedBanks"
@@ -33,8 +51,7 @@
           </div>
 
           <div class="screen-footer">
-            <el-button text @click="skip">跳过，随便看看</el-button>
-            <el-button text @click="nextScreen">下一步 →</el-button>
+            <el-button text size="small" @click="skip">跳过，随便看看</el-button>
           </div>
         </div>
 
@@ -85,7 +102,7 @@
           </div>
 
           <div class="screen-footer">
-            <el-button type="primary" size="large" @click="close">开始使用</el-button>
+            <el-button type="primary" size="large" @click="close()">开始使用</el-button>
           </div>
         </div>
 
@@ -109,6 +126,7 @@
 import { ref, computed, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { importFromBuiltinWordBank } from '@/utils/wordbank-manager'
+import { importStarterWords, STARTER_BANK_ID, STARTER_BANK_NAME } from '@/utils/starter-wordbank'
 import { useWordsStore } from '@/stores/words'
 import { isWeb } from '@/adapters/platform'
 import { collectHint } from '@/utils/platform-hints'
@@ -121,7 +139,8 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'update:modelValue', v: boolean): void
-  (e: 'finish'): void
+  // finish 附带导入结果：导入成功关闭时 imported=true，宿主据此给出首次复习引导
+  (e: 'finish', payload?: { imported?: boolean }): void
 }>()
 
 const wordsStore = useWordsStore()
@@ -160,9 +179,11 @@ const recommendedBanks = [
   { id: 'kaoyan', name: '考研词汇', emoji: '📙', desc: '研究生入学考试核心词汇', wordCount: 4533 },
 ]
 
-const close = () => {
+const close = (payload?: { imported?: boolean }) => {
+  // 导入进行中禁止关闭：浮层若被关掉，本次导入成功后还会补发一次 finish
+  if (importing.value) return
   visible.value = false
-  emit('finish')
+  emit('finish', payload)
 }
 
 const skip = () => {
@@ -185,10 +206,24 @@ const goToScreen = (index: number) => {
   currentScreen.value = index
 }
 
-// 导入词库
+// 导入完整词库（次级操作）
 async function importBank(bankId: string) {
+  await runImport(bankId, bankId, (targetBankId) => importFromBuiltinWordBank(targetBankId, bankId))
+}
+
+// 导入体验词库（前 50 词主路径，埋点以 starter50 区分全量导入）
+async function importStarter() {
+  await runImport(STARTER_BANK_ID, STARTER_BANK_ID, (targetBankId) => importStarterWords(targetBankId))
+}
+
+// 导入词库共用流程：确保词库 → 执行导入 → 刷新列表 → 埋点 → 关闭并通知宿主
+async function runImport(
+  importingKey: string,
+  trackLabel: string,
+  importer: (targetBankId: string) => Promise<{ success: boolean; count: number; error?: string }>
+) {
   if (importing.value) return
-  importing.value = bankId
+  importing.value = importingKey
 
   try {
     // 确保有当前词库
@@ -199,14 +234,16 @@ async function importBank(bankId: string) {
       return
     }
 
-    // 导入内置词库（全量；如需前 100 词可在导入后由用户自行管理）
-    const result = await importFromBuiltinWordBank(currentBankId, bankId)
+    const result = await importer(currentBankId)
     if (result.success) {
       // 导入直接写 DB，Store 内的 words 仍是导入前的快照；不刷新会显示“已导入”但总数仍为 0
       await wordsStore.listWords()
-      trackEvent('onboarding', 'bank_import', bankId, result.count)
-      ElMessage.success(`已导入 ${result.count} 词，开始吧！`)
-      close()
+      trackEvent('onboarding', 'bank_import', trackLabel, result.count)
+      // 成功提示统一由宿主（Word.vue 导入后引导）给出，浮层不再弹 toast，避免双 toast；
+      // 失败分支仍在这里给出可见错误
+      // 先结束导入态再关闭：close() 在导入期间会被拦截，内部关闭必须放行
+      importing.value = ''
+      close({ imported: true })
     } else {
       ElMessage.error(result.error || '导入失败，请重试')
     }
@@ -214,7 +251,8 @@ async function importBank(bankId: string) {
     console.error('导入词库失败:', e)
     ElMessage.error(e?.message || '导入失败，请重试')
   } finally {
-    importing.value = ''
+    // 成功分支已在 close 前清空；这里只兜底失败/异常/提前 return 路径
+    if (importing.value === importingKey) importing.value = ''
   }
 }
 </script>
@@ -315,6 +353,30 @@ h2 {
   gap: 8px;
 }
 
+/* 主推体验词库卡片：主色描边高亮，与大号主按钮组成唯一主路径 */
+.starter-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--utools-bg-card);
+  border: 1px solid var(--utools-primary);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  text-align: left;
+
+  &.disabled {
+    opacity: 0.6;
+  }
+}
+
+.starter-btn {
+  width: 100%;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+
 .bank-item {
   display: flex;
   align-items: center;
@@ -358,12 +420,13 @@ h2 {
   margin-top: 2px;
 }
 
+/* 完整词库导入为次级操作：描边样式让位于主按钮 */
 .bank-action {
   font-size: 13px;
-  color: #fff;
-  background: var(--utools-primary);
+  color: var(--utools-primary);
+  border: 1px solid var(--utools-primary);
   border-radius: 16px;
-  padding: 6px 16px;
+  padding: 5px 15px;
   white-space: nowrap;
 }
 

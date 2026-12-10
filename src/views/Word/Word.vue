@@ -6,6 +6,20 @@
     <template v-if="wordsStore.count === 0">
       <p class="empty-tip">还没有单词，从下面任意一种方式开始收集 👇</p>
       <div class="guide-cards">
+        <!-- 先用 50 词轻量体验：原生 button（键盘可达），导入中 disabled + aria-busy 防重 -->
+        <button
+            type="button"
+            class="guide-card guide-card-primary"
+            :disabled="starterImporting"
+            :aria-busy="starterImporting"
+            @click="tryImportStarter"
+        >
+          <span class="g-icon">🚀</span>
+          <div>
+            <div class="g-title">{{ starterImporting ? '导入中…' : '先用 50 词轻量体验' }}</div>
+            <div class="g-desc">取自四级词库前 50 词，导入即可复习</div>
+          </div>
+        </button>
         <template v-if="isWebEnv">
           <div class="guide-card" @click="emptyAddVisible = true">
             <span class="g-icon">✍️</span>
@@ -64,6 +78,17 @@
     <!-- 今日复习完成态 -->
     <template v-else>
       <p class="empty-tip">今日复习已完成 🎉 词库共 {{ wordsStore.count }} 词</p>
+      <!-- 明日预告：复用 SRS 到期时间估算；无到期词时给坚持口径 -->
+      <p v-if="tomorrowDueCount > 0" class="empty-tip-secondary">明天预计还有 {{ tomorrowDueCount }} 词到期</p>
+      <p v-else class="empty-tip-secondary">明天继续，保持连续打卡 🔥</p>
+      <!-- 每日目标：入口放在复习完成态，不新增顶层页面 -->
+      <div class="goal-setting">
+        <span class="goal-label">每日目标</span>
+        <el-select v-model="dailyGoalModel" size="small" class="goal-select">
+          <el-option v-for="g in GOAL_OPTIONS" :key="g" :label="`${g} 词`" :value="g"/>
+        </el-select>
+        <span class="goal-progress-text" :class="{ 'goal-reached': goalStore.reached }">今日 {{ goalStore.todayCount }}/{{ goalStore.dailyGoal }}</span>
+      </div>
       <el-button text type="primary" size="small" @click="showAll">查看全部单词</el-button>
       <!-- 跨功能引导：完成复习后提示专注模式（可关闭，关闭后不再提示） -->
       <div v-if="showFocusTip" class="cross-tip">
@@ -112,7 +137,10 @@
                   v-model="wordsStore.words[getIndexInOriginalList(item)]"
                   @delete="deleteWord(getIndexInOriginalList(item))"
                   @toggle-explained="showExplained = -1"
+                  @answered="onItemAnswered"
+                  @activate="onItemActivate"
                   :showExplained="showExplained"
+                  :is-current="wordsStore.shortcutEnabled && item._id === currentWordId"
                   :word-index="rowIndex * gridItems + colIndex"
               />
               <!-- 批量模式：整卡覆盖点击层，避免误触卡片内动作 -->
@@ -502,6 +530,9 @@ import {analyzeWord} from "@/utils/word-analysis.ts";
 import {isPhrase, getWordCount} from "@/utils/text-utils";
 import {DynamicScroller, DynamicScrollerItem} from 'vue-virtual-scroller'
 import {addWord, batchAddWords, batchTranslateAndAddWords} from "@/utils/str-util.ts";
+import {resolveCurrentWordId} from '@/utils/current-word';
+import {getShortcutActionName, hasVisibleBlockingOverlay, matchAction} from '@/utils/shortcuts';
+import {applyForget, applyRemember, applyRemembered, playWordPronunciation} from '@/views/Word/components/word-item-actions';
 import {ocrTranslateMultiPlatform} from "@/utils/pic-translate.ts";
 import {useSentencesStore} from "@/stores/sentences";
 import {
@@ -523,7 +554,10 @@ import FilterListIcon from '@/components/icons/FilterListIcon.vue';
 import PipIcon from '@/components/icons/PipIcon.vue';
 import {useRouter, useRoute} from 'vue-router';
 import {getSetDb, updateSetDbWithRetry} from '@/utils/user-set-db-util.ts';
-import {FeatureEvents} from '@/utils/stats';
+import {trackEvent, FeatureEvents} from '@/utils/stats';
+import {runStarterImport, STARTER_BANK_ID} from '@/utils/starter-wordbank';
+import {markFirstReviewComplete, countDueNextDay} from '@/utils/first-review';
+import {useGoalStore, GOAL_OPTIONS} from '@/stores/goal';
 import {getDbAdapter, getDbStorage} from '@/adapters/db';
 import {isUtools, isElectron, isWeb} from '@/adapters/platform';
 import {createElectronWindowProxy, getCursorPointCandidates, applyChildWindowAlwaysOnTop, persistChildDbPut, hideMainWindow, showMainWindow, withMainWindowRestore} from '@/adapters/window';
@@ -2495,6 +2529,45 @@ const listMode = computed({
   set: (v) => { wordsStore.listMode = v }
 });
 
+// ===== 每日目标与激活引导（依赖 listMode，必须在其定义之后注册 watch）=====
+
+// 每日目标 store：复习作答累计今日完成数，持久化于 localStorage
+const goalStore = useGoalStore()
+const dailyGoalModel = computed({
+  get: () => goalStore.dailyGoal,
+  set: (v: number) => goalStore.setDailyGoal(v),
+})
+
+// 明日预告：统计 SRS 下次到期时间落在明天（本地 0 点到 24 点）的非满级词数（纯函数见 first-review.ts）
+const tomorrowDueCount = computed(() => countDueNextDay(wordsStore.words, new Date()))
+
+// 空词库页：先用 50 词轻量体验（与首启引导共用导入函数，取自四级词库前 50 词）
+const starterImporting = ref(false)
+async function tryImportStarter() {
+  const result = await runStarterImport(starterImporting, async () => {
+    // 导入直接写 DB，先刷新快照并确保有当前词库
+    await wordsStore.listWords()
+    return wordsStore.currentWordBankId || null
+  })
+  if (!result) return // 已有导入在进行，本次点击被忽略
+  if (result.ok) {
+    // 刷新列表后回到待复习列表（listMode 0 即显示到期词）
+    await wordsStore.listWords()
+    trackEvent('onboarding', 'bank_import', STARTER_BANK_ID, result.count)
+    listMode.value = 0
+    ElMessage.success(`已导入 ${result.count} 词，点击卡片上的「认识 / 不认识」即可开始`)
+  } else {
+    ElMessage.error(result.error)
+  }
+}
+
+// 本机首次完成一次复习：进入「今日复习完成」态（当次待复习队列清零）时一次性上报
+watch(showWords, (completed) => {
+  if (!completed || wordsStore.count === 0) return
+  if (markFirstReviewComplete()) {
+    trackEvent('review', 'first_complete')
+  }
+})
 
 const showOnlyForget = () => {
   listMode.value = 0;
@@ -2910,81 +2983,176 @@ const scrollToWordByText = (wordText: string) => {
 }
 
 
-// 监听列表模式和单词数据变化，自动聚焦到第一个元素
-watch([() => listMode.value, () => showFilteredWords.value], async () => {
-  // 检查快捷键是否启用，只有启用时才聚焦到第一个元素
-  if (!wordsStore.shortcutEnabled) {
+// ========== 当前词（状态驱动） ==========
+// 快捷键只认 currentWordId，绝不读 document.activeElement；DOM 焦点仅保留给无障碍与输入态判断
+const currentWordId = ref('')
+// 幂等签名：currentWordId 未切走前，改 SRS 的同一动作直接忽略（防止连发把等级连升/连降；发音/释义不参与）
+let lastActionSig = ''
+
+const currentWord = computed(() => showFilteredWords.value.find(w => w._id === currentWordId.value) ?? null)
+const currentIndex = computed(() => showFilteredWords.value.findIndex(w => w._id === currentWordId.value))
+
+// 维护当前词：筛选/排序/切换 listMode/词库刷新/作答移除，都按定位规则推导，绝不查询 DOM
+watch(showFilteredWords, (list, prevList) => {
+  const prevId = currentWordId.value
+  const pendingText = wordsStore.pendingLocateWordText
+  const removedIndex = prevList ? prevList.findIndex(w => w._id === prevId) : -1
+  const nextId = resolveCurrentWordId({prevId, removedIndex, list, pendingText})
+  // 一次性定位请求命中后消费掉；未命中时保留，由 locatePendingWord 处理（切「全部」模式/延迟重试）
+  if (pendingText && list.some(w => w.text === pendingText)) {
+    wordsStore.pendingLocateWordText = ''
+  }
+  if (nextId !== prevId) {
+    lastActionSig = ''
+  }
+  currentWordId.value = nextId
+}, {immediate: true})
+
+// 当前词滚回可视区（DynamicScroller 按行渲染，行号 = 索引 / 列数）
+const scrollCurrentIntoView = () => {
+  const index = currentIndex.value
+  if (index < 0) return
+  const rowIndex = Math.floor(index / Math.max(1, gridItems.value))
+  scrollerRef.value?.scrollToItem?.(rowIndex)
+}
+
+// 消费一次性定位请求（新加词定位）：命中当前视图则设为当前词并滚回可视区；
+// 词存在但被当前 listMode 过滤时切「全部」模式兜底（与滚动定位逻辑一致）
+const locatePendingWord = () => {
+  const text = wordsStore.pendingLocateWordText
+  if (!text) return
+  const index = showFilteredWords.value.findIndex(w => w.text === text)
+  if (index !== -1) {
+    currentWordId.value = showFilteredWords.value[index]._id
+    lastActionSig = ''
+    scrollCurrentIntoView()
+    wordsStore.pendingLocateWordText = ''
     return
   }
-  console.log('自动聚焦到元素');
-  await nextTick(); // 等待DOM更新
-  // 等待虚拟滚动器渲染完成
+  const fullIndex = wordsStore.words.findIndex(w => w.text === text)
+  if (fullIndex !== -1 && listMode.value !== 3) {
+    listMode.value = 3
+  }
+}
+
+watch(() => wordsStore.pendingLocateWordText, (text) => {
+  if (!text) return
+  nextTick(() => locatePendingWord())
+  // 词库数据异步落库：延迟重试一次；仍找不到则放弃，避免定位请求悬挂
   setTimeout(() => {
-    if (showFilteredWords.value.length > 0) {
-      console.log('聚焦单词', wordsStore.lastFocusWordText, '操作前索引:', wordsStore.lastFocusWordIndex)
-      if (wordsStore.lastFocusWordText.length > 0) {
-        // 先尝试聚焦到当前单词（如果还在列表中）
-        const element = document.querySelector('[data-word="' + wordsStore.lastFocusWordText + '"]');
-        if (element) {
-          // 单词还在列表中（忘记操作），聚焦到它
-          focusElement('[data-word="' + wordsStore.lastFocusWordText + '"]');
-        } else {
-          // 单词已从列表中移除（如被记住），聚焦到相同索引位置的单词（后面的单词前移了）
-          const targetIndex = Math.min(wordsStore.lastFocusWordIndex, showFilteredWords.value.length - 1);
-          const targetWord = showFilteredWords.value[targetIndex];
-          if (targetWord) {
-            console.log('单词已移除，聚焦到索引', targetIndex, '单词:', targetWord.text);
-            focusElement('[data-word="' + targetWord.text + '"]');
-          }
-        }
-        // 清空保存的索引
-        wordsStore.lastFocusWordIndex = -1;
-      } else {
-        focusElement('.list-item');
+    locatePendingWord()
+    if (wordsStore.pendingLocateWordText) {
+      log.i('未找到待定位单词，放弃定位:', wordsStore.pendingLocateWordText)
+      wordsStore.pendingLocateWordText = ''
+    }
+  }, 500)
+})
+
+// 子组件作答完成（SRS 已由子组件更新）：当前词的推进/保持由上方 watch 按定位规则统一处理，
+// 这里只负责把新的当前词滚回可视区
+const onItemAnswered = (payload: { id: string; index: number; action: string }) => {
+  log.i('作答完成', payload.action, payload.id)
+  nextTick(() => scrollCurrentIntoView())
+}
+
+// 点击条目：由 Word.vue 设为当前词（不再操作 DOM 焦点）
+const onItemActivate = (id: string) => {
+  if (currentWordId.value !== id) {
+    lastActionSig = ''
+  }
+  currentWordId.value = id
+}
+
+// 页面级快捷键守卫：抽屉/对话框打开时不触发列表快捷键
+const isBlockingOverlayOpen = () => {
+  if (drawerVisible.value || filterPanelVisible.value || wordBookCreateVisible.value ||
+      ocrDialogVisible.value || wordBankSelectVisible.value || wordBankManagerVisible.value ||
+      createWordBankVisible.value || showOnboarding.value) {
+    return true
+  }
+  // Element Plus 的 el-dialog/el-drawer 关闭后仍残留 display:none 的 .el-overlay，只拦截可见遮罩
+  return hasVisibleBlockingOverlay()
+}
+
+// 输入态判断：input/textarea/contenteditable 内的按键不触发复习快捷键
+const isEditableEventTarget = (target: EventTarget | null): boolean => {
+  if (!(target instanceof HTMLElement)) return false
+  return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target.isContentEditable
+}
+
+type CurrentWordAction = 'remember' | 'forget' | 'remembered' | 'play' | 'translation'
+
+// 只有会改 SRS 等级的动作参与幂等（防止连发把等级连升/连降）；
+// 发音（重听）与释义（开关）允许对同一词连续触发，不参与签名写入与检查
+const IDEMPOTENT_ACTIONS: ReadonlySet<CurrentWordAction> = new Set(['remember', 'forget', 'remembered'])
+
+// 动作 → 当前词分发：与列表图标同一套共享动作实现，SRS 行为完全一致
+const dispatchCurrentWordAction = async (action: CurrentWordAction, word: Word) => {
+  // 与列表图标置灰规则一致：批量(1)/拼写练习(3)拦截 forget，非待复习列表(≠0)拦截 remember/已记完
+  const disableActions = batchMode.value ? 1 : listMode.value
+  const sig = `${action}:${word._id}`
+  switch (action) {
+    case 'remember':
+      if (disableActions !== 0) return
+      if (applyRemember(word)) {
+        lastActionSig = sig
+        trackEvent('review', 'answer', 'remember')
+        goalStore.recordReviewAnswer(word._id)
       }
-    }
-  }, 500);
-}, {immediate: true});
-
-
-// 监听抽屉可见性变化，当抽屉关闭且快捷键启用时聚焦到第一个卡片
-watch(drawerVisible, (newValue, oldValue) => {
-  // 只有当抽屉从开启变为关闭，且快捷键是启用的，才聚焦
-  if (!newValue && oldValue && wordsStore.shortcutEnabled) {
-    // 使用nextTick确保DOM更新完成
-    focusElement('.list-item');
+      break
+    case 'forget':
+      if (disableActions === 1 || disableActions === 3) return
+      if (applyForget(word)) {
+        lastActionSig = sig
+        trackEvent('review', 'answer', 'forget')
+        goalStore.recordReviewAnswer(word._id)
+      }
+      break
+    case 'remembered':
+      if (disableActions !== 0) return
+      if (await applyRemembered(word)) {
+        lastActionSig = sig
+      }
+      break
+    case 'play':
+      await playWordPronunciation(word)
+      break
+    case 'translation':
+      word.explainedHidden = !word.explainedHidden
+      showExplained.value = -1
+      break
   }
-});
+  // 记住/已记完会把词移出列表：等列表刷新推进 currentWordId 后，把新的当前词滚回可视区
+  nextTick(() => scrollCurrentIntoView())
+}
 
+// 页面级快捷键：只作用于当前词，不读取 DOM 焦点
+const handleCurrentWordKeydown = (event: KeyboardEvent) => {
+  if (!wordsStore.shortcutEnabled) return // 快捷键开关
+  if (batchMode.value) return // 非批量模式
+  if (isBlockingOverlayOpen()) return // 无抽屉/对话框打开
+  if (isEditableEventTarget(event.target)) return // 非输入态（input/textarea/contenteditable）
+  if (event.isComposing) return // 非 IME 拼音/日文组合期
+  if (event.repeat) return // 非长按连发（连发会把 SRS 等级连续改变）
 
-// 聚焦到指定元素
-// focusElement('.list-item') - 聚焦到第一个列表项（等同于原来的focusFirstItem）
-// focusElement('.list-item:nth-child(5)') - 聚焦到第五个列表项
-// focusElement('#specific-id') - 聚焦到具有特定ID的元素
-// focusElement('[data-word="hello"]') - 聚焦到具有特定数据属性的元素
-const focusElement = async (selector: string) => {
-  // 检查快捷键是否启用，只有启用时才聚焦
-  console.log('快捷键状态', wordsStore.shortcutEnabled)
-  if (!wordsStore.shortcutEnabled) {
-    return; // 如果快捷键被禁用，则不执行聚焦
-  }
-  await nextTick(); // 确保DOM已更新
+  const matched = matchAction(wordsStore.effectiveShortcutBindings, 'list', event)
+  if (!matched) return
+  const action = getShortcutActionName(matched) as CurrentWordAction
 
-  // 延迟一段时间以确保虚拟滚动器已渲染元素
-  setTimeout(() => {
-    let element = document.querySelector(selector);
-    // 如果通过data-word选择器找不到元素（单词已从列表中移除），尝试聚焦到第一个列表项
-    if (!element && selector.startsWith('[data-word=')) {
-      console.log(`指定单词已不在列表中，尝试聚焦到第一个元素`);
-      element = document.querySelector('.list-item');
-    }
-    if (element) {
-      console.log(`已聚焦到指定元素: ${selector}`);
-      (element as HTMLElement).focus();
-      wordsStore.lastFocusWordText = ''
-    }
-  }, 500);
-};
+  // 幂等：currentWordId 未切走前，改 SRS 的同一动作直接忽略（发音/释义不参与）
+  const word = currentWord.value
+  if (!word) return
+  if (IDEMPOTENT_ACTIONS.has(action) && `${action}:${word._id}` === lastActionSig) return
+
+  event.preventDefault()
+  void dispatchCurrentWordAction(action, word)
+}
+
+window.addEventListener('keydown', handleCurrentWordKeydown)
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleCurrentWordKeydown)
+})
+
 
 /**
  * 处理导入命令
@@ -3622,14 +3790,23 @@ onMounted(async () => {
       showOnboarding.value = true
       return
     }
+    // 老用户（标记上线前就有词库数据）：补写标记，切到空词库或换端同步未完成的瞬间不再误弹
+    try {
+      localStorage.setItem(ONBOARDED_KEY, '1')
+    } catch { /* ignore */ }
   }
 })
 
-function onOnboardingFinish() {
+function onOnboardingFinish(payload?: { imported?: boolean }) {
   try {
     localStorage.setItem(ONBOARDED_KEY, '1')
   } catch { /* ignore */ }
   showOnboarding.value = false
+  // 导入成功：回到待复习列表，并给一次性轻提示引导第一次复习（认识/不认识即完成一次复习）
+  if (payload?.imported) {
+    listMode.value = 0
+    ElMessage.success('点击单词卡片上的「认识 / 不认识」即可开始，先来 5 个')
+  }
 }
 </script>
 
@@ -3673,6 +3850,95 @@ function onOnboardingFinish() {
   .empty-tip-secondary {
     font-size: 12px;
     color: var(--utools-text-tertiary);
+  }
+
+  /* 每日目标设置（复习完成态入口） */
+  .goal-setting {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .goal-label {
+      font-size: 13px;
+      color: var(--utools-text-secondary);
+    }
+
+    .goal-select {
+      width: 92px;
+    }
+
+    .goal-progress-text {
+      font-size: 12px;
+      color: var(--utools-text-tertiary);
+
+      &.goal-reached {
+        color: var(--utools-primary);
+        font-weight: 600;
+      }
+    }
+  }
+
+  /* 空态收集路径卡片（此前模板有类名无样式，此处补齐；主入口用主色描边突出） */
+  .guide-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 380px;
+    max-width: 92%;
+  }
+
+  .guide-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--utools-bg-card);
+    border: 1px solid var(--utools-border-divider);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+
+    &:hover {
+      border-color: var(--utools-primary);
+      background: var(--utools-bg-hover);
+    }
+
+    .g-icon {
+      font-size: 26px;
+      flex: none;
+    }
+
+    .g-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--utools-text-primary);
+    }
+
+    .g-desc {
+      font-size: 12px;
+      color: var(--utools-text-tertiary);
+      margin-top: 2px;
+    }
+  }
+
+  /* 空态主推卡：体验词库入口用主色描边突出 */
+  .guide-card-primary {
+    border-color: var(--utools-primary);
+  }
+
+  /* 体验卡是原生 button：重置 UA 样式保持卡片视觉，导入中禁用并给出反馈 */
+  button.guide-card {
+    appearance: none;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    width: 100%;
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
   }
 
   .empty-actions {

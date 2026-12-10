@@ -79,6 +79,8 @@ export interface InputMethodHelperSettings {
 export type UserSetType = DbDoc<{
     pluginStatus: boolean;
     shortcutEnabled: boolean;
+    /** 页内快捷键用户覆盖表：key 为动作 id（如 list.remember），'' 表示禁用该项，未列出的动作使用默认键位 */
+    shortcutBindings?: Record<string, string>;
     translationPlatform: TranslationPlatform;
     ocrPlatform: OcrPlatform;
     memoryFirmness: MemoryFirmnessType;

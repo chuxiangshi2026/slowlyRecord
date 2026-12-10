@@ -79,7 +79,7 @@ vi.mock('@/stores/words', () => ({
     translateWithPlatform: mockTranslateWithPlatform,
     translateBatchWithPlatform: mockTranslateBatchWithPlatform,
     setLastAddedWordText: mockSetLastAddedWordText,
-    lastFocusWordText: '',
+    pendingLocateWordText: '',
     words: [],
     get currentLanguage() { return mockStoreState.currentLanguage }
   }))

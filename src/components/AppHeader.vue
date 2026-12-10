@@ -22,6 +22,36 @@
     <!-- 设置：任意页面可达；从其他页面点击会先回单词页再打开设置抽屉 -->
     <span class="header-action" title="设置" @click="openSettings">⋯</span>
 
+    <!-- 每日目标：chip 是原生 button（Tab 可达，Enter/Space 原生激活），点击 dropdown 查看/修改，无需先完成一次复习；
+         aria-expanded 初值随模板给出，展开状态由 el-dropdown 在触发元素上自行维护 -->
+    <el-dropdown
+        trigger="click"
+        popper-class="goal-popper"
+        @command="(g: number) => goalStore.setDailyGoal(g)"
+    >
+      <button
+          type="button"
+          class="goal-chip"
+          :class="{ done: goalStore.reached, bumped: goalBumped }"
+          aria-expanded="false"
+          aria-haspopup="menu"
+          aria-label="每日目标，点击修改"
+      >🎯 {{ goalStore.todayCount }}/{{ goalStore.dailyGoal }}</button>
+      <template #dropdown>
+        <div class="goal-dropdown-body">
+          <div class="goal-popover-title">每日目标 · 今日 {{ goalStore.todayCount }}/{{ goalStore.dailyGoal }}</div>
+          <el-dropdown-menu>
+            <el-dropdown-item
+                v-for="g in GOAL_OPTIONS"
+                :key="g"
+                :command="g"
+                :class="{ 'is-active': g === goalStore.dailyGoal }"
+            >{{ g }} 词</el-dropdown-item>
+          </el-dropdown-menu>
+        </div>
+      </template>
+    </el-dropdown>
+
     <!-- 打卡 streak：点击进入打卡页 -->
     <span class="streak" :class="{ bumped: streakBumped }" title="连续打卡，点击查看打卡页" @click="goSign">
       🔥 {{ signinStore.streakDays }} 天
@@ -37,6 +67,7 @@ import {computed, onMounted, ref, watch} from 'vue';
 import {useRoute, useRouter} from 'vue-router';
 import {useWordsStore} from '@/stores/words';
 import {useSigninStore} from '@/stores/signin';
+import {useGoalStore, GOAL_OPTIONS} from '@/stores/goal';
 import {useSyncStore} from '@/stores/sync';
 import {useUiStore} from '@/stores/ui';
 import {useNumberMemoryStore} from '@/stores/numberMemory';
@@ -51,6 +82,7 @@ const route = useRoute();
 const router = useRouter();
 const wordsStore = useWordsStore();
 const signinStore = useSigninStore();
+const goalStore = useGoalStore();
 const syncStore = useSyncStore();
 const uiStore = useUiStore();
 
@@ -157,11 +189,39 @@ const congratsShown = ref(false);
 const streakBumped = ref(false);
 const headerMounted = ref(false);
 
+// 每日目标首次达标：一次性鼓励并联动连续打卡天数。
+// 同一轮作答里签到先于计数入队，streak watch 先执行、发现目标将达标时跳过（见 streak watch），
+// 由这里弹含连续天数的合并消息，保证一天只弹一次；单独达标时再弹一条目标达成。
+const goalBumped = ref(false);
+const goalCongratsDate = ref('');
+watch(
+  () => goalStore.reached,
+  (reached) => {
+    if (!headerMounted.value || !reached) return;
+    const today = signinStore.todayStr;
+    if (goalCongratsDate.value === today) return;
+    goalCongratsDate.value = today;
+    goalBumped.value = true;
+    setTimeout(() => {
+      goalBumped.value = false;
+    }, 1200);
+    if (!congratsShown.value) {
+      congratsShown.value = true;
+      ElMessage.success(`🎯 今日目标达成（${goalStore.dailyGoal}/${goalStore.dailyGoal}），已连续打卡 ${signinStore.streakDays} 天`);
+    } else {
+      ElMessage.success(`🎯 今日目标达成（${goalStore.dailyGoal}/${goalStore.dailyGoal}）`);
+    }
+  }
+);
+
 watch(
   () => signinStore.hasSignedToday,
   (hasSigned) => {
     // 仅在应用启动并完成初始化后，由 false -> true 的第一次变化触发
     if (headerMounted.value && hasSigned && !congratsShown.value) {
+      // 同一轮作答里目标也首次达标时，打卡消息并入 goal watch 的合并鼓励（含连续天数），
+      // 这里跳过：两者按变更入队顺序 flush（签到先于计数），goal watch 随后执行
+      if (goalStore.reached && goalCongratsDate.value !== signinStore.todayStr) return
       congratsShown.value = true;
       streakBumped.value = true;
       ElMessage.success(`已连续打卡 ${signinStore.streakDays} 天`);
@@ -248,6 +308,38 @@ onMounted(() => {
     }
   }
 
+  .goal-chip {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--utools-text-secondary);
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+      background: var(--utools-bg-hover);
+    }
+
+    /* 键盘可达性： focus-visible 由 UA 判定（Enter/Space 原生激活弹层），这里只给视觉 */
+    &:focus-visible {
+      outline: 2px solid var(--utools-primary);
+      outline-offset: 1px;
+    }
+
+    &.done {
+      color: var(--utools-primary);
+      font-weight: 600;
+    }
+
+    &.bumped {
+      animation: streak-bump 1.2s ease;
+    }
+  }
+
   .streak {
     cursor: pointer;
     padding: 2px 8px;
@@ -283,6 +375,35 @@ onMounted(() => {
 
     &:hover {
       background: var(--utools-bg-hover);
+    }
+  }
+}
+</style>
+
+<!-- el-dropdown 弹层 teleport 到 body，需全局样式（限定在 .goal-popper 作用域内） -->
+<style lang="scss">
+.goal-popper {
+  .goal-dropdown-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 0 2px;
+  }
+
+  .goal-popover-title {
+    font-size: 12px;
+    color: var(--utools-text-secondary);
+    padding: 0 16px 4px;
+  }
+
+  /* 当前档位高亮（菜单项为 EP 渲染，选中态只作视觉提示） */
+  .el-dropdown-menu__item.is-active {
+    color: var(--utools-primary);
+    font-weight: 600;
+
+    &::after {
+      content: '✓';
+      margin-left: 6px;
     }
   }
 }

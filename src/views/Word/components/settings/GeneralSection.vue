@@ -185,6 +185,22 @@
       </el-button>
     </div>
 
+    <!-- 官网与下载/GitHub：官网汇总下载渠道与使用说明；GitHub Issues 作为公开反馈通道 -->
+    <div class="portal-card">
+      <div class="portal-card-main">
+        <div class="portal-card-title">官网与下载</div>
+        <div class="portal-card-desc">下载渠道、功能介绍与使用说明；也欢迎到 GitHub Issues 提问题与建议</div>
+      </div>
+      <div class="portal-card-actions">
+        <el-button type="primary" @click="openOfficialSite">
+          <el-icon style="margin-right: 4px;"><HomeFilled/></el-icon>访问官网
+        </el-button>
+        <el-button @click="openGithubIssues">
+          <el-icon style="margin-right: 4px;"><Link/></el-icon>GitHub Issues
+        </el-button>
+      </div>
+    </div>
+
     <!-- 微信小程序入口：放设置页而非同步弹窗，避免与「同步码」混淆 -->
     <div class="miniprogram-card">
       <div class="miniprogram-info">
@@ -226,7 +242,7 @@ import {useUiStore} from "@/stores/ui.ts";
 import type {OcrPlatform, TranslationPlatform} from "@/types/words";
 import {isUtools, isWeb} from "@/adapters/platform";
 import {engineRequiresKey, getOcrEngineGroups, getTranslationEngine, getAvailableTranslationEngineGroups, OCR_KEY_PLATFORMS, TRANSLATION_KEY_PLATFORMS} from "@/utils/engine-options";
-import {submitFeedback} from "@/utils/stats.ts";
+import {submitFeedback, trackEvent} from "@/utils/stats.ts";
 import {ElMessage} from 'element-plus'
 import {isScheduleSupported, applyScheduleSetting, applyScheduleTimes, REMINDER_TIME_OPTIONS, MAX_REMINDER_TIMES} from "@/utils/schedule-reminder.ts";
 import type {ReminderKind} from "@/utils/schedule-reminder.ts";
@@ -305,6 +321,26 @@ const onSubmitFeedback = async () => {
   } finally {
     feedbackSubmitting.value = false
   }
+}
+
+// 官网与 GitHub 入口：uTools 插件页是 file://，一律经系统浏览器打开线上地址（与 ApiKeySection 同模式）
+const OFFICIAL_SITE_URL = 'https://slowrecap.cn/home.html'
+const GITHUB_ISSUES_URL = 'https://github.com/chuxiangshi2026/slowlyRecord/issues'
+const openExternalUrl = (url: string) => {
+  if (isUtools()) {
+    (window as any).utools?.shellOpenExternal?.(url);
+  } else {
+    window.open(url, '_blank');
+  }
+}
+// 入口点击做 handoff 转化埋点（data 仅 label，不含用户数据）
+const openOfficialSite = () => {
+  trackEvent('handoff', 'web_open', 'settings_home');
+  openExternalUrl(OFFICIAL_SITE_URL);
+}
+const openGithubIssues = () => {
+  trackEvent('handoff', 'github', 'settings_issues');
+  openExternalUrl(GITHUB_ISSUES_URL);
 }
 
 // 记忆牢固度选项
@@ -455,6 +491,46 @@ const canConfigureCurrentOcr = computed(() =>
     font-size: 12px;
     color: var(--utools-text-tertiary);
     margin-top: 2px;
+  }
+}
+
+.portal-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* 窄设置抽屉内允许折行：主文案与操作按钮组在空间不足时上下分行，避免横向溢出 */
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 20px 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--utools-bg-card);
+  border: 1px solid var(--utools-border-divider);
+
+  .portal-card-main {
+    min-width: 0;
+    flex: 1 1 200px;
+  }
+
+  .portal-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--utools-text-primary);
+  }
+
+  .portal-card-desc {
+    font-size: 12px;
+    color: var(--utools-text-tertiary);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  .portal-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    flex: none;
   }
 }
 
