@@ -137,7 +137,7 @@ export async function exportKey(key: CryptoKey): Promise<string> {
  * 从 base64url 导入 AES 密钥
  */
 export async function importKey(base64Key: string): Promise<CryptoKey> {
-  const raw = fromBase64Url(base64Key)
+  const raw = new Uint8Array(fromBase64Url(base64Key))
   return crypto.subtle.importKey(
     'raw',
     raw,
