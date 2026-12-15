@@ -55,6 +55,7 @@ export class BackgroundWordPlayer {
   constructor(
     private readonly remote: BgRemoteCallbacks = {},
     private readonly prefetchFn?: (url: string) => void,
+    private readonly getCachedPathFn?: (url: string) => string | null,
   ) {
     try {
       this.bg = (uni as any).getBackgroundAudioManager()
@@ -177,19 +178,25 @@ export class BackgroundWordPlayer {
       try {
         // title 为必填，缺失会直接报错不发声；正常由 setNowPlaying 在切词时写入，这里兜底首次起播
         if (!bg.title) bg.title = '慢记专注'
-        const resumingSame = this.paused && !this.ended && this.currentUrl === url && typeof bg.play === 'function'
+        // 命中本地缓存就播本地文件，弱网切词也能即时发音；只有在线地址才走网络加载
+        let cachedPath = ''
+        try { cachedPath = this.getCachedPathFn?.(url) || '' } catch { cachedPath = '' }
+        const targetUrl = cachedPath || url
+        const resumingSame = this.paused && !this.ended && this.currentUrl === targetUrl && typeof bg.play === 'function'
         if (resumingSame) {
           // 暂停后恢复同一词：继续当前进度，不重设 src（部分基础库重复赋同一 src 不会自动起播）
           try { bg.play() } catch {
             this.currentUrl = ''
-            bg.src = url
+            bg.src = targetUrl
           }
         } else {
-          this.currentUrl = url
+          this.currentUrl = targetUrl
           this.ended = false
-          bg.src = url
+          bg.src = targetUrl
         }
         this.paused = false
+        // 在线播放也后台落一份缓存：重播/暂停恢复/重进听词时命中本地文件，不再重复下载
+        if (!cachedPath) this.prefetchAudio(url)
       } catch (e) {
         this.settleErr(e)
       }
