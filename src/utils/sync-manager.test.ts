@@ -210,6 +210,43 @@ describe('sync-manager', () => {
       })
     })
 
+    it('同步负载包含内置免费翻译额度开关', async () => {
+      vi.mocked(getSetDb).mockReturnValue({
+        pluginStatus: true,
+        shortcutEnabled: true,
+        builtinFreeTranslate: true,
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: {},
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { collectSyncData } = await loadModule()
+      const payload = await collectSyncData()
+
+      expect(payload.userSettings?.builtinFreeTranslate).toBe(true)
+    })
+
+    it('旧数据未设置 builtinFreeTranslate 时同步负载保持缺省（不下发 false）', async () => {
+      vi.mocked(getSetDb).mockReturnValue({
+        pluginStatus: true,
+        shortcutEnabled: true,
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: {},
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      } as any)
+
+      const { collectSyncData } = await loadModule()
+      const payload = await collectSyncData()
+
+      expect(payload.userSettings?.builtinFreeTranslate).toBeUndefined()
+    })
+
     it('数字记忆为空时应该返回 null', async () => {
       const { collectSyncData } = await loadModule()
       const result = await collectSyncData()
@@ -553,6 +590,30 @@ describe('sync-manager', () => {
       expect(result.userSettingsRestored).toBe(true)
       const saved = vi.mocked(addAndUpdateSetDb).mock.calls[0][0] as any
       expect(saved.globalShortcutBindings).toEqual({ 'word-select': 'ctrl+alt+x' })
+    })
+
+    it('还原用户设置时写入 builtinFreeTranslate；旧包缺省时保留本地值', async () => {
+      const { restoreSyncData, DEFAULT_RESTORE_OPTIONS } = await loadModule()
+      const baseUser = {
+        pluginStatus: true,
+        shortcutEnabled: true,
+        translationPlatform: 'glm',
+        ocrPlatform: 'local',
+        memoryFirmness: '正常',
+        keys: {},
+        ocrKeys: {},
+        focusMode: { alwaysOnTop: true, opacity: 1, edgeStickEnabled: true },
+      }
+
+      vi.mocked(getSetDb).mockReturnValue({ _id: 'user-set', _rev: '1', builtinFreeTranslate: true } as any)
+      await restoreSyncData({ ...createMockSyncData(), userSettings: { ...baseUser, builtinFreeTranslate: false } }, DEFAULT_RESTORE_OPTIONS)
+      let saved = vi.mocked(addAndUpdateSetDb).mock.calls.at(-1)?.[0] as any
+      expect(saved.builtinFreeTranslate).toBe(false)
+
+      vi.mocked(getSetDb).mockReturnValue({ _id: 'user-set', _rev: '1', builtinFreeTranslate: true } as any)
+      await restoreSyncData({ ...createMockSyncData(), userSettings: { ...baseUser } }, DEFAULT_RESTORE_OPTIONS)
+      saved = vi.mocked(addAndUpdateSetDb).mock.calls.at(-1)?.[0] as any
+      expect(saved.builtinFreeTranslate).toBe(true)
     })
 
     it('应该还原文本记忆', async () => {

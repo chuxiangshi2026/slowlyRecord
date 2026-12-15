@@ -902,6 +902,20 @@ describe('useWordsStore', () => {
       expect(addAndUpdateSetDb).toHaveBeenCalledWith(mockUserSet)
     })
 
+    it('保存进行中时 sync 不覆盖刚切换的值（竞态保护）', async () => {
+      const store = useWordsStore()
+      let resolveSave!: (v: any) => void
+      vi.mocked(getSetDb).mockReturnValue({ builtinFreeTranslate: false } as any)
+      vi.mocked(addAndUpdateSetDb).mockImplementation(() => new Promise(r => { resolveSave = r }) as any)
+
+      store.setBuiltinFreeTranslate(true)
+      store.syncBuiltinFreeTranslateFromUserSet()
+      expect(store.builtinFreeTranslate).toBe(true)
+
+      resolveSave({ ok: true })
+      await Promise.resolve()
+    })
+
     it('syncBuiltinFreeTranslateFromUserSet 在 localStorage 丢失后从 user-set 恢复显式开启/关闭', () => {
       const store = useWordsStore()
       vi.mocked(getSetDb).mockReturnValue({ builtinFreeTranslate: true } as any)

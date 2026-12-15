@@ -91,6 +91,8 @@ export async function collectSyncData(): Promise<SyncData> {
       shortcutEnabled: userSetDoc.shortcutEnabled ?? false,
       shortcutBindings: sanitizeShortcutOverrides(userSetDoc.shortcutBindings),
       globalShortcutBindings: sanitizeGlobalShortcutOverrides(userSetDoc.globalShortcutBindings),
+      // 仅显式设置过才随同步下发：旧数据缺省时不下发 false，避免把其他端旧版的默认开启状态覆盖成关闭
+      builtinFreeTranslate: typeof userSetDoc.builtinFreeTranslate === 'boolean' ? userSetDoc.builtinFreeTranslate : undefined,
       translationPlatform: userSetDoc.translationPlatform ?? 'glm',
       ocrPlatform: userSetDoc.ocrPlatform ?? 'local',
       memoryFirmness: userSetDoc.memoryFirmness ?? '正常',
@@ -773,6 +775,8 @@ async function restoreUserSettings(settings: SyncUserSettings) {
       }
     }
   }
+  // 内置免费翻译额度开关：旧端缺省保持本地值；携带时写入 user-set（重载后回填生效）
+  if (settings.builtinFreeTranslate !== undefined) userSet.builtinFreeTranslate = settings.builtinFreeTranslate
   // 显示类设置（旧端同步数据可能缺省，缺省保持本地值）
   if (settings.autoSpeak !== undefined) userSet.autoSpeak = settings.autoSpeak
   if (settings.eyeCare !== undefined) userSet.eyeCare = settings.eyeCare

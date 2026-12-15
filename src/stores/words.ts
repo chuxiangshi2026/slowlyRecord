@@ -509,12 +509,16 @@ export const useWordsStore =
                 applyShortcutOverrides(sanitizeShortcutOverrides(overrides));
             }
 
+            // 刚切换开关且 user-set 异步落库尚未完成时，不用库内旧值覆盖内存
+            let builtinFreeLocalDirty = false;
+
             /**
              * 设置内置免费翻译额度开关并写入 user-set。
              * 用户显式开启/关闭的选择不能只留在 localStorage：uTools 更新/长期闲置可能清空它。
              */
             function setBuiltinFreeTranslate(enabled: boolean) {
                 builtinFreeTranslate.value = enabled;
+                builtinFreeLocalDirty = true;
                 try {
                     let userSet = getSetDb();
                     if (userSet) {
@@ -523,8 +527,11 @@ export const useWordsStore =
                         userSet = initUserSet();
                         userSet.builtinFreeTranslate = enabled;
                     }
-                    void addAndUpdateSetDb(userSet).catch(e => log.e('保存内置免费翻译额度开关失败', e));
+                    void Promise.resolve(addAndUpdateSetDb(userSet))
+                        .catch(e => log.e('保存内置免费翻译额度开关失败', e))
+                        .finally(() => { builtinFreeLocalDirty = false; });
                 } catch (e) {
+                    builtinFreeLocalDirty = false;
                     log.e('保存内置免费翻译额度开关失败', e);
                 }
             }
@@ -536,6 +543,7 @@ export const useWordsStore =
              * - 缺省且本地也未开启：保持关闭（商店版合规：必须显式开启）
              */
             function syncBuiltinFreeTranslateFromUserSet() {
+                if (builtinFreeLocalDirty) return;
                 try {
                     const userSet = getSetDb();
                     if (typeof userSet?.builtinFreeTranslate === 'boolean') {
@@ -550,7 +558,7 @@ export const useWordsStore =
                             target = initUserSet();
                             target.builtinFreeTranslate = true;
                         }
-                        void addAndUpdateSetDb(target).catch(e => log.e('迁移内置免费翻译额度开关失败', e));
+                        void Promise.resolve(addAndUpdateSetDb(target)).catch(e => log.e('迁移内置免费翻译额度开关失败', e));
                     }
                     if (userSet?.builtinFreeTranslateNoticeShown === true && typeof localStorage !== 'undefined') {
                         try { localStorage.setItem(FREE_TRANSLATE_NOTICE_KEY, '1'); } catch { /* ignore */ }
@@ -570,7 +578,7 @@ export const useWordsStore =
                     if (userSet?.builtinFreeTranslateNoticeShown === true) return;
                     if (!userSet) userSet = initUserSet();
                     userSet.builtinFreeTranslateNoticeShown = true;
-                    void addAndUpdateSetDb(userSet).catch(e => log.e('保存内置免费额度告知标记失败', e));
+                    void Promise.resolve(addAndUpdateSetDb(userSet)).catch(e => log.e('保存内置免费额度告知标记失败', e));
                 } catch { /* ignore */ }
             }
 

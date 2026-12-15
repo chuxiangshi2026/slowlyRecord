@@ -62,6 +62,8 @@ export interface SyncUserSettings {
   shortcutBindings?: Record<string, string>
   /** Electron 应用级全局快捷键覆盖表（'' 表示停用该项）；可选，无全局能力的端收到忽略 */
   globalShortcutBindings?: Record<string, string>
+  /** 内置免费翻译额度显式开关；可选，旧端缺省保持本地值 */
+  builtinFreeTranslate?: boolean
 }
 
 /** 文本记忆同步数据 */
