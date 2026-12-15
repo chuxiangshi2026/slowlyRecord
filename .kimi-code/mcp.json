@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "winremote": {
+      "command": "/mnt/c/Users/skj/AppData/Local/Programs/Python/Python310/Scripts/winremote-mcp.exe",
+      "args": ["--transport", "stdio"],
+      "env": {},
+      "startupTimeoutMs": 120000,
+      "enabled": true
+    }
+  }
+}
