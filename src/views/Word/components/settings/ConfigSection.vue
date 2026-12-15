@@ -63,6 +63,7 @@ const exportConfig = () => {
       shortcutEnabled: userSet.shortcutEnabled,
       shortcutBindings: (userSet as { shortcutBindings?: Record<string, string> }).shortcutBindings ?? {},
       globalShortcutBindings: (userSet as { globalShortcutBindings?: Record<string, string> }).globalShortcutBindings ?? {},
+      builtinFreeTranslate: userSet.builtinFreeTranslate ?? wordsStore.builtinFreeTranslate,
       translationPlatform: userSet.translationPlatform,
       ocrPlatform: userSet.ocrPlatform,
       memoryFirmness: userSet.memoryFirmness,
@@ -135,6 +136,9 @@ const handleFileImport = (event: Event) => {
         }
         if (settings.shortcutBindings !== undefined) {
           wordsStore.setShortcutBindings(settings.shortcutBindings)
+        }
+        if (settings.builtinFreeTranslate !== undefined) {
+          wordsStore.setBuiltinFreeTranslate(Boolean(settings.builtinFreeTranslate))
         }
         if (settings.globalShortcutBindings !== undefined) {
           const result = await wordsStore.setGlobalShortcutBindings(settings.globalShortcutBindings)

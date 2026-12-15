@@ -3,7 +3,11 @@
     <h5 class="key-section-title">高级设置（自定义 API Key）</h5>
     <div class="free-quota-item">
       <span class="free-quota-text">内置免费翻译额度：未配置自己的密钥时，使用 B站 Index-Translate、Google、MyMemory 等免费公共接口或内置共享密钥，待翻译文本会发送给对应服务商（会访问 index-translate.bilibili.com、translate.googleapis.com、api.mymemory.translated.net、open.bigmodel.cn，按引擎与降级顺序）；免费额度每日限 {{ USAGE_LIMITS.TRANSLATION_DAILY_LIMIT }} 次（普通与批量翻译共用），用尽后当日自动降级或提示；关闭后未配置密钥的引擎将不可用</span>
-      <el-switch v-model="wordsStore.builtinFreeTranslate" aria-label="内置免费翻译额度"/>
+      <el-switch
+          :model-value="wordsStore.builtinFreeTranslate"
+          aria-label="内置免费翻译额度"
+          @change="(val: string | number | boolean) => wordsStore.setBuiltinFreeTranslate(Boolean(val))"
+      />
     </div>
     <p class="key-section-hint">开启后默认使用 B站 Index-Translate（免配置），免费额度每日限 {{ USAGE_LIMITS.TRANSLATION_DAILY_LIMIT }} 次，耗尽或限流时自动降级；需要更高额度或指定引擎时填写自己的 API Key（本机保存，uTools 端加密后随账号同步）</p>
     <el-collapse v-model="activeTranslationKeys" class="key-collapse">

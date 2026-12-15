@@ -81,6 +81,7 @@ import {
 } from '@/utils/wordbank-manager.ts'
 
 import { addAndUpdateSetDb, getSetDb } from '@/utils/user-set-db-util.ts'
+import { FREE_TRANSLATE_NOTICE_KEY } from '@/constants'
 import { addAndUpdateDbWord, cleanDbWord, listDbWords, removeDbWordById, updateDbWordList } from '@/utils/db-util.ts'
 import { translateWithPlatform } from '@/utils/translation-api'
 
@@ -886,6 +887,65 @@ describe('useWordsStore', () => {
       expect(store.shortcutBindings).toEqual({})
       expect(store.effectiveShortcutBindings['dictation.hint']).toBe('shift+h')
       expect(store.effectiveShortcutBindings['focus.close']).toBe('escape')
+    })
+
+    it('setBuiltinFreeTranslate 更新开关并写入 user-set', () => {
+      const store = useWordsStore()
+      const mockUserSet = { _id: 'user-set' } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+      vi.mocked(addAndUpdateSetDb).mockResolvedValue({ ok: true } as any)
+
+      store.setBuiltinFreeTranslate(true)
+
+      expect(store.builtinFreeTranslate).toBe(true)
+      expect(mockUserSet.builtinFreeTranslate).toBe(true)
+      expect(addAndUpdateSetDb).toHaveBeenCalledWith(mockUserSet)
+    })
+
+    it('syncBuiltinFreeTranslateFromUserSet 在 localStorage 丢失后从 user-set 恢复显式开启/关闭', () => {
+      const store = useWordsStore()
+      vi.mocked(getSetDb).mockReturnValue({ builtinFreeTranslate: true } as any)
+      store.syncBuiltinFreeTranslateFromUserSet()
+      expect(store.builtinFreeTranslate).toBe(true)
+
+      vi.mocked(getSetDb).mockReturnValue({ builtinFreeTranslate: false } as any)
+      store.syncBuiltinFreeTranslateFromUserSet()
+      expect(store.builtinFreeTranslate).toBe(false)
+    })
+
+    it('旧数据仅有 localStorage=true 时迁移写入 user-set', () => {
+      const store = useWordsStore()
+      const mockUserSet = { _id: 'user-set' } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+      vi.mocked(addAndUpdateSetDb).mockResolvedValue({ ok: true } as any)
+      store.builtinFreeTranslate = true
+
+      store.syncBuiltinFreeTranslateFromUserSet()
+
+      expect(mockUserSet.builtinFreeTranslate).toBe(true)
+      expect(addAndUpdateSetDb).toHaveBeenCalledWith(mockUserSet)
+    })
+
+    it('user-set 标记已展示过首次告知时回填 localStorage，避免重复弹窗', () => {
+      const store = useWordsStore()
+      vi.mocked(getSetDb).mockReturnValue({ builtinFreeTranslateNoticeShown: true } as any)
+      store.syncBuiltinFreeTranslateFromUserSet()
+      expect(localStorage.setItem).toHaveBeenCalledWith(FREE_TRANSLATE_NOTICE_KEY, '1')
+    })
+
+    it('markBuiltinFreeTranslateNoticeShown 写入 user-set 且重复调用不重复写', () => {
+      const store = useWordsStore()
+      const mockUserSet = { _id: 'user-set' } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+      vi.mocked(addAndUpdateSetDb).mockResolvedValue({ ok: true } as any)
+
+      store.markBuiltinFreeTranslateNoticeShown()
+      expect(localStorage.setItem).toHaveBeenCalledWith(FREE_TRANSLATE_NOTICE_KEY, '1')
+      expect(mockUserSet.builtinFreeTranslateNoticeShown).toBe(true)
+      expect(addAndUpdateSetDb).toHaveBeenCalledTimes(1)
+
+      store.markBuiltinFreeTranslateNoticeShown()
+      expect(addAndUpdateSetDb).toHaveBeenCalledTimes(1)
     })
 
     it('syncShortcutBindingsFromUserSet 从 user-set 回填覆盖（应对 localStorage 被清空）', () => {

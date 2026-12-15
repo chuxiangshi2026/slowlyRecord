@@ -317,6 +317,12 @@ async function main() {
     if (name === '快捷键') {
       const hasGlobalShortcutUi = await page.evaluate(() => !!document.querySelector('.global-shortcut-list'))
       check('I1: Web/uTools 页面不渲染 Electron 全局快捷键编辑区', !hasGlobalShortcutUi, '')
+      const noHorizontalOverflow = await page.evaluate(() => {
+        const wrap = document.querySelector('.group-panel-body .el-scrollbar__wrap')
+        if (!wrap) return false
+        return wrap.scrollWidth <= wrap.clientWidth + 1
+      })
+      check('I1: 快捷键设置面板无横向溢出', noHorizontalOverflow, '')
     }
     if (name === '配置管理') await page.screenshot({ path: path.join(OUT_DIR, 'interaction-settings-config.png') })
     await page.evaluate(() => document.querySelector('.group-panel-back')?.click())

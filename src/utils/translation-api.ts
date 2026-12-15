@@ -2,7 +2,7 @@ import type {TranslationPlatform, TranslationResult, YdParams} from "@/types/wor
 import http from "@/utils/http.ts";
 import type {AxiosResponse} from 'axios';
 import CryptoJS from "crypto-js";
-import {FROM, TO, USAGE_LIMITS} from "@/constants";
+import {FROM, TO, USAGE_LIMITS, FREE_TRANSLATE_NOTICE_KEY} from "@/constants";
 import {AppInfo} from "@/config.ts";
 import {useWordsStore} from "@/stores/words.ts";
 import {getCurrentUsageCount, hasCustomApiKey, incrementUsageCounter, isOverDailyLimit} from './usage-counter';
@@ -105,7 +105,11 @@ function trimTranslationCache(): void {
 
 function translationCacheKey(query: string, platform: string, from: string, to: string): string {
     const config = getTranslationApiKey(platform as TranslationPlatform);
-    const configKey = `${config.appkey || ''}:${config.key || ''}`;
+    // custom 的服务地址不参与 getTranslationApiKey 返回，需单独纳入缓存键，避免换地址后命中旧结果
+    const baseUrl = platform === 'custom'
+        ? (useWordsStore().getApiKey('custom')?.baseUrl?.trim() || '')
+        : '';
+    const configKey = `${config.appkey || ''}:${config.key || ''}${baseUrl ? `@${baseUrl}` : ''}`;
     return `${platform}|${from}|${to}|${configKey}|${query.toLowerCase().trim()}`;
 }
 
@@ -1490,9 +1494,6 @@ const FREE_ENGINE_CHAIN: TranslationPlatform[] = (['spark', 'bilibili', 'youdao'
     .filter(e => !__STORE_BUILD__ || e !== 'bing');
 const WEB_FREE_ENGINE_CHAIN: TranslationPlatform[] = ['bilibili', 'google', 'mymemory', 'glm'];
 
-/** 首次使用内置免费额度的告知标记键（localStorage，只提示一次） */
-const FREE_TRANSLATE_NOTICE_KEY = 'sr_free_translate_notice_v1';
-
 const FREE_TRANSLATE_DISABLED_MSG =
     '未配置该引擎的 API Key，且内置免费翻译额度已关闭：请在「设置 → API 密钥」开启「内置免费翻译额度」，或填写自己的密钥';
 
@@ -1515,6 +1516,8 @@ function gateBuiltinFreeTranslate(platform: TranslationPlatform, usingBuiltinKey
     try {
         if (typeof window !== 'undefined' && window.localStorage?.getItem(FREE_TRANSLATE_NOTICE_KEY) !== '1') {
             window.localStorage?.setItem(FREE_TRANSLATE_NOTICE_KEY, '1');
+            // 同步持久化到 user-set：uTools 清空 localStorage 后不再重复弹窗
+            try { wordsStore.markBuiltinFreeTranslateNoticeShown?.(); } catch { /* 非页面/测试桩环境忽略 */ }
             void import('element-plus').then(({ ElMessageBox }) => ElMessageBox.alert(
                 `本次翻译使用内置免费额度（每日限 ${USAGE_LIMITS.TRANSLATION_DAILY_LIMIT} 次，普通与批量翻译共用）：` +
                 '待翻译文本会发送给 B站 Index-Translate、Google、MyMemory 等公共服务商，' +

@@ -26,9 +26,11 @@ const hoisted = vi.hoisted(() => ({
   elMessage: Object.assign(vi.fn(), {
     success: vi.fn(), warning: vi.fn(), error: vi.fn(), info: vi.fn(),
   }),
+  setDb: null as any,
   wordsStore: {
     pluginStatus: false,
     shortcutEnabled: false,
+    builtinFreeTranslate: false,
     currentTranslationPlatform: 'youdao',
     currentOcrPlatform: 'bilibili',
     memoryFirmness: 'normal',
@@ -43,6 +45,7 @@ const hoisted = vi.hoisted(() => ({
     forgetCount: 0,
     pendingLocateWordText: '',
     listWords: vi.fn(async () => []),
+    syncBuiltinFreeTranslateFromUserSet: vi.fn(),
     applyAppBg: vi.fn(),
     applyEyeCareTheme: vi.fn(),
     applyRgbaOpacity: vi.fn(),
@@ -78,7 +81,7 @@ vi.mock('@/utils/str-util.ts', () => ({
 }))
 vi.mock('@/adapters/platform', () => ({ isUtools: () => true }))
 vi.mock('@/utils/user-set-db-util.ts', () => ({
-  getSetDb: () => null,
+  getSetDb: () => hoisted.setDb,
   decryptSyncedSecrets: async (x: any) => x,
 }))
 vi.mock('@/utils/get-api-key.ts', () => ({ getOcrApiKey: () => ({ appkey: '', key: '' }) }))
@@ -155,6 +158,7 @@ describe('App uTools 入口分派（fake utools 宿主）', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     hoisted.enterCallback = null
+    hoisted.setDb = null
     hoisted.addWord.mockResolvedValue({ success: true, message: '', text: '' })
     hoisted.sentencesAdd.mockResolvedValue({ success: true, message: '', sentence: {} })
     hoisted.isWordText.mockReturnValue(true)
@@ -163,6 +167,23 @@ describe('App uTools 入口分派（fake utools 宿主）', () => {
     Object.defineProperty(navigator, 'clipboard', {
       value: { readText: vi.fn(async () => ''), writeText: vi.fn(async () => {}) },
       configurable: true,
+    })
+  })
+
+  it('进入插件时从 user-set 回填内置免费翻译额度开关', async () => {
+    hoisted.setDb = {
+      _id: 'user-set',
+      pluginStatus: false,
+      shortcutEnabled: false,
+      builtinFreeTranslate: true,
+      builtinFreeTranslateNoticeShown: true,
+      keys: {},
+      ocrKeys: {},
+    }
+    mountApp()
+    hoisted.enterCallback!({ code: 'review' })
+    await vi.waitFor(() => {
+      expect(hoisted.wordsStore.syncBuiltinFreeTranslateFromUserSet).toHaveBeenCalled()
     })
   })
 

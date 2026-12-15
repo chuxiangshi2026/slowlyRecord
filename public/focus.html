@@ -3890,7 +3890,9 @@
           return;
         }
         var binding = normalizeBinding(e);
-        var isPlainChar = binding.indexOf('+') === -1 || binding.indexOf('shift+') === 0;
+        // 可打印单字符（含 Shift+字母）优先用于拼写；方向键等非单字符键才作为切换快捷键
+        var mainKey = binding ? binding.split('+').pop() : '';
+        var isPlainChar = mainKey.length === 1;
         if (!isPlainChar && (action === 'focus.prev' || action === 'focus.next')) {
           e.preventDefault();
           cancelAutoNext();

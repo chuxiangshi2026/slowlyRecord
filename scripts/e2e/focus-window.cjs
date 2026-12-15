@@ -511,6 +511,18 @@ async function stubHost(page, snapshot, shortcutsRaw) {
     }))
     check('拼写模式下单键优先用于拼写而非快捷键', spelling.spellMode && spelling.spellIndex === 1 && spelling.rememberedCalls === 0,
       `spellMode=${spelling.spellMode}, spellIndex=${spelling.spellIndex}, calls=${spelling.rememberedCalls}`)
+
+    // 拼写模式下方向键仍需切换单词（不能被当成普通字符吞掉）
+    const idxBefore = await page.evaluate(() => currentIndex)
+    await page.keyboard.press('ArrowRight')
+    await new Promise(r => setTimeout(r, 60))
+    const nextSpelling = await page.evaluate(() => ({ idx: currentIndex, spellIndex }))
+    await page.keyboard.press('ArrowLeft')
+    await new Promise(r => setTimeout(r, 60))
+    const prevSpelling = await page.evaluate(() => ({ idx: currentIndex, spellIndex }))
+    check('拼写模式下左右方向键切换单词并重置拼写进度',
+      nextSpelling.idx === idxBefore + 1 && nextSpelling.spellIndex === 0 && prevSpelling.idx === idxBefore,
+      `before=${idxBefore}, right=${nextSpelling.idx}/${nextSpelling.spellIndex}, left=${prevSpelling.idx}`)
     check('输入守卫场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
     await context.close()
   }

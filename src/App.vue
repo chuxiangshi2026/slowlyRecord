@@ -167,6 +167,8 @@ async function handleUtoolsEnter(action: any) {
   if (setDb) {
     // 统计偏好以 user-set 为准回填 localStorage（插件更新可能清空 localStorage）
     applyPersistedStatsPrefs({ excluded: setDb.statsExcluded });
+    // 内置免费翻译额度开关以 user-set 为准回填（清空 localStorage 后恢复用户显式开启）
+    wordsStore.syncBuiltinFreeTranslateFromUserSet();
     wordsStore.pluginStatus = setDb.pluginStatus;
     wordsStore.shortcutEnabled = setDb.shortcutEnabled;
     if (setDb.translationPlatform) wordsStore.currentTranslationPlatform = setDb.translationPlatform;
@@ -1081,6 +1083,7 @@ onMounted(async () => {
       const setDb = getSetDb();
       if (setDb) {
         applyPersistedStatsPrefs({ excluded: setDb.statsExcluded });
+        wordsStore.syncBuiltinFreeTranslateFromUserSet();
         wordsStore.pluginStatus = setDb.pluginStatus;
         wordsStore.shortcutEnabled = setDb.shortcutEnabled;
         if (setDb.translationPlatform) wordsStore.currentTranslationPlatform = setDb.translationPlatform;

@@ -21,7 +21,7 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 import VueVirtualScroller from 'vue-virtual-scroller'
 import { initStats, trackRouterPageView, trackError, initErrorTracking, applyPersistedStatsPrefs } from '@/utils/stats'
-import { getSetDb, decryptSyncedSecrets } from '@/utils/user-set-db-util'
+import { getSetDb, decryptSyncedSecrets, mergeHydratedApiKeys } from '@/utils/user-set-db-util'
 import { scrubPersistedStoreSecrets } from '@/utils/persist-secret-cleanup'
 import { syncElectronTitleBar } from '@/utils/electron-titlebar'
 import { registerScheduleTriggerHandler } from '@/utils/schedule-reminder'
@@ -254,16 +254,8 @@ async function hydrateApiKeysFromEncryptedUserSet(): Promise<void> {
     const setDb = await decryptSyncedSecrets(getSetDb())
     if (!setDb) return
     const store = useWordsStore()
-    const mergeKeys = (target: Record<string, { appkey: string; key: string }>, source: any) => {
-      if (!source || typeof source !== 'object') return
-      for (const [platform, entry] of Object.entries(source)) {
-        const value = entry as { appkey?: string; key?: string } | undefined
-        if (!value?.appkey?.trim() && !value?.key?.trim()) continue
-        target[platform] = { appkey: value.appkey || '', key: value.key || '' }
-      }
-    }
-    mergeKeys(store.userApiKeys as any, setDb.keys)
-    mergeKeys(store.userOcrApiKeys as any, setDb.ocrKeys)
+    mergeHydratedApiKeys(store.userApiKeys as any, setDb.keys)
+    mergeHydratedApiKeys(store.userOcrApiKeys as any, setDb.ocrKeys)
   } catch (e) {
     console.error('[启动] 恢复加密 API 密钥失败:', e)
   }

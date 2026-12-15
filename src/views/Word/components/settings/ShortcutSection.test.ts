@@ -127,6 +127,8 @@ describe('ShortcutSection.vue 快捷键自定义', () => {
     expect(rowOf(listGroup, '选中单词发音').find('.binding-button').text()).toBe('未设置')
     expect(rowOf(listGroup, '忘记选中单词').find('.binding-button').text()).toBe('Shift + F')
     expect(rowOf(listGroup, '记得选中单词').find('.modified-tag').exists()).toBe(true)
+    // 单项停用（空字符串覆盖）不显示「已自定义」标签
+    expect(rowOf(listGroup, '选中单词发音').find('.modified-tag').exists()).toBe(false)
     wrapper.unmount()
   })
 
@@ -358,6 +360,7 @@ describe('ShortcutSection.vue 快捷键自定义', () => {
       await flushPromises()
       expect(store.globalShortcutBindings).toEqual({ 'screen-capture': '' })
       expect(row.find('.binding-button').text()).toBe('未设置')
+      expect(row.find('.modified-tag').exists()).toBe(false)
       expect(setGlobalShortcut).toHaveBeenLastCalledWith(expect.objectContaining({'screen-capture': ''}))
 
       await row.find('.el-switch').trigger('click')

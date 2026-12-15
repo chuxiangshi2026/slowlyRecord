@@ -148,6 +148,24 @@ async function main() {
       JSON.stringify({ applied: applyRestore?.applied, restored: applyRestore?.restored }),
     )
 
+    // 单项停用写入空字符串并生效，再恢复原配置
+    const disableRestore = await win.evaluate(async (original) => {
+      const disabled = { ...original, 'screen-capture': '' }
+      const applied = await window.electronAPI?.setGlobalShortcut?.(disabled)
+      const afterDisable = await window.electronAPI?.getGlobalShortcuts?.()
+      const restored = await window.electronAPI?.setGlobalShortcut?.(original)
+      const afterRestore = await window.electronAPI?.getGlobalShortcuts?.()
+      return { applied, afterDisable, restored, afterRestore }
+    }, shortcutsBefore?.bindings)
+    check(
+      'Electron: 单项停用生效并可恢复原配置',
+      disableRestore?.applied?.ok === true
+        && disableRestore.afterDisable?.bindings?.['screen-capture'] === ''
+        && disableRestore.restored?.ok === true
+        && JSON.stringify(disableRestore.afterRestore?.bindings) === JSON.stringify(shortcutsBefore?.bindings),
+      JSON.stringify({ applied: disableRestore?.applied, restored: disableRestore?.restored }),
+    )
+
     // 设置页 Electron 专属全局快捷键编辑区：真实 Electron 环境下平台分支应渲染可编辑行
     await win.evaluate(() => {
       const h = [...document.querySelectorAll('.el-header span, .el-header div, .el-header button')]

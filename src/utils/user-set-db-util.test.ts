@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { getSetDb, addAndUpdateSetDb, removeSetDb, updateSetDbWithRetry } from './user-set-db-util'
+import { getSetDb, addAndUpdateSetDb, removeSetDb, updateSetDbWithRetry, mergeHydratedApiKeys } from './user-set-db-util'
 
 // Mock DB adapter
 const mockAllDocs = vi.fn()
@@ -230,6 +230,28 @@ describe('user-set-db-util', () => {
       expect(() => removeSetDb('test-id')).not.toThrow()
       await Promise.resolve()
       expect(mockPromisesRemove).toHaveBeenCalledWith('test-id')
+    })
+  })
+
+  describe('mergeHydratedApiKeys', () => {
+    it('恢复密钥时保留 custom 的 baseUrl，并跳过空条目', () => {
+      const target: Record<string, { appkey: string; key: string; baseUrl?: string }> = {
+        custom: { appkey: '', key: '', baseUrl: '' },
+        deepseek: { appkey: '', key: '' },
+      }
+      mergeHydratedApiKeys(target, {
+        custom: { appkey: 'sk-test', key: 'gpt-4o-mini', baseUrl: 'https://gateway.example.com/v1' },
+        deepseek: { appkey: 'ds-key', key: '' },
+        qwen: { appkey: '', key: '' },
+      })
+
+      expect(target.custom).toEqual({
+        appkey: 'sk-test',
+        key: 'gpt-4o-mini',
+        baseUrl: 'https://gateway.example.com/v1',
+      })
+      expect(target.deepseek).toEqual({ appkey: 'ds-key', key: '' })
+      expect(target.qwen).toBeUndefined()
     })
   })
 })

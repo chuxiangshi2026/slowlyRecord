@@ -17,10 +17,9 @@
     },
     "ssh": {
       "type": "stdio",
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y",
-        "@fangjunjie/ssh-mcp-server",
+        "/home/skj/.local/share/ssh-mcp-server/node_modules/@fangjunjie/ssh-mcp-server/build/index.js",
         "--config-file",
         "/home/skj/.ssh/ssh-mcp-servers.json"
       ]

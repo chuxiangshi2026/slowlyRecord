@@ -15,7 +15,7 @@ import {
   updateWordInBankChunk,
   type WordBank
 } from "@/utils/wordbank-manager.ts";
-import {DB_KEY_USER_SET, DEFAULT_INTERVALS} from "@/constants";
+import {DB_KEY_USER_SET, DEFAULT_INTERVALS, FREE_TRANSLATE_NOTICE_KEY} from "@/constants";
 import {syncElectronTitleBar} from "@/utils/electron-titlebar";
 import {setActiveLanguage, getActiveLanguage} from "@/utils/language";
 
@@ -193,6 +193,8 @@ export const useWordsStore =
                 syncShortcutBindingsFromUserSet();
                 // Electron 全局快捷键覆盖表同样以 user-set 为准回填；注册由 App.vue 挂载后统一推送
                 syncGlobalShortcutsFromUserSet();
+                // 内置免费翻译额度开关以 user-set 为准回填（uTools 清空 localStorage 后恢复用户显式开启）
+                syncBuiltinFreeTranslateFromUserSet();
             }
             // 添加单词后自动退出插件
             const pluginStatus = ref(false);
@@ -505,6 +507,71 @@ export const useWordsStore =
             /** 批量导入快捷键覆盖（仅保留已知动作的合法键位与 '' 禁用项） */
             function setShortcutBindings(overrides: Record<string, unknown>) {
                 applyShortcutOverrides(sanitizeShortcutOverrides(overrides));
+            }
+
+            /**
+             * 设置内置免费翻译额度开关并写入 user-set。
+             * 用户显式开启/关闭的选择不能只留在 localStorage：uTools 更新/长期闲置可能清空它。
+             */
+            function setBuiltinFreeTranslate(enabled: boolean) {
+                builtinFreeTranslate.value = enabled;
+                try {
+                    let userSet = getSetDb();
+                    if (userSet) {
+                        userSet.builtinFreeTranslate = enabled;
+                    } else {
+                        userSet = initUserSet();
+                        userSet.builtinFreeTranslate = enabled;
+                    }
+                    void addAndUpdateSetDb(userSet).catch(e => log.e('保存内置免费翻译额度开关失败', e));
+                } catch (e) {
+                    log.e('保存内置免费翻译额度开关失败', e);
+                }
+            }
+
+            /**
+             * 从 user-set 回填内置免费翻译额度开关与首次告知标记：
+             * - user-set 已有明确布尔值：以它为准（恢复用户显式开启/关闭）
+             * - user-set 缺省但 localStorage 为 true：旧数据迁移写入 user-set（之后清空 localStorage 也不丢）
+             * - 缺省且本地也未开启：保持关闭（商店版合规：必须显式开启）
+             */
+            function syncBuiltinFreeTranslateFromUserSet() {
+                try {
+                    const userSet = getSetDb();
+                    if (typeof userSet?.builtinFreeTranslate === 'boolean') {
+                        if (builtinFreeTranslate.value !== userSet.builtinFreeTranslate) {
+                            builtinFreeTranslate.value = userSet.builtinFreeTranslate;
+                        }
+                    } else if (builtinFreeTranslate.value === true) {
+                        let target = userSet;
+                        if (target) {
+                            target.builtinFreeTranslate = true;
+                        } else {
+                            target = initUserSet();
+                            target.builtinFreeTranslate = true;
+                        }
+                        void addAndUpdateSetDb(target).catch(e => log.e('迁移内置免费翻译额度开关失败', e));
+                    }
+                    if (userSet?.builtinFreeTranslateNoticeShown === true && typeof localStorage !== 'undefined') {
+                        try { localStorage.setItem(FREE_TRANSLATE_NOTICE_KEY, '1'); } catch { /* ignore */ }
+                    }
+                } catch {
+                    // DB 适配器未就绪时沿用 localStorage 水合结果
+                }
+            }
+
+            /** 首次数据流向告知已展示：写 user-set，uTools 清空 localStorage 后不再重复提示 */
+            function markBuiltinFreeTranslateNoticeShown() {
+                if (typeof localStorage !== 'undefined') {
+                    try { localStorage.setItem(FREE_TRANSLATE_NOTICE_KEY, '1'); } catch { /* ignore */ }
+                }
+                try {
+                    let userSet = getSetDb();
+                    if (userSet?.builtinFreeTranslateNoticeShown === true) return;
+                    if (!userSet) userSet = initUserSet();
+                    userSet.builtinFreeTranslateNoticeShown = true;
+                    void addAndUpdateSetDb(userSet).catch(e => log.e('保存内置免费额度告知标记失败', e));
+                } catch { /* ignore */ }
             }
 
             /** 恢复默认：传 scope 仅恢复该作用域，缺省恢复全部 */
@@ -987,6 +1054,8 @@ export const useWordsStore =
                   try {
                     // 进入页面/插件重新进入时从 user-set 对齐快捷键覆盖并重写 sr-shortcuts
                     syncShortcutBindingsFromUserSet()
+                    // 内置免费翻译额度开关同样以 user-set 为准回填
+                    syncBuiltinFreeTranslateFromUserSet()
                     // 确保词库信息已初始化
                     if (!currentWordBankId.value) {
                         await initWordBankInfo()
@@ -1414,6 +1483,9 @@ export const useWordsStore =
                 setShortcutBindings,
                 resetShortcutBindings,
                 syncShortcutBindingsFromUserSet,
+                setBuiltinFreeTranslate,
+                syncBuiltinFreeTranslateFromUserSet,
+                markBuiltinFreeTranslateNoticeShown,
                 setGlobalShortcutBinding,
                 setGlobalShortcutBindings,
                 resetGlobalShortcutBindings,

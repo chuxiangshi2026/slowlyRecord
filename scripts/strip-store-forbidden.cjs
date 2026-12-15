@@ -445,17 +445,22 @@ stripUnusedAndWebAssets()
 rewriteNotice()
 stripDevelopmentField()
 
+// 词库例句含日常短语（如「面朝大海」）属正常词汇例句，不算保护期诗词内容混入
+const WORD_BANK_EXAMPLE_ALLOWED = new Set(['面朝大海'])
+
 const hits = []
 // 已剔除 tesseract 文件的残留引用（.wasm 需排除 .wasm.js 这个合法引用）
 const TESSERACT_REMOVED_RE = /tesseract-core-simd-lstm\.js|tesseract-core-simd-lstm\.wasm(?!\.js)/
 for (const file of walk(distDir)) {
+    const rel = path.relative(distDir, file).split(path.sep).join('/')
     const content = fs.readFileSync(file) // Buffer.includes 对二进制同样安全
     if (TESSERACT_REMOVED_RE.test(content.toString('latin1'))) {
-        hits.push(`${path.relative(distDir, file)} -> 已剔除的 tesseract 文件引用`)
+        hits.push(`${rel} -> 已剔除的 tesseract 文件引用`)
     }
     for (const needle of FORBIDDEN) {
+        if (WORD_BANK_EXAMPLE_ALLOWED.has(needle) && rel.startsWith('wordbanks/')) continue
         if (content.includes(needle)) {
-            hits.push(`${path.relative(distDir, file)} -> ${needle}`)
+            hits.push(`${rel} -> ${needle}`)
         }
     }
 }

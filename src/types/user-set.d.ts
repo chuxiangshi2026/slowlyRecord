@@ -109,6 +109,10 @@ export type UserSetType = DbDoc<{
     statsNoticeShown?: boolean;
     /** 新词加入目标词库：current=当前词库（缺省），default=默认词库 */
     addWordTarget?: 'current' | 'default';
+    /** 内置免费翻译额度显式开关（未配置密钥时是否允许使用内置免费引擎/共享额度）；缺省按关闭处理 */
+    builtinFreeTranslate?: boolean;
+    /** 首次使用内置免费额度的数据流向告知是否已展示（持久化到 user-set，避免 localStorage 被清空后重复弹窗） */
+    builtinFreeTranslateNoticeShown?: boolean;
     /**
      * 主界面背景（三端页内生效）：
      * preset='' 无背景 / 'custom' 自定义图（图片本体存 app-bg-image 独立文档，不随 user-set 同步）/ 预设标识（对应 public/bg/<preset>.svg）；

@@ -38,6 +38,27 @@ async function encryptKeyMap<T extends Record<string, SecretEntry> | undefined>(
 }
 
 /**
+ * 启动时把解密后的密钥表合并进内存密钥表。
+ * 保留 custom 引擎的 baseUrl（服务地址），否则重启后自定义翻译引擎无法调用。
+ */
+export function mergeHydratedApiKeys(
+    target: Record<string, { appkey: string; key: string; baseUrl?: string }>,
+    source: unknown,
+): void {
+    if (!source || typeof source !== 'object') return;
+    for (const [platform, entry] of Object.entries(source as Record<string, unknown>)) {
+        const value = entry as { appkey?: string; key?: string; baseUrl?: string } | undefined;
+        if (!value?.appkey?.trim() && !value?.key?.trim()) continue;
+        const merged: { appkey: string; key: string; baseUrl?: string } = {
+            appkey: value.appkey || '',
+            key: value.key || '',
+        };
+        if (typeof value.baseUrl === 'string') merged.baseUrl = value.baseUrl;
+        target[platform] = merged;
+    }
+}
+
+/**
  * 读取侧解密：返回 keys/ocrKeys 还原为明文的副本（文档本体在库中仍是密文）。
  * 所有桌面端统一解密；解密失败的条目按空值处理。
  */

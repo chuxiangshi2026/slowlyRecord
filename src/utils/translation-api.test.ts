@@ -107,6 +107,22 @@ describe('AI 翻译平台调用', () => {
     expect(result.errorMsg).toContain('API 地址')
   })
 
+  it('custom 修改服务地址后缓存键随之变化，不复用旧地址结果', async () => {
+    apiKeys.custom = { appkey: 'custom-cache-key', key: 'gpt-4o-mini', baseUrl: 'https://old-cache.example.com/v1' }
+    mockChatResponse(JSON.stringify([{ query: 'custom-cache-probe', translation: '旧地址译文' }]))
+    const first = await translateWithPlatform('custom-cache-probe', 'custom' as any, 'en', 'zh')
+    expect(first.success).toBe(true)
+    expect(first.explains).toBe('旧地址译文')
+
+    apiKeys.custom = { appkey: 'custom-cache-key', key: 'gpt-4o-mini', baseUrl: 'https://new-cache.example.com/v1' }
+    mockChatResponse(JSON.stringify([{ query: 'custom-cache-probe', translation: '新地址译文' }]))
+    const second = await translateWithPlatform('custom-cache-probe', 'custom' as any, 'en', 'zh')
+
+    expect(second.success).toBe(true)
+    expect(second.explains).toBe('新地址译文')
+    expect(lastRequest().url).toBe('https://new-cache.example.com/v1/chat/completions')
+  })
+
   it('bilibili 免费接口使用官方模型、单词级结构化 prompt 且无需鉴权', async () => {
     mockChatResponse('<think>内部分析</think>你好，世界')
 

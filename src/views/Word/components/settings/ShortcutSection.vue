@@ -255,7 +255,10 @@ const kuaijiejian = (type: number) => {
   }
 }
 
-const isModified = (actionId: string) => Object.prototype.hasOwnProperty.call(wordsStore.shortcutBindings, actionId);
+const isModified = (actionId: string) => {
+  const binding = wordsStore.shortcutBindings[actionId];
+  return Object.prototype.hasOwnProperty.call(wordsStore.shortcutBindings, actionId) && binding !== '';
+};
 
 const setCaptureRef = (el: Element | any) => {
   captureEl.value = (el as HTMLElement | null) ?? null;
@@ -285,8 +288,10 @@ const cancelGlobalCapture = () => {
   captureEl.value = null;
 };
 
-const isGlobalModified = (actionId: string) =>
-  Object.prototype.hasOwnProperty.call(wordsStore.globalShortcutBindings, actionId);
+const isGlobalModified = (actionId: string) => {
+  const binding = wordsStore.globalShortcutBindings[actionId];
+  return Object.prototype.hasOwnProperty.call(wordsStore.globalShortcutBindings, actionId) && binding !== '';
+};
 
 const onGlobalCaptureKeydown = async (event: KeyboardEvent, item: GlobalShortcutActionDefinition) => {
   if (event.key === 'Tab') return;
@@ -485,6 +490,7 @@ const resetAll = () => {
   border-top: none;
 
   :deep(.el-collapse-item__header) {
+    box-sizing: border-box;
     padding: 0 10px;
     color: var(--utools-text-primary);
   }
