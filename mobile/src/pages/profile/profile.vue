@@ -162,27 +162,15 @@
       <view class="popup-content remind-popup" @click.stop>
         <view class="popup-title">复习提醒</view>
         <view class="remind-desc">
-          <view class="remind-desc-item">· 受微信能力限制，工具类小程序只有「一次性订阅消息」：每授权一次，复习到期时收到一条提醒，不能自动天天推送。</view>
+          <view class="remind-desc-item">· 受微信能力限制，工具类小程序只有「一次性订阅消息」：每授权一次，服务端可推送一条提醒（每天定时最多一条），不能自动天天推送。</view>
           <view class="remind-desc-item">· 提醒主战场是首页「今日待办」，订阅消息仅作辅助；授权仅在微信小程序内可用。</view>
-          <view v-if="subscribeRecord.times > 0" class="remind-desc-item">· 已开启提醒，当前还可接收 {{ subscribeRecord.times }} 条推送<template v-if="lastSubscribeText">，最近一次授权：{{ lastSubscribeText }}</template>。</view>
+          <view v-if="subscribeRecord.times > 0" class="remind-desc-item">· 已开启提醒，累计授权 {{ subscribeRecord.times }} 条<template v-if="lastSubscribeText">，最近一次授权：{{ lastSubscribeText }}</template>。</view>
           <view v-if="subscribeStatusText" class="remind-desc-item">· 最近授权结果：{{ subscribeStatusText }}</view>
         </view>
         <!-- #ifdef MP-WEIXIN -->
-        <!-- 模板 ID 由用户在公众平台申请后自行填入并本地持久化，未配置时无法开启订阅 -->
-        <view class="remind-template-section">
-          <view class="remind-template-label">订阅消息模板 ID</view>
-          <view class="template-input-row">
-            <input class="dialog-input" v-model="templateIdInput" placeholder="粘贴模板 ID，保存后生效" />
-            <button class="btn-save-template" @click="saveTemplateId">保存</button>
-          </view>
-          <view class="remind-template-hint">
-            模板需小程序管理员在 mp.weixin.qq.com → 功能 → 订阅消息 中申请：「选用模板」搜索"复习/学习提醒"类（如"每日学习提醒"），建议关键词：复习内容、提醒时间。申请通过后将模板 ID 粘贴到上方。
-          </view>
-        </view>
-        <view v-if="!isTemplateConfigured" class="remind-template-hint">未配置模板 ID，无法开启订阅</view>
         <view class="popup-actions">
           <button class="btn-cancel" @click="showRemindModal = false">取消</button>
-          <button class="btn-confirm btn-remind" :class="{ 'btn-disabled': !isTemplateConfigured }" @click="enableRemind">开启提醒</button>
+          <button class="btn-confirm btn-remind" @click="enableRemind">开启提醒</button>
         </view>
         <!-- #endif -->
         <!-- #ifndef MP-WEIXIN -->
@@ -206,7 +194,7 @@ import { useUserProfile } from '@/stores/useUserProfile'
 import { useAchievements } from '@/stores/useAchievements'
 import { getTranslationPlatform, setTranslationPlatform, getTranslationApiKey, setTranslationApiKey, hasCustomTranslationApiKey, TRANSLATION_PLATFORM_LINKS } from '@/stores/useUtils/translation-settings'
 import type { TranslationPlatform } from '@/stores/useUtils/types'
-import { getSubscribeRecord, recordSubscribeOutcome, getSubscribeTemplateId, setSubscribeTemplateId, parseSubscribeResult, isSubscribeMessageSupported, type SubscribeRecord } from '@/utils/subscribe-remind'
+import { getSubscribeRecord, recordSubscribeOutcome, getSubscribeTemplateId, parseSubscribeResult, isSubscribeMessageSupported, syncSubscribeToServer, type SubscribeRecord } from '@/utils/subscribe-remind'
 import { loadDailyGoal, saveDailyGoal, DAILY_GOAL_OPTIONS } from '@/utils/daily-goal'
 import { getMemoryFirmness, setMemoryFirmness, type MemoryFirmness } from '@/utils/memory-firmness'
 import { useTheme, type ThemeMode } from '@/stores/useTheme'
@@ -385,10 +373,8 @@ const resetApiKeyForPlatform = () => {
 
 const showRemindModal = ref(false)
 const subscribeRecord = ref<SubscribeRecord>({ times: 0, lastTime: 0, lastStatus: '', rejectTimes: 0 })
-// 模板 ID：从本地持久化设置读取（用户在公众平台申请后自行填入），输入框改动需先保存
-const subscribeTemplateId = ref('')
-const templateIdInput = ref('')
-const isTemplateConfigured = computed(() => !!subscribeTemplateId.value)
+// 模板 ID：默认使用内置「每日记录提醒」，本地覆盖仅在旧数据兼容时读取
+const subscribeTemplateId = ref(getSubscribeTemplateId())
 
 const lastSubscribeText = computed(() => {
   if (!subscribeRecord.value.lastTime) return ''
@@ -406,55 +392,50 @@ const subscribeStatusText = computed(() => {
 const showRemind = () => {
   subscribeRecord.value = getSubscribeRecord()
   subscribeTemplateId.value = getSubscribeTemplateId()
-  templateIdInput.value = subscribeTemplateId.value
   showRemindModal.value = true
 }
 
-// 保存模板 ID（空值提示，不写入）
-const saveTemplateId = () => {
-  const id = templateIdInput.value.trim()
-  if (!id) {
-    uni.showToast({ title: '请先粘贴模板 ID', icon: 'none' })
-    return
-  }
-  setSubscribeTemplateId(id)
-  subscribeTemplateId.value = id
-  uni.showToast({ title: '模板 ID 已保存', icon: 'success' })
-}
-
-// 开启提醒：拉起微信一次性订阅消息授权（仅微信小程序端可进入，此处再兜底做一次能力检测）
+// 开启提醒：拉起微信一次性订阅消息授权，接受后把 openid 与额度上报到云函数
 const enableRemind = () => {
-  // 模板 ID 为本地用户配置；未配置时按钮置灰，点击也给提示兜底
-  if (!subscribeTemplateId.value) {
-    uni.showToast({ title: '请先配置模板 ID', icon: 'none' })
-    return
-  }
   if (!isSubscribeMessageSupported()) {
     uni.showToast({ title: '当前平台不支持订阅消息', icon: 'none' })
     return
   }
+  const tmplId = subscribeTemplateId.value
   uni.requestSubscribeMessage({
-    tmplIds: [subscribeTemplateId.value],
-    success: (res) => {
-      const result = parseSubscribeResult(res as unknown as Record<string, unknown>, subscribeTemplateId.value)
-      // 授权结果（接受/拒绝/封禁/过期）记录到本地
-      subscribeRecord.value = recordSubscribeOutcome(result)
+    tmplIds: [tmplId],
+    success: async (res) => {
+      const result = parseSubscribeResult(res as unknown as Record<string, unknown>, tmplId)
       if (result === 'accept') {
+        subscribeRecord.value = recordSubscribeOutcome(result)
         showRemindModal.value = false
-        // 一次授权对应一条可推送额度；服务端推送待办见 subscribe-remind.ts 顶部 TODO ②
-        uni.showToast({ title: '已开启，复习到期将提醒你', icon: 'success' })
-      } else if (result === 'reject' || result === 'ban') {
-        // 拒绝/封禁后的引导：拒绝可在小程序设置里重新开启，封禁只能等待微信解除
-        uni.showModal({
-          title: result === 'reject' ? '已拒绝授权' : '订阅能力受限',
-          content: result === 'reject'
-            ? '如需接收复习提醒，请点小程序右上角「···」→ 设置 → 订阅消息，打开对应开关后重新授权。'
-            : '微信限制了本小程序的订阅能力，暂时无法开启提醒，可稍后再试。',
-          showCancel: false,
-          confirmText: '知道了',
-        })
+        const synced = await syncSubscribeToServer()
+        if (synced) {
+          uni.showToast({ title: '已开启，每天会提醒你复习', icon: 'success' })
+        } else {
+          uni.showModal({
+            title: '提醒暂未生效',
+            content: '微信授权已成功，但提醒服务暂时不可用，请稍后再点一次「开启提醒」。',
+            showCancel: false,
+            confirmText: '知道了',
+          })
+        }
       } else {
-        uni.showToast({ title: '授权结果未知，可稍后再试', icon: 'none' })
+        // 授权结果（拒绝/封禁/过期/未知）记录到本地
+        subscribeRecord.value = recordSubscribeOutcome(result)
+        if (result === 'reject' || result === 'ban') {
+          // 拒绝/封禁后的引导：拒绝可在小程序设置里重新开启，封禁只能等待微信解除
+          uni.showModal({
+            title: result === 'reject' ? '已拒绝授权' : '订阅能力受限',
+            content: result === 'reject'
+              ? '如需接收复习提醒，请点小程序右上角「···」→ 设置 → 订阅消息，打开对应开关后重新授权。'
+              : '微信限制了本小程序的订阅能力，暂时无法开启提醒，可稍后再试。',
+            showCancel: false,
+            confirmText: '知道了',
+          })
+        } else {
+          uni.showToast({ title: '授权结果未知，可稍后再试', icon: 'none' })
+        }
       }
     },
     fail: () => {
@@ -883,62 +864,6 @@ button.menu-item.feedback-btn::after {
 .remind-popup .btn-remind {
   background: var(--sr-primary);
   color: var(--sr-on-primary);
-}
-
-/* 模板 ID 未配置时「开启提醒」置灰 */
-.remind-popup .btn-remind.btn-disabled {
-  background: #b8c8c2;
-  color: #fff;
-}
-
-.remind-popup .remind-template-section {
-  margin-bottom: 12rpx;
-}
-
-.remind-popup .remind-template-label {
-  font-size: 26rpx;
-  color: var(--sr-text-3);
-  margin-bottom: 10rpx;
-}
-
-.remind-popup .template-input-row {
-  display: flex;
-  gap: 16rpx;
-  align-items: center;
-}
-
-.remind-popup .template-input-row .dialog-input {
-  flex: 1;
-  height: 80rpx;
-  background: var(--sr-card-2);
-  color: var(--sr-text);
-  border-radius: 8rpx;
-  padding: 0 20rpx;
-  font-size: 26rpx;
-  box-sizing: border-box;
-}
-
-.remind-popup .btn-save-template {
-  height: 80rpx;
-  line-height: 80rpx;
-  background: var(--sr-primary-bg);
-  color: var(--sr-primary);
-  font-size: 26rpx;
-  border: none;
-  border-radius: 8rpx;
-  padding: 0 28rpx;
-  margin: 0;
-}
-
-.remind-popup .btn-save-template::after {
-  border: none;
-}
-
-.remind-popup .remind-template-hint {
-  font-size: 22rpx;
-  color: var(--sr-text-3);
-  line-height: 1.6;
-  margin-top: 10rpx;
 }
 
 .remind-popup .remind-unsupported {

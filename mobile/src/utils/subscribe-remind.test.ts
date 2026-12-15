@@ -11,6 +11,7 @@ const mockStorage = new Map<string, any>()
 import {
   SUBSCRIBE_STORAGE_KEY,
   SUBSCRIBE_TEMPLATE_ID_KEY,
+  DEFAULT_SUBSCRIBE_TEMPLATE_ID,
   getSubscribeRecord,
   recordSubscribeOutcome,
   clearSubscribeRecord,
@@ -84,20 +85,68 @@ describe('subscribe-remind 模板 ID 本地配置', () => {
     mockStorage.clear()
   })
 
-  it('未配置时返回空串', () => {
-    expect(getSubscribeTemplateId()).toBe('')
+  it('未配置时返回内置模板 ID', () => {
+    expect(getSubscribeTemplateId()).toBe(DEFAULT_SUBSCRIBE_TEMPLATE_ID)
   })
 
-  it('保存后读取一致，自动去除首尾空白', () => {
+  it('保存后覆盖内置模板，自动去除首尾空白', () => {
     setSubscribeTemplateId('  tmpl-abc-123  ')
     expect(getSubscribeTemplateId()).toBe('tmpl-abc-123')
     expect(mockStorage.get(SUBSCRIBE_TEMPLATE_ID_KEY)).toBe('tmpl-abc-123')
   })
 
-  it('保存空串表示清除配置', () => {
+  it('保存空串清除覆盖，回到内置模板', () => {
     setSubscribeTemplateId('tmpl-x')
     setSubscribeTemplateId('   ')
-    expect(getSubscribeTemplateId()).toBe('')
+    expect(mockStorage.get(SUBSCRIBE_TEMPLATE_ID_KEY)).toBeUndefined()
+    expect(getSubscribeTemplateId()).toBe(DEFAULT_SUBSCRIBE_TEMPLATE_ID)
+  })
+})
+
+describe('subscribe-remind 服务端上报', () => {
+  it('未设置环境变量时默认上报到已部署云函数', async () => {
+    vi.resetModules()
+    const login = vi.fn((opts: any) => opts.success({ code: 'login-code-0' }))
+    const request = vi.fn((opts: any) => opts.success({ statusCode: 200, data: { ok: true } }))
+    ;(global as any).uni = {
+      ...(global as any).uni,
+      setStorageSync: vi.fn((key: string, data: any) => { mockStorage.set(key, data) }),
+      getStorageSync: vi.fn((key: string) => mockStorage.get(key) ?? null),
+      removeStorageSync: vi.fn((key: string) => { mockStorage.delete(key) }),
+      login,
+      request,
+    }
+    const mod = await import('./subscribe-remind')
+    await expect(mod.syncSubscribeToServer()).resolves.toBe(true)
+    expect(request.mock.calls[0][0].url).toBe(mod.DEFAULT_REMIND_ENDPOINT)
+    vi.resetModules()
+  })
+
+  it('已配置服务地址：wx.login 取 code → POST 到云函数并返回成功', async () => {
+    vi.resetModules()
+    vi.stubEnv('VITE_REMIND_ENDPOINT', 'https://remind.example.com/')
+    const login = vi.fn((opts: any) => opts.success({ code: 'login-code-1' }))
+    const request = vi.fn((opts: any) => {
+      opts.success({ statusCode: 200, data: { ok: true, quota: 1 } })
+    })
+    ;(global as any).uni = {
+      ...(global as any).uni,
+      setStorageSync: vi.fn((key: string, data: any) => { mockStorage.set(key, data) }),
+      getStorageSync: vi.fn((key: string) => mockStorage.get(key) ?? null),
+      removeStorageSync: vi.fn((key: string) => { mockStorage.delete(key) }),
+      login,
+      request,
+    }
+    const mod = await import('./subscribe-remind')
+    await expect(mod.syncSubscribeToServer()).resolves.toBe(true)
+    expect(login).toHaveBeenCalledTimes(1)
+    expect(request).toHaveBeenCalledTimes(1)
+    const req = request.mock.calls[0][0]
+    expect(req.url).toBe('https://remind.example.com/')
+    expect(req.method).toBe('POST')
+    expect(req.data).toEqual({ code: 'login-code-1' })
+    vi.unstubAllEnvs()
+    vi.resetModules()
   })
 })
 
