@@ -148,8 +148,8 @@ const shareImage = ref('')
 const sharePreviewVisible = ref(false)
 const sharing = ref(false)
 
-const wordCount = ref(0)
-const reviewCount = ref(0)
+const wordCount = computed(() => wordsStore.wordCount)
+const reviewCount = computed(() => wordsStore.reviewWords.length)
 
 // 快速入口：用户可配置的宫格子集（uni storage 持久化），顺序固定为注册表顺序
 const selectedEntryIds = ref<string[]>(loadQuickEntryIds())
@@ -175,7 +175,8 @@ const streakDays = computed(() => signinStore.streakDays)
 const isLibraryEmpty = computed(() => wordsStore.wordCount === 0)
 
 // 今日已复习数：与首页其他统计一致，仅统计当前词库
-const todayReviewed = computed(() => countReviewedToday(wordsStore.words))
+const todayStart = ref(new Date().setHours(0, 0, 0, 0))
+const todayReviewed = computed(() => countReviewedToday(wordsStore.words, todayStart.value))
 
 // 目标进度环状态与填充角度（0-360°）
 const goalProgress = computed(() => getGoalProgress(todayReviewed.value, dailyGoal.value))
@@ -225,10 +226,7 @@ const masteredCount = computed(() => wordsStore.words.filter(w => (w.level || 0)
 
 // 今日学习 = 当前词库当天新增数 + 当天复习数
 const todayLearned = computed(() => {
-  const todayStart = new Date()
-  todayStart.setHours(0, 0, 0, 0)
-  const start = todayStart.getTime()
-  const added = wordsStore.words.filter(w => w.addTime >= start).length
+  const added = wordsStore.words.filter(w => w.addTime >= todayStart.value).length
   return added + todayReviewed.value
 })
 
@@ -254,6 +252,7 @@ onLoad(() => {
 // tab 页切回时刷新目标值（「我的」页修改后返回即生效）；复习进度本身由 store 响应式驱动
 onShow(() => {
   signinStore.refreshToday()
+  todayStart.value = new Date().setHours(0, 0, 0, 0)
   dailyGoal.value = loadDailyGoal()
   shareImage.value = ''
   sharePreviewVisible.value = false
@@ -300,14 +299,6 @@ onShareAppMessage(() => ({
   path: '/pages/index/index',
   imageUrl: shareImage.value || '',
 }))
-
-// 数据加载完成后自动更新统计
-watch(() => wordsStore.wordCount, (count) => {
-  wordCount.value = count
-})
-watch(() => wordsStore.reviewWords.length, (count) => {
-  reviewCount.value = count
-})
 
 const goToWords = () => {
   uni.switchTab({ url: '/pages/words/words' })

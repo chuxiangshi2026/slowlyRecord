@@ -796,6 +796,37 @@ describe('useMobileWords Store', () => {
       expect(tombstones?.[w1.id]).toBeTypeOf('number')
       expect(tombstones?.[w2.id]).toBeTypeOf('number')
     })
+
+    it('deleteBank 删除未懒加载词库前应先读入并记录全部词条墓碑', async () => {
+      const store = useMobileWords()
+      await mockDb.promises.put({
+        _id: 'bank_lazy_words',
+        data: [{ id: 'lazy-word', word: 'lazy', meaning: '懒加载', bankId: 'lazy', addTime: 1, reviewCount: 0, nextReviewTime: 1 }],
+      })
+      const getSync = (global as any).uni.getStorageSync
+      getSync.mockImplementation((key: string) => {
+        if (key === 'mobile_wordbanks') {
+          return [
+            { id: 'default', name: '默认词库', createdAt: 1, updatedAt: 1, isDefault: true },
+            { id: 'lazy', name: '懒加载库', createdAt: 1, updatedAt: 1 },
+          ]
+        }
+        return null
+      })
+
+      try {
+        await store.loadWords()
+        expect(store.allWords.some(w => w.id === 'lazy-word')).toBe(false)
+        await store.deleteBank('lazy')
+        await new Promise(resolve => setTimeout(resolve, 20))
+
+        const tombstones = (mockDb.get('slowly-record-sync-tombstones') as any)?.tombstones
+        expect(tombstones?.lazy).toBeTypeOf('number')
+        expect(tombstones?.['lazy-word']).toBeTypeOf('number')
+      } finally {
+        getSync.mockImplementation(() => null)
+      }
+    })
   })
 
   describe('持久化失败退避与 toast 限频', () => {

@@ -56,6 +56,9 @@ export default defineConfig({
       { find: /^@\/utils\/answer-tokens$/, replacement: resolve(__dirname, 'mobile/src/utils/answer-tokens.ts') },
       // mobile 首页快速入口注册表：mobile 代码以 @/utils/home-quick-entries 引用，同上
       { find: /^@\/utils\/home-quick-entries$/, replacement: resolve(__dirname, 'mobile/src/utils/home-quick-entries.ts') },
+      { find: /^@\/utils\/(onboarding|onboarding-starter-banks|wordbank-import-target|review-share-card|share-card-canvas|practice-feedback|daily-goal|encourage)$/, replacement: resolve(__dirname, 'mobile/src/utils') + '/$1' },
+      { find: /^@\/stores\/(useSignin|useAchievements|useTheme)$/, replacement: resolve(__dirname, 'mobile/src/stores') + '/$1' },
+      { find: /^@\/components\/(LevelUpFloat|SharePreview)\.vue$/, replacement: resolve(__dirname, 'mobile/src/components') + '/$1.vue' },
       // mobile 功能开关：home-quick-entries 等以 @/utils/feature-flags 引用，同上
       { find: /^@\/utils\/feature-flags$/, replacement: resolve(__dirname, 'mobile/src/utils/feature-flags.ts') },
       // mobile 音标数据：mobile 代码以 @/utils/phoneme-data 引用，

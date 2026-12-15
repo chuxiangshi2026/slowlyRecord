@@ -442,6 +442,21 @@ onShow(() => {
   if (wordsStore.customReviewWords !== null && wordsStore.customReviewWords !== lastCustomWords) {
     lastCustomWords = wordsStore.customReviewWords
     initSessionFromReviewWords()
+  } else if (
+    wordsStore.customReviewWords === null &&
+    sessionBankId.value &&
+    sessionBankId.value !== wordsStore.currentBankId
+  ) {
+    clearSession()
+    showComplete.value = false
+    showDeleteConfirm.value = false
+    lastJudgement.value = null
+    showUndoBar.value = false
+    if (undoTimer) {
+      clearTimeout(undoTimer)
+      undoTimer = null
+    }
+    initSessionFromReviewWords()
   }
 })
 

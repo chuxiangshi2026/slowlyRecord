@@ -102,13 +102,16 @@ function utf8ByteLength(input: string): number {
   return bytes
 }
 
-/** uni.getStorage 的 Promise 封装：读不到时 resolve null，与同步读取的容错语义对齐 */
+/** uni.getStorage 的 Promise 封装：文档不存在返回 null，其他失败 reject，避免把故障误当空数据 */
 function getStorageAsync(key: string): Promise<any> {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     uni.getStorage({
       key,
       success: (res: any) => resolve(res?.data ?? null),
-      fail: () => resolve(null),
+      fail: (err: any) => {
+        if (/not[_\s-]?found/i.test(String(err?.errMsg || ''))) resolve(null)
+        else reject(err)
+      },
     })
   })
 }
@@ -257,7 +260,8 @@ export class MiniProgramDbAdapter implements DbAdapter {
         return null
       }
 
-      if (data._chunks && data._chunkKeys) {
+      if (data._chunks !== undefined || data._chunkKeys !== undefined) {
+        if (!Array.isArray(data._chunkKeys) || data._chunkKeys.length !== data._chunks) return null
         let fullData = ''
         for (const chunkKey of data._chunkKeys) {
           const chunk = uni.getStorageSync(chunkKey)
@@ -275,26 +279,23 @@ export class MiniProgramDbAdapter implements DbAdapter {
 
   /** 异步分块读取：与 readWithChunksSync 逻辑一致，但读取走 uni.getStorage 异步接口 */
   private async readWithChunksAsync<T extends {}>(key: string): Promise<DbDoc<T> | null> {
-    try {
-      const data = await getStorageAsync(key)
-      if (!data) {
-        return null
-      }
+    const data = await getStorageAsync(key)
+    if (!data) return null
 
-      if (data._chunks && data._chunkKeys) {
-        let fullData = ''
-        for (const chunkKey of data._chunkKeys) {
-          const chunk = await getStorageAsync(chunkKey)
-          if (chunk === undefined || chunk === null) return null
-          fullData += chunk
-        }
-        return JSON.parse(fullData) as DbDoc<T>
+    if (data._chunks !== undefined || data._chunkKeys !== undefined) {
+      if (!Array.isArray(data._chunkKeys) || data._chunkKeys.length !== data._chunks) {
+        throw new Error('分片元数据不完整')
       }
-
-      return data as DbDoc<T>
-    } catch (e) {
-      return null
+      let fullData = ''
+      for (const chunkKey of data._chunkKeys) {
+        const chunk = await getStorageAsync(chunkKey)
+        if (chunk === undefined || chunk === null) throw new Error(`分片缺失: ${chunkKey}`)
+        fullData += chunk
+      }
+      return JSON.parse(fullData) as DbDoc<T>
     }
+
+    return data as DbDoc<T>
   }
 
   get<T extends {} = Record<string, any>>(id: string): DbDoc<T> | null {

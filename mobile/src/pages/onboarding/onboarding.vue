@@ -181,8 +181,9 @@ async function importBank(bank: RecommendedBank & { wordCount: number }) {
         bankId,
       }
     })
+    const result = await wordsStore.importWords(mobileWords, bankId)
+    if (!result.success) throw new Error(result.message || '导入失败，请重试')
     wordsStore.setBankSource(bankId, 'builtin', bank.sourceId)
-    await wordsStore.importWords(mobileWords, bankId)
     wordsStore.setImportProgress(bankId, bank.sourceId, raw.length)
     uni.showToast({ title: `已导入 ${raw.length} 词，开始吧`, icon: 'success' })
     setTimeout(finish, 600)

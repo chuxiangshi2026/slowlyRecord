@@ -124,10 +124,7 @@ export const usePhoneticMemory = defineStore('phoneticMemory', () => {
       }
     }
     // 在各组内打散，避免同分组扎堆
-    shuffle(due)
-    shuffle(fresh)
-    shuffle(others)
-    return [...due, ...fresh, ...others].slice(0, count)
+    return [...shuffle(due), ...shuffle(fresh), ...shuffle(others)].slice(0, count)
   }
 
   function markPhoneme(ipa: string, isCorrect: boolean): void {
@@ -188,10 +185,7 @@ export const usePhoneticMemory = defineStore('phoneticMemory', () => {
       else if (isDue(prog, now)) due.push(p)
       else others.push(p)
     }
-    shuffle(due)
-    shuffle(fresh)
-    shuffle(others)
-    return [...due, ...fresh, ...others].slice(0, count)
+    return [...shuffle(due), ...shuffle(fresh), ...shuffle(others)].slice(0, count)
   }
 
   // ===== 同步 collect / restore =====

@@ -29,7 +29,6 @@ import { MiniProgramDbAdapter } from '@/adapters/index'
 
 const STORAGE_KEY = 'slowlyrecord-textmemory-data'
 const textMemoryStorage = new MiniProgramDbAdapter('')
-let lastPersistErrorAt = 0
 
 interface TextMemoryDoc {
   articles: MobileTextArticle[]
@@ -98,6 +97,8 @@ export const useTextMemory = defineStore('mobileTextMemory', () => {
   const prompts = ref<MobileTextPrompt[]>([])
   const loading = ref(false)
   const initialized = ref(false)
+  let readFailed = false
+  let lastPersistErrorAt = 0
 
   // ===== Getters =====
 
@@ -157,8 +158,10 @@ export const useTextMemory = defineStore('mobileTextMemory', () => {
       const corrupted = hasPersistedDoc() && textMemoryStorage.get<TextMemoryDoc>(STORAGE_KEY) === null
       const doc = readDoc()
       if (corrupted) {
+        readFailed = true
         console.error('[text-memory] 本地文档存在但读取失败（疑似分片丢失）')
         uni.showToast({ title: '文本记忆数据读取失败，部分内容可能已丢失', icon: 'none' })
+        return
       }
       // 加载时为缺少 geo 的旧数据补全（一次性迁移）
       let needPersist = false
@@ -170,14 +173,23 @@ export const useTextMemory = defineStore('mobileTextMemory', () => {
       articles.value = enriched
       notes.value = doc.notes
       prompts.value = doc.prompts
+      readFailed = false
+      initialized.value = true
       if (needPersist) persist()
     } finally {
       loading.value = false
-      initialized.value = true
     }
   }
 
   function persist(): boolean {
+    if (readFailed) {
+      const now = Date.now()
+      if (now - lastPersistErrorAt > 5000) {
+        lastPersistErrorAt = now
+        uni.showToast({ title: '读取失败，修改暂未保存，请重新加载后再试', icon: 'none' })
+      }
+      return false
+    }
     try {
       writeDoc({
         articles: articles.value,

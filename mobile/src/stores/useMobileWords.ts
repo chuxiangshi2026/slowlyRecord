@@ -415,6 +415,7 @@ export const useMobileWords = defineStore('mobileWords', () => {
     if (bankId === DEFAULT_BANK_ID) {
       throw new Error('默认词库不能删除')
     }
+    await ensureBankLoaded(bankId)
     // 同步墓碑：词库 id + 库内全部词 id 一并埋点，防止另一端推送时「删除复活」
     recordTombstone(bankId)
     recordTombstones(allWords.value

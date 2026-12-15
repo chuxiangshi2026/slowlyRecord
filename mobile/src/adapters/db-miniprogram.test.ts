@@ -344,5 +344,27 @@ describe('MiniProgramDbAdapter', () => {
       const result = await adapter.getAsync('non-existent')
       expect(result).toBeNull()
     })
+
+    it('暂态读取失败应抛错，不能伪装成文档不存在', async () => {
+      mockStorage.uni.getStorage.mockImplementation(({ fail }: any) => {
+        fail({ errMsg: 'getStorage:fail system busy' })
+      })
+
+      await expect(adapter.getAsync('doc-1')).rejects.toMatchObject({ errMsg: 'getStorage:fail system busy' })
+    })
+
+    it('分片缺失应抛错，不能把不完整文档返回为 null', async () => {
+      adapter.put({ _id: 'broken-chunks', data: { content: 'x'.repeat(1_000_000) } })
+      const main = mockStorage.store.get('slowlyrecord_broken-chunks')
+      mockStorage.store.delete(main._chunkKeys[0])
+
+      await expect(adapter.getAsync('broken-chunks')).rejects.toThrow('分片缺失')
+    })
+
+    it('只有分片数而缺少分片键时应判定元数据损坏', async () => {
+      mockStorage.store.set('slowlyrecord_broken-meta', { _id: 'broken-meta', _chunks: 2 })
+
+      await expect(adapter.getAsync('broken-meta')).rejects.toThrow('分片元数据不完整')
+    })
   })
 })

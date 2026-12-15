@@ -169,6 +169,10 @@ describe('useTextMemory 大文档与写失败', () => {
     expect(uni.showToast).toHaveBeenCalledWith(
       expect.objectContaining({ title: expect.stringContaining('数据') }),
     )
+
+    // 读取失败后允许继续编辑内存，但不得用不完整状态覆盖原分片文档
+    reader.addArticle({ title: '新文章', content: '新内容' })
+    expect(storage.get(STORAGE_KEY)).toBe(main)
   })
 
   it('写失败时不抛出异常并提示数据尚未持久化', () => {

@@ -85,6 +85,20 @@ describe('useNumberMemory：加载与迁移', () => {
     expect((getDbAdapter().get(DOC_ID) as any)?.data?.associations).toHaveLength(1)
   })
 
+  it('迁移写库失败时保留旧 key，允许下次重试', () => {
+    mockStorage.set(LEGACY_KEY, {
+      associations: [{ number: '2', type: 'text', description: '鸭子', source: 'preset' }],
+      entries: [makeEntry({ _id: 'legacy-e' })],
+    })
+    vi.mocked(uni.setStorageSync).mockImplementationOnce(() => { throw new Error('quota exceeded') })
+
+    const store = useNumberMemory()
+    store.load()
+
+    expect(store.associationCount).toBe(1)
+    expect(mockStorage.has(LEGACY_KEY)).toBe(true)
+  })
+
   it('损坏文档归一化为空数组', () => {
     getDbAdapter().put({
       _id: DOC_ID,

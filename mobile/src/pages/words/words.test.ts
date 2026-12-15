@@ -81,7 +81,16 @@ async function search(wrapper: ReturnType<typeof mountWords>, keyword: string) {
 }
 
 function mountWords() {
-  return mount(WordsPage, { global: { mixins: [{ computed: { themeClass: () => '' } }] } })
+  return mount(WordsPage, {
+    global: {
+      mixins: [{ computed: { themeClass: () => '' } }],
+      stubs: {
+        AppBackground: true,
+        picker: { template: '<div><slot /></div>' },
+        'scroll-view': { template: '<div><slot /></div>' },
+      },
+    },
+  })
 }
 
 describe('移动端单词页搜索（D3：普通搜索匹配单词+释义，仅 * 走通配符正则）', () => {
@@ -136,6 +145,26 @@ describe('移动端单词页搜索（D3：普通搜索匹配单词+释义，仅 
     // 通配符只匹配单词：释义里的「苹」不命中任何词
     await search(wrapper, '苹*')
     expect(wrapper.findAll('.word-item')).toHaveLength(0)
+  })
+})
+
+describe('移动端单词页待复习计数', () => {
+  const store = useMobileWords() as any
+
+  beforeEach(() => {
+    vi.clearAllMocks()
+    for (const key of Object.keys(storage)) delete storage[key]
+    store.__state.words.value = [
+      wordItem('due', 'due-word', '已到期'),
+      { ...wordItem('future', 'future-word', '未到期'), needsReview: false, nextReviewTime: Date.now() + 86400000 },
+    ]
+  })
+
+  it('角标只统计到期或显式待复习单词，与列表口径一致', () => {
+    const wrapper = mountWords()
+
+    expect(wrapper.find('.mode-item .mode-num').text()).toBe('1')
+    expect(wrapper.findAll('.word-item')).toHaveLength(1)
   })
 })
 

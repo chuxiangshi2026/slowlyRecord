@@ -395,8 +395,9 @@ watch(searchInput, (v) => {
 // 各模式计数一次遍历算完（模板内联 4 处 filter 每次渲染要扫 4 遍全库）
 const modeCounts = computed(() => {
   let pending = 0, reviewed = 0, remembered = 0
+  const now = Date.now()
   for (const w of wordsStore.words) {
-    if (w.needsReview || !w.remembered) pending++
+    if (!w.remembered && (w.needsReview === true || w.nextReviewTime === undefined || w.nextReviewTime <= now)) pending++
     if (!w.needsReview && !w.remembered) reviewed++
     if (w.remembered) remembered++
   }

@@ -64,8 +64,9 @@ function readDoc(): NumberMemoryDoc {
     if (raw && typeof raw === 'object') {
       const doc = normalizeDoc(raw)
       try {
-        getDbAdapter().put({ _id: DOC_ID, data: { ...doc, updatedAt: Date.now() } })
-        uni.removeStorageSync(LEGACY_STORAGE_KEY)
+        const result = getDbAdapter().put({ _id: DOC_ID, data: { ...doc, updatedAt: Date.now() } })
+        if (result.ok) uni.removeStorageSync(LEGACY_STORAGE_KEY)
+        else console.error('迁移数字记忆失败，保留旧数据:', result.message)
       } catch {
         /* 迁移失败不影响本次读取 */
       }

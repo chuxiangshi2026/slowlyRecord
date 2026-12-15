@@ -45,6 +45,7 @@ describe('usePhoneticMemory（移动端）', () => {
 
   afterEach(() => {
     resetDbAdapter()
+    vi.restoreAllMocks()
   })
 
   it('ensureLoaded：无文档时为空进度，且幂等不再读库', async () => {
@@ -154,6 +155,15 @@ describe('usePhoneticMemory（移动端）', () => {
     expect(store.pickPhonemesForSession(ALL_PHONEMES.length + 10)).toHaveLength(ALL_PHONEMES.length)
   })
 
+  it('pickPhonemesForSession：固定随机数下按打乱后的顺序抽取未学音素', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    const store = usePhoneticMemory()
+    await store.ensureLoaded()
+
+    const picked = store.pickPhonemesForSession(1)
+    expect(picked.map(p => p.ipa)).toEqual([IPA_B])
+  })
+
   it('对子进度：key 与顺序无关，答对/答错计数独立', async () => {
     const store = usePhoneticMemory()
     await store.ensureLoaded()
@@ -182,6 +192,19 @@ describe('usePhoneticMemory（移动端）', () => {
     expect(store.pickPairsForSession(pool, 1)).toEqual([{ a: 'a', b: 'b' }])
     expect(store.pickPairsForSession(pool, 2)).toHaveLength(2)
     expect(store.pickPairsForSession(pool, 2)).not.toContainEqual({ a: 'c', b: 'd' })
+  })
+
+  it('pickPairsForSession：固定随机数下打乱未学对子的顺序', async () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    const store = usePhoneticMemory()
+    await store.ensureLoaded()
+    const pool = [{ a: 'a', b: 'b' }, { a: 'c', b: 'd' }, { a: 'e', b: 'f' }]
+
+    expect(store.pickPairsForSession(pool, 3)).toEqual([
+      { a: 'c', b: 'd' },
+      { a: 'e', b: 'f' },
+      { a: 'a', b: 'b' },
+    ])
   })
 
   it('collectSync：空数据返回 null，有进度返回引用', async () => {
