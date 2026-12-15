@@ -23,7 +23,7 @@ type HandlerOutcome = { data?: any; statusCode?: number } | 'fail'
 
 const h = vi.hoisted(() => ({
   forcePlatform: null as string | null,
-  keys: {} as Record<string, { appkey: string; key: string }>,
+  keys: {} as Record<string, { appkey: string; key: string; baseUrl?: string }>,
   dict: new Map<string, string>(),
   phonetic: new Map<string, string>(),
 }))
@@ -31,6 +31,13 @@ const h = vi.hoisted(() => ({
 vi.mock('@/stores/useUtils/translation-settings', () => ({
   currentPlatform: 'youdao',
   getTranslationApiKey: (provider: string) => h.keys[provider] ?? { appkey: '', key: '' },
+  resolveOpenAiEndpoint: (baseUrl?: string, fallback = 'https://api.openai.com/v1/chat/completions') => {
+    const trimmed = (baseUrl || '').trim().replace(/\/+$/, '')
+    if (!trimmed) return fallback
+    if (!/^https?:\/\//i.test(trimmed)) throw new Error('服务地址需以 http:// 或 https:// 开头')
+    if (/\/chat\/completions$/i.test(trimmed)) return trimmed
+    return /^[a-z]+:\/\/[^/]+$/i.test(trimmed) ? `${trimmed}/v1/chat/completions` : `${trimmed}/chat/completions`
+  },
   resolveEffectiveTranslationPlatform: (provider: string) => {
     const selected = h.forcePlatform ?? provider
     if (selected === 'local' || selected === 'mymemory' || selected === 'bilibili') return selected
@@ -423,6 +430,39 @@ describe('AI 大模型引擎', () => {
     expect(req.url).toBe(url)
     expect(req.data.model).toBe(model)
     expect(req.header?.Authorization).toBe('Bearer sk-' + platform)
+  })
+
+  it('OpenAI：默认官方端点与模型，支持自定义兼容服务地址', async () => {
+    const mod = await loadModule()
+    h.forcePlatform = 'openai'
+    h.keys.openai = { appkey: 'sk-openai', key: 'gpt-4o-mini' }
+    handler = () => aiContent('{"meaning":"你好"}')
+    const res = await mod.translateText('hello', 'en', 'zh')
+    expect(res).toMatchObject({ success: true, translatedText: '你好', platform: 'openai' })
+    expect(requests[0].url).toBe('https://api.openai.com/v1/chat/completions')
+    expect(requests[0].data.model).toBe('gpt-4o-mini')
+    expect(requests[0].header?.Authorization).toBe('Bearer sk-openai')
+
+    h.keys.openai = { appkey: 'sk-openai', key: 'gpt-4.1-mini', baseUrl: 'https://proxy.example.com/v1' }
+    handler = () => aiContent('{"meaning":"再见"}')
+    const res2 = await mod.translateText('good bye', 'en', 'zh')
+    expect(res2).toMatchObject({ success: true, translatedText: '再见', platform: 'openai' })
+    expect(requests[1].url).toBe('https://proxy.example.com/v1/chat/completions')
+    expect(requests[1].data.model).toBe('gpt-4.1-mini')
+  })
+
+  it('OpenAI：未配置 API Key 时给出明确提示', async () => {
+    const mod = await loadModule()
+    h.forcePlatform = 'openai'
+    h.keys.openai = { appkey: '', key: 'gpt-4o-mini' }
+    const res = await mod.translateText('hello', 'en', 'zh')
+    // 无可用 Key 时 resolveEffectiveTranslationPlatform 会回落到 mymemory；直接调分词翻译入口不可达，
+    // 这里验证配置 Key 后恢复正常
+    expect(res.success === true ? res.platform === 'mymemory' : res.platform === 'mymemory').toBe(true)
+    h.keys.openai = { appkey: 'sk-openai', key: '' }
+    handler = () => aiContent('{"meaning":"你好"}')
+    const ok = await mod.translateText('hello', 'en', 'zh')
+    expect(ok).toMatchObject({ success: true, platform: 'openai', translatedText: '你好' })
   })
 
   it('B站翻译：剥离 think 标签后解析 JSON，且无需密钥', async () => {

@@ -19,6 +19,7 @@ export const TRANSLATION_PLATFORM_LINKS: { name: string; key: TranslationPlatfor
   { name: '阿里', key: 'ali', content: '申请阿里密钥', url: 'https://mt.console.aliyun.com/service' },
   { name: '百度', key: 'baidu', content: '申请百度密钥', url: 'https://fanyi-api.baidu.com/choose' },
   { name: '阿里千问', key: 'qwen', content: '申请千问密钥', url: 'https://bailian.console.aliyun.com/cn-beijing/?tab=model#/efm/model_experience_center/text' },
+  { name: 'OpenAI', key: 'openai', content: '申请 OpenAI / 兼容接口密钥', url: 'https://platform.openai.com/api-keys' },
   { name: 'DeepSeek', key: 'deepseek', content: '申请DeepSeek密钥', url: 'https://platform.deepseek.com/usage' },
   { name: 'Kimi', key: 'kimi', content: '申请Kimi密钥', url: 'https://platform.moonshot.cn/console/account' },
   { name: 'Ollama', key: 'ollama', content: '下载Ollama', url: 'https://ollama.com/download' },
@@ -26,6 +27,22 @@ export const TRANSLATION_PLATFORM_LINKS: { name: string; key: TranslationPlatfor
 ]
 
 export let currentPlatform: TranslationPlatform = 'glm'
+
+export interface TranslationKeyConfig {
+  appkey: string
+  key: string
+  /** OpenAI / 兼容接口的服务地址（如 https://api.openai.com/v1），其他平台一般不用 */
+  baseUrl?: string
+}
+
+/** 把 OpenAI 兼容服务地址规范成 chat/completions 端点（空值走官方默认地址） */
+export function resolveOpenAiEndpoint(baseUrl?: string, fallback = 'https://api.openai.com/v1/chat/completions'): string {
+  const trimmed = (baseUrl || '').trim().replace(/\/+$/, '')
+  if (!trimmed) return fallback
+  if (!/^https?:\/\//i.test(trimmed)) throw new Error('服务地址需以 http:// 或 https:// 开头')
+  if (/\/chat\/completions$/i.test(trimmed)) return trimmed
+  return /^[a-z]+:\/\/[^/]+$/i.test(trimmed) ? `${trimmed}/v1/chat/completions` : `${trimmed}/chat/completions`
+}
 
 function loadTranslationSettings() {
   try {
@@ -40,12 +57,12 @@ function loadTranslationSettings() {
 
 try { loadTranslationSettings() } catch { /* ignore */ }
 
-const userApiKeys: Record<TranslationPlatform, { appkey: string; key: string }> = (() => {
+const userApiKeys: Record<TranslationPlatform, TranslationKeyConfig> = (() => {
   try {
     const saved = uni.getStorageSync(STORAGE_KEY_TRANSLATION_KEYS)
     if (saved && typeof saved === 'object') return saved
   } catch { /* ignore */ }
-  return {} as Record<TranslationPlatform, { appkey: string; key: string }>
+  return {} as Record<TranslationPlatform, TranslationKeyConfig>
 })()
 
 export function setTranslationPlatform(platform: TranslationPlatform) {
@@ -59,18 +76,21 @@ export function getTranslationPlatform(): TranslationPlatform {
   return currentPlatform
 }
 
-export function getTranslationApiKey(provider: TranslationPlatform): { appkey: string; key: string } {
+export function getTranslationApiKey(provider: TranslationPlatform): TranslationKeyConfig {
   const userKey = userApiKeys[provider]
   const defaultKey = DefaultApiKeys[provider]
   const appkey = (userKey?.appkey?.trim()) ? userKey.appkey.trim() : (defaultKey?.appkey || '')
   const key = (userKey?.key?.trim()) ? userKey.key.trim() : (defaultKey?.key || '')
-  return { appkey, key }
+  const baseUrl = userKey?.baseUrl?.trim() || ''
+  return baseUrl ? { appkey, key, baseUrl } : { appkey, key }
 }
 
-export function setTranslationApiKey(provider: TranslationPlatform, appkey: string, key: string) {
+export function setTranslationApiKey(provider: TranslationPlatform, appkey: string, key: string, baseUrl = '') {
   if (!userApiKeys[provider]) userApiKeys[provider] = { appkey: '', key: '' }
   userApiKeys[provider].appkey = appkey
   userApiKeys[provider].key = key
+  if (baseUrl.trim()) userApiKeys[provider].baseUrl = baseUrl.trim()
+  else delete userApiKeys[provider].baseUrl
   try { uni.setStorageSync(STORAGE_KEY_TRANSLATION_KEYS, userApiKeys) } catch { /* ignore */ }
 }
 
@@ -107,7 +127,7 @@ export function applyTranslationSettings(settings?: {
   if (settings.keys && typeof settings.keys === 'object') {
     Object.entries(settings.keys).forEach(([platform, value]) => {
       if (!value || typeof value !== 'object') return
-      setTranslationApiKey(platform as TranslationPlatform, value.appkey || '', value.key || '')
+      setTranslationApiKey(platform as TranslationPlatform, value.appkey || '', value.key || '', (value as any).baseUrl || '')
     })
   }
 }

@@ -88,6 +88,7 @@ import {
   setTranslationApiKey,
   hasCustomTranslationApiKey,
   resolveEffectiveTranslationPlatform,
+  resolveOpenAiEndpoint,
   TRANSLATION_PLATFORM_LINKS,
   getPronunciationUrl,
   playPronunciation,
@@ -194,6 +195,16 @@ describe('翻译 API 密钥管理', () => {
     const keys = getTranslationApiKey(plat)
     expect(keys.appkey).toBe('my-custom-key')
     expect(keys.key).toBe('my-model')
+  })
+
+  it('OpenAI 可同时保存服务地址与模型，并可由 resolveOpenAiEndpoint 规范成 chat/completions 端点', () => {
+    setTranslationApiKey('openai', 'sk-openai', 'gpt-4o-mini', 'https://proxy.example.com/v1')
+    const keys = getTranslationApiKey('openai')
+    expect(keys).toMatchObject({ appkey: 'sk-openai', key: 'gpt-4o-mini', baseUrl: 'https://proxy.example.com/v1' })
+    expect(resolveOpenAiEndpoint(keys.baseUrl)).toBe('https://proxy.example.com/v1/chat/completions')
+    expect(resolveOpenAiEndpoint('https://api.openai.com')).toBe('https://api.openai.com/v1/chat/completions')
+    expect(resolveOpenAiEndpoint('https://proxy.example.com/v1/chat/completions')).toBe('https://proxy.example.com/v1/chat/completions')
+    expect(resolveOpenAiEndpoint('')).toBe('https://api.openai.com/v1/chat/completions')
   })
 
   it('hasCustomTranslationApiKey 在设置密钥后应返回 true', () => {

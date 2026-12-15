@@ -133,7 +133,9 @@
         <view class="section-hint">
           {{ settingsPlatform === 'mymemory'
             ? '无需密钥，匿名接口每日有免费额度，超出后请稍后再试。'
-            : '留空使用内置默认密钥，也可填写自己的密钥。' }}
+            : isAiPlatform
+              ? '填写自己的 API Key；模型名称留空使用默认模型。'
+              : '留空使用内置默认密钥，也可填写自己的密钥。' }}
         </view>
 
         <!-- API 密钥配置 -->
@@ -144,7 +146,8 @@
               {{ getPlatformLink(settingsPlatform)!.content }} →
             </text>
           </view>
-          <input class="dialog-input" v-model="apiKeyInput.appkey" :password="isAiPlatform ? false : true" :placeholder="isAiPlatform ? 'API Key (Bearer Token)，留空使用默认' : 'AppKey / SecretId，留空使用默认'" />
+          <input v-if="settingsPlatform === 'openai'" class="dialog-input" v-model="apiKeyInput.baseUrl" placeholder="服务地址（可选），默认 https://api.openai.com/v1" />
+          <input class="dialog-input" v-model="apiKeyInput.appkey" :password="isAiPlatform ? false : true" :placeholder="isAiPlatform ? 'API Key (Bearer Token)' : 'AppKey / SecretId，留空使用默认'" />
           <input class="dialog-input" v-model="apiKeyInput.key" :password="isAiPlatform ? false : true" :placeholder="isAiPlatform ? '模型名称 (默认自动)' : 'SecretKey / Key，留空使用默认'" />
         </view>
 
@@ -284,6 +287,7 @@ const goAchievements = () => {
 // 翻译引擎显示名
 const platformNames: Record<string, string> = {
   mymemory: 'MyMemory 免费翻译',
+  openai: 'OpenAI',
   youdao: '有道翻译',
   baidu: '百度翻译',
   ali: '阿里翻译',
@@ -319,7 +323,7 @@ function showZhEntryMode() {
 
 // 翻译引擎设置弹窗
 const showTranslationSettingsModal = ref(false)
-const apiKeyInput = ref({ appkey: '', key: '' })
+const apiKeyInput = ref({ appkey: '', key: '', baseUrl: '' })
 const settingsPlatform = ref<TranslationPlatform>('glm')
 const translationRefreshTick = ref(0)
 
@@ -333,9 +337,9 @@ const showTranslationSetting = () => {
   settingsPlatform.value = getTranslationPlatform()
   if (hasCustomTranslationApiKey(settingsPlatform.value)) {
     const keys = getTranslationApiKey(settingsPlatform.value)
-    apiKeyInput.value = { appkey: keys.appkey, key: keys.key }
+    apiKeyInput.value = { appkey: keys.appkey, key: keys.key, baseUrl: keys.baseUrl || '' }
   } else {
-    apiKeyInput.value = { appkey: '', key: '' }
+    apiKeyInput.value = { appkey: '', key: '', baseUrl: '' }
   }
   showTranslationSettingsModal.value = true
 }
@@ -343,18 +347,19 @@ const showTranslationSetting = () => {
 const onTranslationPlatformSelect = (platform: TranslationPlatform) => {
   if (hasCustomTranslationApiKey(platform)) {
     const keys = getTranslationApiKey(platform)
-    apiKeyInput.value = { appkey: keys.appkey, key: keys.key }
+    apiKeyInput.value = { appkey: keys.appkey, key: keys.key, baseUrl: keys.baseUrl || '' }
   } else {
-    apiKeyInput.value = { appkey: '', key: '' }
+    apiKeyInput.value = { appkey: '', key: '', baseUrl: '' }
   }
 }
 
 const confirmTranslationPlatform = () => {
   if (canConfigureApiKey.value) {
-    if (apiKeyInput.value.appkey.trim() || apiKeyInput.value.key.trim()) {
-      setTranslationApiKey(settingsPlatform.value, apiKeyInput.value.appkey.trim(), apiKeyInput.value.key.trim())
+    const baseUrl = settingsPlatform.value === 'openai' ? apiKeyInput.value.baseUrl.trim() : ''
+    if (apiKeyInput.value.appkey.trim() || apiKeyInput.value.key.trim() || baseUrl) {
+      setTranslationApiKey(settingsPlatform.value, apiKeyInput.value.appkey.trim(), apiKeyInput.value.key.trim(), baseUrl)
     } else {
-      setTranslationApiKey(settingsPlatform.value, '', '')
+      setTranslationApiKey(settingsPlatform.value, '', '', '')
     }
   }
   setTranslationPlatform(settingsPlatform.value)
@@ -364,8 +369,8 @@ const confirmTranslationPlatform = () => {
 }
 
 const resetApiKeyForPlatform = () => {
-  setTranslationApiKey(settingsPlatform.value, '', '')
-  apiKeyInput.value = { appkey: '', key: '' }
+  setTranslationApiKey(settingsPlatform.value, '', '', '')
+  apiKeyInput.value = { appkey: '', key: '', baseUrl: '' }
   uni.showToast({ title: '已恢复默认密钥', icon: 'success' })
 }
 
@@ -457,7 +462,7 @@ const canConfigureApiKey = computed(() => {
 
 const isAiPlatform = computed(() => {
   const p = settingsPlatform.value
-  return p === 'deepseek' || p === 'qwen' || p === 'kimi' || p === 'glm' || p === 'ollama'
+  return p === 'openai' || p === 'deepseek' || p === 'qwen' || p === 'kimi' || p === 'glm' || p === 'ollama'
 })
 
 // 导出数据

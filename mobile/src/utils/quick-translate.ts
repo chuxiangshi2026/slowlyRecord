@@ -11,6 +11,7 @@
 import {
   getTranslationPlatform,
   getTranslationApiKey,
+  resolveOpenAiEndpoint,
   type TranslationPlatform,
 } from '@/stores/useUtils/translation-settings'
 import { sha256Hex, youdaoSignInput } from '@/utils/youdao-tts'
@@ -20,6 +21,7 @@ export type QuickTranslateResult = { ok: true; text: string } | { ok: false; err
 
 /** 与翻译设置页一致的 OpenAI 兼容引擎端点（ollama/阿里/腾讯不在主包轻量版内） */
 const AI_ENGINES: Partial<Record<TranslationPlatform, { url: string; defaultModel: string }>> = {
+  openai: { url: 'https://api.openai.com/v1/chat/completions', defaultModel: 'gpt-4o-mini' },
   glm: { url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', defaultModel: 'glm-4-flash' },
   deepseek: { url: 'https://api.deepseek.com/chat/completions', defaultModel: 'deepseek-chat' },
   qwen: { url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', defaultModel: 'qwen-turbo' },
@@ -56,10 +58,18 @@ function errMsg(res: any): string {
 
 async function chatWithAi(platform: TranslationPlatform, systemPrompt: string, userText: string): Promise<QuickTranslateResult> {
   const engine = AI_ENGINES[platform]!
-  const { appkey, key } = getTranslationApiKey(platform)
+  const { appkey, key, baseUrl } = getTranslationApiKey(platform)
   if (!appkey) return { ok: false, error: '请先在「设置 → 翻译」配置当前引擎的 API 密钥' }
+  let url = engine.url
+  if (platform === 'openai') {
+    try {
+      url = resolveOpenAiEndpoint(baseUrl, engine.url)
+    } catch (e) {
+      return { ok: false, error: String((e as Error).message || e) }
+    }
+  }
   const res = await request({
-    url: engine.url,
+    url,
     method: 'POST',
     header: { 'Content-Type': 'application/json', Authorization: `Bearer ${appkey}` },
     data: {

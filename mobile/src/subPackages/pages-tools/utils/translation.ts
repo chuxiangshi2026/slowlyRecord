@@ -11,7 +11,7 @@ export type { TranslationPlatform, TranslationResult } from '@/stores/useUtils/t
 // 从轻量设置模块重导出
 export { setTranslationPlatform, getTranslationPlatform, getTranslationApiKey, setTranslationApiKey, hasCustomTranslationApiKey, TRANSLATION_PLATFORM_LINKS, currentPlatform } from '@/stores/useUtils/translation-settings'
 
-import { getTranslationApiKey, currentPlatform, resolveEffectiveTranslationPlatform } from '@/stores/useUtils/translation-settings'
+import { getTranslationApiKey, currentPlatform, resolveEffectiveTranslationPlatform, resolveOpenAiEndpoint } from '@/stores/useUtils/translation-settings'
 import { queryOfflineDict, queryPhoneticFromCache, getPronunciationUrl } from '@/stores/useUtils/offline-dict'
 import type { TranslationPlatform } from '@/stores/useUtils/types'
 
@@ -24,7 +24,7 @@ const TRANSLATION_CACHE_TTL = 7 * 24 * 3600 * 1000
 const TRANSLATION_CACHE_PERSIST_DEBOUNCE_MS = 5000
 const TRANSLATION_CACHE_MAX = 3000
 const TRANSLATION_CACHE_PERSIST_MAX = 800
-const AI_BATCH_PLATFORMS = new Set<TranslationPlatform>(['glm', 'deepseek', 'qwen', 'kimi', 'ollama'])
+const AI_BATCH_PLATFORMS = new Set<TranslationPlatform>(['openai', 'glm', 'deepseek', 'qwen', 'kimi', 'ollama'])
 const AI_BATCH_SIZE = 20
 const translationCache = new Map<string, TranslationCacheEntry>()
 let translationCacheLoaded = false
@@ -32,7 +32,8 @@ let translationCachePersistTimer: ReturnType<typeof setTimeout> | null = null
 
 function translationCacheKey(query: string, platform: TranslationPlatform, from: string, to: string): string {
   const config = getTranslationApiKey(platform)
-  return `${platform}|${from}|${to}|${config.appkey || ''}:${config.key || ''}|${query.toLowerCase().trim()}`
+  const base = config.baseUrl ? `:${config.baseUrl}` : ''
+  return `${platform}|${from}|${to}|${config.appkey || ''}:${config.key || ''}${base}|${query.toLowerCase().trim()}`
 }
 
 function trimTranslationCache(): void {
@@ -570,6 +571,37 @@ async function translateWithGlm(text: string, from: string = 'auto', to: string 
   } catch (e) { return { success: false, explains: text, translatedText: text, errorMsg: 'GLM错误: ' + String(e), platform: 'glm' } }
 }
 
+/** OpenAI / OpenAI 兼容接口：支持配置 API Key、模型名和可选服务地址（baseUrl） */
+async function translateWithOpenAi(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
+  const { appkey, key, baseUrl } = getTranslationApiKey('openai')
+  if (!appkey) return { success: false, explains: text, translatedText: text, errorMsg: 'OpenAI：请先配置API密钥', platform: 'openai' }
+  let endpoint = 'https://api.openai.com/v1/chat/completions'
+  try {
+    endpoint = resolveOpenAiEndpoint(baseUrl)
+  } catch (e) {
+    return { success: false, explains: text, translatedText: text, errorMsg: 'OpenAI服务地址错误: ' + String((e as Error).message || e), platform: 'openai' }
+  }
+  try {
+    const res: any = await new Promise((resolve) => {
+      uni.request({ url: endpoint, method: 'POST',
+        header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appkey}` },
+        data: { model: key || 'gpt-4o-mini', messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3, max_tokens: 1024 },
+        success: (r) => resolve(r), fail: (e) => resolve(e)
+      })
+    })
+    if (res.errMsg && !res.data) return { success: false, explains: text, translatedText: text, errorMsg: 'OpenAI请求失败: ' + res.errMsg, platform: 'openai' }
+    if (res.statusCode && (res.statusCode < 200 || res.statusCode >= 300)) {
+      const errMsg = (res.data as any)?.error?.message || `HTTP ${res.statusCode}`
+      return { success: false, explains: text, translatedText: text, errorMsg: 'OpenAI请求失败: ' + errMsg, platform: 'openai' }
+    }
+    const content = res.data?.choices?.[0]?.message?.content || ''
+    const jsonMatch = content.match(/\{[\s\S]*\}/)
+    if (!jsonMatch) return { success: true, explains: content, translatedText: content, platform: 'openai' }
+    const parsed = JSON.parse(jsonMatch[0])
+    return { success: true, explains: parsed.meaning || content, translatedText: parsed.meaning || content, phonetic: parsed.phonetic, examples: parsed.examples, synonyms: parsed.synonyms, antonyms: parsed.antonyms, memoryTip: parsed.memoryTip, pronunciation: `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=1`, platform: 'openai' }
+  } catch (e) { return { success: false, explains: text, translatedText: text, errorMsg: 'OpenAI错误: ' + String(e), platform: 'openai' } }
+}
+
 /** B站 Index-Translate 免费公网接口（OpenAI 兼容，无需密钥；key 字段可填模型名） */
 async function translateWithBilibili(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
   const { key: configuredModel } = getTranslationApiKey('bilibili')
@@ -764,6 +796,10 @@ async function translateBatchWithAi(words: string[], from: string, to: string, p
   if (platform === 'ollama') return requestOllamaBatch(words, from, to)
   const { appkey, key } = getTranslationApiKey(platform)
   if (!appkey) throw new Error(`请先配置${platform} API Key`)
+  if (platform === 'openai') {
+    const { baseUrl } = getTranslationApiKey('openai')
+    return requestOpenAiCompatibleBatch(resolveOpenAiEndpoint(baseUrl), appkey, key || 'gpt-4o-mini', words, 'openai', from, to)
+  }
   if (platform === 'glm') return requestOpenAiCompatibleBatch('https://open.bigmodel.cn/api/paas/v4/chat/completions', appkey, key || 'glm-4-flash', words, 'glm', from, to)
   if (platform === 'deepseek') return requestOpenAiCompatibleBatch('https://api.deepseek.com/v1/chat/completions', appkey, key || 'deepseek-chat', words, 'deepseek', from, to)
   if (platform === 'qwen') return requestOpenAiCompatibleBatch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', appkey, key || 'qwen-max', words, 'qwen', from, to)
@@ -797,6 +833,7 @@ export async function translateText(text: string, from: string = 'auto', to: str
       case 'baidu': result = await translateWithBaidu(text, from, to); break
       case 'ali': result = await translateWithAli(text, from, to); break
       case 'tencent': result = await translateWithTencent(text, from, to); break
+      case 'openai': result = await translateWithOpenAi(text, from, to); break
       case 'deepseek': result = await translateWithDeepseek(text, from, to); break
       case 'qwen': result = await translateWithQwen(text, from, to); break
       case 'kimi': result = await translateWithKimi(text, from, to); break
@@ -823,6 +860,7 @@ export async function batchTranslate(words: string[], from: string = 'auto', to:
     youdao: 4,
     ali: 5,
     tencent: 5,
+    openai: 5,
     deepseek: 5,
     qwen: 5,
     kimi: 5,
