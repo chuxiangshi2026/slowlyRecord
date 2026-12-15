@@ -224,3 +224,45 @@ describe('BackgroundWordPlayer 程序化事件回声', () => {
     expect(onStop).not.toHaveBeenCalled()
   })
 })
+
+describe('BackgroundWordPlayer 本地缓存', () => {
+  it('命中本地缓存时播放本地文件，在线地址才后台补缓存', () => {
+    const { bg, state } = createBgMock()
+    vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
+    const prefetch = vi.fn()
+    const player = new BackgroundWordPlayer(
+      {},
+      prefetch,
+      (url) => url.includes('cached') ? '/data/tts/apple.mp3' : null,
+    )
+
+    const p1 = player.playAudio('https://a/cached.mp3')
+    expect(state.src).toBe('/data/tts/apple.mp3')
+    expect(prefetch).not.toHaveBeenCalled()
+
+    const p2 = player.playAudio('https://a/online.mp3')
+    expect(state.src).toBe('https://a/online.mp3')
+    expect(prefetch).toHaveBeenCalledWith('https://a/online.mp3')
+    p1.catch(() => {})
+    p2.catch(() => {})
+  })
+
+  it('缓存命中后暂停再恢复同一词，直接 play() 且不重设 src', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))
+    const { bg, state, emit } = createBgMock()
+    vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
+    const player = new BackgroundWordPlayer({}, undefined, () => '/data/tts/apple.mp3')
+    const p1 = player.playAudio('https://a/apple.mp3')
+    p1.catch(() => {})
+    expect(state.srcSets).toBe(1)
+
+    player.pause()
+    const p2 = player.playAudio('https://a/apple.mp3')
+    expect(bg.play).toHaveBeenCalledTimes(1)
+    expect(state.srcSets).toBe(1)
+    expect(state.src).toBe('/data/tts/apple.mp3')
+    emit('ended')
+    return expect(p2).resolves.toBeUndefined()
+  })
+})
