@@ -18,6 +18,7 @@ import {
   getSubscribeTemplateId,
   setSubscribeTemplateId,
   parseSubscribeResult,
+  isSubscribeMessageSupported,
 } from './subscribe-remind'
 
 describe('subscribe-remind 授权记录存取', () => {
@@ -147,6 +148,19 @@ describe('subscribe-remind 服务端上报', () => {
     expect(req.data).toEqual({ code: 'login-code-1' })
     vi.unstubAllEnvs()
     vi.resetModules()
+  })
+})
+
+describe('subscribe-remind 能力检测', () => {
+  it('存在 requestSubscribeMessage 时判定支持', () => {
+    ;(global as any).uni = { ...(global as any).uni, requestSubscribeMessage: vi.fn() }
+    expect(isSubscribeMessageSupported()).toBe(true)
+  })
+
+  it('缺少 requestSubscribeMessage 时判定不支持', () => {
+    ;(global as any).uni = { ...(global as any).uni }
+    delete (global as any).uni.requestSubscribeMessage
+    expect(isSubscribeMessageSupported()).toBe(false)
   })
 })
 

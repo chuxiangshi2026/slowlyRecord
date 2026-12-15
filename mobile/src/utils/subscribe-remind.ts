@@ -105,7 +105,13 @@ export function parseSubscribeResult(res: Record<string, unknown>, templateId: s
 
 /** 能力检测：仅微信小程序提供 requestSubscribeMessage，抖音/App/H5 端不支持 */
 export function isSubscribeMessageSupported(): boolean {
-  return typeof (globalThis as any).uni?.requestSubscribeMessage === 'function'
+  try {
+    // 注意必须用裸 uni 标识符：uni-app 小程序构建会把 uni 映射到运行时 API 代理，
+    // globalThis.uni 在小程序里不存在，会误判为平台不支持
+    return typeof uni !== 'undefined' && typeof (uni as any).requestSubscribeMessage === 'function'
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -114,7 +120,7 @@ export function isSubscribeMessageSupported(): boolean {
  */
 export function syncSubscribeToServer(): Promise<boolean> {
   if (!REMIND_ENDPOINT) return Promise.resolve(false)
-  const uniApi = (globalThis as any).uni
+  const uniApi = typeof uni !== 'undefined' ? (uni as any) : null
   if (!uniApi || typeof uniApi.login !== 'function' || typeof uniApi.request !== 'function') {
     return Promise.resolve(false)
   }
