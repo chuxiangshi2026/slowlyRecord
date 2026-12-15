@@ -246,18 +246,18 @@ function renderStorageError(err: unknown) {
 }
 
 /**
- * 从加密的 user-set 文档恢复 API 密钥到内存。
- * 密钥不再写入 Pinia 持久化 localStorage，必须在挂载页面前完成这一步。
+ * 从 user-set 恢复 API 密钥与免费额度设置，确保任意路由直载都在挂载前完成水合。
  */
-async function hydrateApiKeysFromEncryptedUserSet(): Promise<void> {
+async function hydrateUserSetBeforeMount(): Promise<void> {
   try {
     const setDb = await decryptSyncedSecrets(getSetDb())
     if (!setDb) return
     const store = useWordsStore()
     mergeHydratedApiKeys(store.userApiKeys as any, setDb.keys)
     mergeHydratedApiKeys(store.userOcrApiKeys as any, setDb.ocrKeys)
+    store.syncBuiltinFreeTranslateFromUserSet()
   } catch (e) {
-    console.error('[启动] 恢复加密 API 密钥失败:', e)
+    console.error('[启动] 恢复用户设置失败:', e)
   }
 }
 
@@ -280,7 +280,7 @@ getDbAdapterAsync().then(async () => {
   initStats().catch((err) => {
     console.error('[App] 统计初始化失败:', err);
   });
-  await hydrateApiKeysFromEncryptedUserSet();
+  await hydrateUserSetBeforeMount();
   // console.info 不在生产构建的 pure 抹除名单内，保证打点可存活到生产
   console.info(`[启动耗时] 数据库适配器就绪: ${performance.now().toFixed(0)}ms`);
   app.mount('#app');
