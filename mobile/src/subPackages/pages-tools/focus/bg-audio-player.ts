@@ -35,6 +35,14 @@ export class BackgroundWordPlayer {
   /** 当前待落定的播放（事件全局唯一注册，经此派发给最近一次播放） */
   private pending: { gen: number; resolve: () => void; reject: (e: any) => void; timer: ReturnType<typeof setTimeout> } | null = null
   private rate = 1
+  /** 当前已赋给 bg.src 的音频地址；暂停后恢复同一地址时改用 play()，避免部分机型重复赋同一 src 不起播 */
+  private currentUrl = ''
+  private paused = false
+  /** 当前 src 是否已自然播完：播完后不能再 play() 续播（部分机型无效），必须重设 src */
+  private ended = false
+  /** 程序化 pause()/stop() 的时间戳：异步回声事件不重复通知页面（页面已自行更新状态），避免快速暂停/恢复时旧事件把新播放掐断 */
+  private programmaticPauseAt = 0
+  private programmaticStopAt = 0
 
   static isSupported(): boolean {
     try {
@@ -57,7 +65,11 @@ export class BackgroundWordPlayer {
     const bg = this.bg
     // 固定封面（iOS 会缓存封面图，整个会话不变；换图需改文件名）
     try { bg.coverImgUrl = '/static/focus-cover.jpg' } catch { /* 低版本基础库不支持本地封面，静默 */ }
-    bg.onEnded(() => this.settleOk())
+    bg.onEnded(() => {
+      this.paused = false
+      this.ended = true
+      this.settleOk()
+    })
     bg.onError((err: any) => this.settleErr(err instanceof Error ? err : new Error(err?.errMsg || 'bg audio error')))
     bg.onCanplay(() => {
       this.applyRate()
@@ -65,15 +77,29 @@ export class BackgroundWordPlayer {
     })
     bg.onTimeUpdate(() => this.rearmWatchdog())
     bg.onWaiting(() => this.rearmWatchdog())
-    bg.onPlay(() => this.remote.onPlay?.())
+    bg.onPlay(() => {
+      // 先通知页面再清 paused：锁屏/耳机恢复时页面会调 ListenPlayer.resume()，
+      // 此时 playAudio 仍能识别「暂停后恢复同一词」而直接 play()，不重设 src
+      this.remote.onPlay?.()
+      this.paused = false
+    })
     bg.onPause(() => {
+      // 自己 pause() 触发的异步 onPause 回声直接丢弃：pause() 已处理旧 Promise 与状态；
+      // 若用户快速恢复，迟到的回声不能再把新播放 reject / 置暂停
+      if (Date.now() - this.programmaticPauseAt < 1000) return
       // 暂停后当前播放永远不会有 onEnded：立即作废旧 Promise（听词链按代次丢弃），不等看门狗
       this.settleErr(new Error('bg audio paused'))
+      this.paused = true
       this.remote.onPause?.()
     })
     bg.onStop(() => {
-      // 系统侧停止（来电/锁屏停掉）作废旧播放，避免悬挂 Promise
+      // 程序化 stop() 的回声同上，不得干扰随后立刻开始的新连播链
+      if (Date.now() - this.programmaticStopAt < 1000) return
+      // 系统侧停止（来电/锁屏停掉）作废旧播放，避免悬挂 Promise；之后必须重新设置 src 才能再播
       this.settleErr(new Error('bg audio stopped'))
+      this.paused = false
+      this.ended = false
+      this.currentUrl = ''
       this.remote.onStop?.()
     })
     bg.onNext(() => this.remote.onNext?.())
@@ -151,8 +177,19 @@ export class BackgroundWordPlayer {
       try {
         // title 为必填，缺失会直接报错不发声；正常由 setNowPlaying 在切词时写入，这里兜底首次起播
         if (!bg.title) bg.title = '慢记专注'
-        bg.src = url
-        // 设置 src 后自动加载播放（无需显式 play）
+        const resumingSame = this.paused && !this.ended && this.currentUrl === url && typeof bg.play === 'function'
+        if (resumingSame) {
+          // 暂停后恢复同一词：继续当前进度，不重设 src（部分基础库重复赋同一 src 不会自动起播）
+          try { bg.play() } catch {
+            this.currentUrl = ''
+            bg.src = url
+          }
+        } else {
+          this.currentUrl = url
+          this.ended = false
+          bg.src = url
+        }
+        this.paused = false
       } catch (e) {
         this.settleErr(e)
       }
@@ -161,6 +198,10 @@ export class BackgroundWordPlayer {
 
   stop(): void {
     this.generation++
+    this.currentUrl = ''
+    this.paused = false
+    this.ended = false
+    this.programmaticStopAt = Date.now()
     this.settleErr(new Error('bg audio stopped'))
     try {
       this.bg?.stop?.()
@@ -170,6 +211,8 @@ export class BackgroundWordPlayer {
   /** 暂停（保留锁屏控制条与当前进度）：作废旧播放 Promise，恢复时由调用方重新起播 */
   pause(): void {
     this.generation++
+    this.paused = true
+    this.programmaticPauseAt = Date.now()
     this.settleErr(new Error('bg audio paused'))
     try {
       this.bg?.pause?.()

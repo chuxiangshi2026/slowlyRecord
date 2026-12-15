@@ -109,6 +109,7 @@ export class ListenPlayer {
   destroy(): void {
     this.session++
     this.playing = false
+    this.finished = true
     this.clearPauseTimer()
   }
 

@@ -808,7 +808,8 @@ function startListen() {
         syncNowPlaying()
       },
       onFinished: () => {
-        listenPlaying.value = false
+        // 最后一句若由手动「下一词/记住」触发结束，音频仍在播：一并停掉再弹完成层
+        stopListenPlayer()
         showComplete.value = true
       },
       onError: () => {
