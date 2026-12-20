@@ -1,8 +1,8 @@
 <template>
   <div>
     <div class="titles">
-      <div class="setting-item">
-        <div v-if="isUtools()" class="content">加入单词后退出插件</div>
+      <div v-if="isUtools()" class="setting-item">
+        <div class="content">加入单词后退出插件</div>
         <el-switch class="shorcut-desc"
                    v-model="wordsStore.pluginStatus"
                    inline-prompt
@@ -24,52 +24,14 @@
       </div>
     </div>
     <div>
-      <!-- 当前翻译引擎卡片：第一屏只呈现当前引擎与配置状态，切换走右侧下拉 -->
-      <div class="engine-card">
-        <div class="engine-card-main">
-          <span class="engine-card-name">{{ currentEngineLabel }}</span>
-          <span class="engine-card-hint">{{ currentEngineHint }}</span>
+      <div class="setting-item model-center-entry">
+        <div class="content">
+          <div class="model-center-title">模型与密钥</div>
+          <div class="model-center-desc">翻译 / OCR / AI 助手分别选择模型，共用一份 API 密钥</div>
         </div>
-        <el-select class="shorcut-desc" :model-value="wordsStore.currentTranslationPlatform"
-                   @update:model-value="(val: TranslationPlatform) => wordsStore.setTranslationPlatform(val)"
-                   placeholder="切换引擎"
-                   style="width:150px">
-          <el-option-group v-for="group in translationEngineGroups" :key="group.label" :label="group.label">
-            <el-option
-                v-for="item in group.options"
-                :key="item.value"
-                :label="item.label"
-                :value="item.value"
-            />
-          </el-option-group>
-        </el-select>
-      </div>
-      <el-button v-if="canConfigureCurrentTranslation" class="engine-config-link" link type="primary" @click="openApiKeySettings">
-        配置当前引擎 Key / 模型
-      </el-button>
-      <p v-if="isWebEnv" class="engine-web-hint">
-        Web 端建议使用 B站 Index-Translate、Google 或本地词典；其他引擎可能受浏览器跨域限制。
-      </p>
-    </div>
-    <div>
-      <div class="setting-item">
-        <div class="content">OCR 图片识别引擎</div>
-        <div class="engine-setting-actions">
-          <el-button v-if="canConfigureCurrentOcr" link type="primary" @click="openApiKeySettings">配置 Key / 模型</el-button>
-          <el-select class="shorcut-desc" :model-value="wordsStore.currentOcrPlatform"
-                     @update:model-value="(val: OcrPlatform) => wordsStore.setOcrPlatform(val)"
-                     placeholder="选择"
-                     style="width:150px">
-            <el-option-group v-for="group in ocrEngineGroups" :key="group.label" :label="group.label">
-              <el-option
-                  v-for="item in group.options"
-                  :key="item.value"
-                  :label="item.label"
-                  :value="item.value"
-              />
-            </el-option-group>
-          </el-select>
-        </div>
+        <el-button data-testid="open-model-center" link type="primary" @click="emit('open-api-key')">
+          配置模型与密钥
+        </el-button>
       </div>
     </div>
 
@@ -174,40 +136,17 @@
       </div>
     </template>
 
-    <!-- 问题反馈：置于设置末尾的醒目卡片入口（主色按钮），鼓励用户反馈 -->
-    <div class="feedback-card">
-      <div class="feedback-card-main">
-        <div class="feedback-card-title">遇到问题或有建议？</div>
-        <div class="feedback-card-desc">欢迎反馈，内容经匿名通道提交，仅用于修复问题</div>
+    <!-- 官网、小程序与反馈压缩为单行入口；二维码按需展开 -->
+    <div class="support-card">
+      <div class="support-card-heading">
+        <span>支持与连接</span>
+        <el-button class="support-github" link @click="openGithubIssues">GitHub Issues</el-button>
       </div>
-      <el-button type="primary" @click="feedbackVisible = true">
-        <el-icon style="margin-right: 4px;"><ChatDotRound/></el-icon>反馈问题
-      </el-button>
-    </div>
-
-    <!-- 官网与下载/GitHub：官网汇总下载渠道与使用说明；GitHub Issues 作为公开反馈通道 -->
-    <div class="portal-card">
-      <div class="portal-card-main">
-        <div class="portal-card-title">官网与下载</div>
-        <div class="portal-card-desc">下载渠道、功能介绍与使用说明；也欢迎到 GitHub Issues 提问题与建议</div>
+      <div class="support-card-actions">
+        <el-button link @click="openOfficialSite">官网与下载</el-button>
+        <el-button link data-testid="support-miniprogram" @click="miniprogramVisible = true">微信小程序</el-button>
+        <el-button link @click="feedbackVisible = true">意见反馈</el-button>
       </div>
-      <div class="portal-card-actions">
-        <el-button type="primary" @click="openOfficialSite">
-          <el-icon style="margin-right: 4px;"><HomeFilled/></el-icon>访问官网
-        </el-button>
-        <el-button @click="openGithubIssues">
-          <el-icon style="margin-right: 4px;"><Link/></el-icon>GitHub Issues
-        </el-button>
-      </div>
-    </div>
-
-    <!-- 微信小程序入口：放设置页而非同步弹窗，避免与「同步码」混淆 -->
-    <div class="miniprogram-card">
-      <div class="miniprogram-info">
-        <div class="miniprogram-title">微信小程序</div>
-        <div class="miniprogram-desc">微信扫码在小程序继续学习；与桌面端互传数据用「同步」功能</div>
-      </div>
-      <img class="miniprogram-code" src="/static/minicode.png" alt="慢记微信小程序码" />
     </div>
 
     <!-- 使用统计：开关、数据清单与状态都在隐私说明内，此处仅留入口 -->
@@ -221,6 +160,11 @@
     </div>
 
     <PrivacyDialog v-model="privacyVisible"/>
+
+    <el-dialog v-model="miniprogramVisible" title="微信小程序" width="300px" append-to-body>
+      <img class="miniprogram-dialog-code" src="/static/minicode.png" alt="慢记微信小程序码" />
+      <p class="miniprogram-dialog-desc">微信扫码继续学习；与桌面端互传数据请使用「同步」功能。</p>
+    </el-dialog>
 
     <el-dialog v-model="feedbackVisible" title="问题反馈" width="420px" append-to-body>
       <el-input v-model="feedbackText" type="textarea" :rows="4" maxlength="500" show-word-limit
@@ -239,9 +183,8 @@
 import {computed, ref} from 'vue'
 import {useWordsStore} from "@/stores/words.ts";
 import {useUiStore} from "@/stores/ui.ts";
-import type {OcrPlatform, TranslationPlatform} from "@/types/words";
-import {isUtools, isWeb} from "@/adapters/platform";
-import {engineRequiresKey, getOcrEngineGroups, getTranslationEngine, getAvailableTranslationEngineGroups, OCR_KEY_PLATFORMS, TRANSLATION_KEY_PLATFORMS} from "@/utils/engine-options";
+import type {TranslationPlatform} from "@/types/words";
+import {isUtools} from "@/adapters/platform";
 import {submitFeedback, trackEvent} from "@/utils/stats.ts";
 import {ElMessage} from 'element-plus'
 import {isScheduleSupported, applyScheduleSetting, applyScheduleTimes, REMINDER_TIME_OPTIONS, MAX_REMINDER_TIMES} from "@/utils/schedule-reminder.ts";
@@ -298,6 +241,7 @@ const onCloseAfterAddSwitchChange = () => {
 // 来源归因开关：额外授权项，默认关；勾选后才记录/上报首次来源
 // 问题反馈：经统计采集端点提交（feedback.submit 事件），用户主动动作不受统计开关限制
 const feedbackVisible = ref(false)
+const miniprogramVisible = ref(false)
 const privacyVisible = ref(false)
 const feedbackText = ref('')
 const feedbackContact = ref('')
@@ -324,7 +268,7 @@ const onSubmitFeedback = async () => {
 }
 
 // 官网与 GitHub 入口：uTools 插件页是 file://，一律经系统浏览器打开线上地址（与 ApiKeySection 同模式）
-const OFFICIAL_SITE_URL = 'https://slowrecap.cn/home.html'
+const OFFICIAL_SITE_URL = 'https://slowrecap.cn/'
 const GITHUB_ISSUES_URL = 'https://github.com/chuxiangshi2026/slowlyRecord/issues'
 const openExternalUrl = (url: string) => {
   if (isUtools()) {
@@ -346,32 +290,7 @@ const openGithubIssues = () => {
 // 记忆牢固度选项
 const memoryFirmnessOptions = ['正常' , '较强' , '极强'];
 
-const isWebEnv = isWeb()
-const translationEngineGroups = getAvailableTranslationEngineGroups()
-const ocrEngineGroups = getOcrEngineGroups()
-  .map(group => ({
-    ...group,
-    options: group.options.filter(option => option.value !== 'utoolsai' || (isUtools() && typeof (window as any).utools?.ai === 'function')),
-  }))
-  .filter(group => group.options.length > 0)
-
-const currentEngineLabel = computed(() =>
-  getTranslationEngine(wordsStore.currentTranslationPlatform)?.label || wordsStore.currentTranslationPlatform
-)
-const currentEngineHint = computed(() => {
-  const option = getTranslationEngine(wordsStore.currentTranslationPlatform)
-  if (!option) return '需 Key'
-  return `${option.kind === 'llm' ? '大模型' : '传统 API'} · ${engineRequiresKey(option) ? '需 Key' : '免配置'}`
-})
-
-const emit = defineEmits<{(event: 'open-api-key'): void}>()
-const openApiKeySettings = () => emit('open-api-key')
-const canConfigureCurrentTranslation = computed(() =>
-  (TRANSLATION_KEY_PLATFORMS as string[]).includes(wordsStore.currentTranslationPlatform)
-)
-const canConfigureCurrentOcr = computed(() =>
-  (OCR_KEY_PLATFORMS as string[]).includes(wordsStore.currentOcrPlatform)
-)
+const emit = defineEmits<{(event: 'open-api-key', engine?: TranslationPlatform): void}>()
 </script>
 
 <style scoped lang="scss">
@@ -401,15 +320,15 @@ const canConfigureCurrentOcr = computed(() =>
   line-height: 1.5;
 }
 
-.engine-config-link {
-  margin: 0 20px 4px;
-  font-size: 12px;
-}
+.model-center-entry {
+  margin-bottom: 10px;
 
-.engine-setting-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  .model-center-desc {
+    margin-top: 3px;
+    color: var(--utools-text-tertiary);
+    font-size: 11px;
+    line-height: 1.5;
+  }
 }
 
 .schedule-times {
@@ -466,109 +385,70 @@ const canConfigureCurrentOcr = computed(() =>
   }
 }
 
-.feedback-card {
+.support-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   margin: 14px 20px 0;
-  padding: 12px;
+  padding: 8px 12px;
   border-radius: 10px;
   background: var(--utools-bg-card);
   border: 1px solid var(--utools-border-divider);
 
-  .feedback-card-main {
-    min-width: 0;
-  }
-
-  .feedback-card-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--utools-text-primary);
-  }
-
-  .feedback-card-desc {
-    font-size: 12px;
-    color: var(--utools-text-tertiary);
-    margin-top: 2px;
-  }
-}
-
-.portal-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  /* 窄设置抽屉内允许折行：主文案与操作按钮组在空间不足时上下分行，避免横向溢出 */
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 10px 20px 0;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--utools-bg-card);
-  border: 1px solid var(--utools-border-divider);
-
-  .portal-card-main {
-    min-width: 0;
-    flex: 1 1 200px;
-  }
-
-  .portal-card-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--utools-text-primary);
-  }
-
-  .portal-card-desc {
-    font-size: 12px;
-    color: var(--utools-text-tertiary);
-    margin-top: 2px;
-    line-height: 1.5;
-  }
-
-  .portal-card-actions {
+  .support-card-heading {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    flex: none;
+    gap: 6px;
+    flex-shrink: 0;
+
+    > span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--utools-text-primary);
+    }
+  }
+
+  .support-github {
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+    color: var(--utools-text-tertiary);
+  }
+
+  .support-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: nowrap;
+
+    .el-button {
+      margin: 0;
+      padding: 0 2px;
+      height: auto;
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--utools-primary);
+    }
   }
 }
 
-.miniprogram-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 10px 20px 0;
-  padding: 12px;
-  border-radius: 10px;
-  background: var(--utools-bg-card);
-  border: 1px solid var(--utools-border-divider);
+.miniprogram-dialog-code {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  background: #fff;
+}
 
-  .miniprogram-info {
-    min-width: 0;
-  }
-
-  .miniprogram-title {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--utools-text-primary);
-  }
-
-  .miniprogram-desc {
-    font-size: 12px;
-    color: var(--utools-text-tertiary);
-    margin-top: 2px;
-    line-height: 1.5;
-  }
-
-  .miniprogram-code {
-    width: 72px;
-    height: 72px;
-    flex: none;
-    border-radius: 6px;
-    background: #fff;
-  }
+.miniprogram-dialog-desc {
+  margin: 12px 0 0;
+  color: var(--utools-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
 }
 
 .stats-optout {

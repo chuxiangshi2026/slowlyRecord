@@ -42,6 +42,14 @@
       </div>
 
       <h4>工具与评估</h4>
+      <div v-if="isElectronEnv" class="d-item" data-testid="open-dictation-window" @click="openDictationWindow">
+        <span>🎧 独立听写窗</span>
+        <small>置顶悬浮 · 听写练习</small>
+      </div>
+      <div v-if="showAiAssistant" class="d-item" data-testid="open-ai-assistant-menu" @click="openAiAssistant">
+        <span>✨ AI 助手</span>
+        <small>{{ aiMenuDescription }}</small>
+      </div>
       <div v-for="item in toolItems" :key="item.key" class="d-item" @click="go(item.key, item.path)">
         <span>{{ item.label }}</span>
         <small>{{ item.summary }}</small>
@@ -61,6 +69,7 @@
       <div class="d-item" @click="onSettings"><span>⚙️ 设置</span><small>翻译引擎 · API Key · 快捷键</small></div>
     </template>
   </el-drawer>
+  <AiAssistantDialog v-model="aiAssistantVisible" @open-settings="openAiModelSettings" />
 </template>
 
 <script setup lang="ts">
@@ -71,8 +80,11 @@ import {useTextMemoryStore} from '@/stores/textMemory';
 import {useSentencesStore} from '@/stores/sentences';
 import {useMemoryStore} from '@/stores/memory';
 import {useWordsStore} from '@/stores/words';
+import {useUiStore} from '@/stores/ui';
 import {getDbStorage} from '@/adapters/db';
+import {isElectron, isUtools} from '@/adapters/platform';
 import {WORD_BOOK_ENABLED} from '@/constants';
+import AiAssistantDialog from '@/components/AiAssistantDialog.vue';
 
 const props = defineProps<{
   modelValue: boolean;
@@ -90,6 +102,7 @@ const emit = defineEmits<{
 
 const router = useRouter();
 const route = useRoute();
+const uiStore = useUiStore();
 const ioPanel = ref<'none' | 'io'>('none');
 
 // ===== 「更多」菜单使用频率排序（P2） =====
@@ -181,6 +194,12 @@ const onSettings = () => {
   emit('settings');
 };
 
+const openAiModelSettings = () => {
+  aiAssistantVisible.value = false;
+  close();
+  uiStore.openSettingsDrawer('apikey');
+};
+
 // 状态摘要
 const wordSummary = computed(() => {
   const due = wordsStore.forgetCount ?? 0;
@@ -222,9 +241,30 @@ const memoryItems = computed(() => [
   {key: 'sentences', label: '📖 句子库', summary: sentencesSummary.value, path: '/sentences'},
 ].filter(item => WORD_BOOK_ENABLED || item.key !== 'word-book'));
 
+const isElectronEnv = isElectron();
+const showAiAssistant = isUtools();
+const aiMenuDescription = computed(() => {
+  if (wordsStore.aiAssistantProvider === 'utoolsai') return '在插件内直接对话调用慢记工具';
+  return wordsStore.aiAssistantProvider ? '当前模型以纯对话方式回答' : '先选择模型，再开始对话';
+});
+const aiAssistantVisible = ref(false);
+
+function openAiAssistant() {
+  recordUsage('ai-assistant');
+  close();
+  aiAssistantVisible.value = true;
+}
+
+function openDictationWindow() {
+  close();
+  router.push({path: '/word', query: {openFocus: '1', focusMode: 'dictation', from: route.fullPath}});
+}
+
 const toolItems = computed(() => sortByUsage([
   {key: 'translate', label: '⚡ 快速翻译', summary: '', path: '/translate'},
   {key: 'memory', label: '🧪 记忆力测试', summary: memoryTestSummary.value, path: '/memory'},
+  {key: 'physics-lab', label: '⚡ 物理实验室', summary: '电学 / 光学 / 电磁交互演示', path: '/physics-lab'},
+  {key: 'knowledge-quiz', label: '🎯 知识闯关', summary: '五类知识闯关与错题回炉', path: '/knowledge-quiz'},
 ]));
 
 onMounted(async () => {

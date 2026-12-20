@@ -13,9 +13,11 @@ import { createTestingPinia } from '@pinia/testing'
 import ElementPlus, { ElMessage } from 'element-plus'
 import Word from './Word.vue'
 import { useWordsStore } from '@/stores/words'
+import { useUiStore } from '@/stores/ui'
+import AiAssistantDialog from '@/components/AiAssistantDialog.vue'
 import type { Word as WordType } from '@/types/words'
 
-const mocks = vi.hoisted(() => ({ trackEvent: vi.fn() }))
+const mocks = vi.hoisted(() => ({ trackEvent: vi.fn(), routerPush: vi.fn(), showMainWindow: vi.fn() }))
 vi.mock('@/utils/stats', () => ({ trackEvent: mocks.trackEvent }))
 const actionMocks = vi.hoisted(() => ({ playWordPronunciation: vi.fn() }))
 // 发音走共享实现的独立打桩：本文件只验证快捷键分派次数，不触发真实音频链路
@@ -25,7 +27,7 @@ vi.mock('@/views/Word/components/word-item-actions', async (importOriginal) => {
 })
 vi.mock('vue-router', () => ({
   useRoute: () => ({ name: 'word', path: '/word', query: {}, meta: { title: '单词' }, params: {} }),
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }),
+  useRouter: () => ({ push: mocks.routerPush, replace: vi.fn(), back: vi.fn() }),
 }))
 vi.mock('@/adapters/window', () => ({
   createElectronWindowProxy: vi.fn(),
@@ -33,7 +35,7 @@ vi.mock('@/adapters/window', () => ({
   applyChildWindowAlwaysOnTop: vi.fn(),
   persistChildDbPut: vi.fn(),
   hideMainWindow: vi.fn(),
-  showMainWindow: vi.fn(),
+  showMainWindow: mocks.showMainWindow,
   withMainWindowRestore: vi.fn((fn: () => void) => fn()),
 }))
 vi.mock('@/utils/pic-translate', () => ({ ocrTranslateMultiPlatform: vi.fn() }))
@@ -59,7 +61,7 @@ const scrollerStub = {
   },
 }
 
-function mountWord(words: WordType[] = []) {
+function mountWord(words: WordType[] = [], stubs: Record<string, any> = {}) {
   const pinia = createTestingPinia({ initialState: { words: { words, currentWordBankId: 'default' } } })
   const wrapper = mount(Word, {
     global: {
@@ -72,6 +74,7 @@ function mountWord(words: WordType[] = []) {
         OnboardingOverlay: true,
         DynamicScroller: scrollerStub,
         DynamicScrollerItem: { setup(_: any, { slots }: any) { return () => h('div', slots.default?.()) } },
+        ...stubs,
       },
     },
   })
@@ -107,6 +110,10 @@ describe('Word.vue 空态体验卡', () => {
     const starterCards = wrapper.findAll('.guide-card').filter(c => c.text().includes('50 词轻量体验'))
     expect(starterCards).toHaveLength(1)
     expect(wrapper.findAll('.guide-card-primary')).toHaveLength(1)
+    expect(wrapper.find('.guide-card-primary .g-cta').text()).toContain('免费开始')
+    const guideCards = wrapper.findAll('.guide-card')
+    expect(guideCards.every(c => c.element.tagName === 'BUTTON')).toBe(true)
+    expect(wrapper.findAll('.guide-card .g-cta')).toHaveLength(guideCards.length)
     wrapper.unmount()
   })
 
@@ -196,6 +203,39 @@ describe('Word.vue 空态体验卡', () => {
 
     expect(errorSpy).toHaveBeenCalledWith('词库加载失败')
     expect(mocks.trackEvent).not.toHaveBeenCalledWith('onboarding', 'bank_import', expect.anything(), expect.anything())
+    wrapper.unmount()
+  })
+})
+
+describe('Word.vue 当前单词 AI 入口', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    localStorage.setItem('slowlyrecord-onboarded', '1')
+    localStorage.setItem('slowlyrecord_ai_assistant_enabled', '1')
+  })
+
+  it('点击后在原列表打开当前词条对话，并恢复主窗口', async () => {
+    const word = makeWord('shop', { learnDate: new Date(0) })
+    const { wrapper, pinia } = mountWord([word], {
+      MyListItem: { name: 'MyListItem', props: ['word'], emits: ['ai-tutor'], template: '<button />' },
+      AiAssistantDialog: true,
+    })
+    wrapper.findComponent({ name: 'MyListItem' }).vm.$emit('ai-tutor', word._id)
+    await nextTick()
+    await flushPromises()
+
+    expect(mocks.routerPush).not.toHaveBeenCalled()
+    expect(mocks.showMainWindow).toHaveBeenCalled()
+    const dialog = wrapper.findComponent(AiAssistantDialog)
+    expect(dialog.props('modelValue')).toBe(true)
+    expect(dialog.props('word')).toMatchObject({ _id: word._id, text: 'shop' })
+
+    const uiStore = useUiStore(pinia)
+    const openSettings = vi.spyOn(uiStore, 'openSettingsDrawer')
+    dialog.vm.$emit('open-settings')
+    await nextTick()
+    expect(openSettings).toHaveBeenCalledWith('apikey')
+    expect(dialog.props('modelValue')).toBe(false)
     wrapper.unmount()
   })
 })
@@ -361,6 +401,30 @@ describe('Word.vue 当前词与页面快捷键', () => {
     // 只看 review.answer 作答埋点（队列清零会额外上报一次 review.first_complete，属正常行为）
     const answerCalls = mocks.trackEvent.mock.calls.filter(c => c[0] === 'review' && c[1] === 'answer')
     expect(answerCalls).toHaveLength(3)
+    wrapper.unmount()
+  })
+
+  it('待复习/已复习列表排除满级词，已记完只保留满级词', async () => {
+    const {wrapper, wordsStore} = mountCurrent([
+      makeWord('due-normal', {isReview: true, level: 5}),
+      makeWord('due-level12', {isReview: true, level: 12, remember: false}),
+      makeWord('due-remembered', {isReview: true, level: 5, remember: true}),
+      makeWord('reviewed-normal', {isReview: false, level: 5}),
+      makeWord('reviewed-level12', {isReview: false, level: 12, remember: false}),
+    ])
+    await nextTick()
+
+    wordsStore.listMode = 0
+    await nextTick()
+    expect(wrapper.findAll('.stub-item').map(c => c.text())).toEqual(['due-normal'])
+
+    wordsStore.listMode = 1
+    await nextTick()
+    expect(wrapper.findAll('.stub-item').map(c => c.text())).toEqual(['reviewed-normal'])
+
+    wordsStore.listMode = 2
+    await nextTick()
+    expect(wrapper.findAll('.stub-item').map(c => c.text())).toEqual(['due-level12', 'due-remembered', 'reviewed-level12'])
     wrapper.unmount()
   })
 

@@ -80,7 +80,7 @@ if (typeof window !== 'undefined') {
   logs.value = logs.value.concat(
     getLocalErrors().map(e => ({
       time: new Date(e.ts).toLocaleString('zh-CN', { hour12: false }),
-      message: `[错误:${e.source}] ${e.message}`,
+      message: `[错误:${e.source}] [${e.errorHash}] ${e.message}`,
     }))
   );
 

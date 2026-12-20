@@ -1,5 +1,6 @@
 const path = require('node:path')
 const fs = require('node:fs')
+const { ipcRenderer } = require('electron')
 
 /* STORE-STRIP-START:bing-web （商店构建剥离，scripts/strip-store-forbidden.cjs 删除本段） */
 // ===== 微软网页版翻译（Bing 翻译页 token 流程） =====
@@ -158,6 +159,31 @@ function appendLog(message) {
         } catch (e) { /* 文件不存在 */ }
         fs.appendFileSync(logPath, `[${new Date().toISOString()}] ${String(message).slice(0, 2000)}\n`)
     } catch (e) { /* 日志失败不影响业务 */ }
+}
+
+// ===== 专注窗/输入法子窗口 → 主窗口即时动作通道 =====
+// uTools 官方自定义窗口通信：子窗口 utools.sendToParent(channel, ...params) 由插件
+// 主界面 preload 的 ipcRenderer.on(channel) 接收（uTools 无 utools.onMessage）。
+// uTools 若只转发首个 payload 会丢失 at/source 元数据，此时不派发，交给 DB pendingAction 轮询兜底。
+const CHILD_ACTION_CHANNELS = [
+    'openWordList', 'restoreFromEdge', 'expandFromEdge', 'collapseToEdge',
+    'setAlwaysOnTop', 'setEdgeStickEnabled', 'recreateWindow', 'wordChanged',
+    'openDictation', 'openTextMemory', 'setLocked', 'setMouseIgnore', 'focusLockWindow',
+    'settingsChanged', 'closeHelper',
+]
+for (const channel of CHILD_ACTION_CHANNELS) {
+    ipcRenderer.on(channel, (_event, data, at, source) => {
+        let payload = data
+        if (data && data.__slowlyrecapFocusAction === true) {
+            at = data.at
+            source = data.source
+            payload = data.payload
+        }
+        if (typeof at !== 'number' || typeof source !== 'string') return
+        window.dispatchEvent(new CustomEvent('slowlyrecord-focus-child-action', {
+            detail: { channel, payload, at, source },
+        }))
+    })
 }
 
 // 暴露给渲染进程（最小接口，不暴露 fs/path 本体）

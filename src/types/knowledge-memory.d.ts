@@ -32,6 +32,11 @@ export interface KnowledgeItem {
      * 如 "knowledgebanks/images/math-calculus-4.png"）。
      */
     image?: string;
+    /**
+     * 可交互模拟实验 ID（可选）。需在 simulation-registry.ts 的 SIMULATION_IDS 中登记，
+     * 知识包详情/练习页据此显示「做实验」入口。
+     */
+    simulationId?: string;
 }
 
 /** 知识包元数据 + 条目 */

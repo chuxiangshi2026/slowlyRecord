@@ -57,6 +57,7 @@ export default defineConfig({
       // mobile 首页快速入口注册表：mobile 代码以 @/utils/home-quick-entries 引用，同上
       { find: /^@\/utils\/home-quick-entries$/, replacement: resolve(__dirname, 'mobile/src/utils/home-quick-entries.ts') },
       { find: /^@\/utils\/(onboarding|onboarding-starter-banks|wordbank-import-target|review-share-card|share-card-canvas|practice-feedback|daily-goal|encourage)$/, replacement: resolve(__dirname, 'mobile/src/utils') + '/$1' },
+      { find: /^@\/utils\/(quiz-utils|quiz-types|lab-mission-storage|lab-share-card)$/, replacement: resolve(__dirname, 'mobile/src/utils') + '/$1' },
       { find: /^@\/stores\/(useSignin|useAchievements|useTheme)$/, replacement: resolve(__dirname, 'mobile/src/stores') + '/$1' },
       { find: /^@\/components\/(LevelUpFloat|SharePreview)\.vue$/, replacement: resolve(__dirname, 'mobile/src/components') + '/$1.vue' },
       // mobile 功能开关：home-quick-entries 等以 @/utils/feature-flags 引用，同上
@@ -66,6 +67,7 @@ export default defineConfig({
       { find: /^@\/utils\/phoneme-data$/, replacement: resolve(__dirname, 'mobile/src/utils/phoneme-data.ts') },
       // mobile 字母映射预设：mobile 代码以 @/utils/letter-preset 引用，同上需优先映射到 mobile 目录
       { find: /^@\/utils\/letter-preset$/, replacement: resolve(__dirname, 'mobile/src/utils/letter-preset.ts') },
+      { find: /^@\/utils\/number-memory-preset$/, replacement: resolve(__dirname, 'mobile/src/utils/number-memory-preset.ts') },
       // mobile 轻量复习调度：subPackages 内代码以 @/utils/practice-srs 引用，同上
       { find: /^@\/utils\/practice-srs$/, replacement: resolve(__dirname, 'mobile/src/utils/practice-srs.ts') },
       // mobile 单词 store：mobile 代码以 @/stores/useMobileWords 引用，

@@ -8,13 +8,18 @@
  * - 降级：每次 -4，下限 1（12 级答错降到 8 级，不再重置回 1）
  */
 import {DEFAULT_INTERVALS} from '@/constants';
-import type {MemoryFirmnessType} from '@/types/words';
+import type {MemoryFirmnessType, Word} from '@/types/words';
 
 /** level 上限 */
 export const MAX_LEVEL = 12;
 
 /** 掌握阈值 */
 export const MASTERED_LEVEL = 12;
+
+/** 单词满级或显式记完后，统一按已记完处理，兼容旧数据的标记不一致。 */
+export function isWordMastered(word: Pick<Word, 'level' | 'remember'>): boolean {
+    return word.remember === true || Number(word.level) >= MASTERED_LEVEL;
+}
 
 /**
  * 将 learnDate 归一化为毫秒时间戳

@@ -49,7 +49,7 @@ import { ref, computed } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useNumberMemory } from '@/stores/useNumberMemory'
 import { pegChainOf, chainToStory } from './peg-chain'
-import { getPegSuggestion } from './default-pegs'
+import { getPegSuggestion } from '@/utils/number-memory-preset'
 
 const store = useNumberMemory()
 

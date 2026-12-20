@@ -1,0 +1,9 @@
+[
+  {
+    "id": "word-formation-starter",
+    "version": 1,
+    "name": "词根词缀入门",
+    "description": "用 act、port、pre- 和 -able 体验现成的章节与学习页编排",
+    "file": "word-formation-starter.json"
+  }
+]

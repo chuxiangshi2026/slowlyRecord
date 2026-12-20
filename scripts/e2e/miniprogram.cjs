@@ -36,6 +36,8 @@ const PAGES = [
   { route: '/subPackages/pages-memory/text-memory/text-memory', expect: '文本记忆' },
   { route: '/subPackages/pages-data/signin/signin', expect: '打卡数据' },
   { route: '/subPackages/pages-knowledge/knowledge-list', expect: '知识库列表' },
+  { route: '/subPackages/pages-quiz/quiz-home', expect: '知识闯关' },
+  { route: '/subPackages/pages-knowledge/physics-lab', expect: '物理实验室' },
 ]
 
 async function main() {
@@ -60,6 +62,7 @@ async function main() {
   let mp
   try {
     mp = await automator.connect({ wsEndpoint: WS })
+    await mp.callWxMethod('setStorageSync', 'sr_stats_optout', '1')
   } catch (e) {
     console.error(`[e2e-mp] 连接失败：${e.message}`)
     console.error('[e2e-mp] 请确认开发者工具已以自动化模式启动（见文件头部前置说明）')
@@ -87,7 +90,10 @@ async function main() {
       const pathOk = !!cur && (cur.path === expected ||
         (expected === 'pages/index/index' && cur.path === 'pages/onboarding/onboarding'))
       let elCount = 0
-      if (cur) elCount = (await cur.$$('view')).length + (await cur.$$('text')).length
+      if (cur) {
+        elCount = (await cur.$$('view')).length + (await cur.$$('text')).length
+        if (elCount === 0 && await cur.getElementByXpath('//view').catch(() => null)) elCount = 1
+      }
       check(`MP: ${route} 可加载且非空（${expect}）`, pathOk && elCount > 0,
         pathOk ? `元素数=${elCount}` : (err || `实际=${cur && cur.path}`))
       await mp.screenshot({ path: path.join(OUT_DIR, `mp${route.replace(/\//g, '_')}.png`) }).catch(() => {})

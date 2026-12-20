@@ -8,6 +8,7 @@
         <span v-if="pack" class="subtitle">{{ pack.items.length }} 条 · 已掌握 {{ masteredCount }}</span>
       </div>
       <div class="right">
+        <el-button text :loading="creatingPalace" @click="handleCreatePalace">用记忆宫殿</el-button>
         <el-tooltip effect="dark" content="打印完整表 / 填空自测表" placement="bottom">
           <el-button text :icon="Printer" @click="handlePrint">打印</el-button>
         </el-tooltip>
@@ -114,7 +115,7 @@
                 <th>题目</th>
                 <th>答案</th>
                 <th v-for="key in extraKeys" :key="key">{{ key }}</th>
-                <th v-if="hasAnyPlot || hasAnyScene || hasAnyImage" class="plot-col">图像/动画</th>
+                <th v-if="hasAnyPlot || hasAnyScene || hasAnyImage || hasAnySimulation" class="plot-col">图像/动画</th>
               </tr>
             </thead>
             <tbody>
@@ -122,7 +123,7 @@
                 <td><span class="item-emoji" v-if="item.imageUrl">{{ item.imageUrl }}</span>{{ item.question }}</td>
                 <td>{{ item.answer }}</td>
                 <td v-for="key in extraKeys" :key="key">{{ item.extras?.[key] ?? '' }}</td>
-                <td v-if="hasAnyPlot || hasAnyScene || hasAnyImage" class="plot-col">
+                <td v-if="hasAnyPlot || hasAnyScene || hasAnyImage || hasAnySimulation" class="plot-col">
                   <el-button
                     v-if="getMathFormulaPlot(item.id)"
                     text
@@ -131,6 +132,14 @@
                     title="查看函数图像"
                     @click="openPlotFor(item)"
                   />
+                  <el-button
+                    v-if="isSimulationId(item.simulationId)"
+                    text
+                    size="small"
+                    :icon="VideoPlay"
+                    title="打开可交互物理实验"
+                    @click="openSimulation(item)"
+                  >做实验</el-button>
                   <el-button
                     v-if="getSceneAnimation(item.id)"
                     text
@@ -204,6 +213,7 @@
               <div class="prompt-label">{{ currentMode === 'q2a' ? '问题' : '答案' }}</div>
               <el-button v-if="currentPlot" text size="small" :icon="TrendCharts" @click="openPlot">函数图像</el-button>
               <el-button v-if="currentScene" text size="small" :icon="VideoPlay" @click="openScene">{{ currentScene?.textOnly ? '分步演示' : '现象动画' }}</el-button>
+              <el-button v-if="isSimulationId(currentItem?.simulationId)" text size="small" type="primary" :icon="VideoPlay" @click="openSimulation(currentItem!)">做实验</el-button>
             </div>
             <div class="prompt-main"><span class="item-emoji" v-if="currentItem.imageUrl">{{ currentItem.imageUrl }}</span>{{ currentMode === 'q2a' ? currentItem.question : currentItem.answer }}</div>
 
@@ -239,6 +249,7 @@
               <div class="prompt-label">问题</div>
               <el-button v-if="currentPlot" text size="small" :icon="TrendCharts" @click="openPlot">函数图像</el-button>
               <el-button v-if="currentScene" text size="small" :icon="VideoPlay" @click="openScene">{{ currentScene?.textOnly ? '分步演示' : '现象动画' }}</el-button>
+              <el-button v-if="isSimulationId(currentItem?.simulationId)" text size="small" type="primary" :icon="VideoPlay" @click="openSimulation(currentItem!)">做实验</el-button>
             </div>
             <div class="prompt-main"><span class="item-emoji" v-if="currentItem.imageUrl">{{ currentItem.imageUrl }}</span>{{ currentItem.question }}</div>
             <div v-if="currentItem.extras && Object.keys(currentItem.extras).length" class="extras-row">
@@ -264,6 +275,7 @@
               </div>
               <el-button v-if="currentPlot" text size="small" :icon="TrendCharts" @click="openPlot">函数图像</el-button>
               <el-button v-if="currentScene" text size="small" :icon="VideoPlay" @click="openScene">{{ currentScene?.textOnly ? '分步演示' : '现象动画' }}</el-button>
+              <el-button v-if="isSimulationId(currentItem?.simulationId)" text size="small" type="primary" :icon="VideoPlay" @click="openSimulation(currentItem!)">做实验</el-button>
             </div>
             <div v-if="previousItem" class="ordered-prompt">
               前一项是 <strong>{{ previousItem.question }}</strong>，下一项是？
@@ -289,6 +301,7 @@
               <div class="prompt-label">问题</div>
               <el-button v-if="currentPlot" text size="small" :icon="TrendCharts" @click="openPlot">函数图像</el-button>
               <el-button v-if="currentScene" text size="small" :icon="VideoPlay" @click="openScene">{{ currentScene?.textOnly ? '分步演示' : '现象动画' }}</el-button>
+              <el-button v-if="isSimulationId(currentItem?.simulationId)" text size="small" type="primary" :icon="VideoPlay" @click="openSimulation(currentItem!)">做实验</el-button>
             </div>
             <div class="prompt-main"><span class="item-emoji" v-if="currentItem.imageUrl">{{ currentItem.imageUrl }}</span>{{ currentItem.question }}</div>
             <div v-if="currentItem.extras && Object.keys(currentItem.extras).length" class="extras-row">
@@ -407,6 +420,7 @@ import {
   Memo,
 } from '@element-plus/icons-vue';
 import { useKnowledgeMemoryStore } from '@/stores/knowledgeMemory';
+import { useMemoryPalaceStore } from '@/stores/memoryPalace';
 import type {KnowledgeItem, KnowledgePracticeMode} from '@/types/knowledge-memory';
 import { exportTableAsImage } from '@/utils/table-image-export';
 import type {TableImageData} from '@/utils/table-image-export';
@@ -416,6 +430,7 @@ import {getMathFormulaPlot} from './function-maps';
 import type {ViewRange} from '@/utils/function-plot-util';
 import SceneAnimation from './components/SceneAnimation.vue';
 import {getSceneAnimation} from './scene-maps';
+import {isSimulationId} from '@/utils/physics/simulation-registry';
 import type {SceneConfig} from './scene-maps';
 import {buildMultiplicationGrid, buildPeriodicTable, F_BLOCK_ROW_START} from './preview-layout';
 
@@ -425,6 +440,8 @@ type TableForm = 'full' | 'blank';
 const route = useRoute();
 const router = useRouter();
 const store = useKnowledgeMemoryStore();
+const palaceStore = useMemoryPalaceStore();
+const creatingPalace = ref(false);
 
 const packId = computed<string>(() => {
   const id = route.params.id;
@@ -550,6 +567,7 @@ const currentScene = computed(() =>
 
 /** 本包中有推导图（image 字段）的条目 */
 const hasAnyImage = computed(() => sortedItems.value.some(i => !!i.image));
+const hasAnySimulation = computed(() => sortedItems.value.some(i => isSimulationId(i.simulationId)));
 /** 推导图查看对话框状态 */
 const imageDialogVisible = ref(false);
 const imageSrc = ref('');
@@ -563,7 +581,31 @@ function openImageFor(item: KnowledgeItem) {
   imageDialogVisible.value = true;
 }
 
+/** 任意知识包都能作为宫殿桩位，创建后进入真实挂载/复习页面 */
+async function handleCreatePalace() {
+  if (!pack.value || creatingPalace.value) return;
+  creatingPalace.value = true;
+  try {
+    const {result, palace} = await palaceStore.importPackAsPalace(packId.value);
+    if (!result.ok) {
+      ElMessage.error(result.message || '宫殿创建失败');
+      return;
+    }
+    ElMessage.success(`已创建「${palace.name}」，可继续挂载内容或过一遍`);
+    await router.push(`/memory-palace/${palace._id}`);
+  } catch {
+    ElMessage.error('宫殿创建失败，请重试');
+  } finally {
+    creatingPalace.value = false;
+  }
+}
+
 /** 打开指定条目的现象动画对话框 */
+function openSimulation(item: KnowledgeItem) {
+  if (!isSimulationId(item.simulationId)) return;
+  router.push({path: '/physics-lab', query: {preset: item.simulationId}});
+}
+
 function openSceneFor(item: KnowledgeItem) {
   const scene = getSceneAnimation(item.id);
   if (!scene) return;

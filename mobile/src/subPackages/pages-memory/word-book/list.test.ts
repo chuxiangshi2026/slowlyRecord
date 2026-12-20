@@ -72,12 +72,20 @@ describe('移动端词集列表', () => {
     expect(wrapper.text()).toContain('词集')
     expect(api.seed).toHaveBeenCalledTimes(1)
 
-    await wrapper.find('.header-link').trigger('click')
+    await wrapper.find('.sample-import-link').trigger('click')
     await nextTick()
     expect(uni.showActionSheet).toHaveBeenCalledWith(expect.objectContaining({ itemList: ['固定句式'] }))
     expect(api.addSample).toHaveBeenCalledWith(expect.objectContaining({ name: '固定句式' }))
     expect(uni.navigateTo).toHaveBeenCalledWith({
       url: '/subPackages/pages-memory/word-book/chapter?bookId=book_new',
+    })
+  })
+
+  it('可从词集首页进入学习页库', async () => {
+    const wrapper = mountPage()
+    await wrapper.find('.pack-library-link').trigger('click')
+    expect(uni.navigateTo).toHaveBeenCalledWith({
+      url: '/subPackages/pages-memory/word-book/packs',
     })
   })
 

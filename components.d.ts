@@ -12,6 +12,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AiAssistantDialog: typeof import('./src/components/AiAssistantDialog.vue')['default']
     AppHeader: typeof import('./src/components/AppHeader.vue')['default']
     DebugPanel: typeof import('./src/components/DebugPanel.vue')['default']
     ElAlert: typeof import('element-plus/es')['ElAlert']
@@ -90,6 +91,7 @@ declare module 'vue' {
 
 // For TSX support
 declare global {
+  const AiAssistantDialog: typeof import('./src/components/AiAssistantDialog.vue')['default']
   const AppHeader: typeof import('./src/components/AppHeader.vue')['default']
   const DebugPanel: typeof import('./src/components/DebugPanel.vue')['default']
   const ElAlert: typeof import('element-plus/es')['ElAlert']

@@ -60,5 +60,6 @@ describe('注册表完整性', () => {
     for (const id of DEFAULT_QUICK_ENTRY_IDS) {
       expect(ids).toContain(id)
     }
+    expect(QUICK_ENTRIES.find(e => e.id === 'physics-lab')?.url).toBe('/subPackages/pages-knowledge/physics-lab')
   })
 })

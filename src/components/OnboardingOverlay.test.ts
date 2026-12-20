@@ -54,13 +54,28 @@ describe('OnboardingOverlay', () => {
     const wrapper = mountOverlay()
 
     const texts = wrapper.findAll('button').map(b => b.text())
-    // 主按钮：导入并开始复习
+    // 主按钮：整块体验入口本身就是原生 button
     expect(texts.some(t => t.includes('导入并开始复习'))).toBe(true)
+    expect(wrapper.find('.starter-cta').element.tagName).toBe('BUTTON')
+    expect(wrapper.find('.bank-toggle').element.tagName).toBe('BUTTON')
     // 完整词库为次级操作（三个导入项仍可直接点击）
     expect(wrapper.findAll('.bank-item')).toHaveLength(3)
     // 不再有绕过导入的「下一步」主路径
     expect(texts.some(t => t.includes('下一步'))).toBe(false)
     expect(texts.some(t => t.includes('跳过，随便看看'))).toBe(true)
+    wrapper.unmount()
+  })
+
+  it('完整词库默认收起，点击展开后才展示三个完整词库入口', async () => {
+    const wrapper = mountOverlay()
+
+    const toggle = wrapper.find('.bank-toggle')
+    expect(toggle.attributes('aria-expanded')).toBe('false')
+    expect(wrapper.find('.bank-list').attributes('style')).toContain('display: none')
+
+    await toggle.trigger('click')
+    expect(toggle.attributes('aria-expanded')).toBe('true')
+    expect(wrapper.find('.bank-list').attributes('style') || '').not.toContain('display: none')
     wrapper.unmount()
   })
 

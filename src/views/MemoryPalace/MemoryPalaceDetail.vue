@@ -179,6 +179,7 @@ import {ElMessage, ElMessageBox} from 'element-plus';
 import {ArrowLeft, Close, Collection, Edit, EditPen, View} from '@element-plus/icons-vue';
 import {useMemoryPalaceStore} from '@/stores/memoryPalace';
 import {useTextMemoryStore} from '@/stores/textMemory';
+import {useNumberMemoryStore} from '@/stores/numberMemory';
 import {chunkArticleContent, resolvePegContent} from '@/utils/memory-palace-util';
 import {getPegLevel, isMastered} from '@/utils/memory-palace-srs';
 import type {ChunkMode, PalaceLocus, ResolvedPegContent} from '@/types/memory-palace';
@@ -187,6 +188,7 @@ const route = useRoute();
 const router = useRouter();
 const store = useMemoryPalaceStore();
 const textStore = useTextMemoryStore();
+const numberStore = useNumberMemoryStore();
 
 const palaceId = route.params.id as string;
 
@@ -232,8 +234,36 @@ const mountableCount = computed(() => {
 onMounted(async () => {
   await store.loadPalaces();
   await store.loadPegs(palaceId);
-  // 只读加载文章列表用于解析引用
-  await textStore.loadArticles();
+  await Promise.all([textStore.loadArticles(), numberStore.loadEntries()]);
+
+  const articleId = String(route.query.articleId || '');
+  if (articleId) {
+    const article = textStore.articles.find(a => a._id === articleId);
+    if (article) {
+      articleForm.value = {articleId, mode: 'sentence'};
+      showArticleDialog.value = true;
+    } else {
+      ElMessage.error('要挂载的文章不存在或已删除');
+    }
+  }
+
+  const entryId = String(route.query.entryId || '');
+  if (entryId) {
+    const entry = numberStore.entries.find(item => item._id === entryId);
+    const firstEmpty = sortedLoci.value.find(locus => !pegOf(locus.order));
+    if (entry && firstEmpty) {
+      freeTextForm.value = {
+        locusOrder: firstEmpty.order,
+        text: `${entry.title}\n${entry.numbers}`,
+        mnemonic: entry.mnemonic || '',
+      };
+      showFreeTextDialog.value = true;
+    } else if (!entry) {
+      ElMessage.error('要挂载的数字条目不存在或已删除');
+    } else {
+      ElMessage.warning('这座宫殿没有空桩，请先解除一个挂载');
+    }
+  }
 });
 
 function pegOf(locusOrder: number) {

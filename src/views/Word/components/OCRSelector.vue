@@ -75,7 +75,9 @@
             <button @click="invertSelection" class="invert-btn">反选</button>
             <button @click="clearSelection" class="clear-btn">清空</button>
             <button @click="removeChineseWords" class="remove-chinese-btn">筛除中文</button>
-            <button @click="addSelectedWords" class="add-btn" :disabled="selectedWords.length === 0">添加到单词列表</button>
+            <button @click="addSelectedWords(true)" class="add-btn" :disabled="selectedWords.length === 0">保存并继续</button>
+            <button @click="addSelectedWords()" class="add-btn" :disabled="selectedWords.length === 0">添加到单词列表</button>
+            <button @click="exportSelectedWords" class="select-btn" :disabled="selectedWords.length === 0">导出 CSV</button>
             <button @click="closePanel" class="cancel-btn">关闭</button>
           </div>
         </div>
@@ -92,6 +94,8 @@ import { extractWordAndPhraseCandidates } from '@/utils/text-candidates';
 import { loadLocalPhraseSources } from '@/utils/phrase-sources';
 import { getActiveProfile, isWordText } from '@/utils/language';
 import { getClipboardAdapter } from '@/adapters/clipboard';
+import { filterWordsForAnkiCsv } from '@/utils/word-util';
+import { trackEvent } from '@/utils/stats';
 
 // 定义props和emits
 interface Props {
@@ -270,19 +274,21 @@ const removeChineseWords = () => {
 };
 
 // 添加选中的单词到单词列表
-const addSelectedWords = () => {
+const addSelectedWords = (stayOpen = false) => {
   if (selectedWords.value.length === 0) {
     ElMessage.warning('请先选择要添加的单词');
     return;
   }
 
-  // 获取当前选择的翻译平台
   const wordsStore = useWordsStore();
-  const currentPlatform = wordsStore.currentTranslationPlatform;
+  const existing = new Set(wordsStore.words.map(w => w.text.toLowerCase()));
+  const duplicates = selectedWords.value.filter(word => existing.has(word.toLowerCase()));
+  if (duplicates.length > 0) {
+    ElMessage.warning(`已存在 ${duplicates.length} 个重复词，未重复添加`);
+    return;
+  }
 
-  // 为每个选中的单词创建一个项目并发出选择事件
   selectedWords.value.forEach(word => {
-    // 查找对应的翻译内容
     let translation = '';
     for (const region of props.ocrResults) {
       if (region.context.includes(word)) {
@@ -291,18 +297,46 @@ const addSelectedWords = () => {
       }
     }
 
-    const wordItem = {
+    emit('select', {
       context: word,
       tranContent: translation,
       originalText: word,
       translatedText: translation
-    };
-
-    emit('select', wordItem);
+    });
   });
 
   ElMessage.success(`新添加 ${selectedWords.value.length} 项到列表`);
-  closePanel();
+  if (!stayOpen) closePanel();
+};
+
+const exportSelectedWords = () => {
+  if (selectedWords.value.length === 0) return;
+  const now = new Date();
+  const csv = filterWordsForAnkiCsv(selectedWords.value.map(word => {
+    const region = props.ocrResults.find(r => r.context.includes(word));
+    return {
+      _id: word,
+      text: word,
+      explains: region?.tranContent || '',
+      level: 0,
+      isReview: true,
+      remember: false,
+      explainedHidden: false,
+      ctime: now,
+      learnDate: now,
+    };
+  }));
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `ocr-words-${new Date().toISOString().split('T')[0]}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  trackEvent('export', 'success', 'ocr-anki');
+  ElMessage.success('已导出 CSV');
 };
 
 // 格式化坐标信息

@@ -1,4 +1,4 @@
-import type {MemoryFirmnessType} from "./words";
+import type {CustomAiProtocol, MemoryFirmnessType} from "./words";
 
 /*
 * 加入单词后退出插件
@@ -20,6 +20,8 @@ export type KeyType = Record<TranslationPlatform, {
     key: string;
     /** 自定义引擎（custom）的服务地址；其余平台不使用 */
     baseUrl?: string;
+    /** 自定义 AI 协议；缺省为 OpenAI Chat Completions */
+    protocol?: CustomAiProtocol;
 }>;
 export type OcrKeyType = Record<OcrPlatform, {
     appkey: string;
@@ -87,6 +89,14 @@ export type UserSetType = DbDoc<{
     globalShortcutBindings?: Record<string, string>;
     translationPlatform: TranslationPlatform;
     ocrPlatform: OcrPlatform;
+    /** AI 助手独立选择的对话 provider；空串表示未选择（不调用模型） */
+    aiProvider?: TranslationPlatform | '';
+    /** AI 助手独立模型覆盖；留空使用共用凭据默认模型 */
+    aiModel?: string;
+    /** 翻译用途的模型 ID 覆盖（仅对 LLM 引擎生效，传统引擎 SecretKey 不受影响） */
+    translationModel?: string;
+    /** OCR 用途的模型 ID 覆盖（仅对视觉大模型生效，传统 OCR SecretKey 不受影响） */
+    ocrModel?: string;
     memoryFirmness: MemoryFirmnessType;
     keys: KeyType;
     ocrKeys: OcrKeyType;

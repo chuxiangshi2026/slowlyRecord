@@ -9,6 +9,7 @@ import { onLaunch, onShow, onHide } from '@dcloudio/uni-app'
 import { useMobileWords } from './stores/useMobileWords'
 import { useTheme } from './stores/useTheme'
 import { log } from './utils/logger'
+import { initStats } from './utils/stats'
 
 const theme = useTheme()
 
@@ -47,6 +48,7 @@ const onUserCaptureScreen = () => {
 onLaunch(() => {
   log.i('App Launch')
   syncAndApplyTheme()
+  initStats()
 
   // 跟随系统主题变化
   // #ifdef MP-WEIXIN || MP-TOUTIAO

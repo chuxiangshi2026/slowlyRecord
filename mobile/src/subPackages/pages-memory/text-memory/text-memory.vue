@@ -136,6 +136,7 @@
         </scroll-view>
         <text v-if="detailArticle.source" class="detail-source">出处：{{ detailArticle.source }}</text>
         <view class="detail-actions">
+          <button class="detail-btn secondary" @click="onPalaceFromDetail">记忆宫殿</button>
           <button class="detail-btn secondary" @click="detailArticle = null">关闭</button>
           <button class="detail-btn secondary" @click="onEditFromDetail">编辑</button>
           <button class="detail-btn primary" @click="onRecallFromDetail">开始背诵</button>
@@ -259,6 +260,15 @@ function onEditFromDetail() {
   const a = detailArticle.value
   detailArticle.value = null
   goEdit(a)
+}
+
+function onPalaceFromDetail() {
+  if (!detailArticle.value) return
+  const articleId = detailArticle.value._id
+  detailArticle.value = null
+  uni.navigateTo({
+    url: `/subPackages/pages-memory/memory-palace/list?articleId=${encodeURIComponent(articleId)}`,
+  })
 }
 
 // 进入遮挡回忆页（零键盘背诵：点击揭示 + 自评）

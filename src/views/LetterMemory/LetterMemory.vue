@@ -32,6 +32,32 @@
         </el-radio-group>
       </div>
 
+      <!-- 单词字母编码：从单词卡片带入，直接使用已保存/推荐映射生成图像链 -->
+      <div class="encode-section">
+        <label class="section-label" for="letter-encode-input">单词字母编码</label>
+        <el-input
+          id="letter-encode-input"
+          v-model="encodeInput"
+          placeholder="输入英文单词，如 shop、night"
+          clearable
+        />
+        <div v-if="encodeChain.length" class="encode-result">
+          <div class="encode-chain">
+            <template v-for="(link, index) in encodeChain" :key="`${link.letters}-${index}`">
+              <div class="encode-link" @click="selectLetter(link.letters)">
+                <img v-if="isBase64Image(link.imageUrl)" :src="link.imageUrl" :alt="link.description" />
+                <span v-else class="encode-emoji">{{ link.imageUrl || '❔' }}</span>
+                <span class="encode-letters">{{ link.letters }}</span>
+              </div>
+              <span v-if="index < encodeChain.length - 1" class="encode-arrow">→</span>
+            </template>
+          </div>
+          <p class="encode-story">{{ encodeStory }}</p>
+        </div>
+      </div>
+
+      <el-divider />
+
       <!-- 字母/组合选择区域 -->
       <div class="input-section">
         <el-row :gutter="20">
@@ -271,6 +297,7 @@ import { ElMessage, ElMessageBox } from "element-plus";
 import { Check, Delete, Upload, ArrowLeft } from "@element-plus/icons-vue";
 import type { UploadFile } from "element-plus";
 import { getAlphabetLetters, getComboLetters } from "@/utils/letter-memory-preset";
+import { letterChainOf, chainToStory } from "@/utils/letter-memory-chain";
 import { getActiveLanguage } from "@/utils/language/profiles";
 import { compressImage } from "@/utils/image-compress";
 import { EMOJI_LIST } from "@/utils/emoji-data";
@@ -292,6 +319,22 @@ const displayMode = ref<'alphabet' | 'combo' | 'all'>('alphabet');
 const searchKeyword = ref<string>("");
 const showAddDialog = ref<boolean>(false);
 const newComboLetter = ref<string>("");
+const encodeInput = ref<string>("");
+
+const encodeChain = computed(() => {
+  if (!encodeInput.value.trim()) return [];
+  return letterChainOf(encodeInput.value, (letters) => {
+    const saved = store.getAssociation(letters);
+    if (saved) {
+      return {...saved, description: saved.description || store.getKeyword(letters)};
+    }
+    const recommendation = store.getRecommendations(letters)[0];
+    return recommendation
+      ? {imageUrl: recommendation.url, description: recommendation.description || recommendation.name}
+      : undefined;
+  });
+});
+const encodeStory = computed(() => chainToStory(encodeChain.value));
 
 // 自定义字母组合
 const customCombos = ref<string[]>([]);
@@ -566,8 +609,23 @@ function isBase64Image(url: string): boolean {
   return url?.startsWith('data:image/') || false;
 }
 
-onMounted(() => {
+onMounted(async () => {
   wordsStore.setLastVisitedPage('/letter-memory');
+  const wordId = String(route.query.wordId || '');
+  if (!wordId) return;
+
+  let word = wordsStore.words.find(item => item._id === wordId);
+  if (!word) {
+    try {
+      await wordsStore.initWordBankInfo();
+      await wordsStore.listWords();
+      word = wordsStore.words.find(item => item._id === wordId);
+    } catch {
+      // 下方统一给出可见错误
+    }
+  }
+  if (word) encodeInput.value = word.text;
+  else ElMessage.warning('没有找到要编码的单词，请手动输入');
 });
 </script>
 
@@ -623,6 +681,67 @@ onMounted(() => {
 
     .el-tag {
       margin-left: 10px;
+    }
+  }
+
+  .encode-section {
+    margin-bottom: 20px;
+
+    .encode-result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--utools-bg-secondary);
+    }
+
+    .encode-chain {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .encode-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 64px;
+      padding: 8px;
+      border-radius: 8px;
+      color: var(--utools-text-secondary);
+      cursor: pointer;
+
+      &:hover {
+        background: var(--utools-bg-hover);
+      }
+
+      img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+      }
+    }
+
+    .encode-emoji {
+      font-size: 42px;
+      line-height: 56px;
+    }
+
+    .encode-letters {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .encode-arrow {
+      color: var(--utools-text-tertiary);
+    }
+
+    .encode-story {
+      margin: 14px 0 0;
+      color: var(--utools-text-primary);
+      line-height: 1.6;
+      text-align: center;
     }
   }
 

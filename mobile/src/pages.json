@@ -84,6 +84,12 @@
           "style": {
             "navigationBarTitleText": "口语翻译"
           }
+        },
+        {
+          "path": "ai-assistant/ai-assistant",
+          "style": {
+            "navigationBarTitleText": "AI 记忆助手"
+          }
         }
       ]
     },
@@ -235,6 +241,12 @@
           }
         },
         {
+          "path": "word-book/packs",
+          "style": {
+            "navigationBarTitleText": "学习页库"
+          }
+        },
+        {
           "path": "word-book/chapter",
           "style": {
             "navigationBarTitleText": "词集章节"
@@ -310,6 +322,35 @@
             "navigationBarTitleText": "表格预览",
             "pageOrientation": "landscape"
           }
+        },
+        {
+          "path": "physics-lab",
+          "style": {
+            "navigationBarTitleText": "物理实验室"
+          }
+        }
+      ]
+    },
+    {
+      "root": "subPackages/pages-quiz",
+      "pages": [
+        {
+          "path": "quiz-home",
+          "style": {
+            "navigationBarTitleText": "知识闯关"
+          }
+        },
+        {
+          "path": "quiz-play",
+          "style": {
+            "navigationBarTitleText": "知识闯关"
+          }
+        },
+        {
+          "path": "quiz-result",
+          "style": {
+            "navigationBarTitleText": "闯关结算"
+          }
         }
       ]
     }
@@ -317,7 +358,10 @@
   "preloadRule": {
     "pages/index/index": {
       "network": "all",
-      "packages": ["subPackages/pages-tools", "subPackages/pages-data"]
+      "packages": [
+        "subPackages/pages-tools",
+        "subPackages/pages-data"
+      ]
     }
   },
   "globalStyle": {

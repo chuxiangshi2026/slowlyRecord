@@ -189,6 +189,7 @@
           <text class="detail-meta-item">复习 {{ detailWord.reviewCount || 0 }} 次</text>
         </view>
         <view class="detail-actions">
+          <button class="btn-cancel" @click="goLetterMemory">字母助记</button>
           <button class="btn-cancel" @click="closeDetail">关闭</button>
           <button class="btn-delete" @click="deleteCurrentWord">删除</button>
         </view>
@@ -652,6 +653,14 @@ function phonemeMasteryClass(ipa: string): string {
   if (!prog) return ''
   if (prog.level >= phoneticStore.MASTERED_LEVEL) return 'mastered'
   return 'learning'
+}
+
+function goLetterMemory() {
+  const wordId = String(detailWord.value?.id || '')
+  if (!wordId) return
+  uni.navigateTo({
+    url: `/subPackages/pages-memory/letter-memory/letter-memory?wordId=${encodeURIComponent(wordId)}`,
+  })
 }
 
 function goPhonetic() {

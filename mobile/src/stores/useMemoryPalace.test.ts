@@ -82,6 +82,64 @@ describe('useMemoryPalace（查看版）', () => {
     expect(store2.getPalace(palace._id)?.sourcePackId).toBe('home-route-12')
   })
 
+  it('createPalaceFromPack：普通知识包也能生成宫殿，保留条目顺序与来源', () => {
+    const store = useMemoryPalace()
+    const palace = store.createPalaceFromPack({
+      id: 'ordinary-pack',
+      name: '普通知识包',
+      description: '并非专用桩库',
+      ordered: false,
+      usableAsPeg: false,
+      items: [
+        { id: 'i2', question: '第二项', answer: '答案二', order: 2 },
+        { id: 'i1', question: '第一项', answer: '答案一', order: 1 },
+      ],
+    })
+
+    expect(palace.name).toBe('普通知识包')
+    expect(palace.sourcePackId).toBe('ordinary-pack')
+    expect(palace.loci.map(l => ({ order: l.order, name: l.name, description: l.description }))).toEqual([
+      { order: 1, name: '第一项', description: '答案一' },
+      { order: 2, name: '第二项', description: '答案二' },
+    ])
+  })
+
+  it('mountArticle：文章按句切块挂到空桩并保留 contentRef 引用', () => {
+    const store = useMemoryPalace()
+    store.restoreSync({
+      palaces: [makePalace({
+        loci: [
+          { order: 1, name: '大门' },
+          { order: 2, name: '客厅' },
+          { order: 3, name: '阳台' },
+        ],
+      })],
+      pegs: { p1: [makePeg({ locusOrder: 1 })] },
+    })
+
+    const result = store.mountArticle('p1', {
+      _id: 'article-1',
+      title: '测试文章',
+      content: '第一句。第二句。第三句。',
+      tags: [],
+      ctime: 1,
+      utime: 1,
+      reviewCount: 0,
+    }, 'sentence')
+
+    expect(result).toEqual({ mounted: 2, totalChunks: 3 })
+    const mounted = store.pegsOf('p1').filter(p => p.contentRef)
+    expect(mounted.map(p => ({
+      locusOrder: p.locusOrder,
+      articleId: p.contentRef?.articleId,
+      chunkIndex: p.contentRef?.chunkIndex,
+      mode: p.contentRef?.mode,
+    }))).toEqual([
+      { locusOrder: 2, articleId: 'article-1', chunkIndex: 0, mode: 'sentence' },
+      { locusOrder: 3, articleId: 'article-1', chunkIndex: 1, mode: 'sentence' },
+    ])
+  })
+
   it('restoreSync 写入宫殿与桩挂载，load 幂等可读回', () => {
     const store = useMemoryPalace()
     const count = store.restoreSync({

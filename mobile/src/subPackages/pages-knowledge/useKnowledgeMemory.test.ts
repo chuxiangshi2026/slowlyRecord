@@ -247,6 +247,21 @@ describe('useKnowledgeMemory：抽题优先级', () => {
     expect(store.pickItemsForSession(PACK_ID, 0)).toHaveLength(1)
     expect(store.pickItemsForSession('nope', 3)).toEqual([])
   })
+
+  it('itemIds 白名单只抽关联条目、过滤非法 ID，作答仍写入同一套 SRS', async () => {
+    const store = await reopen()
+    const picked = store.pickItemsForSession(PACK_ID, 3, ['i3', 'missing-id', 'i1', 'i5'])
+    expect(picked.map(i => i.id).sort()).toEqual(['i1', 'i3', 'i5'])
+
+    const onlyTwo = store.pickItemsForSession(PACK_ID, 3, ['i2', 'bad', 'i2'])
+    expect(onlyTwo.map(i => i.id)).toEqual(['i2'])
+
+    const now = Date.now()
+    store.markItem(PACK_ID, 'i2', true, now)
+    expect(store.getItemProgress(PACK_ID, 'i2')).toMatchObject({ level: 1, correct: 1, learnDate: now })
+    expect(getDbAdapter().get(PROGRESS_DOC_ID)?.items['i2'].correct).toBe(1)
+    expect(store.getItemProgress(PACK_ID, 'i4').learnDate).toBe(0)
+  })
 })
 
 describe('useKnowledgeMemory：选项与碎片生成', () => {

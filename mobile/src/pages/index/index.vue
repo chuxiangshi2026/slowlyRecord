@@ -47,6 +47,16 @@
       </view>
     </view>
 
+    <!-- 场景任务入口：实验与闯关开关同时开启时展示 -->
+    <view v-if="showLabMission" class="lab-mission-card" :class="{ done: labMissionCompleted }" @click="goLabMission">
+      <view class="lab-mission-icon">⚡</view>
+      <view class="lab-mission-info">
+        <text class="lab-mission-title">3 分钟电路挑战</text>
+        <text class="lab-mission-sub">{{ labMissionCompleted ? '电路挑战已完成 · 去复习' : '闭合电路，再用欧姆定律完成两次读数挑战' }}</text>
+      </view>
+      <text class="lab-mission-action">{{ labMissionCompleted ? '去复习' : (labMissionStarted ? '继续挑战' : '开始挑战') }}</text>
+    </view>
+
     <view class="stats-grid">
       <view class="stat-card" @click="goToWords">
         <text class="stat-num">{{ wordCount }}</text>
@@ -138,6 +148,19 @@ import {
   REVIEW_CARD_WIDTH,
   REVIEW_CARD_HEIGHT,
 } from '@/utils/review-share-card'
+import { PHYSICS_LAB_ENABLED, QUIZ_ENABLED } from '@/utils/feature-flags'
+import { isLabMissionStarted, loadLabMission } from '@/utils/lab-mission-storage'
+
+const showLabMission = computed(() => PHYSICS_LAB_ENABLED && QUIZ_ENABLED)
+const labMissionCompleted = ref(false)
+const labMissionStarted = ref(false)
+
+const goLabMission = () => {
+  const url = labMissionCompleted.value
+    ? '/subPackages/pages-knowledge/knowledge-practice?packId=physics-electricity&itemIds=physics-electricity-1,physics-electricity-7,physics-electricity-12&missionId=circuit-basic'
+    : '/subPackages/pages-knowledge/physics-lab?missionId=circuit-basic'
+  uni.navigateTo({ url })
+}
 
 const instance = getCurrentInstance()
 const wordsStore = useMobileWords()
@@ -256,6 +279,10 @@ onShow(() => {
   dailyGoal.value = loadDailyGoal()
   shareImage.value = ''
   sharePreviewVisible.value = false
+  if (showLabMission.value) {
+    labMissionCompleted.value = Boolean(loadLabMission('circuit-basic'))
+    labMissionStarted.value = isLabMissionStarted('circuit-basic')
+  }
 })
 
 /** 首页分享：生成今日复习卡并预览 */
@@ -526,6 +553,68 @@ const goToAllFeatures = () => {
   color: var(--sr-text-3);
   margin-top: 8rpx;
   display: block;
+}
+
+/* 场景任务卡 */
+.lab-mission-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 20rpx;
+  padding: 26rpx 28rpx;
+  border-radius: 20rpx;
+  background: var(--sr-card-glass);
+  backdrop-filter: blur(16rpx);
+  -webkit-backdrop-filter: blur(16rpx);
+  box-shadow: var(--sr-shadow);
+  border: 1rpx solid var(--sr-border);
+}
+
+.lab-mission-card.done {
+  background: var(--sr-primary-bg);
+  border-color: var(--sr-primary);
+}
+
+.lab-mission-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  background: var(--sr-primary-bg);
+  flex-shrink: 0;
+}
+
+.lab-mission-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lab-mission-title {
+  display: block;
+  font-size: 29rpx;
+  font-weight: bold;
+  color: var(--sr-text-strong);
+}
+
+.lab-mission-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.45;
+  color: var(--sr-text-2);
+}
+
+.lab-mission-action {
+  flex-shrink: 0;
+  padding: 12rpx 22rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: var(--sr-on-primary);
+  background: var(--sr-primary);
 }
 
 .stats-grid {

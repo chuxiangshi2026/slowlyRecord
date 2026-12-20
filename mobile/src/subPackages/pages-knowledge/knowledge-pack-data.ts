@@ -29,6 +29,9 @@ import chemistryFormulas from './knowledgebanks/chemistry-formulas'
 import physicsFormulas from './knowledgebanks/physics-formulas'
 import physicsLaws from './knowledgebanks/physics-laws'
 import physicsExperiments from './knowledgebanks/physics-experiments'
+import physicsElectricity from './knowledgebanks/physics-electricity'
+import physicsOptics from './knowledgebanks/physics-optics'
+import physicsMagnetism from './knowledgebanks/physics-magnetism'
 import biologyExperiments from './knowledgebanks/biology-experiments'
 import geographyConcepts from './knowledgebanks/geography-concepts'
 import bodyPegs12 from './knowledgebanks/body-pegs-12'
@@ -125,6 +128,9 @@ const packDataLoaders: Record<string, () => KnowledgePack> = {
     'physics-formulas': () => physicsFormulas,
     'physics-laws': () => physicsLaws,
     'physics-experiments': () => physicsExperiments,
+    'physics-electricity': () => physicsElectricity,
+    'physics-optics': () => physicsOptics,
+    'physics-magnetism': () => physicsMagnetism,
     'biology-experiments': () => biologyExperiments,
     'geography-concepts': () => geographyConcepts,
     'body-pegs-12': () => bodyPegs12,

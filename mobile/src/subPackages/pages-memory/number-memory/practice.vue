@@ -141,7 +141,7 @@ import {
   type PegRange,
 } from './practice'
 import { pegChainOf, chainToStory } from './peg-chain'
-import { getPegSuggestion } from './default-pegs'
+import { getPegSuggestion } from '@/utils/number-memory-preset'
 
 const store = useNumberMemory()
 

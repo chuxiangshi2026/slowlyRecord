@@ -20,8 +20,8 @@ export default defineConfig({
     Components({resolvers: [ElementPlusResolver({importStyle: 'css'})]}),
     // PWA 只给 Web 目标启用。uTools/Electron 有自己的窗口与更新机制，不能套 Service Worker。
     VitePWA({
-      // 新 SW 等旧标签页全部关闭后下次启动生效，避免复习途中切 SW 导致旧懒加载 chunk 失效
-      registerType: 'prompt',
+      // 自动更新：新 SW 立即接管并清理旧缓存，避免旧版 SW 长期把根路径锁在旧应用壳上
+      registerType: 'autoUpdate',
       injectRegister: 'auto',
       includeAssets: ['logo.png', 'lang-core.js', 'privacy.html'],
       includeManifestIcons: false,
@@ -31,7 +31,7 @@ export default defineConfig({
         short_name: '慢记',
         description: '基于艾宾浩斯遗忘曲线的记忆训练工具：词表、诗词、长数字与卡片记忆',
         lang: 'zh-CN',
-        start_url: './',
+        start_url: './app.html',
         scope: './',
         display: 'standalone',
         background_color: '#eaf1ea',
@@ -43,18 +43,20 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // 每次更新立即激活；导入自定义脚本，在激活时把旧版根路径应用页刷到官网首页
+        importScripts: ['sw-custom.js'],
         // 只预缓存应用壳和带 hash 的代码块；词库/诗词/OCR 等大资源走运行时按需缓存
         globPatterns: [
-          'index.html',
+          'app.html',
           'assets/**/*.{js,css,woff2,woff,ttf}',
           'pwa-*.png',
           'apple-touch-icon.png',
         ],
         globIgnores: ['**/plugin.json', '**/preload/**'],
         maximumFileSizeToCacheInBytes: 2.5 * 1024 * 1024,
-        // hash 路由下所有页面共用 index.html；静态内容页/隐私页走真实文件，不能被回退吞掉
-        navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/wordbank\//, /^\/poem\//, /^\/poet\//, /^\/dynasty\//, /\.html$/],
+        // hash 路由下所有页面共用 app.html；官网首页与静态内容页/隐私页走真实文件，不能被回退吞掉
+        navigateFallback: 'app.html',
+        navigateFallbackDenylist: [/^\/(?:\?.*)?$/, /^\/wordbank\//, /^\/poem\//, /^\/poet\//, /^\/dynasty\//, /\.html(?:$|\?)/],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
@@ -86,6 +88,19 @@ export default defineConfig({
         ],
       },
     }),
+    // Web 版应用入口输出为 app.html，根路径 index.html 留给官网首页（构建后由脚本复制）
+    {
+      name: 'web-app-entry-html',
+      enforce: 'post',
+      generateBundle(_options, bundle) {
+        const html = bundle['index.html']
+        if (html) {
+          delete bundle['index.html']
+          html.fileName = 'app.html'
+          bundle['app.html'] = html
+        }
+      },
+    },
   ],
   resolve: {
     alias: {

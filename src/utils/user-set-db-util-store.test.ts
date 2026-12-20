@@ -13,7 +13,7 @@ vi.mock('@/utils/logger', () => ({
   log: { i: vi.fn(), d: vi.fn(), e: vi.fn(), w: vi.fn() },
 }))
 
-import { addAndUpdateSetDb, decryptSyncedSecrets, getSetDb } from './user-set-db-util'
+import { addAndUpdateSetDb, decryptSyncedSecrets, getSetDb, mergeHydratedApiKeys } from './user-set-db-util'
 
 const createMockDb = (): { db: DbAdapter; storage: Map<string, any> } => {
   const storage = new Map<string, any>()
@@ -103,6 +103,40 @@ describe('user-set 密钥加密（商店版）', () => {
     // 库内文档仍是密文
     expect(isEncryptedSecret(getSetDb(true)!.keys.glm.key)).toBe(true)
   })
+
+  it.each(['openai-chat', 'openai-responses', 'anthropic', 'gemini'])(
+    '商店版重启后恢复 custom.protocol=%s，库内密钥仍为密文',
+    async (protocol) => {
+      await addAndUpdateSetDb({
+        _id: 'user-set',
+        keys: {
+          custom: {
+            appkey: 'custom-app',
+            key: 'custom-model',
+            baseUrl: 'https://gateway.example.com/v1',
+            protocol,
+          },
+        },
+        ocrKeys: {},
+      } as any)
+
+      const stored = getSetDb(true)!
+      expect(isEncryptedSecret(stored.keys.custom.appkey)).toBe(true)
+      expect(isEncryptedSecret(stored.keys.custom.key)).toBe(true)
+      expect(stored.keys.custom.protocol).toBe(protocol)
+
+      const decrypted = (await decryptSyncedSecrets(stored))!
+      const hydrated: Record<string, any> = {}
+      mergeHydratedApiKeys(hydrated, decrypted.keys)
+      expect(hydrated.custom).toEqual({
+        appkey: 'custom-app',
+        key: 'custom-model',
+        baseUrl: 'https://gateway.example.com/v1',
+        protocol,
+      })
+      expect(isEncryptedSecret(getSetDb(true)!.keys.custom.key)).toBe(true)
+    },
+  )
 
   it('读到旧版明文文档时自动迁移为密文', async () => {
     storage.set('user-set', {

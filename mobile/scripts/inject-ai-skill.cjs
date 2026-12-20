@@ -16,7 +16,9 @@ const TARGET_ROOT = path.join(DIST_ROOT, 'subPackages/ai-poetry')
 const APP_JSON = path.join(DIST_ROOT, 'app.json')
 
 const SKILL_NAME = 'poetry'
-const SKILL_DESCRIPTION = '查询、推荐并收录中国古诗词'
+const SKILL_DESCRIPTION = '检索本地记忆内容、生成助记并引导确认操作'
+const MAX_SKILL_MD_BYTES = 16000
+const MAX_MCP_JSON_BYTES = 24000
 const SKILL_PATH = 'subPackages/ai-poetry/skill'
 const INSTRUCTION_PATH = 'subPackages/ai-poetry/PROMPT.md'
 
@@ -47,16 +49,38 @@ function main() {
     'skill/SKILL.md',
     'skill/mcp.json',
     'skill/index.js',
+    'skill/memory-store.js',
+    'skill/memory-tools.js',
+    'skill/ai-provider.js',
     'skill/data/poetry-index.js',
+    'skill/data/knowledge-index.js',
+    'skill/data/memory-presets.js',
   ]
   for (const rel of required) {
     if (!fs.existsSync(path.join(SOURCE_ROOT, rel))) {
-      fail(`缺少 ${rel}；如缺索引请先执行 node scripts/gen-ai-poetry-data.cjs`)
+      fail(`缺少 ${rel}；请先执行 node scripts/gen-ai-poetry-data.cjs 与 node scripts/gen-ai-memory-data.cjs`)
     }
   }
 
-  JSON.parse(fs.readFileSync(path.join(SOURCE_ROOT, 'skill/mcp.json'), 'utf8'))
+  const mcpFile = path.join(SOURCE_ROOT, 'skill/mcp.json')
+  const skillMdFile = path.join(SOURCE_ROOT, 'skill/SKILL.md')
+  if (fs.statSync(skillMdFile).size > MAX_SKILL_MD_BYTES) {
+    fail(`SKILL.md 超过 ${MAX_SKILL_MD_BYTES} 字节上限`)
+  }
+  if (fs.statSync(mcpFile).size > MAX_MCP_JSON_BYTES) {
+    fail(`mcp.json 超过 ${MAX_MCP_JSON_BYTES} 字节上限`)
+  }
+  const mcp = JSON.parse(fs.readFileSync(mcpFile, 'utf8'))
+  if (!Array.isArray(mcp.apis) || mcp.apis.length < 5) fail('mcp.json 缺少五个记忆工具声明')
   readIndex()
+
+  const memoryDataFile = path.join(SOURCE_ROOT, 'skill/data/knowledge-index.js')
+  const memoryDataText = fs.readFileSync(memoryDataFile, 'utf8')
+  const dataMarker = 'module.exports ='
+  const dataAt = memoryDataText.indexOf(dataMarker)
+  if (dataAt < 0) fail('knowledge-index.js 缺少 module.exports')
+  const knowledgePacks = JSON.parse(memoryDataText.slice(dataAt + dataMarker.length).trim().replace(/;\s*$/, ''))
+  if (!Array.isArray(knowledgePacks) || knowledgePacks.length === 0) fail('knowledge-index.js 内容为空')
 
   fs.rmSync(TARGET_ROOT, { recursive: true, force: true })
   fs.mkdirSync(path.dirname(TARGET_ROOT), { recursive: true })
@@ -93,12 +117,23 @@ function main() {
   fs.writeFileSync(APP_JSON, JSON.stringify(app, null, 2) + '\n')
 
   // 注入后自检：路径真实存在，防止 devtools 打开时报错
-  for (const rel of [INSTRUCTION_PATH, `${SKILL_PATH}/SKILL.md`, `${SKILL_PATH}/mcp.json`]) {
+  for (const rel of [
+    INSTRUCTION_PATH,
+    `${SKILL_PATH}/SKILL.md`,
+    `${SKILL_PATH}/mcp.json`,
+    `${SKILL_PATH}/index.js`,
+    `${SKILL_PATH}/memory-store.js`,
+    `${SKILL_PATH}/memory-tools.js`,
+    `${SKILL_PATH}/ai-provider.js`,
+    `${SKILL_PATH}/data/poetry-index.js`,
+    `${SKILL_PATH}/data/knowledge-index.js`,
+    `${SKILL_PATH}/data/memory-presets.js`,
+  ]) {
     if (!fs.existsSync(path.join(DIST_ROOT, rel))) fail(`注入后缺失：${rel}`)
   }
 
   const count = readIndex().length
-  console.log(`[ai-skill] 已注入 ${SKILL_NAME} SKILL：${count} 首诗词`)
+  console.log(`[ai-skill] 已注入 ${SKILL_NAME} SKILL：${count} 首诗词 / ${knowledgePacks.length} 个知识包`)
   console.log(`[ai-skill] 目录：${path.relative(MOBILE_ROOT, TARGET_ROOT)}`)
   console.log('[ai-skill] app.json 已写入 agent / lazyCodeLoading / 独立分包')
 }

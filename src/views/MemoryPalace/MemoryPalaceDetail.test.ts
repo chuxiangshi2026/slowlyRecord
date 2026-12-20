@@ -33,6 +33,11 @@ const hoisted = vi.hoisted(() => {
     loadArticles: vi.fn(() => Promise.resolve()),
   }
 
+  const numberStore = {
+    entries: [{ _id: 'n1', title: '测试数字', numbers: '123456', mnemonic: '测试助记' }],
+    loadEntries: vi.fn(() => Promise.resolve()),
+  }
+
   const store = {
     currentPalace: palace,
     pegs: [...pegs],
@@ -40,10 +45,12 @@ const hoisted = vi.hoisted(() => {
     loadPalaces: vi.fn(() => Promise.resolve()),
     loadPegs: vi.fn(() => Promise.resolve()),
     getPegByLocus: vi.fn((order: number) => pegs.find(p => p.locusOrder === order)),
+    mountArticle: vi.fn(() => Promise.resolve({ result: { ok: true }, mounted: 1, totalChunks: 1 })),
+    mountFreeText: vi.fn(() => Promise.resolve({ ok: true })),
     unmountPeg: vi.fn(() => Promise.resolve({ ok: true })),
   }
 
-  return { palace, pegs, store, textStore }
+  return { palace, pegs, store, textStore, numberStore }
 })
 
 vi.mock('@/stores/memoryPalace', () => ({
@@ -52,6 +59,10 @@ vi.mock('@/stores/memoryPalace', () => ({
 
 vi.mock('@/stores/textMemory', () => ({
   useTextMemoryStore: vi.fn(() => hoisted.textStore),
+}))
+
+vi.mock('@/stores/numberMemory', () => ({
+  useNumberMemoryStore: vi.fn(() => hoisted.numberStore),
 }))
 
 vi.mock('@/utils/memory-palace-util', () => ({
@@ -92,7 +103,7 @@ vi.mock('@element-plus/icons-vue', () => ({
   View: { template: '<span>view</span>' },
 }))
 
-async function setup() {
+async function setup(query = '') {
   const pinia = createPinia()
   setActivePinia(pinia)
 
@@ -110,7 +121,7 @@ async function setup() {
       { path: '/memory-palace/:id', component: MemoryPalaceDetail },
     ],
   })
-  await router.push('/memory-palace/palace-1')
+  await router.push(`/memory-palace/palace-1${query}`)
   await router.isReady()
 
   return render(MemoryPalaceDetail, {
@@ -209,5 +220,40 @@ describe('MemoryPalaceDetail', () => {
     })
     // 即使第 2 条抛错，第 1 条仍被调用、循环未中断
     expect(hoisted.store.unmountPeg).toHaveBeenCalledTimes(2)
+  })
+
+  it('从文本记忆进入时预填文章，确认后调用切块挂载', async () => {
+    await setup('?articleId=a1')
+
+    expect(await screen.findByText('挂载文本记忆文章')).toBeInTheDocument()
+    expect(hoisted.store.mountArticle).not.toHaveBeenCalled()
+    await fireEvent.click(screen.getByRole('button', { name: '挂载' }))
+
+    await waitFor(() => {
+      expect(hoisted.store.mountArticle).toHaveBeenCalledWith(
+        hoisted.palace,
+        hoisted.textStore.articles[0],
+        'sentence',
+      )
+    })
+  })
+
+  it('从数字条目进入时预填内容与助记，确认后挂到第一个空桩', async () => {
+    await setup('?entryId=n1')
+
+    expect(await screen.findByText('挂载自由文本')).toBeInTheDocument()
+    const textarea = document.querySelector('.el-dialog textarea') as HTMLTextAreaElement
+    expect(textarea.value).toBe('测试数字\n123456')
+    expect(hoisted.store.mountFreeText).not.toHaveBeenCalled()
+    await fireEvent.click(screen.getByRole('button', { name: '保存' }))
+
+    await waitFor(() => {
+      expect(hoisted.store.mountFreeText).toHaveBeenCalledWith(
+        'palace-1',
+        3,
+        '测试数字\n123456',
+        '测试助记',
+      )
+    })
   })
 })

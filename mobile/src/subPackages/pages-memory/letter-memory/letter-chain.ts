@@ -53,3 +53,8 @@ export function letterChainOf(
 export function chainToStory(chain: LetterLink[]): string {
   return chain.map((link) => link.name || link.letters).join(' → ')
 }
+
+/** 单词详情深链 → 编码器输入；只接受本端已有的单词 ID */
+export function wordTextForEncoding(words: readonly { id: string; word: string }[], wordId: string): string {
+  return words.find(word => word.id === wordId)?.word ?? ''
+}

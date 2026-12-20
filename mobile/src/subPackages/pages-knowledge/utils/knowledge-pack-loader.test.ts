@@ -78,6 +78,7 @@ describe('getPackVersion', () => {
   it('注册表显式声明 version=1 的新包取声明值', () => {
     expect(getKnowledgePackInfo('geography-china')?.version).toBe(1)
     expect(getPackVersion('geography-china')).toBe(1)
+    expect(getPackVersion('physics-electricity')).toBe(2)
   })
 
   it('注册表未声明 version 的包为 1', () => {
@@ -120,13 +121,26 @@ describe('isCacheUsable', () => {
 })
 
 describe('注册表与内置数据（真实数据完整性）', () => {
-  it('93 个内置包全部可加载，结构合法且条数与元数据一致', async () => {
-    expect(KNOWLEDGE_PACK_LIST).toHaveLength(93)
+  it('96 个内置包全部可加载，结构合法且条数与元数据一致', async () => {
+    expect(KNOWLEDGE_PACK_LIST).toHaveLength(96)
     for (const info of KNOWLEDGE_PACK_LIST) {
       const pack = await fetchKnowledgePack(info.id)
       expect(validateKnowledgePack(pack).valid).toBe(true)
       expect(pack.items).toHaveLength(info.itemCount)
     }
+  })
+
+  it('电学包保留已登记 simulationId，未知实验 ID 校验失败', async () => {
+    const pack = await fetchKnowledgePack('physics-electricity')
+    const linked = pack.items.filter(item => item.simulationId)
+    expect(linked).toHaveLength(13)
+    expect(linked[0].simulationId).toBe('circuit-switch')
+    const invalid = {
+      ...makePack(),
+      items: [{ id: 'bad-sim', question: 'Q', answer: 'A', simulationId: 'not-registered' }],
+    }
+    expect(validateKnowledgePack(invalid).valid).toBe(false)
+    expect(validateKnowledgePack({ ...makePack(), items: [{ id: 'no-sim', question: 'Q', answer: 'A' }] }).valid).toBe(true)
   })
 
   it('加载后写入 uni storage 缓存并记录当前数据版本', async () => {
@@ -150,7 +164,7 @@ describe('注册表与内置数据（真实数据完整性）', () => {
 
   it('listKnowledgePacks 按 category 过滤并返回副本', () => {
     const math = listKnowledgePacks('math')
-    expect(math).toHaveLength(19)
+    expect(math).toHaveLength(22)
     expect(math.every(p => p.category === 'math')).toBe(true)
     // 移动端注册表仍只存 math/text（展示层的「地理」分类由 pack-category.ts 维护映射）
     const text = listKnowledgePacks('text')

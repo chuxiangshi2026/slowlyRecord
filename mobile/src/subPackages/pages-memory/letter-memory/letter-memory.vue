@@ -144,17 +144,19 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { onShow } from '@dcloudio/uni-app'
+import { onLoad, onShow } from '@dcloudio/uni-app'
 import {
   LETTER_LIST,
   COMBO_LIST,
   findLetterPreset,
   type LetterSuggestion,
 } from '@/utils/letter-preset'
-import { letterChainOf, chainToStory } from './letter-chain'
+import { letterChainOf, chainToStory, wordTextForEncoding } from './letter-chain'
 import { useLetterMemory } from '@/stores/useLetterMemory'
+import { useMobileWords } from '@/stores/useMobileWords'
 
 const store = useLetterMemory()
+const wordsStore = useMobileWords()
 const editing = ref('')
 const customName = ref('')
 const customEmoji = ref('')
@@ -162,6 +164,16 @@ const encodeInput = ref('')
 
 onShow(() => {
   store.ensureLoaded()
+})
+
+onLoad(async (query) => {
+  const wordId = String(query?.wordId || '')
+  if (!wordId) return
+  await Promise.all([store.ensureLoaded(), wordsStore.loadWords()])
+  encodeInput.value = wordTextForEncoding(wordsStore.allWords, wordId)
+  if (!encodeInput.value) {
+    uni.showToast({ title: '没有找到要编码的单词，请手动输入', icon: 'none' })
+  }
 })
 
 function displayOf(letter: string): LetterSuggestion | undefined {

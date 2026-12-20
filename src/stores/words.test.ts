@@ -141,6 +141,10 @@ describe('useWordsStore', () => {
       expect(store.lastAddedWordText).toBe('')
       expect(store.currentTranslationPlatform).toBe('bilibili')
       expect(store.currentOcrPlatform).toBe('bilibili')
+      expect(store.aiAssistantProvider).toBe('')
+      expect(store.aiAssistantModel).toBe('')
+      expect(store.translationModel).toBe('')
+      expect(store.ocrModel).toBe('')
       expect(store.memoryFirmness).toBe('正常')
       expect(store.pluginStatus).toBe(false)
       expect(store.shortcutEnabled).toBe(false)
@@ -594,6 +598,18 @@ describe('useWordsStore', () => {
       expect(store.forgetCount).toBe(2)
     })
 
+    it('满级词即使残留 isReview 也不计入待复习，并归入已记完', () => {
+      const store = useWordsStore()
+      store.words = [
+        createWord({ _id: '1', text: 'a', isReview: true, remember: false, level: 12 }),
+        createWord({ _id: '2', text: 'b', isReview: true, remember: true, level: 12 }),
+        createWord({ _id: '3', text: 'c', isReview: true, remember: false, level: 11 }),
+      ]
+
+      expect(store.forgetCount).toBe(1)
+      expect(store.rememberCount).toBe(2)
+    })
+
     it('应该正确计算已记住单词数', () => {
       const store = useWordsStore()
       store.words = [
@@ -718,6 +734,79 @@ describe('useWordsStore', () => {
       const savedSettings = vi.mocked(addAndUpdateSetDb).mock.calls[0][0]
       expect(savedSettings.translationPlatform).toBe('bilibili')
       expect(savedSettings.ocrPlatform).toBe('bilibili')
+    })
+  })
+
+  describe('模型中心独立字段', () => {
+    it('setAiAssistantModel 独立持久化 provider 与 model，取消选择时清空模型', () => {
+      const store = useWordsStore()
+      const mockUserSet = { keys: {}, ocrKeys: {} } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+
+      store.setAiAssistantModel('deepseek', 'deepseek-reasoner')
+      expect(store.aiAssistantProvider).toBe('deepseek')
+      expect(store.aiAssistantModel).toBe('deepseek-reasoner')
+      expect(mockUserSet.aiProvider).toBe('deepseek')
+      expect(mockUserSet.aiModel).toBe('deepseek-reasoner')
+      expect(store.currentTranslationPlatform).toBe('bilibili')
+
+      store.setAiAssistantModel('')
+      expect(store.aiAssistantProvider).toBe('')
+      expect(store.aiAssistantModel).toBe('')
+      expect(mockUserSet.aiProvider).toBe('')
+      expect(mockUserSet.aiModel).toBe('')
+    })
+
+    it('translationModel / ocrModel setter 写回 user-set，切换 provider 时清空旧覆盖', () => {
+      const store = useWordsStore()
+      const mockUserSet = { keys: {}, ocrKeys: {} } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+
+      store.setTranslationModel('deepseek-reasoner')
+      store.setOcrModel('custom-ocr-model')
+      expect(store.translationModel).toBe('deepseek-reasoner')
+      expect(store.ocrModel).toBe('custom-ocr-model')
+      expect(mockUserSet.translationModel).toBe('deepseek-reasoner')
+      expect(mockUserSet.ocrModel).toBe('custom-ocr-model')
+
+      store.setTranslationPlatform('deepseek')
+      expect(store.translationModel).toBe('')
+      expect(mockUserSet.translationModel).toBe('')
+      store.setOcrPlatform('siliconflow')
+      expect(store.ocrModel).toBe('')
+      expect(mockUserSet.ocrModel).toBe('')
+    })
+
+    it('保存共用凭据时同步旧 OCR 槽且不清空其他平台凭据', () => {
+      const store = useWordsStore()
+      const mockUserSet = { keys: {}, ocrKeys: { youdao: { appkey: 'keep-ak', key: 'keep-sk' } } } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+      store.userOcrApiKeys.youdao = { appkey: 'keep-ak', key: 'keep-sk' }
+
+      store.setApiKey('deepseek', 'sk-deepseek', 'deepseek-reasoner')
+
+      expect(store.userOcrApiKeys.deepseek).toEqual({ appkey: 'sk-deepseek', key: 'deepseek-reasoner' })
+      expect(mockUserSet.ocrKeys.deepseek).toEqual({ appkey: 'sk-deepseek', key: 'deepseek-reasoner' })
+      expect(store.userOcrApiKeys.youdao).toEqual({ appkey: 'keep-ak', key: 'keep-sk' })
+      expect(mockUserSet.ocrKeys.youdao).toEqual({ appkey: 'keep-ak', key: 'keep-sk' })
+    })
+
+    it('保存 API 密钥不会清空三个用途已选模型', () => {
+      const store = useWordsStore()
+      const mockUserSet = { keys: {}, ocrKeys: {} } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+      store.setTranslationModel('deepseek-reasoner')
+      store.setOcrModel('glm-4.6v')
+      store.setAiAssistantModel('deepseek', 'deepseek-reasoner')
+
+      store.setApiKey('deepseek', 'sk-deepseek', 'legacy-model')
+
+      expect(store.translationModel).toBe('deepseek-reasoner')
+      expect(store.ocrModel).toBe('glm-4.6v')
+      expect(store.aiAssistantModel).toBe('deepseek-reasoner')
+      expect(mockUserSet.translationModel).toBe('deepseek-reasoner')
+      expect(mockUserSet.ocrModel).toBe('glm-4.6v')
+      expect(mockUserSet.aiModel).toBe('deepseek-reasoner')
     })
   })
 
@@ -1230,6 +1319,28 @@ describe('useWordsStore', () => {
       expect(result.appkey).toBe('glm-appkey')
       expect(result.key).toBe('glm-key')
     })
+
+    it('custom 协议随密钥写入内存与 user-set，后续更新不清空协议', () => {
+      const store = useWordsStore()
+      const mockUserSet = { keys: {} } as any
+      vi.mocked(getSetDb).mockReturnValue(mockUserSet)
+
+      store.setApiKey('custom', 'custom-key', 'claude-sonnet-4-5', 'https://api.anthropic.com', 'anthropic')
+
+      expect(store.userApiKeys.custom.protocol).toBe('anthropic')
+      expect(mockUserSet.keys.custom).toEqual({
+        appkey: 'custom-key',
+        key: 'claude-sonnet-4-5',
+        baseUrl: 'https://api.anthropic.com',
+        protocol: 'anthropic',
+      })
+
+      store.setApiKey('custom', 'new-key', 'new-model', 'https://api.anthropic.com')
+
+      expect(store.userApiKeys.custom.protocol).toBe('anthropic')
+      expect(mockUserSet.keys.custom.protocol).toBe('anthropic')
+      expect(mockUserSet.keys.custom.appkey).toBe('new-key')
+    })
   })
 
   describe('setOcrApiKey / getOcrApiKey', () => {
@@ -1420,12 +1531,11 @@ describe('useWordsStore', () => {
       expect(store.words[0].isReview).toBe(true)
     })
 
-    it('满级已记完（remember=true）的词不应重返待复习', async () => {
+    it('满级词统一归为已记完并退出待复习', async () => {
       const store = useWordsStore()
-      // level 12 + remember=true，learnDate 一年前（360 天间隔早已过），不应被重新设为待复习
       const pastDate = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000)
       const mastered = createWord({
-        isReview: false,
+        isReview: true,
         remember: true,
         level: 12,
         learnDate: pastDate,
@@ -1435,32 +1545,32 @@ describe('useWordsStore', () => {
       await store.upReview()
 
       expect(store.words[0].isReview).toBe(false)
+      expect(store.words[0].remember).toBe(true)
 
-      // 反向：未记完的同期词会被设为待复习
-      const notMastered = createWord({
-        isReview: false,
+      const legacyMastered = createWord({
+        isReview: true,
         remember: false,
         level: 12,
         learnDate: pastDate,
         ctime: pastDate,
-        _id: 'word-not-mastered'
+        _id: 'word-legacy-mastered'
       })
-      store.words = [notMastered]
+      store.words = [legacyMastered]
       await store.upReview()
-      expect(store.words[0].isReview).toBe(true)
+      expect(store.words[0].isReview).toBe(false)
+      expect(store.words[0].remember).toBe(true)
     })
 
-    it('remember=true 的词保持原有待复习状态不变（既不设置也不取消）', async () => {
+    it('remember=true 的遗留待复习状态会被清理', async () => {
       const store = useWordsStore()
       const learnDate = new Date(Date.now() - 2 * 60 * 1000)
       const ctime = new Date(Date.now() - 200 * 60 * 1000)
-      // remember=true 且 isReview=true（遗留状态），时间未到也不取消，保持原状
       const word = createWord({ isReview: true, remember: true, level: 12, learnDate, ctime })
 
       store.words = [word]
-      store.upReview()
+      await store.upReview()
 
-      expect(store.words[0].isReview).toBe(true)
+      expect(store.words[0].isReview).toBe(false)
     })
   })
 

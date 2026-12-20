@@ -187,7 +187,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useNumberMemory } from '@/stores/useNumberMemory'
-import { fillDefaultPegs, getPegSuggestion } from './default-pegs'
+import { fillDefaultPegs, getPegSuggestion } from '@/utils/number-memory-preset'
 import { pegChainOf, chainToStory } from './peg-chain'
 
 const store = useNumberMemory()
@@ -323,11 +323,18 @@ function goEditEntry(id: string) {
 
 function onEntryMore(entry: any) {
   uni.showActionSheet({
-    itemList: ['编辑', '删除'],
+    itemList: ['编辑', '挂载到记忆宫殿', '删除'],
     success: (res) => {
       if (res.tapIndex === 0) goEditEntry(entry._id)
-      else if (res.tapIndex === 1) confirmDelete(entry)
+      else if (res.tapIndex === 1) goPalace(entry._id)
+      else if (res.tapIndex === 2) confirmDelete(entry)
     },
+  })
+}
+
+function goPalace(entryId: string) {
+  uni.navigateTo({
+    url: `/subPackages/pages-memory/memory-palace/list?entryId=${encodeURIComponent(entryId)}`,
   })
 }
 

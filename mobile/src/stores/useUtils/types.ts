@@ -453,6 +453,8 @@ export interface KnowledgeItem {
   latex?: string
   /** 复杂公式预渲染 PNG 的相对路径（相对于应用静态资源根，如 knowledgebanks/images/xxx.png） */
   image?: string
+  /** 可交互模拟实验 ID（可选），需在模拟登记表中登记 */
+  simulationId?: string
 }
 
 /** 知识包元数据 + 条目 */

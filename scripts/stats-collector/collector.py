@@ -7,13 +7,14 @@
 - 单请求 ≤32KB；单连接 15s 读超时；data 按事件名白名单收口，单值 ≤500 字符、总量 ≤2KB
 - 日志按天切分，保留 90 天
 - GET /stats 看板、GET /stats/data 聚合 JSON（仅回环监听，公网不可达）
-- 正式指标排除 test.*/probe.*/transport.probe 与 test 版本事件，原始日志仍保留
+- 正式指标排除 test.*/probe.*/transport.probe 与 test 版本事件；原始日志仍保留
+- 异常安装（单安装单日 word.add 突发/事件总量突发）与人工排除清单仅在聚合层排除，不删原始日志
 
 部署（腾讯云 CVM，与 shop-nginx 同机）：
 - 代码放 /opt/slowrecap-stats/collector.py，systemd 单元 slowrecap-stats.service
 - 双监听同一端口、按地址分工：
   127.0.0.1:8899 只服务看板（/stats、/stats/data），只能经 SSH 隧道访问
-  172.21.0.1:8899 只服务 /collect（shop-nginx 容器经 Docker 网桥反代）
+  172.17.0.1:8899 只服务 /collect（shop-nginx 容器经 docker0 网桥反代）
   看板路径在网桥监听上直接 404，容器内也拿不到统计数据
 - 数据目录 /var/lib/slowrecap-stats/events，按天 JSONL，保留 90 天
 """
@@ -27,6 +28,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 DATA_DIR = "/var/lib/slowrecap-stats/events"
+EXCLUDED_INSTALLS_FILE = os.path.join(os.path.dirname(DATA_DIR), "excluded-installs.json")
+ANOMALY_WORD_ADD_PER_DAY = 1000
+ANOMALY_WORD_ADD_MAX_PAGE_VIEW = 10
+ANOMALY_EVENTS_PER_DAY = 2000
+ANOMALY_DETAIL_LIMIT = 20
 MAX_BODY = 32 * 1024
 NAME_RE = re.compile(r"^[a-z][a-z0-9]*(\.[a-z0-9_]+){1,3}$")
 # 与 src/adapters/platform.ts 的 Platform 取值保持一致；未登记的一律落 unknown
@@ -35,7 +41,7 @@ RATE_LIMIT_PER_MIN = 120
 MAX_TRACKED_IPS = 20000  # 限流表上限：轮换 IP 会不断新增键，必须有界
 RETENTION_DAYS = 90
 PANEL_HOST = "127.0.0.1"    # 看板：只走 SSH 隧道，公网与同机容器均不可达
-BRIDGE_HOST = "172.21.0.1"  # 采集：shop-nginx 容器经 Docker 网桥反代
+BRIDGE_HOST = "172.17.0.1"  # 采集：shop-nginx 容器经 docker0 网桥反代（与 nginx proxy_pass 一致）
 PORT = 8899
 
 SECURITY_HEADERS = {
@@ -48,10 +54,15 @@ SECURITY_HEADERS = {
 
 DATA_KEY_WHITELIST = {
     "feedback.submit": {"text", "contact"},
-    "bug.error": {"source", "errorHash", "clientVersion", "runtime", "errorName"},
+    "bug.error": {"source", "errorHash", "runtime", "errorName"},
     "app.launch": {"clientVersion", "source", "landingPage"},
     "source.landing": {"source", "page"},
 }
+
+EVENT_VERSIONS = {
+    "review.first_complete": {"introduced": "1.3.14", "platforms": {"utools", "electron", "web"}},
+}
+MONITOR_EVENT_NAMES = {"healthcheck.test", "probe.monitor"}
 DEFAULT_DATA_KEYS = {"label", "value"}
 
 CORS_HEADERS = {
@@ -99,6 +110,13 @@ footer{padding:12px 22px;color:var(--muted);font-size:12px}
 <section><h2>事件 Top</h2><div id="events"></div></section>
 <section><h2>平台 / 版本</h2><div id="platforms"></div><div id="versions" style="margin-top:10px"></div></section>
 <section><h2>平台活跃（按安装去重）</h2><div id="platformActivity" style="overflow-x:auto"></div></section>
+<section><h2>已排除异常安装</h2><div id="anomalies" style="overflow-x:auto"></div></section>
+<section><h2>新增与活跃安装</h2><div id="dailyInstalls"></div><div id="activeInstalls" style="margin-top:10px"></div></section>
+<section><h2>学习漏斗</h2><div id="funnel"></div></section>
+<section><h2>实验任务漏斗（不含内部测试）</h2><div id="labMissions"></div></section>
+<section><h2>来源</h2><div id="sources"></div></section>
+<section><h2>导出与提醒</h2><div id="exportsReminders"></div></section>
+<section><h2>错误哈希</h2><div id="errorHashes"></div></section>
 <section><h2>页面 Top</h2><div id="pages"></div></section>
 <section><h2>最近事件</h2><div id="recent"></div></section>
 </main>
@@ -116,7 +134,7 @@ async function load(){
   const r=await fetch('/stats/data',{cache:'no-store'});
   if(!r.ok){document.getElementById('meta').textContent='加载失败 '+r.status;return}
   const d=await r.json();
-  document.getElementById('meta').textContent=`近 ${d.days} 天 · 更新于 ${d.generatedAt} · 已排除 ${d.excludedEvents} 条测试/探针`;
+  document.getElementById('meta').textContent=`近 ${d.days} 天 · 更新于 ${d.generatedAt} · 已排除 ${d.excludedEvents} 条测试/探针、${d.excludedAnomalousEvents||0} 条异常安装`;
   document.getElementById('kpis').innerHTML=[
     ['事件总数',d.total],['独立安装',d.uniques],['独立会话',d.sessions],['今日事件',d.today],['页面数',d.pageCount]
   ].map(([k,v])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join('');
@@ -126,6 +144,24 @@ async function load(){
   bars(document.getElementById('versions'),d.byVersion);
   document.getElementById('platformActivity').innerHTML='<table><tr><td>平台</td><td class="n">事件</td><td class="n">安装</td><td class="n">会话</td><td class="n">启动</td><td class="n">添词</td><td class="n">专注</td><td class="n">跨天回访</td></tr>'+
     d.platformStats.map(p=>`<tr><td>${esc(p.platform)}</td><td class="n">${p.events}</td><td class="n">${p.installs}</td><td class="n">${p.sessions}</td><td class="n">${p.launchInstalls}</td><td class="n">${p.wordAddInstalls}</td><td class="n">${p.focusInstalls}</td><td class="n">${p.repeatDayInstalls}</td></tr>`).join('')+'</table>';
+  const anomalies=d.anomalousInstalls||[];
+  document.getElementById('anomalies').innerHTML=anomalies.length?'<table><tr><td>安装</td><td>日期</td><td class="n">事件</td><td class="n">word.add</td><td class="n">page.view</td><td>原因</td></tr>'+
+    anomalies.map(a=>`<tr><td class="mono">${esc(a.id)}</td><td>${esc(a.day)}</td><td class="n">${a.events}</td><td class="n">${a.wordAdd}</td><td class="n">${a.pageView}</td><td>${esc(a.reason)}</td></tr>`).join('')+'</table>':'暂无数据';
+  bars(document.getElementById('dailyInstalls'),d.dailyInstalls||[]);
+  bars(document.getElementById('activeInstalls'),d.activeInstalls||[]);
+  document.getElementById('funnel').innerHTML='<table><tr><td>步骤</td><td class="n">事件</td><td class="n">安装</td></tr>'+
+    Object.entries(d.funnel||{}).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.events}</td><td class="n">${v.installs}</td></tr>`).join('')+'</table>';
+  document.getElementById('labMissions').innerHTML=Object.entries(d.labMissions||{}).map(([mid,m])=>
+    `<div style="margin-bottom:8px"><b>${esc(mid)}</b> · 完成者 7 日回访 ${m.return7d.returned}/${m.return7d.eligible}（${m.return7d.rate}%）</div><table>`+
+    Object.entries(m.funnel).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.events} 次 / ${v.installs} 安装</td></tr>`).join('')+'</table>'
+  ).join('')||'暂无数据';
+  document.getElementById('sources').innerHTML='<table><tr><td>来源</td><td class="n">事件</td><td class="n">安装</td></tr>'+
+    Object.entries(d.sources||{}).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.events}</td><td class="n">${v.installs}</td></tr>`).join('')+'</table>';
+  document.getElementById('exportsReminders').innerHTML='<table>'+
+    `<tr><td>导出成功</td><td class="n">${d.exports?.events||0}</td><td class="n">${d.exports?.installs||0}</td></tr>`+
+    Object.entries(d.reminders||{}).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v.events}</td><td class="n">${v.installs}</td></tr>`).join('')+'</table>';
+  document.getElementById('errorHashes').innerHTML='<table><tr><td>errorHash</td><td class="n">事件</td><td class="n">安装</td></tr>'+
+    Object.entries(d.errorHashes||{}).map(([h,v])=>`<tr><td class="mono">${esc(h)}</td><td class="n">${v.events}</td><td class="n">${v.installs}</td></tr>`).join('')+'</table>';
   bars(document.getElementById('pages'),d.topPages);
   document.getElementById('recent').innerHTML='<table>'+d.recent.map(e=>
     `<tr><td class="mono">${esc(e.t)}</td><td>${esc(e.name)} · ${esc(e.platform)} v${esc(e.version)}<br><span class="mono">${esc(e.path)}</span></td></tr>`
@@ -230,10 +266,147 @@ def load_stats(days=90):
     return out
 
 
+def version_tuple(value):
+    parts = re.findall(r"\d+", str(value or ""))
+    return tuple(int(part) for part in parts[:3]) if parts else (0, 0, 0)
+
+
+def is_event_supported(e):
+    rule = EVENT_VERSIONS.get(str(e.get("name") or ""))
+    if not rule:
+        return True
+    if str(e.get("platform") or "") not in rule["platforms"]:
+        return False
+    return version_tuple(e.get("appVersion")) >= version_tuple(rule["introduced"])
+
+
 def is_test_or_probe(e):
     name = str(e.get("name") or "")
-    return (name.startswith(("test.", "probe.")) or name == "transport.probe"
+    return (name in MONITOR_EVENT_NAMES or name.startswith(("test.", "probe.")) or name == "transport.probe"
             or str(e.get("appVersion") or "") == "test")
+
+
+def should_store_event(e):
+    return not is_test_or_probe(e)
+
+
+def day_of(ts):
+    try:
+        return datetime.fromtimestamp(int(ts) / 1000).strftime("%Y-%m-%d")
+    except (ValueError, OSError, OverflowError):
+        return "-"
+
+
+def count_funnel(funnel):
+    return {name: {"events": value["events"], "installs": len(value["installs"])} for name, value in funnel.items()}
+
+
+LAB_MISSION_STEPS = ("lab.start", "lab.complete", "lab.card_save")
+
+
+def empty_lab_mission():
+    return {
+        "steps": {name: {"events": 0, "installs": set()} for name in LAB_MISSION_STEPS},
+        "quiz.complete": {"events": 0, "installs": set()},
+        "review.complete": {"events": 0, "installs": set()},
+        "completedDays": {},
+    }
+
+
+def summarize_lab_mission(m, days_by_install, cutoff):
+    eligible = 0
+    returned = 0
+    for iid, comp_days in m["completedDays"].items():
+        first = min(comp_days)
+        if first > cutoff:
+            continue
+        eligible += 1
+        first_dt = datetime.strptime(first, "%Y-%m-%d")
+        start = (first_dt + timedelta(days=1)).strftime("%Y-%m-%d")
+        end = (first_dt + timedelta(days=7)).strftime("%Y-%m-%d")
+        if any(start <= day <= end for day in days_by_install.get(iid, set())):
+            returned += 1
+    funnel = {
+        **count_funnel(m["steps"]),
+        "quiz.complete": {"events": m["quiz.complete"]["events"], "installs": len(m["quiz.complete"]["installs"])},
+        "review.complete": {"events": m["review.complete"]["events"], "installs": len(m["review.complete"]["installs"])},
+    }
+    return {
+        "funnel": funnel,
+        "return7d": {
+            "eligible": eligible,
+            "returned": returned,
+            "rate": round(returned / eligible * 100, 1) if eligible else 0,
+        },
+    }
+
+
+def load_excluded_installs():
+    try:
+        with open(EXCLUDED_INSTALLS_FILE, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    out = {}
+    for iid, cfg in data.items():
+        if isinstance(iid, str) and iid:
+            out[iid] = cfg if isinstance(cfg, dict) else {}
+    return out
+
+
+def manual_exclusion_reason(manual, iid, day):
+    cfg = manual.get(iid)
+    if cfg is None:
+        return None
+    start = str(cfg.get("from") or "")
+    end = str(cfg.get("to") or "")
+    if start and day < start:
+        return None
+    if end and day > end:
+        return None
+    return str(cfg.get("reason") or "manual_exclusion")
+
+
+def detect_anomalous_install_days(events, manual):
+    counts = {}
+    for e in events:
+        iid = e.get("installId")
+        if not iid:
+            continue
+        key = (str(iid), day_of(e.get("ts") or 0))
+        stat = counts.setdefault(key, {"events": 0, "wordAdd": 0, "pageView": 0})
+        stat["events"] += 1
+        name = e.get("name")
+        if name == "word.add":
+            stat["wordAdd"] += 1
+        elif name == "page.view":
+            stat["pageView"] += 1
+    excluded = {}
+    for (iid, day), stat in counts.items():
+        reason = manual_exclusion_reason(manual, iid, day)
+        if not reason:
+            if stat["wordAdd"] >= ANOMALY_WORD_ADD_PER_DAY and stat["pageView"] <= ANOMALY_WORD_ADD_MAX_PAGE_VIEW:
+                reason = "word_add_burst"
+            elif stat["events"] >= ANOMALY_EVENTS_PER_DAY:
+                reason = "events_burst"
+        if reason:
+            excluded[(iid, day)] = {
+                "installId": iid,
+                "id": iid[:8],
+                "day": day,
+                "events": stat["events"],
+                "wordAdd": stat["wordAdd"],
+                "pageView": stat["pageView"],
+                "reason": reason,
+            }
+    return excluded
+
+
+def event_install_day(e):
+    iid = e.get("installId")
+    return (str(iid) if iid else "", day_of(e.get("ts") or 0))
 
 
 def build_stats(days=90):
@@ -242,21 +415,39 @@ def build_stats(days=90):
     if cached and cached[0] > now_ts:
         return cached[1]
     all_events = load_stats(days)
-    events = [e for e in all_events if not is_test_or_probe(e)]
+    test_filtered = [e for e in all_events if not is_test_or_probe(e) and is_event_supported(e)]
+    manual_exclusions = load_excluded_installs()
+    excluded_map = detect_anomalous_install_days(test_filtered, manual_exclusions)
+    events = [e for e in test_filtered if event_install_day(e) not in excluded_map]
+    anomalous_payload = [
+        {k: item[k] for k in ("id", "day", "events", "wordAdd", "pageView", "reason")}
+        for item in sorted(excluded_map.values(), key=lambda x: (-x["events"], x["day"], x["id"]))[:ANOMALY_DETAIL_LIMIT]
+    ]
     today = datetime.now().strftime("%Y-%m-%d")
     by_day, by_event, by_platform, by_version, by_page = {}, {}, {}, {}, {}
+    by_day_platform = {}
     installs, sessions, today_count = set(), set(), 0
     platform_activity = {}
+    first_seen = {}
+    active_by_day = {}
+    days_by_install = {}
+    funnel = {name: {"events": 0, "installs": set()} for name in ("word.add", "review.start", "review.answer", "review.complete", "export.success")}
+    funnel_by_platform = {}
+    error_hashes = {}
+    sources = {}
+    reminders = {name: {"events": 0, "installs": set()} for name in ("reminder.subscribe", "reminder.push", "reminder.click")}
+    exports = {"events": 0, "installs": set()}
+    lab_missions = {}
+
     for e in events:
         name = str(e.get("name") or "unknown")
         platform = str(e.get("platform") or "unknown")
         version = str(e.get("appVersion") or "-")
         ts = e.get("ts") or 0
-        try:
-            day = datetime.fromtimestamp(int(ts) / 1000).strftime("%Y-%m-%d")
-        except (ValueError, OSError, OverflowError):
-            day = "-"
+        day = day_of(ts)
         by_day[day] = by_day.get(day, 0) + 1
+        day_platform = by_day_platform.setdefault(platform, {})
+        day_platform[day] = day_platform.get(day, 0) + 1
         by_event[name] = by_event.get(name, 0) + 1
         by_platform[platform] = by_platform.get(platform, 0) + 1
         by_version[version] = by_version.get(version, 0) + 1
@@ -274,12 +465,50 @@ def build_stats(days=90):
             installs.add(iid)
             activity["installs"].add(iid)
             activity["days"].setdefault(iid, set()).add(day)
+            days_by_install.setdefault(iid, set()).add(day)
+            if iid not in first_seen or day < first_seen[iid]:
+                first_seen[iid] = day
+            active_by_day.setdefault(day, set()).add(iid)
+            if name in funnel:
+                funnel[name]["events"] += 1
+                funnel[name]["installs"].add(iid)
+                fp = funnel_by_platform.setdefault(platform, {n: {"events": 0, "installs": set()} for n in ("word.add", "review.complete", "export.success")})
+                if name in fp:
+                    fp[name]["events"] += 1
+                    fp[name]["installs"].add(iid)
             if name == "app.launch":
                 activity["launch"].add(iid)
             elif name == "word.add":
                 activity["word_add"].add(iid)
             elif name == "feature.focus_open":
                 activity["focus"].add(iid)
+            elif name == "bug.error":
+                error_hash = str((e.get("data") or {}).get("errorHash") or "unknown")
+                err = error_hashes.setdefault(error_hash, {"events": 0, "installs": set()})
+                err["events"] += 1
+                err["installs"].add(iid)
+            elif name == "source.landing":
+                source = str((e.get("data") or {}).get("source") or "direct/unknown")
+                item = sources.setdefault(source, {"events": 0, "installs": set()})
+                item["events"] += 1
+                item["installs"].add(iid)
+            elif name in reminders:
+                reminders[name]["events"] += 1
+                reminders[name]["installs"].add(iid)
+            elif name in ("export.success", "data.export"):
+                exports["events"] += 1
+                exports["installs"].add(iid)
+            data_label = str((e.get("data") or {}).get("label") or "")
+            if name in LAB_MISSION_STEPS and data_label:
+                m = lab_missions.setdefault(data_label, empty_lab_mission())
+                m["steps"][name]["events"] += 1
+                m["steps"][name]["installs"].add(iid)
+                if name == "lab.complete":
+                    m["completedDays"].setdefault(iid, set()).add(day)
+            elif name in ("quiz.complete", "review.complete") and data_label.startswith("lab:"):
+                m = lab_missions.setdefault(data_label[4:], empty_lab_mission())
+                m[name]["events"] += 1
+                m[name]["installs"].add(iid)
         sid = e.get("sessionId")
         if sid:
             sid = str(sid)
@@ -287,6 +516,22 @@ def build_stats(days=90):
             activity["sessions"].add(sid)
         if day == today:
             today_count += 1
+
+    daily_installs = sorted((day, sum(1 for first in first_seen.values() if first == day)) for day in first_seen.values())
+    active_installs = sorted((day, len(ids)) for day, ids in active_by_day.items())
+    cutoff = (datetime.now() - timedelta(days=7)).strftime("%Y-%m-%d")
+    eligible = sum(1 for first in first_seen.values() if first <= cutoff)
+    returned = sum(
+        1 for iid, first in first_seen.items()
+        if any(first < day <= (datetime.strptime(first, "%Y-%m-%d") + timedelta(days=7)).strftime("%Y-%m-%d")
+               for day in days_by_install.get(iid, set()))
+    )
+    return7d = {
+        "eligible": eligible,
+        "returned": returned,
+        "rate": round(returned / eligible * 100, 1) if eligible else 0,
+    }
+    lab_mission_stats = {mid: summarize_lab_mission(m, days_by_install, cutoff) for mid, m in lab_missions.items()}
     top = lambda d, n=12: sorted(d.items(), key=lambda kv: kv[1], reverse=True)[:n]
     platform_stats = sorted((
         {
@@ -310,13 +555,27 @@ def build_stats(days=90):
         "today": today_count,
         "uniques": len(installs),
         "sessions": len(sessions),
-        "excludedEvents": len(all_events) - len(events),
+        "excludedEvents": len(all_events) - len(test_filtered),
+        "excludedAnomalousEvents": len(test_filtered) - len(events),
+        "anomalousInstalls": anomalous_payload,
         "pageCount": len(by_page),
         "byDay": sorted(by_day.items())[-days:],
+        "byDayPlatform": {p: sorted(rows.items())[-days:] for p, rows in sorted(by_day_platform.items())},
         "byEvent": top(by_event),
         "byPlatform": top(by_platform, 6),
         "byVersion": top(by_version, 8),
         "platformStats": platform_stats,
+        "dailyInstalls": daily_installs,
+        "activeInstalls": active_installs,
+        "funnel": count_funnel(funnel),
+        "funnelByPlatform": {p: count_funnel(f) for p, f in funnel_by_platform.items()},
+        "return7d": return7d,
+        "labMissions": lab_mission_stats,
+        "exports": {"events": exports["events"], "installs": len(exports["installs"])},
+        "reminders": count_funnel(reminders),
+        "errorHashes": top({h: v["events"] for h, v in error_hashes.items()}, 10),
+        "errorInstalls": {h: len(v["installs"]) for h, v in error_hashes.items()},
+        "sources": count_funnel(sources),
         "topPages": top(by_page, 12),
         "recent": [
             {

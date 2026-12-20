@@ -7,6 +7,7 @@ import MyListItem from './MyListItem.vue'
 import { useWordsStore } from '@/stores/words'
 import { useGoalStore } from '@/stores/goal'
 import type { Word } from '@/types/words'
+import { AI_ASSISTANT_STORAGE_KEY, writeAiAssistantEnabled } from '@/utils/ai-assistant-flag'
 
 const mocks = vi.hoisted(() => ({ trackEvent: vi.fn() }))
 vi.mock('@/utils/stats', () => ({ trackEvent: mocks.trackEvent }))
@@ -31,6 +32,8 @@ function makeWord(text: string, overrides: Partial<Word> = {}): Word {
 }
 
 describe('MyListItem', () => {
+  beforeEach(() => localStorage.clear())
+
   it('词组显示时应保留中间空格', () => {
     const word = makeWord('take care')
     const wrapper = mount(MyListItem, {
@@ -49,6 +52,85 @@ describe('MyListItem', () => {
     const wordText = wrapper.find('.word-components').text()
     expect(wordText).toBe('take care')
     expect(wordText).not.toBe('takecare')
+  })
+
+  it('历史/自定义 itemType=word 的多词文本也保留空格', () => {
+    const word = makeWord('take care of', { itemType: 'word' })
+    const wrapper = mount(MyListItem, {
+      props: { word, modelValue: word },
+      global: {
+        plugins: [createTestingPinia()],
+        stubs: { 'el-tooltip': { template: '<span><slot /></span>' } },
+      },
+    })
+
+    expect(wrapper.find('.word-components').text()).toBe('take care of')
+    wrapper.unmount()
+  })
+
+  it('AI 总开关关闭时不显示卡片 AI 入口', () => {
+    const word = makeWord('shop')
+    const wrapper = mount(MyListItem, {
+      props: { word, modelValue: word },
+      global: {
+        plugins: [createTestingPinia()],
+        stubs: { 'el-tooltip': { template: '<span><slot /></span>' } },
+      },
+    })
+
+    expect(wrapper.find('.letter-memory-action').exists()).toBe(false)
+    expect(wrapper.find('.operate .letter-memory-action').exists()).toBe(false)
+  })
+
+  it('AI 总开关变更后同步显示或隐藏入口', async () => {
+    localStorage.setItem(AI_ASSISTANT_STORAGE_KEY, '1')
+    const word = makeWord('shop')
+    const wrapper = mount(MyListItem, {
+      props: { word, modelValue: word },
+      global: {
+        plugins: [createTestingPinia()],
+        stubs: { 'el-tooltip': { template: '<span><slot /></span>' } },
+      },
+    })
+    expect(wrapper.find('.letter-memory-action').exists()).toBe(true)
+
+    writeAiAssistantEnabled(false)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('.letter-memory-action').exists()).toBe(false)
+  })
+
+  it('AI 学词入口放在标题区，不挤占底部复习操作', () => {
+    localStorage.setItem(AI_ASSISTANT_STORAGE_KEY, '1')
+    const word = makeWord('shop')
+    const wrapper = mount(MyListItem, {
+      props: { word, modelValue: word },
+      global: {
+        plugins: [createTestingPinia()],
+        stubs: { 'el-tooltip': { template: '<span><slot /></span>' } },
+      },
+    })
+
+    expect(wrapper.find('.word .letter-memory-action').exists()).toBe(true)
+    expect(wrapper.find('.operate .letter-memory-action').exists()).toBe(false)
+    expect(wrapper.findAll('.operate-group')[0].findAll('.iconHover')).toHaveLength(2)
+    wrapper.unmount()
+  })
+
+  it('点击 AI 学词时发出当前单词 ID', async () => {
+    localStorage.setItem(AI_ASSISTANT_STORAGE_KEY, '1')
+    const word = makeWord('shop')
+    const wrapper = mount(MyListItem, {
+      props: { word, modelValue: word },
+      global: {
+        plugins: [createTestingPinia()],
+        stubs: { 'el-tooltip': { template: '<span><slot /></span>' } },
+      },
+    })
+
+    await wrapper.find('.letter-memory-action').trigger('click')
+
+    expect(wrapper.emitted('ai-tutor')).toEqual([[word._id]])
+    expect(wrapper.emitted('letter-memory')).toBeUndefined()
   })
 
   it('点击认识时记录一次复习作答', async () => {

@@ -21,6 +21,7 @@ import {
   submitFeedback,
   getStatsStatus,
   getLocalErrors,
+  findLocalErrorsByHash,
   clearLocalErrors,
 } from '@/utils/stats'
 
@@ -165,6 +166,16 @@ describe('stats（自建端点）', () => {
       await flush()
       expect(globalThis.fetch).toHaveBeenCalled()
     })
+
+    it('Electron E2E 运行时禁用标记生效，且不受持久化偏好回填清理影响', async () => {
+      ;(globalThis as any).window.electronAPI = { statsOptOut: true }
+      applyPersistedStatsPrefs({})
+      applyPersistedStatsPrefs({ excluded: false })
+      await initStats()
+      await flush()
+      expect((globalThis.fetch as any).mock.calls.filter((c: any[]) => c[1]?.body)).toHaveLength(0)
+      expect(getStatsStatus()).toBe('excluded')
+    })
   })
 
   describe('getStatsStatus', () => {
@@ -295,9 +306,20 @@ describe('stats（自建端点）', () => {
       expect(p.data.source).toBe('js')
       expect(p.data.message).toBeUndefined() // 原文不出设备（苹果诊断模式）
       expect(p.data.errorHash).toMatch(/^[0-9a-f]+$/)
-      expect(p.data.clientVersion).toBe('8.0.2')
+      expect(p.data.clientVersion).toBeUndefined()
       expect(p.data.runtime).toEqual(expect.any(String))
       expect(p.data.errorName).toBe('Error')
+    })
+
+    it('errorHash 可定位本机错误日志，且不上传错误原文', async () => {
+      await trackError('js', new Error('hash-locate-error'), '/word')
+      await flush()
+      const p = sentEvents().find(x => x.name === 'bug.error')
+      const matches = findLocalErrorsByHash(p.data.errorHash)
+      expect(matches).toHaveLength(1)
+      expect(matches[0]).toMatchObject({ source: 'js', message: 'hash-locate-error', page: '/word', errorHash: p.data.errorHash })
+      expect(findLocalErrorsByHash('missing-hash')).toHaveLength(0)
+      expect(JSON.stringify(p.data)).not.toContain('hash-locate-error')
     })
 
     it('同源同消息会话内去重', async () => {

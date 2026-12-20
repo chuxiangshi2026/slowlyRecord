@@ -1,21 +1,23 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
-import type { MobileMemoryPalace, MobilePalace, MobilePalaceLocus, MobilePegItem } from './useUtils/types'
+import type { KnowledgePack, MobileMemoryPalace, MobilePalace, MobilePalaceLocus, MobilePegItem, MobileTextArticle } from './useUtils/types'
 import { recordTombstone } from './useUtils/sync-tombstone'
 import { getDbAdapter } from '@/adapters/index'
 import { getMemoryFirmness } from '@/utils/memory-firmness'
 import {
+  chunkArticleContent,
   isPegDue,
   markPegForgotten,
   markPegRemembered,
   mergePalaceList,
   mergePegItemList,
+  pegPackToLoci,
 } from '../utils/memory-palace'
 
 /**
  * 记忆宫殿 store（移动端）
  *
- * 支持宫殿与桩位的创建/编辑（含导入桩库后的批量添加）、巡视自评。
+ * 支持知识包建宫殿、文章切块挂载、自由文本/数字内容与助记，以及巡视自评。
  * 存储 doc id 与桌面端一致：
  * - `memory_palace_palaces`：所有宫殿（含桩图 dataURL，走 MiniProgramDbAdapter 900KB 自动分块）
  * - `memory_palace_pegs_<palaceId>`：每宫殿的桩挂载（含巡视 SRS 进度）
@@ -153,6 +155,17 @@ export const useMemoryPalace = defineStore('mobileMemoryPalace', () => {
     return palace
   }
 
+  /** 任意知识包 → 宫殿桩位；usableAsPeg 只影响内置桩库分类，不限制用户使用 */
+  function createPalaceFromPack(pack: KnowledgePack): MobilePalace {
+    const loci = pegPackToLoci(pack).map((locus, index) => ({
+      order: index + 1,
+      name: locus.name,
+      description: locus.description,
+      imageUrl: locus.imageUrl,
+    }))
+    return createPalace(pack.name, loci, pack.id)
+  }
+
   /** 更新宫殿名称 */
   function updatePalace(palaceId: string, name: string) {
     load()
@@ -279,6 +292,37 @@ export const useMemoryPalace = defineStore('mobileMemoryPalace', () => {
     persistPegs(palaceId)
   }
 
+  /** 文章按句/段切块挂到空桩，保留与桌面端一致的 contentRef 引用 */
+  function mountArticle(
+    palaceId: string,
+    article: MobileTextArticle,
+    mode: 'sentence' | 'paragraph',
+  ): { mounted: number; totalChunks: number } {
+    load()
+    const palace = getPalace(palaceId)
+    const chunks = chunkArticleContent(article.content, mode)
+    if (!palace || chunks.length === 0) return { mounted: 0, totalChunks: chunks.length }
+
+    const occupied = new Set(pegsOf(palaceId).map(p => p.locusOrder))
+    const freeLoci = [...palace.loci]
+      .sort((a, b) => a.order - b.order)
+      .filter(locus => !occupied.has(locus.order))
+    const items = chunks.slice(0, freeLoci.length).map((_, chunkIndex) => ({
+      _id: `peg_${palaceId}_${freeLoci[chunkIndex].order}`,
+      palaceId,
+      locusOrder: freeLoci[chunkIndex].order,
+      contentRef: { type: 'text-article' as const, articleId: article._id, chunkIndex, mode },
+    }))
+    if (items.length > 0) {
+      pegsMap.value = {
+        ...pegsMap.value,
+        [palaceId]: [...pegsOf(palaceId), ...items].sort((a, b) => a.locusOrder - b.locusOrder),
+      }
+      persistPegs(palaceId)
+    }
+    return { mounted: items.length, totalChunks: chunks.length }
+  }
+
   /** 给桩挂内容（纯文字 + 助记） */
   function setPegContent(palaceId: string, locusOrder: number, freeText: string, mnemonic?: string) {
     load()
@@ -379,6 +423,7 @@ export const useMemoryPalace = defineStore('mobileMemoryPalace', () => {
     collectSync,
     restoreSync,
     createPalace,
+    createPalaceFromPack,
     updatePalace,
     deletePalace,
     addLocus,
@@ -386,6 +431,7 @@ export const useMemoryPalace = defineStore('mobileMemoryPalace', () => {
     removeLocus,
     moveLocus,
     replaceLoci,
+    mountArticle,
     setPegContent,
     removePegContent,
   }

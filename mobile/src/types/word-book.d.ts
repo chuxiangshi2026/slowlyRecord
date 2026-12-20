@@ -122,3 +122,46 @@ export interface WordBookBook {
   ctime: number
   utime: number
 }
+
+export interface WordBookContentPackWord {
+  text: string
+  explains: string
+  phonetic?: string
+  note?: string
+  examples?: { english: string; chinese: string }[]
+  memoryTip?: string
+  freq?: number
+}
+
+export interface WordBookContentPackPage {
+  name: string
+  order: number
+  key: WordBookKey
+  language?: string
+  note?: string
+  words: WordBookContentPackWord[]
+}
+
+export interface WordBookContentPackChapter {
+  name: string
+  order: number
+  pages: WordBookContentPackPage[]
+}
+
+export interface WordBookContentPackBook {
+  name: string
+  desc?: string
+  chapters: WordBookContentPackChapter[]
+}
+
+export interface WordBookContentPackMeta {
+  id: string
+  version: number
+  name: string
+  description: string
+  file: string
+}
+
+export interface WordBookContentPack extends WordBookContentPackMeta {
+  book: WordBookContentPackBook
+}

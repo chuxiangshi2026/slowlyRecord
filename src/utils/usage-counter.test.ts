@@ -1,5 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { isOverDailyLimit, incrementUsageCounter, getCurrentUsageCount } from './usage-counter'
+import {
+  isOverDailyLimit,
+  incrementUsageCounter,
+  getCurrentUsageCount,
+  hasCustomApiKey,
+  isFreeOcrPlatform,
+} from './usage-counter'
 
 // Mock constants
 vi.mock('@/constants', () => ({
@@ -11,9 +17,14 @@ vi.mock('@/constants', () => ({
 }))
 
 // Mock words store (for hasCustomApiKey)
+const mockStoreState = vi.hoisted(() => ({
+  apiKeys: {} as Record<string, { appkey: string; key: string }>,
+  ocrKeys: {} as Record<string, { appkey: string; key: string }>,
+}))
 vi.mock('@/stores/words.ts', () => ({
   useWordsStore: vi.fn(() => ({
-    getApiKey: vi.fn(() => ({ appkey: '', key: '' })),
+    getApiKey: (platform: string) => mockStoreState.apiKeys[platform] || { appkey: '', key: '' },
+    getOcrApiKey: (platform: string) => mockStoreState.ocrKeys[platform] || { appkey: '', key: '' },
   }))
 }))
 
@@ -49,6 +60,8 @@ describe('usage-counter', () => {
     localStorageMock.clear()
     vi.clearAllMocks()
     mockDate = '2024-06-15'
+    mockStoreState.apiKeys = {}
+    mockStoreState.ocrKeys = {}
   })
 
   describe('isOverDailyLimit', () => {
@@ -199,6 +212,51 @@ describe('usage-counter', () => {
 
       expect(getCurrentUsageCount('ocr')).toBe(2)
       expect(getCurrentUsageCount('translation')).toBe(1)
+    })
+  })
+
+  describe('自配额度判定', () => {
+    it.each([
+      'openai',
+      'custom',
+      'deepseek',
+      'qwen',
+      'kimi',
+      'glm',
+      'minimax',
+      'hunyuan',
+      'qiniu',
+      'spark',
+    ])('%s 翻译仅填 appkey 即视为使用自有额度', (platform) => {
+      mockStoreState.apiKeys[platform] = { appkey: 'sk-user-provided', key: '' }
+      expect(hasCustomApiKey(platform as any)).toBe(true)
+    })
+
+    it.each(['deepseek', 'glm'])('%s 翻译仅填 appkey 时不计每日免费额度', (platform) => {
+      mockStoreState.apiKeys[platform] = { appkey: 'sk-user-provided', key: '' }
+      expect(isFreeOcrPlatform(platform)).toBe(false)
+    })
+
+    it.each(['deepseek', 'glm'])('%s OCR 槽仅填 appkey 时也不计每日免费额度', (platform) => {
+      mockStoreState.ocrKeys[platform] = { appkey: 'sk-user-provided', key: '' }
+      expect(isFreeOcrPlatform(platform)).toBe(false)
+    })
+
+    it('DeepSeek/GLM 完全未配 Key 时仍是免费额度平台', () => {
+      expect(hasCustomApiKey('deepseek')).toBe(false)
+      expect(hasCustomApiKey('glm')).toBe(false)
+      expect(isFreeOcrPlatform('deepseek')).toBe(true)
+      expect(isFreeOcrPlatform('glm')).toBe(true)
+    })
+
+    it('传统引擎仍按 appkey 与 key 双字段判定', () => {
+      mockStoreState.apiKeys.youdao = { appkey: 'yd-app', key: '' }
+      expect(hasCustomApiKey('youdao')).toBe(false)
+      mockStoreState.ocrKeys.youdao = { appkey: 'yd-app', key: '' }
+      expect(isFreeOcrPlatform('youdao')).toBe(true)
+
+      mockStoreState.ocrKeys.youdao = { appkey: 'yd-app', key: 'yd-secret' }
+      expect(isFreeOcrPlatform('youdao')).toBe(false)
     })
   })
 })

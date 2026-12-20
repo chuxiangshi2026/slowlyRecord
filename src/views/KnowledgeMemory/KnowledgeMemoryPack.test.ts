@@ -7,6 +7,7 @@ import '@testing-library/jest-dom'
 import { flushPromises } from '@vue/test-utils'
 import KnowledgeMemoryPack from './KnowledgeMemoryPack.vue'
 import { useKnowledgeMemoryStore } from '@/stores/knowledgeMemory'
+import { useMemoryPalaceStore } from '@/stores/memoryPalace'
 
 const hoisted = vi.hoisted(() => {
   return {
@@ -82,6 +83,7 @@ async function setup(packId: string, items: any[], options: { enterPractice?: bo
   setActivePinia(pinia)
 
   const store = useKnowledgeMemoryStore(pinia)
+  const palaceStore = useMemoryPalaceStore(pinia)
   const pack = {
     id: packId,
     name: '测试知识包',
@@ -103,6 +105,7 @@ async function setup(packId: string, items: any[], options: { enterPractice?: bo
     routes: [
       { path: '/', component: { template: '<div />' } },
       { path: '/knowledge-memory/:id', component: KnowledgeMemoryPack },
+      { path: '/memory-palace/:id', component: { template: '<div>宫殿详情</div>' } },
     ],
   })
   await router.push(`/knowledge-memory/${packId}`)
@@ -128,7 +131,7 @@ async function setup(packId: string, items: any[], options: { enterPractice?: bo
     await flushPromises()
   }
 
-  return { ...result, store, printSpy }
+  return { ...result, store, palaceStore, router, printSpy }
 }
 
 describe('KnowledgeMemoryPack', () => {
@@ -147,6 +150,23 @@ describe('KnowledgeMemoryPack', () => {
     expect(screen.getByText('已掌握')).toBeInTheDocument()
     expect(screen.getByText('待复习')).toBeInTheDocument()
     expect(screen.getByText('当前进度')).toBeInTheDocument()
+  })
+
+  it('普通知识包可通过「用记忆宫殿」生成宫殿并进入详情', async () => {
+    const { palaceStore, router } = await setup('ordinary-pack', [
+      { id: 'i1', question: 'Q1', answer: 'A1' },
+    ], { enterPractice: false })
+    palaceStore.importPackAsPalace = vi.fn(() => Promise.resolve({
+      result: { ok: true, id: 'palace-1' },
+      palace: { _id: 'palace-1', name: '普通知识宫殿' },
+    })) as any
+
+    await fireEvent.click(screen.getByText('用记忆宫殿'))
+
+    await waitFor(() => {
+      expect(palaceStore.importPackAsPalace).toHaveBeenCalledWith('ordinary-pack')
+      expect(router.currentRoute.value.path).toBe('/memory-palace/palace-1')
+    })
   })
 
   it('四选一模式：选择答案后显示反馈并标记进度', async () => {

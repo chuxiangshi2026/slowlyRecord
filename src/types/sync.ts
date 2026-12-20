@@ -38,6 +38,12 @@ export interface SyncUserSettings {
   shortcutEnabled: boolean
   translationPlatform: string
   ocrPlatform: string
+  /** AI 助手独立选择；空串表示未选择，不表示使用 uTools AI */
+  aiProvider?: string
+  aiModel?: string
+  /** 翻译与 OCR 各自当前 provider 的模型覆盖，空串使用凭据默认模型 */
+  translationModel?: string
+  ocrModel?: string
   memoryFirmness: string
   keys: Record<string, { appkey: string; key: string }>
   ocrKeys: Record<string, { appkey: string; key: string }>

@@ -45,6 +45,18 @@ export interface WordBookRoundOptions {
   practice?: boolean
 }
 
+export type WordBookContentPackTarget =
+  | { type: 'new'; name?: string }
+  | { type: 'book'; bookId: string }
+  | { type: 'chapter'; bookId: string; chapterId: string }
+
+export interface WordBookContentPackImportResult {
+  bookId: string
+  chapterId: string
+  pageId: string
+  pageCount: number
+}
+
 export const useWordBookStore = defineStore('wordBook', () => {
   const books = ref<WordBookBook[]>([])
   const chapters = ref<WordBookChapter[]>([])
@@ -460,6 +472,100 @@ export const useWordBookStore = defineStore('wordBook', () => {
     }
   }
 
+  /** 导入预编排内容包：可筛选页面，并追加到新词集、已有词集或已有章节 */
+  async function importContentPack(
+    data: WordBookShareBook,
+    target: WordBookContentPackTarget,
+    selectedPageKeys?: string[],
+  ): Promise<WordBookItemResult<WordBookContentPackImportResult>> {
+    const selected = selectedPageKeys ? new Set(selectedPageKeys) : null
+    const selectedChapters = data.chapters.flatMap((chapter, chapterIndex) => {
+      const chapterPages = chapter.pages.filter((_, pageIndex) => !selected || selected.has(`${chapterIndex}:${pageIndex}`))
+      return chapterPages.length ? [{ ...chapter, pages: [...chapterPages].sort((a, b) => a.order - b.order) }] : []
+    }).sort((a, b) => a.order - b.order)
+    const pageCount = selectedChapters.reduce((count, chapter) => count + chapter.pages.length, 0)
+    if (!pageCount) return { ok: false, message: '请至少选择一个学习页' }
+
+    let destinationBook: WordBookBook
+    let createdBook = false
+    if (target.type === 'new') {
+      const result = await createBook(target.name?.trim() || data.name, { desc: data.desc })
+      if (!result.ok || !result.item) return { ok: false, message: result.message || '创建词集失败' }
+      destinationBook = result.item
+      createdBook = true
+    } else {
+      const book = getBook(target.bookId)
+      if (!book) return { ok: false, message: '目标词集不存在' }
+      destinationBook = book
+    }
+
+    const fixedChapter = target.type === 'chapter' ? getChapter(target.chapterId) : undefined
+    if (target.type === 'chapter' && (!fixedChapter || fixedChapter.bookId !== destinationBook._id)) {
+      if (createdBook) await deleteBook(destinationBook._id)
+      return { ok: false, message: '目标章节不存在或不匹配' }
+    }
+
+    const createdChapterIds: string[] = []
+    const createdPageIds: string[] = []
+    let firstChapterId = ''
+    let firstPageId = ''
+
+    const appendPage = async (chapterId: string, page: WordBookShareBook['chapters'][number]['pages'][number]) => {
+      const result = await createPage({
+        bookId: destinationBook._id,
+        chapterId,
+        name: page.name,
+        key: { ...page.key },
+        words: page.words.map(word => ({
+          sourceId: '',
+          text: word.text,
+          explains: word.explains,
+          ...(word.phonetic ? { phonetic: word.phonetic } : {}),
+          ...(word.note ? { note: word.note } : {}),
+          ...(word.examples?.length ? { examples: word.examples.map(example => ({ ...example })) } : {}),
+          ...(word.memoryTip ? { memoryTip: word.memoryTip } : {}),
+          ...(typeof word.freq === 'number' ? { freq: word.freq } : {}),
+        })),
+        source: { bankName: data.name, filter: { contentPack: true }, ...(page.language ? { language: page.language } : {}) },
+        note: page.note,
+      })
+      if (!result.ok || !result.item) throw new Error(result.message || '导入学习页失败')
+      createdPageIds.push(result.item._id)
+      if (!firstPageId) {
+        firstChapterId = chapterId
+        firstPageId = result.item._id
+      }
+    }
+
+    try {
+      if (target.type === 'chapter') {
+        for (const chapter of selectedChapters) {
+          for (const page of chapter.pages) await appendPage(fixedChapter!._id, page)
+        }
+      } else {
+        for (const chapter of selectedChapters) {
+          const result = await createChapter(destinationBook._id, chapter.name)
+          if (!result.ok || !result.item) throw new Error(result.message || '导入章节失败')
+          createdChapterIds.push(result.item._id)
+          for (const page of chapter.pages) await appendPage(result.item._id, page)
+        }
+      }
+      return {
+        ok: true,
+        item: { bookId: destinationBook._id, chapterId: firstChapterId, pageId: firstPageId, pageCount },
+      }
+    } catch (error) {
+      if (createdBook) {
+        await deleteBook(destinationBook._id)
+      } else {
+        for (const pageId of createdPageIds.reverse()) await deletePage(pageId)
+        for (const chapterId of createdChapterIds.reverse()) await deleteChapter(chapterId)
+        await loadAll(true)
+      }
+      return { ok: false, message: error instanceof Error ? error.message : '导入内容包失败' }
+    }
+  }
+
   /** 保存一轮复习；练习模式不改变正式复习时间 */
   async function completeRound(
     pageId: string,
@@ -544,6 +650,7 @@ export const useWordBookStore = defineStore('wordBook', () => {
     splitPageAtIndex,
     duplicateBook,
     importSharedBook,
+    importContentPack,
     completeRound,
     completePage,
   }

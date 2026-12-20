@@ -19,45 +19,51 @@
             <div class="g-title">{{ starterImporting ? '导入中…' : '先用 50 词轻量体验' }}</div>
             <div class="g-desc">取自四级词库前 50 词，导入即可复习</div>
           </div>
+          <span class="g-cta">{{ starterImporting ? '导入中…' : '免费开始 →' }}</span>
         </button>
         <template v-if="isWebEnv">
-          <div class="guide-card" @click="emptyAddVisible = true">
+          <button type="button" class="guide-card" @click="emptyAddVisible = true">
             <span class="g-icon">✍️</span>
             <div>
               <div class="g-title">输入或粘贴单词</div>
               <div class="g-desc">自动翻译并加入词库，可一次粘贴多个</div>
             </div>
-          </div>
-          <div class="guide-card" @click="openImportFromWordBank()">
+            <span class="g-cta">手动添加 →</span>
+          </button>
+          <button type="button" class="guide-card" @click="openImportFromWordBank()">
             <span class="g-icon">📚</span>
             <div>
               <div class="g-title">导入内置词库</div>
               <div class="g-desc">30+ 主题词表，即刻开始复习</div>
             </div>
-          </div>
+            <span class="g-cta">选择词库 →</span>
+          </button>
         </template>
         <template v-else>
-          <div class="guide-card" @click="showCollectTip('划词添加', '在任意应用选中文字后呼出 uTools，选择「划词添加」即可收入词库')">
+          <button type="button" class="guide-card" @click="showCollectTip('划词添加', '在任意应用选中文字后呼出 uTools，选择「划词添加」即可收入词库')">
             <span class="g-icon">✍️</span>
             <div>
               <div class="g-title">划词添加</div>
               <div class="g-desc">任意界面选中文字，呼出 uTools 一键收入词库</div>
             </div>
-          </div>
-          <div class="guide-card" @click="showCollectTip('截图添加', '截图或复制图片后呼出 uTools，选择「截图添加」，OCR 识别批量收入词库')">
+            <span class="g-cta">查看 →</span>
+          </button>
+          <button type="button" class="guide-card" @click="showCollectTip('截图添加', '截图或复制图片后呼出 uTools，选择「截图添加」，OCR 识别批量收入词库')">
             <span class="g-icon">📷</span>
             <div>
               <div class="g-title">截图添加</div>
               <div class="g-desc">截图后呼出 uTools「截图添加」，OCR 批量收入</div>
             </div>
-          </div>
-          <div class="guide-card" @click="openImportFromWordBank()">
+            <span class="g-cta">查看 →</span>
+          </button>
+          <button type="button" class="guide-card" @click="openImportFromWordBank()">
             <span class="g-icon">📚</span>
             <div>
               <div class="g-title">导入内置词库</div>
               <div class="g-desc">30+ 主题词表，即刻开始复习</div>
             </div>
-          </div>
+            <span class="g-cta">选择词库 →</span>
+          </button>
         </template>
       </div>
       <div class="empty-actions">
@@ -139,6 +145,7 @@
                   @toggle-explained="showExplained = -1"
                   @answered="onItemAnswered"
                   @activate="onItemActivate"
+                  @ai-tutor="openAiTutor"
                   :showExplained="showExplained"
                   :is-current="wordsStore.shortcutEnabled && item._id === currentWordId"
                   :word-index="rowIndex * gridItems + colIndex"
@@ -171,6 +178,8 @@
     <!-- 抽屉组件化   -->
     <DetailDrawer v-model="drawerVisible" :title="title" :detail-id="currentId"/>
   </div>
+
+  <AiAssistantDialog v-model="wordAiDialogVisible" :word="activeAiWord" @open-settings="openAiModelSettings" />
 
   <WordBookCreateDialog
       v-model="wordBookCreateVisible"
@@ -509,8 +518,10 @@ import {ElMessage, ElLoading, ElMessageBox} from "element-plus";
 import type {Word} from "@/types/words";
 
 import {useWordsStore} from "@/stores/words.ts";
+import {isWordMastered} from "@/utils/srs";
 import DetailDrawer from "@/views/Word/components/DetailDrawer.vue";
 import MyListItem from "@/views/Word/components/MyListItem.vue";
+import AiAssistantDialog from "@/components/AiAssistantDialog.vue";
 import WordFilter from "@/views/Word/components/WordFilter.vue";
 import type { FilterState } from "@/views/Word/components/WordFilter.vue";
 import WordBookCreateDialog from '@/views/WordBook/WordBookCreateDialog.vue';
@@ -934,6 +945,7 @@ let lastHandledFocusModeActionAt = 0;
 let ignoreMousePollTimer: any = null;
 let lastPolledIgnoreMouse: boolean | null = null;
 let warnedMissingIgnoreMouseApi = false;
+let warnedIgnoreMouseError = false;
 
 // 处理子窗口状态保存
 let focusWindowState = {
@@ -1008,15 +1020,22 @@ const setFocusWindowMouseIgnore = (shouldIgnore: boolean) => {
     return;
   }
 
-  if (shouldIgnore) {
-    focusWindow.setIgnoreMouseEvents(true, { forward: true });
-  } else {
-    focusWindow.setIgnoreMouseEvents(false);
-    if (typeof focusWindow.focus === 'function') {
-      focusWindow.focus();
+  try {
+    if (shouldIgnore) {
+      focusWindow.setIgnoreMouseEvents(true, { forward: true });
+    } else {
+      focusWindow.setIgnoreMouseEvents(false);
+      if (typeof focusWindow.focus === 'function') {
+        focusWindow.focus();
+      }
+    }
+    lastPolledIgnoreMouse = shouldIgnore;
+  } catch (e) {
+    if (!warnedIgnoreMouseError) {
+      console.error('[focusLock] 切换鼠标穿透失败:', e);
+      warnedIgnoreMouseError = true;
     }
   }
-  lastPolledIgnoreMouse = shouldIgnore;
 };
 
 const startIgnoreMousePoll = () => {
@@ -1799,15 +1818,6 @@ const startFocusModeSync = (initialAlwaysOnTop: boolean, initialEdgeStickEnabled
         lastSyncedLocked = true;
         startIgnoreMousePoll();
       }
-
-      // 锁定状态下周期性帮子窗口保持焦点，确保快捷键可用
-      if (lastSyncedLocked && focusWindow && !focusWindow.isDestroyed?.()) {
-        try {
-          if (typeof focusWindow.isFocused === 'function' && !focusWindow.isFocused()) {
-            focusWindow.focus();
-          }
-        } catch (e) {}
-      }
     } catch (e) {
       console.error('[focusModeSync] 同步专注模式设置失败:', e);
     }
@@ -2144,6 +2154,12 @@ const handleChildMessage = (message: any) => {
   } else if (channel === 'setLocked') {
     console.log('[handleChildMessage] 处理 setLocked，payload:', payload);
     const locked = payload?.locked === true;
+    if (wordsStore.focusMode) {
+      wordsStore.focusMode.locked = locked;
+    }
+    updateFocusModeDoc((focusMode) => {
+      focusMode.locked = locked;
+    });
     if (focusWindow && !focusWindow.isDestroyed?.()) {
       try {
         lastSyncedLocked = locked;
@@ -2157,6 +2173,11 @@ const handleChildMessage = (message: any) => {
       } catch (e) {
         console.error('[handleChildMessage] 设置鼠标穿透失败:', e);
       }
+    }
+  } else if (channel === 'setMouseIgnore') {
+    // 子窗口 mousemove 在进出顶部按钮区时主动通知；主窗口隐藏导致轮询节流后解锁仍可点
+    if (lastSyncedLocked) {
+      setFocusWindowMouseIgnore(payload?.ignore !== false);
     }
   } else if (channel === 'focusLockWindow') {
     console.log('[handleChildMessage] 处理 focusLockWindow');
@@ -2184,6 +2205,27 @@ const handleChildMessage = (message: any) => {
         Object.entries(normalized).forEach(([k, v]) => {
           (wordsStore.focusMode as any)[k] = v;
         });
+      }
+      // 子窗口 setLocked 与 settingsChanged 共用 DB pendingAction 单槽，后者会覆盖前者；
+      // 携带 locked 时在此直接联动锁定（鼠标穿透），否则 uTools 下锁定不生效
+      if ('locked' in normalized) {
+        const locked = (normalized as any).locked === true;
+        lastSyncedLocked = locked;
+        if (focusWindow && !focusWindow.isDestroyed?.()) {
+          try {
+            if (locked) {
+              if (typeof focusWindow.focus === 'function') {
+                focusWindow.focus();
+              }
+              setFocusWindowMouseIgnore(true);
+              startIgnoreMousePoll();
+            } else {
+              stopIgnoreMousePoll();
+            }
+          } catch (e) {
+            console.error('[handleChildMessage] 设置鼠标穿透失败:', e);
+          }
+        }
       }
     }
   } else {
@@ -2240,6 +2282,15 @@ function setupMessageListener() {
   w.__wordChildMessageDelegate = (message: any) => {
     handleChildMessage(message);
   };
+  // uTools 主窗口 preload 收到子窗口 sendToParent 后派发的窗口事件（官方 IPC 通道）
+  if (!w.__wordUtoolsIpcBound) {
+    w.__wordUtoolsIpcBound = true;
+    window.addEventListener('slowlyrecord-focus-child-action', (event: any) => {
+      const detail = event?.detail;
+      if (!detail?.channel) return;
+      w.__wordChildMessageDelegate?.(detail);
+    });
+  }
   if (w.__wordUtoolsMessageBound) {
     return;
   }
@@ -2706,13 +2757,13 @@ const matchesAffix = (wordText: string, affixType: string, affixText: string): b
 const showFilteredWords = computed(() => {
   let list: Word[]
   if (listMode.value == 2) {
-    list = wordsStore.words.filter(item => item.remember)
+    list = wordsStore.words.filter(isWordMastered)
   } else if (listMode.value == 1) {
-    list = wordsStore.words.filter(item => !item.isReview)
+    list = wordsStore.words.filter(item => !item.isReview && !isWordMastered(item))
   } else if (listMode.value == 3) {
     list = [...wordsStore.words]
   } else {
-    list = wordsStore.words.filter(item => item.isReview)
+    list = wordsStore.words.filter(item => item.isReview && !isWordMastered(item))
   }
 
   const f = currentFilter.value
@@ -3067,7 +3118,7 @@ const onItemActivate = (id: string) => {
 const isBlockingOverlayOpen = () => {
   if (drawerVisible.value || filterPanelVisible.value || wordBookCreateVisible.value ||
       ocrDialogVisible.value || wordBankSelectVisible.value || wordBankManagerVisible.value ||
-      createWordBankVisible.value || showOnboarding.value) {
+      createWordBankVisible.value || showOnboarding.value || wordAiDialogVisible.value) {
     return true
   }
   // Element Plus 的 el-dialog/el-drawer 关闭后仍残留 display:none 的 .el-overlay，只拦截可见遮罩
@@ -3735,6 +3786,23 @@ function goToDictation() {
   router.push(`/dictation?listMode=${listMode.value}&pattern=${filterPattern}&minLen=${filterMinLen}&maxLen=${filterMaxLen}&sortBy=${filterSortBy}&sortAsc=${filterSortAsc}`);
 }
 
+const wordAiDialogVisible = ref(false)
+const activeAiWord = ref<Word>()
+
+function openAiTutor(wordId: string) {
+  const target = wordsStore.words.find(item => item._id === wordId)
+  if (!target) return
+  activeAiWord.value = target
+  wordAiDialogVisible.value = true
+  showMainWindow()
+  focusWindow?.blur?.()
+}
+
+function openAiModelSettings() {
+  wordAiDialogVisible.value = false
+  uiStore.openSettingsDrawer('apikey')
+}
+
 // 当新数据更新时 自动滚动到单词处  放到最后
 // 监听 Store 中的 lastAddedWordText 状态
 watch(() => wordsStore.lastAddedWordText, (wordText) => {
@@ -3878,12 +3946,12 @@ function onOnboardingFinish(payload?: { imported?: boolean }) {
     }
   }
 
-  /* 空态收集路径卡片（此前模板有类名无样式，此处补齐；主入口用主色描边突出） */
+  /* 空态收集路径卡片：体验词库为主入口，其余为次级路径 */
   .guide-cards {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    width: 380px;
+    width: 420px;
     max-width: 92%;
   }
 
@@ -3922,9 +3990,37 @@ function onOnboardingFinish(payload?: { imported?: boolean }) {
     }
   }
 
-  /* 空态主推卡：体验词库入口用主色描边突出 */
-  .guide-card-primary {
+  /* 空态主推卡：整卡主色填充，与次级入口形成明显层级 */
+  .guide-card.guide-card-primary {
     border-color: var(--utools-primary);
+    background: var(--utools-primary);
+    color: var(--utools-text-inverse);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+
+    .g-title { color: var(--utools-text-inverse); }
+    .g-desc { color: var(--utools-text-inverse); opacity: 0.82; }
+
+    &:hover {
+      border-color: var(--utools-primary-hover);
+      background: var(--utools-primary-hover);
+    }
+  }
+
+  .guide-card .g-cta {
+    flex: none;
+    margin-left: auto;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--utools-primary-light);
+    color: var(--utools-primary);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .guide-card.guide-card-primary .g-cta {
+    background: rgba(255, 255, 255, 0.18);
+    color: var(--utools-text-inverse);
   }
 
   /* 体验卡是原生 button：重置 UA 样式保持卡片视觉，导入中禁用并给出反馈 */

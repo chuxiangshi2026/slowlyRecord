@@ -19,7 +19,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { getMemoryTestBest } from '@/utils/memory-test-best'
-import { WORD_BOOK_ENABLED } from '@/utils/feature-flags'
+import { WORD_BOOK_ENABLED, QUIZ_ENABLED, PHYSICS_LAB_ENABLED } from '@/utils/feature-flags'
 
 // 「全部功能」列表页：收纳首页宫格收敛后移除的入口，路由保持不变
 const navigate = (url: string) => {
@@ -72,6 +72,13 @@ const allFeatures = [
     text: '字母映射',
     desc: '字母图像联想 / 编码成故事',
     action: () => navigate('/subPackages/pages-memory/letter-memory/letter-memory'),
+  },
+  {
+    icon: '🤖',
+    cls: 'ai',
+    text: 'AI 记忆助手',
+    desc: '搜索 / 建宫殿 / 挂载 / 助记',
+    action: () => navigate('/subPackages/pages-tools/ai-assistant/ai-assistant'),
   },
   {
     icon: '🧠',
@@ -129,10 +136,28 @@ const allFeatures = [
     desc: '公式 / 函数可视化动态展示',
     action: () => navigate('/subPackages/pages-tools/function-graph/function-graph'),
   },
+  {
+    icon: '🎯',
+    cls: 'quiz',
+    text: '知识闯关',
+    desc: '五类知识闯关与错题回炉',
+    action: () => navigate('/subPackages/pages-quiz/quiz-home'),
+  },
+  {
+    icon: '⚗️',
+    cls: 'graph',
+    text: '物理实验室',
+    desc: '电学 / 光学 / 电磁交互演示',
+    action: () => navigate('/subPackages/pages-knowledge/physics-lab'),
+  },
 ]
 
-// 词集入口按开关控制
-const features = computed(() => allFeatures.filter(item => WORD_BOOK_ENABLED || item.text !== '词集'))
+// 功能入口按开关控制
+const features = computed(() => allFeatures.filter(item =>
+  (WORD_BOOK_ENABLED || item.text !== '词集')
+    && (QUIZ_ENABLED || item.text !== '知识闯关')
+    && (PHYSICS_LAB_ENABLED || item.text !== '物理实验室'),
+))
 </script>
 
 <style scoped>
@@ -185,12 +210,14 @@ const features = computed(() => allFeatures.filter(item => WORD_BOOK_ENABLED || 
 .menu-icon.bank { background: #52796f; }
 .menu-icon.phonetic { background: #6f9a8d; }
 .menu-icon.test { background: #3d5a52; }
+.menu-icon.ai { background: #4f7a6e; }
 .menu-icon.knowledge { background: #83a89a; }
 .menu-icon.palace { background: #4a6b62; }
 .menu-icon.sentences { background: #8ba89c; }
 .menu-icon.speak { background: #5f8577; }
 .menu-icon.focus { background: #5c7a6b; }
 .menu-icon.graph { background: #6b8f7f; }
+.menu-icon.quiz { background: #6b8f7f; }
 
 .menu-info {
   flex: 1;

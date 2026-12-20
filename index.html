@@ -22,6 +22,20 @@
         });
       }
     </script>
+    <script>
+      // PWA 自动更新：已有旧 SW 控制时，新 SW 接管后刷新一次，避免旧页面继续使用已失效的懒加载 chunk
+      (function () {
+        try {
+          if (!('serviceWorker' in navigator) || !navigator.serviceWorker.controller) return;
+          var reloading = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (reloading) return;
+            reloading = true;
+            window.location.reload();
+          });
+        } catch (e) { /* 忽略 */ }
+      })();
+    </script>
   </head>
   <body>
     <!--

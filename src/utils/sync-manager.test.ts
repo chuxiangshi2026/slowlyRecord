@@ -139,6 +139,10 @@ describe('sync-manager', () => {
         },
         translationPlatform: 'test',
         ocrPlatform: 'local',
+        aiProvider: 'deepseek',
+        aiModel: 'deepseek-chat',
+        translationModel: 'translate-model',
+        ocrModel: 'vision-model',
         memoryFirmness: '高',
         keys: { test: { appkey: 'key', key: 'secret' } },
         ocrKeys: {},
@@ -151,6 +155,10 @@ describe('sync-manager', () => {
       expect(result.userSettings).not.toBeNull()
       expect(result.userSettings?.pluginStatus).toBe(true)
       expect(result.userSettings?.translationPlatform).toBe('test')
+      expect(result.userSettings).toMatchObject({
+        aiProvider: 'deepseek', aiModel: 'deepseek-chat',
+        translationModel: 'translate-model', ocrModel: 'vision-model',
+      })
       expect(result.userSettings?.shortcutBindings).toEqual({
         'list.remember': 'r',
         'list.play': '',
@@ -407,6 +415,10 @@ describe('sync-manager', () => {
           shortcutEnabled: false,
           translationPlatform: 'test',
           ocrPlatform: 'local',
+          aiProvider: 'deepseek',
+          aiModel: 'deepseek-chat',
+          translationModel: 'translate-model',
+          ocrModel: 'vision-model',
           memoryFirmness: '正常',
           keys: {},
           ocrKeys: {},
@@ -417,6 +429,10 @@ describe('sync-manager', () => {
       const result = await restoreSyncData(data, DEFAULT_RESTORE_OPTIONS)
 
       expect(result.userSettingsRestored).toBe(true)
+      expect(vi.mocked(addAndUpdateSetDb).mock.calls[0][0]).toMatchObject({
+        aiProvider: 'deepseek', aiModel: 'deepseek-chat',
+        translationModel: 'translate-model', ocrModel: 'vision-model',
+      })
     })
 
     it('还原 shortcutBindings 时清洗脏数据、刷新 sr-shortcuts 且不覆盖本地密钥', async () => {

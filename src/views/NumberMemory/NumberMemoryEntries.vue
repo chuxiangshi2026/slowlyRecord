@@ -141,6 +141,9 @@
             </el-tooltip>
           </div>
           <div class="operate-group">
+            <el-tooltip class="box-item" effect="dark" content="挂载到记忆宫殿" placement="top" popper-class="small-tooltip">
+              <el-icon class="iconHover" :size="20" @click="handleMountToPalace(entry)"><OfficeBuilding /></el-icon>
+            </el-tooltip>
             <el-tooltip class="box-item" effect="dark" content="编辑" placement="top" popper-class="small-tooltip">
               <i class="iconfont icon-edit iconHover" @click="handleEdit(entry)" />
             </el-tooltip>
@@ -322,7 +325,7 @@ import { useNumberMemoryStore } from '@/stores/numberMemory';
 import type { NumberMemoryEntry, NumberMemoryKind } from '@/types/number-memory';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import {
-  Plus, Search, CircleClose, EditPen, Memo, Picture, Warning, MagicStick, AlarmClock
+  Plus, Search, CircleClose, EditPen, Memo, Picture, Warning, MagicStick, AlarmClock, OfficeBuilding
 } from '@element-plus/icons-vue';
 import {
   KIND_LABELS,
@@ -631,6 +634,11 @@ async function handleDelete(entry: NumberMemoryEntry) {
   } catch {
     // 用户取消
   }
+}
+
+// 数字条目不把内容放进 URL，只携带 ID，由宫殿页读取并预填挂载
+function handleMountToPalace(entry: NumberMemoryEntry) {
+  router.push({path: '/memory-palace', query: {entryId: entry._id}});
 }
 
 // 图片联想

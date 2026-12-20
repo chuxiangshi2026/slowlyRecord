@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { splitIntoPairs, pegChainOf, pegNounOf, chainToStory } from './peg-chain'
-import { DEFAULT_PEG_SUGGESTIONS } from './default-pegs'
+import { DEFAULT_PEG_SUGGESTIONS } from '@/utils/number-memory-preset'
 
 const suggest = (num: string) => DEFAULT_PEG_SUGGESTIONS[num]
 

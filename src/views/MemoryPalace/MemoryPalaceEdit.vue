@@ -290,8 +290,8 @@ async function retryCompressAndSave(): Promise<DbReturn> {
 }
 
 function goBack() {
-  // 记忆宫殿为独立一级模块
-  router.push('/memory-palace');
+  // 保留来源内容上下文，创建宫殿后可继续完成挂载
+  router.push({path: '/memory-palace', query: route.query});
 }
 </script>
 

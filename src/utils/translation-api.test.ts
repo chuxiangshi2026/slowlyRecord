@@ -12,13 +12,28 @@ globalThis.localStorage = {
 } as unknown as Storage
 
 // 可编程的密钥桩：getTranslationApiKey / hasCustomApiKey 都经 useWordsStore().getApiKey 读取
-const apiKeys: Record<string, { appkey: string, key: string, baseUrl?: string }> = {}
+const apiKeys: Record<string, { appkey: string, key: string, baseUrl?: string, protocol?: string }> = {}
 // 可编程的商店版开关桩：未设置时 builtinFreeTranslate 为 undefined（模拟旧版本持久化数据）
 const storeFlags: { builtinFreeTranslate?: boolean } = {}
+// 模型中心：翻译用途显式选择的 provider 与模型
+const storeState = {
+  currentTranslationPlatform: '',
+  translationModel: '',
+}
+const resetStoreState = () => {
+  storeState.currentTranslationPlatform = ''
+  storeState.translationModel = ''
+}
+const setTranslationModel = (platform: string, model: string) => {
+  storeState.currentTranslationPlatform = platform
+  storeState.translationModel = model
+}
 vi.mock('@/stores/words.ts', () => ({
   useWordsStore: () => ({
     getApiKey: (p: string) => apiKeys[p],
-    get builtinFreeTranslate() { return storeFlags.builtinFreeTranslate }
+    get builtinFreeTranslate() { return storeFlags.builtinFreeTranslate },
+    get currentTranslationPlatform() { return storeState.currentTranslationPlatform },
+    get translationModel() { return storeState.translationModel },
   })
 }))
 vi.mock('@/utils/str-util.ts', () => ({ batchTranslateAndAddWords: vi.fn() }))
@@ -53,6 +68,7 @@ const PLATFORM_MATRIX = [
   { platform: 'minimax', url: 'https://api.minimaxi.com/v1/chat/completions', model: 'MiniMax-M2.7', content: JSON.stringify([{ query: 'hello', translation: '你好' }]) },
   { platform: 'hunyuan', url: 'https://api.hunyuan.cloud.tencent.com/v1/chat/completions', model: 'hunyuan-lite', content: JSON.stringify([{ query: 'hello', translation: '你好' }]) },
   { platform: 'qiniu', url: 'https://openai.qiniu.com/v1/chat/completions', model: 'deepseek-v3', content: JSON.stringify([{ query: 'hello', translation: '你好' }]) },
+  { platform: 'openai', url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini', content: JSON.stringify([{ query: 'hello', translation: '你好' }]) },
   { platform: 'spark', url: 'https://spark-api-open.xf-yun.com/v1/chat/completions', model: 'lite', content: JSON.stringify([{ query: 'hello', translation: '你好' }]) }
 ] as const
 
@@ -60,10 +76,12 @@ describe('AI 翻译平台调用', () => {
   beforeEach(() => {
     fetchMock.mockReset()
     for (const k of Object.keys(apiKeys)) delete apiKeys[k]
+    resetStoreState()
   })
 
-  it.each(PLATFORM_MATRIX)('$platform 使用正确端点、默认模型和鉴权头', async ({ platform, url, model, content }) => {
+  it.each(PLATFORM_MATRIX)('$platform 使用正确端点、显式模型和鉴权头', async ({ platform, url, model, content }) => {
     apiKeys[platform] = { appkey: 'test-api-key', key: '' }
+    setTranslationModel(platform, model)
     mockChatResponse(content)
 
     const result = await translateWithPlatform(`hello-${platform}`, platform as any, 'auto', 'zh')
@@ -76,8 +94,36 @@ describe('AI 翻译平台调用', () => {
     expect(req.body.model).toBe(model)
   })
 
+  it.each(PLATFORM_MATRIX)('$platform 缺少显式模型时不发请求并返回中文提示', async ({ platform }) => {
+    apiKeys[platform] = { appkey: 'test-api-key', key: '' }
+    setTranslationModel(platform, '')
+    fetchMock.mockReset()
+
+    const result = await translateWithPlatform(`missing-model-${platform}`, platform as any, 'auto', 'zh')
+
+    expect(result.success).toBe(false)
+    expect(result.errorMsg).toContain('请先在「设置 → 模型与密钥」为翻译选择模型')
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('openai 可覆盖服务地址与模型，留空使用官方端点', async () => {
+    apiKeys.openai = { appkey: 'sk-openai', key: '', baseUrl: 'https://proxy.example.com/v1' }
+    setTranslationModel('openai', 'gpt-4.1-mini')
+    mockChatResponse(JSON.stringify([{ query: 'hello-openai', translation: '你好' }]))
+
+    const result = await translateWithPlatform('hello-openai', 'openai', 'en', 'zh')
+
+    expect(result.success).toBe(true)
+    expect(result.explains).toBe('你好')
+    const req = lastRequest()
+    expect(req.url).toBe('https://proxy.example.com/v1/chat/completions')
+    expect(req.headers['Authorization']).toBe('Bearer sk-openai')
+    expect(req.body.model).toBe('gpt-4.1-mini')
+  })
+
   it('custom 使用用户填写的服务地址与模型 ID，只在主机时补 /v1', async () => {
-    apiKeys.custom = { appkey: 'custom-key', key: 'gpt-4o-mini', baseUrl: 'https://gateway.example.com/' }
+    apiKeys.custom = { appkey: 'custom-key', key: '', baseUrl: 'https://gateway.example.com/' }
+    setTranslationModel('custom', 'gpt-4o-mini')
     mockChatResponse(JSON.stringify([{ query: 'hello-custom', translation: '你好' }]))
 
     const result = await translateWithPlatform('hello-custom', 'custom' as any, 'en', 'zh')
@@ -90,7 +136,8 @@ describe('AI 翻译平台调用', () => {
   })
 
   it('custom 支持完整 chat/completions 地址', async () => {
-    apiKeys.custom = { appkey: 'custom-key', key: 'local-model', baseUrl: 'http://localhost:8000/v1/chat/completions' }
+    apiKeys.custom = { appkey: 'custom-key', key: '', baseUrl: 'http://localhost:8000/v1/chat/completions' }
+    setTranslationModel('custom', 'local-model')
     mockChatResponse(JSON.stringify([{ query: 'hello-custom-full', translation: '你好' }]))
 
     await translateWithPlatform('hello-custom-full', 'custom' as any, 'en', 'zh')
@@ -98,8 +145,52 @@ describe('AI 翻译平台调用', () => {
     expect(lastRequest().url).toBe('http://localhost:8000/v1/chat/completions')
   })
 
+  it.each([
+    {
+      protocol: 'openai-responses',
+      model: 'gpt-4o-mini',
+      baseUrl: 'https://gateway.example.com/v1',
+      endpoint: 'https://gateway.example.com/v1/responses',
+      headers: { Authorization: 'Bearer custom-key' },
+      body: { model: 'gpt-4o-mini', instructions: expect.stringContaining('专业翻译助手') },
+      response: { output: [{ content: [{ type: 'output_text', text: JSON.stringify([{ query: 'protocol-probe', translation: '你好' }]) }] }] },
+    },
+    {
+      protocol: 'anthropic',
+      model: 'claude-sonnet-4-5',
+      baseUrl: 'https://api.anthropic.com',
+      endpoint: 'https://api.anthropic.com/v1/messages',
+      headers: { 'x-api-key': 'custom-key', 'anthropic-version': '2023-06-01' },
+      body: { model: 'claude-sonnet-4-5', system: expect.stringContaining('专业翻译助手'), messages: [{ role: 'user', content: expect.any(String) }] },
+      response: { content: [{ type: 'text', text: JSON.stringify([{ query: 'protocol-probe', translation: '你好' }]) }] },
+    },
+    {
+      protocol: 'gemini',
+      model: 'gemini-2.5-flash',
+      baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+      endpoint: 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent',
+      headers: { 'x-goog-api-key': 'custom-key' },
+      body: { systemInstruction: { parts: [{ text: expect.stringContaining('专业翻译助手') }] }, contents: [{ role: 'user', parts: [{ text: expect.any(String) }] }] },
+      response: { candidates: [{ content: { parts: [{ text: JSON.stringify([{ query: 'protocol-probe', translation: '你好' }]) }] } }] },
+    },
+  ])('custom 使用 $protocol 原生请求和响应格式', async ({ protocol, model, baseUrl, endpoint, headers, body, response }) => {
+    apiKeys.custom = { appkey: 'custom-key', key: '', baseUrl, protocol } as any
+    setTranslationModel('custom', model)
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify(response), { status: 200 }))
+
+    const result = await translateWithPlatform('protocol-probe', 'custom' as any, 'en', 'zh')
+
+    expect(result.success).toBe(true)
+    expect(result.explains).toBe('你好')
+    const req = lastRequest()
+    expect(req.url).toBe(endpoint)
+    expect(req.headers).toMatchObject(headers)
+    expect(req.body).toMatchObject(body)
+  })
+
   it('custom 未填服务地址时返回明确错误', async () => {
-    apiKeys.custom = { appkey: 'custom-key', key: 'gpt-4o-mini', baseUrl: '' }
+    apiKeys.custom = { appkey: 'custom-key', key: '', baseUrl: '' }
+    setTranslationModel('custom', 'gpt-4o-mini')
 
     const result = await translateWithPlatform('hello-custom-missing', 'custom' as any, 'en', 'zh')
 
@@ -108,19 +199,51 @@ describe('AI 翻译平台调用', () => {
   })
 
   it('custom 修改服务地址后缓存键随之变化，不复用旧地址结果', async () => {
-    apiKeys.custom = { appkey: 'custom-cache-key', key: 'gpt-4o-mini', baseUrl: 'https://old-cache.example.com/v1' }
+    apiKeys.custom = { appkey: 'custom-cache-key', key: '', baseUrl: 'https://old-cache.example.com/v1' }
+    setTranslationModel('custom', 'gpt-4o-mini')
     mockChatResponse(JSON.stringify([{ query: 'custom-cache-probe', translation: '旧地址译文' }]))
     const first = await translateWithPlatform('custom-cache-probe', 'custom' as any, 'en', 'zh')
     expect(first.success).toBe(true)
     expect(first.explains).toBe('旧地址译文')
 
-    apiKeys.custom = { appkey: 'custom-cache-key', key: 'gpt-4o-mini', baseUrl: 'https://new-cache.example.com/v1' }
+    apiKeys.custom = { appkey: 'custom-cache-key', key: '', baseUrl: 'https://new-cache.example.com/v1' }
     mockChatResponse(JSON.stringify([{ query: 'custom-cache-probe', translation: '新地址译文' }]))
     const second = await translateWithPlatform('custom-cache-probe', 'custom' as any, 'en', 'zh')
 
     expect(second.success).toBe(true)
     expect(second.explains).toBe('新地址译文')
     expect(lastRequest().url).toBe('https://new-cache.example.com/v1/chat/completions')
+  })
+
+  it('custom 切换协议后缓存键变化，按新协议重新请求', async () => {
+    apiKeys.custom = {
+      appkey: 'custom-protocol-cache-key',
+      key: '',
+      baseUrl: 'https://api.anthropic.com',
+      protocol: 'anthropic',
+    }
+    setTranslationModel('custom', 'claude-sonnet-4-5')
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      content: [{ type: 'text', text: JSON.stringify([{ query: 'protocol-cache-probe', translation: '旧协议译文' }]) }],
+    }), { status: 200 }))
+    const first = await translateWithPlatform('protocol-cache-probe', 'custom' as any, 'en', 'zh')
+    expect(first.success).toBe(true)
+    expect(first.explains).toBe('旧协议译文')
+    expect(lastRequest().url).toBe('https://api.anthropic.com/v1/messages')
+
+    apiKeys.custom = {
+      appkey: 'custom-protocol-cache-key',
+      key: '',
+      baseUrl: 'https://api.anthropic.com',
+      protocol: 'openai-responses',
+    }
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      output: [{ content: [{ type: 'output_text', text: JSON.stringify([{ query: 'protocol-cache-probe', translation: '新协议译文' }]) }] }],
+    }), { status: 200 }))
+    const second = await translateWithPlatform('protocol-cache-probe', 'custom' as any, 'en', 'zh')
+    expect(second.success).toBe(true)
+    expect(second.explains).toBe('新协议译文')
+    expect(lastRequest().url).toBe('https://api.anthropic.com/v1/responses')
   })
 
   it('bilibili 免费接口使用官方模型、单词级结构化 prompt 且无需鉴权', async () => {
@@ -173,6 +296,7 @@ describe('AI 翻译平台调用', () => {
       fetchMock.mockReturnValue(new Promise(() => {})) // 永挂起
       // LLM 引擎放宽到 30s
       apiKeys['deepseek'] = { appkey: 'test-api-key', key: '' }
+      setTranslationModel('deepseek', 'deepseek-v4-flash')
       const llmPending = translateWithPlatform('hang-llm', 'deepseek', 'en', 'zh')
       await vi.advanceTimersByTimeAsync(29999)
       let r = await Promise.race([llmPending, Promise.resolve('pending')])
@@ -193,8 +317,9 @@ describe('AI 翻译平台调用', () => {
     }
   }, 20000)
 
-  it('siliconflow 使用 Hunyuan-MT 默认模型、官方提示词和推理参数', async () => {
+  it('siliconflow 使用显式模型、官方提示词和推理参数', async () => {
     apiKeys.siliconflow = { appkey: 'sf-test-key', key: '' }
+    setTranslationModel('siliconflow', 'tencent/Hunyuan-MT-7B')
     mockChatResponse('你好，世界')
 
     const result = await translateWithPlatform('hello-siliconflow', 'siliconflow', 'en', 'zh')
@@ -212,8 +337,21 @@ describe('AI 翻译平台调用', () => {
     expect(req.body.repetition_penalty).toBe(1.05)
   })
 
+  it('siliconflow 缺少显式模型时不发请求并返回中文提示', async () => {
+    apiKeys.siliconflow = { appkey: 'sf-test-key', key: '' }
+    setTranslationModel('siliconflow', '')
+    fetchMock.mockReset()
+
+    const result = await translateWithPlatform('hello-siliconflow-missing-model', 'siliconflow', 'en', 'zh')
+
+    expect(result.success).toBe(false)
+    expect(result.errorMsg).toContain('请先在「设置 → 模型与密钥」为翻译选择模型')
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
   it('siliconflow 支持自定义模型和非中文语言组合提示词', async () => {
-    apiKeys.siliconflow = { appkey: 'sf-test-key', key: 'custom/translation-model' }
+    apiKeys.siliconflow = { appkey: 'sf-test-key', key: '' }
+    setTranslationModel('siliconflow', 'custom/translation-model')
     mockChatResponse('Bonjour')
 
     await translateWithPlatform('hello-custom-siliconflow', 'siliconflow', 'en', 'fr')
@@ -225,6 +363,7 @@ describe('AI 翻译平台调用', () => {
 
   it('siliconflow 空译文返回明确错误', async () => {
     apiKeys.siliconflow = { appkey: 'sf-test-key', key: '' }
+    setTranslationModel('siliconflow', 'tencent/Hunyuan-MT-7B')
     mockChatResponse('')
 
     const result = await translateWithPlatform('hello-empty-siliconflow', 'siliconflow', 'en', 'zh')
@@ -233,8 +372,9 @@ describe('AI 翻译平台调用', () => {
     expect(result.errorMsg).toContain('硅基流动未返回译文')
   })
 
-  it('用户自定义模型名优先于默认模型', async () => {
-    apiKeys.minimax = { appkey: 'test-api-key', key: 'MiniMax-M3' }
+  it('用户选择的显式模型生效', async () => {
+    apiKeys.minimax = { appkey: 'test-api-key', key: '' }
+    setTranslationModel('minimax', 'MiniMax-M3')
     mockChatResponse(JSON.stringify([{ query: 'custom-model-query', translation: '你好' }]))
 
     await translateWithPlatform('custom-model-query', 'minimax' as any, 'auto', 'zh')
@@ -246,6 +386,7 @@ describe('AI 翻译平台调用', () => {
     for (const platform of ['minimax', 'hunyuan'] as const) {
       fetchMock.mockReset()
       apiKeys[platform] = { appkey: 'test-api-key', key: '' }
+      setTranslationModel(platform, platform === 'minimax' ? 'MiniMax-M2.7' : 'hunyuan-lite')
       mockChatResponse(JSON.stringify([
         { query: `batch-a-${platform}`, translation: '你好A' },
         { query: `batch-b-${platform}`, translation: '你好B' }
@@ -258,12 +399,8 @@ describe('AI 翻译平台调用', () => {
     }
   })
 
-  it('已下线模型名迁移表与代码中的默认模型保持一致', async () => {
-    // 迁移目标必须仍是当前代码里使用的默认模型，否则静默升级会把用户指到另一个不可用模型
-    const defaultsUsedInCode = Object.fromEntries(PLATFORM_MATRIX.map(p => [p.platform, p.model]))
-    expect(RETIRED_MODEL_NAMES['deepseek-chat']).toBe(defaultsUsedInCode.deepseek)
-    expect(RETIRED_MODEL_NAMES['kimi-k2-turbo-preview']).toBe(defaultsUsedInCode.kimi)
-    expect(RETIRED_MODEL_NAMES['glm-4-flash']).toBe(defaultsUsedInCode.glm)
+  it('不再保留已下线模型名的静默替换表', async () => {
+    expect(RETIRED_MODEL_NAMES).toEqual({})
   })
 })
 
@@ -271,6 +408,7 @@ describe('DeepL / 微软翻译 / Google 免费接口', () => {
   beforeEach(() => {
     fetchMock.mockReset()
     for (const k of Object.keys(apiKeys)) delete apiKeys[k]
+    resetStoreState()
   })
 
   it('deepl 免费版 key（:fx 结尾）走 api-free 端点并带鉴权头', async () => {
@@ -361,6 +499,34 @@ describe('DeepL / 微软翻译 / Google 免费接口', () => {
     expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2)
   })
 
+  it('无内置 Key 的需 Key 引擎失败只返回当前错误，不进入免费降级链', async () => {
+    // 模拟商店版：对应引擎内置 key 为空，被 engine-options 归为「需 Key」
+    const originalSpark = AppInfo.spark.appkey
+    const originalYoudao = AppInfo.youdao.appkey
+    AppInfo.spark.appkey = ''
+    AppInfo.youdao.appkey = ''
+    const httpGet = vi.mocked(http.get)
+    httpGet.mockReset()
+    httpGet.mockRejectedValueOnce(new Error('请先配置有道 API Key'))
+    try {
+      const sparkResult = await translateWithPlatform('no-builtin-spark', 'spark' as any, 'en', 'zh')
+      expect(sparkResult.success).toBe(false)
+      expect(sparkResult.errorMsg).toContain('请先配置spark API Key')
+      expect(sparkResult.errorMsg).not.toContain('自动降级')
+      expect(fetchMock).not.toHaveBeenCalled()
+
+      const youdaoResult = await translateWithPlatform('no-builtin-youdao', 'youdao' as any, 'en', 'zh')
+      expect(youdaoResult.success).toBe(false)
+      expect(youdaoResult.errorMsg).not.toContain('自动降级')
+      expect(httpGet).toHaveBeenCalledTimes(1)
+      expect(fetchMock).not.toHaveBeenCalled()
+    } finally {
+      AppInfo.spark.appkey = originalSpark
+      AppInfo.youdao.appkey = originalYoudao
+      httpGet.mockReset()
+    }
+  })
+
   it('mymemory 免费接口无需 key，auto 按字符猜源语言并解析译文', async () => {
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
       responseData: { translatedText: '你好 世界', match: 1 },
@@ -431,7 +597,8 @@ describe('DeepL / 微软翻译 / Google 免费接口', () => {
   })
 
   it('spark 模型名为 lite 时走旧的 spark-api-open 端点', async () => {
-    apiKeys.spark = { appkey: 'test-spark-key', key: 'lite' }
+    apiKeys.spark = { appkey: 'test-spark-key', key: '' }
+    setTranslationModel('spark', 'lite')
     mockChatResponse(JSON.stringify([{ query: 'hello-spark-lite', translation: '你好' }]))
 
     const result = await translateWithPlatform('hello-spark-lite', 'spark' as any, 'auto', 'zh')
@@ -442,7 +609,8 @@ describe('DeepL / 微软翻译 / Google 免费接口', () => {
   })
 
   it('spark 的 ak- 开头 key 走 MaaS v2 端点并使用用户 modelId', async () => {
-    apiKeys.spark = { appkey: 'ak-test123', key: 'xspark13b6k' }
+    apiKeys.spark = { appkey: 'ak-test123', key: '' }
+    setTranslationModel('spark', 'xspark13b6k')
     mockChatResponse(JSON.stringify([{ query: 'hello-spark-maas', translation: '你好' }]))
 
     const result = await translateWithPlatform('hello-spark-maas', 'spark' as any, 'auto', 'zh')
@@ -452,12 +620,25 @@ describe('DeepL / 微软翻译 / Google 免费接口', () => {
     expect(lastRequest().body.model).toBe('xspark13b6k')
   })
 
-  it('spark 的 ak- key 模型名留空（回退 lite）时给出明确报错', async () => {
+  it('spark 的 ak- key 模型名留空时给出明确报错', async () => {
     apiKeys.spark = { appkey: 'ak-test123', key: '' }
+    setTranslationModel('spark', '')
 
     const result = await translateWithPlatform('hello-spark-no-model', 'spark' as any, 'auto', 'zh')
 
     expect(result.success).toBe(false)
+    expect(result.errorMsg).toContain('请先在「设置 → 模型与密钥」为翻译选择模型')
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('spark 旧平台缺少显式模型时也不回退 lite，不发请求', async () => {
+    apiKeys.spark = { appkey: 'test-spark-key', key: '' }
+    setTranslationModel('spark', '')
+
+    const result = await translateWithPlatform('hello-spark-old-no-model', 'spark' as any, 'auto', 'zh')
+
+    expect(result.success).toBe(false)
+    expect(result.errorMsg).toContain('请先在「设置 → 模型与密钥」为翻译选择模型')
     expect(fetchMock).not.toHaveBeenCalled()
   })
 
@@ -530,6 +711,7 @@ describe('配置测试与硅基流动模型列表', () => {
   beforeEach(() => {
     fetchMock.mockReset()
     for (const k of Object.keys(apiKeys)) delete apiKeys[k]
+    resetStoreState()
   })
 
   it('配置测试绕过已有缓存，不自动降级且不增加使用计数', async () => {
@@ -550,7 +732,8 @@ describe('配置测试与硅基流动模型列表', () => {
   })
 
   it('配置测试使用当前硅基流动模型', async () => {
-    apiKeys.siliconflow = { appkey: 'sf-test-key', key: 'custom/test-model' }
+    apiKeys.siliconflow = { appkey: 'sf-test-key', key: '' }
+    setTranslationModel('siliconflow', 'custom/test-model')
     mockChatResponse('你好')
     const result = await translateWithPlatform('hello-test-model', 'siliconflow', 'en', 'zh', { connectionTest: true })
     expect(result.success).toBe(true)
@@ -583,6 +766,7 @@ describe('内置免费额度闸门（商店版严格模式）', () => {
   beforeEach(() => {
     fetchMock.mockReset()
     for (const k of Object.keys(apiKeys)) delete apiKeys[k]
+    resetStoreState()
     storeFlags.builtinFreeTranslate = undefined
   })
 
@@ -635,6 +819,7 @@ describe('翻译在途去重（预热与页面请求共享 Promise）', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     apiKeys['deepseek'] = { appkey: 'sk-test', key: '' }
+    setTranslationModel('deepseek', 'deepseek-v4-flash')
   })
 
   it('相同请求并发时共享同一 Promise，只发起一次网络请求', async () => {

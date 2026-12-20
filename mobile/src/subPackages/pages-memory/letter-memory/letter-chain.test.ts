@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { splitLetters, letterChainOf, chainToStory } from './letter-chain'
+import { splitLetters, letterChainOf, chainToStory, wordTextForEncoding } from './letter-chain'
 import { LETTER_PRESETS, COMBO_PRESETS, getDefaultSuggestion } from '@/utils/letter-preset'
 
 describe('letter-preset 数据完整性', () => {
@@ -56,5 +56,11 @@ describe('letterChainOf / chainToStory', () => {
   it('查不到映射的段用字母占位', () => {
     const chain = letterChainOf('ab', () => undefined)
     expect(chainToStory(chain)).toBe('a → b')
+  })
+
+  it('按单词 ID 解析待编码文本，缺失时返回空串', () => {
+    const words = [{ id: 'w1', word: 'shop' }, { id: 'w2', word: 'night' }]
+    expect(wordTextForEncoding(words, 'w2')).toBe('night')
+    expect(wordTextForEncoding(words, 'missing')).toBe('')
   })
 })

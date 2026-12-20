@@ -1,5 +1,18 @@
 <template>
   <div class="knowledge-memory-page">
+    <button
+        type="button"
+        class="lab-entry"
+        data-testid="physics-lab-entry"
+        @click="openPhysicsLab"
+    >
+      <span class="lab-entry-copy">
+        <strong>物理实验室</strong>
+        <small>电学 / 光学 / 电磁交互演示</small>
+      </span>
+      <span class="lab-entry-action">进入实验</span>
+    </button>
+
     <!-- 分类切换：桩库 / 数理化 / 文史常识 / 地理 -->
     <div class="category-switch">
       <span
@@ -19,13 +32,16 @@
 
 <script setup lang="ts">
 import {onMounted, ref} from 'vue';
+import {useRouter} from 'vue-router';
 import KnowledgePackPanel from '@/views/TextMemory/components/KnowledgePackPanel.vue';
 import {useKnowledgeMemoryStore} from '@/stores/knowledgeMemory';
 import type {KnowledgePackCategory} from '@/types/knowledge-memory';
 
+const router = useRouter();
 const store = useKnowledgeMemoryStore();
 // 默认停在「数理化」
 const category = ref<KnowledgePackCategory>('math');
+const openPhysicsLab = () => router.push('/physics-lab');
 
 const tabs: Array<{ label: string; value: KnowledgePackCategory }> = [
   {label: '桩库', value: 'peg'},
@@ -53,6 +69,58 @@ onMounted(async () => {
   // 把页根钳在容器高度，导致末行内容被裁切看不见（bug-list R2）
   flex-shrink: 0;
   padding: 10px 12px 16px;
+
+  .lab-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--utools-border-divider);
+    background: var(--utools-bg-card);
+    color: var(--utools-text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background: var(--utools-bg-hover);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--utools-primary);
+      outline-offset: 2px;
+    }
+
+    .lab-entry-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+
+      strong {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      small {
+        color: var(--utools-text-tertiary);
+        font-size: 11px;
+        line-height: 1.4;
+      }
+    }
+
+    .lab-entry-action {
+      flex-shrink: 0;
+      color: var(--utools-primary);
+      font-size: 12px;
+    }
+  }
 
   .category-switch {
     display: flex;

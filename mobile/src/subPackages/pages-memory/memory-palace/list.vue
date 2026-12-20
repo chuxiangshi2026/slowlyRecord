@@ -4,6 +4,7 @@
     <view v-if="!store.loaded" class="loading-tip">加载中...</view>
 
     <view v-else>
+      <view v-if="articleId || entryId" class="mount-context">请选择一座宫殿，继续完成内容挂载</view>
       <view class="example-section">
         <view class="example-heading">
           <view class="example-heading-main">
@@ -70,6 +71,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { onLoad } from '@dcloudio/uni-app'
 import { useMemoryPalace } from '@/stores/useMemoryPalace'
 import { pegPackToLoci } from '@/utils/memory-palace'
 import { getPegPack } from '../utils/peg-packs'
@@ -78,6 +80,12 @@ import { PALACE_EXAMPLES, type MobilePalaceExample } from './examples'
 // 记忆宫殿列表（查看版）：展示名称 / 桩数 / 待过一遍状态，点击进过一遍页
 const store = useMemoryPalace()
 store.load()
+const articleId = ref('')
+const entryId = ref('')
+onLoad((query) => {
+  articleId.value = String(query?.articleId || '')
+  entryId.value = String(query?.entryId || '')
+})
 
 const examplesExpanded = ref(true)
 const creatingExample = ref('')
@@ -121,7 +129,11 @@ function useExample(example: MobilePalaceExample) {
 }
 
 function goReview(palaceId: string) {
-  uni.navigateTo({ url: `/subPackages/pages-memory/memory-palace/review?palaceId=${palaceId}` })
+  const context = [
+    articleId.value ? `articleId=${encodeURIComponent(articleId.value)}` : '',
+    entryId.value ? `entryId=${encodeURIComponent(entryId.value)}` : '',
+  ].filter(Boolean).join('&')
+  uni.navigateTo({ url: `/subPackages/pages-memory/memory-palace/review?palaceId=${palaceId}${context ? `&${context}` : ''}` })
 }
 
 function goCreate() {
@@ -151,6 +163,15 @@ function confirmDelete(palaceId: string, name: string) {
 .palace-list-container {
   min-height: 100vh;
   padding: 20rpx;
+}
+
+.mount-context {
+  margin-bottom: 20rpx;
+  padding: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: var(--sr-primary-bg);
+  color: var(--sr-primary);
+  font-size: 26rpx;
 }
 
 .example-section {

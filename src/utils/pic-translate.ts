@@ -6,6 +6,7 @@ import {USAGE_LIMITS} from "@/constants";
 import type {OcrPlatform, TranslationPlatform} from "@/types/words";
 import {AppInfo} from "@/config.ts";
 import {getOcrApiKey, getTranslationApiKey} from "@/utils/get-api-key.ts";
+import {isModelEditablePlatform} from "@/utils/model-credentials";
 import {getActiveLanguage} from "@/utils/language";
 import {log} from "@/utils/logger.ts";
 import {ElMessage} from "element-plus";
@@ -17,6 +18,8 @@ import {getActiveProfile} from "@/utils/language";
 import {ensureTrainedData} from "@/utils/ocr-lang-pack";
 
 const API = 'https://openapi.youdao.com/ocrtransapi'
+
+export const OCR_MODEL_REQUIRED_MSG = '请先在「设置 → 模型与密钥」为 OCR 选择模型'
 
 /** 符合官方要求的"截断"逻辑 */
 function truncate(q: string) {
@@ -187,7 +190,7 @@ const SILICONFLOW_API = 'https://api.siliconflow.cn/v1/chat/completions';
 export async function ocrTranslateSiliconflow(
     base64: string,
     apiKey: string,
-    model = 'deepseek-ai/DeepSeek-OCR',
+    model: string,
     translatePlatform?: TranslationPlatform
 ): Promise<OcrResult> {
     if (!/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) {
@@ -200,6 +203,8 @@ export async function ocrTranslateSiliconflow(
             resRegions: [],
         };
     }
+    const selectedModel = (model || '').trim();
+    if (!selectedModel) throw new Error(OCR_MODEL_REQUIRED_MSG);
     const response = await fetch(SILICONFLOW_API, {
         method: 'POST',
         headers: {
@@ -207,7 +212,7 @@ export async function ocrTranslateSiliconflow(
             'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-            model: model || 'deepseek-ai/DeepSeek-OCR',
+            model: selectedModel,
             messages: [{
                 role: 'user',
                 content: [
@@ -255,6 +260,9 @@ export async function ocrRecognizeWithPlatform(
     translatePlatform?: TranslationPlatform
 ): Promise<OcrResult> {
     const {appkey, key} = getOcrApiKey(ocrPlatform);
+    if (isModelEditablePlatform(ocrPlatform, 'ocr') && !key.trim()) {
+        throw new Error(OCR_MODEL_REQUIRED_MSG);
+    }
     if (ocrPlatform === 'youdao') {
         const from = toEngineLang('youdao', getActiveLanguage(), 'ocr');
         if (!from) throw new Error('有道OCR不支持当前语言');
@@ -267,7 +275,7 @@ export async function ocrRecognizeWithPlatform(
     if (ocrPlatform === 'siliconflow') return await ocrTranslateSiliconflow(base64, appkey, key, translatePlatform);
     if (ocrPlatform === 'local') return await ocrTranslateLocal(base64, translatePlatform || 'local');
     if (ocrPlatform === 'deepseek' || ocrPlatform === 'glm' || ocrPlatform === 'utoolsai') {
-        const text = await extractTextByVisionBase64(base64, ocrPlatform);
+        const text = await extractTextByVisionBase64(base64, ocrPlatform, key);
         let tranContent = text;
         if (translatePlatform) {
             try {
@@ -299,8 +307,6 @@ export async function ocrTranslateMultiPlatform(onCaptured?: () => void): Promis
         throw new Error(`每日免费${ocrPlatform === 'tencent' ? '腾讯' : ''}截图翻译次数已达上限 (${usedCount}/${dailyLimit} 次)，请设置自定义API密钥以继续使用`);
     }
 
-    const {appkey, key} = getOcrApiKey(ocrPlatform);
-
     // 取图走截图适配器：uTools 调系统截图（尽量先隐藏主窗口，失败也继续，绝不关闭窗口）
     if (checkIsUtools()) {
         try { (window as any).utools?.hideMainWindow?.(); } catch { /* 分离窗口等场景隐藏失败，截图仍应继续 */ }
@@ -324,44 +330,7 @@ export async function ocrTranslateMultiPlatform(onCaptured?: () => void): Promis
     try { onCaptured?.(); } catch { /* 回调异常不影响 OCR */ }
 
     const engineTask = (async (): Promise<OcrResult> => {
-    let result: OcrResult;
-    if (ocrPlatform === 'youdao') {
-        const from = toEngineLang('youdao', getActiveLanguage(), 'ocr');
-        if (!from) throw new Error('有道OCR不支持当前语言');
-        result = await ocrTranslate(base64, appkey, key, from, 'zh-CHS');
-    } else if (ocrPlatform === 'baidu') {
-        result = await ocrTranslateBaidu(base64, appkey, key);
-    } else if (ocrPlatform === 'ali') {
-        result = await ocrTranslateAli(base64, appkey, key);
-    } else if (ocrPlatform === 'tencent') {
-        result = await ocrTranslateTencent(base64, appkey, key);
-    } else if (ocrPlatform === 'bilibili') {
-        result = await ocrTranslateBilibili(base64, key);
-    } else if (ocrPlatform === 'siliconflow') {
-        result = await ocrTranslateSiliconflow(base64, appkey, key, wordsStore.currentTranslationPlatform || 'local');
-    } else if (ocrPlatform === 'local') {
-        // 本地OCR：使用 Tesseract.js
-        const translatePlatform = wordsStore.currentTranslationPlatform || 'local';
-        result = await ocrTranslateLocal(base64, translatePlatform);
-    } else if (ocrPlatform === 'deepseek' || ocrPlatform === 'glm' || ocrPlatform === 'utoolsai') {
-        // 视觉大模型OCR：用视觉模型提取文本，再经当前翻译引擎翻译
-        const text = await extractTextByVisionBase64(base64, ocrPlatform);
-        let tranContent = text;
-        try {
-            const translatePlatform = wordsStore.currentTranslationPlatform || 'local';
-            const translationResult = await translateWithLargeModel(text, translatePlatform);
-            tranContent = translationResult.explains || text;
-        } catch {
-            // 翻译失败时显示原文
-        }
-        result = {
-            errorCode: '0',
-            resRegions: [{boundingBox: '0,0,0,0', context: text, tranContent}]
-        };
-    } else {
-        result = {errorCode: '500', resRegions: []};
-    }
-    return result;
+        return await ocrRecognizeWithPlatform(base64, ocrPlatform, wordsStore.currentTranslationPlatform || 'local');
     })();
     return withTimeout(
         engineTask,
@@ -813,17 +782,23 @@ async function extractTextUsingVisionModel(file: File, platform: TranslationPlat
 }
 
 /** 按平台分发的视觉模型文本提取（base64 入口，截图链路复用） */
-async function extractTextByVisionBase64(base64: string, platform: TranslationPlatform): Promise<string> {
+async function extractTextByVisionBase64(
+    base64: string,
+    platform: TranslationPlatform,
+    modelOverride = '',
+): Promise<string> {
     if (platform === 'utoolsai') {
-        return await extractTextUsingUtoolsAiVision(base64);
+        return await extractTextUsingUtoolsAiVision(base64, modelOverride);
     } else if (platform === 'qwen') {
-        return await extractTextUsingQwenVision(base64);
+        return await extractTextUsingQwenVision(base64, modelOverride);
     } else if (platform === 'kimi') {
-        return await extractTextUsingKimiVision(base64);
+        return await extractTextUsingKimiVision(base64, modelOverride);
     } else if (platform === 'deepseek') {
-        return await extractTextUsingOpenAiVision(base64, 'deepseek', 'https://api.deepseek.com/v1/chat/completions', 'deepseek-v4-flash');
+        const model = modelOverride || getOcrApiKey('deepseek').key;
+        return await extractTextUsingOpenAiVision(base64, 'deepseek', 'https://api.deepseek.com/v1/chat/completions', model);
     } else if (platform === 'glm') {
-        return await extractTextUsingOpenAiVision(base64, 'glm', 'https://open.bigmodel.cn/api/paas/v4/chat/completions', 'glm-4.7-flash');
+        const model = modelOverride || getOcrApiKey('glm').key;
+        return await extractTextUsingOpenAiVision(base64, 'glm', 'https://open.bigmodel.cn/api/paas/v4/chat/completions', model);
     }
     throw new Error(`不支持的视觉模型平台: ${platform}`);
 }
@@ -831,19 +806,15 @@ async function extractTextByVisionBase64(base64: string, platform: TranslationPl
 /**
  * 使用 uTools AI 视觉模型提取文本：无需用户配置 Key，但消耗用户 uTools AI 能量（可选引擎，非默认）
  */
-async function extractTextUsingUtoolsAiVision(base64Image: string): Promise<string> {
+async function extractTextUsingUtoolsAiVision(base64Image: string, selectedModel?: string): Promise<string> {
+    const model = (selectedModel || '').trim();
+    if (!model) throw new Error(OCR_MODEL_REQUIRED_MSG);
     const utoolsApi = (window as any).utools;
     if (typeof utoolsApi?.ai !== 'function') {
         throw new Error('uTools AI 不可用（需要 uTools 环境）');
     }
-    // 优先选用支持视觉的模型；无模型列表能力（旧版本）时回落默认模型
-    let model: string | undefined;
-    if (typeof utoolsApi.allAiModels === 'function') {
-        const models = await utoolsApi.allAiModels();
-        model = models?.find((m: any) => m?.vision)?.id;
-        if (!model) throw new Error('当前 uTools 账号无可用视觉模型');
-    }
     const option: any = {
+        model,
         messages: [{
             role: 'user',
             content: [
@@ -858,7 +829,6 @@ async function extractTextUsingUtoolsAiVision(base64Image: string): Promise<stri
             ]
         }]
     };
-    if (model) option.model = model;
     const result: any = await utoolsApi.ai(option);
     const text = typeof result === 'string' ? result : (result?.content || '');
     if (!text.trim()) throw new Error('uTools AI 未识别到文本');
@@ -872,13 +842,15 @@ async function extractTextUsingOpenAiVision(
     base64Image: string,
     platform: TranslationPlatform,
     url: string,
-    defaultModel: string
+    model: string
 ): Promise<string> {
-    const {appkey: apiKey, key: model} = getTranslationApiKey(platform);
+    const {appkey: apiKey} = getOcrApiKey(platform as OcrPlatform);
 
     if (!apiKey) {
         throw new Error(`请先配置${platform}模型密钥`);
     }
+    const selectedModel = (model || '').trim();
+    if (!selectedModel) throw new Error(OCR_MODEL_REQUIRED_MSG);
 
     const response = await fetch(url, {
         method: 'POST',
@@ -887,7 +859,7 @@ async function extractTextUsingOpenAiVision(
             'Authorization': `Bearer ${apiKey}`
         },
         body: JSON.stringify({
-            model: model || defaultModel,
+            model: selectedModel,
             messages: [
                 {
                     role: 'system',
@@ -923,15 +895,16 @@ async function extractTextUsingOpenAiVision(
 /**
  * 使用通义千问视觉模型提取文本
  */
-async function extractTextUsingQwenVision(base64Image: string): Promise<string> {
+async function extractTextUsingQwenVision(base64Image: string, modelOverride = ''): Promise<string> {
     try {
-        const {appkey: apiKey, key: model} = getTranslationApiKey('qwen');
+        const {appkey: apiKey, key} = getTranslationApiKey('qwen');
 
         if (!apiKey) {
             throw new Error('请先配置Qwen模型密钥');
         }
 
-        const modelType = model || 'qwen-vl-max'; // 视觉模型
+        const modelType = (modelOverride || key || '').trim();
+        if (!modelType) throw new Error(OCR_MODEL_REQUIRED_MSG);
 
         const response = await fetch('https://dashscope.aliyun.com/api/v1/services/aigc/multimodal-generation/generate', {
             method: 'POST',
@@ -1027,15 +1000,16 @@ async function extractTextUsingQwenVision(base64Image: string): Promise<string> 
 /**
  * 使用Kimi视觉模型提取文本（使用Moonshot API作为示例）
  */
-async function extractTextUsingKimiVision(base64Image: string): Promise<string> {
+async function extractTextUsingKimiVision(base64Image: string, modelOverride = ''): Promise<string> {
     try {
-        const {appkey: apiKey, key: model} = getTranslationApiKey('kimi');
+        const {appkey: apiKey, key} = getTranslationApiKey('kimi');
 
         if (!apiKey) {
             throw new Error('请先配置Kimi模型密钥');
         }
 
-        const modelType = model || 'moonshot-v1-8k';
+        const modelType = (modelOverride || key || '').trim();
+        if (!modelType) throw new Error(OCR_MODEL_REQUIRED_MSG);
 
         // 使用Moonshot API，因为Kimi目前没有公开的视觉API
         // 实际使用时需要替换为正确的Kimi视觉API

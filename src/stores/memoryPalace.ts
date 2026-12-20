@@ -1,7 +1,7 @@
 /**
  * 记忆宫殿 Pinia store
  *
- * 只做文本记忆文章的读取与引用，不改动 textMemory 的现有行为。
+ * 管理宫殿、桩位与多来源内容挂载；文本文章保留引用，其他内容可使用自由文本与助记。
  */
 import {defineStore} from 'pinia';
 import {computed, ref} from 'vue';

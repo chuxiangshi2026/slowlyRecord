@@ -80,7 +80,10 @@ export function getSubscribeRecord(): SubscribeRecord {
 }
 
 /** 记录一次授权结果：accept 累计可推送额度，reject 累计拒绝次数，其余只更新最近状态 */
+import { trackEvent } from '@/utils/stats'
+
 export function recordSubscribeOutcome(status: SubscribeStatus, now: number = Date.now()): SubscribeRecord {
+  trackEvent('reminder', 'subscribe', status)
   const record = getSubscribeRecord()
   const next: SubscribeRecord = {
     times: status === 'accept' ? record.times + 1 : record.times,

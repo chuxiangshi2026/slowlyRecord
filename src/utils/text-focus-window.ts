@@ -335,6 +335,9 @@ function dispatchAction(action: any) {
     case 'setLocked':
       handleSetLocked(payload);
       break;
+    case 'setMouseIgnore':
+      if (lastSyncedLocked) setMouseIgnore(payload?.ignore !== false);
+      break;
     case 'focusLockWindow':
       focusLockWindow();
       break;
@@ -458,6 +461,12 @@ export function setupTextFocusListeners() {
   instantListenersBound = true;
   window.addEventListener('storage', handleFocusActionStorageEvent);
   document.addEventListener('visibilitychange', handleVisibilityConsume);
+  // uTools 主窗口 preload 收到子窗口 sendToParent 后派发的窗口事件（官方 IPC 通道）
+  window.addEventListener('slowlyrecord-focus-child-action', (event: Event) => {
+    const detail = (event as CustomEvent).detail;
+    if (!detail?.channel || detail.source !== 'text') return;
+    dispatchAction(detail);
+  });
   const hasOnMessage = isUtools() && typeof (window as any).utools?.onMessage === 'function';
   if (hasOnMessage) {
     (window as any).utools.onMessage((message: any) => {

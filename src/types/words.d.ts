@@ -76,9 +76,10 @@ interface YdParams {
  */
 export type OcrPlatform = 'tencent' | 'baidu' | 'youdao' | 'ali' | 'deepseek' | 'glm' | 'utoolsai' | 'bilibili' | 'siliconflow' | 'local';
 export type MemoryFirmnessType = '正常' | '较强' | '极强';
+export type CustomAiProtocol = 'openai-chat' | 'openai-responses' | 'anthropic' | 'gemini';
 
 
-export type TranslationPlatform = OcrPlatform | 'utoolsai' | 'deepseek' | 'qwen' | 'kimi' | 'glm' | 'ollama' | 'local' | 'minimax' | 'hunyuan' | 'deepl' | 'azure' | 'qiniu' | 'google' | 'spark' | 'bing' | 'xftrans' | 'mymemory' | 'custom';
+export type TranslationPlatform = OcrPlatform | 'utoolsai' | 'openai' | 'deepseek' | 'qwen' | 'kimi' | 'glm' | 'ollama' | 'local' | 'minimax' | 'hunyuan' | 'deepl' | 'azure' | 'qiniu' | 'google' | 'spark' | 'bing' | 'xftrans' | 'mymemory' | 'custom';
 
 /**
  * 例句

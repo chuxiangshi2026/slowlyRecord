@@ -170,6 +170,30 @@ describe('user-set-db-util', () => {
   })
 
   describe('updateSetDbWithRetry', () => {
+    it('历史 user-set<uuid> 文档原地更新：保留原 _id，不因改 _id 与旧 _rev 不匹配被判冲突', async () => {
+      const legacyId = 'user-setaf224fc2-92b7-4c65-a50f-1c65661262ae'
+      let latest: any = { _id: legacyId, _rev: 'r1', focusMode: { locked: false } }
+      mockAllDocs.mockImplementation(() => [latest])
+      // 模拟 uTools：对不存在的固定 _id 携带旧文档 _rev 直接返回冲突
+      mockPromisesPut.mockImplementation(async (doc: any) => {
+        if (doc._rev && doc._id !== latest._id) {
+          return { ok: false, error: true, message: 'Document update conflict' }
+        }
+        latest = { ...doc, _rev: 'r2' }
+        return { ok: true, rev: 'r2' }
+      })
+
+      const ok = await updateSetDbWithRetry((doc) => {
+        doc.focusMode = { ...(doc.focusMode || {}), locked: true }
+      })
+
+      expect(ok).toBe(true)
+      expect(mockPromisesPut).toHaveBeenCalledTimes(1)
+      const sent = mockPromisesPut.mock.calls.at(-1)![0]
+      expect(sent._id).toBe(legacyId)
+      expect(sent.focusMode.locked).toBe(true)
+    })
+
     it('冲突后重新读取最新文档并重新应用修改，不覆盖并发字段', async () => {
       let latest: any = { _id: DB_KEY_USER_SET, _rev: 'r1', theme: 'light', focusMode: { opacity: 1 } }
       mockAllDocs.mockImplementation(() => [latest])
@@ -253,5 +277,23 @@ describe('user-set-db-util', () => {
       expect(target.deepseek).toEqual({ appkey: 'ds-key', key: '' })
       expect(target.qwen).toBeUndefined()
     })
+
+    it.each(['openai-chat', 'openai-responses', 'anthropic', 'gemini'])(
+      '恢复自定义 AI 密钥时保留 protocol=%s，且不改写源文档',
+      (protocol) => {
+        const target: Record<string, { appkey: string; key: string; baseUrl?: string; protocol?: string }> = {}
+        const sourceEntry = {
+          appkey: 'sk-test',
+          key: 'custom-model',
+          baseUrl: 'https://gateway.example.com/v1',
+          protocol,
+        }
+
+        mergeHydratedApiKeys(target, { custom: sourceEntry })
+
+        expect(target.custom).toEqual(sourceEntry)
+        expect(sourceEntry.protocol).toBe(protocol)
+      },
+    )
   })
 })

@@ -1,15 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
+import type { WordBookContentPackBook } from '../types/word-book'
 
 const docs = new Map<string, any>()
-const dbState = vi.hoisted(() => ({ failPut: false, failRemoveId: '' }))
+const dbState = vi.hoisted(() => ({ failPut: false, failRemoveId: '', failPageName: '' }))
 
 vi.mock('@/adapters/index', () => ({
   getDbAdapter: () => ({
     get: (id: string) => docs.get(id),
     allDocs: (prefix?: string) => [...docs.values()].filter(doc => !prefix || String(doc._id).startsWith(prefix)),
     put: (doc: any) => {
-      if (dbState.failPut) return { ok: false, error: true, message: 'disk full' }
+      if (dbState.failPut || (doc.type === 'wb_page' && doc.name === dbState.failPageName)) return { ok: false, error: true, message: 'disk full' }
       docs.set(doc._id, { ...doc, _rev: 'r1' })
       return { ok: true, rev: 'r1', id: doc._id }
     },
@@ -33,12 +34,36 @@ import { useWordBook } from './useWordBook'
 
 const words = [{ sourceId: 's1', text: 'fold', explains: '折叠' }]
 
+function contentPack(): WordBookContentPackBook {
+  return {
+    name: '构词入门包',
+    desc: '预编排内容',
+    chapters: [{
+      name: '核心词根', order: 1,
+      pages: [{
+        name: 'act 篇', order: 1, key: { type: 'root', value: 'act' }, note: 'act = 做',
+        words: [{ text: 'act', explains: '行动' }, { text: 'action', explains: '行为' }],
+      }, {
+        name: 'port 篇', order: 2, key: { type: 'root', value: 'port' }, language: 'en',
+        words: [{ text: 'import', explains: '进口' }, { text: 'export', explains: '出口' }],
+      }],
+    }, {
+      name: '常用前缀', order: 2,
+      pages: [{
+        name: 'pre 篇', order: 1, key: { type: 'prefix', value: 'pre' },
+        words: [{ text: 'preview', explains: '预览' }],
+      }],
+    }],
+  }
+}
+
 describe('移动端 wordBook store', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     docs.clear()
     dbState.failPut = false
     dbState.failRemoveId = ''
+    dbState.failPageName = ''
   })
 
   it('书 → 章 → 页 的创建与读取', () => {
@@ -216,6 +241,74 @@ describe('移动端 wordBook store', () => {
     expect(store.createChapter('missing', '孤儿章')).toBeNull()
     const book = store.createBook('书')!
     expect(store.createPage({ bookId: book._id, chapterId: 'missing', name: '孤儿页', key: { type: 'text', value: '' }, words, source: {} })).toBeNull()
+  })
+
+  it('内容包按勾选页面创建新词集并返回首个可直接学习的页面', () => {
+    const store = useWordBook()
+    store.load(true)
+    const result = store.importContentPack(contentPack(), { type: 'new' }, ['0:1', '1:0'])
+
+    expect(result.ok).toBe(true)
+    const imported = result.item!
+    expect(imported.pageCount).toBe(2)
+    expect(store.getBook(imported.bookId)!.name).toBe('构词入门包')
+    expect(store.chaptersOf(imported.bookId).map(chapter => chapter.name)).toEqual(['核心词根', '常用前缀'])
+    const firstChapter = store.chaptersOf(imported.bookId)[0]
+    expect(store.pagesOf(firstChapter._id).map(page => page.name)).toEqual(['port 篇'])
+    expect(imported.pageId).toBe(store.pagesOf(firstChapter._id)[0]._id)
+    expect(store.getPage(imported.pageId)!.source).toMatchObject({ bankName: '构词入门包', language: 'en' })
+    expect(store.getPage(imported.pageId)!.words.every(word => word.entryId)).toBe(true)
+  })
+
+  it('内容包可并入已有词集并保留原章节', () => {
+    const store = useWordBook()
+    store.load(true)
+    const book = store.createBook('我的词集')!
+    store.createChapter(book._id, '原有章节')
+
+    const result = store.importContentPack(contentPack(), { type: 'book', bookId: book._id }, ['1:0'])
+
+    expect(result.ok).toBe(true)
+    expect(store.chaptersOf(book._id).map(chapter => chapter.name)).toEqual(['原有章节', '常用前缀'])
+  })
+
+  it('内容包追加到已有章节时保留旧页并按顺序铺入学习页', () => {
+    const store = useWordBook()
+    store.load(true)
+    const book = store.createBook('我的词集')!
+    const chapter = store.createChapter(book._id, '我的章节')!
+    const existing = store.createPage({
+      bookId: book._id, chapterId: chapter._id, name: '旧页', key: { type: 'text', value: '' }, words, source: {},
+    })!
+
+    const result = store.importContentPack(contentPack(), {
+      type: 'chapter', bookId: book._id, chapterId: chapter._id,
+    }, ['0:0', '0:1'])
+
+    expect(result.ok).toBe(true)
+    const pages = store.pagesOf(chapter._id)
+    expect(pages.map(page => page.name)).toEqual(['旧页', 'act 篇', 'port 篇'])
+    expect(pages.map(page => page.order)).toEqual([1, 2, 3])
+    expect(store.getPage(existing._id)!.words).toEqual(existing.words)
+    expect(result.item!.pageId).toBe(pages[1]._id)
+  })
+
+  it('内容包追加失败时回滚本次新页且保留已有内容', () => {
+    const store = useWordBook()
+    store.load(true)
+    const book = store.createBook('我的词集')!
+    const chapter = store.createChapter(book._id, '我的章节')!
+    store.createPage({
+      bookId: book._id, chapterId: chapter._id, name: '旧页', key: { type: 'text', value: '' }, words, source: {},
+    })
+    dbState.failPageName = 'port 篇'
+
+    const result = store.importContentPack(contentPack(), {
+      type: 'chapter', bookId: book._id, chapterId: chapter._id,
+    }, ['0:0', '0:1'])
+
+    expect(result.ok).toBe(false)
+    expect(store.pagesOf(chapter._id).map(page => page.name)).toEqual(['旧页'])
   })
 
   describe('编排：词条编辑 / 移动 / 拆页', () => {

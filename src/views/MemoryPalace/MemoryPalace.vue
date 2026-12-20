@@ -1,5 +1,12 @@
 <template>
   <div class="memory-palace-page">
+    <el-alert
+      v-if="route.query.articleId || route.query.entryId"
+      title="请选择一座宫殿，继续完成内容挂载"
+      type="info"
+      :closable="false"
+      show-icon
+    />
     <!-- 筛选排序条（仿 WordFilter chip 风格） -->
     <div class="palace-filter-bar">
       <div class="filter-input-wrap">
@@ -134,7 +141,7 @@
 
 <script setup lang="ts">
 import {computed, defineAsyncComponent, onMounted, ref} from 'vue';
-import {useRouter} from 'vue-router';
+import {useRoute, useRouter} from 'vue-router';
 import {ElMessage, ElMessageBox} from 'element-plus';
 import {CircleClose, Delete, Download, Edit, Plus, Search, View} from '@element-plus/icons-vue';
 import {useMemoryPalaceStore} from '@/stores/memoryPalace';
@@ -145,6 +152,7 @@ import {PALACE_EXAMPLES, type PalaceExample} from './palace-examples';
 const TextImportDialog = defineAsyncComponent(() => import('@/views/TextMemory/components/TextImportDialog.vue'));
 
 const router = useRouter();
+const route = useRoute();
 const store = useMemoryPalaceStore();
 
 // 桩库导入对话框可见性（组件内自弹，不依赖宿主页面）
@@ -236,7 +244,7 @@ async function useExample(example: PalaceExample) {
     }
     refreshMountedCounts();
     ElMessage.success(`已创建「${palace.name}」，点击桩即可挂载要记的内容`);
-    router.push(`/memory-palace/${palace._id}`);
+    router.push({path: `/memory-palace/${palace._id}`, query: route.query});
   } catch {
     ElMessage.error('案例创建失败，请重试');
   } finally {
@@ -245,15 +253,15 @@ async function useExample(example: PalaceExample) {
 }
 
 function goDetail(id: string) {
-  router.push(`/memory-palace/${id}`);
+  router.push({path: `/memory-palace/${id}`, query: route.query});
 }
 
 function goReview(id: string) {
-  router.push(`/memory-palace/${id}/review`);
+  router.push({path: `/memory-palace/${id}/review`, query: route.query});
 }
 
 function goEdit(id: string) {
-  router.push(id ? `/memory-palace/edit/${id}` : '/memory-palace/edit');
+  router.push({path: id ? `/memory-palace/edit/${id}` : '/memory-palace/edit', query: route.query});
 }
 
 // 删除宫殿

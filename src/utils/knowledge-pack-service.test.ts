@@ -55,8 +55,8 @@ describe('knowledge-pack-service', () => {
   })
 
   describe('常量与元数据', () => {
-    it('应包含 93 个内置知识包', () => {
-      expect(KNOWLEDGE_PACK_LIST).toHaveLength(93)
+    it('应包含 96 个内置知识包', () => {
+      expect(KNOWLEDGE_PACK_LIST).toHaveLength(96)
       expect(KNOWLEDGE_PACK_LIST.some(p => p.id === 'multiplication-9x9')).toBe(true)
       expect(KNOWLEDGE_PACK_LIST.some(p => p.id === 'solar-terms-24')).toBe(true)
       expect(KNOWLEDGE_PACK_LIST.some(p => p.id === 'physics-formulas')).toBe(true)
@@ -95,7 +95,7 @@ describe('knowledge-pack-service', () => {
 
     it('listKnowledgePacks 按 category 过滤', () => {
       const math = listKnowledgePacks('math')
-      expect(math).toHaveLength(19)
+      expect(math).toHaveLength(22)
       expect(math.map(p => p.id).sort()).toEqual([
         'biology-basics',
         'biology-experiments',
@@ -110,10 +110,13 @@ describe('knowledge-pack-service', () => {
         'math-probability',
         'multiplication-19x19',
         'multiplication-9x9',
+        'physics-electricity',
         'physics-experiments',
         'physics-formulas',
         'physics-formulas-high',
         'physics-laws',
+        'physics-magnetism',
+        'physics-optics',
         'primes-under-100',
         'squares-cubes-powers',
       ])

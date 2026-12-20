@@ -62,13 +62,20 @@ async function main() {
   const app = await electron.launch({
     executablePath: fs.existsSync(electronBin) ? electronBin : undefined,
     args: [MAIN, '--no-sandbox', '--disable-gpu'],
+    env: { ...process.env, SR_STATS_OPTOUT: '1' },
     timeout: 60000,
   })
 
   const pageErrors = []
+  let collectIntercepts = 0
   let win
   try {
     win = await app.firstWindow()
+    // 首屏后安装的双保险：若仍有 /collect 请求被拦到，说明运行时禁用标记失效
+    await win.route('**/collect', route => {
+      collectIntercepts++
+      route.abort()
+    })
     win.on('pageerror', err => pageErrors.push(String(err).slice(0, 300)))
     await win.waitForLoadState('domcontentloaded', { timeout: 30000 })
     await new Promise(r => setTimeout(r, 2500))
@@ -77,8 +84,10 @@ async function main() {
       url: location.href,
       bodyTextLen: (document.body.innerText || '').trim().length,
       appChildren: document.querySelector('#app')?.children.length ?? 0,
+      statsOptOut: window.electronAPI?.statsOptOut === true,
     }))
     check('Electron: 主窗口出现且页面非空白', probe.bodyTextLen > 0 && probe.appChildren > 0, JSON.stringify(probe))
+    check('Electron: E2E 统计禁用标记生效', probe.statsOptOut, JSON.stringify({ statsOptOut: probe.statsOptOut }))
     await win.screenshot({ path: path.join(OUT_DIR, 'electron-first-window.png') })
 
     // 全局快捷键：preload API 就绪、配置结构完整、非法键位被拒绝且不污染现有配置
@@ -200,6 +209,92 @@ async function main() {
     await win.keyboard.press('Escape')
     await new Promise(r => setTimeout(r, 600))
 
+    // 独立听写窗：先写入一个 2 天前到期的 0 级词，避免全新用户目录被「暂无待复习单词」拦截
+    await win.evaluate(async () => {
+      const db = await new Promise((resolve, reject) => {
+        const req = indexedDB.open('slowly-record-db', 1)
+        req.onsuccess = () => resolve(req.result)
+        req.onerror = () => reject(req.error)
+      })
+      const now = Date.now()
+      const learnDate = new Date(now - 2 * 86400000)
+      const word = {
+        _id: `e2e-due-${now}`,
+        text: 'e2edictation',
+        explains: 'E2E 听写测试词',
+        level: 0,
+        isReview: true,
+        remember: false,
+        explainedHidden: false,
+        ctime: learnDate,
+        learnDate,
+        updatedAt: now,
+      }
+      const tx = db.transaction('documents', 'readwrite')
+      const generation = `e2e-${now}`
+      tx.objectStore('documents').put({
+        _id: `slowly-record-wordbank-chunk-v2:default:g:${generation}:0`,
+        type: 'wordbank-chunk',
+        bankId: 'default',
+        chunkIndex: 0,
+        totalChunks: 1,
+        generation,
+        words: [word],
+        updatedAt: now,
+      })
+      tx.objectStore('documents').put({
+        _id: 'slowly-record-wordbank-chunk-v2:default:manifest',
+        type: 'wordbank-manifest',
+        bankId: 'default',
+        activeGeneration: generation,
+        totalChunks: 1,
+        updatedAt: now,
+      })
+      tx.objectStore('documents').put({
+        _id: 'slowly-record-wordbank-meta-v2',
+        type: 'wordbank-meta',
+        banks: [{ id: 'default', name: '默认词库', createdAt: now, updatedAt: now, isDefault: true, language: 'en' }],
+        updatedAt: now,
+      })
+      await new Promise((resolve, reject) => {
+        tx.oncomplete = resolve
+        tx.onerror = () => reject(tx.error)
+      })
+      location.reload()
+    })
+    await win.waitForLoadState('domcontentloaded')
+    await new Promise(r => setTimeout(r, 2000))
+
+    // 独立听写窗：Electron 专属入口，复用 focus.html 听写模式并默认置顶
+    const dictationWindowPromise = app.waitForEvent('window', { timeout: 10000 }).catch(() => null)
+    await win.evaluate(() => {
+      const h = [...document.querySelectorAll('.el-header span, .el-header div, .el-header button')]
+      h.find(el => (el.textContent || '').trim() === '☰')?.click()
+    })
+    await new Promise(r => setTimeout(r, 700))
+    await win.evaluate(() => document.querySelector('[data-testid="open-dictation-window"]')?.click())
+    const dictationWin = await dictationWindowPromise
+    check('Electron: 独立听写窗子窗口已打开', !!dictationWin)
+    if (dictationWin) {
+      await dictationWin.waitForLoadState('domcontentloaded')
+      await new Promise(r => setTimeout(r, 800))
+      const probe = await dictationWin.evaluate(() => ({
+        url: location.href,
+        modeLabel: document.getElementById('mode-label')?.textContent?.trim() || '',
+        hasDictationInput: !!document.getElementById('dictation-input'),
+      }))
+      check(
+        'Electron: 独立听写窗进入听写模式且默认置顶',
+        probe.url.includes('mode=dictation')
+          && probe.url.includes('alwaysOnTop=true')
+          && probe.modeLabel === '听写'
+          && probe.hasDictationInput,
+        JSON.stringify(probe),
+      )
+      await dictationWin.screenshot({ path: path.join(OUT_DIR, 'electron-dictation-window.png') }).catch(() => {})
+      await dictationWin.close().catch(() => {})
+    }
+
     for (const { route, expect } of ROUTES) {
       pageErrors.length = 0
       await win.evaluate(h => { location.hash = `#/${h}` }, route)
@@ -224,6 +319,7 @@ async function main() {
       await win.screenshot({ path: path.join(OUT_DIR, `electron-${route.replace(/\//g, '_')}.png`) })
       check(`Electron: ${route} 无渲染崩溃`, pageErrors.length === 0, pageErrors[0] || '')
     }
+    check('Electron: E2E 零统计上报（无 /collect 请求被拦截）', collectIntercepts === 0, `intercepts=${collectIntercepts}`)
   } catch (e) {
     check('Electron: 启动/执行', false, String(e).slice(0, 300))
   } finally {

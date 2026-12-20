@@ -284,13 +284,13 @@ function main() {
   write('library.html', library)
   entries.unshift({ loc: '/library.html', lastmod: new Date().toISOString().slice(0, 10) })
 
-  // 官方首页 home.html 是 public/ 下的手写静态页（Vite 拷贝进 dist-web），
-  // 这里只负责把它登记进 sitemap，lastmod 跟随源文件修改时间
+  // 官方首页 public/home.html 构建后写入 dist-web/index.html（根路径访问），
+  // 这里把它登记进 sitemap，lastmod 跟随源文件修改时间
   const homePage = path.join(ROOT, 'public/home.html')
   if (fs.existsSync(homePage)) {
-    entries.unshift({ loc: '/home.html', lastmod: new Date(fs.statSync(homePage).mtimeMs).toISOString().slice(0, 10) })
+    entries.unshift({ loc: '/', lastmod: new Date(fs.statSync(homePage).mtimeMs).toISOString().slice(0, 10) })
   } else {
-    console.warn('public/home.html 不存在，sitemap 未登记 /home.html')
+    console.warn('public/home.html 不存在，sitemap 未登记首页')
   }
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(e =>
@@ -304,7 +304,7 @@ function main() {
 
   // 占位备案号未替换时提醒，避免把假号发布出去
   // 只查 ICP 占位号：公安备案号模板在注释里，命中「XXXX」会误报
-  const placeholder = ['index.html', 'privacy.html', ...bankPages.map(p => `wordbank/${p.bank.id}.html`)]
+  const placeholder = ['index.html', 'home.html', 'privacy.html', ...bankPages.map(p => `wordbank/${p.bank.id}.html`)]
   const stale = placeholder.filter(f => {
     const p = path.join(DIST, f)
     return fs.existsSync(p) && fs.readFileSync(p, 'utf8').includes('ICP备XXXX')

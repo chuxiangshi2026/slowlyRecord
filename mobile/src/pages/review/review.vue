@@ -234,6 +234,8 @@ import {
 import { loadDailyGoal, countReviewedToday, checkGoalJustAchieved, DEFAULT_DAILY_GOAL } from '@/utils/daily-goal'
 import { useAchievements } from '@/stores/useAchievements'
 import { useTheme } from '@/stores/useTheme'
+import { trackEvent } from '@/utils/stats'
+import { markFirstReviewComplete } from '@/utils/first-review'
 
 const instance = getCurrentInstance()
 const wordsStore = useMobileWords()
@@ -245,6 +247,12 @@ const currentIndex = ref(0)
 const isFlipped = ref(false)
 const showComplete = ref(false)
 const showDeleteConfirm = ref(false)
+
+watch(showComplete, (done) => {
+  if (!done) return
+  trackEvent('review', 'complete')
+  if (markFirstReviewComplete()) trackEvent('review', 'first_complete')
+})
 const rememberCount = ref(0)
 const forgetCount = ref(0)
 const shareImage = ref('')
@@ -614,6 +622,7 @@ const goToDictation = () => {
 }
 
 const startReview = () => {
+  trackEvent('review', 'start')
   if (wordsStore.words.length > 0 && reviewWords.value.length === 0) {
     // 单次遍历批量标脏，避免逐词 updateWord 的 O(n²) 全量拷贝冻结大词库
     wordsStore.markAllNeedsReview()
@@ -829,6 +838,7 @@ const showUndoIfNeeded = () => {
 }
 
 const handleRemember = () => {
+  trackEvent('review', 'answer', 'remember')
   if (currentWord.value) {
     const wordId = currentWord.value.id
     const beforeLevel = currentWord.value.level || 1
@@ -847,6 +857,7 @@ const handleRemember = () => {
 }
 
 const handleForget = () => {
+  trackEvent('review', 'answer', 'forget')
   if (currentWord.value) {
     const reviewedBefore = countReviewedToday(wordsStore.allWords)
     captureJudgement(currentWord.value, '已标记为忘记 · 降级', 'forget')
@@ -861,6 +872,7 @@ const handleForget = () => {
 }
 
 const handleRememberForever = () => {
+  trackEvent('review', 'answer', 'remembered')
   if (currentWord.value) {
     const reviewedBefore = countReviewedToday(wordsStore.allWords)
     captureJudgement(currentWord.value, '已标记为已记完', 'forever')

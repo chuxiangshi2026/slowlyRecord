@@ -118,6 +118,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   // 平台信息
   platform: process.platform,
+  // E2E 通过环境变量禁用统计（只读运行时标记，不会被 applyPersistedStatsPrefs 清理）
+  statsOptOut: process.env.SR_STATS_OPTOUT === '1',
 
   // 窗口透明度
   getWindowOpacity: () => ipcRenderer.invoke('getWindowOpacity'),

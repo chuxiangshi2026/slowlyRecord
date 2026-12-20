@@ -3,36 +3,42 @@
     <div v-if="visible" class="onboarding-overlay" @click.self="close()">
       <div class="onboarding-card">
         <!-- 关闭按钮 -->
-        <div class="close-btn" @click="close()">×</div>
+        <button type="button" class="close-btn" aria-label="关闭引导" @click="close()">×</button>
 
         <!-- 第一屏：欢迎 + 导入词库（导入是唯一主路径） -->
         <div v-if="currentScreen === 0" class="screen">
           <div class="hero">🧠</div>
           <h2>欢迎使用慢记</h2>
-          <p class="slogan">基于艾宾浩斯遗忘曲线的记忆训练</p>
-          <p class="slogan-sub">在快要忘记的时候提醒你复习</p>
+          <p class="slogan">按遗忘曲线安排复习，每天几分钟就能记住</p>
 
-          <!-- 主推：轻量体验词库，第一天就能完成第一次复习 -->
-          <div class="starter-card" :class="{ disabled: importing !== '' }">
-            <span class="bank-emoji">🚀</span>
-            <div class="bank-info">
-              <div class="bank-name">{{ STARTER_BANK_NAME }}</div>
-              <div class="bank-desc">取自四级词库前 50 词 · 点卡片上的「认识 / 不认识」就能开始</div>
-            </div>
-          </div>
-          <el-button
-              class="starter-btn"
-              type="primary"
-              size="large"
-              :loading="importing === STARTER_BANK_ID"
-              :disabled="importing !== '' && importing !== STARTER_BANK_ID"
+          <!-- 主推：整个入口都是按钮，第一天就能完成第一次复习 -->
+          <button
+              type="button"
+              class="starter-cta"
+              :disabled="importing !== ''"
+              :aria-busy="importing !== ''"
               @click="importStarter()"
-          >{{ importing === STARTER_BANK_ID ? '导入中…' : '导入并开始复习' }}</el-button>
+          >
+            <span class="starter-icon" aria-hidden="true">🚀</span>
+            <span class="starter-copy">
+              <span class="starter-title">{{ importing ? '正在导入…' : '导入并开始复习（50 词）' }}</span>
+              <span class="starter-desc">{{ STARTER_BANK_NAME }} · 取自四级词库前 50 词，导入后直接开始</span>
+            </span>
+            <span class="starter-arrow" aria-hidden="true">→</span>
+          </button>
 
-          <!-- 次级：完整词库全量导入 -->
+          <!-- 次级：完整词库收起，避免抢主按钮焦点 -->
           <div class="bank-section">
-            <p class="section-title">或导入完整词库：</p>
-            <div class="bank-list">
+            <button
+                type="button"
+                class="bank-toggle"
+                :aria-expanded="showFullBanks"
+                @click="showFullBanks = !showFullBanks"
+            >
+              <span>导入其他完整词库</span>
+              <span class="bank-toggle-action">{{ showFullBanks ? '收起' : '选择词库 →' }}</span>
+            </button>
+            <div v-show="showFullBanks" class="bank-list">
               <div
                 v-for="bank in recommendedBanks"
                 :key="bank.id"
@@ -50,7 +56,7 @@
             </div>
           </div>
 
-          <div class="screen-footer">
+          <div class="screen-footer screen-footer-center">
             <el-button text size="small" @click="skip">跳过，随便看看</el-button>
           </div>
         </div>
@@ -145,6 +151,7 @@ const emit = defineEmits<{
 
 const wordsStore = useWordsStore()
 const currentScreen = ref(0)
+const showFullBanks = ref(false)
 const importing = ref('')
 const privacyVisible = ref(false)
 
@@ -273,30 +280,32 @@ async function runImport(
 
 .onboarding-card {
   background: var(--utools-bg-primary);
-  border-radius: 12px;
-  width: 90%;
-  max-width: 500px;
-  max-height: 80vh;
+  border-radius: 14px;
+  width: min(92vw, 500px);
+  max-height: 88vh;
   overflow-y: auto;
-  padding: 30px;
+  padding: 28px;
   position: relative;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.18);
 }
 
 .close-btn {
   position: absolute;
   top: 12px;
-  right: 16px;
-  font-size: 28px;
+  right: 14px;
+  font-size: 26px;
+  line-height: 1;
   color: var(--utools-text-tertiary);
   cursor: pointer;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border: 0;
+  background: transparent;
   border-radius: 6px;
-  transition: all 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 
   &:hover {
     background: var(--utools-bg-hover);
@@ -312,39 +321,55 @@ async function runImport(
 }
 
 .hero {
-  font-size: 64px;
-  margin-bottom: 16px;
+  font-size: 52px;
+  line-height: 1.1;
+  margin-bottom: 10px;
 }
 
 h2 {
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 600;
   color: var(--utools-text-primary);
-  margin-bottom: 8px;
+  margin: 0 0 6px;
 }
 
 .slogan {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--utools-text-secondary);
-  margin-bottom: 4px;
-}
-
-.slogan-sub {
-  font-size: 13px;
-  color: var(--utools-text-tertiary);
-  margin-bottom: 24px;
+  margin: 0 0 20px;
 }
 
 .bank-section {
   width: 100%;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
-.section-title {
-  font-size: 14px;
+.bank-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--utools-border-divider);
+  border-radius: 9px;
+  background: var(--utools-bg-card);
   color: var(--utools-text-secondary);
-  margin-bottom: 12px;
-  text-align: left;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+
+  &:hover {
+    border-color: var(--utools-primary);
+    background: var(--utools-bg-hover);
+    color: var(--utools-text-primary);
+  }
+}
+
+.bank-toggle-action {
+  color: var(--utools-primary);
+  font-weight: 600;
 }
 
 .bank-list {
@@ -353,28 +378,74 @@ h2 {
   gap: 8px;
 }
 
-/* 主推体验词库卡片：主色描边高亮，与大号主按钮组成唯一主路径 */
-.starter-card {
+/* 主推体验词库：整块可点击的大按钮，避免静态卡片与按钮分离造成误判 */
+.starter-cta {
   display: flex;
   align-items: center;
+  gap: 14px;
   width: 100%;
+  min-height: 88px;
   box-sizing: border-box;
-  background: var(--utools-bg-card);
-  border: 1px solid var(--utools-primary);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 12px;
+  padding: 15px 18px;
+  margin: 0 0 10px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--utools-primary);
+  color: var(--utools-text-inverse);
+  font-family: inherit;
   text-align: left;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.2s, box-shadow 0.2s;
 
-  &.disabled {
-    opacity: 0.6;
+  &:hover {
+    background: var(--utools-primary-hover);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--utools-primary-hover);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: wait;
   }
 }
 
-.starter-btn {
-  width: 100%;
-  margin-bottom: 20px;
-  font-size: 15px;
+.starter-icon {
+  flex: none;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.starter-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.starter-title {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.starter-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.82;
+}
+
+.starter-arrow {
+  flex: none;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.9;
 }
 
 .bank-item {
@@ -496,14 +567,18 @@ h2 {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 6px;
+}
+
+.screen-footer-center {
+  justify-content: center;
 }
 
 .dots {
   display: flex;
   justify-content: center;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .dot {

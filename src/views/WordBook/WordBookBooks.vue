@@ -9,6 +9,7 @@
         <el-tag v-if="store.dueCount" type="warning" effect="plain" class="due-tag" @click="openFirstDue">
           今日待复习 {{ store.dueCount }} 组
         </el-tag>
+        <el-button @click="contentPacksVisible = true">学习页库</el-button>
         <el-button type="primary" @click="libraryVisible = true">添加词集</el-button>
       </div>
     </header>
@@ -97,6 +98,7 @@
     </div>
 
     <WordBookLibraryDialog v-model="libraryVisible" @open-book="openBookStart"/>
+    <WordBookContentPackDialog v-model="contentPacksVisible" @imported="onContentPackImported"/>
     <el-dialog v-model="guideVisible" title="快速了解词集" width="min(460px, 92vw)" @close="markGuideSeen">
       <ol class="guide-list">
         <li>打开学习页，围绕中心的字母组合、词根或主题查看单词。</li>
@@ -116,6 +118,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useWordBookStore } from '@/stores/wordBook'
+import type { WordBookContentPackImportResult } from '@/stores/wordBook'
 import { addWordBookSample, seedWordBookSamples } from '@/utils/wordbook-seed'
 import { WORDBOOK_SAMPLES } from '@/utils/wordbook-samples'
 import { isPageDue } from '@/utils/word-book'
@@ -123,6 +126,7 @@ import { buildWordBookShareFile, wordBookShareFileName } from '@/utils/word-book
 import { getFileAdapter } from '@/adapters/file'
 import { trackEvent } from '@/utils/stats'
 import WordBookLibraryDialog from './WordBookLibraryDialog.vue'
+import WordBookContentPackDialog from './WordBookContentPackDialog.vue'
 import { confirmAndCopyWordBook } from './word-book-copy'
 import type { WordBookBook, WordBookPage } from '@/types/word-book'
 
@@ -131,6 +135,7 @@ const router = useRouter()
 const store = useWordBookStore()
 const copyingBookId = ref('')
 const libraryVisible = ref(false)
+const contentPacksVisible = ref(false)
 const guideVisible = ref(false)
 const guideBusy = ref(false)
 
@@ -194,6 +199,10 @@ function openBookStart(bookId: string) {
 
 function openPage(pageId: string) {
   router.push(`/word-book/page/${pageId}`)
+}
+
+function onContentPackImported(result: WordBookContentPackImportResult) {
+  openPage(result.pageId)
 }
 
 function openFirstDue() {

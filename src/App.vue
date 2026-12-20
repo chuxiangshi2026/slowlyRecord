@@ -62,16 +62,16 @@ import OCRSelector from '@/views/Word/components/OCRSelector.vue';
 import TextSelector from '@/views/Word/components/TextSelector.vue';
 import DebugPanel from '@/components/DebugPanel.vue';
 // import {AppInfo} from "@/config.ts";
-import {getSetDb, decryptSyncedSecrets} from "@/utils/user-set-db-util.ts";
+import {getSetDb, decryptSyncedSecrets, addAndUpdateSetDb} from "@/utils/user-set-db-util.ts";
+import {migrateModelSelections} from "@/utils/model-selection-migration";
 import {getOcrApiKey} from "@/utils/get-api-key.ts";
 import {toEngineLang} from "@/utils/translation-lang-map.ts";
 import {getCurrentUsageCount, incrementUsageCounter, isFreeOcrPlatform, isOverDailyLimit} from "@/utils/usage-counter.ts";
 import {getNotificationAdapter} from "@/adapters/notification.ts";
 import {applyPersistedStatsPrefs} from "@/utils/stats";
-import {RETIRED_MODEL_NAMES} from "@/config.ts";
 import {isStoreLocalOnly} from "@/adapters/local-bulk-store";
 import {formatGlobalShortcutFailureMessage} from "@/utils/global-shortcuts";
-import type {OcrPlatform, TranslationPlatform} from "@/types/words";
+import type {CustomAiProtocol, OcrPlatform, TranslationPlatform} from "@/types/words";
 import {isUtools as checkIsUtools} from "@/adapters/platform";
 import {hideMainWindow, showMainWindow} from "@/adapters/window";
 import { getActiveProfile, getActiveLanguage, isWordText } from '@/utils/language';
@@ -165,6 +165,28 @@ async function handleUtoolsEnter(action: any) {
 
   // 同步插件状态和快捷键设置
   if (setDb) {
+    const modelMigration = migrateModelSelections({
+      translationPlatform: setDb.translationPlatform,
+      ocrPlatform: setDb.ocrPlatform,
+      aiProvider: setDb.aiProvider,
+      translationModel: setDb.translationModel,
+      ocrModel: setDb.ocrModel,
+      aiModel: (setDb as any).aiModel,
+      keys: setDb.keys as any,
+      ocrKeys: setDb.ocrKeys as any,
+    });
+    if (modelMigration.changed) {
+      try {
+        await addAndUpdateSetDb({
+          ...setDb,
+          translationModel: modelMigration.translationModel,
+          ocrModel: modelMigration.ocrModel,
+          aiModel: modelMigration.aiModel,
+        } as any);
+      } catch (e) {
+        console.error('[onPluginEnter] 迁移旧模型选择失败:', e);
+      }
+    }
     // 统计偏好以 user-set 为准回填 localStorage（插件更新可能清空 localStorage）
     applyPersistedStatsPrefs({ excluded: setDb.statsExcluded });
     // 内置免费翻译额度开关以 user-set 为准回填（清空 localStorage 后恢复用户显式开启）
@@ -173,6 +195,10 @@ async function handleUtoolsEnter(action: any) {
     wordsStore.shortcutEnabled = setDb.shortcutEnabled;
     if (setDb.translationPlatform) wordsStore.currentTranslationPlatform = setDb.translationPlatform;
     if (setDb.ocrPlatform) wordsStore.currentOcrPlatform = setDb.ocrPlatform;
+    if (setDb.aiProvider !== undefined) wordsStore.aiAssistantProvider = setDb.aiProvider || '';
+    if (modelMigration.aiModel || (setDb as any).aiModel !== undefined) wordsStore.aiAssistantModel = modelMigration.aiModel;
+    if (modelMigration.translationModel || setDb.translationModel !== undefined) wordsStore.translationModel = modelMigration.translationModel;
+    if (modelMigration.ocrModel || setDb.ocrModel !== undefined) wordsStore.ocrModel = modelMigration.ocrModel;
     // 同步记忆牢固度设置
     if (setDb.memoryFirmness) {
       wordsStore.memoryFirmness = setDb.memoryFirmness;
@@ -223,21 +249,21 @@ async function handleUtoolsEnter(action: any) {
     // 文档密钥逐项补进本机存储（不覆盖本机已有值），库内文档保持密文
     if (setDb.keys) {
       if (isStoreLocalOnly()) {
-        const storeKeys = wordsStore.userApiKeys;
+        const storeKeys = wordsStore.userApiKeys as Record<string, {
+          appkey: string; key: string; baseUrl?: string; protocol?: CustomAiProtocol;
+        }>;
         for (const [platform, entry] of Object.entries(setDb.keys)) {
-          const docEntry = entry as { appkey?: string; key?: string; baseUrl?: string } | undefined;
+          const docEntry = entry as { appkey?: string; key?: string; baseUrl?: string; protocol?: CustomAiProtocol } | undefined;
           if (!docEntry?.appkey?.trim() && !docEntry?.key?.trim()) continue;
-          const current = (storeKeys as Record<string, { appkey: string; key: string; baseUrl?: string }>)[platform];
+          const current = storeKeys[platform];
           if (!current || (!current.appkey?.trim() && !current.key?.trim())) {
-            (storeKeys as Record<string, { appkey: string; key: string; baseUrl?: string }>)[platform] = {
+            const mergedEntry: { appkey: string; key: string; baseUrl?: string; protocol?: CustomAiProtocol } = {
               appkey: docEntry.appkey || '', key: docEntry.key || '', baseUrl: docEntry.baseUrl || '',
             };
-          }
-        }
-        // 已下线模型名静默升级（本机存储的密钥同样可能残留旧模型名）
-        for (const entry of Object.values(wordsStore.userApiKeys)) {
-          if (entry && RETIRED_MODEL_NAMES[entry.key]) {
-            entry.key = RETIRED_MODEL_NAMES[entry.key];
+            if (docEntry.protocol) mergedEntry.protocol = docEntry.protocol;
+            storeKeys[platform] = mergedEntry;
+          } else if (!current.protocol && docEntry.protocol) {
+            current.protocol = docEntry.protocol;
           }
         }
       } else {
@@ -249,6 +275,7 @@ async function handleUtoolsEnter(action: any) {
         baidu: {appkey: '', key: ''},
         utoolsai: {appkey: '', key: ''},
         ollama: {appkey: '', key: ''},
+        openai: {appkey: '', key: '', baseUrl: ''},
         deepseek: {appkey: '', key: ''},
         qwen: {appkey: '', key: ''},
         kimi: {appkey: '', key: ''},
@@ -264,13 +291,6 @@ async function handleUtoolsEnter(action: any) {
         ...defaultKeys,
         ...setDb.keys
       } as Record<TranslationPlatform, { appkey: string; key: string; baseUrl?: string }>;
-
-      // 静默升级已下线的模型名（仅替换与旧默认完全一致的内容，用户自定义模型不受影响）
-      for (const entry of Object.values(mergedKeys)) {
-        if (entry && RETIRED_MODEL_NAMES[entry.key]) {
-          entry.key = RETIRED_MODEL_NAMES[entry.key];
-        }
-      }
 
       wordsStore.userApiKeys = mergedKeys;
       }
@@ -1080,14 +1100,40 @@ onMounted(async () => {
   // 非 uTools 环境：从数据库加载设置
   if (!checkIsUtools()) {
     try {
-      const setDb = getSetDb();
+      const setDb = await decryptSyncedSecrets(getSetDb());
       if (setDb) {
+        const modelMigration = migrateModelSelections({
+          translationPlatform: setDb.translationPlatform,
+          ocrPlatform: setDb.ocrPlatform,
+          aiProvider: setDb.aiProvider,
+          translationModel: setDb.translationModel,
+          ocrModel: setDb.ocrModel,
+          aiModel: (setDb as any).aiModel,
+          keys: setDb.keys as any,
+          ocrKeys: setDb.ocrKeys as any,
+        });
+        if (modelMigration.changed) {
+          try {
+            await addAndUpdateSetDb({
+              ...setDb,
+              translationModel: modelMigration.translationModel,
+              ocrModel: modelMigration.ocrModel,
+              aiModel: modelMigration.aiModel,
+            } as any);
+          } catch (e) {
+            console.error('[启动] 迁移旧模型选择失败:', e);
+          }
+        }
         applyPersistedStatsPrefs({ excluded: setDb.statsExcluded });
         wordsStore.syncBuiltinFreeTranslateFromUserSet();
         wordsStore.pluginStatus = setDb.pluginStatus;
         wordsStore.shortcutEnabled = setDb.shortcutEnabled;
         if (setDb.translationPlatform) wordsStore.currentTranslationPlatform = setDb.translationPlatform;
         if (setDb.ocrPlatform) wordsStore.currentOcrPlatform = setDb.ocrPlatform;
+        if (setDb.aiProvider !== undefined) wordsStore.aiAssistantProvider = setDb.aiProvider || '';
+        if (modelMigration.aiModel || (setDb as any).aiModel !== undefined) wordsStore.aiAssistantModel = modelMigration.aiModel;
+        if (modelMigration.translationModel || setDb.translationModel !== undefined) wordsStore.translationModel = modelMigration.translationModel;
+        if (modelMigration.ocrModel || setDb.ocrModel !== undefined) wordsStore.ocrModel = modelMigration.ocrModel;
         if (setDb.memoryFirmness) wordsStore.memoryFirmness = setDb.memoryFirmness;
         if (setDb.mainWindowOpacity !== undefined) wordsStore.mainWindowOpacity = setDb.mainWindowOpacity;
         if (setDb.autoSpeak !== undefined) wordsStore.autoSpeak = setDb.autoSpeak;

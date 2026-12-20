@@ -95,6 +95,10 @@ export async function collectSyncData(): Promise<SyncData> {
       builtinFreeTranslate: typeof userSetDoc.builtinFreeTranslate === 'boolean' ? userSetDoc.builtinFreeTranslate : undefined,
       translationPlatform: userSetDoc.translationPlatform ?? 'glm',
       ocrPlatform: userSetDoc.ocrPlatform ?? 'local',
+      aiProvider: userSetDoc.aiProvider ?? '',
+      aiModel: userSetDoc.aiModel ?? '',
+      translationModel: userSetDoc.translationModel ?? '',
+      ocrModel: userSetDoc.ocrModel ?? '',
       memoryFirmness: userSetDoc.memoryFirmness ?? '正常',
       keys: {},
       ocrKeys: {},
@@ -751,6 +755,10 @@ async function restoreUserSettings(settings: SyncUserSettings) {
   // 合并设置（只合并非空值）
   if (settings.translationPlatform) userSet.translationPlatform = settings.translationPlatform
   if (settings.ocrPlatform) userSet.ocrPlatform = settings.ocrPlatform
+  if (settings.aiProvider !== undefined) userSet.aiProvider = settings.aiProvider
+  if (settings.aiModel !== undefined) userSet.aiModel = settings.aiModel
+  if (settings.translationModel !== undefined) userSet.translationModel = settings.translationModel
+  if (settings.ocrModel !== undefined) userSet.ocrModel = settings.ocrModel
   if (settings.memoryFirmness) userSet.memoryFirmness = settings.memoryFirmness as MemoryFirmnessType
   userSet.pluginStatus = settings.pluginStatus
   userSet.shortcutEnabled = settings.shortcutEnabled

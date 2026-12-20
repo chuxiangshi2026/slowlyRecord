@@ -5,9 +5,11 @@ import type { UserSetType } from "@/types/user-set";
 import {getDbAdapter} from "@/adapters/db"
 import {decryptSecret, encryptSecret, hasSecretCrypto, isEncryptedSecret} from "@/utils/secret-crypto"
 import {normalizeFocusBgInDoc} from "@/utils/focus-bg-store"
+import {normalizeCustomAiProtocol} from "@/utils/custom-ai-protocol"
 import cloneDeep from 'lodash.clonedeep';
 
 type SecretEntry = { appkey?: string; key?: string };
+type HydratedApiKeyEntry = { appkey: string; key: string; baseUrl?: string; protocol?: string };
 
 /**
  * 所有桌面端：用户填写的翻译/OCR API Key 加密（AES-GCM，见 secret-crypto.ts）
@@ -39,21 +41,25 @@ async function encryptKeyMap<T extends Record<string, SecretEntry> | undefined>(
 
 /**
  * 启动时把解密后的密钥表合并进内存密钥表。
- * 保留 custom 引擎的 baseUrl（服务地址），否则重启后自定义翻译引擎无法调用。
+ * 保留 custom 引擎的 baseUrl（服务地址）与 protocol（对话协议），
+ * 否则重启后自定义翻译引擎/AI 对话无法调用或回退为 OpenAI Chat。
  */
 export function mergeHydratedApiKeys(
-    target: Record<string, { appkey: string; key: string; baseUrl?: string }>,
+    target: Record<string, HydratedApiKeyEntry>,
     source: unknown,
 ): void {
     if (!source || typeof source !== 'object') return;
     for (const [platform, entry] of Object.entries(source as Record<string, unknown>)) {
-        const value = entry as { appkey?: string; key?: string; baseUrl?: string } | undefined;
+        const value = entry as { appkey?: string; key?: string; baseUrl?: string; protocol?: string } | undefined;
         if (!value?.appkey?.trim() && !value?.key?.trim()) continue;
-        const merged: { appkey: string; key: string; baseUrl?: string } = {
+        const merged: HydratedApiKeyEntry = {
             appkey: value.appkey || '',
             key: value.key || '',
         };
         if (typeof value.baseUrl === 'string') merged.baseUrl = value.baseUrl;
+        if (typeof value.protocol === 'string' && value.protocol) {
+            merged.protocol = normalizeCustomAiProtocol(value.protocol);
+        }
         target[platform] = merged;
     }
 }
@@ -149,17 +155,19 @@ function getSetDb(silent = false): UserSetType | null {
         }
     }
     merged._id = DB_KEY_USER_SET;
-    // 异步收敛回单文档：删除旧 uuid 文档、写回合并结果（失败不阻塞读取）
+    // 合并结果写到固定 _id 是新文档，不能带旧文档的 _rev，否则 uTools 直接判冲突
+    delete (merged as any)._rev;
+    // 异步收敛回单文档：先写回合并结果，成功后再删除旧 uuid 文档（失败不阻塞读取，避免丢数据）
     try {
-        for (const old of allDocs as UserSetType[]) {
-            if (old && old._id !== DB_KEY_USER_SET) {
-                void db.promises.remove(old._id).catch(() => {});
-            }
-        }
+        const oldDocs = (allDocs as UserSetType[]).filter((old) => old && old._id !== DB_KEY_USER_SET);
         void (async () => {
             const encrypted = await encryptSyncedSecrets(cloneDeep(merged));
             normalizeFocusBgInDoc(encrypted);
-            await db.promises.put(encrypted);
+            const res = await db.promises.put(encrypted);
+            if (!res?.ok) return;
+            for (const old of oldDocs) {
+                await db.promises.remove(old._id).catch(() => {});
+            }
         })().catch((e) => console.error('[user-set] 收敛写回失败:', e));
     } catch (e) {
         console.error('[user-set] 收敛多文档失败:', e);
@@ -192,7 +200,9 @@ async function runSetDbUpdateWithRetry(mutator: (doc: UserSetType) => void, maxA
             if (!latest) return false;
             const next = cloneDeep(latest);
             mutator(next);
-            next._id = DB_KEY_USER_SET;
+            // 保留现有文档 _id：历史文档为 user-set<uuid>，强行改成固定 'user-set'
+            // 会把更新变成「新 _id + 旧 _rev」，uTools 判冲突导致父窗口写入全部失败
+            next._id = latest._id || DB_KEY_USER_SET;
             // 专注背景图 dataURL 落本地缓存、只留引用标记，不进随账号同步的文档
             normalizeFocusBgInDoc(next);
             const result = await db.promises.put(await encryptSyncedSecrets(next));

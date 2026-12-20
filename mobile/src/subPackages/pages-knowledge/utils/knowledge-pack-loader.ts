@@ -8,6 +8,7 @@
  * 7 天缓存逻辑从桌面端 knowledge-pack-service.ts 原样移植（localStorage → uni.*StorageSync）。
  */
 import type { KnowledgePack, KnowledgePackCategory, KnowledgePackInfo } from '@/stores/useUtils/types'
+import { isSimulationId } from './physics/simulation-registry'
 
 // 缓存配置（与桌面端一致）
 const CACHE_KEY_PREFIX = 'slowlyrecord-knowledgebank-'
@@ -41,6 +42,9 @@ export const KNOWLEDGE_PACK_LIST: KnowledgePackInfo[] = [
     {id: 'physics-formulas', name: '物理常用公式', description: '物理常用公式 21 条', itemCount: 21, ordered: false, usableAsPeg: false, category: 'math', version: 3},
     {id: 'physics-laws', name: '物理定律与原理', description: '常见物理定律与原理 15 条', itemCount: 15, ordered: false, usableAsPeg: false, category: 'math', version: 3},
     {id: 'physics-experiments', name: '物理实验常识', description: '常见物理实验 15 个', itemCount: 15, ordered: false, usableAsPeg: false, category: 'math', version: 3},
+    {id: 'physics-electricity', name: '电学基础与电路实验', description: '电路、串并联、开关、短路、欧姆定律与电表使用 14 条', itemCount: 14, ordered: false, usableAsPeg: false, category: 'math', version: 2},
+    {id: 'physics-optics', name: '光学基础与成像实验', description: '反射、折射、全反射、平面镜与凸透镜成像 8 条', itemCount: 8, ordered: false, usableAsPeg: false, category: 'math', version: 1},
+    {id: 'physics-magnetism', name: '磁场与电磁铁实验', description: '磁极、磁感线、通电螺线管与电磁铁 8 条', itemCount: 8, ordered: false, usableAsPeg: false, category: 'math', version: 1},
     {id: 'biology-experiments', name: '生物实验常识', description: '常见生物实验 15 个', itemCount: 15, ordered: false, usableAsPeg: false, category: 'math', version: 3},
     {id: 'geography-concepts', name: '地理常识', description: '地理常识 41 条', itemCount: 41, ordered: false, usableAsPeg: false, category: 'text', version: 3},
     {id: 'body-pegs-12', name: '身体桩', description: '从头顶到脚底 12 个身体部位，按从上到下的固定顺序用作记忆桩', itemCount: 12, ordered: true, usableAsPeg: true, category: 'text', version: 1},
@@ -259,6 +263,9 @@ export function validateKnowledgePack(data: unknown): { valid: boolean; error?: 
         if (typeof it.answer !== 'string') {
             return {valid: false, error: `items[${i}] answer 不是字符串`}
         }
+        if (it.simulationId !== undefined && !isSimulationId(it.simulationId)) {
+            return {valid: false, error: `items[${i}] simulationId 未在模拟登记表中登记`}
+        }
         if (seenIds.has(it.id as string)) {
             return {valid: false, error: `items 中存在重复 id: ${it.id}`}
         }
@@ -288,6 +295,7 @@ function normalizePack(pack: KnowledgePack): KnowledgePack {
             // 复杂公式：latex 源码 + 预渲染 PNG 相对路径
             latex: typeof item.latex === 'string' ? item.latex : undefined,
             image: typeof item.image === 'string' ? item.image : undefined,
+            simulationId: item.simulationId,
         })),
     }
 }

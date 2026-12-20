@@ -190,7 +190,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { getZhEntryMode, setZhEntryMode } from '@/utils/zh-entry'
-import { onShow } from '@dcloudio/uni-app'
+import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useMobileWords } from '@/stores/useMobileWords'
 import { askImportTargetBank } from '@/utils/wordbank-import-target'
 import { useUserProfile } from '@/stores/useUserProfile'
@@ -277,6 +277,12 @@ const achievementStore = useAchievements()
 onShow(() => {
   achievementStore.load()
   achievementStore.checkNow().catch(() => {})
+  try {
+    if (uni.getStorageSync('slowly_open_translation_settings') === '1') {
+      uni.removeStorageSync('slowly_open_translation_settings')
+      showTranslationSetting()
+    }
+  } catch { /* ignore */ }
 })
 
 // 跳转打卡页（成就墙在打卡页下方区域）
@@ -295,6 +301,7 @@ const platformNames: Record<string, string> = {
   qwen: '通义千问',
   kimi: 'Kimi 月之暗面',
   glm: '智谱 GLM',
+  ollama: 'Ollama 本地模型',
   bilibili: 'B站 Index-Translate（免密钥）',
   local: '仅离线词典',
 }
@@ -343,6 +350,10 @@ const showTranslationSetting = () => {
   }
   showTranslationSettingsModal.value = true
 }
+
+onLoad((query) => {
+  if (query?.open === 'translation') showTranslationSetting()
+})
 
 const onTranslationPlatformSelect = (platform: TranslationPlatform) => {
   if (hasCustomTranslationApiKey(platform)) {
@@ -394,7 +405,10 @@ const subscribeStatusText = computed(() => {
   return ({ accept: '已接受', reject: '已拒绝（可到小程序设置中重新开启）', ban: '订阅能力被微信限制', expired: '授权已过期', unknown: '结果未知' } as Record<string, string>)[s] || ''
 })
 
+import { trackEvent } from '@/utils/stats'
+
 const showRemind = () => {
+  trackEvent('reminder', 'click')
   subscribeRecord.value = getSubscribeRecord()
   subscribeTemplateId.value = getSubscribeTemplateId()
   showRemindModal.value = true

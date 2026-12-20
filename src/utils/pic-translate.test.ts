@@ -45,6 +45,8 @@ const {
   storeState: {
     ocrPlatform: 'baidu' as string,
     translationPlatform: 'local' as string,
+    ocrModel: '' as string,
+    translationModel: '' as string,
     apiKeys: {} as Record<string, { appkey: string; key: string }>,
     ocrKeys: {} as Record<string, { appkey: string; key: string }>,
   },
@@ -62,8 +64,14 @@ vi.mock('@/stores/words.ts', () => ({
   useWordsStore: () => ({
     get currentOcrPlatform() { return storeState.ocrPlatform },
     get currentTranslationPlatform() { return storeState.translationPlatform },
+    get ocrModel() { return storeState.ocrModel },
+    get translationModel() { return storeState.translationModel },
     getApiKey: (p: string) => storeState.apiKeys[p] ?? { appkey: '', key: '' },
-    getOcrApiKey: (p: string) => storeState.ocrKeys[p] ?? { appkey: 'test-ak', key: 'test-sk' },
+    getOcrApiKey: (p: string) => {
+      const shared = storeState.apiKeys[p];
+      if (shared && (shared.appkey?.trim() || shared.key?.trim())) return shared;
+      return storeState.ocrKeys[p] ?? { appkey: 'test-ak', key: 'test-sk' };
+    },
   }),
 }))
 vi.mock('@/adapters/platform', () => ({ isUtools: () => platformState.isUtools }))
@@ -649,12 +657,12 @@ describe('ocrTranslateSiliconflow（硅基流动 DeepSeek-OCR）', () => {
     vi.stubGlobal('fetch', fetchMock)
   })
 
-  it('使用 Bearer 鉴权、默认模型和官方 OCR 图片格式', async () => {
+  it('使用 Bearer 鉴权、显式模型和官方 OCR 图片格式', async () => {
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
       choices: [{ message: { content: 'hello world' } }],
     }), { status: 200 }))
 
-    const result = await ocrTranslateSiliconflow(HELLO_BASE64, 'sf-test-key')
+    const result = await ocrTranslateSiliconflow(HELLO_BASE64, 'sf-test-key', 'deepseek-ai/DeepSeek-OCR')
 
     expect(result).toEqual({
       errorCode: '0',
@@ -671,6 +679,13 @@ describe('ocrTranslateSiliconflow（硅基流动 DeepSeek-OCR）', () => {
     })
     expect(body.messages[0].content[1]).toEqual({ type: 'text', text: 'Free OCR.' })
   })
+
+  it('缺少显式 OCR 模型时在请求前报错，不回退旧默认模型', async () => {
+    await expect(ocrTranslateSiliconflow(HELLO_BASE64, 'sf-test-key', '')).rejects.toThrow(
+      /请先在「设置 → 模型与密钥」为 OCR 选择模型/
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
 })
 
 /* =====================================================================
@@ -683,6 +698,8 @@ describe('ocrTranslateMultiPlatform（多平台调度）', () => {
     dbStorage.clear()
     storeState.ocrPlatform = 'baidu'
     storeState.translationPlatform = 'local'
+    storeState.ocrModel = ''
+    storeState.translationModel = ''
     storeState.apiKeys = {}
     storeState.ocrKeys = {}
     langState.active = 'en'
@@ -842,6 +859,7 @@ describe('ocrTranslateMultiPlatform（多平台调度）', () => {
   it('siliconflow 分支：OCR 后复用当前文本引擎翻译', async () => {
     storeState.ocrPlatform = 'siliconflow'
     storeState.translationPlatform = 'siliconflow'
+    storeState.ocrModel = 'deepseek-ai/DeepSeek-OCR'
     storeState.ocrKeys.siliconflow = { appkey: 'sf-test-key', key: '' }
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
       choices: [{ message: { content: 'hello ocr' } }],
@@ -855,13 +873,15 @@ describe('ocrTranslateMultiPlatform（多平台调度）', () => {
       resRegions: [{ boundingBox: '0,0,0,0', context: 'hello ocr', tranContent: 'OCR 译文' }],
     })
     expect(fetchMock.mock.calls[0][0]).toBe('https://api.siliconflow.cn/v1/chat/completions')
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).model).toBe('deepseek-ai/DeepSeek-OCR')
     expect(translateMock.translateWithPlatform).toHaveBeenCalledWith('hello ocr', 'siliconflow', 'en')
     expect(localStorageMock.getItem('usage_ocr_counter')).toBeNull()
   })
 
   it('deepseek 分支：视觉模型提取文本 + 大模型翻译', async () => {
     storeState.ocrPlatform = 'deepseek'
-    storeState.apiKeys.deepseek = { appkey: 'sk-test', key: '' } // 模型名回退默认 deepseek-v4-flash
+    storeState.ocrModel = 'deepseek-v4-flash'
+    storeState.apiKeys.deepseek = { appkey: 'sk-test', key: '' }
     fetchMock.mockResolvedValue(
       new Response(JSON.stringify({ choices: [{ message: { content: '识别出的文本' } }] }), { status: 200 })
     )
@@ -883,6 +903,7 @@ describe('ocrTranslateMultiPlatform（多平台调度）', () => {
 
   it('deepseek 分支：翻译失败时回退显示原文', async () => {
     storeState.ocrPlatform = 'deepseek'
+    storeState.ocrModel = 'deepseek-v4-flash'
     storeState.apiKeys.deepseek = { appkey: 'sk-test', key: '' }
     storeState.translationPlatform = 'youdao'
     fetchMock.mockResolvedValue(
@@ -901,6 +922,28 @@ describe('ocrTranslateMultiPlatform（多平台调度）', () => {
     const result = await ocrTranslateMultiPlatform()
 
     expect(result).toEqual({ errorCode: '500', resRegions: [] })
+  })
+
+  it('非免费 OCR 失败不自动降级到其他引擎', async () => {
+    storeState.ocrPlatform = 'deepseek'
+    storeState.ocrModel = 'deepseek-v4-flash'
+    storeState.apiKeys.deepseek = { appkey: 'sk-test', key: '' }
+    fetchMock.mockRejectedValue(new Error('deepseek down'))
+
+    await expect(ocrTranslateMultiPlatform()).rejects.toThrow('deepseek down')
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(axiosMock.post).not.toHaveBeenCalled()
+  })
+
+  it('OCR 自配视觉模型失败不降级到免费组（不发起第二次请求）', async () => {
+    storeState.ocrPlatform = 'glm'
+    storeState.ocrModel = 'glm-4.7-flash'
+    storeState.apiKeys.glm = { appkey: 'glm-key', key: '' }
+    fetchMock.mockResolvedValue(new Response(JSON.stringify({ error: { message: 'quota' } }), { status: 500 }))
+
+    await expect(ocrTranslateMultiPlatform()).rejects.toThrow(/vision request failed: 500/)
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(captureMock.capture).toHaveBeenCalledTimes(1)
   })
 })
 
@@ -1067,10 +1110,29 @@ describe('ocrRecognizeWithPlatform（配置测试）', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     localStorageMock.clear()
-    storeState.ocrKeys = { siliconflow: { appkey: 'sf-test-key', key: 'custom/ocr-model' } }
+    storeState.apiKeys = {}
+    storeState.ocrKeys = { siliconflow: { appkey: 'sf-test-key', key: '' } }
+    storeState.ocrPlatform = 'siliconflow'
     storeState.translationPlatform = 'spark'
+    storeState.ocrModel = 'custom/ocr-model'
+    storeState.translationModel = ''
+    delete (window as any).utools
     langState.active = 'en'
     vi.stubGlobal('fetch', fetchMock)
+  })
+
+  it('相同 provider 仅配置共用 key 时硅基流动 OCR 复用共用凭据', async () => {
+    storeState.apiKeys.siliconflow = { appkey: 'shared-sf-key', key: 'tencent/Hunyuan-MT-7B' }
+    storeState.ocrKeys.siliconflow = { appkey: '', key: '' }
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      choices: [{ message: { content: 'shared hello' } }],
+    }), { status: 200 }))
+
+    const result = await ocrRecognizeWithPlatform(HELLO_BASE64, 'siliconflow')
+
+    expect(result.errorCode).toBe('0')
+    const [, init] = fetchMock.mock.calls[0]
+    expect(init.headers.Authorization).toBe('Bearer shared-sf-key')
   })
 
   it('直接调用 OCR，不截图、不翻译、不消耗次数', async () => {
@@ -1088,5 +1150,64 @@ describe('ocrRecognizeWithPlatform（配置测试）', () => {
     expect(JSON.parse(localStorageMock.getItem('usage_ocr_counter')!).count).toBe(2)
     const [, init] = fetchMock.mock.calls[0]
     expect(JSON.parse(init.body).model).toBe('custom/ocr-model')
+  })
+
+  it('visual 平台缺少显式 OCR 模型时在请求前抛中文错误', async () => {
+    storeState.ocrModel = ''
+    await expect(ocrRecognizeWithPlatform(HELLO_BASE64, 'siliconflow')).rejects.toThrow(
+      /请先在「设置 → 模型与密钥」为 OCR 选择模型/
+    )
+    storeState.ocrPlatform = 'deepseek'
+    storeState.apiKeys = { deepseek: { appkey: 'sk-test', key: '' } }
+    await expect(ocrRecognizeWithPlatform(HELLO_BASE64, 'deepseek')).rejects.toThrow(
+      /请先在「设置 → 模型与密钥」为 OCR 选择模型/
+    )
+    storeState.ocrPlatform = 'glm'
+    storeState.apiKeys = { glm: { appkey: 'own-glm', key: '' } }
+    await expect(ocrRecognizeWithPlatform(HELLO_BASE64, 'glm')).rejects.toThrow(
+      /请先在「设置 → 模型与密钥」为 OCR 选择模型/
+    )
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  it('OCR 显式模型与翻译模型隔离，视觉请求只使用 ocrModel', async () => {
+    storeState.ocrPlatform = 'deepseek'
+    storeState.translationPlatform = 'deepseek'
+    storeState.ocrModel = 'deepseek-vision-explicit'
+    storeState.translationModel = 'deepseek-translation-model'
+    storeState.apiKeys = { deepseek: { appkey: 'sk-test', key: 'legacy-model' } }
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({
+      choices: [{ message: { content: 'vision text' } }],
+    }), { status: 200 }))
+
+    const result = await ocrRecognizeWithPlatform(HELLO_BASE64, 'deepseek')
+
+    expect(result.errorCode).toBe('0')
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(body.model).toBe('deepseek-vision-explicit')
+    expect(body.model).not.toBe('deepseek-translation-model')
+  })
+
+  it('utoolsai 视觉 OCR 缺显式模型不调用宿主，选定后传 model', async () => {
+    storeState.ocrPlatform = 'utoolsai'
+    storeState.ocrModel = ''
+    storeState.apiKeys = {}
+    storeState.ocrKeys = {}
+    const ai = vi.fn()
+    ;(window as any).utools = { ai }
+
+    await expect(ocrRecognizeWithPlatform(HELLO_BASE64, 'utoolsai')).rejects.toThrow(
+      /请先在「设置 → 模型与密钥」为 OCR 选择模型/
+    )
+    expect(ai).not.toHaveBeenCalled()
+
+    storeState.ocrModel = 'utools-vision-explicit'
+    ai.mockResolvedValueOnce({ content: 'utools vision text' })
+    const result = await ocrRecognizeWithPlatform(HELLO_BASE64, 'utoolsai')
+
+    expect(result.errorCode).toBe('0')
+    expect(result.resRegions![0].context).toBe('utools vision text')
+    expect(ai).toHaveBeenCalledTimes(1)
+    expect(ai.mock.calls[0][0].model).toBe('utools-vision-explicit')
   })
 })

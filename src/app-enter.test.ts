@@ -27,6 +27,8 @@ const hoisted = vi.hoisted(() => ({
     success: vi.fn(), warning: vi.fn(), error: vi.fn(), info: vi.fn(),
   }),
   setDb: null as any,
+  storeLocalOnly: false,
+  addAndUpdateSetDb: vi.fn(async () => ({ ok: true })),
   wordsStore: {
     pluginStatus: false,
     shortcutEnabled: false,
@@ -83,6 +85,7 @@ vi.mock('@/adapters/platform', () => ({ isUtools: () => true }))
 vi.mock('@/utils/user-set-db-util.ts', () => ({
   getSetDb: () => hoisted.setDb,
   decryptSyncedSecrets: async (x: any) => x,
+  addAndUpdateSetDb: (doc: any) => hoisted.addAndUpdateSetDb(doc),
 }))
 vi.mock('@/utils/get-api-key.ts', () => ({ getOcrApiKey: () => ({ appkey: '', key: '' }) }))
 vi.mock('@/utils/translation-lang-map.ts', () => ({ toEngineLang: () => 'auto' }))
@@ -99,7 +102,7 @@ vi.mock('@/utils/stats', () => ({
   applyPersistedStatsPrefs: vi.fn(),
 }))
 vi.mock('@/utils/schedule-reminder', () => ({ reconcileSchedules: vi.fn(async () => {}) }))
-vi.mock('@/adapters/local-bulk-store', () => ({ isStoreLocalOnly: () => false }))
+vi.mock('@/adapters/local-bulk-store', () => ({ isStoreLocalOnly: () => hoisted.storeLocalOnly }))
 vi.mock('@/utils/language', () => ({
   getActiveProfile: () => ({}),
   getActiveLanguage: () => 'en',
@@ -159,6 +162,15 @@ describe('App uTools 入口分派（fake utools 宿主）', () => {
     vi.clearAllMocks()
     hoisted.enterCallback = null
     hoisted.setDb = null
+    hoisted.storeLocalOnly = false
+    hoisted.wordsStore.userApiKeys = {}
+    hoisted.wordsStore.userOcrApiKeys = {}
+    hoisted.wordsStore.currentTranslationPlatform = 'youdao'
+    hoisted.wordsStore.currentOcrPlatform = 'bilibili'
+    hoisted.wordsStore.aiAssistantProvider = ''
+    hoisted.wordsStore.aiAssistantModel = ''
+    hoisted.wordsStore.translationModel = ''
+    hoisted.wordsStore.ocrModel = ''
     hoisted.addWord.mockResolvedValue({ success: true, message: '', text: '' })
     hoisted.sentencesAdd.mockResolvedValue({ success: true, message: '', sentence: {} })
     hoisted.isWordText.mockReturnValue(true)
@@ -185,6 +197,162 @@ describe('App uTools 入口分派（fake utools 宿主）', () => {
     await vi.waitFor(() => {
       expect(hoisted.wordsStore.syncBuiltinFreeTranslateFromUserSet).toHaveBeenCalled()
     })
+  })
+
+  it('进入插件时从 user-set 回填模型中心独立字段', async () => {
+    hoisted.setDb = {
+      _id: 'user-set',
+      pluginStatus: false,
+      shortcutEnabled: false,
+      keys: {},
+      ocrKeys: {},
+      aiProvider: 'deepseek',
+      aiModel: 'deepseek-reasoner',
+      translationModel: 'deepseek-v4-flash',
+      ocrModel: 'deepseek-ai/DeepSeek-OCR',
+    }
+    mountApp()
+    hoisted.enterCallback!({ code: 'review' })
+    await vi.waitFor(() => {
+      expect(hoisted.wordsStore.aiAssistantProvider).toBe('deepseek')
+      expect(hoisted.wordsStore.aiAssistantModel).toBe('deepseek-reasoner')
+      expect(hoisted.wordsStore.translationModel).toBe('deepseek-v4-flash')
+      expect(hoisted.wordsStore.ocrModel).toBe('deepseek-ai/DeepSeek-OCR')
+    })
+    expect(hoisted.addAndUpdateSetDb).not.toHaveBeenCalled()
+  })
+
+  it('进入插件时把旧显式密钥槽中的模型迁移到 purpose 字段并写回 user-set', async () => {
+    hoisted.setDb = {
+      _id: 'user-set',
+      pluginStatus: false,
+      shortcutEnabled: false,
+      translationPlatform: 'deepseek',
+      ocrPlatform: 'glm',
+      aiProvider: 'kimi',
+      keys: {
+        deepseek: { appkey: 'sk-deepseek', key: 'deepseek-v4-flash' },
+        kimi: { appkey: 'sk-kimi', key: 'kimi-k2.6' },
+        glm: { appkey: 'sk-glm-translation', key: 'glm-4.7-flash' },
+      },
+      ocrKeys: {
+        glm: { appkey: 'sk-glm-ocr', key: 'glm-4.6v' },
+      },
+    }
+    mountApp()
+    hoisted.enterCallback!({ code: 'review' })
+    await vi.waitFor(() => {
+      expect(hoisted.wordsStore.translationModel).toBe('deepseek-v4-flash')
+      expect(hoisted.wordsStore.aiAssistantModel).toBe('kimi-k2.6')
+      expect(hoisted.wordsStore.ocrModel).toBe('glm-4.6v')
+    })
+    expect(hoisted.addAndUpdateSetDb).toHaveBeenCalledTimes(1)
+    expect(hoisted.addAndUpdateSetDb.mock.calls[0][0]).toMatchObject({
+      _id: 'user-set',
+      translationModel: 'deepseek-v4-flash',
+      aiModel: 'kimi-k2.6',
+      ocrModel: 'glm-4.6v',
+    })
+  })
+
+  it('进入插件时已有 purpose 模型不被旧显式模型覆盖，也不重复写回', async () => {
+    hoisted.setDb = {
+      _id: 'user-set',
+      pluginStatus: false,
+      shortcutEnabled: false,
+      translationPlatform: 'deepseek',
+      ocrPlatform: 'glm',
+      aiProvider: 'kimi',
+      translationModel: 'deepseek-chat',
+      ocrModel: 'already-ocr-model',
+      aiModel: '',
+      keys: {
+        deepseek: { appkey: 'sk-deepseek', key: 'deepseek-v4-flash' },
+        kimi: { appkey: 'sk-kimi', key: 'kimi-k2.6' },
+        glm: { appkey: 'sk-glm-translation', key: 'glm-4.7-flash' },
+      },
+      ocrKeys: {
+        glm: { appkey: 'sk-glm-ocr', key: 'glm-4.6v' },
+      },
+    }
+    mountApp()
+    hoisted.enterCallback!({ code: 'review' })
+    await vi.waitFor(() => {
+      expect(hoisted.wordsStore.translationModel).toBe('deepseek-chat')
+      expect(hoisted.wordsStore.ocrModel).toBe('already-ocr-model')
+      expect(hoisted.wordsStore.aiAssistantModel).toBe('kimi-k2.6')
+    })
+    expect(hoisted.addAndUpdateSetDb).toHaveBeenCalledTimes(1)
+    expect(hoisted.addAndUpdateSetDb.mock.calls[0][0]).toMatchObject({
+      translationModel: 'deepseek-chat',
+      ocrModel: 'already-ocr-model',
+      aiModel: 'kimi-k2.6',
+    })
+  })
+
+  it.each(['openai-chat', 'openai-responses', 'anthropic', 'gemini'])(
+    '商店版进入插件时水合 custom.protocol=%s，且不改写 user-set 文档',
+    async (protocol) => {
+      hoisted.storeLocalOnly = true
+      const customDoc = {
+        appkey: 'store-app',
+        key: 'store-model',
+        baseUrl: 'https://gateway.example.com/v1',
+        protocol,
+      }
+      hoisted.setDb = {
+        _id: 'user-set',
+        pluginStatus: false,
+        shortcutEnabled: false,
+        keys: { custom: customDoc },
+        ocrKeys: {},
+      }
+
+      mountApp()
+      hoisted.enterCallback!({ code: 'review' })
+      await vi.waitFor(() => {
+        expect(hoisted.wordsStore.userApiKeys.custom).toEqual(customDoc)
+      })
+      expect(customDoc).toEqual({
+        appkey: 'store-app',
+        key: 'store-model',
+        baseUrl: 'https://gateway.example.com/v1',
+        protocol,
+      })
+    },
+  )
+
+  it('商店版本机已有 custom 密钥但缺 protocol 时从 user-set 补齐，不覆盖本机密钥', async () => {
+    hoisted.storeLocalOnly = true
+    hoisted.wordsStore.userApiKeys = {
+      custom: { appkey: 'local-app', key: 'local-model' },
+    }
+    hoisted.setDb = {
+      _id: 'user-set',
+      pluginStatus: false,
+      shortcutEnabled: false,
+      keys: {
+        custom: {
+          appkey: 'doc-app',
+          key: 'doc-model',
+          baseUrl: 'https://gateway.example.com/v1',
+          protocol: 'anthropic',
+        },
+      },
+      ocrKeys: {},
+    }
+
+    mountApp()
+    hoisted.enterCallback!({ code: 'review' })
+    await vi.waitFor(() => {
+      expect(hoisted.wordsStore.userApiKeys.custom).toMatchObject({
+        appkey: 'local-app',
+        key: 'local-model',
+        protocol: 'anthropic',
+      })
+    })
+    expect(hoisted.wordsStore.userApiKeys.custom.appkey).toBe('local-app')
+    expect(hoisted.wordsStore.userApiKeys.custom.key).toBe('local-model')
   })
 
   it('overSentence：原句进句子库并跳转 /sentences', async () => {

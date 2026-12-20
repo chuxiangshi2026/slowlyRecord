@@ -2,6 +2,10 @@
   <view class="detail-page" :class="themeClass">
     <AppBackground />
     <view v-if="pack" class="content">
+      <view v-if="aiConfirm" class="ai-confirm-banner">
+        <text class="ai-confirm-title">AI 请求把本知识包建为记忆宫殿</text>
+        <text class="ai-confirm-desc">请检查内容后再点击下方「🏛️ 用记忆宫殿」确认创建；不会自动写入。</text>
+      </view>
       <!-- 包信息 -->
       <view class="pack-header">
         <text class="pack-name">{{ pack.name }}</text>
@@ -26,6 +30,10 @@
           <button class="btn-practice spell" @click="goPractice('spell')">
             🧩 拼答案
             <text class="btn-practice-sub">点碎片把答案拼出来</text>
+          </button>
+          <button class="btn-practice palace" @click="createPalace">
+            🏛️ 用记忆宫殿
+            <text class="btn-practice-sub">把本包条目作为桩位，继续挂载和复习</text>
           </button>
           <button class="btn-practice table" @click="goTable">
             📊 横屏表格
@@ -140,6 +148,11 @@
               :canvas-id="plotCanvasId(item.id)"
               class="plot-canvas"
             />
+            <button
+              v-if="PHYSICS_LAB_ENABLED && isSimulationId(item.simulationId)"
+              class="btn-simulation"
+              @click="goSimulation(item.simulationId)"
+            >⚗️ 做实验</button>
           </view>
         </view>
       </view>
@@ -157,6 +170,7 @@
 import { ref, computed, nextTick, watch } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useKnowledgeMemory } from './useKnowledgeMemory'
+import { useMemoryPalace } from '@/stores/useMemoryPalace'
 import './knowledge-pack-data'
 import { getMobilePlot } from './utils/plot-map'
 import { formulaImageSrc } from './utils/knowledge-image'
@@ -175,10 +189,14 @@ import {
   type PeriodicCell,
 } from './utils/periodic-layout'
 import type { KnowledgeItem } from '@/stores/useUtils/types'
+import { PHYSICS_LAB_ENABLED } from '@/utils/feature-flags'
+import { isSimulationId } from './utils/physics/simulation-registry'
 
 const store = useKnowledgeMemory()
+const palaceStore = useMemoryPalace()
 const packId = ref('')
 const loadError = ref('')
+const aiConfirm = ref(false)
 
 const pack = computed(() => store.getPack(packId.value))
 
@@ -383,6 +401,27 @@ function goPractice(mode: 'flip' | 'choice' | 'spell') {
   })
 }
 
+function createPalace() {
+  if (!pack.value) return
+  palaceStore.load()
+  const existing = palaceStore.palaces.find(item => item.sourcePackId === pack.value!.id)
+  if (existing) {
+    uni.showToast({ title: '已复用该知识包的宫殿', icon: 'none' })
+    uni.navigateTo({ url: `/subPackages/pages-memory/memory-palace/review?palaceId=${existing._id}` })
+    return
+  }
+  const palace = palaceStore.createPalaceFromPack(pack.value)
+  uni.showToast({ title: '宫殿已创建', icon: 'success' })
+  uni.navigateTo({ url: `/subPackages/pages-memory/memory-palace/review?palaceId=${palace._id}` })
+}
+
+function goSimulation(simulationId: unknown) {
+  if (!PHYSICS_LAB_ENABLED || !isSimulationId(simulationId)) return
+  uni.navigateTo({
+    url: `/subPackages/pages-knowledge/physics-lab?presetId=${simulationId}`,
+  })
+}
+
 function goTable() {
   uni.navigateTo({
     url: `/subPackages/pages-knowledge/knowledge-table?packId=${packId.value}`,
@@ -394,6 +433,7 @@ function goBack() {
 }
 
 onLoad(async (opt: any) => {
+  aiConfirm.value = String(opt?.aiConfirm || '') === '1'
   store.loadImportedIds()
   if (opt?.packId) {
     packId.value = opt.packId
@@ -420,6 +460,29 @@ onLoad(async (opt: any) => {
 
 .content {
   padding: 24rpx;
+}
+
+.ai-confirm-banner {
+  background: rgba(82, 121, 111, 0.12);
+  border: 1rpx solid rgba(82, 121, 111, 0.35);
+  border-radius: 16rpx;
+  padding: 22rpx;
+  margin-bottom: 20rpx;
+}
+
+.ai-confirm-title {
+  display: block;
+  font-size: 27rpx;
+  font-weight: 600;
+  color: var(--sr-text-strong);
+}
+
+.ai-confirm-desc {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  line-height: 1.6;
+  color: var(--sr-text-2);
 }
 
 /* 包信息 */
@@ -518,7 +581,8 @@ onLoad(async (opt: any) => {
   color: var(--sr-on-primary);
 }
 
-.btn-practice.choice {
+.btn-practice.choice,
+.btn-practice.palace {
   background: var(--sr-card);
   color: var(--sr-primary);
   border: 2rpx solid var(--sr-primary);
@@ -529,7 +593,7 @@ onLoad(async (opt: any) => {
   color: var(--sr-on-primary);
 }
 
-/* 横屏表格入口独占一行，避免四个按钮挤在一起 */
+/* 横屏表格入口独占一行，与其他记忆工具入口分组 */
 .btn-practice.table {
   flex-basis: 100%;
   min-height: 72rpx;
@@ -748,6 +812,20 @@ onLoad(async (opt: any) => {
   margin-top: 12rpx;
   border-radius: 12rpx;
   background: #fff;
+}
+
+.btn-simulation {
+  width: fit-content;
+  min-width: 150rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  margin-top: 16rpx;
+  padding: 0 22rpx;
+  border: 1rpx solid var(--sr-primary);
+  border-radius: 28rpx;
+  font-size: 22rpx;
+  color: var(--sr-primary);
+  background: var(--sr-primary-bg);
 }
 
 /* 完整周期表网格 */

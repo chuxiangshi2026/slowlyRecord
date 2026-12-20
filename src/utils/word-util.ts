@@ -3,6 +3,7 @@ import {DB_KEY} from "@/constants";
 import {v4 as uuidv4} from "uuid";
 import {formatDateTime} from "@/utils/date-util";
 import {normalizeItemText, inferItemType} from "@/utils/text-utils";
+import {trackEvent} from "@/utils/stats";
 
 /**
  * 解析带引号的 CSV/TSV 内容（支持字段内换行、"" 转义）
@@ -236,6 +237,7 @@ export const filterWordsForTextExport = (words: Word[]): string => {
  * 不带表头和记忆等级，Anki 导入时映射为 Front / Back 即可。
  */
 export const filterWordsForAnkiCsv = (words: Word[]): string => {
+    trackEvent('export', 'success', 'anki');
     return words.map(word =>
         `${escapeCSV(word.text)},${escapeCSV(word.explains)}`
     ).join('\n');

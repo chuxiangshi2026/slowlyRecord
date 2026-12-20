@@ -12,6 +12,7 @@ import 'element-plus/es/components/loading/style/css'
 
 
 import {createApp} from 'vue'
+import {ElMessage} from 'element-plus'
 
 import App from './App.vue'
 import router from './router'
@@ -20,8 +21,9 @@ import {createPinia} from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate';
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 import VueVirtualScroller from 'vue-virtual-scroller'
-import { initStats, trackRouterPageView, trackError, initErrorTracking, applyPersistedStatsPrefs } from '@/utils/stats'
-import { getSetDb, decryptSyncedSecrets, mergeHydratedApiKeys } from '@/utils/user-set-db-util'
+import { initStats, trackEvent, trackRouterPageView, trackError, initErrorTracking, applyPersistedStatsPrefs } from '@/utils/stats'
+import { getSetDb, decryptSyncedSecrets, mergeHydratedApiKeys, addAndUpdateSetDb } from '@/utils/user-set-db-util'
+import { migrateModelSelections } from '@/utils/model-selection-migration'
 import { scrubPersistedStoreSecrets } from '@/utils/persist-secret-cleanup'
 import { syncElectronTitleBar } from '@/utils/electron-titlebar'
 import { registerScheduleTriggerHandler } from '@/utils/schedule-reminder'
@@ -255,10 +257,44 @@ async function hydrateUserSetBeforeMount(): Promise<void> {
     const store = useWordsStore()
     mergeHydratedApiKeys(store.userApiKeys as any, setDb.keys)
     mergeHydratedApiKeys(store.userOcrApiKeys as any, setDb.ocrKeys)
+    const modelMigration = migrateModelSelections({
+      translationPlatform: setDb.translationPlatform,
+      ocrPlatform: setDb.ocrPlatform,
+      aiProvider: setDb.aiProvider,
+      translationModel: setDb.translationModel,
+      ocrModel: setDb.ocrModel,
+      aiModel: setDb.aiModel,
+      keys: setDb.keys as any,
+      ocrKeys: setDb.ocrKeys as any,
+    })
+    if (modelMigration.changed) {
+      await addAndUpdateSetDb({
+        ...setDb,
+        translationModel: modelMigration.translationModel,
+        ocrModel: modelMigration.ocrModel,
+        aiModel: modelMigration.aiModel,
+      } as any)
+    }
+    if (setDb.aiProvider !== undefined) store.aiAssistantProvider = setDb.aiProvider || ''
+    if (modelMigration.aiModel || setDb.aiModel !== undefined) store.aiAssistantModel = modelMigration.aiModel
+    if (modelMigration.translationModel || setDb.translationModel !== undefined) store.translationModel = modelMigration.translationModel
+    if (modelMigration.ocrModel || setDb.ocrModel !== undefined) store.ocrModel = modelMigration.ocrModel
     store.syncBuiltinFreeTranslateFromUserSet()
   } catch (e) {
     console.error('[启动] 恢复用户设置失败:', e)
   }
+}
+
+// PWA 新 Service Worker 接管时提示并刷新一次（不清除本地数据）
+if ('serviceWorker' in navigator) {
+  let reloadedForUpdate = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (reloadedForUpdate) return;
+    reloadedForUpdate = true;
+    trackEvent('pwa', 'update');
+    ElMessage.info('已更新到最新版本，正在刷新…');
+    setTimeout(() => window.location.reload(), 800);
+  });
 }
 
 // 初始化数据库适配器（必须完成后再挂载应用，避免组件在初始化前调用 getDbAdapter()）
@@ -285,6 +321,13 @@ getDbAdapterAsync().then(async () => {
   console.info(`[启动耗时] 数据库适配器就绪: ${performance.now().toFixed(0)}ms`);
   app.mount('#app');
   console.info(`[启动耗时] 应用挂载完成: ${performance.now().toFixed(0)}ms`);
+  // AI 工具按宿主能力延迟注册：非 uTools 不加载；uTools 关闭总开关时也不加载记忆工具重依赖
+  const utoolsApi = (window as any).utools;
+  if (utoolsApi && typeof utoolsApi.registerTool === 'function') {
+    import('@/utils/ai-tool-bridge')
+      .then(({ registerLazyAIMemoryTools }) => registerLazyAIMemoryTools(utoolsApi))
+      .catch((e) => console.error('[App] AI 记忆工具注册失败:', e));
+  }
   // 应用界面背景（CSS 变量 + body class）：pinia 从 localStorage 同步水合即可得设置，
   // 自定义图片经 db 适配器读取（此时适配器已就绪，读取失败只影响背景）
   useWordsStore().applyAppBg();

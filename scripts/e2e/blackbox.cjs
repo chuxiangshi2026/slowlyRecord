@@ -10,7 +10,7 @@
  *   2. 每路由收集 console error / pageerror（渲染崩溃零容忍）
  *   3. 每路由全页截图存档到 test-results/e2e/，供人工复查/比对
  *   4. 交互断言：双抽屉互斥、抽屉随路由关闭、Escape 关抽屉后页面不空白（B2 回归）
- *   5. 设置抽屉六分组全遍历（I1）、文本记忆「添加/导入」对话框默认内置库 tab（I2）
+ *   5. 设置抽屉七分组全遍历（I1，含常规设置支持入口单卡紧凑布局与小程序码弹层）、文本记忆「添加/导入」对话框默认内置库 tab（I2）
  *   6. 子路由冒烟：数字/音标/快捷键训练子页、宫殿编辑器、/selftest 诊断页 JSON 断言
  *   7. 官方首页 home.html 小程序码放大弹层（原生 dialog）打开/关闭/可访问名称/窄屏不溢出断言，
  *      以及老 WebView 不支持 showModal 时降级 window.open 原图的断言
@@ -46,6 +46,8 @@ const ROUTE_MATRIX = [
   { route: 'letter-memory', expect: '字母映射' },
   { route: 'phonetic-memory', expect: '音标学习' },
   { route: 'knowledge-memory', expect: '知识库（含内置知识包）' },
+  { route: 'knowledge-quiz', expect: '知识闯关分类与今日挑战入口可见' },
+  { route: 'physics-lab', expect: '电学实验室预设、电路图与读数可见' },
   { route: 'memory-palace', expect: '记忆宫殿' },
   { route: 'memory-palace/edit', expect: '记忆宫殿新建/编辑器' },
   { route: 'word-book', expect: '词集首页、继续学习或示例词集可见' },
@@ -97,8 +99,18 @@ function visible(el) {
   return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'
 }
 
+async function setupNoStats(page) {
+  await page.evaluateOnNewDocument(() => { localStorage.setItem('sr_stats_optout', '1') })
+  await page.setRequestInterception(true)
+  page.on('request', req => {
+    if (req.url().includes('/collect')) req.abort()
+    else req.continue()
+  })
+}
+
 async function main() {
-  if (!fs.existsSync(path.join(DIST, 'index.html'))) {
+  const hasWebAppEntry = fs.existsSync(path.join(DIST, 'app.html'))
+  if (!fs.existsSync(path.join(DIST, hasWebAppEntry ? 'app.html' : 'index.html'))) {
     console.error(`[e2e] 构建产物不存在：${DIST}，请先 npm run build`)
     process.exit(2)
   }
@@ -114,7 +126,7 @@ async function main() {
 
   const server = await serve(DIST)
   const port = server.address().port
-  const base = `http://127.0.0.1:${port}/index.html`
+  const base = `http://127.0.0.1:${port}/${hasWebAppEntry ? 'app.html' : 'index.html'}`
 
   // 浏览器选择：--chrome 参数 > PUPPETEER_EXECUTABLE_PATH 环境变量 > puppeteer 自带 Chromium
   // WSL 下若自带 Chromium 未安装，可指向 Windows 浏览器，例如：
@@ -137,6 +149,7 @@ async function main() {
 
   const page = await browser.newPage()
   await page.setViewport({ width: 1280, height: 800 })
+  await setupNoStats(page)
 
   const consoleErrors = []
   const pageErrors = []
@@ -163,6 +176,9 @@ async function main() {
     pageErrors.length = 0
     await page.goto(`${base}#/${route}`, { waitUntil: 'networkidle2', timeout: 30000 }).catch(e => {
       pageErrors.push('goto: ' + e.message)
+    })
+    await page.waitForFunction(() => document.body && document.querySelector('#app')?.children.length, { timeout: 10000 }).catch(e => {
+      pageErrors.push('ready: ' + e.message)
     })
     await new Promise(r => setTimeout(r, 1200))
 
@@ -282,7 +298,7 @@ async function main() {
   check('B2 守卫: 文本记忆页 Escape 关抽屉后不空白且有内容', afterEscTm.bodyTextLen > 0 && afterEscTm.headerVisible && afterEscTm.hasContent, JSON.stringify(afterEscTm))
   await page.screenshot({ path: path.join(OUT_DIR, 'interaction-escape-text-memory.png') })
 
-  // I1：设置抽屉六分组全遍历 —— 每个分组可进入、二级面板标题正确且非空
+  // I1：设置抽屉七分组全遍历 —— 每个分组可进入、二级面板标题正确且非空
   await page.goto(`${base}#/word`, { waitUntil: 'networkidle2' })
   await new Promise(r => setTimeout(r, 1000))
   await page.evaluate(() => {
@@ -290,7 +306,7 @@ async function main() {
     h.find(el => (el.textContent || '').trim() === '⋯')?.click()
   })
   await new Promise(r => setTimeout(r, 1200))
-  const SETTING_GROUPS = ['常规设置', '外观', '专注模式', '快捷键', 'API 密钥', '配置管理']
+  const SETTING_GROUPS = ['常规设置', 'AI 助手', '外观', '专注模式', '快捷键', '模型与密钥', '配置管理']
   for (const name of SETTING_GROUPS) {
     await page.evaluate(n => {
       const entries = [...document.querySelectorAll('.group-entry')]
@@ -314,6 +330,91 @@ async function main() {
       }))
     }
     check(`I1: 设置分组「${name}」可进入且面板非空`, panel.title === name && panel.bodyLen > 0, JSON.stringify(panel))
+    if (name === '常规设置') {
+      const support = await page.evaluate(() => {
+        const card = document.querySelector('.support-card')
+        const actions = card ? [...card.querySelectorAll('.support-card-actions .el-button')] : []
+        const tops = actions.map(el => Math.round(el.getBoundingClientRect().top))
+        const wrap = document.querySelector('.group-panel-body .el-scrollbar__wrap')
+        const dialogTrigger = card?.querySelector('[data-testid="support-miniprogram"]')
+        return {
+          hasCard: !!card,
+          oldCards: document.querySelectorAll('.feedback-card, .portal-card, .miniprogram-card').length,
+          actionCount: actions.length,
+          sameRow: actions.length === 3 && actions.every(el => Math.abs(el.getBoundingClientRect().top - actions[0].getBoundingClientRect().top) <= 1),
+          noHorizontalOverflow: !wrap || wrap.scrollWidth <= wrap.clientWidth + 1,
+          hasDialogTrigger: !!dialogTrigger,
+          tops,
+        }
+      })
+      check('I1: 常规设置支持入口合并为单卡且三按钮同排无溢出',
+        support.hasCard && support.oldCards === 0 && support.actionCount === 3 && support.sameRow && support.noHorizontalOverflow && support.hasDialogTrigger,
+        JSON.stringify(support))
+      await page.evaluate(() => document.querySelector('[data-testid="support-miniprogram"]')?.click())
+      await new Promise(r => setTimeout(r, 600))
+      const minicode = await page.evaluate(() => {
+        const img = document.querySelector('.miniprogram-dialog-code')
+        const rect = img?.getBoundingClientRect()
+        return { visible: !!img && !!rect && rect.width > 0 && rect.height > 0 }
+      })
+      check('I1: 点击微信小程序按钮弹出小程序码', minicode.visible, JSON.stringify(minicode))
+      await page.evaluate(() => {
+        const btn = document.querySelector('.el-dialog__headerbtn')
+        btn?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }))
+      })
+      await new Promise(r => setTimeout(r, 500))
+    }
+    if (name === 'AI 助手') {
+      const aiSection = await page.evaluate(() => {
+        const root = document.querySelector('.ai-section')
+        return {
+          hasSwitch: !!root?.querySelector('.ai-assistant-block .el-switch'),
+          hasGuide: (root?.querySelector('.ai-usage-guide')?.innerText || '').length > 0,
+          hasConfigButton: !!root?.querySelector('[data-testid="configure-ai"]'),
+          text: (root?.innerText || '').slice(0, 120),
+        }
+      })
+      check('I1: AI 助手分组展示总开关、使用方法与模型配置入口',
+        aiSection.hasSwitch && aiSection.hasGuide && aiSection.hasConfigButton,
+        JSON.stringify(aiSection))
+    }
+    if (name === '模型与密钥') {
+      const center = await page.evaluate(() => ({
+        translation: !!document.querySelector('[data-testid="purpose-translation"]'),
+        ocr: !!document.querySelector('[data-testid="purpose-ocr"]'),
+        ai: !!document.querySelector('[data-testid="purpose-ai"]'),
+        aiText: document.querySelector('[data-testid="purpose-ai"]')?.textContent || '',
+        deepseekCount: document.querySelectorAll('.credential-engine[data-platform="deepseek"]').length,
+        sharedList: !!document.querySelector('[data-testid="shared-credential-list"]'),
+        horizontalOverflow: (() => {
+          const wrap = document.querySelector('.group-panel-body .el-scrollbar__wrap')
+          return wrap ? wrap.scrollWidth > wrap.clientWidth + 1 : true
+        })(),
+      }))
+      check('I1: 模型中心三用途独立、AI 默认未选择且共用凭据去重',
+        center.translation && center.ocr && center.ai && center.aiText.includes('未选择（不调用模型）') &&
+        center.deepseekCount === 1 && center.sharedList && !center.horizontalOverflow,
+        JSON.stringify(center))
+      const aiSelect = await page.$('[data-testid="ai-provider-select"]')
+      if (aiSelect) {
+        await aiSelect.click()
+        const optionsId = await page.evaluate(() => document.querySelector('[data-testid="ai-provider-select"] [aria-controls]')?.getAttribute('aria-controls') || '')
+        if (optionsId) {
+          await page.waitForFunction(id => !!document.getElementById(id)?.querySelector('.el-select-dropdown__item'), { timeout: 2500 }, optionsId).catch(() => null)
+        }
+        const aiOptions = await page.evaluate(id => id ? (document.getElementById(id)?.textContent || '') : '', optionsId)
+        const hasUtoolsAi = await page.evaluate(() => typeof window.utools?.ai === 'function')
+        check('I1: AI 下拉无免费模型，uTools AI 仅显式可选且标注额度',
+          aiOptions.includes('未选择（不调用模型）') && aiOptions.includes('DeepSeek') &&
+          (!hasUtoolsAi || (aiOptions.includes('uTools AI') && aiOptions.includes('消耗'))) &&
+          aiOptions.includes('讯飞星火（自配 Key）') &&
+          !/B站|MyMemory|Google|本地词典|免配置/.test(aiOptions),
+          aiOptions.slice(0, 500))
+        await aiSelect.click()
+      } else {
+        check('I1: AI 下拉无免费模型，uTools AI 仅显式可选且标注额度', false, 'AI provider 选择器不存在')
+      }
+    }
     if (name === '快捷键') {
       const hasGlobalShortcutUi = await page.evaluate(() => !!document.querySelector('.global-shortcut-list'))
       check('I1: Web/uTools 页面不渲染 Electron 全局快捷键编辑区', !hasGlobalShortcutUi, '')
@@ -363,7 +464,7 @@ async function main() {
 
   // H1：官方首页 home.html 小程序码放大弹层（public/ 静态页，非 SPA 路由）
   // 回归点：码图点击只有埋点没有可见行为；断言原生 dialog 打开/关闭与可访问名称
-  const homeUrl = base.replace(/\/index\.html$/, '/home.html')
+  const homeUrl = hasWebAppEntry ? `http://127.0.0.1:${port}/` : base.replace(/\/(?:app|index)\.html$/, '/home.html')
   const homeGotoErr = []
   await page.goto(homeUrl, { waitUntil: 'networkidle2' }).catch(e => homeGotoErr.push(e.message))
   await new Promise(r => setTimeout(r, 800))
@@ -372,7 +473,7 @@ async function main() {
     const trigger = document.querySelector('#minicode-trigger')
     const labelEl = dlg?.getAttribute('aria-labelledby') ? document.getElementById(dlg.getAttribute('aria-labelledby')) : null
     return {
-      gotoOk: location.pathname.endsWith('/home.html'),
+      gotoOk: location.pathname === '/' || location.pathname.endsWith('/home.html'),
       hasDialog: !!dlg,
       closedInitially: !!dlg && !dlg.open,
       named: !!labelEl && (labelEl.textContent || '').trim().length > 0,
@@ -380,6 +481,21 @@ async function main() {
     }
   })
   check('home: 小程序码弹层存在、初始关闭且具可访问名称', !homeGotoErr.length && homeProbe.gotoOk && homeProbe.hasDialog && homeProbe.closedInitially && homeProbe.named && homeProbe.triggerNamed, JSON.stringify(homeProbe))
+  const homeLayout = await page.evaluate(() => {
+    const tops = sel => [...document.querySelectorAll(sel)].map(el => Math.round(el.getBoundingClientRect().top))
+    const sameRow = arr => arr.length > 1 && arr.every(top => Math.abs(top - arr[0]) <= 1)
+    const shots = tops('.shot')
+    const cards = tops('#download .card')
+    const resources = tops('.footer-grid .footer-col')
+    return { scrollHeight: document.documentElement.scrollHeight, shots, cards, resources, shotsRow: sameRow(shots), cardsRow: sameRow(cards), resourcesRow: sameRow(resources) }
+  })
+  check(
+    'home: 桌面端三列截图、三端同排下载、页脚资源分栏且页面紧凑',
+    homeLayout.shots.length === 3 && homeLayout.cards.length === 3
+      && homeLayout.shotsRow && homeLayout.cardsRow && homeLayout.resourcesRow
+      && homeLayout.scrollHeight < 1800,
+    JSON.stringify(homeLayout),
+  )
   await page.evaluate(() => document.querySelector('#minicode-trigger')?.click())
   await new Promise(r => setTimeout(r, 500))
   const opened = await page.evaluate(() => {
@@ -409,6 +525,7 @@ async function main() {
   // 独立 page + evaluateOnNewDocument：文档创建前抹掉 showModal 并 stub window.open，不污染上面的现代浏览器断言
   const legacyPage = await browser.newPage()
   await legacyPage.setViewport({ width: 1280, height: 800 })
+  await setupNoStats(legacyPage)
   await legacyPage.evaluateOnNewDocument(() => {
     if (window.HTMLDialogElement) {
       delete window.HTMLDialogElement.prototype.showModal
@@ -428,7 +545,7 @@ async function main() {
   const legacyProbe = await legacyPage.evaluate(() => {
     const dlg = document.querySelector('#minicode-dialog')
     return {
-      gotoOk: location.pathname.endsWith('/home.html'),
+      gotoOk: location.pathname === '/' || location.pathname.endsWith('/home.html'),
       showModalGone: typeof window.HTMLDialogElement?.prototype?.showModal !== 'function',
       // 关闭态不得铺在页面上（老引擎不认识 <dialog> 时由 .minicode-dialog:not([open]) 兜底）
       dialogHidden: !!dlg && getComputedStyle(dlg).display === 'none',
@@ -444,6 +561,78 @@ async function main() {
     JSON.stringify({ ...legacyProbe, calls: legacyCalls })
   )
   await legacyPage.close()
+
+  // H3：知识库物理实验室入口、物理实验室与五类知识闯关真实交互
+  const wait = (ms) => new Promise(r => setTimeout(r, ms))
+  await page.goto(`${base}#/knowledge-memory`, { waitUntil: 'networkidle2' })
+  await wait(700)
+  const labEntry = await page.evaluate(() => {
+    const el = document.querySelector('[data-testid="physics-lab-entry"]')
+    const r = el?.getBoundingClientRect()
+    return { visible: !!el && !!r && r.width > 0 && r.height > 0, text: (el?.innerText || '').slice(0, 60) }
+  })
+  check('knowledge-memory: 首页展示物理实验室入口', labEntry.visible && labEntry.text.includes('物理实验室'), JSON.stringify(labEntry))
+  await page.click('[data-testid="physics-lab-entry"]')
+  await wait(700)
+  const labRoute = await page.evaluate(() => ({
+    hash: location.hash,
+    hasLab: !!document.querySelector('[data-testid="lab-scene-optics"]'),
+  }))
+  check('knowledge-memory: 点击物理实验室入口进入 /physics-lab', labRoute.hash.includes('/physics-lab') && labRoute.hasLab, JSON.stringify(labRoute))
+
+  await page.goto(`${base}#/physics-lab`, { waitUntil: 'networkidle2' })
+  await wait(600)
+  await page.click('[data-testid="lab-scene-optics"]')
+  await wait(500)
+  const opticsDefault = await page.evaluate(() => ({
+    visible: !!document.querySelector('[data-testid="optics-lab"]'),
+    text: document.querySelector('[data-testid="optics-status"]')?.textContent || '',
+  }))
+  check('physics-lab: 光学默认折射状态与读数可见', opticsDefault.visible && opticsDefault.text.includes('折射'), opticsDefault.text)
+  await page.click('[data-testid="optics-mode-lens"]')
+  await wait(200)
+  const lensState = await page.evaluate(() => document.querySelector('[data-testid="optics-status"]')?.textContent || '')
+  check('physics-lab: 凸透镜默认成像为倒立放大实像', lensState.includes('倒立') && lensState.includes('放大') && lensState.includes('实像'), lensState)
+
+  await page.click('[data-testid="lab-scene-magnetism"]')
+  await wait(500)
+  await page.click('[data-testid="magnetism-mode-coil"]')
+  await wait(200)
+  const coilBefore = await page.evaluate(() => ({
+    field: document.querySelector('[data-testid="magnetic-field-value"]')?.textContent || '',
+    status: document.querySelector('[data-testid="magnetism-status"]')?.textContent || '',
+  }))
+  await page.click('[data-testid="reverse-current"]')
+  await wait(200)
+  const coilAfter = await page.evaluate(() => ({
+    field: document.querySelector('[data-testid="magnetic-field-value"]')?.textContent || '',
+    status: document.querySelector('[data-testid="magnetism-status"]')?.textContent || '',
+  }))
+  check(
+    'physics-lab: 通电螺线管读数与电流反转反馈正确',
+    coilBefore.field.includes('μT') && coilAfter.field === coilBefore.field && coilAfter.status.includes('磁场方向向左'),
+    JSON.stringify({ coilBefore, coilAfter }),
+  )
+
+  await page.goto(`${base}#/knowledge-quiz`, { waitUntil: 'networkidle2' })
+  await wait(600)
+  await page.evaluate(() => [...document.querySelectorAll('.cat-card')].find(el => el.textContent?.includes('诗词闯关'))?.click())
+  await wait(800)
+  const poetryPlay = await page.evaluate(() => ({
+    title: document.querySelector('.play-header h3')?.textContent || '',
+    prompt: document.querySelector('.q-prompt')?.textContent || '',
+  }))
+  check('knowledge-quiz: 诗词闯关可开始答题', poetryPlay.title.includes('诗词闯关') && poetryPlay.prompt.length > 0, JSON.stringify(poetryPlay))
+
+  await page.reload({ waitUntil: 'networkidle2' })
+  await wait(600)
+  await page.evaluate(() => [...document.querySelectorAll('.cat-card')].find(el => el.textContent?.includes('句子闯关'))?.click())
+  await wait(800)
+  const sentencePlay = await page.evaluate(() => ({
+    title: document.querySelector('.play-header h3')?.textContent || '',
+    prompt: document.querySelector('.q-prompt')?.textContent || '',
+  }))
+  check('knowledge-quiz: 句子闯关可开始答题', sentencePlay.title.includes('句子闯关') && sentencePlay.prompt.length > 0, JSON.stringify(sentencePlay))
 
   // ── 汇总 ──────────────────────────────────────────────────────────
   const failed = results.filter(r => !r.ok)

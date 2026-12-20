@@ -20,6 +20,9 @@
         </span>
       </el-tooltip>
       <span class="phonetic">{{ displayPhonetic }}</span>
+      <el-tooltip v-if="aiAssistantEnabled" class="box-item" effect="dark" content="AI 学这个词" placement="top" popper-class="small-tooltip">
+        <el-icon class="letter-memory-action iconHover" @click.stop="openAiTutor"><MagicStick /></el-icon>
+      </el-tooltip>
       <span v-if="word.freq" class="word-freq" :title="`词频排名 ${word.freq}（数字越小越常用）`">#{{ word.freq }}</span>
     </p>
     <div class="level">
@@ -82,7 +85,7 @@
 <script setup lang="ts">
 import type {Word} from "@/types/words";
 import { analyzeWord, getComponentClass, generateDetailedTooltip, type WordComponent } from "@/utils/word-analysis";
-import { isPhrase } from "@/utils/text-utils";
+import { isPhrase, isMultiWordText } from "@/utils/text-utils";
 
 const itemRef = ref<HTMLElement | null>(null);
 
@@ -106,7 +109,7 @@ const props = withDefaults(defineProps<{
 });
 const wordModel = defineModel<Word>({required: true})
 
-const emit = defineEmits(['translation', 'remember', 'forget', 'delete', 'toggle-explained', 'answered', 'activate'])
+const emit = defineEmits(['translation', 'remember', 'forget', 'delete', 'toggle-explained', 'answered', 'activate', 'ai-tutor'])
 
 // 删除锁，防止连续点击
 const isDeleting = ref(false)
@@ -120,6 +123,10 @@ import {useGoalStore} from '@/stores/goal';
 import {trackEvent} from "@/utils/stats";
 import {computed, ref} from "vue";
 import {applyForget, applyRemember, applyRemembered, playWordPronunciation} from "./word-item-actions";
+import {MagicStick} from '@element-plus/icons-vue';
+import {useAiAssistantEnabled} from '@/utils/use-ai-assistant-enabled';
+
+const aiAssistantEnabled = useAiAssistantEnabled();
 
 const wordsStore = useWordsStore();
 import {useUiStore} from "@/stores/ui.ts";
@@ -162,7 +169,8 @@ const levelTooltip = computed(() => {
   return `等级 ${level}/12 · 下次复习约 ${formatInterval(minutes)}后`;
 });
 
-const isPhraseWord = computed(() => isPhrase(props.word));
+// 旧数据/自定义卡片可能误标 itemType=word；实际含空格时也按词组原文显示，避免解析时删空格
+const isPhraseWord = computed(() => isPhrase(props.word) || isMultiWordText(props.word.text));
 
 // 清理单词文本中的空白字符（换行、回车、空格等），仅用于单词词根词缀解析
 const cleanWordText = computed(() => props.word.text.replace(/\s+/g, ''));
@@ -247,6 +255,11 @@ const saveExplanation = (event: Event) => {
 const translation = () => {
   wordModel.value.explainedHidden = !wordModel.value.explainedHidden;
   emit('toggle-explained');
+}
+
+
+const openAiTutor = () => {
+  emit('ai-tutor', props.word._id);
 }
 
 
@@ -437,6 +450,19 @@ const deleteWord = () => {
   outline: 1px solid var(--utools-primary);
   border-radius: 2px;
   box-shadow: 0 0 0 2px var(--utools-primary-light);
+}
+
+/* AI 学词是次要入口：放标题区小图标，不挤占底部复习操作排 */
+.word .letter-memory-action {
+  margin-left: 8px;
+  font-size: 16px;
+  color: var(--utools-text-tertiary);
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--utools-primary);
+  }
 }
 
 /* 词频排名标记：内置词库才有，弱化展示 */

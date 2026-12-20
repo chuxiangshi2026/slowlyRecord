@@ -37,6 +37,11 @@ contextBridge.exposeInMainWorld('utools', {
   sendToParent: (channel, payload, at, source) => {
     // at/source 为可选元数据：at 供父窗口多通道去重，source 标记来源窗口
     // （word=单词专注 / text=文本专注 / ime=输入法键盘），避免父窗口误分发
+    if (payload && payload.__slowlyrecapFocusAction === true) {
+      at = payload.at
+      source = payload.source
+      payload = payload.payload
+    }
     ipcRenderer.send('focusChildAction', { channel, payload, at, source })
   },
   isDark: () => {

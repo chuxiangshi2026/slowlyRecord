@@ -231,6 +231,9 @@
                 <el-dropdown-item @click="handlePrompts(article)">
                   <el-icon><Memo /></el-icon> 提示词
                 </el-dropdown-item>
+                <el-dropdown-item @click="handleMountToPalace(article)">
+                  <el-icon><OfficeBuilding /></el-icon> 挂载到记忆宫殿
+                </el-dropdown-item>
                 <el-dropdown-item class="action-danger-item" @click="handleDelete(article)">
                   <el-icon><Delete /></el-icon> 删除
                 </el-dropdown-item>
@@ -346,7 +349,7 @@ import {
   Search, Plus, More, Edit, Delete,
   EditPen, QuestionFilled, Notebook, Memo,
   User, Clock, View, List, MapLocation, CircleClose,
-  Finished, Printer, Picture
+  Finished, Printer, Picture, OfficeBuilding
 } from '@element-plus/icons-vue';
 import PipIcon from '@/components/icons/PipIcon.vue';
 import KeyboardIcon from '@/components/icons/KeyboardIcon.vue';
@@ -904,6 +907,11 @@ async function handleImportArticles(articles: Omit<TextArticle, '_id' | '_rev' |
   }
 
   showImportDialog.value = false;
+}
+
+// 从文章内容直接进入宫殿选择，携带 ID 由宫殿页预填挂载流程
+function handleMountToPalace(article: TextArticle) {
+  router.push({path: '/memory-palace', query: {articleId: article._id}});
 }
 
 // 打开填空练习

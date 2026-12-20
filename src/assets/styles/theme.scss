@@ -727,3 +727,23 @@ body.has-app-bg {
     font-size: 13px;
   }
 }
+
+// 2K/高分辨率屏幕：避免图标与文字在高分屏下显得过小，保持常用控件可点
+@media (min-width: 2000px) {
+  html {
+    font-size: 18px;
+  }
+
+  .app-header .header-action {
+    font-size: 18px;
+  }
+
+  .more-drawer .d-item {
+    font-size: 16px;
+    padding: 14px 18px;
+  }
+
+  .more-drawer .el-drawer__body {
+    font-size: 16px;
+  }
+}

@@ -8,6 +8,7 @@ import type { MobileItemType } from './useUtils/types'
 import { normalizeWordText, getWordKey } from '../utils/text-utils'
 import { firmnessIncrement } from '../utils/memory-firmness'
 import { getProfile, setActiveLanguage, type LanguageCode, type LanguageProfile } from '@/utils/language'
+import { trackEvent } from '@/utils/stats'
 
 export interface MobileWord {
   id: string
@@ -543,6 +544,7 @@ export const useMobileWords = defineStore('mobileWords', () => {
 
     allWords.value = [...allWords.value, newWord]
     markBankDirty(newWord.bankId || DEFAULT_BANK_ID)
+    trackEvent('word', 'add')
 
     const bank = bankList.value.find(b => b.id === newWord.bankId)
     if (bank) {

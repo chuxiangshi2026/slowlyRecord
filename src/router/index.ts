@@ -32,6 +32,8 @@ const MinimalPairs = () => import('@/views/PhoneticMemory/MinimalPairs.vue');
 const PhonemeBreakdown = () => import('@/views/PhoneticMemory/PhonemeBreakdown.vue');
 const KnowledgeMemory = () => import('@/views/KnowledgeMemory/KnowledgeMemory.vue');
 const KnowledgeMemoryPack = () => import('@/views/KnowledgeMemory/KnowledgeMemoryPack.vue');
+const PhysicsLab = () => import('@/views/PhysicsLab/PhysicsLab.vue');
+const KnowledgeQuiz = () => import('@/views/KnowledgeQuiz/KnowledgeQuiz.vue');
 const MemoryPalace = () => import('@/views/MemoryPalace/MemoryPalace.vue');
 const MemoryPalaceEdit = () => import('@/views/MemoryPalace/MemoryPalaceEdit.vue');
 const MemoryPalaceDetail = () => import('@/views/MemoryPalace/MemoryPalaceDetail.vue');
@@ -242,6 +244,24 @@ const routes: Array<RouteRecordRaw> = [
         meta: {
           menu: false,
           title: '知识包练习',
+        },
+      },
+      {
+        path: 'knowledge-quiz',
+        name: 'knowledgeQuiz',
+        component: KnowledgeQuiz,
+        meta: {
+          menu: false,
+          title: '知识闯关',
+        },
+      },
+      {
+        path: 'physics-lab',
+        name: 'physicsLab',
+        component: PhysicsLab,
+        meta: {
+          menu: false,
+          title: '物理实验室',
         },
       },
       {

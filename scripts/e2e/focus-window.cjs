@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 专注窗（focus.html）行为 E2E：锁定隐藏、白噪音、会话续接、自定义快捷键。
+ * 专注窗（focus.html）行为 E2E：锁定隐藏、白噪音、会话续接、自定义快捷键、溢出滚动条。
  *
  * 用法：
  *   node scripts/e2e/focus-window.cjs                 # 测 public/focus.html（源码）
@@ -68,16 +68,21 @@ const CHUNK = {
 }
 
 /** 模拟 uTools 宿主：只提供词库分片，其他 API 一律 no-op；可预置 sr-shortcuts 并挂钩 window.close */
-async function stubHost(page, snapshot, shortcutsRaw) {
-  await page.evaluateOnNewDocument((chunk, snap, sc) => {
-    const docs = { [chunk._id]: chunk }
+async function stubHost(page, snapshot, shortcutsRaw, extraDocs) {
+  await page.evaluateOnNewDocument((chunk, snap, sc, extra) => {
+    const docs = { [chunk._id]: chunk, ...(extra || {}) }
+    window.__docs = docs
+    window.__sentActions = []
     const db = {
       get: id => docs[id] || null,
       put: doc => { docs[doc._id] = doc; return { ok: true, rev: '1' } },
       allDocs: () => Object.values(docs),
       remove: () => ({ ok: true }),
     }
-    window.utools = new Proxy({ db }, {
+    window.utools = new Proxy({
+      db,
+      sendToParent: (channel, data) => window.__sentActions.push({ channel, data }),
+    }, {
       get(target, prop) {
         if (prop in target) return target[prop]
         return () => undefined
@@ -88,7 +93,7 @@ async function stubHost(page, snapshot, shortcutsRaw) {
     if (sc !== null && sc !== undefined) localStorage.setItem('sr-shortcuts', sc)
     window.__closeCalls = 0
     window.close = () => { window.__closeCalls++ }
-  }, CHUNK, snapshot, shortcutsRaw === undefined ? null : shortcutsRaw)
+  }, CHUNK, snapshot, shortcutsRaw === undefined ? null : shortcutsRaw, extraDocs || null)
 }
 
 (async () => {
@@ -175,6 +180,45 @@ async function stubHost(page, snapshot, shortcutsRaw) {
 
   // ===== 1. 锁定后只保留解锁按钮 =====
   console.log('\n[1/3] 锁定隐藏')
+  {
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, null, {
+      'user-set-legacy': { _id: 'user-set-legacy', _rev: '1-old', focusMode: {} },
+      'user-set': { _id: 'user-set', _rev: '1-fixed', focusMode: {} },
+    })
+    await open(page)
+    await page.click('#btn-lock')
+    await new Promise(r => setTimeout(r, 80))
+    const lockAction = await page.evaluate(() => ({
+      fixedPending: window.__docs['user-set']?.focusMode?.pendingAction || null,
+      legacyPending: window.__docs['user-set-legacy']?.focusMode?.pendingAction || null,
+      sent: window.__sentActions,
+    }))
+    check('多 user-set 文档时锁定动作写入固定文档并发送 IPC',
+      lockAction.fixedPending?.payload?.locked === true && !lockAction.legacyPending &&
+      lockAction.sent.some(a => a.channel === 'setLocked' && a.data?.payload?.locked === true && a.data?.source === 'word'),
+      JSON.stringify(lockAction))
+    await page.evaluate(() => {
+      window.__sentActions.length = 0
+      window.dispatchEvent(new Event('blur'))
+    })
+    await new Promise(r => setTimeout(r, 1100))
+    const blurActions = await page.evaluate(() => window.__sentActions)
+    check('锁定后主窗口唤起导致专注窗失焦时不抢回焦点',
+      !blurActions.some(a => a.channel === 'focusLockWindow'), JSON.stringify(blurActions))
+    await page.mouse.move(100, 80)
+    await new Promise(r => setTimeout(r, 80))
+    const contentActions = await page.evaluate(() => window.__sentActions.splice(0))
+    await page.mouse.move(100, 5)
+    await new Promise(r => setTimeout(r, 80))
+    const topActions = await page.evaluate(() => window.__sentActions.splice(0))
+    check('鼠标进入内容区/顶部按钮区时子窗口主动切换穿透',
+      contentActions.some(a => a.channel === 'setMouseIgnore' && a.data?.payload?.ignore === true) &&
+      topActions.some(a => a.channel === 'setMouseIgnore' && a.data?.payload?.ignore === false),
+      JSON.stringify({ contentActions, topActions }))
+    check('多文档锁定场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
   {
     const { page, pageErrors, context } = await newPage()
     await open(page)
@@ -345,8 +389,9 @@ async function stubHost(page, snapshot, shortcutsRaw) {
     const lockedAfter = await stateOf(page)
     await pressCombo(page, ['Control'], 'l')
     const unlockedAfter = await stateOf(page)
-    check('锁定时仅解锁键可用',
-      lockedBefore.locked && lockedAfter.locked && lockedAfter.rememberedCalls === 1 && lockedAfter.counter === '3/3' && !unlockedAfter.locked)
+    check('锁定时认识、切词与解锁快捷键仍可用',
+      lockedBefore.locked && lockedAfter.locked && lockedAfter.rememberedCalls === 2 && lockedAfter.counter === '1/3' && lockedAfter.word === 'alpha' && !unlockedAfter.locked,
+      JSON.stringify({ lockedBefore, lockedAfter, unlockedAfter }))
 
     await page.evaluate(() => {
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'R', shiftKey: true, isComposing: true, bubbles: true }))
@@ -354,7 +399,8 @@ async function stubHost(page, snapshot, shortcutsRaw) {
     })
     await new Promise(r => setTimeout(r, 60))
     const guarded = await stateOf(page)
-    check('输入法组合期与长按连发被跳过', guarded.rememberedCalls === 1 && guarded.counter === '3/3')
+    check('输入法组合期与长按连发被跳过', guarded.rememberedCalls === lockedAfter.rememberedCalls && guarded.counter === lockedAfter.counter,
+      JSON.stringify({ guarded, lockedAfter }))
     check('默认键位场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
     await context.close()
   }
@@ -450,11 +496,12 @@ async function stubHost(page, snapshot, shortcutsRaw) {
     await pressCombo(page, ['Shift'], 'r')
     await page.keyboard.press('r')
     await new Promise(r => setTimeout(r, 60))
-    const lockedIgnored = await stateOf(page)
+    const lockedActions = await stateOf(page)
     await pressCombo(page, ['Control', 'Shift'], 'k')
     const unlockedState = await stateOf(page)
-    check('focus.lock 改为 Ctrl+Shift+K，锁定时单键被拦截',
-      !oldLock.locked && lockedState.locked && lockedIgnored.counter === '2/3' && lockedIgnored.rememberedCalls === 1 && !unlockedState.locked)
+    check('focus.lock 改为 Ctrl+Shift+K，锁定时自定义学习与切词键仍可用',
+      !oldLock.locked && lockedState.locked && lockedActions.counter === '1/3' && lockedActions.rememberedCalls === 2 && !unlockedState.locked,
+      JSON.stringify({ oldLock, lockedState, lockedActions, unlockedState }))
 
     await page.keyboard.press('Escape')
     await new Promise(r => setTimeout(r, 60))
@@ -600,6 +647,55 @@ async function stubHost(page, snapshot, shortcutsRaw) {
     const hotRemoved = await stateOf(page)
     check('主窗口移除 sr-shortcuts 后专注窗恢复默认', hotRemoved.rememberedCalls === 2 && hotRemoved.explains === 'block')
     check('热更新场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  // ===== 5. 小窗口溢出：内部滚动条必须主题化，且内容仍可滚动 =====
+  {
+    const { page, pageErrors, context } = await newPage()
+    await page.setViewport({ width: 320, height: 160 })
+    await stubHost(page, null)
+    await open(page, '?bankId=bank1&autoSpeak=0&listMode=3')
+    const containers = await page.evaluate(() => {
+      const read = selector => {
+        const el = document.querySelector(selector)
+        const style = getComputedStyle(el)
+        return {
+          selector,
+          scrollbarColor: style.scrollbarColor,
+          scrollbarWidth: style.scrollbarWidth,
+          scrollbarButtonDisplay: getComputedStyle(el, '::-webkit-scrollbar-button').display,
+          overflowY: style.overflowY,
+          scrollable: el.scrollHeight > el.clientHeight,
+        }
+      }
+
+      const explains = document.getElementById('explains')
+      explains.style.display = 'block'
+      explains.textContent = '很长的释义内容。'.repeat(100)
+      const explainsState = read('#explains')
+
+      const panel = document.querySelector('.style-panel')
+      panel.classList.add('visible')
+      panel.textContent = '很长的样式设置内容。'.repeat(100)
+      const panelState = read('.style-panel')
+
+      const translation = document.getElementById('text-translation')
+      translation.style.display = 'block'
+      translation.textContent = '很长的译文内容。\n'.repeat(100)
+      document.getElementById('app').classList.add('text-mode')
+      const translationState = read('#text-translation')
+      return [explainsState, panelState, translationState]
+    })
+    check('长释义、样式面板和长译文保留内部滚动能力',
+      containers.every(x => x.overflowY === 'auto' && x.scrollable), JSON.stringify(containers))
+    check('内部滚动条使用主题色和细宽度',
+      containers.every(x => x.scrollbarColor.includes('82, 121, 111') && x.scrollbarWidth === 'thin'),
+      containers.map(x => `${x.selector}: ${x.scrollbarColor} / ${x.scrollbarWidth}`).join(' | '))
+    check('内部滚动条不显示上下箭头按钮',
+      containers.every(x => x.scrollbarButtonDisplay === 'none'),
+      containers.map(x => `${x.selector}: ${x.scrollbarButtonDisplay}`).join(' | '))
+    check('溢出滚动场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
     await context.close()
   }
 

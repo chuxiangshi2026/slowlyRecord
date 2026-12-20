@@ -132,7 +132,7 @@
           </view>
         </view>
       </view>
-      <!-- 锁屏显示释义：控制中心/锁屏媒体面板的副标题显示中文（默认副标题为词库名） -->
+      <!-- 锁屏显示释义：控制中心/锁屏媒体面板的副标题显示中文；关闭时显示「慢记专注」 -->
       <view v-if="settings.mode === 'listen'" class="setting-row">
         <text class="setting-label">锁屏显示释义</text>
         <view class="setting-chips">
@@ -291,9 +291,10 @@ interface FocusSettings {
   repeatCount: number     // 每词发音遍数
   speechRate: number      // 发音语速（0.5–2.0）
   readMeaning: boolean    // 听词模式：单词播完后读中文释义
-  lockScreenMeaning: boolean // 听词模式：锁屏/控制中心副标题显示中文释义（默认只显示单词）
+  lockScreenMeaning: boolean // 听词模式：锁屏/控制中心副标题显示中文释义（默认显示，关闭时显示「慢记专注」）
   tapMark: boolean        // 双击屏幕 = 记住（盲操作）
   shakeMark: boolean      // 摇一摇 = 记住（盲操作）
+  lockScreenMetaVersion?: number // 锁屏元数据迁移标记
 }
 
 const modeOptions: { value: FocusMode; label: string }[] = [
@@ -347,13 +348,17 @@ function loadSettings(): FocusSettings {
         repeatCount: typeof raw.repeatCount === 'number' && raw.repeatCount >= 1 ? Math.floor(raw.repeatCount) : 1,
         speechRate: typeof raw.speechRate === 'number' && raw.speechRate >= 0.5 && raw.speechRate <= 2 ? raw.speechRate : 1,
         readMeaning: typeof raw.readMeaning === 'boolean' ? raw.readMeaning : true,
-        lockScreenMeaning: typeof raw.lockScreenMeaning === 'boolean' ? raw.lockScreenMeaning : false,
+        // 旧版默认关闭且副标题显示词库名：升级后一次性改为显示释义，之后尊重用户开关
+        lockScreenMeaning: raw.lockScreenMetaVersion === 2
+          ? (typeof raw.lockScreenMeaning === 'boolean' ? raw.lockScreenMeaning : true)
+          : true,
         tapMark: typeof raw.tapMark === 'boolean' ? raw.tapMark : true,
-        shakeMark: typeof raw.shakeMark === 'boolean' ? raw.shakeMark : true
+        shakeMark: typeof raw.shakeMark === 'boolean' ? raw.shakeMark : true,
+        lockScreenMetaVersion: 2
       }
     }
   } catch {}
-  return { mode: 'standard', order: 'default', intervalSec: 0, listenPauseSec: 1.5, autoPlay: true, autoMark: true, repeatCount: 1, speechRate: 1, readMeaning: true, lockScreenMeaning: false, tapMark: true, shakeMark: true }
+  return { mode: 'standard', order: 'default', intervalSec: 0, listenPauseSec: 1.5, autoPlay: true, autoMark: true, repeatCount: 1, speechRate: 1, readMeaning: true, lockScreenMeaning: true, tapMark: true, shakeMark: true, lockScreenMetaVersion: 2 }
 }
 
 const settings = ref<FocusSettings>(loadSettings())
@@ -633,13 +638,14 @@ function syncNowPlaying() {
   const word = currentWord.value
   if (!bgAudioActive.value || !word) return
   const meaning = (word.meaning || '').replace(/\s+/g, ' ').trim()
+  const showMeaning = settings.value.lockScreenMeaning && meaning
   bgPlayer?.setNowPlaying({
     title: word.word,
-    // 开关关闭时副标题显示词库名（锁屏必须有内容，不用空串）
-    singer: settings.value.lockScreenMeaning && meaning
+    // 锁屏副标题显示中文释义；关闭或无释义时用应用名兜底，不再暴露词库名
+    singer: showMeaning
       ? (meaning.length > NOW_PLAYING_MEANING_MAX ? `${meaning.slice(0, NOW_PLAYING_MEANING_MAX)}…` : meaning)
-      : bankName.value,
-    epname: `${bankName.value} · ${currentIndex.value + 1}/${wordList.value.length}`
+      : '慢记专注',
+    epname: `慢记专注 · ${currentIndex.value + 1}/${wordList.value.length}`
   })
 }
 

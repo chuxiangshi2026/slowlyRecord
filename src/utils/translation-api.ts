@@ -14,9 +14,13 @@ import {getCacheStorage, migrateCacheKeys} from "@/adapters/local-cache";
 import {getActiveProfile, getProfile} from "@/utils/language";
 import {isWeb} from "@/adapters/platform";
 import {isStoreLocalOnly} from "@/adapters/local-bulk-store";
+import {engineRequiresKey, getTranslationEngine} from "@/utils/engine-options";
+import {buildCustomAiRequest, extractCustomAiContent, normalizeCustomAiProtocol, resolveCustomAiEndpoint} from "@/utils/custom-ai-protocol";
 
 // 发音URL缓存 Map
 const pronunciationCache = new Map<string, string>();
+
+export const MODEL_REQUIRED_MSG = '请先在「设置 → 模型与密钥」为翻译选择模型';
 
 // 翻译结果内存缓存（按 platform+query 维度），TTL 7 天
 // 避免相同单词在批量添加 / 重复操作时反复打 API
@@ -31,7 +35,7 @@ const TRANSLATION_CACHE_PERSIST_DEBOUNCE_MS = 5000;
 // 内存缓存上限远高于持久化上限：命中率优先，持久化仅保留最近最热的一部分
 const TRANSLATION_CACHE_MAX = 5000;
 const TRANSLATION_CACHE_PERSIST_MAX = 1000;
-const AI_BATCH_PLATFORMS = new Set<TranslationPlatform>(['glm', 'deepseek', 'qwen', 'kimi', 'ollama', 'minimax', 'hunyuan', 'qiniu', 'spark', 'utoolsai', 'custom'] as TranslationPlatform[]);
+const AI_BATCH_PLATFORMS = new Set<TranslationPlatform>(['glm', 'deepseek', 'qwen', 'kimi', 'ollama', 'minimax', 'hunyuan', 'qiniu', 'spark', 'utoolsai', 'openai', 'custom'] as TranslationPlatform[]);
 const AI_BATCH_SIZE = 20;
 // 非 AI 平台的并发限制；批量回退路径必须保留，否则百度免费版 QPS=1 会被立即触发限流（54003）
 const NON_AI_CONCURRENCY: Record<string, number> = {
@@ -105,11 +109,14 @@ function trimTranslationCache(): void {
 
 function translationCacheKey(query: string, platform: string, from: string, to: string): string {
     const config = getTranslationApiKey(platform as TranslationPlatform);
-    // custom 的服务地址不参与 getTranslationApiKey 返回，需单独纳入缓存键，避免换地址后命中旧结果
-    const baseUrl = platform === 'custom'
-        ? (useWordsStore().getApiKey('custom')?.baseUrl?.trim() || '')
+    // custom / openai 的服务地址与自定义协议不参与 getTranslationApiKey 返回，需单独纳入缓存键
+    const baseUrl = platform === 'custom' || platform === 'openai'
+        ? (useWordsStore().getApiKey(platform)?.baseUrl?.trim() || '')
         : '';
-    const configKey = `${config.appkey || ''}:${config.key || ''}${baseUrl ? `@${baseUrl}` : ''}`;
+    const protocol = platform === 'custom'
+        ? normalizeCustomAiProtocol(useWordsStore().getApiKey('custom')?.protocol)
+        : '';
+    const configKey = `${config.appkey || ''}:${config.key || ''}${baseUrl ? `@${baseUrl}` : ''}${protocol ? `#${protocol}` : ''}`;
     return `${platform}|${from}|${to}|${configKey}|${query.toLowerCase().trim()}`;
 }
 
@@ -840,9 +847,12 @@ async function requestOpenAiCompatibleBatch(
  * uTools AI 批量翻译：无需用户配置 Key（消耗用户 uTools AI 能量），一次调用翻译整批
  */
 async function requestUtoolsAiBatch(queries: string[], from: string, to: string): Promise<TranslationResult[]> {
+    const model = getTranslationApiKey('utoolsai').key.trim();
+    if (!model) throw new Error(MODEL_REQUIRED_MSG);
     const utoolsApi = (window as any).utools;
     if (typeof utoolsApi?.ai !== 'function') throw new Error('uTools AI 不可用（需要 uTools 环境）');
     const result: any = await utoolsApi.ai({
+        model,
         messages: [
             { role: 'system', content: '你是专业翻译助手，必须只返回有效 JSON 数组。' },
             { role: 'user', content: buildBatchAiPrompt(queries, from, to) },
@@ -855,7 +865,8 @@ async function requestUtoolsAiBatch(queries: string[], from: string, to: string)
 async function requestOllamaBatch(queries: string[], from: string, to: string): Promise<TranslationResult[]> {
     const {appkey: baseUrl, key: modelName} = getTranslationApiKey('ollama');
     const ollamaUrl = baseUrl || 'http://localhost:11434';
-    const model = modelName || 'qwen2.5:0.5b';
+    const model = modelName.trim();
+    if (!model) throw new Error(MODEL_REQUIRED_MSG);
     const response = await fetch(`${ollamaUrl}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -874,17 +885,59 @@ async function requestOllamaBatch(queries: string[], from: string, to: string): 
     return normalizeBatchAiResults(queries, parseBatchAiContent(content), 'ollama');
 }
 
-/** 自定义引擎：把用户填写的服务地址规范成 OpenAI 兼容的 chat/completions 端点 */
-function resolveCustomChatEndpoint(): string {
-    const baseUrl = useWordsStore().getApiKey('custom')?.baseUrl?.trim() || '';
-    if (!baseUrl) throw new Error('请先在设置中填写自定义服务的 API 地址');
-    const trimmed = baseUrl.replace(/\/+$/, '');
-    if (!/^https?:\/\//i.test(trimmed)) throw new Error('自定义服务地址需以 http:// 或 https:// 开头');
+const OPENAI_CHAT_ENDPOINT = 'https://api.openai.com/v1/chat/completions';
+
+/** 把 OpenAI 兼容服务地址规范成 chat/completions 端点；空地址走 fallback */
+function resolveOpenAiChatEndpoint(baseUrl: string, fallback: string): string {
+    const trimmed = baseUrl.trim().replace(/\/+$/, '');
+    if (!trimmed) return fallback;
+    if (!/^https?:\/\//i.test(trimmed)) throw new Error('服务地址需以 http:// 或 https:// 开头');
     if (/\/chat\/completions$/i.test(trimmed)) return trimmed;
     // 只填主机（如 https://api.openai.com）时补上 /v1；已带路径（如 .../v1）时只补 /chat/completions
     return /^[a-z]+:\/\/[^/]+$/i.test(trimmed)
         ? `${trimmed}/v1/chat/completions`
         : `${trimmed}/chat/completions`;
+}
+
+/** 自定义引擎按所选协议构造原生请求，服务地址必填。 */
+async function requestCustomAiBatch(
+    queries: string[],
+    apiKey: string,
+    model: string,
+    from: string,
+    to: string,
+): Promise<TranslationResult[]> {
+    const entry = useWordsStore().getApiKey('custom');
+    const protocol = normalizeCustomAiProtocol(entry?.protocol);
+    const endpoint = resolveCustomAiEndpoint(entry?.baseUrl || '', model, protocol);
+    const request = buildCustomAiRequest(
+        {apiKey, model, endpoint, protocol},
+        '你是专业翻译助手，必须只返回有效 JSON 数组。',
+        buildBatchAiPrompt(queries, from, to),
+        {temperature: 0.2},
+    );
+    const response = await fetch(request.url, {
+        method: 'POST',
+        headers: request.headers,
+        body: JSON.stringify(request.body),
+    });
+    if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(`custom batch request failed: ${response.status} ${JSON.stringify(errorData)}`);
+    }
+    const data = await response.json();
+    const content = extractCustomAiContent(protocol, data);
+    return normalizeBatchAiResults(queries, parseBatchAiContent(content), 'custom');
+}
+
+/** OpenAI 引擎：服务地址可留空，默认官方端点 */
+function resolveOpenAiEndpoint(): string {
+    const baseUrl = useWordsStore().getApiKey('openai')?.baseUrl?.trim() || '';
+    try {
+        return resolveOpenAiChatEndpoint(baseUrl, OPENAI_CHAT_ENDPOINT);
+    } catch {
+        throw new Error('OpenAI 服务地址需以 http:// 或 https:// 开头');
+    }
 }
 
 async function translateBatchWithAi(queries: string[], platform: TranslationPlatform, from: string, to: string): Promise<TranslationResult[]> {
@@ -893,45 +946,51 @@ async function translateBatchWithAi(queries: string[], platform: TranslationPlat
     if (platform === 'utoolsai') return requestUtoolsAiBatch(queries, from, to);
 
     const {appkey: apiKey, key: modelName} = getTranslationApiKey(platform);
+    const model = (modelName || '').trim();
     if (platform === 'custom') {
         if (!apiKey) throw new Error('请先配置自定义服务的 API Key');
-        if (!modelName) throw new Error('请填写自定义服务的模型 ID');
-        return requestOpenAiCompatibleBatch(resolveCustomChatEndpoint(), apiKey, modelName, queries, platform, from, to);
+        if (!model) throw new Error(MODEL_REQUIRED_MSG);
+        return requestCustomAiBatch(queries, apiKey, model, from, to);
+    }
+    if (platform === 'openai') {
+        if (!apiKey) throw new Error('请先配置 OpenAI API Key');
+        if (!model) throw new Error(MODEL_REQUIRED_MSG);
+        return requestOpenAiCompatibleBatch(resolveOpenAiEndpoint(), apiKey, model, queries, platform, from, to);
     }
     if (!apiKey) throw new Error(`请先配置${platform} API Key`);
+    if (!model) throw new Error(MODEL_REQUIRED_MSG);
 
     if (platform === 'glm') {
-        return requestOpenAiCompatibleBatch('https://open.bigmodel.cn/api/paas/v4/chat/completions', apiKey, modelName || 'glm-4.7-flash', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://open.bigmodel.cn/api/paas/v4/chat/completions', apiKey, model, queries, platform, from, to);
     }
     if (platform === 'deepseek') {
-        return requestOpenAiCompatibleBatch('https://api.deepseek.com/v1/chat/completions', apiKey, modelName || 'deepseek-v4-flash', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://api.deepseek.com/v1/chat/completions', apiKey, model, queries, platform, from, to);
     }
     if (platform === 'qwen') {
-        return requestOpenAiCompatibleBatch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', apiKey, modelName || 'qwen-max', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', apiKey, model, queries, platform, from, to);
     }
     if (platform === 'kimi') {
-        return requestOpenAiCompatibleBatch('https://api.moonshot.cn/v1/chat/completions', apiKey, modelName || 'kimi-k2.6', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://api.moonshot.cn/v1/chat/completions', apiKey, model, queries, platform, from, to);
     }
     if (platform === 'minimax') {
-        return requestOpenAiCompatibleBatch('https://api.minimaxi.com/v1/chat/completions', apiKey, modelName || 'MiniMax-M2.7', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://api.minimaxi.com/v1/chat/completions', apiKey, model, queries, platform, from, to);
     }
     if (platform === 'hunyuan') {
-        return requestOpenAiCompatibleBatch('https://api.hunyuan.cloud.tencent.com/v1/chat/completions', apiKey, modelName || 'hunyuan-lite', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://api.hunyuan.cloud.tencent.com/v1/chat/completions', apiKey, model, queries, platform, from, to);
     }
     if (platform === 'qiniu') {
-        return requestOpenAiCompatibleBatch('https://openai.qiniu.com/v1/chat/completions', apiKey, modelName || 'deepseek-v3', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://openai.qiniu.com/v1/chat/completions', apiKey, model, queries, platform, from, to);
     }
     if (platform === 'spark') {
         // 按 key 格式区分平台：MaaS 平台的 APIKey 以 ak- 开头；其余视为旧平台（spark-api-open）的 APIPassword
         if (apiKey.startsWith('ak-')) {
-            // MaaS 的 modelId 是每用户领取服务时生成的，无全局默认；内置默认 lite 是旧平台模型，对 MaaS 无意义
-            if (!modelName || modelName === 'lite') {
+            // MaaS 的 modelId 是每用户领取服务时生成的，无全局默认
+            if (model === 'lite') {
                 throw new Error('讯飞星火 MaaS 平台的模型名必填：请填写服务卡片上的 modelId（形如 xspark13b6k）；旧平台 APIPassword 用户请填 lite');
             }
-            return requestOpenAiCompatibleBatch('https://maas-api.cn-huabei-1.xf-yun.com/v2/chat/completions', apiKey, modelName, queries, platform, from, to);
+            return requestOpenAiCompatibleBatch('https://maas-api.cn-huabei-1.xf-yun.com/v2/chat/completions', apiKey, model, queries, platform, from, to);
         }
-        // 旧平台：模型名留空默认 lite（免费），也可填 generalv3 / pro-128k / generalv3.5 / max-32k / 4.0Ultra
-        return requestOpenAiCompatibleBatch('https://spark-api-open.xf-yun.com/v1/chat/completions', apiKey, modelName || 'lite', queries, platform, from, to);
+        return requestOpenAiCompatibleBatch('https://spark-api-open.xf-yun.com/v1/chat/completions', apiKey, model, queries, platform, from, to);
     }
     throw new Error(`Unsupported AI batch platform: ${platform}`);
 }
@@ -1032,6 +1091,10 @@ async function callSiliconflow(query: string, from: string, to: string): Promise
     if (!apiKey) {
         return {success: false, errorMsg: '请先在设置中配置硅基流动 API Key'};
     }
+    const model = (configuredModel || '').trim();
+    if (!model) {
+        return {success: false, errorMsg: MODEL_REQUIRED_MSG};
+    }
     const useChinesePrompt = from === 'zh' || to === 'zh' || (from === 'auto' && /[一-龥]/.test(query));
     const targetName = useChinesePrompt ? aiLangNameZh(to) : (HUNYUAN_LANG_NAMES_EN[to] || to);
     const prompt = useChinesePrompt
@@ -1044,7 +1107,7 @@ async function callSiliconflow(query: string, from: string, to: string): Promise
             'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-            model: configuredModel || 'tencent/Hunyuan-MT-7B',
+            model,
             messages: [{role: 'user', content: prompt}],
             temperature: 0.7,
             top_p: 0.6,
@@ -1427,6 +1490,10 @@ export async function translateBatchWithPlatform(
         if (freeGate) return queries.map(() => freeGate);
     }
 
+    if (getTranslationEngine(platform)?.kind === 'llm' && !getTranslationApiKey(platform).key.trim()) {
+        return queries.map(() => ({ success: false, errorMsg: MODEL_REQUIRED_MSG }));
+    }
+
     queries.forEach((query, index) => {
         const cached = getCachedTranslation(query, platform, from, to);
         if (cached) {
@@ -1497,13 +1564,19 @@ const WEB_FREE_ENGINE_CHAIN: TranslationPlatform[] = ['bilibili', 'google', 'mym
 const FREE_TRANSLATE_DISABLED_MSG =
     '未配置该引擎的 API Key，且内置免费翻译额度已关闭：请在「设置 → API 密钥」开启「内置免费翻译额度」，或填写自己的密钥';
 
+/** 当前构建下真正属于「免配置/免费组」的翻译引擎：公共免费接口或确有内置 Key */
+function isFreeTranslationPlatform(platform: TranslationPlatform): boolean {
+    const engine = getTranslationEngine(platform);
+    return Boolean(engine && !engine.quota && !engineRequiresKey(engine));
+}
+
 /**
  * 内置免费额度闸门：未配置自己密钥、且命中免费链（内置共享 key 或免费公开接口）时，
  * 需开关开启才放行；首次放行时弹窗告知数据流向（审核要求：显式开关 + 标明数据流向）。
  * 返回 null 表示放行，否则返回可直接给调用方的失败结果。
  */
 function gateBuiltinFreeTranslate(platform: TranslationPlatform, usingBuiltinKey: boolean): TranslationResult | null {
-    if (!usingBuiltinKey || !FREE_ENGINE_CHAIN.includes(platform)) return null;
+    if (!usingBuiltinKey || !FREE_ENGINE_CHAIN.includes(platform) || !isFreeTranslationPlatform(platform)) return null;
     const wordsStore = useWordsStore();
     // 商店版（审核要求：内置额度为显式开启项）：只有显式开启（=== true）才放行，
     // 旧版本持久化数据没有此键（undefined）同样拦截；其他端仅显式关闭（=== false）才拦截
@@ -1568,7 +1641,7 @@ export function translateWithPlatform(
 
 /** 对话式 LLM 引擎：生成含例句/记忆提示的结构化 JSON，耗时明显长于普通翻译 API，超时放宽到 30s */
 const LLM_TRANSLATE_PLATFORMS = new Set<TranslationPlatform>([
-    'bilibili', 'spark', 'glm', 'deepseek', 'qwen', 'kimi', 'minimax', 'hunyuan', 'utoolsai', 'ollama', 'siliconflow', 'custom',
+    'bilibili', 'spark', 'glm', 'deepseek', 'qwen', 'kimi', 'minimax', 'hunyuan', 'utoolsai', 'ollama', 'siliconflow', 'openai', 'custom',
 ]);
 
 /** 单个引擎的请求超时守卫：第三方接口悬挂时必须落到可见错误并继续降级，不能无限等待 */
@@ -1597,10 +1670,11 @@ async function translateWithPlatformOnce(
     const usingBuiltinKey = !userKeysForPlatform?.appkey?.trim();
     const freeGate = gateBuiltinFreeTranslate(platform, usingBuiltinKey);
     if (freeGate) return freeGate;
-    const freeChain = isWeb() ? WEB_FREE_ENGINE_CHAIN : FREE_ENGINE_CHAIN;
-    const chain = !options.connectionTest && usingBuiltinKey && freeChain.includes(platform)
+    const freeChain = (isWeb() ? WEB_FREE_ENGINE_CHAIN : FREE_ENGINE_CHAIN).filter(isFreeTranslationPlatform);
+    const platformIsFree = isFreeTranslationPlatform(platform);
+    const chain = !options.connectionTest && usingBuiltinKey && platformIsFree && freeChain.includes(platform)
         ? freeChain.slice(freeChain.indexOf(platform))
-        : !options.connectionTest && usingBuiltinKey && isWeb() && FREE_ENGINE_CHAIN.includes(platform)
+        : !options.connectionTest && usingBuiltinKey && platformIsFree && isWeb() && FREE_ENGINE_CHAIN.includes(platform)
             // Web 端选中的内置引擎不可跨域时，直接落到浏览器可用的免费链
             ? freeChain
             : [platform];
@@ -1611,6 +1685,9 @@ async function translateWithPlatformOnce(
     };
 
     for (const currentPlatform of chain) {
+        if (getTranslationEngine(currentPlatform)?.kind === 'llm' && !getTranslationApiKey(currentPlatform).key.trim()) {
+            return {success: false, errorMsg: MODEL_REQUIRED_MSG};
+        }
         // 配置测试必须真实请求当前引擎，不能使用历史缓存结果
         const cached = options.connectionTest ? null : getCachedTranslation(query, currentPlatform, from, to);
         if (cached) {
@@ -1804,8 +1881,15 @@ async function translateWithPlatformOnce(
                         setCachedTranslation(query, currentPlatform, from, to, r);
                         return r;
                     }
+                case 'openai':
+                    console.log('调用 OpenAI')
+                    {
+                        const r = (await translateBatchWithAi([query], currentPlatform, from, to))[0];
+                        setCachedTranslation(query, currentPlatform, from, to, r);
+                        return r;
+                    }
                 case 'custom':
-                    console.log('调用自定义 OpenAI 兼容服务')
+                    console.log('调用自定义 AI 服务')
                     {
                         const r = (await translateBatchWithAi([query], currentPlatform, from, to))[0];
                         setCachedTranslation(query, currentPlatform, from, to, r);
@@ -2007,6 +2091,8 @@ function handleGoogleResponse(data: any): TranslationResult {
  * 调用uTools AI引擎
  */
 async function callUtoolsAi(query: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
+    const model = getTranslationApiKey('utoolsai').key.trim();
+    if (!model) return { success: false, errorMsg: MODEL_REQUIRED_MSG };
     try {
         // 根据语言方向确定翻译指令
         const isToEnglish = to === 'en';
@@ -2028,7 +2114,7 @@ async function callUtoolsAi(query: string, from: string = 'auto', to: string = '
         if (!utoolsApi?.ai) {
             return { success: false, errorMsg: 'uTools AI 不可用' };
         }
-        const result: any = await utoolsApi.ai({messages});
+        const result: any = await utoolsApi.ai({model, messages});
 
         // 获取发音URL
         const pronunciation = getPronunciationUrlSync(query);
@@ -2069,7 +2155,8 @@ async function callOllama(query: string, from: string = 'auto', to: string = 'zh
 
         // 默认Ollama地址
         const ollamaUrl = baseUrl || 'http://localhost:11434';
-        const model = modelName || 'qwen2.5:0.5b';
+        const model = modelName.trim();
+        if (!model) return { success: false, errorMsg: MODEL_REQUIRED_MSG };
 
         // 根据语言方向确定翻译指令
         const isToEnglish = to === 'en';
@@ -2145,7 +2232,8 @@ async function callDeepSeek(query: string, from: string = 'auto', to: string = '
             };
         }
 
-        const model = modelName || 'deepseek-v4-flash';
+        const model = (modelName || '').trim();
+        if (!model) return { success: false, errorMsg: MODEL_REQUIRED_MSG };
 
         // 根据语言方向确定翻译方向和提示词（与 B站/Kimi/GLM 共用单词级 prompt）
         const systemPrompt = buildWordAiSystemPrompt(from, to);
@@ -2236,7 +2324,8 @@ async function callQwen(query: string, from: string = 'auto', to: string = 'zh')
             };
         }
 
-        const model = modelName || 'qwen-max';
+        const model = (modelName || '').trim();
+        if (!model) return { success: false, errorMsg: MODEL_REQUIRED_MSG };
 
         // 根据语言方向确定翻译方向和提示词
         const isToEnglish = to === 'en';
@@ -2374,7 +2463,8 @@ async function callKimi(query: string, from: string = 'auto', to: string = 'zh')
             };
         }
 
-        const model = modelName || 'kimi-k2.6';
+        const model = (modelName || '').trim();
+        if (!model) return { success: false, errorMsg: MODEL_REQUIRED_MSG };
 
         // 根据语言方向确定翻译方向和提示词
         const isToEnglish = to === 'en';
@@ -2534,7 +2624,8 @@ async function callGlm(query: string, from: string = 'auto', to: string = 'zh'):
             };
         }
 
-        const model = modelName || 'glm-4.7-flash';
+        const model = (modelName || '').trim();
+        if (!model) return { success: false, errorMsg: MODEL_REQUIRED_MSG };
 
         // 根据语言方向确定翻译方向和提示词
         const isToEnglish = to === 'en';

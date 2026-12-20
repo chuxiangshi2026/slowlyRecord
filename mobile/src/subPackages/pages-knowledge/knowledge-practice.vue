@@ -13,8 +13,12 @@
       <view class="progress-fill" :style="{ width: progressPercent + '%' }"></view>
     </view>
 
+    <view v-if="isMissionReview && !loadError" class="mission-banner">
+      已导入完整知识包（{{ store.getTotalCount(packId) }} 条），本次只复习任务关联的 {{ sessionItems.length || 3 }} 张卡，作答计入正常记忆进度。
+    </view>
+
     <!-- 答题区 -->
-    <view v-if="currentItem && !finished" class="quiz">
+    <view v-if="currentItem && !finished && !loadError" class="quiz">
       <!-- 拼答案模式（答案 token 数 2~8 时点选，否则回退翻卡自评） -->
       <template v-if="mode === 'spell' && !spellFallback">
         <view class="choice-prompt">
@@ -119,12 +123,18 @@
 
         <button v-if="answered" class="btn-next" @click="nextQuestion">下一题</button>
       </template>
+
+      <button
+        v-if="PHYSICS_LAB_ENABLED && isSimulationId(currentItem?.simulationId)"
+        class="btn-lab"
+        @click="goSimulation(currentItem?.simulationId)"
+      >⚗️ 做实验</button>
     </view>
 
     <!-- 完成页 -->
-    <view v-if="finished" class="result">
+    <view v-if="finished && !loadError" class="result">
       <text class="result-icon">{{ correctCount >= wrongCount ? '🎉' : '💪' }}</text>
-      <text class="result-title">本轮完成</text>
+      <text class="result-title">{{ isMissionReview ? '任务复习完成' : '本轮完成' }}</text>
       <view class="result-stats">
         <text class="result-num correct">{{ correctCount }}</text>
         <text class="result-label">答对</text>
@@ -132,18 +142,48 @@
         <text class="result-label">答错</text>
       </view>
       <text class="result-encourage">{{ encourageText }}</text>
-      <view class="result-guides">
-        <button v-if="nextPack" class="btn-guide" @click="goNextPack">📦 接着学：{{ nextPack.name }}</button>
-        <button v-else class="btn-guide" @click="goReview">📚 去复习单词</button>
+      <view v-if="isMissionReview" class="result-guides">
+        <button class="btn-guide" :disabled="sharing" @click="handleMissionShare">分享任务结果</button>
+        <button class="btn-restart mission-home-btn" @click="goHome">返回首页</button>
+        <view class="mission-minor">
+          <button class="btn-back" @click="restart">再练一轮</button>
+          <button class="btn-back" @click="goPackDetail">查看完整知识包</button>
+        </view>
       </view>
-      <button class="btn-restart" @click="restart">再来一轮</button>
-      <button class="btn-back" @click="goBack">返回详情</button>
+      <template v-else>
+        <view class="result-guides">
+          <button v-if="nextPack" class="btn-guide" @click="goNextPack">📦 接着学：{{ nextPack.name }}</button>
+          <button v-else class="btn-guide" @click="goReview">📚 去复习单词</button>
+        </view>
+        <button class="btn-restart" @click="restart">再来一轮</button>
+        <button class="btn-back" @click="goBack">返回详情</button>
+      </template>
     </view>
+
+    <!-- 异常出口 -->
+    <view v-if="loadError" class="result">
+      <text class="result-icon">📭</text>
+      <text class="result-title">{{ loadError }}</text>
+      <view class="result-guides">
+        <button class="btn-guide" @click="goPackDetail">返回知识包</button>
+      </view>
+      <button class="btn-back" @click="goHome">返回首页</button>
+    </view>
+
+    <!-- #ifdef MP-WEIXIN || MP-TOUTIAO -->
+    <canvas
+      type="2d"
+      id="missionShareCanvas"
+      class="share-canvas"
+      :style="{ width: LAB_CARD_WIDTH + 'px', height: LAB_CARD_HEIGHT + 'px' }"
+    />
+    <SharePreview v-model="shareVisible" :image="shareImage" />
+    <!-- #endif -->
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, getCurrentInstance } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useKnowledgeMemory, normalizeAnswer } from './useKnowledgeMemory'
 import './knowledge-pack-data'
@@ -155,15 +195,31 @@ import { getPackDisplayCategory } from './utils/pack-category'
 import { getProgressDoc } from '@/utils/knowledge-memory-db'
 import { isRemembered } from '@/utils/knowledge-memory-srs'
 import type { KnowledgeItem, KnowledgePackInfo } from '@/stores/useUtils/types'
+import { PHYSICS_LAB_ENABLED } from '@/utils/feature-flags'
+import { isSimulationId } from './utils/physics/simulation-registry'
+import { CIRCUIT_BASIC_STEPS } from './utils/physics/circuit-missions'
+import SharePreview from '@/components/SharePreview.vue'
+import { renderCanvasCard } from '@/utils/share-card-canvas'
+import { buildLabMissionShareInfo, drawLabMissionCard, LAB_CARD_WIDTH, LAB_CARD_HEIGHT } from '@/utils/lab-share-card'
+import { trackEvent } from '@/utils/stats'
 
 const SESSION_SIZE = 10
+const MISSION_SESSION_SIZE = 3
 /** 拼答案长度闸：token 数 2~8 才点选，其余回退翻卡自评 */
 const MIN_SPELL_TOKENS = 2
 const MAX_SPELL_TOKENS = 8
 
+const instance = getCurrentInstance()
 const store = useKnowledgeMemory()
 const packId = ref('')
 const mode = ref<'flip' | 'choice' | 'spell'>('flip')
+const missionId = ref('')
+const rawItemIds = ref<string[]>([])
+const validItemIds = ref<string[]>([])
+const loadError = ref('')
+const shareImage = ref('')
+const shareVisible = ref(false)
+const sharing = ref(false)
 
 const sessionItems = ref<KnowledgeItem[]>([])
 const currentIndex = ref(0)
@@ -190,6 +246,8 @@ const spellDone = ref(false)
 const spellCorrect = ref(false)
 
 const currentItem = computed(() => sessionItems.value[currentIndex.value] || null)
+const isMissionReview = computed(() => Boolean(missionId.value && validItemIds.value.length))
+const missionStatLabel = computed(() => `lab:${missionId.value}`)
 
 const modeTitle = computed(() => {
   if (mode.value === 'flip') return '翻卡练习'
@@ -218,12 +276,29 @@ const extrasText = computed(() => {
 })
 
 function startSession() {
-  sessionItems.value = store.pickItemsForSession(packId.value, SESSION_SIZE)
+  const pack = store.getPack(packId.value)
+  if (missionId.value) {
+    validItemIds.value = [...new Set(rawItemIds.value)].filter(id => pack?.items.some(item => item.id === id))
+    if (!validItemIds.value.length) {
+      loadError.value = '未找到任务关联的知识卡'
+      return
+    }
+  }
+  sessionItems.value = store.pickItemsForSession(
+    packId.value,
+    isMissionReview.value ? MISSION_SESSION_SIZE : SESSION_SIZE,
+    isMissionReview.value ? validItemIds.value : undefined,
+  )
+  if (!sessionItems.value.length) {
+    loadError.value = '没有可练习的知识卡'
+    return
+  }
   currentIndex.value = 0
   correctCount.value = 0
   wrongCount.value = 0
   finished.value = false
   resetQuestionState()
+  if (isMissionReview.value) trackEvent('review', 'start', missionStatLabel.value, sessionItems.value.length)
 }
 
 function resetQuestionState() {
@@ -251,6 +326,7 @@ function mark(isCorrect: boolean) {
   const item = currentItem.value
   if (!item) return
   store.markItem(packId.value, item.id, isCorrect)
+  if (isMissionReview.value) trackEvent('review', 'answer', missionStatLabel.value, isCorrect ? 1 : 0)
   vibrateOnJudge(isCorrect ? 'correct' : 'wrong')
   if (isCorrect) correctCount.value++
   else wrongCount.value++
@@ -272,6 +348,7 @@ function choose(idx: number) {
   answered.value = true
   const isCorrect = options.value[idx] === currentItem.value.answer
   store.markItem(packId.value, currentItem.value.id, isCorrect)
+  if (isMissionReview.value) trackEvent('review', 'answer', missionStatLabel.value, isCorrect ? 1 : 0)
   vibrateOnJudge(isCorrect ? 'correct' : 'wrong')
   if (isCorrect) correctCount.value++
   else wrongCount.value++
@@ -307,6 +384,7 @@ function gradeSpell() {
   spellDone.value = true
   spellCorrect.value = isCorrect
   store.markItem(packId.value, item.id, isCorrect)
+  if (isMissionReview.value) trackEvent('review', 'answer', missionStatLabel.value, isCorrect ? 1 : 0)
   vibrateOnJudge(isCorrect ? 'correct' : 'wrong')
   if (isCorrect) correctCount.value++
   else wrongCount.value++
@@ -316,7 +394,11 @@ function nextQuestion() {
   if (currentIndex.value + 1 >= sessionItems.value.length) {
     finished.value = true
     encourageText.value = getEncourageText()
-    resolveNextPack()
+    if (isMissionReview.value) {
+      trackEvent('review', 'complete', missionStatLabel.value, sessionItems.value.length)
+    } else {
+      resolveNextPack()
+    }
     return
   }
   currentIndex.value++
@@ -358,15 +440,66 @@ function goBack() {
   uni.navigateBack()
 }
 
+function goHome() {
+  uni.switchTab({ url: '/pages/index/index' })
+}
+
+function goPackDetail() {
+  uni.redirectTo({ url: `/subPackages/pages-knowledge/knowledge-detail?packId=${packId.value}` })
+}
+
+async function handleMissionShare() {
+  if (sharing.value || !isMissionReview.value) return
+  trackEvent('share', 'click', missionId.value)
+  sharing.value = true
+  uni.showLoading({ title: '生成中' })
+  try {
+    shareImage.value = await renderCanvasCard(
+      instance,
+      'missionShareCanvas',
+      LAB_CARD_WIDTH,
+      LAB_CARD_HEIGHT,
+      ctx => drawLabMissionCard(
+        ctx,
+        buildLabMissionShareInfo(
+          new Date(),
+          '3 分钟电路挑战',
+          CIRCUIT_BASIC_STEPS.map(s => ({ title: s.title, done: true })),
+          validItemIds.value.length,
+        ),
+      ),
+    )
+    shareVisible.value = true
+  } catch (e) {
+    console.error('任务分享卡生成失败:', e)
+    uni.showToast({ title: '分享图生成失败，可直接返回首页', icon: 'none' })
+  } finally {
+    uni.hideLoading()
+    sharing.value = false
+  }
+}
+
+function goSimulation(simulationId: unknown) {
+  if (!PHYSICS_LAB_ENABLED || !isSimulationId(simulationId)) return
+  uni.navigateTo({
+    url: `/subPackages/pages-knowledge/physics-lab?presetId=${simulationId}`,
+  })
+}
+
 onLoad((opt: any) => {
   if (opt?.packId) packId.value = opt.packId
   if (opt?.mode === 'choice') mode.value = 'choice'
   if (opt?.mode === 'spell') mode.value = 'spell'
+  if (typeof opt?.missionId === 'string') missionId.value = opt.missionId
+  if (typeof opt?.itemIds === 'string') {
+    const rawIds = opt.itemIds.includes('%') ? decodeURIComponent(opt.itemIds) : opt.itemIds
+    rawItemIds.value = rawIds.split(',').map((s: string) => s.trim()).filter(Boolean)
+  }
 })
 
 // 详情页 loadPack 是异步的，等包加载完再抽题
 onShow(() => {
-  if (finished.value) return
+  if (finished.value || loadError.value) return
   const tryStart = () => {
     if (store.getPack(packId.value)) {
       if (sessionItems.value.length === 0) startSession()
@@ -376,7 +509,7 @@ onShow(() => {
   }
   if (tryStart()) return
   store.loadPack(packId.value).then(tryStart).catch(() => {
-    uni.showToast({ title: '知识包加载失败', icon: 'none' })
+    loadError.value = '知识包加载失败'
   })
 })
 </script>
@@ -713,6 +846,50 @@ onShow(() => {
   font-size: 24rpx;
   color: var(--sr-text-3);
   margin-top: 24rpx;
+}
+
+.btn-lab {
+  min-width: 180rpx;
+  height: 68rpx;
+  line-height: 68rpx;
+  margin-top: 28rpx;
+  padding: 0 28rpx;
+  border: 1rpx solid var(--sr-primary);
+  border-radius: 34rpx;
+  font-size: 25rpx;
+  color: var(--sr-primary);
+  background: var(--sr-primary-bg);
+}
+
+.mission-banner {
+  margin: 20rpx 30rpx 0;
+  padding: 16rpx 22rpx;
+  border-radius: 14rpx;
+  background: var(--sr-primary-bg);
+  color: var(--sr-primary);
+  font-size: 23rpx;
+  line-height: 1.5;
+}
+
+.mission-home-btn {
+  margin-top: 20rpx;
+}
+
+.mission-minor {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 16rpx;
+}
+
+.mission-minor .btn-back {
+  flex: 1;
+  margin-top: 0;
+}
+
+.share-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
 }
 
 /* 结果页 */

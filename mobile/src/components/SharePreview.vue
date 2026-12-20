@@ -4,7 +4,7 @@
       <image class="share-preview" :src="image" mode="widthFix" />
       <view class="share-actions">
         <button class="share-action primary" @click="saveToAlbum">保存到相册</button>
-        <button class="share-action" open-type="share">分享给好友</button>
+        <button class="share-action" open-type="share" @click="trackEvent('share', 'click', 'friend')">分享给好友</button>
       </view>
       <text class="share-close" @click="close">关闭</text>
     </view>
@@ -13,6 +13,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { trackEvent } from '@/utils/stats'
 
 const props = defineProps<{
   modelValue: boolean

@@ -3,7 +3,7 @@
  * 宫格按用户选择的子集展示（uni storage 持久化），展示顺序固定为注册表顺序；
  * 「全部功能」固定在宫格末尾，不在注册表内也不可取消。
  */
-import { WORD_BOOK_ENABLED } from '@/utils/feature-flags'
+import { WORD_BOOK_ENABLED, QUIZ_ENABLED, PHYSICS_LAB_ENABLED } from '@/utils/feature-flags'
 
 export interface QuickEntry {
   id: string
@@ -30,6 +30,12 @@ const ALL_ENTRIES: QuickEntry[] = [
   { id: 'knowledge', icon: '📖', cls: 'knowledge', text: '知识库', url: '/subPackages/pages-knowledge/knowledge-list' },
   { id: 'memorytest', icon: '🧠', cls: 'memorytest', text: '记忆测试', url: '/subPackages/pages-memory/memory-test/memory-test' },
   { id: 'grapher', icon: '📈', cls: 'grapher', text: '函数图像', url: '/subPackages/pages-tools/function-graph/function-graph' },
+  ...(QUIZ_ENABLED
+    ? [{ id: 'quiz', icon: '🎯', cls: 'quiz', text: '知识闯关', url: '/subPackages/pages-quiz/quiz-home' } as QuickEntry]
+    : []),
+  ...(PHYSICS_LAB_ENABLED
+    ? [{ id: 'physics-lab', icon: '⚗️', cls: 'grapher', text: '物理实验室', url: '/subPackages/pages-knowledge/physics-lab' } as QuickEntry]
+    : []),
   // 词集与「全部功能」页保持同一开关
   ...(WORD_BOOK_ENABLED
     ? [{ id: 'wordbook', icon: '🗺️', cls: 'wordbook', text: '词集', url: '/subPackages/pages-memory/word-book/list' } as QuickEntry]

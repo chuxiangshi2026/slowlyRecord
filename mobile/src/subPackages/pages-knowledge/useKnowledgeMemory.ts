@@ -40,28 +40,14 @@ import {
   markWrong,
 } from '@/utils/knowledge-memory-srs'
 import { getMemoryFirmness } from '@/utils/memory-firmness'
+import { normalizeAnswer, scoreDistractor } from '@/utils/quiz-utils'
 import {
   tokenizeAnswer,
   buildFragmentTiles,
   type AnswerTile,
 } from '@/utils/answer-tokens'
 
-export function normalizeAnswer(value: string): string {
-  return value
-    .toLowerCase()
-    .split('')
-    .map(c => {
-      const code = c.charCodeAt(0)
-      // 全角数字/字母统一转半角
-      if (code >= 0xFF10 && code <= 0xFF19) return String.fromCharCode(code - 0xFEE0)
-      if (code >= 0xFF21 && code <= 0xFF3A) return String.fromCharCode(code - 0xFEE0)
-      if (code >= 0xFF41 && code <= 0xFF5A) return String.fromCharCode(code - 0xFEE0)
-      return c
-    })
-    .join('')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
+export { normalizeAnswer } from '@/utils/quiz-utils'
 
 function shuffleArray<T>(arr: T[]): T[] {
   const result = [...arr]
@@ -70,55 +56,6 @@ function shuffleArray<T>(arr: T[]): T[] {
     [result[i], result[j]] = [result[j], result[i]]
   }
   return result
-}
-
-/** Levenshtein 编辑距离（干扰项候选均为短字符串，直接 O(nm) 计算即可） */
-function levenshtein(a: string, b: string): number {
-  const m = a.length
-  const n = b.length
-  if (m === 0) return n
-  if (n === 0) return m
-  let prev = Array.from({ length: n + 1 }, (_, j) => j)
-  for (let i = 1; i <= m; i++) {
-    const cur: number[] = [i]
-    for (let j = 1; j <= n; j++) {
-      cur[j] = Math.min(
-        prev[j] + 1,
-        cur[j - 1] + 1,
-        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
-      )
-    }
-    prev = cur
-  }
-  return prev[n]
-}
-
-/** 取条目 extras 中的「序数」（元素包），缺失或无法解析时返回 NaN */
-function getOrdinal(item: KnowledgeItem): number {
-  const raw = item.extras?.['序数']
-  if (!raw) return NaN
-  const n = parseInt(raw, 10)
-  return Number.isFinite(n) ? n : NaN
-}
-
-/**
- * 干扰项相似度打分（越小越优先）：
- * a) 条目带「序数」（元素包）时按序数距离排序，相邻序数（同周期/同族）优先；
- * b) 否则按答案编辑距离排序，距离相同再按长度差排序，保证干扰项"长得像"。
- */
-function scoreDistractor(
-  correctItem: KnowledgeItem,
-  correctText: string,
-  candidateItem: KnowledgeItem,
-  candidateText: string,
-): number {
-  const correctOrdinal = getOrdinal(correctItem)
-  const candidateOrdinal = getOrdinal(candidateItem)
-  if (!Number.isNaN(correctOrdinal) && !Number.isNaN(candidateOrdinal)) {
-    return Math.abs(candidateOrdinal - correctOrdinal) * 10000
-  }
-  const dist = levenshtein(normalizeAnswer(correctText), normalizeAnswer(candidateText))
-  return dist * 1000 + Math.abs(candidateText.length - correctText.length)
 }
 
 export const useKnowledgeMemory = defineStore('knowledgeMemory', () => {
@@ -246,12 +183,13 @@ export const useKnowledgeMemory = defineStore('knowledgeMemory', () => {
 
   /**
    * 按优先级抽取本次练习的条目
-   * 1) 已到期 2) 未练过 3) 其他，组内随机
+   * 1) 已到期 2) 未练过 3) 其他，组内随机；可选 itemIds 白名单限定抽取范围
    */
-  function pickItemsForSession(packId: string, count: number = 10): KnowledgeItem[] {
+  function pickItemsForSession(packId: string, count: number = 10, itemIds?: readonly string[]): KnowledgeItem[] {
     const pack = getPack(packId)
     if (!pack) return []
 
+    const whitelist = itemIds?.length ? new Set(itemIds) : null
     const doc = getProgress(packId)
     const now = Date.now()
     const due: KnowledgeItem[] = []
@@ -259,6 +197,7 @@ export const useKnowledgeMemory = defineStore('knowledgeMemory', () => {
     const others: KnowledgeItem[] = []
 
     for (const item of pack.items) {
+      if (whitelist && !whitelist.has(item.id)) continue
       const prog = doc.items[item.id]
       if (!prog || prog.learnDate === 0) {
         fresh.push(item)

@@ -6,6 +6,7 @@ const db = vi.hoisted(() => ({
   chapters: [] as any[],
   pages: [] as any[],
   okay: { ok: true } as any,
+  failPageName: '',
 }))
 
 vi.mock('@/utils/word-book-db', () => ({
@@ -14,7 +15,11 @@ vi.mock('@/utils/word-book-db', () => ({
   getAllPages: vi.fn(async () => db.pages),
   saveBook: vi.fn(async (doc: any) => { db.books = [...db.books.filter(b => b._id !== doc._id), doc]; return db.okay }),
   saveChapter: vi.fn(async (doc: any) => { db.chapters = [...db.chapters.filter(c => c._id !== doc._id), doc]; return db.okay }),
-  savePage: vi.fn(async (doc: any) => { db.pages = [...db.pages.filter(p => p._id !== doc._id), doc]; return db.okay }),
+  savePage: vi.fn(async (doc: any) => {
+    if (doc.name === db.failPageName) return { ok: false, message: '页面写入失败' }
+    db.pages = [...db.pages.filter(p => p._id !== doc._id), doc]
+    return db.okay
+  }),
   removeBookCascade: vi.fn(async (id: string) => {
     db.books = db.books.filter(b => b._id !== id)
     db.chapters = db.chapters.filter(c => c.bookId !== id)
@@ -41,6 +46,29 @@ vi.mock('@/utils/sync-tombstone', () => ({ recordTombstone: vi.fn() }))
 const words = ['fold', 'bold', 'hold'].map((text, i) => ({
   entryId: `e${i + 1}`, sourceId: `s${i}`, text, explains: text,
 }))
+
+function contentPack() {
+  return {
+    name: '构词入门包',
+    desc: '预编排内容',
+    chapters: [{
+      name: '核心词根', order: 1,
+      pages: [{
+        name: 'act 篇', order: 1, key: { type: 'root', value: 'act' }, note: 'act = 做',
+        words: [{ text: 'act', explains: '行动' }, { text: 'action', explains: '行为' }],
+      }, {
+        name: 'port 篇', order: 2, key: { type: 'root', value: 'port' }, language: 'en',
+        words: [{ text: 'import', explains: '进口' }, { text: 'export', explains: '出口' }],
+      }],
+    }, {
+      name: '常用前缀', order: 2,
+      pages: [{
+        name: 'pre 篇', order: 1, key: { type: 'prefix', value: 'pre' },
+        words: [{ text: 'preview', explains: '预览' }],
+      }],
+    }],
+  }
+}
 
 async function createBook(store: ReturnType<typeof useWordBookStore>, name = '书') {
   const result = await store.createBook(name)
@@ -70,6 +98,7 @@ describe('wordBook store', () => {
     db.chapters = []
     db.pages = []
     db.okay = { ok: true }
+    db.failPageName = ''
   })
 
   it('loadAll 会为旧页面确定性回填 entryId 并保存', async () => {
@@ -378,6 +407,71 @@ describe('wordBook store', () => {
     expect(importedPages[0].words[0].memoryTip).toBe('f + old')
     expect(importedPages[0].source.bankName).toBe('导入词集')
     expect(importedPages[1].words).toEqual([])
+  })
+
+  it('内容包按勾选页面创建新词集并返回首个可直接学习的页面', async () => {
+    const store = useWordBookStore()
+    const result = await store.importContentPack(contentPack(), { type: 'new' }, ['0:1', '1:0'])
+
+    expect(result.ok).toBe(true)
+    const imported = result.item!
+    expect(imported.pageCount).toBe(2)
+    const book = store.getBook(imported.bookId)!
+    expect(book.name).toBe('构词入门包')
+    expect(book.desc).toBe('预编排内容')
+    expect(store.chaptersOf(book._id).map(chapter => chapter.name)).toEqual(['核心词根', '常用前缀'])
+    const firstChapter = store.chaptersOf(book._id)[0]
+    expect(store.pagesOf(firstChapter._id).map(page => page.name)).toEqual(['port 篇'])
+    expect(imported.pageId).toBe(store.pagesOf(firstChapter._id)[0]._id)
+    expect(store.getPage(imported.pageId)!.source).toMatchObject({ bankName: '构词入门包', language: 'en' })
+    expect(store.getPage(imported.pageId)!.completedAt).toBeUndefined()
+    expect(store.getPage(imported.pageId)!.words.every(word => word.entryId)).toBe(true)
+  })
+
+  it('内容包并入已有词集时保留原章节并追加所选章节', async () => {
+    const store = useWordBookStore()
+    const book = await createBook(store, '我的词集')
+    await createChapter(store, book._id, '原有章节')
+
+    const result = await store.importContentPack(contentPack(), { type: 'book', bookId: book._id }, ['1:0'])
+
+    expect(result.ok).toBe(true)
+    expect(store.chaptersOf(book._id).map(chapter => chapter.name)).toEqual(['原有章节', '常用前缀'])
+    expect(store.pagesOf(store.chaptersOf(book._id)[1]._id).map(page => page.name)).toEqual(['pre 篇'])
+  })
+
+  it('内容包追加到已有章节时保留旧页并按顺序铺入学习页', async () => {
+    const store = useWordBookStore()
+    const book = await createBook(store, '我的词集')
+    const chapter = await createChapter(store, book._id, '我的章节')
+    const existing = await createPage(store, book._id, chapter._id, '旧页')
+
+    const result = await store.importContentPack(contentPack(), {
+      type: 'chapter', bookId: book._id, chapterId: chapter._id,
+    }, ['0:0', '0:1'])
+
+    expect(result.ok).toBe(true)
+    const pages = store.pagesOf(chapter._id)
+    expect(pages.map(page => page.name)).toEqual(['旧页', 'act 篇', 'port 篇'])
+    expect(pages.map(page => page.order)).toEqual([1, 2, 3])
+    expect(store.getPage(existing._id)!.words).toEqual(existing.words)
+    expect(result.item!.pageId).toBe(pages[1]._id)
+  })
+
+  it('内容包追加失败时回滚本次新页且保留已有内容', async () => {
+    const store = useWordBookStore()
+    const book = await createBook(store, '我的词集')
+    const chapter = await createChapter(store, book._id, '我的章节')
+    await createPage(store, book._id, chapter._id, '旧页')
+    db.failPageName = 'port 篇'
+
+    const result = await store.importContentPack(contentPack(), {
+      type: 'chapter', bookId: book._id, chapterId: chapter._id,
+    }, ['0:0', '0:1'])
+
+    expect(result.ok).toBe(false)
+    expect(result.message).toBe('页面写入失败')
+    expect(store.pagesOf(chapter._id).map(page => page.name)).toEqual(['旧页'])
   })
 
   it('旧 completePage 接口按错误次数调度，不错误升级', async () => {

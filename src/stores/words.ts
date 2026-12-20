@@ -1,5 +1,5 @@
 import {computed, nextTick, type Ref, ref, watch} from "vue";
-import type {MemoryFirmnessType, OcrPlatform, TranslationPlatform, TranslationResult, Word} from "@/types/words";
+import type {CustomAiProtocol, MemoryFirmnessType, OcrPlatform, TranslationPlatform, TranslationResult, Word} from "@/types/words";
 import {defineStore} from "pinia";
 // import {parse, stringify} from 'zipson'
 // import { serializer } from '@/utils/jsonSerializeUtil';
@@ -17,7 +17,8 @@ import {
 } from "@/utils/wordbank-manager.ts";
 import {DB_KEY_USER_SET, DEFAULT_INTERVALS, FREE_TRANSLATE_NOTICE_KEY} from "@/constants";
 import {syncElectronTitleBar} from "@/utils/electron-titlebar";
-import {setActiveLanguage, getActiveLanguage} from "@/utils/language";
+import {getActiveLanguage, setActiveLanguage} from "@/utils/language";
+import {isSharedCredentialPlatform} from "@/utils/model-credentials";
 
 // import {downloadAndStoreAudio} from "@/utils/audio-util.ts";
 // 导入翻译服务 abandon
@@ -30,7 +31,7 @@ import {isUtools} from "@/adapters/platform";
 import {normalizeItemText, getItemKey} from "@/utils/text-utils";
 import {useSigninStore} from "@/stores/signin";
 import {recordTombstone} from "@/utils/sync-tombstone";
-import {clampLevel, isDue} from "@/utils/srs";
+import {clampLevel, isDue, isWordMastered} from "@/utils/srs";
 import {
   getShortcutAction,
   mergeShortcutBindings,
@@ -105,9 +106,14 @@ export const useWordsStore =
             const defaultOcrPlatform: OcrPlatform = 'bilibili'
             const currentTranslationPlatform = ref<TranslationPlatform>(defaultTranslationPlatform);
             const currentOcrPlatform = ref<OcrPlatform>(defaultOcrPlatform);
+            // 模型中心：AI 助手独立选择 provider（空串=未选择、不调用模型）与用途级模型覆盖
+            const aiAssistantProvider = ref<TranslationPlatform | ''>('');
+            const aiAssistantModel = ref('');
+            const translationModel = ref('');
+            const ocrModel = ref('');
             const memoryFirmness = ref<MemoryFirmnessType>('正常');
             // 用户翻译api密钥（工厂函数：初始化与持久化恢复后的补齐共用同一份平台清单）
-            const createUserApiKeys = (): Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string }> => ({
+            const createUserApiKeys = (): Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string, protocol?: CustomAiProtocol }> => ({
                 glm: {appkey: '', key: ''},
                 tencent: {appkey: '', key: ''},
                 ali: {appkey: '', key: ''},
@@ -115,6 +121,7 @@ export const useWordsStore =
                 baidu: {appkey: '', key: ''},
                 utoolsai: {appkey: '', key: ''},
                 ollama: {appkey: '', key: ''},
+                openai: {appkey: '', key: '', baseUrl: ''},
                 deepseek: {appkey: '', key: ''},
                 qwen: {appkey: '', key: ''},
                 kimi: {appkey: '', key: ''},
@@ -133,7 +140,7 @@ export const useWordsStore =
                 local: {appkey: '', key: ''},
                 custom: {appkey: '', key: '', baseUrl: ''},
             })
-            const userApiKeys: Ref<Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string }>> = ref(createUserApiKeys());
+            const userApiKeys: Ref<Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string, protocol?: CustomAiProtocol }>> = ref(createUserApiKeys());
             // 内置免费翻译额度开关：默认关闭，由用户在设置里显式开启（内置额度消耗作者的共享密钥，
             // 涉及第三方服务条款与生成式 AI 合规，不应默认替用户发起请求）；首次开启时会弹窗告知数据流向
             const builtinFreeTranslate = ref(false);
@@ -249,20 +256,20 @@ export const useWordsStore =
              * 待复习的单词数  (显示的数)
              */
             const forgetCount = computed(() => {
-                return words.value.filter((word: Word) => word.isReview).length
+                return words.value.filter((word: Word) => word.isReview && !isWordMastered(word)).length
             })
 
             /**
              *计算属性,统计已复习的单词数 (不需要复习的 - 已记住数)
              */
             const reviewCount = computed(() => {
-                return words.value.filter((word: Word) => !word.isReview && !word.remember).length
+                return words.value.filter((word: Word) => !word.isReview && !isWordMastered(word)).length
             })
             /**
              * 永久记住的单词数
              */
             const rememberCount = computed(() => {
-                return words.value.filter((word: Word) => word.remember).length
+                return words.value.filter(isWordMastered).length
             })
 
             /** 列表模式：0 待复习 1 已复习 2 已记完 3 全部（单词页与统一头部共享） */
@@ -294,15 +301,48 @@ export const useWordsStore =
              * 设置当前翻译平台
              */
             function setTranslationPlatform(platform: TranslationPlatform) {
+                const changed = currentTranslationPlatform.value !== platform;
                 currentTranslationPlatform.value = platform;
+                if (changed) translationModel.value = '';
 
                 let userSet = getSetDb()
                 if (userSet) {
                     userSet.translationPlatform = platform
+                    userSet.translationModel = translationModel.value;
                 } else {
                     userSet = initUserSet();
                     userSet.translationPlatform = platform;
+                    userSet.translationModel = translationModel.value;
                 }
+                addAndUpdateSetDb(userSet);
+            }
+
+            /** 翻译用途模型覆盖（仅 LLM 生效，传统引擎 SecretKey 不受影响） */
+            function setTranslationModel(model: string) {
+                translationModel.value = model || '';
+                let userSet = getSetDb()
+                if (!userSet) userSet = initUserSet();
+                userSet.translationModel = translationModel.value;
+                addAndUpdateSetDb(userSet);
+            }
+
+            /** OCR 用途模型覆盖（仅视觉大模型生效） */
+            function setOcrModel(model: string) {
+                ocrModel.value = model || '';
+                let userSet = getSetDb()
+                if (!userSet) userSet = initUserSet();
+                userSet.ocrModel = ocrModel.value;
+                addAndUpdateSetDb(userSet);
+            }
+
+            /** AI 助手独立选择 provider 与模型；provider 为空时清空模型，不调用模型 */
+            function setAiAssistantModel(provider: TranslationPlatform | '', model: string = '') {
+                aiAssistantProvider.value = provider;
+                aiAssistantModel.value = provider ? (model || '') : '';
+                let userSet = getSetDb()
+                if (!userSet) userSet = initUserSet();
+                userSet.aiProvider = aiAssistantProvider.value;
+                userSet.aiModel = aiAssistantModel.value;
                 addAndUpdateSetDb(userSet);
             }
 
@@ -321,14 +361,18 @@ export const useWordsStore =
              */
             function setOcrPlatform(platform: OcrPlatform) {
                 log.i('更新当前orc识别平台', platform)
+                const changed = currentOcrPlatform.value !== platform;
                 currentOcrPlatform.value = platform;
+                if (changed) ocrModel.value = '';
 
                 let userSet = getSetDb()
                 if (userSet) {
                     userSet.ocrPlatform = platform
+                    userSet.ocrModel = ocrModel.value;
                 } else {
                     userSet = initUserSet();
                     userSet.ocrPlatform = platform;
+                    userSet.ocrModel = ocrModel.value;
                 }
                 addAndUpdateSetDb(userSet);
             }
@@ -350,7 +394,7 @@ export const useWordsStore =
                 addAndUpdateSetDb(userSet);
             }
 
-            function setUserApiKeys(userKeys: Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string }>) {
+            function setUserApiKeys(userKeys: Record<TranslationPlatform, { appkey: string, key: string, baseUrl?: string, protocol?: CustomAiProtocol }>) {
                 userApiKeys.value = userKeys;
                 normalizeUserApiKeys();
             }
@@ -368,6 +412,10 @@ export const useWordsStore =
                     "shortcutEnabled": false,
                     "translationPlatform": defaultTranslationPlatform,
                     "ocrPlatform": defaultOcrPlatform,
+                    "aiProvider": '',
+                    "aiModel": '',
+                    "translationModel": '',
+                    "ocrModel": '',
                     "memoryFirmness": '正常',
                     "keys": {},
                     "ocrKeys": {},
@@ -957,12 +1005,13 @@ export const useWordsStore =
                 userSet.scheduleReminder = { ...scheduleReminder.value };
                 addAndUpdateSetDb(userSet);
             }
-            function setApiKey(provider: TranslationPlatform, appkey: string, key: string, baseUrl?: string) {
+            function setApiKey(provider: TranslationPlatform, appkey: string, key: string, baseUrl?: string, protocol?: CustomAiProtocol) {
                 userApiKeys.value[provider] ??= { appkey: '', key: '' };
                 userApiKeys.value[provider].appkey = appkey;
                 userApiKeys.value[provider].key = key;
-                // 仅 custom 平台使用服务地址；其他平台传入 undefined 时保留原值
+                // custom / openai 平台使用服务地址；其他平台传入 undefined 时保留原值
                 if (baseUrl !== undefined) userApiKeys.value[provider].baseUrl = baseUrl;
+                if (protocol !== undefined) userApiKeys.value[provider].protocol = protocol;
 
                 let userSet = getSetDb()
                 if (userSet) {
@@ -973,9 +1022,20 @@ export const useWordsStore =
                     userSet.keys[provider].appkey = userApiKeys.value[provider].appkey;
                     userSet.keys[provider].key = userApiKeys.value[provider].key;
                     if (baseUrl !== undefined) userSet.keys[provider].baseUrl = baseUrl;
+                    if (protocol !== undefined) userSet.keys[provider].protocol = protocol;
                 } else {
                     userSet = initUserSet();
                     userSet.keys = userApiKeys.value;
+                }
+                // 与翻译共用凭据的 provider 同步旧 OCR 槽，避免旧读取路径/历史字段只剩翻译侧值
+                if (isSharedCredentialPlatform(provider)) {
+                    const ocrSlot = userOcrApiKeys.value[provider as OcrPlatform] ??= {appkey: '', key: ''};
+                    ocrSlot.appkey = appkey;
+                    ocrSlot.key = key;
+                    if (!userSet.ocrKeys) userSet.ocrKeys = {};
+                    userSet.ocrKeys[provider as OcrPlatform] ??= {appkey: '', key: ''};
+                    userSet.ocrKeys[provider as OcrPlatform].appkey = appkey;
+                    userSet.ocrKeys[provider as OcrPlatform].key = key;
                 }
                 addAndUpdateSetDb(userSet);
                 // 保存到本地存储
@@ -1148,8 +1208,18 @@ export const useWordsStore =
                 const changedWords: Word[] = [];
 
                 words.value.forEach((item) => {
-                    // 满级已记完（remember=true）的词不参与复习调度，既不进入待复习也不取消待复习
-                    if (item.remember === true) {
+                    // 满级或显式记完统一退出复习队列，同时修复旧数据残留的冲突标记
+                    if (isWordMastered(item)) {
+                        let normalized = false;
+                        if (item.remember !== true) {
+                            item.remember = true;
+                            normalized = true;
+                        }
+                        if (item.isReview) {
+                            item.isReview = false;
+                            normalized = true;
+                        }
+                        if (normalized) changedWords.push(item);
                         return;
                     }
 
@@ -1452,6 +1522,10 @@ export const useWordsStore =
                 lastAddedWordText,
                 currentTranslationPlatform,
                 currentOcrPlatform,
+                aiAssistantProvider,
+                aiAssistantModel,
+                translationModel,
+                ocrModel,
                 memoryFirmness,
                 pendingLocateWordText,
                 hiddenExplain,
@@ -1483,7 +1557,10 @@ export const useWordsStore =
                 setLastAddedWordText,
                 setClosePlugin,
                 setTranslationPlatform,
+                setTranslationModel,
                 setOcrPlatform,
+                setOcrModel,
+                setAiAssistantModel,
                 setMemoryFirmness,
                 setUserApiKeys,
                 setShortcutEnabled,
@@ -1544,6 +1621,10 @@ export const useWordsStore =
                     // 'lastAddedWordText', // 不持久化：避免重新进入页面时触发旧滚动定位
                     'currentTranslationPlatform',
                     'currentOcrPlatform',
+                    'aiAssistantProvider',
+                    'aiAssistantModel',
+                    'translationModel',
+                    'ocrModel',
                     'memoryFirmness',
                     'pluginStatus',
                     'shortcutEnabled',

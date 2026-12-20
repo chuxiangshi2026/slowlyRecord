@@ -7,7 +7,8 @@
         <text class="book-subtitle">把相关单词编成学习页；单词页筛选 → 生成学习页 → 逐词标记</text>
       </view>
       <view class="book-header-actions">
-        <text class="header-link" @click="importSample">导入示例</text>
+        <text class="header-link pack-library-link" @click="goContentPacks">学习页库</text>
+        <text class="header-link sample-import-link" @click="importSample">导入示例</text>
         <button class="primary-btn small" @click="createBook">新建词集</button>
       </view>
     </view>
@@ -80,6 +81,10 @@ function openBook(bookId: string) {
 function goFirstDue() {
   const first = store.duePages[0]
   if (first) uni.navigateTo({ url: `/subPackages/pages-memory/word-book/page?pageId=${first._id}` })
+}
+
+function goContentPacks() {
+  uni.navigateTo({ url: '/subPackages/pages-memory/word-book/packs' })
 }
 
 function importSample() {

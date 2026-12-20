@@ -83,9 +83,19 @@ export function applyPersistedStatsPrefs(prefs: { excluded?: boolean }): void {
   } catch { /* localStorage 不可用时忽略 */ }
 }
 
+/** Electron E2E 启动前注入的只读运行时停用标记（不受 localStorage 清理影响） */
+function isRuntimeStatsOptOut(): boolean {
+  try {
+    return (window as any).electronAPI?.statsOptOut === true;
+  } catch {
+    return false;
+  }
+}
+
 /** 运行时检测是否应该启用统计（模块加载时 window 可能不可用，故每次调用时检测） */
 function shouldEnableStats(): boolean {
   if (typeof window === 'undefined') return false;
+  if (isRuntimeStatsOptOut()) return false;
   if (getFlag(STATS_FORCE_KEY)) return true;
   if (isStatsExcluded()) return false;
 
@@ -110,6 +120,7 @@ export type StatsStatus = 'enabled' | 'excluded' | 'dev' | 'localhost' | 'no-end
 export function getStatsStatus(): StatsStatus {
   if (!STATS_ENDPOINT) return 'no-endpoint';
   if (typeof window === 'undefined') return 'no-endpoint';
+  if (isRuntimeStatsOptOut()) return 'excluded';
   if (getFlag(STATS_FORCE_KEY)) return 'enabled';
   if (isStatsExcluded()) return 'excluded';
 
@@ -266,9 +277,23 @@ function getClientVersion(): string {
 }
 
 /** 上报启动事件：平台、插件版本、uTools 客户端版本与安装 ID */
+function getLandingSource(): string {
+  try {
+    const source = new URLSearchParams(window.location.search).get('source');
+    if (source) return source.slice(0, 60);
+    if (document.referrer) return new URL(document.referrer).hostname || 'direct/unknown';
+  } catch { /* 来源解析失败按 direct 处理 */ }
+  return 'direct/unknown';
+}
+
 async function reportAppLaunch(): Promise<void> {
+  const source = getLandingSource();
   send('app.launch', currentUrl(), {
     clientVersion: getClientVersion(),
+  });
+  send('source.landing', currentUrl(), {
+    source,
+    page: currentUrl(),
   });
 }
 
@@ -419,6 +444,7 @@ export interface LocalErrorEntry {
   source: string;
   message: string;
   page: string;
+  errorHash: string;
 }
 
 function readLocalErrors(): LocalErrorEntry[] {
@@ -436,6 +462,12 @@ export function getLocalErrors(): LocalErrorEntry[] {
   return readLocalErrors();
 }
 
+/** 按 errorHash 查询本机错误日志，用于从统计指纹回到本机脱敏日志（不上传原文） */
+export function findLocalErrorsByHash(errorHash: string): LocalErrorEntry[] {
+  if (!errorHash) return [];
+  return readLocalErrors().filter(entry => entry.errorHash === errorHash);
+}
+
 /** 清空本机错误日志 */
 export function clearLocalErrors(): void {
   try {
@@ -443,10 +475,10 @@ export function clearLocalErrors(): void {
   } catch { /* ignore */ }
 }
 
-function recordLocalError(source: string, message: string, page: string): void {
+function recordLocalError(source: string, message: string, page: string, errorHash: string): void {
   try {
     const list = readLocalErrors();
-    list.unshift({ ts: Date.now(), source, message, page });
+    list.unshift({ ts: Date.now(), source, message, page, errorHash });
     window.localStorage?.setItem(LOCAL_ERROR_KEY, JSON.stringify(list.slice(0, LOCAL_ERROR_CAP)));
   } catch { /* localStorage 不可用（隐私模式/配额满）时放弃本地记录 */ }
 }
@@ -464,11 +496,11 @@ export async function trackError(source: 'vue' | 'js' | 'promise', error: unknow
   if (reportedErrors.has(key)) return;
   reportedErrors.add(key);
   const page = pageUrl || currentUrl();
-  recordLocalError(source, msg, page);
+  const errorHash = errorFingerprint(msg);
+  recordLocalError(source, msg, page, errorHash);
   send('bug.error', page, {
     source,
-    errorHash: errorFingerprint(msg),
-    clientVersion: getClientVersion(),
+    errorHash,
     runtime: getRuntimeVersion(),
     errorName: error instanceof Error ? error.name : error == null ? 'UnknownError' : typeof error,
   });

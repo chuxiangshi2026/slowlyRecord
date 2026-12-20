@@ -11,7 +11,7 @@
         @change="handleFileImport"
       />
     </div>
-    <p class="config-hint">导出配置仅保存翻译引擎等个人设置，不含 API 密钥；密钥在本机以加密形式存储。</p>
+    <p class="config-hint">导出配置保存翻译、OCR、AI 模型选择等个人设置，不含 API 密钥；密钥在本机以加密形式存储。</p>
 
     <el-divider class="backup-divider">完整备份（换机迁移）</el-divider>
     <div class="config-buttons">
@@ -38,6 +38,7 @@ import type {OcrPlatform, TranslationPlatform} from "@/types/words";
 import {getSetDb} from "@/utils/user-set-db-util.ts";
 import {isStoreLocalOnly} from "@/adapters/local-bulk-store";
 import {exportLocalBackupToFile, parseLocalBackup, applyLocalBackup} from "@/utils/local-backup";
+import {trackEvent} from "@/utils/stats";
 import {Download, Upload} from '@element-plus/icons-vue'
 import {ElMessage, ElMessageBox} from 'element-plus'
 
@@ -66,6 +67,10 @@ const exportConfig = () => {
       builtinFreeTranslate: userSet.builtinFreeTranslate ?? wordsStore.builtinFreeTranslate,
       translationPlatform: userSet.translationPlatform,
       ocrPlatform: userSet.ocrPlatform,
+      aiProvider: userSet.aiProvider ?? '',
+      aiModel: userSet.aiModel ?? '',
+      translationModel: userSet.translationModel ?? '',
+      ocrModel: userSet.ocrModel ?? '',
       memoryFirmness: userSet.memoryFirmness,
       mainWindowOpacity: userSet.mainWindowOpacity ?? 1.0,
       autoSpeak: userSet.autoSpeak ?? false,
@@ -86,6 +91,7 @@ const exportConfig = () => {
   document.body.removeChild(link)
   URL.revokeObjectURL(url)
 
+  trackEvent('export', 'success', 'config');
   ElMessage.success('配置已导出')
 }
 
@@ -153,6 +159,15 @@ const handleFileImport = (event: Event) => {
         if (settings.ocrPlatform) {
           wordsStore.setOcrPlatform(settings.ocrPlatform)
         }
+        if (settings.aiProvider !== undefined || settings.aiModel !== undefined) {
+          wordsStore.setAiAssistantModel(settings.aiProvider || '', settings.aiModel || '')
+        }
+        if (settings.translationModel !== undefined) {
+          wordsStore.setTranslationModel(settings.translationModel || '')
+        }
+        if (settings.ocrModel !== undefined) {
+          wordsStore.setOcrModel(settings.ocrModel || '')
+        }
         if (settings.memoryFirmness) {
           wordsStore.setMemoryFirmness(settings.memoryFirmness)
         }
@@ -210,6 +225,7 @@ const exportBackup = async () => {
   exportingBackup.value = true
   try {
     const res = await exportLocalBackupToFile()
+    trackEvent('export', 'success', 'backup');
     ElMessage.success(`备份已导出（${res.docs} 个文档${res.bulk ? `、${res.bulk} 项本机数据` : ''}）`)
   } catch (e) {
     console.error('导出完整备份失败:', e)

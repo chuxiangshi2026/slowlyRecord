@@ -6,6 +6,7 @@ import {
   computeLevelDown,
   computeLevelUp,
   isDue,
+  isWordMastered,
   MASTERED_LEVEL,
   MAX_LEVEL,
   normalizeLearnDate,
@@ -50,6 +51,24 @@ describe('srs', () => {
       const r2 = normalizeLearnDate(null);
       expect(r1).toBeGreaterThanOrEqual(Date.now() - 1000);
       expect(r2).toBeGreaterThanOrEqual(Date.now() - 1000);
+    });
+  });
+
+  describe('isWordMastered', () => {
+    it('11 级且未标记 remember 不算记完', () => {
+      expect(isWordMastered({ level: 11, remember: false })).toBe(false);
+    });
+
+    it('12 级即使 remember 未同步也算记完', () => {
+      expect(isWordMastered({ level: 12, remember: false })).toBe(true);
+    });
+
+    it('低等级显式 remember=true 也算记完', () => {
+      expect(isWordMastered({ level: 3, remember: true })).toBe(true);
+    });
+
+    it('超出上限的旧等级按记完处理', () => {
+      expect(isWordMastered({ level: 15, remember: false })).toBe(true);
     });
   });
 

@@ -127,6 +127,17 @@ export function getCurrentUsageCount(feature: string): number {
  */
 import type {TranslationPlatform} from '@/types/words';
 
+// 对话类 LLM 平台的模型名可留空走默认模型，只填 appkey 即视为使用自有额度；
+// 传统翻译引擎（youdao/baidu/ali 等）仍按 appkey + key 双字段判定。
+const APPKEY_ONLY_PLATFORMS = new Set<string>([
+  'openai', 'custom', 'deepseek', 'qwen', 'kimi', 'glm',
+  'minimax', 'hunyuan', 'qiniu', 'spark',
+]);
+
+function isAppKeyOnlyPlatform(platform: string): boolean {
+  return APPKEY_ONLY_PLATFORMS.has(platform);
+}
+
 export function hasCustomApiKey(platform: TranslationPlatform): boolean {
     // 本地平台、免费接口及仅支持用户自配 Key 的平台不占用内置共享额度；
     // uTools AI 消耗的是用户自己的 uTools AI 能量（uTools 官方自行计费/限量），插件不做额外限制；
@@ -141,6 +152,10 @@ export function hasCustomApiKey(platform: TranslationPlatform): boolean {
     // 测试桩或未初始化 store 时按无自定义密钥处理
     if (!userKeys) {
         return false;
+    }
+
+    if (isAppKeyOnlyPlatform(platform)) {
+        return !!userKeys.appkey?.trim();
     }
 
     // 检查用户是否设置了密钥（非空且非默认值）
@@ -163,11 +178,14 @@ export function hasCustomApiKey(platform: TranslationPlatform): boolean {
  * OCR 截图/图片识别是否占用每日免费计次。
  * 本地识别与免配置公共接口（B站 Index 视觉）不计次；其余平台在「翻译」或「OCR」
  * 任一密钥槽配置了该平台密钥后即视为自有额度，不再计次（只填 OCR 密钥也应解除限制）。
+ * 对话类 LLM 平台与翻译侧一致只要求 appkey；传统 OCR 引擎仍要求 appkey + key。
  */
 export function isFreeOcrPlatform(platform: string): boolean {
     if (hasCustomApiKey(platform as TranslationPlatform)) return false;
     const wordsStore = useWordsStore();
     const ocrKeys = wordsStore.getOcrApiKey?.(platform as never);
-    return !ocrKeys || !ocrKeys.appkey?.trim() || !ocrKeys.key?.trim();
+    if (!ocrKeys) return true;
+    if (isAppKeyOnlyPlatform(platform)) return !ocrKeys.appkey?.trim();
+    return !ocrKeys.appkey?.trim() || !ocrKeys.key?.trim();
 }
 

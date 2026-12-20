@@ -14,10 +14,13 @@ import {
   normalizeLevelSize,
   schedulePageReview,
   syncChapterLevels,
+  toWordBookWord,
 } from '@/utils/word-book'
 import type {
   WordBookBook,
   WordBookChapter,
+  WordBookContentPackBook,
+  WordBookContentPackPage,
   WordBookKey,
   WordBookPage,
   WordBookRoundSummary,
@@ -26,6 +29,18 @@ import type {
 } from '../types/word-book'
 import type { MobileSyncWordBook } from './useUtils/types'
 import { filterByTombstones, recordTombstones } from './useUtils/sync-tombstone'
+
+export type WordBookContentPackTarget =
+  | { type: 'new'; name?: string }
+  | { type: 'book'; bookId: string }
+  | { type: 'chapter'; bookId: string; chapterId: string }
+
+export interface WordBookContentPackImportResult {
+  bookId: string
+  chapterId: string
+  pageId: string
+  pageCount: number
+}
 
 export const useWordBook = defineStore('mobileWordBook', () => {
   const books = ref<WordBookBook[]>([])
@@ -260,6 +275,91 @@ export const useWordBook = defineStore('mobileWordBook', () => {
       pages.value = pages.value.filter(page => page._id !== pageId)
     }
     return result
+  }
+
+  /** 导入预编排内容包：按勾选页面生成新副本，可并入已有词集或章节 */
+  function importContentPack(
+    data: WordBookContentPackBook,
+    target: WordBookContentPackTarget,
+    selectedPageKeys?: string[],
+  ): { ok: boolean; item?: WordBookContentPackImportResult; message?: string } {
+    const selected = selectedPageKeys ? new Set(selectedPageKeys) : null
+    const selectedChapters = data.chapters.flatMap((chapter, chapterIndex) => {
+      const chapterPages = chapter.pages.filter((_, pageIndex) => !selected || selected.has(`${chapterIndex}:${pageIndex}`))
+      return chapterPages.length ? [{ ...chapter, pages: [...chapterPages].sort((a, b) => a.order - b.order) }] : []
+    }).sort((a, b) => a.order - b.order)
+    const pageCount = selectedChapters.reduce((count, chapter) => count + chapter.pages.length, 0)
+    if (!pageCount) return { ok: false, message: '请至少选择一个学习页' }
+
+    let destinationBook: WordBookBook
+    let createdBook = false
+    if (target.type === 'new') {
+      const book = createBook(target.name?.trim() || data.name, { desc: data.desc })
+      if (!book) return { ok: false, message: '创建词集失败' }
+      destinationBook = book
+      createdBook = true
+    } else {
+      const book = getBook(target.bookId)
+      if (!book) return { ok: false, message: '目标词集不存在' }
+      destinationBook = book
+    }
+
+    const fixedChapter = target.type === 'chapter' ? getChapter(target.chapterId) : undefined
+    if (target.type === 'chapter' && (!fixedChapter || fixedChapter.bookId !== destinationBook._id)) {
+      if (createdBook) deleteBook(destinationBook._id)
+      return { ok: false, message: '目标章节不存在或不匹配' }
+    }
+
+    const createdChapterIds: string[] = []
+    const createdPageIds: string[] = []
+    let firstChapterId = ''
+    let firstPageId = ''
+
+    const appendPage = (chapterId: string, page: WordBookContentPackPage) => {
+      const created = createPage({
+        bookId: destinationBook._id,
+        chapterId,
+        name: page.name,
+        key: { ...page.key },
+        words: page.words.map(word => toWordBookWord(word)),
+        source: { bankName: data.name, filter: { contentPack: true }, ...(page.language ? { language: page.language } : {}) },
+        note: page.note,
+      })
+      if (!created) throw new Error('导入学习页失败')
+      createdPageIds.push(created._id)
+      if (!firstPageId) {
+        firstChapterId = chapterId
+        firstPageId = created._id
+      }
+    }
+
+    try {
+      if (target.type === 'chapter') {
+        for (const chapter of selectedChapters) {
+          for (const page of chapter.pages) appendPage(fixedChapter!._id, page)
+        }
+      } else {
+        for (const chapter of selectedChapters) {
+          const chapterDoc = createChapter(destinationBook._id, chapter.name)
+          if (!chapterDoc) throw new Error('导入章节失败')
+          createdChapterIds.push(chapterDoc._id)
+          for (const page of chapter.pages) appendPage(chapterDoc._id, page)
+        }
+      }
+      return {
+        ok: true,
+        item: { bookId: destinationBook._id, chapterId: firstChapterId, pageId: firstPageId, pageCount },
+      }
+    } catch (error) {
+      if (createdBook) {
+        deleteBook(destinationBook._id)
+      } else {
+        for (const pageId of createdPageIds.reverse()) deletePage(pageId)
+        for (const chapterId of createdChapterIds.reverse()) deleteChapter(chapterId)
+        load(true)
+      }
+      return { ok: false, message: error instanceof Error ? error.message : '导入内容包失败' }
+    }
   }
 
   /**
@@ -520,6 +620,7 @@ export const useWordBook = defineStore('mobileWordBook', () => {
     createPage,
     renamePage,
     deletePage,
+    importContentPack,
     updatePageEntry,
     moveEntryToPage,
     splitPage,
