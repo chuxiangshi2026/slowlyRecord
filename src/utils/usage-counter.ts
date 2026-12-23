@@ -127,7 +127,7 @@ export function getCurrentUsageCount(feature: string): number {
  */
 import type {TranslationPlatform} from '@/types/words';
 
-// 对话类 LLM 平台的模型名可留空走默认模型，只填 appkey 即视为使用自有额度；
+// 对话类 LLM 平台只需 appkey 即视为使用自有额度（模型在用途卡片单独必选）；
 // 传统翻译引擎（youdao/baidu/ali 等）仍按 appkey + key 双字段判定。
 const APPKEY_ONLY_PLATFORMS = new Set<string>([
   'openai', 'custom', 'deepseek', 'qwen', 'kimi', 'glm',

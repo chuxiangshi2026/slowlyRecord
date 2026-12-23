@@ -10,6 +10,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import { createTestingPinia } from '@pinia/testing'
 import ElementPlus from 'element-plus'
 import PipIcon from '@/components/icons/PipIcon.vue'
+import { resyncFocusWindowCount, setWordFocusWindow } from '@/utils/focus-lock'
 import Word from './Word.vue'
 import type { Word as WordType } from '@/types/words'
 
@@ -95,6 +96,8 @@ function makeFocusWindow() {
   }
 }
 
+const mountedWrappers: Array<{ unmount: () => void }> = []
+
 async function openFocusAndGetWrapper() {
   const pinia = createTestingPinia({
     initialState: {
@@ -125,6 +128,8 @@ async function openFocusAndGetWrapper() {
   await new Promise((resolve) => setTimeout(resolve, 0))
   await flushPromises()
   await nextTick()
+  mountedWrappers.push(wrapper)
+  expect((window as any).utools.createBrowserWindow).toHaveBeenCalled()
   return wrapper
 }
 
@@ -135,8 +140,9 @@ function dispatchChildAction(detail: any) {
 describe('Word.vue 专注窗锁定穿透', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    // 专注窗口引用模块级持有且跨用例存活，复用同一假窗口避免第二次 openFocusMode 直接聚焦旧窗口
-    if (!mocks.focusWin) mocks.focusWin = makeFocusWindow()
+    setWordFocusWindow(null)
+    resyncFocusWindowCount('word', 0)
+    mocks.focusWin = makeFocusWindow()
     localStorage.setItem('slowlyrecord-onboarded', '1')
     ;(window as any).utools = {
       createBrowserWindow: vi.fn((_url: string, _opts: any, cb: () => void) => {
@@ -150,6 +156,9 @@ describe('Word.vue 专注窗锁定穿透', () => {
   })
 
   afterEach(() => {
+    for (const wrapper of mountedWrappers.splice(0).reverse()) wrapper.unmount()
+    setWordFocusWindow(null)
+    resyncFocusWindowCount('word', 0)
     delete (window as any).utools
     document.body.innerHTML = ''
   })

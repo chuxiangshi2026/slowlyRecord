@@ -98,8 +98,10 @@ function addPage() {
   pageCreateVisible.value = true
 }
 
-function onPageCreated(pageId: string) {
-  router.push({ path: `/word-book/page/${pageId}`, query: { addWord: '1' } })
+function onPageCreated(pageId: string, addWord = true) {
+  router.push(addWord
+    ? { path: `/word-book/page/${pageId}`, query: { addWord: '1' } }
+    : `/word-book/page/${pageId}`)
 }
 
 async function prepareBookEdit(): Promise<boolean> {

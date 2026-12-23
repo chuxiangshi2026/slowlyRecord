@@ -7,6 +7,13 @@ describe('桌面字母编码链', () => {
     expect(splitLetters('take care')).toEqual(['t', 'a', 'k', 'e', 'c', 'a', 'r', 'e'])
   })
 
+  it('有字母组合时优先用最长组合，且不会跨单词边界误拼', () => {
+    expect(splitLetters('kitchen')).toEqual(['k', 'i', 'tch', 'e', 'n'])
+    expect(splitLetters('night')).toEqual(['n', 'igh', 't'])
+    expect(splitLetters('not chair')).toEqual(['n', 'o', 't', 'ch', 'ai', 'r'])
+    expect(splitLetters('hello', ['he', 'll'])).toEqual(['he', 'll', 'o'])
+  })
+
   it('优先使用传入映射，缺失时保留字母占位', () => {
     const chain = letterChainOf('shop', (letters) => {
       if (letters === 'sh') return { imageUrl: '👟', description: '鞋子' }

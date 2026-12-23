@@ -1,7 +1,7 @@
 <template>
   <el-dialog
       v-model="visible"
-      :title="word ? `AI 学词 · ${word.text}` : 'AI 记忆助手'"
+      :title="dialogTitle"
       width="min(640px, 92vw)"
       append-to-body
       destroy-on-close
@@ -52,10 +52,21 @@
       </section>
 
       <section class="ai-model-summary" data-testid="ai-model-summary" aria-label="当前选择的 AI 模型">
-        <span class="ai-model-summary-label">当前模型</span>
+        <span id="ai-model-summary-label" class="ai-model-summary-label">当前模型</span>
         <template v-if="modelSelection.provider">
-          <strong>{{ providerLabel(modelSelection.provider) }}</strong>
-          <code>{{ modelDisplay }}</code>
+          <strong v-if="!currentProviderConfigured">{{ providerLabel(modelSelection.provider) }}</strong>
+          <AiModelSwitcher
+              :provider="modelSelection.provider"
+              :model="modelSelection.model"
+              :credential="modelCredential"
+              :providers="configuredProviders"
+              providers-title="选择厂商"
+              :has-utools-ai="hasUtoolsAiRuntime()"
+              :disabled="sending"
+              labelledby="ai-model-summary-label"
+              @update:model-value="onSwitchModel"
+              @update:provider="onSwitchProvider"
+          />
           <span v-if="!accessStatus.customAiReady" class="ai-model-summary-warning">不可用</span>
         </template>
         <span v-else class="ai-model-summary-empty">尚未选择 AI 模型</span>
@@ -138,17 +149,24 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import { readAiAssistantEnabled } from '@/utils/ai-assistant-flag'
+import { useWordsStore } from '@/stores/words'
+import AiModelSwitcher from './AiModelSwitcher.vue'
+import type { ModelCatalogCredential } from '@/utils/model-catalog'
+import { getAiModelProviderOptions } from '@/utils/engine-options'
 import { getAiAccessStatus, getAiModelSelection, getCustomAiConfig } from '@/utils/ai-access'
 import { runAiChatWithTools } from '@/utils/ai-tool-runner'
 import { AI_CHAT_TOOL_DEFINITIONS } from '@/utils/ai-chat-tools'
 import { askWordAiTutor, type WordAiMessage } from '@/utils/word-ai-tutor'
 import { generateMnemonic, type MnemonicLink, type MnemonicPayload } from '@/utils/ai-mnemonic'
-import type { Word } from '@/types/words'
+import type { TranslationPlatform, Word } from '@/types/words'
 
 const props = defineProps<{
   modelValue: boolean
   initialPrompt?: string
   word?: Word
+  examples?: Array<{ label: string; prompt: string }>
+  contextLabel?: string
+  context?: string
 }>()
 const emit = defineEmits<{
   (event: 'update:modelValue', value: boolean): void
@@ -158,6 +176,11 @@ const emit = defineEmits<{
 const visible = computed({
   get: () => props.modelValue,
   set: (value: boolean) => emit('update:modelValue', value),
+})
+
+const dialogTitle = computed(() => {
+  if (props.word) return `AI 学词 · ${props.word.text}`
+  return props.contextLabel ? `AI 助手 · ${props.contextLabel}` : 'AI 记忆助手'
 })
 
 const examples = computed(() => {
@@ -170,6 +193,7 @@ const examples = computed(() => {
       { label: '小测一下', prompt: `围绕「${text}」出 3 道小题检查我是否掌握，先不要给答案。` },
     ]
   }
+  if (props.examples?.length) return props.examples
   return [
     { label: '查找学习内容', prompt: '帮我找一下和 apple 有关的单词或文章' },
     { label: '知识包建宫殿', prompt: '把「物理定律与原理」知识包建成记忆宫殿' },
@@ -182,9 +206,17 @@ const AI_TOOLS_SYSTEM_PROMPT = [
   '你是慢记（SlowRecap）插件内的 AI 记忆助手。',
   '回答保持简洁中文；只处理慢记学习内容相关任务。',
   '需要查询内容、把知识包建成记忆宫殿、把文章挂到宫殿或生成助记时，必须调用提供的工具，不要编造 ID 或结果。',
+  '把文章挂到宫殿时：先用 search_memory_content 找到文章的 articleId；用户已指定宫殿 ID 或名称时直接调用 mount_article_to_palace（palaceId 或 palaceName）。palaceName 不存在时默认会自动新建足够桩位并挂载，不要先停下来询问是否新建；只有用户既没指定宫殿 ID 也没指定宫殿名称时才追问。',
   '工具返回成功后，用一两句话说明已完成的操作，以及用户接下来可以在哪个页面查看。',
   '生成助记未指定方式时先用 local；需要个性化联想再用 custom。',
 ].join('\n')
+
+const assistantSystemPrompt = computed(() => {
+  const context = (props.context || '').trim()
+  return context
+    ? `${AI_TOOLS_SYSTEM_PROMPT}\n当前页面上下文（仅供回答参考，不要编造未提供的数据）：${context}`
+    : AI_TOOLS_SYSTEM_PROMPT
+})
 
 const providerLabels: Record<string, string> = {
   utoolsai: 'uTools AI',
@@ -194,9 +226,15 @@ const providerLabels: Record<string, string> = {
   qwen: '通义千问',
   kimi: 'Kimi',
   glm: 'GLM',
+  siliconflow: '硅基流动',
+  minimax: 'MiniMax',
+  hunyuan: '腾讯混元',
+  qiniu: '七牛 AI',
+  spark: '讯飞星火',
   ollama: '本地 Ollama',
 }
 
+const wordsStore = useWordsStore()
 const inputId = `ai-question-${useId()}`
 const enabled = ref(false)
 const input = ref('')
@@ -219,6 +257,61 @@ const accessStatus = computed(() => {
   return getAiAccessStatus()
 })
 const canSend = computed(() => accessStatus.value.customAiReady)
+const hasUtoolsAiRuntime = () =>
+  typeof window !== 'undefined' && typeof (window as any).utools?.ai === 'function'
+const credentialFor = (provider: string): ModelCatalogCredential => {
+  const shared = (wordsStore.userApiKeys as any)?.[provider]
+  const legacyOcr = (wordsStore as any).userOcrApiKeys?.[provider]
+  const entry = shared || legacyOcr || {}
+  return {
+    appkey: entry.appkey || '',
+    key: entry.key || '',
+    baseUrl: entry.baseUrl || '',
+    protocol: entry.protocol,
+  }
+}
+const modelCredential = computed<ModelCatalogCredential>(() => {
+  const provider = modelSelection.value.provider
+  return provider ? credentialFor(provider) : {}
+})
+function isProviderConfigured(provider: string): boolean {
+  if (provider === 'utoolsai') return hasUtoolsAiRuntime()
+  const entry = (wordsStore.userApiKeys as any)?.[provider]
+  const appkey = String(entry?.appkey || '').trim()
+  if (!appkey) return false
+  if (provider === 'custom') return !!String(entry?.baseUrl || '').trim()
+  return true
+}
+// 只列已配置密钥/地址的厂商；未配置的厂商不显示
+const configuredProviders = computed(() => getAiModelProviderOptions()
+  .filter(option => isProviderConfigured(option.value))
+  .map(option => ({
+    value: option.value,
+    label: providerLabels[option.value] || option.label,
+    credential: credentialFor(option.value),
+    hasUtoolsAi: option.value === 'utoolsai' && hasUtoolsAiRuntime(),
+  })))
+const currentProviderConfigured = computed(() =>
+  configuredProviders.value.some(option => option.value === modelSelection.value.provider)
+)
+const sessionProviderModels = new Map<string, string>()
+const onSwitchModel = (value: string) => {
+  const provider = modelSelection.value.provider
+  if (!provider) return
+  sessionProviderModels.set(provider, value || '')
+  wordsStore.setAiAssistantModel(provider as TranslationPlatform, value || '')
+  statusRevision.value++
+}
+const onSwitchProvider = (nextProvider: string) => {
+  const current = modelSelection.value.provider
+  if (!nextProvider || nextProvider === current) return
+  if (current && modelSelection.value.model) {
+    sessionProviderModels.set(current, modelSelection.value.model)
+  }
+  const remembered = sessionProviderModels.get(nextProvider) || ''
+  wordsStore.setAiAssistantModel(nextProvider as TranslationPlatform, remembered)
+  statusRevision.value++
+}
 
 function providerLabel(provider: string): string {
   return providerLabels[provider] || provider
@@ -371,7 +464,7 @@ async function onSend() {
       }
       const result = await runAiChatWithTools({
         config,
-        systemPrompt: AI_TOOLS_SYSTEM_PROMPT,
+        systemPrompt: assistantSystemPrompt.value,
         messages: history,
         tools: AI_CHAT_TOOL_DEFINITIONS,
         timeoutMs: 60_000,
@@ -437,6 +530,7 @@ async function onSend() {
 .ai-model-summary-label,
 .ai-model-summary-empty {
   color: var(--utools-text-tertiary);
+  flex: 0 0 auto;
 }
 
 .ai-model-summary-warning {

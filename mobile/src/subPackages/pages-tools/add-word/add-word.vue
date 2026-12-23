@@ -9,7 +9,7 @@
 
     <!-- 拍照/相册识别加词：跳翻译页自动拉起 OCR，识别后批量勾选加入 -->
     <view class="bank-tip ocr-entry" @click="goOcrAdd">
-      <text class="bank-tip-text">📷 拍照/相册识别加词</text>
+      <text class="bank-tip-text">拍照或相册识别加词</text>
       <text class="bank-tip-arrow">›</text>
     </view>
 
@@ -22,7 +22,6 @@
           v-model="newWord.word"
           placeholder="输入英文（如 take care），或中文反查（如：苹果）"
           @confirm="autoTranslate"
-          focus
         />
         <button class="btn-translate" :loading="translating" @click="autoTranslate">
           {{ translating ? '翻译中' : '翻译' }}
@@ -79,7 +78,9 @@ import { translateText } from '../utils/translation'
 import { inferMobileItemType, normalizeMobileItemText } from '@/stores/useUtils/text'
 import { getWordKey } from '@/utils/text-utils'
 import { containsChinese, resolveZhEntry } from '@/utils/zh-entry'
+import { useTheme } from '@/stores/useTheme'
 
+const theme = useTheme()
 const wordsStore = useMobileWords()
 const translating = ref(false)
 const showExampleField = ref(false)
@@ -153,7 +154,7 @@ const autoTranslate = async () => {
       title: '重新翻译',
       content: '释义框已有内容，重新翻译将覆盖当前释义，是否继续？',
       confirmText: '覆盖',
-      confirmColor: '#52796f',
+      confirmColor: theme.primaryColor,
       success: (res) => {
         if (res.confirm) doTranslate(wordText)
       }
@@ -329,4 +330,19 @@ const goBack = () => {
   background: var(--sr-primary);
   color: var(--sr-on-primary);
 }
+
+
+.add-word-container { min-height: 100vh; background: var(--sr-bg); padding: 22rpx 28rpx calc(48rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.bank-tip { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 18rpx; padding: 0 24rpx; min-height: 92rpx; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; box-shadow: none; margin-bottom: 14rpx; backdrop-filter: none; }
+.ocr-entry { background: var(--sr-primary-bg); color: var(--sr-primary); }
+.form-group { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 22rpx; padding: 24rpx; margin: 20rpx 0 0; box-shadow: var(--sr-shadow); }
+.form-label { font-size: 26rpx; font-weight: 500; color: var(--sr-text); margin-bottom: 16rpx; }
+.form-input, .form-textarea { background: var(--sr-bg); border: 1rpx solid var(--sr-border); border-radius: 14rpx; font-size: 27rpx; color: var(--sr-text); }
+.form-input { height: 84rpx; }
+.btn-translate { background: var(--sr-primary-bg); color: var(--sr-primary); }
+.form-actions { display: flex; gap: 20rpx; margin-top: 30rpx; }
+.form-actions button { margin: 0; height: 90rpx; line-height: 90rpx; border-radius: 20rpx; font-size: 28rpx; }
+.btn-cancel { background: var(--sr-card); color: var(--sr-text-2); border: 1rpx solid var(--sr-border); }
+.btn-confirm { background: var(--sr-primary); color: var(--sr-on-primary); }
+
 </style>

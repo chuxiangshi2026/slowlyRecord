@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { splitIntoPairs, pegChainOf, pegNounOf, chainToStory } from './peg-chain'
-import { DEFAULT_PEG_SUGGESTIONS } from '@/utils/number-memory-preset'
+import { splitIntoPairs, pegChainOf, pegNounOf, chainToStory, isMobileRecallCorrect, resolveMobilePegDescription, NUMBER_MEMORY_EXAMPLES } from './peg-chain'
+import { DEFAULT_PEG_SUGGESTIONS, getPegSuggestion } from '@/utils/number-memory-preset'
 
-const suggest = (num: string) => DEFAULT_PEG_SUGGESTIONS[num]
+const suggest = (num: string) => getPegSuggestion(num)
 
 describe('splitIntoPairs', () => {
   it('偶数位两两一对', () => {
@@ -27,9 +27,9 @@ describe('pegChainOf / chainToStory', () => {
   it('手机号编码成桩链', () => {
     const chain = pegChainOf('13912345678', suggest)
     expect(chain).toHaveLength(6)
-    expect(chain[0]).toEqual({ number: '1', description: '蜡烛（1 像蜡烛）' })
+    expect(chain[0]).toEqual({ number: '1', description: '小树（0 是土，1 是苗）' })
     expect(chain[1].description).toBe('三角（39 谐音）')
-    expect(chainToStory(chain)).toBe('蜡烛 → 三角 → 椅儿 → 山寺 → 蜗牛 → 青蛙')
+    expect(chainToStory(chain)).toBe('小树 → 三角 → 椅儿 → 山寺 → 蜗牛 → 青蛙')
   })
 
   it('两位数字带前导零时先查原样再查去零', () => {
@@ -48,6 +48,31 @@ describe('pegChainOf / chainToStory', () => {
       const num = String(i).padStart(2, '0')
       expect(DEFAULT_PEG_SUGGESTIONS[num], `${num} 缺默认桩`).toBeTruthy()
     }
+  })
+})
+
+describe('整串回忆判分与内置示例', () => {
+  it('数字忽略空格和连字符，圆周率可省略 3. 前缀', () => {
+    expect(isMobileRecallCorrect('139 1234-5678', '13912345678')).toBe(true)
+    expect(isMobileRecallCorrect('13912345678', '1391234567')).toBe(false)
+    expect(isMobileRecallCorrect('3.1415926535', '14159 26535')).toBe(true)
+  })
+
+  it('字母保留并忽略大小写，邮箱的点不能被删掉', () => {
+    expect(isMobileRecallCorrect('demo@example.com', 'DEMO@example.com')).toBe(true)
+    expect(isMobileRecallCorrect('demo@example.com', 'demo@examplecom')).toBe(false)
+  })
+
+  it('用户自定义两位桩同时作用于奇数位的单段数字', () => {
+    const getCustom = (key: string) => key === '01' ? '我的树桩' : undefined
+    expect(resolveMobilePegDescription('1', getCustom, getPegSuggestion)).toBe('我的树桩')
+    const chain = pegChainOf('139', num => resolveMobilePegDescription(num, getCustom, getPegSuggestion))
+    expect(chain[0].description).toBe('我的树桩')
+  })
+
+  it('内置示例覆盖圆周率、虚构手机号和日期', () => {
+    expect(NUMBER_MEMORY_EXAMPLES.map(item => item.key)).toEqual(['pi', 'phone', 'date'])
+    expect(NUMBER_MEMORY_EXAMPLES[1].title).toContain('虚构')
   })
 })
 

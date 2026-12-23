@@ -177,6 +177,7 @@ import { useRouter } from 'vue-router';
 import { useNumberMemoryStore } from '@/stores/numberMemory';
 import type { NumberMemoryEntry, NumberImageAssociation } from '@/types/number-memory';
 import { ArrowLeft, ArrowRight, VideoPlay, VideoPause, Picture } from '@element-plus/icons-vue';
+import { buildNumberPegChain } from '@/utils/number-memory-peg';
 
 interface Props {
   modelValue: boolean;
@@ -200,43 +201,24 @@ const isPlaying = ref(false);
 const playSpeed = ref(2);
 let autoPlayTimer: number | null = null;
 
-// 计算数字数组（优先使用两位数）
-const numberArray = computed(() => {
-  if (!props.entry) return [];
-  // 将数字字符串分割成两位数数组
-  const numbers = props.entry.numbers.split('').filter(n => /\d/.test(n));
-  const result: string[] = [];
-  
-  for (let i = 0; i < numbers.length; i += 2) {
-    if (i + 1 < numbers.length) {
-      // 有两位，组成两位数
-      result.push(numbers[i] + numbers[i + 1]);
-    } else {
-      // 只剩一位
-      result.push(numbers[i]);
-    }
-  }
-  
-  return result;
-});
+const pegLinks = computed(() => buildNumberPegChain(props.entry?.numbers || '', store.associations || []));
+const numberArray = computed(() => pegLinks.value.map(item => item.number));
 
-// 数字与关联的映射
 const numberAssociations = computed(() => {
-  return numberArray.value.map(num => {
-    const association = store.getAssociation(num);
-    return {
-      number: num,
-      association: association || null
-    };
-  });
+  return pegLinks.value.map(item => ({
+    number: item.number,
+    association: {
+      number: item.number,
+      imageUrl: item.imageUrl,
+      description: item.label,
+      source: item.isCustom ? 'upload' : 'preset',
+    } as NumberImageAssociation,
+  }));
 });
 
-// 当前数字
 const currentNumber = computed(() => numberArray.value[currentIndex.value] || '');
-
-// 当前关联
 const currentAssociation = computed((): NumberImageAssociation | null => {
-  return store.getAssociation(currentNumber.value) || null;
+  return numberAssociations.value[currentIndex.value]?.association || null;
 });
 
 // 进度百分比
@@ -256,21 +238,7 @@ const associationRate = computed(() => {
 });
 
 // 故事示例
-const storyExample = computed(() => {
-  const examples: Record<string, string> = {
-    '0': '铃铛',
-    '1': '树',
-    '2': '鹅',
-    '3': '山',
-    '4': '旗',
-    '5': '钩',
-    '6': '哨',
-    '7': '锄',
-    '8': '葫芦',
-    '9': '酒'
-  };
-  return numberArray.value.slice(0, 3).map(n => examples[n] || n).join(' → ');
-});
+const storyExample = computed(() => pegLinks.value.slice(0, 4).map(item => item.label).join(' → '));
 
 // 判断是否为 base64 图片
 function isBase64Image(url: string): boolean {

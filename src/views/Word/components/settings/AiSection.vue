@@ -47,10 +47,10 @@
         </el-button>
       </div>
       <ol class="ai-steps">
-        <li>确认总开关已开启；默认未选择模型（不调用模型），需先在「配置模型与密钥」的模型中心为 AI 助手选择 provider。</li>
+        <li>开启总开关，并在「配置模型与密钥」的模型中心为 AI 助手选择服务与模型（点击「获取模型」后从在线或内置目录选择，未选择时不会发出请求）。</li>
         <li>在单词卡片点 AI 图标，可围绕当前单词学习词义、搭配、辨析，或连续追问、做小测。</li>
-        <li v-if="usesUtoolsAi">通用助手里可输入查找、建宫殿、文章挂载或生成助记需求，完成后到对应页面查看。</li>
-        <li v-else>当前模型用于纯对话、单词讲解和个性助记；如需调用慢记工具，请显式选择 uTools AI。</li>
+        <li>通用助手里可直接提问，也可让 AI 查找单词/文章、把知识包建成记忆宫殿、挂载文章或生成联想助记；支持工具调用的模型会自动执行慢记工具，完成后到对应页面查看。</li>
+        <li>显式选择 uTools AI 时走宿主工具并消耗 uTools AI 额度；其他模型请求失败会直接提示，不自动切换服务。</li>
       </ol>
     </div>
 
@@ -68,10 +68,10 @@
           <span>{{ scene.prompt }}</span>
         </button>
       </div>
-      <p class="ai-usage-note">也可以从「☰ 更多 → 工具与评估 → AI 助手」进入。这些能力通过 uTools 注册工具提供，开启 MCP 后第三方 AI Agent 也能调用；AI 助手使用模型中心里为「AI 助手」独立选择的 provider（默认未选择、不调用模型），uTools AI 会消耗 uTools AI 额度需手动选择。</p>
+      <p class="ai-usage-note">也可以从「☰ 更多 → 工具与评估 → AI 助手」进入。通用助手会在当前模型协议上直接执行慢记工具；uTools 注册工具与 MCP 继续供第三方 AI Agent 调用。AI 助手使用模型中心里为「AI 助手」独立选择的模型（默认未选择、不调用模型），uTools AI 会消耗额度需手动选择。</p>
     </div>
 
-    <AiAssistantDialog v-model="assistantVisible" :initial-prompt="assistantPrompt" />
+    <AiAssistantDialog v-model="assistantVisible" :initial-prompt="assistantPrompt" @open-settings="onOpenModelSettings" />
   </div>
 </template>
 
@@ -88,21 +88,17 @@ const wordsStore = useWordsStore()
 const aiEnabled = ref(readAiAssistantEnabled())
 const assistantVisible = ref(false)
 const assistantPrompt = ref('')
-const usesUtoolsAi = computed(() => wordsStore.aiAssistantProvider === 'utoolsai')
-const assistantEntryDescription = computed(() => usesUtoolsAi.value
-  ? '打开 AI 助手，一句话让 AI 调用慢记工具完成操作'
-  : '打开 AI 助手，当前模型以纯对话方式回答；工具操作需显式选择 uTools AI')
-const scenes = computed(() => usesUtoolsAi.value || !wordsStore.aiAssistantProvider ? [
+const assistantEntryDescription = computed(() => wordsStore.aiAssistantProvider
+  ? '打开 AI 助手提问，支持工具调用的模型还能执行查找、建宫殿、挂载与生成助记'
+  : '打开 AI 助手；请先在模型与密钥中选择 AI 模型')
+const scenes = [
   {title: '查找内容', prompt: '帮我找一下和 apple 有关的单词或文章'},
   {title: '整理记忆', prompt: '把「物理定律与原理」知识包建成记忆宫殿'},
   {title: '挂到宫殿', prompt: '把《静夜思》按句挂到我的诗词宫殿'},
   {title: '生成助记', prompt: '给 queue 编一个联想记忆故事'},
-] : [
   {title: '词义与搭配', prompt: '讲解 shop 的核心含义和常见搭配'},
-  {title: '易混词辨析', prompt: 'shop 和 store 有什么区别？用例句说明'},
-  {title: '例句与翻译', prompt: '用 queue 写 3 个日常例句并附中文翻译'},
   {title: '单词小测', prompt: '围绕 queue 出 3 道小题，先不要给答案'},
-])
+]
 const aiProviderLabels: Record<string, string> = {
   utoolsai: 'uTools AI',
   openai: 'OpenAI',
@@ -111,6 +107,11 @@ const aiProviderLabels: Record<string, string> = {
   qwen: '通义千问',
   kimi: 'Kimi',
   glm: 'GLM',
+  siliconflow: '硅基流动',
+  minimax: 'MiniMax',
+  hunyuan: '腾讯混元',
+  qiniu: '七牛 AI',
+  spark: '讯飞星火',
   ollama: '本地 Ollama',
 }
 const aiStatusLabel = computed(() => {
@@ -135,6 +136,10 @@ const onAiEnabledChange = (value: string | number | boolean | undefined) => {
 const openAssistant = (prompt = '') => {
   assistantPrompt.value = prompt
   assistantVisible.value = true
+}
+const onOpenModelSettings = () => {
+  assistantVisible.value = false
+  emit('open-api-key')
 }
 </script>
 

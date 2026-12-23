@@ -30,7 +30,7 @@ const onUserCaptureScreen = () => {
     title: '检测到截图',
     content: '是否识别截图中的单词并加入词库？',
     confirmText: '识别单词',
-    confirmColor: '#52796f',
+    confirmColor: theme.primaryColor,
     success: (res) => {
       if (!res.confirm) return
       const pages = getCurrentPages()
@@ -78,65 +78,165 @@ onHide(() => {
 </script>
 
 <style>
-/* 磨砂卡片底图变量（生成文件：--sr-card-glass 在此定义为 base64 模糊水墨图 + 兜底色，
-   必须在 page/.theme-dark 变量声明之前 @import 且不重复定义该变量） */
 @import './assets/theme-glass.css';
+@import './assets/theme-palettes.css';
 
-/* 全局样式 */
 page {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  /* 主题变量（亮色默认）；暗色由 .theme-dark 覆盖（全局混入挂在每页根节点上） */
-  --sr-bg: #f5f5f5;
-  /* 卡片底色半透明：让页面水墨背景透出来（全站白底模块统一走此变量） */
-  --sr-card: rgba(255, 255, 255, 0.62);
-  --sr-card-2: rgba(243, 246, 244, 0.55);
-  --sr-text: #333333;
-  --sr-text-2: #666666;
-  --sr-text-3: #999999;
-  --sr-text-strong: #1a1a1a;
-  --sr-border: #eeeeee;
-  --sr-primary: #52796f;
-  --sr-primary-2: #74937d;
-  --sr-primary-bg: #eaf1ea;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --sr-bg: #edf3ee;
+  --sr-card: #fcfefb;
+  --sr-card-raised: #ffffff;
+  --sr-card-2: #e5efe7;
+  --sr-border: #c9dccf;
+  --sr-primary: #3b705f;
+  --sr-primary-deep: #285448;
+  --sr-primary-bg: #ddece1;
   --sr-on-primary: #ffffff;
-  --sr-mask: rgba(0, 0, 0, 0.5);
-  /* 头部渐变与卡片阴影统一走变量：亮色深绿沉一点，暗色用深绿灰避免刺眼 */
-  --sr-header-grad: linear-gradient(135deg, #52796f 0%, #3d5a52 100%);
-  --sr-shadow: 0 2rpx 12rpx rgba(61, 90, 82, 0.07);
+  --sr-text: #1e2f27;
+  --sr-text-2: #50665a;
+  --sr-text-3: #5c7064;
+  --sr-accent: #b87b2e;
+  --sr-accent-bg: #f5e9d4;
+  --sr-focus-bg: #d5e8da;
+  --sr-focus-card: #fbfefa;
+  --sr-focus-panel: #eaf3eb;
+  --sr-focus-text: #1e2f27;
+  --sr-focus-muted: #50675b;
+  --sr-focus-accent: #3b705f;
+  --sr-focus-on-accent: #ffffff;
+  --sr-focus-border: #afcdb7;
+  --sr-focus-soft: #e2efe5;
+  --sr-focus-overlay: rgba(20,42,33,.58);
+  --sr-focus-danger: #b34f47;
+  --sr-card-glass: #fcfefb;
+  --sr-primary-2: #3b705f;
+  --sr-text-strong: #1e2f27;
+  --sr-danger: #b4554b;
+  --sr-danger-bg: #fff0f0;
+  --sr-warning: #c07a2b;
+  --sr-text-secondary: var(--sr-text-2);
+  --sr-header-grad: var(--sr-card);
+  --sr-mask: rgba(24, 38, 31, 0.42);
+  --sr-shadow: 0 10rpx 30rpx rgba(36, 56, 46, 0.065);
+  --sr-radius: 24rpx;
+  color-scheme: light dark;
   background-color: var(--sr-bg);
   color: var(--sr-text);
 }
 
-/* 每页根节点建立层叠上下文，供 <AppBackground /> 以 z-index:-1 放在内容后面。
-   不改变布局尺寸，只约束定位与层叠；原生导航栏/tabBar 不受影响。 */
+.theme-light {
+  color-scheme: light;
+}
+
 page > view {
   position: relative;
   z-index: 0;
+  /* 根节点背景兜底：page 元素上的 --sr-* 变量恒为浅色（主题/配色包类挂在根 view 上），
+     根节点没设背景的页面在深色模式下会漏出 page 的浅色底。此处用根 view 上的变量兜底，
+     类选择器（.sr-page 等）特异性更高，已自带背景的页面不受影响。 */
+  min-height: 100vh;
+  background: var(--sr-bg);
+  color: var(--sr-text);
 }
 
-/* 暗色变量覆盖：深绿灰基底 + 玉绿主色（与桌面端深色主题约定一致） */
 .theme-dark {
-  --sr-bg: #151a18;
-  --sr-card: rgba(34, 40, 37, 0.62);
-  --sr-card-2: rgba(42, 48, 45, 0.55);
-  --sr-text: #e4eae7;
-  --sr-text-2: #a7b2ad;
-  --sr-text-3: #77847e;
-  --sr-text-strong: #f0f4f2;
-  --sr-border: #353d39;
-  --sr-primary: #83c5a8;
-  --sr-primary-2: #5f7a6f;
-  --sr-primary-bg: #26332d;
-  --sr-on-primary: #10241e;
-  --sr-mask: rgba(0, 0, 0, 0.65);
-  --sr-header-grad: linear-gradient(135deg, #2a3a33 0%, #1a2620 100%);
-  --sr-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.35);
+  --sr-bg: #141c18;
+  --sr-card: #1d2823;
+  --sr-card-raised: #24312a;
+  --sr-card-2: #27362e;
+  --sr-border: #354a3f;
+  --sr-primary: #85c9aa;
+  --sr-primary-deep: #3c6955;
+  --sr-primary-bg: #253b31;
+  --sr-on-primary: #10241c;
+  --sr-text: #e8f0eb;
+  --sr-text-2: #b3c4ba;
+  --sr-text-3: #9db1a5;
+  --sr-accent: #e5b86b;
+  --sr-accent-bg: #3a3022;
+  --sr-focus-bg: #1d3b31;
+  --sr-focus-card: #274b3e;
+  --sr-focus-panel: #315a4a;
+  --sr-focus-text: #f2f8f4;
+  --sr-focus-muted: #c2dccf;
+  --sr-focus-accent: #85c9aa;
+  --sr-focus-on-accent: #122b21;
+  --sr-focus-border: #4b7a66;
+  --sr-focus-soft: #3a6b56;
+  --sr-focus-overlay: rgba(7,18,14,.78);
+  --sr-focus-danger: #f0a39b;
+  --sr-card-glass: #1d2823;
+  --sr-primary-2: #85c9aa;
+  --sr-text-strong: #e8f0eb;
+  --sr-danger: #f0a39b;
+  --sr-danger-bg: rgba(240, 163, 155, 0.12);
+  --sr-warning: #e5b86b;
+  --sr-text-secondary: var(--sr-text-2);
+  --sr-header-grad: var(--sr-card);
+  --sr-mask: rgba(7, 18, 14, 0.62);
+  --sr-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.24);
 }
 
-/* 安全区适配 */
+.sr-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24rpx 28rpx calc(40rpx + env(safe-area-inset-bottom));
+  background: var(--sr-bg);
+  color: var(--sr-text);
+}
+.sr-surface {
+  background: var(--sr-card);
+  border: 1rpx solid var(--sr-border);
+  border-radius: var(--sr-radius);
+  box-shadow: var(--sr-shadow);
+}
+.sr-section-title {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--sr-text);
+}
+.sr-list {
+  overflow: hidden;
+}
+.sr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 96rpx;
+  box-sizing: border-box;
+  padding: 24rpx 28rpx;
+  border-bottom: 1rpx solid var(--sr-border);
+}
+.sr-row:last-child {
+  border-bottom: 0;
+}
+.sr-row-hover {
+  background: var(--sr-card-2);
+}
+.sr-btn-primary,
+.sr-btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 88rpx;
+  border-radius: 20rpx;
+  font-size: 29rpx;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.sr-btn-primary {
+  background: var(--sr-primary);
+  color: var(--sr-on-primary);
+}
+.sr-btn-secondary {
+  background: var(--sr-card-2);
+  color: var(--sr-text);
+}
+
 .app-container {
   min-height: 100vh;
-  padding-top: env(safe-area-inset-top);
   padding-bottom: env(safe-area-inset-bottom);
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);

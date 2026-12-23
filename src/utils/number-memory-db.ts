@@ -5,11 +5,21 @@ import {DB_KEY_NUMBER_MEMORY} from "@/constants";
 import {getDbAdapter} from "@/adapters/db";
 import {externalizeMappingImages, hasInlineMappingImages, removeMappingImageRef, resolveMappingImages} from "@/utils/mapping-image-store";
 import {isStoreLocalOnly} from "@/adapters/local-bulk-store";
+import {nextIdTimestamp} from "@/utils/id-util";
 
 const DB_KEY_PREFIX = DB_KEY_NUMBER_MEMORY;
 const TRAINING_KEY = DB_KEY_PREFIX + 'training';
 const RESULT_KEY_PREFIX = DB_KEY_PREFIX + 'result_';
 const PROGRESS_KEY = DB_KEY_PREFIX + 'progress';
+
+const NUMBER_MEMORY_DOC_TYPES = new Set([
+  'number_memory_training',
+  'number_memory_entry',
+  'number_memory_note',
+  'number_memory_prompt',
+  'number_memory_result',
+  'number_memory_progress',
+]);
 
 // 获取数据库适配器
 function getDb() {
@@ -22,6 +32,34 @@ interface BaseCouchDoc {
   _rev?: string;
   type: string;
   createdAt?: number;
+  updatedAt?: number;
+}
+
+function isConflict(result: DbReturn | undefined | null): boolean {
+  if (!result || result.ok) return false;
+  return `${result.name || ''} ${result.message || ''}`.toLowerCase().includes('conflict');
+}
+
+/** 读取全部训练文档，按 updatedAt 倒序（第一份为主文档），过滤已删除标记 */
+function getTrainingDocs(): NumberMemoryTraining[] {
+  const allDocs = getDb().allDocs(DB_KEY_PREFIX) as BaseCouchDoc[];
+  return allDocs
+    .filter((doc) => doc.type === 'number_memory_training' && !(doc as any)._deleted)
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)) as NumberMemoryTraining[];
+}
+
+/** 合并多份训练文档中的关联（避免多文档场景只读第一份导致部分桩不可见/被丢） */
+function mergeAssocsFromDocs(docs: NumberMemoryTraining[]): NumberImageAssociation[] {
+  const seen = new Set<string>();
+  const merged: NumberImageAssociation[] = [];
+  for (const doc of docs) {
+    for (const a of doc.associations || []) {
+      if (!a || typeof a.number !== 'string' || seen.has(a.number)) continue;
+      seen.add(a.number);
+      merged.push(cloneDeep(a));
+    }
+  }
+  return merged;
 }
 
 /**
@@ -39,33 +77,32 @@ function migrateInlineImagesAsync(doc: NumberMemoryTraining): void {
 }
 
 /**
- * 获取用户的数字记忆训练数据
+ * 获取用户的数字记忆训练数据（返回副本，不污染适配器缓存）
  * 商店版：associations 中的 bulk: 图片引用在此还原为 dataURL，业务层无感
- * @returns 数字记忆训练记录
  */
 export function getNumberMemoryTraining(): NumberMemoryTraining | null {
-  const allDocs = getDb().allDocs(DB_KEY_PREFIX) as BaseCouchDoc[];
-  const training = allDocs.find((doc) => doc.type === 'number_memory_training') as NumberMemoryTraining | undefined;
+  const training = getTrainingDocs()[0];
   if (!training) return null;
   migrateInlineImagesAsync(training);
-  if (!isStoreLocalOnly()) return training;
-  // 返回副本：引用还原不污染适配器缓存中的文档本体（库内仍是引用形态）
-  return {...training, associations: resolveMappingImages(cloneDeep(training.associations || []))};
+  const copy: NumberMemoryTraining = {...training, associations: cloneDeep(training.associations || [])};
+  if (!isStoreLocalOnly()) return copy;
+  return {...copy, associations: resolveMappingImages(copy.associations)};
 }
 
 /**
- * 获取所有数字-图片关联
- * @returns 数字图片关联数组
+ * 获取所有数字-图片关联（合并所有训练文档，返回副本）
  */
 export function getAllAssociations(): NumberImageAssociation[] {
-  const training = getNumberMemoryTraining();
-  return training?.associations || [];
+  const docs = getTrainingDocs();
+  if (docs.length === 0) return [];
+  if (docs[0]) migrateInlineImagesAsync(docs[0]);
+  const merged = mergeAssocsFromDocs(docs);
+  if (isStoreLocalOnly()) return resolveMappingImages(merged);
+  return merged;
 }
 
 /**
  * 获取单个数字的图片关联
- * @param number 数字
- * @returns 数字图片关联
  */
 export function getAssociationByNumber(number: string): NumberImageAssociation | undefined {
   const associations = getAllAssociations();
@@ -73,90 +110,95 @@ export function getAssociationByNumber(number: string): NumberImageAssociation |
 }
 
 /**
- * 保存或更新数字-图片关联
- * @param association 数字图片关联
- * @returns 保存结果
+ * 保存或更新数字-图片关联（冲突重读重试，合并其它训练文档未包含的关联防止丢桩）
  */
 export async function saveAssociation(association: NumberImageAssociation): Promise<DbReturn> {
   log.i('保存数字图片关联', association);
 
-  let training = getNumberMemoryTraining();
-  const now = Date.now();
+  if (!association || typeof association.number !== 'string' || !association.number.trim()) {
+    return {ok: false, id: '', error: true, message: '数字不能为空'} as DbReturn;
+  }
+  const nextAssoc: NumberImageAssociation = {
+    ...cloneDeep(association),
+    number: association.number.trim(),
+    updatedAt: Date.now(),
+  };
 
-  if (!training) {
-    // 创建新的训练记录
-    training = {
-      _id: TRAINING_KEY + Date.now(),
-      type: 'number_memory_training',
-      associations: [association],
-      createdAt: now,
-      updatedAt: now
-    };
-  } else {
-    // 更新现有记录
-    const existingIndex = training.associations.findIndex(a => a.number === association.number);
-    if (existingIndex >= 0) {
-      training.associations[existingIndex] = association;
-    } else {
-      training.associations.push(association);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const docs = getTrainingDocs();
+    const now = Date.now();
+    const base: NumberMemoryTraining = docs[0]
+      ? cloneDeep(docs[0])
+      : {
+          _id: TRAINING_KEY + nextIdTimestamp(),
+          type: 'number_memory_training',
+          associations: [],
+          createdAt: now,
+          updatedAt: now,
+        };
+    const merged = mergeAssocsFromDocs(docs);
+    const idx = merged.findIndex(a => a.number === nextAssoc.number);
+    if (idx >= 0) merged[idx] = cloneDeep(nextAssoc);
+    else merged.push(cloneDeep(nextAssoc));
+
+    base.associations = merged;
+    base.updatedAt = now;
+
+    try {
+      const cleanedData = cloneDeep(base);
+      cleanedData.associations = await externalizeMappingImages(cleanedData.associations || [], 'number', (a) => a.number);
+      const result = await getDb().promises.put(cleanedData);
+      if (result?.ok) {
+        log.d('保存数字图片关联成功');
+        return result;
+      }
+      if (!isConflict(result) || attempt === 2) {
+        log.e('保存数字图片关联失败', result?.message);
+        return result || ({ok: false, id: cleanedData._id, error: true, message: '保存失败'} as DbReturn);
+      }
+    } catch (error: any) {
+      log.e('保存数字图片关联异常', error);
+      return {ok: false, id: base._id, error: true, message: String(error?.message || error)} as DbReturn;
     }
-    training.updatedAt = now;
   }
-
-  // 必须带上 _rev 才能正确更新已有文档
-  const cleanedData = cloneDeep(training);
-  if (training._rev) {
-    cleanedData._rev = training._rev;
-  }
-  // 商店版：图片本体落本机存储，文档只留 bulk: 引用（不进随账号同步的数据）
-  cleanedData.associations = await externalizeMappingImages(cleanedData.associations || [], 'number', (a) => a.number);
-
-  const result = await getDb().promises.put(cleanedData);
-
-  if (result.ok) {
-    log.d('保存数字图片关联成功');
-    training._rev = result.rev;
-  } else if (result.error) {
-    log.e('保存数字图片关联失败', result.message);
-  }
-
-  return result;
+  return {ok: false, id: TRAINING_KEY, error: true, message: '保存冲突，请重试'} as DbReturn;
 }
 
 /**
- * 删除数字-图片关联
- * @param number 要删除的数字
- * @returns 删除结果
+ * 删除数字-图片关联（落库成功后再清理本机图片，失败保留原数据）
  */
 export async function removeAssociation(number: string): Promise<DbReturn> {
   log.i('删除数字图片关联', number);
 
-  const training = getNumberMemoryTraining();
-  if (!training) {
-    return {ok: true, id: '', rev: ''};
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const docs = getTrainingDocs();
+    if (docs.length === 0) {
+      return {ok: true, id: '', rev: ''};
+    }
+    const now = Date.now();
+    const cleanedData = cloneDeep(docs[0]);
+    cleanedData.associations = mergeAssocsFromDocs(docs).filter(a => a.number !== number);
+    cleanedData.updatedAt = now;
+
+    try {
+      cleanedData.associations = await externalizeMappingImages(cleanedData.associations || [], 'number', (a) => a.number);
+      const result = await getDb().promises.put(cleanedData);
+      if (result?.ok) {
+        // 文档已不含该引用后才删除本机图片
+        await removeMappingImageRef('number', number);
+        log.d('删除数字图片关联成功');
+        return result;
+      }
+      if (!isConflict(result) || attempt === 2) {
+        log.e('删除数字图片关联失败', result?.message);
+        return result || ({ok: false, id: cleanedData._id, error: true, message: '删除失败'} as DbReturn);
+      }
+    } catch (error: any) {
+      log.e('删除数字图片关联异常', error);
+      return {ok: false, id: cleanedData._id, error: true, message: String(error?.message || error)} as DbReturn;
+    }
   }
-
-  training.associations = training.associations.filter(a => a.number !== number);
-  training.updatedAt = Date.now();
-
-  const cleanedData = cloneDeep(training);
-  if (training._rev) {
-    cleanedData._rev = training._rev;
-  }
-  // 商店版：保持文档引用形态，并连带清理被删关联的本机图片
-  cleanedData.associations = await externalizeMappingImages(cleanedData.associations || [], 'number', (a) => a.number);
-  await removeMappingImageRef('number', number);
-
-  const result = await getDb().promises.put(cleanedData);
-
-  if (result.ok) {
-    log.d('删除数字图片关联成功');
-    training._rev = result.rev;
-  } else if (result.error) {
-    log.e('删除数字图片关联失败', result.message);
-  }
-
-  return result;
+  return {ok: false, id: number, error: true, message: '删除冲突，请重试'} as DbReturn;
 }
 
 /**
@@ -169,7 +211,7 @@ export async function saveTrainingResult(result: Omit<TrainingResult, '_id'>): P
 
   const resultDoc: TrainingResult = {
     ...result,
-    _id: RESULT_KEY_PREFIX + Date.now()
+    _id: RESULT_KEY_PREFIX + nextIdTimestamp()
   };
 
   const cleanedData = cloneDeep(resultDoc);
@@ -262,15 +304,24 @@ export async function saveTrainingProgress(progress: TrainingProgress): Promise<
   log.i('保存训练进度', progress);
 
   const cleanedData = cloneDeep(progress);
-  const result = await getDb().promises.put(cleanedData);
-
-  if (result.ok) {
-    log.d('保存训练进度成功');
-  } else if (result.error) {
-    log.e('保存训练进度失败', result.message);
+  const db = getDb();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const existing = db.get(cleanedData._id) as any;
+    if (existing && existing.type && existing.type !== 'number_memory_progress') {
+      return {ok: false, id: cleanedData._id, error: true, message: '进度文档 ID 类型冲突'} as DbReturn;
+    }
+    if (existing?._rev) cleanedData._rev = existing._rev;
+    const result = await db.promises.put(cleanedData);
+    if (result.ok) {
+      log.d('保存训练进度成功');
+      return result;
+    }
+    if (!isConflict(result) || attempt === 1) {
+      log.e('保存训练进度失败', result?.message);
+      return result;
+    }
   }
-
-  return result;
+  return {ok: false, id: cleanedData._id, error: true, message: '进度保存冲突'} as DbReturn;
 }
 
 /**
@@ -316,6 +367,7 @@ export function clearAllNumberMemoryData(): void {
   const allDocs = getDb().allDocs(DB_KEY_PREFIX) as BaseCouchDoc[];
   let failCount = 0;
   allDocs.forEach((doc) => {
+    if (!NUMBER_MEMORY_DOC_TYPES.has(doc.type)) return;
     try {
       const result = getDb().remove(doc._id);
       if (!result.ok) {

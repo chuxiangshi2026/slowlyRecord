@@ -216,7 +216,7 @@ describe('ListenPlayer', () => {
     p.destroy()
   })
 
-  it('预取覆盖后续 3 个词，连播切词即时发音', () => {
+  it('弱网只预取下一词，避免多个并发下载抢占播放带宽', () => {
     const prefetched: string[] = []
     const player: WordAudioPlayer = {
       playAudio: () => new Promise<void>(() => {}),
@@ -225,10 +225,8 @@ describe('ListenPlayer', () => {
     const p = new ListenPlayer(['apple', 'banana', 'cherry', 'durian', 'eggplant'], player, () => 1000)
 
     p.start()
-    expect(prefetched).toHaveLength(3)
+    expect(prefetched).toHaveLength(1)
     expect(prefetched[0]).toContain('banana')
-    expect(prefetched[1]).toContain('cherry')
-    expect(prefetched[2]).toContain('durian')
     p.destroy()
   })
 
@@ -446,5 +444,214 @@ describe('ListenPlayer', () => {
     await vi.advanceTimersByTimeAsync(1000)
     expect(played[played.length - 1]).toContain('banana')
     p.destroy()
+  })
+
+  it('skipScheduledPause：有待触发停顿时取消并立即接力；播放中/暂停中/已结束时不动作', async () => {
+    const played: string[] = []
+    const player: WordAudioPlayer = {
+      playAudio: (url) => { played.push(url); return Promise.resolve() }
+    }
+    const onAutoAdvance = vi.fn()
+    const onFinished = vi.fn()
+    const p = new ListenPlayer(['apple', 'banana'], player, () => 30000, { onAutoAdvance, onFinished })
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(played).toHaveLength(1)
+    expect(vi.getTimerCount()).toBe(1) // 30s 词间停顿待触发
+
+    // 停顿未触发就退后台：立即接力 banana，不等 30s
+    p.skipScheduledPause()
+    expect(played).toHaveLength(2)
+    expect(played[1]).toContain('banana')
+    expect(onAutoAdvance).toHaveBeenCalledTimes(1)
+    expect(onAutoAdvance).toHaveBeenLastCalledWith(0)
+
+    // 暂停中：不动作
+    p.pause()
+    played.length = 0
+    p.skipScheduledPause()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(played).toHaveLength(0)
+    expect(p.currentIndex).toBe(1)
+
+    // 恢复后 banana 播完 → 停顿 → 接力后已是末词：结束；结束后不再动作
+    p.resume()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(vi.getTimerCount()).toBe(1)
+    p.skipScheduledPause()
+    expect(onFinished).toHaveBeenCalledTimes(1)
+    expect(p.isFinished).toBe(true)
+    p.skipScheduledPause()
+    expect(onAutoAdvance).toHaveBeenCalledTimes(2)
+    p.destroy()
+
+    // 音频在播（无待触发停顿）：不动作
+    let resolvePlay: (() => void) | null = null
+    const pending: WordAudioPlayer = {
+      playAudio: () => new Promise<void>((resolve) => { resolvePlay = resolve })
+    }
+    const p2 = new ListenPlayer(['apple', 'banana'], pending, () => 30000, {})
+    p2.start()
+    p2.skipScheduledPause()
+    expect(p2.currentIndex).toBe(0)
+    resolvePlay!()
+    p2.destroy()
+  })
+
+  it('后台模式下词播完立即接力下一词，不排无声期 setTimeout（避免后台定时器挂起卡死）', async () => {
+    const played: string[] = []
+    const resolvers: Array<() => void> = []
+    const onAutoAdvance = vi.fn()
+    const player: WordAudioPlayer = {
+      playAudio: (url) => {
+        played.push(url)
+        return new Promise<void>((resolve) => { resolvers.push(resolve) })
+      }
+    }
+    let inBackground = true
+    const p = new ListenPlayer(
+      ['apple', 'banana', 'cherry'],
+      player,
+      () => 3000,
+      { onAutoAdvance },
+      'en',
+      () => 1,
+      () => 1,
+      [],
+      undefined,
+      0,
+      () => inBackground,
+    )
+
+    p.start()
+    expect(played).toHaveLength(1)
+    // apple 播完（模拟 onEnded）：无需推进任何时钟（连 0ms 定时器都不排），直接接力 banana
+    resolvers[0]()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(played).toHaveLength(2)
+    expect(played[1]).toContain('banana')
+    expect(vi.getTimerCount()).toBe(0)
+    expect(onAutoAdvance).toHaveBeenCalledTimes(1)
+    expect(onAutoAdvance).toHaveBeenLastCalledWith(0)
+
+    // 回到前台后恢复按词间停顿推进
+    inBackground = false
+    resolvers[1]()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(played).toHaveLength(2)
+    expect(vi.getTimerCount()).toBe(1)
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(played).toHaveLength(3)
+    expect(played[2]).toContain('cherry')
+    p.destroy()
+  })
+
+  it('断网连续 5 词全音源失败后自动暂停并回调 onQueueStalled，不再一路刷到队尾', async () => {
+    const player: WordAudioPlayer = { playAudio: () => Promise.reject(new Error('offline')) }
+    const onQueueStalled = vi.fn()
+    const onStallResumed = vi.fn()
+    const onIndexChange = vi.fn()
+    const words = Array.from({ length: 20 }, (_, i) => `word${i}`)
+    const p = new ListenPlayer(words, player, () => 1000, { onQueueStalled, onStallResumed, onIndexChange })
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(10)
+
+    expect(onQueueStalled).toHaveBeenCalledTimes(1)
+    expect(p.isPlaying).toBe(false)
+    expect(onIndexChange).toHaveBeenCalledTimes(4)
+    p.destroy()
+  })
+
+  it('弱网暂停后定时自动重试当前词（锁屏无人点 ▶ 也能续播），网络未恢复再次暂停并继续重试', async () => {
+    let offline = true
+    const played: string[] = []
+    const player: WordAudioPlayer = {
+      playAudio: (url) => {
+        if (offline) return Promise.reject(new Error('offline'))
+        played.push(url)
+        return Promise.resolve()
+      }
+    }
+    const onQueueStalled = vi.fn()
+    const onStallResumed = vi.fn()
+    const onIndexChange = vi.fn()
+    const words = Array.from({ length: 20 }, (_, i) => `word${i}`)
+    const p = new ListenPlayer(words, player, () => 1000, { onQueueStalled, onStallResumed, onIndexChange })
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(10)
+    expect(onQueueStalled).toHaveBeenCalledTimes(1)
+    expect(p.isPlaying).toBe(false)
+    expect(vi.getTimerCount()).toBe(1)
+
+    // 定时到点自动重试：仍断网 → 再次 5 词失败并暂停，继续排下一次重试
+    await vi.advanceTimersByTimeAsync(15000)
+    expect(onStallResumed).toHaveBeenCalledTimes(1)
+    expect(onQueueStalled).toHaveBeenCalledTimes(2)
+    expect(p.isPlaying).toBe(false)
+    expect(vi.getTimerCount()).toBe(1)
+
+    // 网络恢复后到点重试：从暂停时的当前词起播并继续推进
+    offline = false
+    await vi.advanceTimersByTimeAsync(15000)
+    expect(onStallResumed).toHaveBeenCalledTimes(2)
+    expect(p.isPlaying).toBe(true)
+    expect(played[played.length - 1]).toContain(`word${p.currentIndex}`)
+    p.destroy()
+    expect(vi.getTimerCount()).toBe(0)
+  })
+
+  it('弱网暂停期间用户主动 pause 取消自动重试，不再自己起播', async () => {
+    const player: WordAudioPlayer = { playAudio: () => Promise.reject(new Error('offline')) }
+    const onQueueStalled = vi.fn()
+    const words = Array.from({ length: 20 }, (_, i) => `word${i}`)
+    const p = new ListenPlayer(words, player, () => 1000, { onQueueStalled })
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(10)
+    expect(onQueueStalled).toHaveBeenCalledTimes(1)
+    p.pause()
+    expect(vi.getTimerCount()).toBe(0)
+    await vi.advanceTimersByTimeAsync(60000)
+    expect(onQueueStalled).toHaveBeenCalledTimes(1)
+    expect(p.isPlaying).toBe(false)
+    p.destroy()
+  })
+
+  it('后台断网时保持连播会话不暂停，定时重试当前词，恢复后接上', async () => {
+    let offline = true
+    const played: string[] = []
+    const player: WordAudioPlayer = {
+      playAudio: (url) => {
+        if (offline) return Promise.reject(new Error('offline'))
+        played.push(url)
+        return Promise.resolve()
+      }
+    }
+    const onQueueStalled = vi.fn()
+    const onIndexChange = vi.fn()
+    const words = Array.from({ length: 20 }, (_, i) => `word${i}`)
+    let inBackground = true
+    const p = new ListenPlayer(
+      words, player, () => 1000, { onQueueStalled, onIndexChange }, 'en', () => 1, () => 1, [], undefined, 0, () => inBackground,
+    )
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(10)
+    // 后台不触发暂停（暂停后没有音频在播，JS 会被系统挂起），保持在播等定时重试
+    expect(onQueueStalled).not.toHaveBeenCalled()
+    expect(p.isPlaying).toBe(true)
+    expect(onIndexChange).toHaveBeenLastCalledWith(4)
+
+    offline = false
+    await vi.advanceTimersByTimeAsync(3000)
+    // 从卡住时的当前词（第 5 个，下标 4）续播，随后后台立即接力把剩余词播完
+    expect(played[0]).toContain('word4')
+    expect(played).toHaveLength(16)
+    expect(p.isFinished).toBe(true)
+    p.destroy()
+    expect(vi.getTimerCount()).toBe(0)
   })
 })

@@ -121,8 +121,8 @@ describe('isCacheUsable', () => {
 })
 
 describe('注册表与内置数据（真实数据完整性）', () => {
-  it('96 个内置包全部可加载，结构合法且条数与元数据一致', async () => {
-    expect(KNOWLEDGE_PACK_LIST).toHaveLength(96)
+  it('105 个内置包全部可加载，结构合法且条数与元数据一致', async () => {
+    expect(KNOWLEDGE_PACK_LIST).toHaveLength(105)
     for (const info of KNOWLEDGE_PACK_LIST) {
       const pack = await fetchKnowledgePack(info.id)
       expect(validateKnowledgePack(pack).valid).toBe(true)
@@ -164,12 +164,13 @@ describe('注册表与内置数据（真实数据完整性）', () => {
 
   it('listKnowledgePacks 按 category 过滤并返回副本', () => {
     const math = listKnowledgePacks('math')
-    expect(math).toHaveLength(22)
+    expect(math).toHaveLength(26)
     expect(math.every(p => p.category === 'math')).toBe(true)
     // 移动端注册表仍只存 math/text（展示层的「地理」分类由 pack-category.ts 维护映射）
     const text = listKnowledgePacks('text')
-    expect(text).toHaveLength(74)
+    expect(text).toHaveLength(79)
     expect(text.some(p => p.id === 'geography-china')).toBe(true)
+    expect(text.some(p => p.id === 'geography-compare-terms')).toBe(true)
 
     math[0].name = 'modified'
     expect(getKnowledgePackInfo(math[0].id)?.name).not.toBe('modified')

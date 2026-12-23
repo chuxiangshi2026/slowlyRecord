@@ -1,198 +1,94 @@
 <template>
-  <view class="review-container" :class="themeClass">
-    <!-- 卡片模式专属背景：随主题切换浅/深两版，构图与专注模式不同（右竹+祥云+回纹边） -->
-    <image class="card-bg" :src="cardBgSrc" mode="aspectFill" />
-    <view v-if="!currentWord" class="empty-state">
+  <view class="review-container sr-page" :class="themeClass">
+    <AppBackground />
+    <view v-if="!currentWord" class="empty-state sr-surface">
       <text class="empty-text">{{ emptyTitle }}</text>
       <text class="empty-hint">{{ emptyHint }}</text>
-      <button v-if="wordsStore.customReviewWords !== null" class="btn-start-review" @click="goToWords">
-        返回搜索单词
-      </button>
+      <button v-if="wordsStore.customReviewWords !== null" class="btn-start-review" @click="goToWords">返回单词列表</button>
       <template v-else>
-        <button v-if="canStartReview" class="btn-start-review" @click="onStartReviewClick">
-          {{ earlyReviewText }}
-        </button>
-        <button v-else class="btn-start-review" @click="goToWords">
-          去添加单词
-        </button>
-        <!-- 次要入口：练拼写不写入 SRS，不污染遗忘曲线 -->
-        <button v-if="wordsStore.words.length > 0" class="btn-secondary" @click="goToDictation">
-          ✏️ 练拼写
-        </button>
+        <button v-if="canStartReview" class="btn-start-review" @click="onStartReviewClick">{{ earlyReviewText }}</button>
+        <button v-else class="btn-start-review" @click="goToWords">去添加单词</button>
+        <button v-if="wordsStore.words.length > 0" class="btn-secondary" @click="goToDictation">练拼写</button>
       </template>
     </view>
 
     <view v-else class="review-area">
-      <!-- 进度 + 自动发音开关 -->
       <view class="progress-bar-top">
-        <view class="progress-row">
-          <text class="progress-text">{{ currentIndex + 1 }} / {{ sessionWords.length }}</text>
-          <view class="toggle-group">
-            <view class="autoplay-toggle" @click="toggleAutoPlay">
-              <text class="autoplay-icon">{{ autoPlay ? '🔊' : '🔇' }}</text>
-              <text class="autoplay-label">自动发音</text>
-            </view>
-            <view class="autoplay-toggle" @click="toggleDirectMeaning">
-              <text class="autoplay-icon">{{ directMeaning ? '👁' : '🙈' }}</text>
-              <text class="autoplay-label">{{ directMeaning ? '学习模式' : '复习模式' }}</text>
-            </view>
-          </view>
-        </view>
-        <view class="progress-track">
-          <view class="progress-fill" :style="{ width: progressPercent + '%' }"></view>
-        </view>
+        <text class="progress-text">{{ currentIndex + 1 }} / {{ sessionWords.length }}</text>
+        <view class="progress-track"><view class="progress-fill" :style="{ width: progressPercent + '%' }"></view></view>
+        <button class="more-btn" hover-class="press" :hover-stay-time="120" @click="openMoreMenu">更多</button>
       </view>
 
-      <!-- 升级飘字（Lv 提升时短暂展示于卡片区右上角） -->
       <LevelUpFloat v-if="levelUpFloat" :from="levelUpFloat.from" :to="levelUpFloat.to" />
 
-      <!-- 手势提示（仅新手期显示，滑动判定满 10 次后自动隐藏） -->
       <view v-if="showGestureHints" class="gesture-hints">
         <text class="hint-left">左划 忘记</text>
-        <text class="hint-down">下划 已记完</text>
         <text class="hint-right">右划 认识</text>
       </view>
-      <!-- 手势说明找回入口（任何时期可查看） -->
-      <view v-else class="gesture-help" @click="showGestureHelp">?</view>
 
-      <!-- 卡片（微信小程序用 catchtouch 阻止页面滚动） -->
       <view class="card-wrapper">
-        <!-- 正面（学习模式下不再渲染正面，卡片恒为释义面） -->
-        <view
-          v-if="!cardFlipped"
-          class="review-card card-front"
-          :class="{ swiping: isSwiping }"
-          :style="cardStyle"
-          @touchstart.stop="handleTouchStart"
-          @touchmove.stop="handleTouchMove"
-          @touchend.stop="handleTouchEnd"
-          @longpress.stop="handleLongPress"
-          @tap="onCardTap"
-        >
-          <view class="card-top-bar">
-            <view class="level-badge">Lv{{ currentWord.level || 1 }}</view>
-          </view>
+        <view v-if="!cardFlipped" class="review-card card-front" :class="{ swiping: isSwiping }" :style="cardStyle" @touchstart.stop="handleTouchStart" @touchmove.stop="handleTouchMove" @touchend.stop="handleTouchEnd" @longpress.stop="handleLongPress" @tap="onCardTap">
+          <view class="card-top-bar"><text class="level-badge">Lv{{ currentWord.level || 1 }}</text></view>
+          <button class="btn-play" hover-class="press" @tap.stop="playWord(true)">发音</button>
           <view class="word-section">
             <text class="word-text">{{ currentWord.word }}</text>
             <text class="phonetic" v-if="currentWord.phonetic">{{ currentWord.phonetic }}</text>
-            <text class="flip-hint">点击翻转 / 长按删除</text>
+            <text class="flip-hint">轻点查看释义 · 长按管理</text>
           </view>
-          <view class="quick-actions">
-            <button class="btn-play" @tap.stop="playWord(true)">🔊 发音</button>
-          </view>
-          <!-- 划动视觉反馈 -->
-          <view v-if="swipeDirection === 'left'" class="swipe-overlay left">
-            <text class="swipe-icon">❌</text>
-            <text class="swipe-text">忘记</text>
-          </view>
-          <view v-if="swipeDirection === 'right'" class="swipe-overlay right">
-            <text class="swipe-icon">✅</text>
-            <text class="swipe-text">认识</text>
-          </view>
-          <view v-if="swipeDirection === 'down'" class="swipe-overlay down">
-            <text class="swipe-icon">⭐</text>
-            <text class="swipe-text">已记完</text>
-          </view>
+          <view v-if="swipeDirection === 'left'" class="swipe-overlay left"><text class="swipe-text">忘记</text></view>
+          <view v-if="swipeDirection === 'right'" class="swipe-overlay right"><text class="swipe-text">认识</text></view>
         </view>
 
-        <!-- 背面 -->
-        <view
-          v-else
-          class="review-card card-back"
-          :class="{ swiping: isSwiping }"
-          :style="cardStyle"
-          @touchstart.stop="handleTouchStart"
-          @touchmove.stop="handleTouchMove"
-          @touchend.stop="handleTouchEnd"
-          @longpress.stop="handleLongPress"
-          @tap="onCardTap"
-        >
+        <view v-else class="review-card card-back" :class="{ swiping: isSwiping }" :style="cardStyle" @touchstart.stop="handleTouchStart" @touchmove.stop="handleTouchMove" @touchend.stop="handleTouchEnd" @longpress.stop="handleLongPress" @tap="onCardTap">
+          <view class="card-top-bar"><text class="level-badge">Lv{{ currentWord.level || 1 }}</text></view>
+          <button class="btn-play" hover-class="press" @tap.stop="playWord(true)">发音</button>
           <view class="word-section">
             <text class="word-text">{{ currentWord.word }}</text>
+            <text v-if="currentWord.phonetic" class="phonetic">{{ currentWord.phonetic }}</text>
             <text class="word-meaning">{{ displayMeaning }}</text>
             <text v-if="currentWord.example" class="word-example">{{ currentWord.example }}</text>
-            <text v-if="offlineDictMeaning && offlineDictMeaning !== currentWord.meaning" class="offline-meaning">
-              📚 离线释义：{{ offlineDictMeaning }}
-            </text>
+            <text v-if="offlineDictMeaning && offlineDictMeaning !== currentWord.meaning" class="offline-meaning">补充释义：{{ offlineDictMeaning }}</text>
           </view>
+          <view v-if="swipeDirection === 'left'" class="swipe-overlay left"><text class="swipe-text">忘记</text></view>
+          <view v-if="swipeDirection === 'right'" class="swipe-overlay right"><text class="swipe-text">认识</text></view>
         </view>
       </view>
 
-      <!-- 操作按钮 -->
       <view class="action-buttons">
-        <button class="btn-forget" @click="handleForget">
-          <text class="btn-label">忘记</text>
-        </button>
-        <button class="btn-remember-forever" @click="handleRememberForever">
-          <text class="btn-label">已记完</text>
-        </button>
-        <button class="btn-remember" @click="handleRemember">
-          <text class="btn-label">认识</text>
-        </button>
+        <button class="btn-forget" hover-class="press" :hover-stay-time="120" @click="handleForget">忘记</button>
+        <button class="btn-remember" hover-class="press" :hover-stay-time="120" @click="handleRemember">认识</button>
       </view>
     </view>
 
-    <!-- 撤销浮动条：最近一次判定可撤销，几秒后自动消失 -->
     <view v-if="showUndoBar && !showComplete" class="undo-bar" @click="undoLastJudgement">
       <text class="undo-text">{{ undoLabel }}</text>
       <text class="undo-btn">撤销</text>
     </view>
 
-    <!-- 完成弹窗 -->
     <view v-if="showComplete" class="complete-overlay">
-      <view class="complete-card">
-        <text class="complete-icon">🎉</text>
-        <text class="complete-title">复习完成</text>
+      <view class="complete-card sr-surface">
+        <view class="complete-check">✓</view>
+        <text class="complete-title">今日任务已完成</text>
         <view class="complete-stats">
-          <view class="stat">
-            <text class="stat-value">{{ sessionWords.length }}</text>
-            <text class="stat-label">复习单词</text>
-          </view>
-          <view class="stat">
-            <text class="stat-value success">{{ rememberCount }}</text>
-            <text class="stat-label">认识</text>
-          </view>
-          <view class="stat">
-            <text class="stat-value error">{{ forgetCount }}</text>
-            <text class="stat-label">忘记</text>
-          </view>
+          <view class="stat"><text class="stat-value">{{ sessionWords.length }}</text><text class="stat-label">本次学习</text></view>
+          <view class="stat"><text class="stat-value success">{{ rememberCount }}</text><text class="stat-label">认识</text></view>
+          <view class="stat"><text class="stat-value error">{{ forgetCount }}</text><text class="stat-label">忘记</text></view>
         </view>
         <view class="complete-guides">
-          <button
-            v-if="canGoDictation"
-            class="btn-guide"
-            @click="goAfterReview('/subPackages/pages-tools/dictation/dictation')"
-          >
-            ✏️ 练拼写
-          </button>
-          <button
-            v-if="wrongWordsCount > 0"
-            class="btn-guide"
-            @click="goAfterReview('/subPackages/pages-data/wrong-words/wrong-words')"
-          >
-            📕 看错题（{{ wrongWordsCount }}）
-          </button>
-          <button
-            v-if="!signinStore.hasSignedToday"
-            class="btn-guide"
-            @click="goAfterReview('/subPackages/pages-data/signin/signin')"
-          >
-            📅 去打卡
-          </button>
+          <button v-if="canGoDictation" class="btn-guide" @click="goAfterReview('/subPackages/pages-tools/dictation/dictation')">练拼写</button>
+          <button v-if="wrongWordsCount > 0" class="btn-guide" @click="goAfterReview('/subPackages/pages-data/wrong-words/wrong-words')">看错题（{{ wrongWordsCount }}）</button>
+          <button v-if="!signinStore.hasSignedToday" class="btn-guide" @click="goAfterReview('/subPackages/pages-data/signin/signin')">去打卡</button>
           <!-- #ifdef MP-WEIXIN || MP-TOUTIAO -->
-          <button class="btn-guide" @click="handleShareResult">
-            📤 分享战绩
-          </button>
+          <button class="btn-guide" @click="handleShareResult">分享战绩</button>
           <!-- #endif -->
         </view>
-        <button class="btn-done" @click="finishReview">完成</button>
+        <button class="btn-done" @click="finishReviewAndExit">完成</button>
       </view>
     </view>
 
-    <!-- 长按删除确认 -->
     <view v-if="showDeleteConfirm" class="complete-overlay">
-      <view class="complete-card">
-        <text class="complete-title">确认删除</text>
+      <view class="complete-card sr-surface">
+        <text class="complete-title">删除这个单词？</text>
         <text class="delete-word">{{ currentWord?.word }}</text>
         <text class="delete-hint">删除后将无法恢复</text>
         <view class="popup-actions">
@@ -203,21 +99,19 @@
     </view>
 
     <!-- #ifdef MP-WEIXIN || MP-TOUTIAO -->
-    <canvas
-      type="2d"
-      id="reviewShareCanvas"
-      class="share-canvas"
-      :style="{ width: REVIEW_CARD_WIDTH + 'px', height: REVIEW_CARD_HEIGHT + 'px' }"
-    />
+    <canvas type="2d" id="reviewShareCanvas" class="share-canvas" :style="{ width: REVIEW_CARD_WIDTH + 'px', height: REVIEW_CARD_HEIGHT + 'px' }" />
     <SharePreview v-model="sharePreviewVisible" :image="shareImage" />
     <!-- #endif -->
   </view>
 </template>
 
+
 <script setup lang="ts">
+import { backToWords } from "@/utils/navigation"
 import { ref, computed, onMounted, onUnmounted, watch, getCurrentInstance } from 'vue'
-import { onShow, onShareAppMessage } from '@dcloudio/uni-app'
+import { onShow, onUnload, onShareAppMessage } from '@dcloudio/uni-app'
 import { useMobileWords, type MobileWord, snapshotReviewState, type WordReviewState } from '@/stores/useMobileWords'
+import { useTheme } from '@/stores/useTheme'
 import { useSignin } from '@/stores/useSignin'
 import { speakWord, stopSpeaking, prefetchWords } from '@/utils/word-audio'
 import { queryOfflineDict } from '@/stores/useUtils/offline-dict'
@@ -233,16 +127,14 @@ import {
 } from '@/utils/review-share-card'
 import { loadDailyGoal, countReviewedToday, checkGoalJustAchieved, DEFAULT_DAILY_GOAL } from '@/utils/daily-goal'
 import { useAchievements } from '@/stores/useAchievements'
-import { useTheme } from '@/stores/useTheme'
 import { trackEvent } from '@/utils/stats'
 import { markFirstReviewComplete } from '@/utils/first-review'
 
 const instance = getCurrentInstance()
 const wordsStore = useMobileWords()
 const signinStore = useSignin()
-const theme = useTheme()
+const themeStore = useTheme()
 // 卡片模式专属背景（主包 static，主题双版由 scripts/render-card-bg-pngs.cjs 预渲染）
-const cardBgSrc = computed(() => `/static/theme-bg/card-bg-${theme.isDark ? 'dark' : 'light'}.jpg`)
 const currentIndex = ref(0)
 const isFlipped = ref(false)
 const showComplete = ref(false)
@@ -331,6 +223,7 @@ function triggerLevelUp(from: number, to: number) {
 // 2) 点"认识"后单词从 reviewWords 中消失时，不会导致跳卡
 const sessionWords = ref<MobileWord[]>([])
 const sessionBankId = ref<string>('')
+const sessionIsCustom = ref(false)
 
 const SESSION_STORAGE_KEY = 'mobile_review_session'
 
@@ -362,7 +255,7 @@ const SWIPE_HINT_THRESHOLD = 10
 const swipeJudgeCount = ref(Number(uni.getStorageSync('slowlyrecord-review-swipe-count') || 0))
 const showGestureHints = computed(() => swipeJudgeCount.value < SWIPE_HINT_THRESHOLD)
 function showGestureHelp() {
-  uni.showModal({ title: '手势说明', content: '左划=忘记，右划=认识，下划=已记完。底部按钮可随时点。', showCancel: false, confirmColor: '#52796f' })
+  uni.showModal({ title: '手势说明', content: '左划等于忘记，右划等于认识；底部按钮可随时使用。', showCancel: false, confirmColor: themeStore.primaryColor })
 }
 function countSwipeJudge() {
   swipeJudgeCount.value++
@@ -370,7 +263,7 @@ function countSwipeJudge() {
     uni.setStorageSync('slowlyrecord-review-swipe-count', swipeJudgeCount.value)
   }
 }
-const swipeDirection = ref<'left' | 'right' | 'down' | ''>('')
+const swipeDirection = ref<'left' | 'right' | ''>('')
 
 // 卡片变换状态：合并为一个对象，减少 touchmove 期间的 setData 次数
 const cardTransform = ref({
@@ -445,10 +338,20 @@ const cardStyle = computed(() => {
 // 记录上次用过的带筛选复习列表引用：同一引用（会话进行中切 tab 回来）不重置，新引用（再次「去复习」）才重开会话
 let lastCustomWords: MobileWord[] | null = null
 
+function clearCustomReviewPointer() {
+  lastCustomWords = null
+  if (wordsStore.customReviewWords !== null) {
+    wordsStore.setCustomReviewWords(null)
+  }
+}
+
 onShow(() => {
   // tab 页常驻不销毁：onShow 时若 store 中的带筛选列表是新引用，重开复习会话
   if (wordsStore.customReviewWords !== null && wordsStore.customReviewWords !== lastCustomWords) {
     lastCustomWords = wordsStore.customReviewWords
+    initSessionFromReviewWords()
+  } else if (wordsStore.customReviewWords === null && sessionIsCustom.value) {
+    // 自定义筛选指针已被外部（如首页普通复习）清理，恢复常规复习会话
     initSessionFromReviewWords()
   } else if (
     wordsStore.customReviewWords === null &&
@@ -515,11 +418,14 @@ onMounted(() => {
 
 /** 用当前 store.reviewWords 初始化一个新的复习会话 */
 function initSessionFromReviewWords() {
+  const isCustom = wordsStore.customReviewWords !== null
+  sessionIsCustom.value = isCustom
   const list = reviewWords.value
   if (list.length === 0) {
     sessionWords.value = []
     sessionBankId.value = wordsStore.currentBankId
-    clearSession()
+    // 自定义会话不覆盖常规会话快照
+    if (!isCustom) clearSession()
     return
   }
   // 复制一份，避免引用 store 的响应式数组，单词被 store 移出 reviewWords 时不影响快照
@@ -564,6 +470,7 @@ function restoreSession(): boolean {
 
   sessionWords.value = restored
   sessionBankId.value = saved.bankId
+  sessionIsCustom.value = false
   // 防止恢复到一个越界 / 已被删的下标
   currentIndex.value = Math.min(saved.currentIndex || 0, restored.length - 1)
   rememberCount.value = saved.rememberCount || 0
@@ -574,7 +481,7 @@ function restoreSession(): boolean {
 
 /** 把当前会话快照写入存储（custom 筛选模式下不持久化，因为筛选列表本身不持久化） */
 function persistSession() {
-  if (wordsStore.customReviewWords !== null) return
+  if (sessionIsCustom.value || wordsStore.customReviewWords !== null) return
   if (sessionWords.value.length === 0) {
     clearSession()
     return
@@ -632,7 +539,8 @@ const startReview = () => {
 }
 
 const goToWords = () => {
-  uni.switchTab({ url: '/pages/words/words' })
+  clearCustomReviewPointer()
+  void backToWords()
 }
 
 const playWord = (userInitiated = false) => {
@@ -687,29 +595,15 @@ const handleTouchMove = (e: any) => {
     isSwiping.value = true
   }
 
-  // 合并为单次赋值，减少 setData 触发次数
-  const x = deltaX * 0.6
-  const y = deltaY > 0 ? deltaY * 0.6 : deltaY * 0.3
-  let rotate = deltaX * 0.03
-  let rotateX = 0
-  let rotateY = 0
-
-  if (absX > absY) {
-    rotateY = deltaX * 0.08
-  } else if (deltaY > 0) {
-    rotateX = deltaY * 0.08
+  const horizontal = absX > absY
+  cardTransform.value = {
+    x: horizontal ? deltaX * 0.6 : 0,
+    y: 0,
+    rotate: horizontal ? deltaX * 0.03 : 0,
+    rotateX: 0,
+    rotateY: horizontal ? deltaX * 0.08 : 0,
   }
-
-  cardTransform.value = { x, y, rotate, rotateX, rotateY }
-
-  // 实时显示划动方向
-  if (absX > absY && absX > 40) {
-    swipeDirection.value = deltaX > 0 ? 'right' : 'left'
-  } else if (absY > absX && absY > 40 && deltaY > 0) {
-    swipeDirection.value = 'down'
-  } else {
-    swipeDirection.value = ''
-  }
+  swipeDirection.value = horizontal && absX > 40 ? (deltaX > 0 ? 'right' : 'left') : ''
 }
 
 const handleTouchEnd = (e: any) => {
@@ -739,9 +633,6 @@ const handleTouchEnd = (e: any) => {
     } else {
       animateCard('left', () => handleForget())
     }
-  } else if (absY > absX && absY > 80 && deltaY > 0) {
-    countSwipeJudge()
-    animateCard('down', () => handleRememberForever())
   } else {
     resetCard()
   }
@@ -790,14 +681,12 @@ const confirmDelete = () => {
 }
 
 // 动画卡片滑出
-const animateCard = (direction: 'left' | 'right' | 'down', callback: () => void) => {
+const animateCard = (direction: 'left' | 'right', callback: () => void) => {
   isAnimating.value = true
   if (direction === 'right') {
     cardTransform.value = { x: 400, y: 0, rotate: 20, rotateX: 0, rotateY: 45 }
   } else if (direction === 'left') {
     cardTransform.value = { x: -400, y: 0, rotate: -20, rotateX: 0, rotateY: -45 }
-  } else if (direction === 'down') {
-    cardTransform.value = { x: 0, y: 500, rotate: 0, rotateX: 45, rotateY: 0 }
   }
 
   if (cardAnimationTimer) clearTimeout(cardAnimationTimer)
@@ -854,6 +743,36 @@ const handleRemember = () => {
     nextWord()
     showUndoIfNeeded()
   }
+}
+
+const openMoreMenu = () => {
+  uni.showActionSheet({
+    itemList: [
+      `${autoPlay.value ? '关闭' : '开启'}自动发音`,
+      `切换到${directMeaning.value ? '复习模式（先词后义）' : '学习模式（直接释义）'}`,
+      '已记完（标记为 Lv12）',
+      '进入专注听词',
+      '查看手势说明',
+    ],
+    success: (res) => {
+      if (res.tapIndex === 0) toggleAutoPlay()
+      else if (res.tapIndex === 1) toggleDirectMeaning()
+      else if (res.tapIndex === 2) confirmRememberForever()
+      else if (res.tapIndex === 3) uni.navigateTo({ url: '/subPackages/pages-tools/focus/focus?mode=listen' })
+      else if (res.tapIndex === 4) showGestureHelp()
+    },
+  })
+}
+
+const confirmRememberForever = () => {
+  if (!currentWord.value) return
+  uni.showModal({
+    title: '标记为已记完？',
+    content: '会直接将这个词设为 Lv12，之后不再安排复习。完成后 3.5 秒内可以撤销。',
+    confirmText: '确认',
+    confirmColor: themeStore.primaryColor,
+    success: (res) => { if (res.confirm) handleRememberForever() },
+  })
 }
 
 const handleForget = () => {
@@ -913,7 +832,12 @@ const undoLastJudgement = () => {
   persistSession()
 }
 
+onUnload(() => {
+  clearCustomReviewPointer()
+})
+
 onUnmounted(() => {
+  clearCustomReviewPointer()
   stopSpeaking()
   if (undoTimer) clearTimeout(undoTimer)
   if (levelUpTimer) clearTimeout(levelUpTimer)
@@ -929,7 +853,8 @@ const nextWord = () => {
     persistSession()
   } else {
     showComplete.value = true
-    clearSession()
+    if (sessionIsCustom.value) clearCustomReviewPointer()
+    else clearSession()
   }
 }
 
@@ -941,9 +866,10 @@ const finishReview = () => {
   sessionWords.value = []
   shareImage.value = ''
   sharePreviewVisible.value = false
-  clearSession()
-  // 清除自定义复习列表，下次进入时恢复默认
-  wordsStore.setCustomReviewWords(null)
+  // 自定义会话没有独立持久化快照，不清除用户此前的常规会话快照
+  if (!sessionIsCustom.value) clearSession()
+  sessionIsCustom.value = false
+  clearCustomReviewPointer()
   uni.showToast({ title: '复习完成', icon: 'success' })
   // 复习完成后检查成就（累计复习词次、词库学完、错题清零等）
   useAchievements().checkNow()
@@ -988,7 +914,11 @@ onShareAppMessage(() => ({
   imageUrl: shareImage.value || '',
 }))
 
-// 完成页引导：先收尾本次会话，再跳转到对应模块
+const finishReviewAndExit = () => {
+  finishReview()
+  void backToWords()
+}
+
 const goAfterReview = (url: string) => {
   finishReview()
   uni.navigateTo({ url })
@@ -996,578 +926,63 @@ const goAfterReview = (url: string) => {
 </script>
 
 <style scoped>
-.review-container {
-  min-height: 100vh;
-  /* 让负 z-index 背景图压在页面底色之上、内容之下 */
-  position: relative;
-  z-index: 0;
-  padding: 20rpx;
-  display: flex;
-  flex-direction: column;
-}
-
-.card-bg {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 60rpx;
-  /* 毛玻璃：透出卡片模式专属背景 */
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  border-radius: 24rpx;
-  margin: auto;
-}
-
-.empty-text {
-  font-size: 40rpx;
-  color: var(--sr-text);
-  display: block;
-  font-weight: bold;
-}
-
-.empty-hint {
-  font-size: 28rpx;
-  color: var(--sr-text-3);
-  margin-top: 20rpx;
-  display: block;
-}
-
-.btn-start-review {
-  margin-top: 40rpx;
-  background: var(--sr-primary);
-  color: var(--sr-on-primary);
-  border-radius: 50rpx;
-  height: 90rpx;
-  font-size: 32rpx;
-  border: none;
-}
-
-/* 复习区域 */
-.review-area {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-}
-
-.progress-bar-top {
-  padding: 20rpx 0;
-}
-
-.progress-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.toggle-group {
-  display: flex;
-  align-items: center;
-  gap: 12rpx;
-}
-
-.autoplay-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8rpx;
-  padding: 8rpx 20rpx;
-  /* 卡片背景图上是浅底，改用毛玻璃卡色 + 主色文字，亮暗主题都可读 */
-  background: var(--sr-card-glass);
-  border-radius: 30rpx;
-}
-
-.autoplay-toggle:active {
-  opacity: 0.7;
-}
-
-.autoplay-icon {
-  font-size: 26rpx;
-}
-
-.autoplay-label {
-  font-size: 22rpx;
-  color: var(--sr-primary);
-}
-
-.progress-text {
-  font-size: 26rpx;
-  color: var(--sr-primary);
-  font-weight: bold;
-  text-align: center;
-  display: block;
-}
-
-.progress-track {
-  height: 8rpx;
-  background: var(--sr-card-glass);
-  border-radius: 4rpx;
-  margin-top: 16rpx;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--sr-primary);
-  border-radius: 4rpx;
-  transition: width 0.3s;
-}
-
-/* 手势提示 */
-.gesture-hints {
-  display: flex;
-  justify-content: space-between;
-  padding: 10rpx 20rpx;
-  margin-bottom: 10rpx;
-}
-
-/* 手势说明找回按钮（提示隐藏后显示） */
-.gesture-help {
-  align-self: flex-end;
-  width: 48rpx;
-  height: 48rpx;
-  border-radius: 50%;
-  background: var(--sr-card-glass);
-  color: var(--sr-primary);
-  font-size: 28rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 10rpx;
-}
-
-.hint-left, .hint-down, .hint-right {
-  font-size: 22rpx;
-  color: var(--sr-text-3);
-}
-
-.hint-left { color: var(--sr-warning, #e6a23c); }
-.hint-down { color: var(--sr-primary); }
-.hint-right { color: var(--sr-primary); }
-
-/* 卡片容器 */
-.card-wrapper {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20rpx;
-  perspective: 1200rpx;
-}
-
-.review-card {
-  /* 毛玻璃质感（与专注模式同款思路）：半透明叠在背景图上，玉绿细边收边 */
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(18rpx);
-  border-radius: 32rpx;
-  border: 1rpx solid rgba(255, 255, 255, 0.65);
-  width: 100%;
-  max-width: 600rpx;
-  min-height: 700rpx;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 16rpx 48rpx rgba(61, 90, 82, 0.16);
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-}
-.theme-dark .review-card {
-  background: rgba(21, 26, 24, 0.52);
-  border-color: rgba(131, 197, 168, 0.28);
-  box-shadow: 0 16rpx 48rpx rgba(0, 0, 0, 0.42);
-}
-
-/* 卡片顶部栏（等级徽章） */
-.card-top-bar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 10rpx;
-}
-
-.level-badge {
-  background: var(--sr-header-grad);
-  color: #fff;
-  font-size: 22rpx;
-  font-weight: bold;
-  padding: 6rpx 16rpx;
-  border-radius: 20rpx;
-  display: inline-block;
-}
-
-.card-front, .card-back {
-  padding: 60rpx 40rpx;
-  min-height: 700rpx;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s, opacity 0.3s;
-}
-
-/* 背面与正面共用 .review-card 的渐变底（原 .card-back 底色覆盖已移除） */
-
-/* 划动视觉反馈 */
-.swipe-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 32rpx;
-  pointer-events: none;
-}
-
-.swipe-overlay.left {
-  background: rgba(192, 86, 79, 0.15);
-}
-
-.swipe-overlay.right {
-  background: rgba(76, 175, 80, 0.15);
-}
-
-.swipe-overlay.down {
-  background: rgba(105, 240, 174, 0.15);
-}
-
-.swipe-icon {
-  font-size: 80rpx;
-  margin-bottom: 20rpx;
-}
-
-.swipe-text {
-  font-size: 40rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-}
-
-/* 离线词典释义 */
-.offline-meaning {
-  font-size: 28rpx;
-  color: var(--sr-primary);
-  margin-top: 20rpx;
-  padding: 16rpx;
-  background: var(--sr-primary-bg);
-  border-radius: 12rpx;
-  line-height: 1.5;
-}
-
-.word-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  pointer-events: none; /* 让触摸事件穿透到卡片，确保划动手势在任意位置都能响应 */
-}
-
-.word-text {
-  font-size: 72rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-}
-
-.phonetic {
-  font-size: 32rpx;
-  color: var(--sr-primary);
-  margin-top: 20rpx;
-  font-family: 'Times New Roman', serif;
-}
-
-.flip-hint {
-  font-size: 26rpx;
-  color: var(--sr-text-3);
-  margin-top: 60rpx;
-}
-
-.word-meaning {
-  font-size: 40rpx;
-  color: var(--sr-text);
-  margin-top: 40rpx;
-  line-height: 1.6;
-}
-
-.word-example {
-  font-size: 28rpx;
-  color: var(--sr-text-3);
-  margin-top: 30rpx;
-  font-style: italic;
-}
-
-.quick-actions {
-  display: flex;
-  justify-content: center;
-  margin-top: 40rpx;
-  pointer-events: none; /* 父容器穿透 */
-}
-
-.btn-play {
-  background: var(--sr-card-2);
-  color: var(--sr-primary);
-  border-radius: 50rpx;
-  padding: 16rpx 40rpx;
-  font-size: 28rpx;
-  border: none;
-  pointer-events: auto; /* 发音按钮仍需可点击 */
-}
-
-/* 背面手势引导 */
-.gesture-guide {
-  display: flex;
-  justify-content: space-around;
-  margin-top: 40rpx;
-  padding-top: 40rpx;
-  border-top: 1rpx solid var(--sr-border);
-  pointer-events: none; /* 让触摸事件穿透到卡片 */
-}
-
-.guide-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8rpx;
-}
-
-.guide-arrow {
-  font-size: 40rpx;
-}
-
-.guide-label {
-  font-size: 24rpx;
-  color: var(--sr-text-2);
-}
-
-.guide-item.left .guide-arrow { color: #c0564f; }
-.guide-item.down .guide-arrow { color: var(--sr-primary); }
-.guide-item.right .guide-arrow { color: var(--sr-primary); }
-
-/* 底部操作按钮 */
-.action-buttons {
-  display: flex;
-  gap: 20rpx;
-  padding: 20rpx;
-  margin-top: auto;
-}
-
-.btn-forget, .btn-remember, .btn-remember-forever {
-  flex: 1;
-  height: 100rpx;
-  border-radius: 16rpx;
-  font-size: 28rpx;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn-forget {
-  background: #c0564f;
-  color: #fff;
-}
-
-.btn-remember-forever {
-  background: #83c5a8;
-  color: #333;
-}
-
-.btn-remember {
-  background: var(--sr-primary);
-  color: var(--sr-on-primary);
-}
-
-.btn-label {
-  font-size: 28rpx;
-  font-weight: bold;
-}
-
-/* 完成弹窗 */
-.complete-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--sr-mask);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-}
-
-.complete-card {
-  background: var(--sr-card-glass);
-  border-radius: 24rpx;
-  padding: 60rpx;
-  text-align: center;
-  width: 560rpx;
-}
-
-.complete-icon {
-  font-size: 80rpx;
-  display: block;
-}
-
-.complete-title {
-  font-size: 40rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-  margin-top: 20rpx;
-  display: block;
-}
-
-.complete-stats {
-  display: flex;
-  justify-content: center;
-  gap: 40rpx;
-  margin: 40rpx 0;
-}
-
-.stat {
-  text-align: center;
-}
-
-.stat-value {
-  font-size: 48rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-  display: block;
-}
-
-.stat-value.success {
-  color: var(--sr-primary);
-}
-
-.stat-value.error {
-  color: #c0564f;
-}
-
-.stat-label {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-  margin-top: 8rpx;
-  display: block;
-}
-
-.btn-done {
-  background: var(--sr-header-grad);
-  color: #fff;
-  border-radius: 50rpx;
-  height: 90rpx;
-  font-size: 32rpx;
-  border: none;
-  width: 100%;
-}
-
-/* 完成页引导链：主色绿按钮 */
-.complete-guides {
-  display: flex;
-  flex-direction: column;
-  gap: 16rpx;
-  margin-bottom: 20rpx;
-}
-
-.btn-guide {
-  background: var(--sr-primary);
-  color: var(--sr-on-primary);
-  border-radius: 50rpx;
-  height: 84rpx;
-  font-size: 30rpx;
-  border: none;
-  width: 100%;
-  line-height: 84rpx;
-}
-
-/* 删除确认 */
-.delete-word {
-  font-size: 36rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-  margin: 20rpx 0;
-  display: block;
-}
-
-.delete-hint {
-  font-size: 26rpx;
-  color: var(--sr-text-3);
-  margin-bottom: 30rpx;
-  display: block;
-}
-
-.popup-actions {
-  display: flex;
-  gap: 20rpx;
-}
-
-.btn-cancel, .btn-confirm-delete {
-  flex: 1;
-  height: 80rpx;
-  border-radius: 8rpx;
-  font-size: 28rpx;
-  border: none;
-}
-
-.btn-cancel {
-  background: var(--sr-card-2);
-  color: var(--sr-text-2);
-}
-
-.btn-confirm-delete {
-  background: #c0564f;
-  color: #fff;
-}
-
-/* 撤销浮动条：底部悬浮，点击整栏撤销 */
-.undo-bar {
-  position: fixed;
-  left: 40rpx;
-  right: 40rpx;
-  bottom: 60rpx;
-  background: rgba(51, 51, 51, 0.95);
-  border-radius: 50rpx;
-  padding: 24rpx 36rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 900;
-  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.35);
-}
-
-.undo-text {
-  font-size: 28rpx;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.undo-btn {
-  font-size: 28rpx;
-  font-weight: bold;
-  color: #83c5a8;
-  padding: 0 10rpx;
-}
-
-/* 空态次要入口：练拼写不写入 SRS */
-.btn-secondary {
-  margin-top: 24rpx;
-  background: rgba(82, 121, 111, 0.12);
-  color: var(--sr-primary);
-  border-radius: 50rpx;
-  height: 84rpx;
-  font-size: 30rpx;
-  border: 2rpx solid var(--sr-primary);
-}
-
-/* 离屏画布：只用于生成分享图，不占布局 */
-.share-canvas {
-  position: fixed;
-  left: -9999px;
-  top: -9999px;
-}
+.review-container { min-height: 100vh; background: var(--sr-bg); display: flex; flex-direction: column; padding-bottom: calc(32rpx + env(safe-area-inset-bottom)); }
+.review-area { flex: 1; display: flex; flex-direction: column; }
+.progress-bar-top { display: flex; align-items: center; gap: 20rpx; min-height: 88rpx; }
+.progress-text { font-size: 25rpx; color: var(--sr-text-2); font-variant-numeric: tabular-nums; min-width: 78rpx; }
+.progress-track { flex: 1; height: 6rpx; border-radius: 6rpx; background: var(--sr-card-2); overflow: hidden; }
+.progress-fill { height: 100%; background: var(--sr-primary); border-radius: 6rpx; transition: width .2s ease; }
+.more-btn { margin: 0; min-width: 96rpx; height: 80rpx; line-height: 80rpx; padding: 0 18rpx; background: transparent; color: var(--sr-text-2); font-size: 26rpx; }
+.more-btn::after, .btn-play::after, .btn-forget::after, .btn-remember::after { border: none; }
+.press { opacity: .7; }
+.gesture-hints { display: flex; justify-content: space-between; padding: 6rpx 22rpx 0; font-size: 23rpx; color: var(--sr-text-3); }
+.card-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 620rpx; padding: 24rpx 0; }
+.review-card { position: relative; width: 100%; min-height: 600rpx; box-sizing: border-box; border-radius: 28rpx; background: var(--sr-card); border: 1rpx solid var(--sr-border); box-shadow: 0 14rpx 38rpx rgba(42,73,59,.06); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 88rpx 38rpx 60rpx; transition: transform .16s ease; }
+.review-card.swiping { transition: none; }
+.card-top-bar { position: absolute; left: 32rpx; top: 28rpx; }
+.level-badge { font-size: 23rpx; color: var(--sr-text-3); background: var(--sr-card-2); border-radius: 12rpx; padding: 6rpx 16rpx; }
+.btn-play { position: absolute; right: 26rpx; top: 22rpx; margin: 0; height: 68rpx; line-height: 66rpx; padding: 0 24rpx; border-radius: 34rpx; background: var(--sr-primary-bg); color: var(--sr-primary); font-size: 25rpx; }
+.word-section { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 100%; }
+.word-text { font-size: 58rpx; font-weight: 600; color: var(--sr-text); line-height: 1.22; word-break: break-word; }
+.phonetic { margin-top: 20rpx; font-size: 28rpx; color: var(--sr-text-2); line-height: 1.4; }
+.flip-hint { margin-top: 56rpx; font-size: 23rpx; color: var(--sr-text-3); }
+.word-meaning { margin-top: 36rpx; font-size: 32rpx; color: var(--sr-text); line-height: 1.55; }
+.word-example, .offline-meaning { margin-top: 26rpx; font-size: 25rpx; color: var(--sr-text-2); line-height: 1.6; }
+.swipe-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 28rpx; font-size: 40rpx; font-weight: 600; pointer-events: none; }
+.swipe-overlay.left { background: rgba(191, 91, 82, .1); color: #a64b43; }
+.swipe-overlay.right { background: rgba(82, 121, 111, .1); color: var(--sr-primary); }
+.action-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 24rpx; padding: 16rpx 0 12rpx; }
+.btn-forget, .btn-remember { margin: 0; height: 100rpx; border-radius: 20rpx; font-size: 30rpx; font-weight: 600; line-height: 98rpx; }
+.btn-forget { background: var(--sr-card); color: var(--sr-text); border: 1rpx solid var(--sr-border); }
+.btn-remember { background: var(--sr-primary); color: var(--sr-on-primary); }
+.theme-dark .btn-remember { color: var(--sr-on-primary); }
+.empty-state { margin-top: 120rpx; padding: 56rpx 34rpx; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.empty-text { font-size: 34rpx; font-weight: 600; color: var(--sr-text); }
+.empty-hint { margin: 20rpx 0 36rpx; font-size: 26rpx; color: var(--sr-text-2); line-height: 1.5; }
+.btn-start-review, .btn-secondary { margin: 10rpx 0 0; width: 100%; height: 92rpx; line-height: 92rpx; border-radius: 20rpx; font-size: 28rpx; }
+.btn-start-review { background: var(--sr-primary); color: var(--sr-on-primary); }
+.btn-secondary { background: var(--sr-card-2); color: var(--sr-primary); }
+.undo-bar { position: fixed; left: 50%; bottom: calc(150rpx + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 24rpx; background: #243b32; color: #fff; padding: 20rpx 28rpx; border-radius: 40rpx; box-shadow: 0 8rpx 24rpx rgba(0,0,0,.16); }
+.undo-text { font-size: 25rpx; white-space: nowrap; }
+.undo-btn { font-size: 25rpx; color: #bfe0d1; font-weight: 600; }
+.complete-overlay, .popup-overlay { position: fixed; inset: 0; z-index: 50; background: var(--sr-mask); display: flex; align-items: center; justify-content: center; padding: 36rpx; }
+.complete-card { width: 100%; max-width: 620rpx; padding: 44rpx 34rpx 32rpx; display: flex; flex-direction: column; align-items: center; }
+.complete-check { width: 80rpx; height: 80rpx; border-radius: 40rpx; background: var(--sr-primary-bg); color: var(--sr-primary); display: flex; align-items: center; justify-content: center; font-size: 40rpx; margin-bottom: 22rpx; }
+.complete-title { font-size: 34rpx; font-weight: 600; color: var(--sr-text); }
+.complete-stats { width: 100%; display: flex; justify-content: space-around; margin: 36rpx 0 24rpx; }
+.stat { display: flex; flex-direction: column; align-items: center; gap: 8rpx; }
+.stat-value { font-size: 40rpx; font-weight: 600; color: var(--sr-text); }
+.stat-value.success { color: var(--sr-primary); }
+.stat-value.error { color: #b4554b; }
+.stat-label, .delete-hint { font-size: 24rpx; color: var(--sr-text-2); }
+.complete-guides { display: flex; flex-wrap: wrap; justify-content: center; gap: 14rpx; margin-bottom: 26rpx; }
+.btn-guide { margin: 0; background: var(--sr-card-2); color: var(--sr-text-2); font-size: 24rpx; border-radius: 28rpx; padding: 0 22rpx; height: 66rpx; line-height: 66rpx; }
+.btn-done { width: 100%; height: 90rpx; line-height: 90rpx; background: var(--sr-primary); color: var(--sr-on-primary); border-radius: 20rpx; font-size: 28rpx; }
+.delete-word { margin-top: 22rpx; font-size: 34rpx; color: var(--sr-text); }
+.delete-hint { margin: 14rpx 0 30rpx; }
+.popup-actions { width: 100%; display: flex; gap: 18rpx; }
+.popup-actions button { flex: 1; margin: 0; height: 84rpx; line-height: 84rpx; border-radius: 18rpx; font-size: 27rpx; }
+.btn-cancel { background: var(--sr-card-2); color: var(--sr-text); }
+.btn-confirm-delete { background: #b4554b; color: #fff; }
+.share-canvas { position: fixed; left: -9999px; top: -9999px; }
 </style>

@@ -195,6 +195,8 @@ export interface MobileNumberAssociation {
   level?: number
   /** 轻量复习调度：下次到期复习时间戳（ms），空视为到期 */
   nextReview?: number
+  /** 最后修改时间（用于墓碑比较，旧数据缺省为 0） */
+  updatedAt?: number
 }
 
 export interface MobileNumberEntry {
@@ -204,6 +206,7 @@ export interface MobileNumberEntry {
   numbers: string
   tags: string[]
   description?: string
+  mnemonic?: string
   createdAt: number
   updatedAt: number
   reviewCount: number

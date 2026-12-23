@@ -299,7 +299,7 @@ function goPractice(mode: 'blend' | 'listen' | 'split') {
 }
 
 .rule-card.learning {
-  border-color: var(--sr-warning, #e6a23c);
+  border-color: var(--sr-warning);
 }
 
 .grapheme {

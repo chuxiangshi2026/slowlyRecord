@@ -5,7 +5,7 @@
  * 按「词根册 / 词缀册 / 拼写组合册 / 场景名词」组织示例页，从内置词库取词，
  * 生成双端共用的 TS 模块：
  *   src/utils/wordbook-samples.ts
- *   mobile/src/utils/wordbook-samples.ts
+ *   mobile/src/subPackages/pages-memory/utils/wordbook-samples.ts
  *
  * 用法：node scripts/gen-wordbook-samples.cjs
  */
@@ -1066,7 +1066,14 @@ const samples = [
   },
 ]
 
-// 示例条目 ID 由“书/章/页中心/单词”派生：未来插入新页、调整顺序时旧 ID 不变
+// 追加示例源（显式 ASCII id / chapter.id / page.keySlug；不把 id/keySlug 写进 TS 对象）
+const EXTRA_SAMPLES_FILE = path.join(ROOT, 'scripts/data/wordbook-samples-extra.json')
+const extraSamples = fs.existsSync(EXTRA_SAMPLES_FILE)
+  ? JSON.parse(fs.readFileSync(EXTRA_SAMPLES_FILE, 'utf8'))
+  : []
+if (!Array.isArray(extraSamples)) throw new Error('scripts/data/wordbook-samples-extra.json 顶层必须是数组')
+
+// 原五本示例条目 ID 由“书/章/页中心/单词”派生：未来插入新页、调整顺序时旧 ID 不变
 const BOOK_IDS = { 词根册: 'roots', 词缀册: 'affixes', 拼写组合册: 'spelling', 场景名词: 'nouns', 固定句式: 'patterns' }
 const CHAPTER_IDS = {
   核心词根: 'core_roots',
@@ -1084,6 +1091,15 @@ const CHAPTER_IDS = {
   礼貌请求: 'requests',
 }
 const slug = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
+const fnvFallback = text => {
+  let hash = 0x811c9dc5
+  for (const ch of String(text)) {
+    hash ^= ch.codePointAt(0)
+    hash = Math.imul(hash, 0x01000193) >>> 0
+  }
+  return `u${hash.toString(16).padStart(8, '0')}`
+}
+const wordSlugOf = text => slug(text) || fnvFallback(text)
 const usedEntryIds = new Set()
 for (const book of samples) {
   const bookId = BOOK_IDS[book.name]
@@ -1105,13 +1121,45 @@ for (const book of samples) {
   }
 }
 
+const SAFE_ID = /^[a-z0-9][a-z0-9_-]*$/
+const SAFE_KEY_SLUG = /^[a-z0-9_]+$/
+const extraOutputs = extraSamples.map(book => {
+  if (!SAFE_ID.test(String(book.id || ''))) throw new Error(`追加示例缺少合法 id：${book.name}`)
+  const clean = { name: book.name, desc: book.desc }
+  if (book.language) clean.language = book.language
+  clean.chapters = book.chapters.map(item => {
+    if (!SAFE_ID.test(String(item.id || ''))) throw new Error(`追加示例章节缺少合法 id：${book.id}/${item.name}`)
+    return {
+      name: item.name,
+      pages: item.pages.map(page => {
+        if (!SAFE_KEY_SLUG.test(String(page.keySlug || ''))) throw new Error(`追加示例学习页缺少合法 keySlug：${book.id}/${item.name}/${page.keyValue}`)
+        for (const word of page.words) {
+          const entryId = `sample_${book.id}_${item.id}_${page.keySlug}_${wordSlugOf(word.text)}`
+          if (usedEntryIds.has(entryId)) throw new Error(`示例条目 ID 重复：${entryId}`)
+          usedEntryIds.add(entryId)
+          word.entryId = entryId
+        }
+        const out = { keyType: page.keyType, keyValue: page.keyValue }
+        if (page.keyDescription) out.keyDescription = page.keyDescription
+        if (page.note) out.note = page.note
+        if (page.language) out.language = page.language
+        out.words = page.words
+        return out
+      }),
+    }
+  })
+  return clean
+})
+const allSamples = [...samples, ...extraOutputs]
+
 const header = `/**
  * 内置示例词集（生成产物，勿手改；重新生成：node scripts/gen-wordbook-samples.cjs）
  *
- * 五本示例：词根册、词缀册、拼写组合册、场景名词与固定句式。
+ * 原五本示例 + scripts/data/wordbook-samples-extra.json 追加示例。
  * 页面 note 记录词根来源与派生链，词条 note 记录单个词的构词关系。
  * 首次进入词集时播种，用户删除或编辑归入「我的词集」后不再自动恢复。
  */
+import type { LanguageCode } from './language'
 
 export interface WordBookSampleWord {
   entryId: string
@@ -1129,6 +1177,7 @@ export interface WordBookSamplePage {
   keyValue: string
   keyDescription?: string
   note?: string
+  language?: LanguageCode
   words: WordBookSampleWord[]
 }
 
@@ -1140,18 +1189,21 @@ export interface WordBookSampleChapter {
 export interface WordBookSampleBook {
   name: string
   desc: string
+  language?: LanguageCode
   chapters: WordBookSampleChapter[]
 }
 `
 
-const body = `\nexport const WORDBOOK_SAMPLES: WordBookSampleBook[] = ${JSON.stringify(samples, null, 2)}\n`
+const body = `\nexport const WORDBOOK_SAMPLES: WordBookSampleBook[] = ${JSON.stringify(allSamples, null, 2)}\n`
 
 fs.writeFileSync(path.join(ROOT, 'src/utils/wordbook-samples.ts'), header + body)
-fs.writeFileSync(path.join(ROOT, 'mobile/src/utils/wordbook-samples.ts'), header + body)
+// 移动端产物在 pages-memory 分包内，与 src/utils/language 不再同目录，改用 @/ 别名
+const mobileHeader = header.replace("from './language'", "from '@/utils/language'")
+fs.writeFileSync(path.join(ROOT, 'mobile/src/subPackages/pages-memory/utils/wordbook-samples.ts'), mobileHeader + body)
 
-for (const book of samples) {
+for (const book of allSamples) {
   const pages = book.chapters.reduce((sum, item) => sum + item.pages.length, 0)
   console.log(`${book.name}: ${book.chapters.length} 章 / ${pages} 页`)
 }
-console.log(`共 ${samples.reduce((sum, book) => sum + book.chapters.reduce((n, item) => n + item.pages.length, 0), 0)} 个学习页，${totalWords} 个词条`)
-console.log('已写入 src/utils/wordbook-samples.ts 与 mobile/src/utils/wordbook-samples.ts')
+console.log(`共 ${allSamples.reduce((sum, book) => sum + book.chapters.reduce((n, item) => n + item.pages.length, 0), 0)} 个学习页，${totalWords} 个词条`)
+console.log('已写入 src/utils/wordbook-samples.ts 与 mobile/src/subPackages/pages-memory/utils/wordbook-samples.ts')

@@ -1,4 +1,9 @@
 import { fileURLToPath, URL } from 'node:url'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const { pruneBundledWordbanks } = require('./scripts/prune-bundled-wordbanks.cjs')
+
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
@@ -13,6 +18,7 @@ export default defineConfig({
     vue(),
     vueJsx(),
     Components({resolvers: [ElementPlusResolver({importStyle: 'css'})]}),
+    pruneBundledWordbanks(),
     electron([
       {
         // 主进程入口

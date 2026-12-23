@@ -1,0 +1,1517 @@
+[
+  {
+    "word": "For here or to go?",
+    "explains": "堂食还是打包？",
+    "freq": 93
+  },
+  {
+    "word": "Can I get a table for two?",
+    "explains": "有两位的位子吗？",
+    "freq": 816
+  },
+  {
+    "word": "Reservation under my name.",
+    "explains": "用我的名字订的位",
+    "freq": 5703
+  },
+  {
+    "word": "Any table available?",
+    "explains": "有空位吗？",
+    "freq": 2202
+  },
+  {
+    "word": "Window seat if possible.",
+    "explains": "能安排靠窗吗？",
+    "freq": 990
+  },
+  {
+    "word": "A quiet corner, please.",
+    "explains": "麻烦给个安静的角落",
+    "freq": 1413
+  },
+  {
+    "word": "We have a group of six.",
+    "explains": "我们六个人",
+    "freq": 852
+  },
+  {
+    "word": "High chair needed.",
+    "explains": "需要婴儿椅",
+    "freq": 1590
+  },
+  {
+    "word": "Where can I park?",
+    "explains": "车能停哪？",
+    "freq": 933
+  },
+  {
+    "word": "Do you have valet parking?",
+    "explains": "提供代客泊车吗？",
+    "freq": 10578
+  },
+  {
+    "word": "Is this place dog-friendly?",
+    "explains": "可以带狗吗？",
+    "freq": 2504
+  },
+  {
+    "word": "Are we alone on the menu?",
+    "explains": "有菜单吗？（还没点）",
+    "freq": 4328
+  },
+  {
+    "word": "Can I see the menu?",
+    "explains": "能看下菜单吗？",
+    "freq": 4328
+  },
+  {
+    "word": "What do you recommend?",
+    "explains": "推荐什么？",
+    "freq": 4040
+  },
+  {
+    "word": "What's the special today?",
+    "explains": "今天有什么特色菜？",
+    "freq": 581
+  },
+  {
+    "word": "Signature dish.",
+    "explains": "招牌菜",
+    "freq": 3485
+  },
+  {
+    "word": "Chef's special.",
+    "explains": "主厨推荐",
+    "freq": 581
+  },
+  {
+    "word": "How spicy is it?",
+    "explains": "多辣？",
+    "freq": 7480
+  },
+  {
+    "word": "Less spicy, please.",
+    "explains": "少辣",
+    "freq": 7480
+  },
+  {
+    "word": "No spice, thanks.",
+    "explains": "不辣，谢谢",
+    "freq": 7760
+  },
+  {
+    "word": "I'm on a gluten-free diet.",
+    "explains": "我麸质过敏",
+    "freq": 24183
+  },
+  {
+    "word": "Dairy-free option?",
+    "explains": "有不含乳制品的吗？",
+    "freq": 10620
+  },
+  {
+    "word": "Nut allergy — please check.",
+    "explains": "坚果过敏，麻烦查一下",
+    "freq": 12659
+  },
+  {
+    "word": "Vegetarian options?",
+    "explains": "有素食吗？",
+    "freq": 8092
+  },
+  {
+    "word": "Vegan alternatives?",
+    "explains": "有纯素选项吗？",
+    "freq": 16543
+  },
+  {
+    "word": "Halal meat, please.",
+    "explains": "要清真肉",
+    "freq": 39807
+  },
+  {
+    "word": "Kosher options?",
+    "explains": "有犹太洁食吗？",
+    "freq": 14746
+  },
+  {
+    "word": "Any alcohol in this dish?",
+    "explains": "这道菜含酒精吗？",
+    "freq": 2796
+  },
+  {
+    "word": "Is it deep-fried?",
+    "explains": "是油炸的吗？",
+    "freq": 4364
+  },
+  {
+    "word": "Steamed is preferable.",
+    "explains": "最好清蒸",
+    "freq": 25145
+  },
+  {
+    "word": "Well-done, please.",
+    "explains": "全熟",
+    "freq": 202
+  },
+  {
+    "word": "Medium-rare, please.",
+    "explains": "三分熟",
+    "freq": 5841
+  },
+  {
+    "word": "Rare, please.",
+    "explains": "一分熟（近乎生）",
+    "freq": 2424
+  },
+  {
+    "word": "Extra rice, please.",
+    "explains": "多加饭",
+    "freq": 2371
+  },
+  {
+    "word": "No cilantro, thanks.",
+    "explains": "不要香菜",
+    "freq": 34447
+  },
+  {
+    "word": "Separate the sauce.",
+    "explains": "酱汁分开装",
+    "freq": 3038
+  },
+  {
+    "word": "Half portion.",
+    "explains": "小份",
+    "freq": 8192
+  },
+  {
+    "word": "Kids menu?",
+    "explains": "有儿童套餐吗？",
+    "freq": 4328
+  },
+  {
+    "word": "Sharing plates.",
+    "explains": "分享份（多人分享）",
+    "freq": 3863
+  },
+  {
+    "word": "Appetizer for the table?",
+    "explains": "要不要先点份前菜？",
+    "freq": 18365
+  },
+  {
+    "word": "Soup of the day.",
+    "explains": "今日汤品",
+    "freq": 2125
+  },
+  {
+    "word": "Dumplings on the menu?",
+    "explains": "有饺子吗？",
+    "freq": 12228
+  },
+  {
+    "word": "Fresh seafood available?",
+    "explains": "有新鲜海鲜吗？",
+    "freq": 12150
+  },
+  {
+    "word": "Live lobster.",
+    "explains": "活龙虾",
+    "freq": 6492
+  },
+  {
+    "word": "Grilled fish, whole.",
+    "explains": "整条烤鱼",
+    "freq": 10285
+  },
+  {
+    "word": "Spring rolls.",
+    "explains": "春卷",
+    "freq": 5166
+  },
+  {
+    "word": "Stir-fry noodles.",
+    "explains": "炒面",
+    "freq": 6708
+  },
+  {
+    "word": "Rice bowl.",
+    "explains": "盖饭",
+    "freq": 2843
+  },
+  {
+    "word": "Sashimi.",
+    "explains": "刺身",
+    "freq": 28650
+  },
+  {
+    "word": "Sushi platter.",
+    "explains": "寿司拼盘",
+    "freq": 12614
+  },
+  {
+    "word": "Soy sauce on the side.",
+    "explains": "酱油另放",
+    "freq": 9457
+  },
+  {
+    "word": "Wasabi and ginger.",
+    "explains": "芥末和姜片",
+    "freq": 29229
+  },
+  {
+    "word": "Tea refills?",
+    "explains": "有续茶吗？",
+    "freq": 32458
+  },
+  {
+    "word": "Ice water or tap water?",
+    "explains": "加冰还是直饮？",
+    "freq": 3813
+  },
+  {
+    "word": "Sparkling water.",
+    "explains": "气泡水",
+    "freq": 11496
+  },
+  {
+    "word": "House red or white?",
+    "explains": "本店红葡萄酒还是白葡萄酒？",
+    "freq": 595
+  },
+  {
+    "word": "Craft beer on tap?",
+    "explains": "有精酿生啤吗？",
+    "freq": 6517
+  },
+  {
+    "word": "Beer of the day.",
+    "explains": "今日啤酒",
+    "freq": 1080
+  },
+  {
+    "word": "Coffee after the meal?",
+    "explains": "饭后喝咖啡吗？",
+    "freq": 2065
+  },
+  {
+    "word": "Espresso, double shot.",
+    "explains": "双份浓缩",
+    "freq": 12732
+  },
+  {
+    "word": "Oat milk latte.",
+    "explains": "燕麦拿铁",
+    "freq": 32763
+  },
+  {
+    "word": "No sugar.",
+    "explains": "无糖",
+    "freq": 1804
+  },
+  {
+    "word": "Takeout order ready?",
+    "explains": "打包好了吗？",
+    "freq": 18135
+  },
+  {
+    "word": "Bag me this up.",
+    "explains": "打包一份这个",
+    "freq": 801
+  },
+  {
+    "word": "Extra napkins and chopsticks.",
+    "explains": "多拿张纸巾和筷子",
+    "freq": 17090
+  },
+  {
+    "word": "Can I have the bill?",
+    "explains": "买单了",
+    "freq": 835
+  },
+  {
+    "word": "Check, please.",
+    "explains": "结账（美式）",
+    "freq": 410
+  },
+  {
+    "word": "Split the bill.",
+    "explains": "AA 制",
+    "freq": 1745
+  },
+  {
+    "word": "Each pays their own.",
+    "explains": "各付各的",
+    "freq": 3558
+  },
+  {
+    "word": "Put it on my tab.",
+    "explains": "挂账",
+    "freq": 7715
+  },
+  {
+    "word": "Keep the change.",
+    "explains": "零钱不用找了",
+    "freq": 393
+  },
+  {
+    "word": "The food arrived cold.",
+    "explains": "菜上来了是凉的",
+    "freq": 1180
+  },
+  {
+    "word": "It's not cooked through.",
+    "explains": "没熟",
+    "freq": 3804
+  },
+  {
+    "word": "There's a hair in the soup.",
+    "explains": "汤里有一根头发",
+    "freq": 2125
+  },
+  {
+    "word": "I ordered two mains, only one came.",
+    "explains": "点两份主菜只上了一份",
+    "freq": 28912
+  },
+  {
+    "word": "Table number seven.",
+    "explains": "七号桌",
+    "freq": 816
+  },
+  {
+    "word": "Can I get a to-go box?",
+    "explains": "能给我打包盒吗？",
+    "freq": 851
+  },
+  {
+    "word": "I'll be back in ten.",
+    "explains": "十分钟后回来",
+    "freq": 620
+  },
+  {
+    "word": "Is the restroom on the second floor?",
+    "explains": "洗手间在二楼吗？",
+    "freq": 9827
+  },
+  {
+    "word": "Where's the coat check?",
+    "explains": "寄存处在哪？",
+    "freq": 1855
+  },
+  {
+    "word": "How do I tip the waiter?",
+    "explains": "怎么给小费？",
+    "freq": 4068
+  },
+  {
+    "word": "Service included.",
+    "explains": "服务费已含",
+    "freq": 5397
+  },
+  {
+    "word": "No extra charge, thanks.",
+    "explains": "不用加收小费了",
+    "freq": 1329
+  },
+  {
+    "word": "The bill seems high.",
+    "explains": "账单好像太高了",
+    "freq": 835
+  },
+  {
+    "word": "Wrong item charged.",
+    "explains": "多收了一份没点的菜",
+    "freq": 4118
+  },
+  {
+    "word": "The restaurant closed early today.",
+    "explains": "餐厅今天提前打烊",
+    "freq": 1433
+  },
+  {
+    "word": "Kitchen's closed for the night.",
+    "explains": "后厨今晚不再接单",
+    "freq": 1230
+  },
+  {
+    "word": "Last orders for the night.",
+    "explains": "今晚最后一轮点单",
+    "freq": 1177
+  },
+  {
+    "word": "Delivery order ready?",
+    "explains": "外卖订单好了吗？",
+    "freq": 2747
+  },
+  {
+    "word": "I ordered on the app.",
+    "explains": "我在 App 上下单的",
+    "freq": 8494
+  },
+  {
+    "word": "The tip went missing.",
+    "explains": "小费没到账",
+    "freq": 2297
+  },
+  {
+    "word": "The reviewer raved about it.",
+    "explains": "点评里疯狂推荐",
+    "freq": 41902
+  },
+  {
+    "word": "The place was packed.",
+    "explains": "店里挤爆了",
+    "freq": 3308
+  },
+  {
+    "word": "Long wait, short queue.",
+    "explains": "排队要很久",
+    "freq": 9907
+  },
+  {
+    "word": "Skip the line with a reservation.",
+    "explains": "有预约可以直接进",
+    "freq": 5703
+  },
+  {
+    "word": "I'd love to book for Saturday night.",
+    "explains": "想订周六晚上的位",
+    "freq": 1737
+  },
+  {
+    "word": "A booth if you can.",
+    "explains": "能安排卡座吗",
+    "freq": 3304
+  },
+  {
+    "word": "I have a reservation for 7:30 under Li.",
+    "explains": "我订了7:30的位，姓李",
+    "examples": [
+      {
+        "english": "Hi, I have a reservation for 7:30 under Li.",
+        "chinese": "你好，我订了7:30的位，姓李。"
+      }
+    ]
+  },
+  {
+    "word": "We don't have a reservation; how long is the wait?",
+    "explains": "我们没有预订，要等多久？",
+    "examples": [
+      {
+        "english": "We don't have a reservation; how long is the wait for four?",
+        "chinese": "我们没有预订，四个人要等多久？"
+      }
+    ]
+  },
+  {
+    "word": "Could we sit outside on the terrace?",
+    "explains": "我们能坐在外面露台上吗？",
+    "examples": [
+      {
+        "english": "Could we sit outside on the terrace since it's cool?",
+        "chinese": "天气凉快，我们能坐在外面的露台上吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we have a table away from the door?",
+    "explains": "能给一张离门远点的桌吗？",
+    "examples": [
+      {
+        "english": "Could we have a table away from the door and the draft?",
+        "chinese": "能给一张离门和风口远点的桌子吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is this table reserved?",
+    "explains": "这张桌被预订了吗？",
+    "examples": [
+      {
+        "english": "Is this table reserved, or can we sit here?",
+        "chinese": "这张桌被预订了吗，还是我们可以坐这儿？"
+      }
+    ]
+  },
+  {
+    "word": "Could you add a chair to our table?",
+    "explains": "能给我们的桌加把椅子吗？",
+    "examples": [
+      {
+        "english": "Could you add a chair to our table for one more person?",
+        "chinese": "能给加一把椅子，我们多一个人。"
+      }
+    ]
+  },
+  {
+    "word": "Could you pull two tables together?",
+    "explains": "能把两张桌拼起来吗？",
+    "examples": [
+      {
+        "english": "Could you pull two tables together for our party of six?",
+        "chinese": "能把两张桌拼起来吗，我们六个人。"
+      }
+    ]
+  },
+  {
+    "word": "Is the kitchen still open?",
+    "explains": "厨房还营业吗？",
+    "examples": [
+      {
+        "english": "Is the kitchen still open at nine thirty?",
+        "chinese": "九点半厨房还营业吗？"
+      }
+    ]
+  },
+  {
+    "word": "What's the last order time?",
+    "explains": "最后点单时间是几点？",
+    "examples": [
+      {
+        "english": "What's the last order time for the kitchen tonight?",
+        "chinese": "今晚厨房最后点单时间是几点？"
+      }
+    ]
+  },
+  {
+    "word": "Do you take walk-ins?",
+    "explains": "接受直接到店的客人吗？",
+    "examples": [
+      {
+        "english": "Do you take walk-ins on weekends, or is booking needed?",
+        "chinese": "周末接受直接到店的客人吗，还是必须预订？"
+      }
+    ]
+  },
+  {
+    "word": "Could we put our name on the waiting list?",
+    "explains": "我们能登记等位吗？",
+    "examples": [
+      {
+        "english": "Could we put our name on the waiting list for two?",
+        "chinese": "我们能登记等位，两个人吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you call us when a table is free?",
+    "explains": "有空桌时能叫我们吗？",
+    "examples": [
+      {
+        "english": "Could you call us when a table is free? We'll wait nearby.",
+        "chinese": "有空桌时能叫我们吗？我们在附近等。"
+      }
+    ]
+  },
+  {
+    "word": "Do you have a children's menu?",
+    "explains": "有儿童菜单吗？",
+    "examples": [
+      {
+        "english": "Do you have a children's menu, and a small spoon?",
+        "chinese": "有儿童菜单和小勺子吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a bottle warmer for the baby?",
+    "explains": "有温奶器吗？",
+    "examples": [
+      {
+        "english": "Is there a bottle warmer for the baby we can use?",
+        "chinese": "有给婴儿用的温奶器吗？"
+      }
+    ]
+  },
+  {
+    "word": "Which dishes are good for sharing?",
+    "explains": "哪些菜适合分享？",
+    "examples": [
+      {
+        "english": "Which dishes are good for sharing among four people?",
+        "chinese": "哪些菜适合四个人分享？"
+      }
+    ]
+  },
+  {
+    "word": "What are your most popular dishes?",
+    "explains": "你们最畅销的菜是什么？",
+    "examples": [
+      {
+        "english": "What are your most popular dishes for first-time visitors?",
+        "chinese": "你们最畅销的菜是什么，适合第一次来的人？"
+      }
+    ]
+  },
+  {
+    "word": "What's this dish made of?",
+    "explains": "这道菜是用什么做的？",
+    "examples": [
+      {
+        "english": "What's this dish made of? I have a shellfish allergy.",
+        "chinese": "这道菜是用什么做的？我对贝类过敏。"
+      }
+    ]
+  },
+  {
+    "word": "Does this contain nuts?",
+    "explains": "这个含坚果吗？",
+    "examples": [
+      {
+        "english": "Does this contain nuts? My son is allergic.",
+        "chinese": "这个含坚果吗？我儿子过敏。"
+      }
+    ]
+  },
+  {
+    "word": "Is there any pork in it?",
+    "explains": "里面有猪肉吗？",
+    "examples": [
+      {
+        "english": "Is there any pork in it, or is it a pork-free dish?",
+        "chinese": "里面有猪肉吗，还是不含猪肉？"
+      }
+    ]
+  },
+  {
+    "word": "Can you make it without garlic?",
+    "explains": "能不放蒜吗？",
+    "examples": [
+      {
+        "english": "Can you make it without garlic or onion, please?",
+        "chinese": "能不放蒜和洋葱吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you make it mild for a child?",
+    "explains": "能给孩子做得不辣吗？",
+    "examples": [
+      {
+        "english": "Could you make it mild for a child, with sauce on the side?",
+        "chinese": "能给孩子做不辣吗，酱汁放边上。"
+      }
+    ]
+  },
+  {
+    "word": "Is the soup served hot or cold?",
+    "explains": "这汤是热的还是凉的？",
+    "examples": [
+      {
+        "english": "Is the soup served hot or cold in this weather?",
+        "chinese": "这种天气这汤是热的还是凉的？"
+      }
+    ]
+  },
+  {
+    "word": "Does the set meal include a drink?",
+    "explains": "套餐包含饮料吗？",
+    "examples": [
+      {
+        "english": "Does the set meal include a drink, or is that extra?",
+        "chinese": "套餐包含饮料吗，还是另收费？"
+      }
+    ]
+  },
+  {
+    "word": "What sides come with the steak?",
+    "explains": "牛排配什么配菜？",
+    "examples": [
+      {
+        "english": "What sides come with the steak, and can I swap them?",
+        "chinese": "牛排配什么配菜，能换吗？"
+      }
+    ]
+  },
+  {
+    "word": "Can I substitute the fries for a salad?",
+    "explains": "能把薯条换成沙拉吗？",
+    "examples": [
+      {
+        "english": "Can I substitute the fries for a salad without extra charge?",
+        "chinese": "能把薯条换成沙拉且不另收费吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is the fish fresh today?",
+    "explains": "今天的鱼是新鲜的吗？",
+    "examples": [
+      {
+        "english": "Is the fish fresh today, or was it frozen?",
+        "chinese": "今天的鱼是新鲜的吗，还是冻过的？"
+      }
+    ]
+  },
+  {
+    "word": "How long will the main course take?",
+    "explains": "主菜要多久？",
+    "examples": [
+      {
+        "english": "How long will the main course take? We're in a bit of a hurry.",
+        "chinese": "主菜要多久？我们有点赶时间。"
+      }
+    ]
+  },
+  {
+    "word": "Could you bring the kids' food first?",
+    "explains": "能先上孩子的菜吗？",
+    "examples": [
+      {
+        "english": "Could you bring the kids' food first so they don't get restless?",
+        "chinese": "能先上孩子的菜吗，免得他们坐不住。"
+      }
+    ]
+  },
+  {
+    "word": "Could you bring everything together?",
+    "explains": "能把菜一起上吗？",
+    "examples": [
+      {
+        "english": "Could you bring everything together for our group photo?",
+        "chinese": "能把菜一起上吗，我们要合影。"
+      }
+    ]
+  },
+  {
+    "word": "Could you hold the appetizers until we finish?",
+    "explains": "前菜能等我们吃完再上吗？",
+    "examples": [
+      {
+        "english": "Could you hold the appetizers until we finish the soup?",
+        "chinese": "前菜能等我们喝完汤再上吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we get some more bread, please?",
+    "explains": "能再给我们点面包吗？",
+    "examples": [
+      {
+        "english": "Could we get some more bread, please? It's delicious.",
+        "chinese": "能再给我们点面包吗？很好吃。"
+      }
+    ]
+  },
+  {
+    "word": "Could you refill our water glasses?",
+    "explains": "能给我们续水吗？",
+    "examples": [
+      {
+        "english": "Could you refill our water glasses when you have a moment?",
+        "chinese": "你有空时能给我们续下水吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a charge for refills?",
+    "explains": "续杯要收费吗？",
+    "examples": [
+      {
+        "english": "Is there a charge for refills on soda or tea?",
+        "chinese": "汽水或茶续杯要收费吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we get some extra napkins?",
+    "explains": "能再给我们点餐巾纸吗？",
+    "examples": [
+      {
+        "english": "Could we get some extra napkins and a fork?",
+        "chinese": "能再给我们点餐巾纸和一把叉子吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you bring a small plate for sharing?",
+    "explains": "能拿个小盘子来分食吗？",
+    "examples": [
+      {
+        "english": "Could you bring a small plate for sharing the dessert?",
+        "chinese": "能拿个小盘子来分甜点吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we move to a quieter table?",
+    "explains": "我们能换到安静点的桌吗？",
+    "examples": [
+      {
+        "english": "Could we move to a quieter table? It's hard to hear.",
+        "chinese": "我们能换到安静点的桌吗？太吵听不清。"
+      }
+    ]
+  },
+  {
+    "word": "The dish is not what I ordered.",
+    "explains": "这道菜不是我点的",
+    "examples": [
+      {
+        "english": "Sorry, the dish is not what I ordered; I asked for the pasta.",
+        "chinese": "抱歉，这道菜不是我点的，我要的是意面。"
+      }
+    ]
+  },
+  {
+    "word": "Could you take this back and reheat it?",
+    "explains": "能把这个拿回去热一下吗？",
+    "examples": [
+      {
+        "english": "Could you take this back and reheat it? It's gone cold.",
+        "chinese": "能把这个拿回去热一下吗？已经凉了。"
+      }
+    ]
+  },
+  {
+    "word": "This is too salty for me.",
+    "explains": "这个对我来说太咸了",
+    "examples": [
+      {
+        "english": "This is too salty for me; could you ask the kitchen?",
+        "chinese": "这个对我来说太咸了，能问下厨房吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you bring the dressing on the side?",
+    "explains": "能把酱汁放边上吗？",
+    "examples": [
+      {
+        "english": "Could you bring the dressing on the side for the salad?",
+        "chinese": "能把沙拉的酱汁放边上吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we have the dessert menu?",
+    "explains": "能给我们甜点菜单吗？",
+    "examples": [
+      {
+        "english": "Could we have the dessert menu and a coffee?",
+        "chinese": "能给我们甜点菜单和一杯咖啡吗？"
+      }
+    ]
+  },
+  {
+    "word": "Do you have decaf coffee?",
+    "explains": "有低因咖啡吗？",
+    "examples": [
+      {
+        "english": "Do you have decaf coffee, or only regular?",
+        "chinese": "有低因咖啡吗，还是只有普通的？"
+      }
+    ]
+  },
+  {
+    "word": "Could I have my coffee with the dessert?",
+    "explains": "能把咖啡和甜点一起上吗？",
+    "examples": [
+      {
+        "english": "Could I have my coffee with the dessert, please?",
+        "chinese": "能把咖啡和甜点一起上吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we split the bill three ways?",
+    "explains": "我们能三份平摊吗？",
+    "examples": [
+      {
+        "english": "Could we split the bill three ways, please?",
+        "chinese": "我们能三份平摊账单吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we pay separately?",
+    "explains": "我们能分开付吗？",
+    "examples": [
+      {
+        "english": "Could we pay separately? We each had the set lunch.",
+        "chinese": "我们能分开付吗？我们都点了套餐。"
+      }
+    ]
+  },
+  {
+    "word": "Could you break the bill for each person?",
+    "explains": "能把账单按人分开吗？",
+    "examples": [
+      {
+        "english": "Could you break the bill for each person at the table?",
+        "chinese": "能把账单按桌上每人分开吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is service included in the bill?",
+    "explains": "账单含服务费吗？",
+    "examples": [
+      {
+        "english": "Is service included in the bill, or should we tip extra?",
+        "chinese": "账单含服务费吗，还是我们该另给小费？"
+      }
+    ]
+  },
+  {
+    "word": "Is tipping expected here?",
+    "explains": "这里需要给小费吗？",
+    "examples": [
+      {
+        "english": "Is tipping expected here, or is it not usual?",
+        "chinese": "这里要给小费吗，还是不习惯？"
+      }
+    ]
+  },
+  {
+    "word": "Could we pay by card or is it cash only?",
+    "explains": "能刷卡还是只收现金？",
+    "examples": [
+      {
+        "english": "Could we pay by card or is it cash only tonight?",
+        "chinese": "今晚能刷卡还是只收现金？"
+      }
+    ]
+  },
+  {
+    "word": "Could you give me a receipt with the total?",
+    "explains": "能给我一张带总额的收据吗？",
+    "examples": [
+      {
+        "english": "Could you give me a receipt with the total for my expenses?",
+        "chinese": "能给我一张带总额的收据吗？我要报销。"
+      }
+    ]
+  },
+  {
+    "word": "Could you call a taxi for us after dinner?",
+    "explains": "饭后能给我们叫辆出租车吗？",
+    "examples": [
+      {
+        "english": "Could you call a taxi for us after dinner?",
+        "chinese": "饭后能给我们叫辆出租车吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a bar we can wait at?",
+    "explains": "有酒吧可以等位吗？",
+    "examples": [
+      {
+        "english": "Is there a bar we can wait at until our table is ready?",
+        "chinese": "有酒吧可以等位吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we take the rest of this home?",
+    "explains": "剩下的能带回家吗？",
+    "examples": [
+      {
+        "english": "Could we take the rest of this home in a box?",
+        "chinese": "剩下的能装盒带回家吗？"
+      }
+    ]
+  },
+  {
+    "word": "Does the box cost extra?",
+    "explains": "打包盒另收费吗？",
+    "examples": [
+      {
+        "english": "Does the box cost extra, or is it free for leftovers?",
+        "chinese": "打包盒另收费吗，还是剩菜打包免费？"
+      }
+    ]
+  },
+  {
+    "word": "Could you pack the sauce separately?",
+    "explains": "能把酱汁分开打包吗？",
+    "examples": [
+      {
+        "english": "Could you pack the sauce separately so it doesn't spill?",
+        "chinese": "能把酱汁分开打包以免洒出来吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you label the containers for me?",
+    "explains": "能在盒子上给我标注一下吗？",
+    "examples": [
+      {
+        "english": "Could you label the containers for me so I know what's what?",
+        "chinese": "能在盒子上给我标注一下吗，我好知道哪个是哪个？"
+      }
+    ]
+  },
+  {
+    "word": "We ordered delivery; is it on its way?",
+    "explains": "我们点了外卖，在路上了吗？",
+    "examples": [
+      {
+        "english": "We ordered delivery; is it on its way, or is there a delay?",
+        "chinese": "我们点了外卖，在路上了吗，还是延误了？"
+      }
+    ]
+  },
+  {
+    "word": "The delivery app says the food is late.",
+    "explains": "外卖软件显示餐迟到了",
+    "examples": [
+      {
+        "english": "The delivery app says the food is late; could you check with the kitchen?",
+        "chinese": "外卖软件显示餐迟到了，能跟厨房确认一下吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you mark the order as no dairy?",
+    "explains": "能把订单标注为不含乳制品吗？",
+    "examples": [
+      {
+        "english": "Could you mark the order as no dairy for one guest?",
+        "chinese": "能把订单标注为一位客人不含乳制品吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you include extra chopsticks?",
+    "explains": "能多放双筷子吗？",
+    "examples": [
+      {
+        "english": "Could you include extra chopsticks for two people?",
+        "chinese": "能给两人多放双筷子吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you cancel the second dish we just added?",
+    "explains": "能取消我们刚加的第二道菜吗？",
+    "examples": [
+      {
+        "english": "Could you cancel the second dish we just added? We were too quick.",
+        "chinese": "能取消我们刚加的第二道菜吗？我们点得太快。"
+      }
+    ]
+  },
+  {
+    "word": "Could we get a highchair by the table?",
+    "explains": "能在桌边放个儿童高脚椅吗？",
+    "examples": [
+      {
+        "english": "Could we get a highchair by the table, if one is free?",
+        "chinese": "如果空着，能在桌边放个儿童高脚椅吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a changing table in the restroom?",
+    "explains": "洗手间有尿布台吗？",
+    "examples": [
+      {
+        "english": "Is there a changing table in the restroom for the baby?",
+        "chinese": "洗手间有给婴儿换尿布的台子吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you warm this milk for us?",
+    "explains": "能帮我们温一下奶吗？",
+    "examples": [
+      {
+        "english": "Could you warm this bottle of milk for us?",
+        "chinese": "能帮我们温一下这瓶奶吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we have a spoon and a small bowl?",
+    "explains": "能给我们一把勺子和一个小碗吗？",
+    "examples": [
+      {
+        "english": "Could we have a spoon and a small bowl for the soup?",
+        "chinese": "能给我们一把勺子和一个小碗喝汤吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is this dish served with rice or noodles?",
+    "explains": "这道菜配米饭还是面条？",
+    "examples": [
+      {
+        "english": "Is this dish served with rice or noodles by default?",
+        "chinese": "这道菜默认配米饭还是面条？"
+      }
+    ]
+  },
+  {
+    "word": "Could you make the noodles softer?",
+    "explains": "能把面煮软一点吗？",
+    "examples": [
+      {
+        "english": "Could you make the noodles softer for my mother?",
+        "chinese": "能给我妈妈把面煮软一点吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could I have the noodles without the broth?",
+    "explains": "面可以不要汤吗？",
+    "examples": [
+      {
+        "english": "Could I have the noodles without the broth and a side of sauce?",
+        "chinese": "面可以不要汤，另配蘸酱吗？"
+      }
+    ]
+  },
+  {
+    "word": "What's in the house special sauce?",
+    "explains": "招牌酱料里有什么？",
+    "examples": [
+      {
+        "english": "What's in the house special sauce? Any peanuts?",
+        "chinese": "招牌酱料里有什么？有花生吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is the salad dressing made with sesame oil?",
+    "explains": "沙拉酱里有芝麻油吗？",
+    "examples": [
+      {
+        "english": "Is the salad dressing made with sesame oil? I'm allergic.",
+        "chinese": "沙拉酱里有芝麻油吗？我过敏。"
+      }
+    ]
+  },
+  {
+    "word": "How big is the portion?",
+    "explains": "份量有多大？",
+    "examples": [
+      {
+        "english": "How big is the portion? Is it enough for two?",
+        "chinese": "份量有多大？够两个人吃吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is this dish enough for one person?",
+    "explains": "这道菜够一个人吃吗？",
+    "examples": [
+      {
+        "english": "Is this dish enough for one person or should we order another?",
+        "chinese": "这道菜够一个人吃吗，还是应该再点一道？"
+      }
+    ]
+  },
+  {
+    "word": "Could we order half a portion?",
+    "explains": "我们能点半份吗？",
+    "examples": [
+      {
+        "english": "Could we order half a portion of the roast duck?",
+        "chinese": "烤鸭能点半份吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a lunch special today?",
+    "explains": "今天有午餐特价吗？",
+    "examples": [
+      {
+        "english": "Is there a lunch special today, and what does it include?",
+        "chinese": "今天有午餐特价吗，包含什么？"
+      }
+    ]
+  },
+  {
+    "word": "Does the lunch special come with soup?",
+    "explains": "午餐特价附汤吗？",
+    "examples": [
+      {
+        "english": "Does the lunch special come with soup and tea?",
+        "chinese": "午餐特价附汤和茶吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we get the check when we're ready?",
+    "explains": "我们准备结账时能拿账单来吗？",
+    "examples": [
+      {
+        "english": "Could we get the check when we're ready, not now?",
+        "chinese": "我们准备结账时再拿账单来，不是现在。"
+      }
+    ]
+  },
+  {
+    "word": "Could you give us ten more minutes?",
+    "explains": "能再给我们十分钟吗？",
+    "examples": [
+      {
+        "english": "Could you give us ten more minutes before we order?",
+        "chinese": "我们能再考虑十分钟再点吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you take our order now?",
+    "explains": "现在能给我们点单吗？",
+    "examples": [
+      {
+        "english": "Could you take our order now? We've decided.",
+        "chinese": "现在能给我们点单吗？我们决定了。"
+      }
+    ]
+  },
+  {
+    "word": "We still need a few minutes.",
+    "explains": "我们还需要几分钟",
+    "examples": [
+      {
+        "english": "We still need a few minutes; could you come back?",
+        "chinese": "我们还需要几分钟，能等会儿再来吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is the table by the window free now?",
+    "explains": "靠窗的桌现在空着吗？",
+    "examples": [
+      {
+        "english": "Is the table by the window free now, or still held?",
+        "chinese": "靠窗的桌现在空着吗，还是被占着？"
+      }
+    ]
+  },
+  {
+    "word": "Do you have a private room for eight?",
+    "explains": "有八人的包厢吗？",
+    "examples": [
+      {
+        "english": "Do you have a private room for eight for Saturday evening?",
+        "chinese": "周六晚上有八人的包厢吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a minimum spend for the private room?",
+    "explains": "包厢有最低消费吗？",
+    "examples": [
+      {
+        "english": "Is there a minimum spend for the private room?",
+        "chinese": "包厢有最低消费吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you split the bill evenly?",
+    "explains": "能平摊账单吗？",
+    "examples": [
+      {
+        "english": "Could you split the bill evenly between four people?",
+        "chinese": "能四个人平摊账单吗？"
+      }
+    ]
+  },
+  {
+    "word": "The total seems higher than our order.",
+    "explains": "总额好像比我们点的贵",
+    "examples": [
+      {
+        "english": "The total seems higher than our order; could you check it?",
+        "chinese": "总额好像比我们点的贵，能核对一下吗？"
+      }
+    ]
+  },
+  {
+    "word": "We didn't order this item.",
+    "explains": "我们没点这个菜",
+    "examples": [
+      {
+        "english": "We didn't order this item; could you please remove it?",
+        "chinese": "我们没点这个菜，能去掉吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you separate the tea charge?",
+    "explains": "能把茶位费单独列吗？",
+    "examples": [
+      {
+        "english": "Could you separate the tea charge from the rest of the bill?",
+        "chinese": "能把茶位费和其他费用分开列吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we pay with a gift card?",
+    "explains": "能用礼品卡付吗？",
+    "examples": [
+      {
+        "english": "Could we pay with a gift card and cash for the rest?",
+        "chinese": "能用礼品卡付，其余付现金吗？"
+      }
+    ]
+  },
+  {
+    "word": "Where do we leave the tray?",
+    "explains": "餐盘放在哪里？",
+    "examples": [
+      {
+        "english": "Where do we leave the tray when we're finished?",
+        "chinese": "吃完后餐盘放在哪里？"
+      }
+    ]
+  },
+  {
+    "word": "Is this counter order or table service?",
+    "explains": "是柜台点单还是桌边服务？",
+    "examples": [
+      {
+        "english": "Is this counter order or table service? We're new here.",
+        "chinese": "这是柜台点单还是桌边服务？我们是第一次来。"
+      }
+    ]
+  },
+  {
+    "word": "Do you have an English menu?",
+    "explains": "有英文菜单吗？",
+    "examples": [
+      {
+        "english": "Do you have an English menu, or photos of the dishes?",
+        "chinese": "有英文菜单吗，或者菜的照片？"
+      }
+    ]
+  },
+  {
+    "word": "Could you recommend something not too spicy?",
+    "explains": "能推荐不太辣的菜吗？",
+    "examples": [
+      {
+        "english": "Could you recommend something not too spicy for a child?",
+        "chinese": "能推荐一道不太辣、适合孩子的菜吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we get some extra ice on the side?",
+    "explains": "能另外多给点冰吗？",
+    "examples": [
+      {
+        "english": "Could we get some extra ice on the side for the drinks?",
+        "chinese": "能另外多给点冰放饮料里吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is the juice freshly squeezed?",
+    "explains": "果汁是鲜榨的吗？",
+    "examples": [
+      {
+        "english": "Is the juice freshly squeezed or from a bottle?",
+        "chinese": "果汁是鲜榨的还是瓶装的？"
+      }
+    ]
+  },
+  {
+    "word": "Could you leave the sugar out of the tea?",
+    "explains": "茶里能不放糖吗？",
+    "examples": [
+      {
+        "english": "Could you leave the sugar out of the tea, please?",
+        "chinese": "茶里能不放糖吗？"
+      }
+    ]
+  },
+  {
+    "word": "Does the hot pot come with a dipping sauce?",
+    "explains": "火锅配蘸料吗？",
+    "examples": [
+      {
+        "english": "Does the hot pot come with a dipping sauce, or do we mix our own?",
+        "chinese": "火锅配蘸料吗，还是我们自己调？"
+      }
+    ]
+  },
+  {
+    "word": "Could we get two sets of chopsticks and a ladle?",
+    "explains": "能给我们两双筷子和一个勺吗？",
+    "examples": [
+      {
+        "english": "Could we get two sets of chopsticks and a ladle for the pot?",
+        "chinese": "能给我们两双筷子和一个汤勺吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is this dish served cold as an appetizer?",
+    "explains": "这道菜是作为前菜的凉菜吗？",
+    "examples": [
+      {
+        "english": "Is this dish served cold as an appetizer or hot as a main?",
+        "chinese": "这道菜是作为前菜的凉菜，还是热的主菜？"
+      }
+    ]
+  },
+  {
+    "word": "Could you bring the rice at the end?",
+    "explains": "米饭能最后上吗？",
+    "examples": [
+      {
+        "english": "Could you bring the rice at the end with the stir-fry?",
+        "chinese": "能最后把米饭和炒菜一起上吗？"
+      }
+    ]
+  },
+  {
+    "word": "Do you have brown rice instead of white?",
+    "explains": "有糙米代替白米吗？",
+    "examples": [
+      {
+        "english": "Do you have brown rice instead of white, for a small extra?",
+        "chinese": "有糙米代替白米吗，加一点钱？"
+      }
+    ]
+  },
+  {
+    "word": "Could I have the sauce in a separate bowl?",
+    "explains": "能把酱料放单独的碗里吗？",
+    "examples": [
+      {
+        "english": "Could I have the sauce in a separate bowl so it stays crisp?",
+        "chinese": "能把酱料放单独的碗里，保持酥脆吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is the grill table available tonight?",
+    "explains": "今晚有烤桌吗？",
+    "examples": [
+      {
+        "english": "Is the grill table available tonight for two?",
+        "chinese": "今晚有两人用的烤桌吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you show us how to grill this?",
+    "explains": "能教我们怎么烤这个吗？",
+    "examples": [
+      {
+        "english": "Could you show us how to grill this cut of meat?",
+        "chinese": "能教我们怎么烤这块肉吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could we get a second round of drinks?",
+    "explains": "能再点一轮饮料吗？",
+    "examples": [
+      {
+        "english": "Could we get a second round of drinks when you're free?",
+        "chinese": "你有空时能再点一轮饮料吗？"
+      }
+    ]
+  }
+]

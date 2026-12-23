@@ -511,9 +511,8 @@ const nextMonth = () => {
 .sign-btn {
   width: 100%;
   height: 100rpx;
-  /* 品牌渐变保持亮色值（暗色下也不变），故文字保留白色 */
-  background: var(--sr-header-grad);
-  color: #fff;
+  background: var(--sr-primary);
+  color: var(--sr-on-primary);
   border-radius: 50rpx;
   font-size: 36rpx;
   border: none;
@@ -521,7 +520,8 @@ const nextMonth = () => {
 }
 
 .sign-btn.signed {
-  background: #ccc;
+  background: var(--sr-card-2);
+  color: var(--sr-text-2);
 }
 
 .sign-reward {

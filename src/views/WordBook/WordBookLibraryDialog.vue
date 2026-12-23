@@ -18,6 +18,17 @@
       <p>导入其他用户分享的词集文件，会创建一本可编辑的新词集。</p>
     </section>
 
+    <section v-if="aiAssistantEnabled" class="library-section">
+      <div class="section-heading">
+        <h3>AI 词集</h3>
+        <div class="ai-book-actions">
+          <AiInlineAction label="生成词集" data-testid="wordbook-library-ai-generate" @click="openAiBook('generate')"/>
+          <AiInlineAction label="修正词集" data-testid="wordbook-library-ai-fix" @click="openAiBook('fix')"/>
+        </div>
+      </div>
+      <p>描述主题一键生成带章节与学习页的词集；也可以让 AI 检查并修正已有词集的拼写、释义、音标等错误。</p>
+    </section>
+
     <section class="library-section">
       <h3>内置示例</h3>
       <p>用于立即体验和学习编排方式，也可以直接编辑、删除。</p>
@@ -32,6 +43,12 @@
         </el-button>
       </article>
     </section>
+    <AiWordBookBookDialog
+        v-model="aiBookDialogVisible"
+        :mode="aiBookMode"
+        @created="openBook"
+        @applied="aiBookDialogVisible = false"
+    />
   </el-dialog>
 </template>
 
@@ -40,6 +57,9 @@ import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getFileAdapter } from '@/adapters/file'
 import { useWordBookStore } from '@/stores/wordBook'
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled'
+import AiInlineAction from '@/components/AiInlineAction.vue'
+import AiWordBookBookDialog from './AiWordBookBookDialog.vue'
 import { trackEvent } from '@/utils/stats'
 import { parseWordBookShareData } from '@/utils/word-book-share'
 import { addWordBookSample } from '@/utils/wordbook-seed'
@@ -53,10 +73,18 @@ const emit = defineEmits<{
 }>()
 
 const store = useWordBookStore()
+const aiAssistantEnabled = useAiAssistantEnabled()
+const aiBookDialogVisible = ref(false)
+const aiBookMode = ref<'generate' | 'fix'>('generate')
 const bookName = ref('我的词集')
 const creating = ref(false)
 const importing = ref(false)
 const busy = ref(false)
+
+function openAiBook(mode: 'generate' | 'fix') {
+  aiBookMode.value = mode
+  aiBookDialogVisible.value = true
+}
 
 function hasBook(name: string): boolean {
   return store.sortedBooks.some(book => book.name === name)
@@ -186,6 +214,16 @@ h3 {
     margin-top: 6px;
     color: var(--utools-text-secondary);
     font-size: 12px;
+  }
+}
+
+.ai-book-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  :deep(.ai-inline-action) {
+    margin-left: 0;
   }
 }
 </style>

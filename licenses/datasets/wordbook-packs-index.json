@@ -1,0 +1,21 @@
+{
+  "id": "wordbook-pack:index",
+  "kind": "wordbook-pack",
+  "files": [
+    "public/wordbook-packs/index.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": false,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "由 scripts/build-wordbook-content-packs.cjs 根据已登记的项目自写源包自动生成的内容包元数据清单"
+}

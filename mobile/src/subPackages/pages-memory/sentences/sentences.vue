@@ -124,6 +124,7 @@ import { ref, computed, onMounted } from 'vue'
 import { onShow } from '@dcloudio/uni-app'
 import { useSentences } from '@/stores/useSentences'
 import type { MobileSentence } from '@/stores/useSentences'
+import { DANGER_CONFIRM_COLOR } from '@/utils/ui-colors'
 
 const store = useSentences()
 
@@ -221,7 +222,7 @@ function onDelete(s: MobileSentence) {
   uni.showModal({
     title: '删除句子',
     content: '删除后不可恢复，确定吗？',
-    confirmColor: '#c0564f',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: (res) => {
       if (!res.confirm) return
       store.deleteSentence(s.id)
@@ -239,19 +240,19 @@ function onDelete(s: MobileSentence) {
 }
 
 .header {
-  background: var(--sr-header-grad);
+  background: var(--sr-primary);
   padding: 60rpx 40rpx 40rpx;
   text-align: center;
 }
 .title {
   font-size: 40rpx;
   font-weight: bold;
-  color: #fff;
+  color: var(--sr-on-primary);
   display: block;
 }
 .subtitle {
   font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--sr-on-primary);
   margin-top: 8rpx;
   display: block;
 }

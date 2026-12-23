@@ -15,6 +15,7 @@ const hoisted = vi.hoisted(() => ({
   docsMap: new Map<string, any>(),
   downloaded: null as null | { data: any; fileName: string },
   whenIdle: vi.fn(async () => {}),
+  failPutIds: new Set<string>(),
   decryptSecret: vi.fn(async (value: string) => value),
   encryptSecret: vi.fn(async (value: string) => value ? `enc:v1:${value}` : value),
   hasSecretCrypto: vi.fn(() => false),
@@ -26,6 +27,7 @@ vi.mock('@/adapters/db', () => ({
       Array.from(hoisted.docsMap.values()).filter(d => String(d._id).startsWith(prefix)),
     get: (id: string) => hoisted.docsMap.get(id) ?? null,
     put: (doc: any) => {
+      if (hoisted.failPutIds.has(doc._id)) return { ok: false, id: doc._id, error: true, message: 'quota exceeded' }
       hoisted.docsMap.set(doc._id, doc)
       return { ok: true, id: doc._id }
     },
@@ -133,7 +135,7 @@ describe('local-backup', () => {
 
     const res = await applyLocalBackup(backup)
 
-    expect(res).toEqual({ docs: 2, bulk: 1 })
+    expect(res).toEqual({ docs: 2, bulk: 1, failedDocs: 0, failedBulk: 0 })
     // 覆盖写沿用本端现有 _rev，丢弃备份里的旧 _rev
     const userSet = hoisted.docsMap.get('user-set')
     expect(userSet._rev).toBe('9-local')
@@ -187,7 +189,7 @@ describe('local-backup', () => {
 
     const res = await applyLocalBackup(backup)
 
-    expect(res).toEqual({ docs: 1, bulk: 0 })
+    expect(res).toEqual({ docs: 1, bulk: 0, failedDocs: 0, failedBulk: 0 })
     // 文档按原样（含内联 dataURL）写回同步库——getPalaceImagesDoc 的旧版迁移会异步转本机
     expect(hoisted.docsMap.get('memory_palace_images:p1').images['0']).toBe('data:image/webp;base64,DDD')
   })
@@ -263,5 +265,30 @@ describe('local-backup', () => {
     } finally {
       delete (Object.prototype as any)['bulk:constructor']
     }
+  })
+})
+
+describe('applyLocalBackup 部分失败安全', () => {
+  beforeEach(() => {
+    hoisted.docsMap.clear()
+    hoisted.failPutIds.clear()
+    hoisted.hasSecretCrypto.mockReturnValue(false)
+    _setStoreLocalOnlyForTest(false)
+  })
+
+  it('部分文档写入失败返回 failedDocs 计数且继续恢复其余文档，不中断整批', async () => {
+    hoisted.failPutIds.add('doc_bad')
+    const backup = makeBackup({
+      docs: [
+        { _id: 'doc_ok_1', type: 'number_memory_entry', v: 1 },
+        { _id: 'doc_bad', type: 'number_memory_entry', v: 2 },
+        { _id: '', type: 'number_memory_entry', v: 3 },
+      ] as any,
+    })
+    const res = await applyLocalBackup(backup)
+    expect(res.docs).toBe(1)
+    expect(res.failedDocs).toBe(1)
+    expect(hoisted.docsMap.has('doc_ok_1')).toBe(true)
+    expect(hoisted.docsMap.has('doc_bad')).toBe(false)
   })
 })

@@ -26,14 +26,26 @@
       </template>
     </div>
     <template #footer>
-      <el-button @click="emit('update:modelValue', false)">取消</el-button>
+      <div class="picker-footer-actions">
+        <el-button
+            v-if="aiAssistantEnabled"
+            plain
+            :icon="MagicStick"
+            data-testid="wordbook-picker-ai-generate"
+            @click="emit('ai-generate')"
+        >生成词卡</el-button>
+        <span class="picker-footer-spacer"></span>
+        <el-button @click="emit('update:modelValue', false)">取消</el-button>
+      </div>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { MagicStick } from '@element-plus/icons-vue'
 import { useWordsStore } from '@/stores/words'
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled'
 import type { Word } from '@/types/words'
 
 const props = defineProps<{
@@ -43,7 +55,9 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'update:modelValue', value: boolean): void
   (e: 'select', word: Word): void
+  (e: 'ai-generate'): void
 }>()
+const aiAssistantEnabled = useAiAssistantEnabled()
 
 const wordsStore = useWordsStore()
 const keyword = ref('')
@@ -192,5 +206,15 @@ function addCustom() {
 .existing-tip {
   color: var(--utools-warning);
   font-size: 13px;
+}
+
+.picker-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.picker-footer-spacer {
+  flex: 1;
 }
 </style>

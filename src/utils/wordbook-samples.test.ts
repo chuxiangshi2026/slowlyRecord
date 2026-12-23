@@ -62,8 +62,10 @@ describe('内置示例词集', () => {
 
   it('每个学习页都有构词/演变说明，关键派生词带词条备注、例句和记忆点', () => {
     const pages = WORDBOOK_SAMPLES.flatMap(book => book.chapters.flatMap(chapter => chapter.pages))
-    const patternPages = new Set((WORDBOOK_SAMPLES.find(book => book.name === '固定句式')?.chapters || [])
-      .flatMap(chapter => chapter.pages))
+    const patternPages = new Set(
+      ['固定句式', '高频场景句式扩展册'].flatMap(name =>
+        (WORDBOOK_SAMPLES.find(book => book.name === name)?.chapters || []).flatMap(chapter => chapter.pages)),
+    )
     for (const page of pages) {
       expect(page.note?.trim(), `${page.keyValue} 缺少页面说明`).toBeTruthy()
     }
@@ -80,6 +82,48 @@ describe('内置示例词集', () => {
     expect(interaction?.memoryTip).toContain('interact')
     expect(words.find(word => word.text === 'transportation')?.note).toContain('transport')
     expect(words.find(word => word.text === 'internet')?.note).toContain('inter-')
+  })
+
+  it('原 5 本示例的书名顺序、章节名与词条基线保持不变', () => {
+    expect(WORDBOOK_SAMPLES.slice(0, 5).map(book => book.name)).toEqual(['词根册', '词缀册', '拼写组合册', '场景名词', '固定句式'])
+    expect(WORDBOOK_SAMPLES.slice(0, 5).map(book => book.chapters.map(chapter => chapter.name))).toEqual([
+      ['核心词根', '进阶词根'],
+      ['常用前缀', '常用后缀'],
+      ['元音组合', '辅音组合', '特殊拼写'],
+      ['身体', '日常物品', '酒店'],
+      ['确认与状态', '常用疑问词', '礼貌请求'],
+    ])
+    expect(WORDBOOK_SAMPLES.slice(0, 5).map(book =>
+      book.chapters.reduce((pages, chapter) => pages + chapter.pages.length, 0))).toEqual([21, 26, 23, 3, 13])
+    expect(WORDBOOK_SAMPLES.slice(0, 5).map(book =>
+      book.chapters.reduce((words, chapter) => words + chapter.pages.reduce((sum, page) => sum + page.words.length, 0), 0))).toEqual([132, 182, 184, 24, 67])
+  })
+
+  it('新增 5 本英语内置示例，学习页为文本主题且带页面说明', () => {
+    const expected = [
+      ['场景词汇扩展册', 12, 12, 120],
+      ['高频场景句式扩展册', 10, 10, 50],
+      ['高频动词册', 6, 6, 60],
+      ['易混词与形近词册', 3, 6, 30],
+      ['词形变化与不规则变化册', 4, 8, 80],
+    ]
+    expect(WORDBOOK_SAMPLES.slice(5).map(book => book.name)).toEqual(expected.map(item => item[0]))
+    for (const [name, chapters, pages, words] of expected) {
+      const book = WORDBOOK_SAMPLES.find(item => item.name === name)!
+      expect(book.language).toBe('en')
+      expect(book.chapters).toHaveLength(chapters)
+      expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0)).toBe(pages)
+      expect(book.chapters.reduce((sum, chapter) => sum + chapter.pages.reduce((total, page) => total + page.words.length, 0), 0)).toBe(words)
+      for (const page of book.chapters.flatMap(chapter => chapter.pages)) {
+        expect(page.keyType).toBe('text')
+        expect(page.language).toBe('en')
+        expect(page.note?.trim()).toBeTruthy()
+        expect(page.words.length).toBeGreaterThanOrEqual(4)
+        for (const word of page.words) {
+          expect(word.entryId).toMatch(/^sample_[a-z0-9_]+$/)
+        }
+      }
+    }
   })
 
   it('interact 派生页紧跟在 inter 页之后', () => {

@@ -1,0 +1,4734 @@
+[
+  {
+    "word": "break down",
+    "phonetic": "/breɪk daʊn/",
+    "explains": "v. 分解；发生故障；崩溃",
+    "freq": 486
+  },
+  {
+    "word": "break up",
+    "phonetic": "/breɪk ʌp/",
+    "explains": "v. 分手；解散；打破",
+    "freq": 486
+  },
+  {
+    "word": "break out",
+    "phonetic": "/breɪk aʊt/",
+    "explains": "v. 爆发；逃脱",
+    "freq": 486
+  },
+  {
+    "word": "break in",
+    "phonetic": "/breɪk ɪn/",
+    "explains": "v. 闯入；打断",
+    "freq": 486
+  },
+  {
+    "word": "break off",
+    "phonetic": "/breɪk ɒf/",
+    "explains": "v. 折断；中断；断绝",
+    "freq": 486
+  },
+  {
+    "word": "break into",
+    "phonetic": "/breɪk ˈɪntuː/",
+    "explains": "v. 闯入；突然开始；打断",
+    "freq": 486
+  },
+  {
+    "word": "bring up",
+    "phonetic": "/brɪŋ ʌp/",
+    "explains": "v. 抚养；提出；呕吐",
+    "freq": 319
+  },
+  {
+    "word": "bring about",
+    "phonetic": "/brɪŋ əˈbaʊt/",
+    "explains": "v. 引起；导致",
+    "freq": 319
+  },
+  {
+    "word": "bring in",
+    "phonetic": "/brɪŋ ɪn/",
+    "explains": "v. 引进；获利；引入",
+    "freq": 319
+  },
+  {
+    "word": "bring back",
+    "phonetic": "/brɪŋ bæk/",
+    "explains": "v. 带回；恢复；使回忆",
+    "freq": 319
+  },
+  {
+    "word": "bring down",
+    "phonetic": "/brɪŋ daʊn/",
+    "explains": "v. 降低；打倒；使倒下",
+    "freq": 319
+  },
+  {
+    "word": "bring forward",
+    "phonetic": "/brɪŋ ˈfɔːwəd/",
+    "explains": "v. 提出；提前",
+    "freq": 931
+  },
+  {
+    "word": "call off",
+    "phonetic": "/kɔːl ɒf/",
+    "explains": "v. 取消",
+    "freq": 161
+  },
+  {
+    "word": "call on",
+    "phonetic": "/kɔːl ɒn/",
+    "explains": "v. 拜访；号召",
+    "freq": 161
+  },
+  {
+    "word": "call up",
+    "phonetic": "/kɔːl ʌp/",
+    "explains": "v. 打电话给；征召；想起",
+    "freq": 161
+  },
+  {
+    "word": "call for",
+    "phonetic": "/kɔːl fɔːr/",
+    "explains": "v. 呼吁；需要；去接",
+    "freq": 161
+  },
+  {
+    "word": "call in",
+    "phonetic": "/kɔːl ɪn/",
+    "explains": "v. 召来；来访；收回",
+    "freq": 161
+  },
+  {
+    "word": "carry out",
+    "phonetic": "/ˈkæri aʊt/",
+    "explains": "v. 执行；实施；完成",
+    "freq": 1019
+  },
+  {
+    "word": "carry on",
+    "phonetic": "/ˈkæri ɒn/",
+    "explains": "v. 继续；进行",
+    "freq": 1019
+  },
+  {
+    "word": "carry forward",
+    "phonetic": "/ˈkæri ˈfɔːwəd/",
+    "explains": "v. 推进；结转",
+    "freq": 1019
+  },
+  {
+    "word": "carry through",
+    "phonetic": "/ˈkæri θruː/",
+    "explains": "v. 完成；使渡过难关",
+    "freq": 1019
+  },
+  {
+    "word": "come across",
+    "phonetic": "/kʌm əˈkrɒs/",
+    "explains": "v. 偶然遇到；被理解",
+    "freq": 818
+  },
+  {
+    "word": "come up with",
+    "phonetic": "/kʌm ʌp wɪð/",
+    "explains": "v. 想出；提出",
+    "freq": 58
+  },
+  {
+    "word": "come in",
+    "phonetic": "/kʌm ɪn/",
+    "explains": "v. 进来；到达；起作用",
+    "freq": 58
+  },
+  {
+    "word": "come out",
+    "phonetic": "/kʌm aʊt/",
+    "explains": "v. 出来；出版；结果是",
+    "freq": 58
+  },
+  {
+    "word": "come up",
+    "phonetic": "/kʌm ʌp/",
+    "explains": "v. 出现；发生；走上前",
+    "freq": 58
+  },
+  {
+    "word": "come about",
+    "phonetic": "/kʌm əˈbaʊt/",
+    "explains": "v. 发生；产生",
+    "freq": 58
+  },
+  {
+    "word": "come along",
+    "phonetic": "/kʌm əˈlɒŋ/",
+    "explains": "v. 一起来；进展；出现",
+    "freq": 531
+  },
+  {
+    "word": "come around",
+    "phonetic": "/kʌm əˈraʊnd/",
+    "explains": "v. 恢复；改变看法；来访",
+    "freq": 187
+  },
+  {
+    "word": "come by",
+    "phonetic": "/kʌm baɪ/",
+    "explains": "v. 获得；顺道拜访",
+    "freq": 106
+  },
+  {
+    "word": "come down",
+    "phonetic": "/kʌm daʊn/",
+    "explains": "v. 下降；降落；传承",
+    "freq": 113
+  },
+  {
+    "word": "come down with",
+    "phonetic": "/kʌm daʊn wɪð/",
+    "explains": "v. 患（病）；染上",
+    "freq": 113
+  },
+  {
+    "word": "come forward",
+    "phonetic": "/kʌm ˈfɔːwəd/",
+    "explains": "v. 主动站出来；自告奋勇",
+    "freq": 931
+  },
+  {
+    "word": "come off",
+    "phonetic": "/kʌm ɒf/",
+    "explains": "v. 脱落；成功举行",
+    "freq": 129
+  },
+  {
+    "word": "come on",
+    "phonetic": "/kʌm ɒn/",
+    "explains": "v. 快点；开始；进步",
+    "freq": 58
+  },
+  {
+    "word": "come over",
+    "phonetic": "/kʌm ˈəʊvər/",
+    "explains": "v. 过来；被理解；感觉",
+    "freq": 119
+  },
+  {
+    "word": "come through",
+    "phonetic": "/kʌm θruː/",
+    "explains": "v. 经历；成功度过",
+    "freq": 216
+  },
+  {
+    "word": "come to",
+    "phonetic": "/kʌm tuː/",
+    "explains": "v. 苏醒；合计；达到",
+    "freq": 58
+  },
+  {
+    "word": "cut down",
+    "phonetic": "/kʌt daʊn/",
+    "explains": "v. 砍倒；削减；减少",
+    "freq": 464
+  },
+  {
+    "word": "cut off",
+    "phonetic": "/kʌt ɒf/",
+    "explains": "v. 切断；中断；隔绝",
+    "freq": 464
+  },
+  {
+    "word": "cut up",
+    "phonetic": "/kʌt ʌp/",
+    "explains": "v. 切碎；割伤",
+    "freq": 464
+  },
+  {
+    "word": "cut back",
+    "phonetic": "/kʌt bæk/",
+    "explains": "v. 削减；缩减",
+    "freq": 464
+  },
+  {
+    "word": "cut in",
+    "phonetic": "/kʌt ɪn/",
+    "explains": "v. 插嘴；超车抢道",
+    "freq": 464
+  },
+  {
+    "word": "cut out",
+    "phonetic": "/kʌt aʊt/",
+    "explains": "v. 剪下；删除；停止",
+    "freq": 464
+  },
+  {
+    "word": "deal with",
+    "phonetic": "/diːl wɪð/",
+    "explains": "v. 处理；应对；涉及",
+    "freq": 413
+  },
+  {
+    "word": "end up",
+    "phonetic": "/end ʌp/",
+    "explains": "v. 最终成为；结束",
+    "freq": 331
+  },
+  {
+    "word": "figure out",
+    "phonetic": "/ˈfɪɡər aʊt/",
+    "explains": "v. 弄清楚；理解；计算出",
+    "freq": 714
+  },
+  {
+    "word": "fill in",
+    "phonetic": "/fɪl ɪn/",
+    "explains": "v. 填写；填充；替补",
+    "freq": 1594
+  },
+  {
+    "word": "fill out",
+    "phonetic": "/fɪl aʊt/",
+    "explains": "v. 填写；使膨胀",
+    "freq": 1594
+  },
+  {
+    "word": "fill up",
+    "phonetic": "/fɪl ʌp/",
+    "explains": "v. 填满；装满",
+    "freq": 1594
+  },
+  {
+    "word": "find out",
+    "phonetic": "/faɪnd aʊt/",
+    "explains": "v. 发现；查明；揭发",
+    "freq": 145
+  },
+  {
+    "word": "get along",
+    "phonetic": "/ɡet əˈlɒŋ/",
+    "explains": "v. 相处；进展；过活",
+    "freq": 531
+  },
+  {
+    "word": "get up",
+    "phonetic": "/ɡet ʌp/",
+    "explains": "v. 起床；起身",
+    "freq": 52
+  },
+  {
+    "word": "get over",
+    "phonetic": "/ɡet ˈəʊvər/",
+    "explains": "v. 克服；从…中恢复",
+    "freq": 119
+  },
+  {
+    "word": "get through",
+    "phonetic": "/ɡet θruː/",
+    "explains": "v. 通过；接通电话；完成",
+    "freq": 216
+  },
+  {
+    "word": "get along with",
+    "phonetic": "/ɡet əˈlɒŋ wɪð/",
+    "explains": "v. 与…相处融洽",
+    "freq": 531
+  },
+  {
+    "word": "get rid of",
+    "phonetic": "/ɡet rɪd ɒv/",
+    "explains": "v. 摆脱；丢弃；除去",
+    "freq": 1117
+  },
+  {
+    "word": "get in",
+    "phonetic": "/ɡet ɪn/",
+    "explains": "v. 进入；到达；被录取",
+    "freq": 45
+  },
+  {
+    "word": "get off",
+    "phonetic": "/ɡet ɒf/",
+    "explains": "v. 下车；脱下；离开",
+    "freq": 129
+  },
+  {
+    "word": "get across",
+    "phonetic": "/ɡet əˈkrɒs/",
+    "explains": "v. 传达；讲清楚；使理解",
+    "freq": 818
+  },
+  {
+    "word": "get ahead",
+    "phonetic": "/ɡet əˈhed/",
+    "explains": "v. 领先；获得成功",
+    "freq": 556
+  },
+  {
+    "word": "get around",
+    "phonetic": "/ɡet əˈraʊnd/",
+    "explains": "v. 到处走动；回避；传播",
+    "freq": 187
+  },
+  {
+    "word": "get away",
+    "phonetic": "/ɡet əˈweɪ/",
+    "explains": "v. 离开；逃脱",
+    "freq": 165
+  },
+  {
+    "word": "get away with",
+    "phonetic": "/ɡet əˈweɪ wɪð/",
+    "explains": "v. 侥幸成功；逃脱惩罚",
+    "freq": 165
+  },
+  {
+    "word": "get back",
+    "phonetic": "/ɡet bæk/",
+    "explains": "v. 回来；恢复；报复",
+    "freq": 83
+  },
+  {
+    "word": "get by",
+    "phonetic": "/ɡet baɪ/",
+    "explains": "v. 勉强过活；凑合",
+    "freq": 106
+  },
+  {
+    "word": "get down",
+    "phonetic": "/ɡet daʊn/",
+    "explains": "v. 下来；使沮丧；记下",
+    "freq": 113
+  },
+  {
+    "word": "get into",
+    "phonetic": "/ɡet ˈɪntuː/",
+    "explains": "v. 进入；陷入；对…感兴趣",
+    "freq": 142
+  },
+  {
+    "word": "get out",
+    "phonetic": "/ɡet aʊt/",
+    "explains": "v. 出去；泄漏；出版",
+    "freq": 50
+  },
+  {
+    "word": "get together",
+    "phonetic": "/ɡet təˈɡeðər/",
+    "explains": "v. 聚会；聚集；组织",
+    "freq": 267
+  },
+  {
+    "word": "give up",
+    "phonetic": "/ɡɪv ʌp/",
+    "explains": "v. 放弃；停止",
+    "freq": 128
+  },
+  {
+    "word": "give in",
+    "phonetic": "/ɡɪv ɪn/",
+    "explains": "v. 屈服；让步；上交",
+    "freq": 128
+  },
+  {
+    "word": "give out",
+    "phonetic": "/ɡɪv aʊt/",
+    "explains": "v. 分发；发出；耗尽",
+    "freq": 128
+  },
+  {
+    "word": "give away",
+    "phonetic": "/ɡɪv əˈweɪ/",
+    "explains": "v. 赠送；泄露；出卖",
+    "freq": 165
+  },
+  {
+    "word": "give back",
+    "phonetic": "/ɡɪv bæk/",
+    "explains": "v. 归还；恢复",
+    "freq": 128
+  },
+  {
+    "word": "go on",
+    "phonetic": "/ɡəʊ ɒn/",
+    "explains": "v. 继续；发生；进行",
+    "freq": 47
+  },
+  {
+    "word": "go through",
+    "phonetic": "/ɡəʊ θruː/",
+    "explains": "v. 经历；仔细检查；用完",
+    "freq": 216
+  },
+  {
+    "word": "go over",
+    "phonetic": "/ɡəʊ ˈəʊvər/",
+    "explains": "v. 复习；检查；越过",
+    "freq": 119
+  },
+  {
+    "word": "go after",
+    "phonetic": "/ɡəʊ ˈɑːftər/",
+    "explains": "v. 追逐；追求",
+    "freq": 162
+  },
+  {
+    "word": "go ahead",
+    "phonetic": "/ɡəʊ əˈhed/",
+    "explains": "v. 前进；继续；先走",
+    "freq": 556
+  },
+  {
+    "word": "go by",
+    "phonetic": "/ɡəʊ baɪ/",
+    "explains": "v. 经过；过去；依据",
+    "freq": 106
+  },
+  {
+    "word": "go out",
+    "phonetic": "/ɡəʊ aʊt/",
+    "explains": "v. 出去；外出；熄灭；过时",
+    "freq": 50
+  },
+  {
+    "word": "go away",
+    "phonetic": "/ɡəʊ əˈweɪ/",
+    "explains": "v. 离开；消失",
+    "freq": 165
+  },
+  {
+    "word": "go back",
+    "phonetic": "/ɡəʊ bæk/",
+    "explains": "v. 回去；追溯",
+    "freq": 83
+  },
+  {
+    "word": "go down",
+    "phonetic": "/ɡəʊ daʊn/",
+    "explains": "v. 下降；沉没；被接受",
+    "freq": 113
+  },
+  {
+    "word": "go for",
+    "phonetic": "/ɡəʊ fɔːr/",
+    "explains": "v. 去拿；选择；喜欢；攻击",
+    "freq": 47
+  },
+  {
+    "word": "go off",
+    "phonetic": "/ɡəʊ ɒf/",
+    "explains": "v. 爆炸；响起；离开；变质",
+    "freq": 129
+  },
+  {
+    "word": "go into",
+    "phonetic": "/ɡəʊ ˈɪntuː/",
+    "explains": "v. 进入；从事；调查",
+    "freq": 142
+  },
+  {
+    "word": "go without",
+    "phonetic": "/ɡəʊ wɪˈðaʊt/",
+    "explains": "v. 没有…也行；忍受缺乏",
+    "freq": 273
+  },
+  {
+    "word": "grow up",
+    "phonetic": "/ɡrəʊ ʌp/",
+    "explains": "v. 长大；成长；逐渐形成",
+    "freq": 1122
+  },
+  {
+    "word": "hold on",
+    "phonetic": "/həʊld ɒn/",
+    "explains": "v. 坚持；稍等；抓住",
+    "freq": 295
+  },
+  {
+    "word": "hold up",
+    "phonetic": "/həʊld ʌp/",
+    "explains": "v. 举起；耽搁；抢劫",
+    "freq": 295
+  },
+  {
+    "word": "hold back",
+    "phonetic": "/həʊld bæk/",
+    "explains": "v. 抑制；退缩；隐瞒",
+    "freq": 295
+  },
+  {
+    "word": "hold out",
+    "phonetic": "/həʊld aʊt/",
+    "explains": "v. 坚持；伸出；维持",
+    "freq": 295
+  },
+  {
+    "word": "hold against",
+    "phonetic": "/həʊld əˈɡenst/",
+    "explains": "v. 因…对某人有成见",
+    "freq": 435
+  },
+  {
+    "word": "keep up",
+    "phonetic": "/kiːp ʌp/",
+    "explains": "v. 保持；继续；跟上",
+    "freq": 181
+  },
+  {
+    "word": "keep on",
+    "phonetic": "/kiːp ɒn/",
+    "explains": "v. 继续；持续",
+    "freq": 181
+  },
+  {
+    "word": "keep away from",
+    "phonetic": "/kiːp əˈweɪ frɒm/",
+    "explains": "v. 远离；避开",
+    "freq": 181
+  },
+  {
+    "word": "keep down",
+    "phonetic": "/kiːp daʊn/",
+    "explains": "v. 控制；压制；压低",
+    "freq": 181
+  },
+  {
+    "word": "keep off",
+    "phonetic": "/kiːp ɒf/",
+    "explains": "v. 避开；不接近",
+    "freq": 181
+  },
+  {
+    "word": "lay off",
+    "phonetic": "/leɪ ɒf/",
+    "explains": "v. 解雇；停止；休息",
+    "freq": 1370
+  },
+  {
+    "word": "lay down",
+    "phonetic": "/leɪ daʊn/",
+    "explains": "v. 放下；制定；规定",
+    "freq": 1370
+  },
+  {
+    "word": "leave out",
+    "phonetic": "/liːv aʊt/",
+    "explains": "v. 遗漏；省略；不考虑",
+    "freq": 184
+  },
+  {
+    "word": "leave behind",
+    "phonetic": "/liːv bɪˈhaɪnd/",
+    "explains": "v. 留下；遗忘；超过",
+    "freq": 474
+  },
+  {
+    "word": "let down",
+    "phonetic": "/let daʊn/",
+    "explains": "v. 使失望；放下；放气",
+    "freq": 113
+  },
+  {
+    "word": "let in",
+    "phonetic": "/let ɪn/",
+    "explains": "v. 让…进来；透入",
+    "freq": 75
+  },
+  {
+    "word": "let off",
+    "phonetic": "/let ɒf/",
+    "explains": "v. 放掉；饶恕；放（炮/烟）",
+    "freq": 129
+  },
+  {
+    "word": "look after",
+    "phonetic": "/lʊk ˈɑːftər/",
+    "explains": "v. 照顾；照看",
+    "freq": 162
+  },
+  {
+    "word": "look forward to",
+    "phonetic": "/lʊk ˈfɔːwəd tuː/",
+    "explains": "v. 期待；盼望",
+    "freq": 931
+  },
+  {
+    "word": "look into",
+    "phonetic": "/lʊk ˈɪntuː/",
+    "explains": "v. 调查；研究",
+    "freq": 142
+  },
+  {
+    "word": "look up",
+    "phonetic": "/lʊk ʌp/",
+    "explains": "v. 查阅；向上看；好转",
+    "freq": 84
+  },
+  {
+    "word": "look down on",
+    "phonetic": "/lʊk daʊn ɒn/",
+    "explains": "v. 轻视；瞧不起",
+    "freq": 113
+  },
+  {
+    "word": "look out",
+    "phonetic": "/lʊk aʊt/",
+    "explains": "v. 小心；当心",
+    "freq": 84
+  },
+  {
+    "word": "look for",
+    "phonetic": "/lʊk fɔːr/",
+    "explains": "v. 寻找；期待",
+    "freq": 84
+  },
+  {
+    "word": "live on",
+    "phonetic": "/lɪv ɒn/",
+    "explains": "v. 靠…生活；继续存在",
+    "freq": 281
+  },
+  {
+    "word": "live up to",
+    "phonetic": "/lɪv ʌp tuː/",
+    "explains": "v. 达到；符合（期望）",
+    "freq": 281
+  },
+  {
+    "word": "make up",
+    "phonetic": "/meɪk ʌp/",
+    "explains": "v. 编造；组成；化妆；弥补",
+    "freq": 114
+  },
+  {
+    "word": "make out",
+    "phonetic": "/meɪk aʊt/",
+    "explains": "v. 理解；辨认出；填写",
+    "freq": 114
+  },
+  {
+    "word": "make up for",
+    "phonetic": "/meɪk ʌp fɔːr/",
+    "explains": "v. 弥补；补偿",
+    "freq": 114
+  },
+  {
+    "word": "pass out",
+    "phonetic": "/pɑːs aʊt/",
+    "explains": "v. 昏倒；分发",
+    "freq": 741
+  },
+  {
+    "word": "pass away",
+    "phonetic": "/pɑːs əˈweɪ/",
+    "explains": "v. 去世；消失",
+    "freq": 741
+  },
+  {
+    "word": "pass by",
+    "phonetic": "/pɑːs baɪ/",
+    "explains": "v. 经过；错过",
+    "freq": 741
+  },
+  {
+    "word": "pick up",
+    "phonetic": "/pɪk ʌp/",
+    "explains": "v. 捡起；接人；学会；改善",
+    "freq": 552
+  },
+  {
+    "word": "pick out",
+    "phonetic": "/pɪk aʊt/",
+    "explains": "v. 挑选；辨认出",
+    "freq": 552
+  },
+  {
+    "word": "point out",
+    "phonetic": "/pɔɪnt aʊt/",
+    "explains": "v. 指出；指明",
+    "freq": 416
+  },
+  {
+    "word": "put off",
+    "phonetic": "/pʊt ɒf/",
+    "explains": "v. 推迟；使反感",
+    "freq": 170
+  },
+  {
+    "word": "put on",
+    "phonetic": "/pʊt ɒn/",
+    "explains": "v. 穿上；上演；假装",
+    "freq": 170
+  },
+  {
+    "word": "put up with",
+    "phonetic": "/pʊt ʌp wɪð/",
+    "explains": "v. 忍受；容忍",
+    "freq": 170
+  },
+  {
+    "word": "put forward",
+    "phonetic": "/pʊt ˈfɔːwəd/",
+    "explains": "v. 提出；提议；推荐",
+    "freq": 931
+  },
+  {
+    "word": "put out",
+    "phonetic": "/pʊt aʊt/",
+    "explains": "v. 熄灭；出版；打扰",
+    "freq": 170
+  },
+  {
+    "word": "put away",
+    "phonetic": "/pʊt əˈweɪ/",
+    "explains": "v. 放好；储存；吃掉",
+    "freq": 170
+  },
+  {
+    "word": "put down",
+    "phonetic": "/pʊt daʊn/",
+    "explains": "v. 放下；记下；镇压",
+    "freq": 170
+  },
+  {
+    "word": "put through",
+    "phonetic": "/pʊt θruː/",
+    "explains": "v. 接通电话；使经历",
+    "freq": 216
+  },
+  {
+    "word": "put together",
+    "phonetic": "/pʊt təˈɡeðər/",
+    "explains": "v. 组装；整理；组织",
+    "freq": 267
+  },
+  {
+    "word": "put up",
+    "phonetic": "/pʊt ʌp/",
+    "explains": "v. 张贴；建造；提高；提供住宿",
+    "freq": 170
+  },
+  {
+    "word": "run out of",
+    "phonetic": "/rʌn aʊt ɒv/",
+    "explains": "v. 用完；耗尽",
+    "freq": 322
+  },
+  {
+    "word": "run into",
+    "phonetic": "/rʌn ˈɪntuː/",
+    "explains": "v. 偶然遇见；撞上",
+    "freq": 322
+  },
+  {
+    "word": "run away",
+    "phonetic": "/rʌn əˈweɪ/",
+    "explains": "v. 逃跑；逃避",
+    "freq": 322
+  },
+  {
+    "word": "run across",
+    "phonetic": "/rʌn əˈkrɒs/",
+    "explains": "v. 偶然遇到",
+    "freq": 818
+  },
+  {
+    "word": "run after",
+    "phonetic": "/rʌn ˈɑːftər/",
+    "explains": "v. 追赶；追求",
+    "freq": 322
+  },
+  {
+    "word": "run down",
+    "phonetic": "/rʌn daʊn/",
+    "explains": "v. 撞倒；贬低；逐渐减少",
+    "freq": 322
+  },
+  {
+    "word": "run for",
+    "phonetic": "/rʌn fɔːr/",
+    "explains": "v. 竞选；赶快去",
+    "freq": 322
+  },
+  {
+    "word": "run off",
+    "phonetic": "/rʌn ɒf/",
+    "explains": "v. 逃跑；复印；流掉",
+    "freq": 322
+  },
+  {
+    "word": "run over",
+    "phonetic": "/rʌn ˈəʊvər/",
+    "explains": "v. 碾过；撞倒；快速复习",
+    "freq": 322
+  },
+  {
+    "word": "run through",
+    "phonetic": "/rʌn θruː/",
+    "explains": "v. 快速浏览；排练；贯穿",
+    "freq": 322
+  },
+  {
+    "word": "set up",
+    "phonetic": "/set ʌp/",
+    "explains": "v. 建立；设置；安排",
+    "freq": 439
+  },
+  {
+    "word": "set off",
+    "phonetic": "/set ɒf/",
+    "explains": "v. 出发；引爆；引发",
+    "freq": 439
+  },
+  {
+    "word": "set out",
+    "phonetic": "/set aʊt/",
+    "explains": "v. 出发；开始；陈列",
+    "freq": 439
+  },
+  {
+    "word": "set aside",
+    "phonetic": "/set əˈsaɪd/",
+    "explains": "v. 留出；拨出；暂时不考虑",
+    "freq": 2171
+  },
+  {
+    "word": "set about",
+    "phonetic": "/set əˈbaʊt/",
+    "explains": "v. 开始做；着手",
+    "freq": 439
+  },
+  {
+    "word": "set back",
+    "phonetic": "/set bæk/",
+    "explains": "v. 阻碍；使推迟；花费",
+    "freq": 439
+  },
+  {
+    "word": "set in",
+    "phonetic": "/set ɪn/",
+    "explains": "v. 开始；到来（常指不好的事）",
+    "freq": 439
+  },
+  {
+    "word": "show up",
+    "phonetic": "/ʃəʊ ʌp/",
+    "explains": "v. 出现；露面；使难堪",
+    "freq": 241
+  },
+  {
+    "word": "show off",
+    "phonetic": "/ʃəʊ ɒf/",
+    "explains": "v. 炫耀；卖弄",
+    "freq": 241
+  },
+  {
+    "word": "shut up",
+    "phonetic": "/ʃʌt ʌp/",
+    "explains": "v. 闭嘴；关闭",
+    "freq": 404
+  },
+  {
+    "word": "shut down",
+    "phonetic": "/ʃʌt daʊn/",
+    "explains": "v. 关闭；停工；倒闭",
+    "freq": 404
+  },
+  {
+    "word": "stand out",
+    "phonetic": "/stænd aʊt/",
+    "explains": "v. 突出；引人注目",
+    "freq": 461
+  },
+  {
+    "word": "stand for",
+    "phonetic": "/stænd fɔːr/",
+    "explains": "v. 代表；支持；容忍",
+    "freq": 461
+  },
+  {
+    "word": "stand by",
+    "phonetic": "/stænd baɪ/",
+    "explains": "v. 支持；袖手旁观；准备",
+    "freq": 461
+  },
+  {
+    "word": "take off",
+    "phonetic": "/teɪk ɒf/",
+    "explains": "v. 起飞；脱下；请假；开始成功",
+    "freq": 129
+  },
+  {
+    "word": "take over",
+    "phonetic": "/teɪk ˈəʊvər/",
+    "explains": "v. 接管；接手；占据",
+    "freq": 119
+  },
+  {
+    "word": "take part in",
+    "phonetic": "/teɪk pɑːt ɪn/",
+    "explains": "v. 参加；参与",
+    "freq": 380
+  },
+  {
+    "word": "take care of",
+    "phonetic": "/teɪk keər ɒv/",
+    "explains": "v. 照顾；处理",
+    "freq": 248
+  },
+  {
+    "word": "take place",
+    "phonetic": "/teɪk pleɪs/",
+    "explains": "v. 发生；举行",
+    "freq": 190
+  },
+  {
+    "word": "take on",
+    "phonetic": "/teɪk ɒn/",
+    "explains": "v. 承担；呈现；雇佣",
+    "freq": 90
+  },
+  {
+    "word": "take in",
+    "phonetic": "/teɪk ɪn/",
+    "explains": "v. 吸收；理解；欺骗",
+    "freq": 90
+  },
+  {
+    "word": "take after",
+    "phonetic": "/teɪk ˈɑːftər/",
+    "explains": "v. 像（长辈）；仿效",
+    "freq": 162
+  },
+  {
+    "word": "take back",
+    "phonetic": "/teɪk bæk/",
+    "explains": "v. 收回；退回；使回忆",
+    "freq": 90
+  },
+  {
+    "word": "take down",
+    "phonetic": "/teɪk daʊn/",
+    "explains": "v. 记录；取下；拆除",
+    "freq": 113
+  },
+  {
+    "word": "take up",
+    "phonetic": "/teɪk ʌp/",
+    "explains": "v. 开始从事；占据；拿起",
+    "freq": 90
+  },
+  {
+    "word": "turn on",
+    "phonetic": "/tɜːn ɒn/",
+    "explains": "v. 打开；开启；使感兴趣",
+    "freq": 352
+  },
+  {
+    "word": "turn off",
+    "phonetic": "/tɜːn ɒf/",
+    "explains": "v. 关闭；使厌烦",
+    "freq": 352
+  },
+  {
+    "word": "turn up",
+    "phonetic": "/tɜːn ʌp/",
+    "explains": "v. 出现；调大音量；找到",
+    "freq": 352
+  },
+  {
+    "word": "turn down",
+    "phonetic": "/tɜːn daʊn/",
+    "explains": "v. 拒绝；调小音量",
+    "freq": 352
+  },
+  {
+    "word": "turn around",
+    "phonetic": "/tɜːn əˈraʊnd/",
+    "explains": "v. 转身；扭转；好转",
+    "freq": 352
+  },
+  {
+    "word": "turn away",
+    "phonetic": "/tɜːn əˈweɪ/",
+    "explains": "v. 转身；拒绝进入",
+    "freq": 352
+  },
+  {
+    "word": "turn back",
+    "phonetic": "/tɜːn bæk/",
+    "explains": "v. 折回；返回；阻止",
+    "freq": 352
+  },
+  {
+    "word": "turn in",
+    "phonetic": "/tɜːn ɪn/",
+    "explains": "v. 上交；交还；就寝",
+    "freq": 352
+  },
+  {
+    "word": "turn into",
+    "phonetic": "/tɜːn ˈɪntuː/",
+    "explains": "v. 变成；转变为",
+    "freq": 352
+  },
+  {
+    "word": "turn out",
+    "phonetic": "/tɜːn aʊt/",
+    "explains": "v. 结果是；生产；关掉",
+    "freq": 352
+  },
+  {
+    "word": "turn over",
+    "phonetic": "/tɜːn ˈəʊvər/",
+    "explains": "v. 翻转；移交；仔细考虑",
+    "freq": 352
+  },
+  {
+    "word": "turn to",
+    "phonetic": "/tɜːn tuː/",
+    "explains": "v. 转向；求助于",
+    "freq": 352
+  },
+  {
+    "word": "work out",
+    "phonetic": "/wɜːk aʊt/",
+    "explains": "v. 解决；锻炼；进展顺利",
+    "freq": 151
+  },
+  {
+    "word": "check in",
+    "phonetic": "/tʃek ɪn/",
+    "explains": "v. 登记入住；报到",
+    "freq": 410
+  },
+  {
+    "word": "check out",
+    "phonetic": "/tʃek aʊt/",
+    "explains": "v. 退房；检查；核实",
+    "freq": 410
+  },
+  {
+    "word": "clean up",
+    "phonetic": "/kliːn ʌp/",
+    "explains": "v. 清理；打扫；整顿",
+    "freq": 696
+  },
+  {
+    "word": "dress up",
+    "phonetic": "/dres ʌp/",
+    "explains": "v. 打扮；盛装；装饰",
+    "freq": 941
+  },
+  {
+    "word": "fall apart",
+    "phonetic": "/fɔːl əˈpɑːt/",
+    "explains": "v. 崩溃；破碎；瓦解",
+    "freq": 1211
+  },
+  {
+    "word": "fall behind",
+    "phonetic": "/fɔːl bɪˈhaɪnd/",
+    "explains": "v. 落后；跟不上",
+    "freq": 673
+  },
+  {
+    "word": "fall through",
+    "phonetic": "/fɔːl θruː/",
+    "explains": "v. 失败；落空；未能实现",
+    "freq": 673
+  },
+  {
+    "word": "fall back on",
+    "phonetic": "/fɔːl bæk ɒn/",
+    "explains": "v. 依靠；退而求其次",
+    "freq": 673
+  },
+  {
+    "word": "fall out",
+    "phonetic": "/fɔːl aʊt/",
+    "explains": "v. 脱落；争吵",
+    "freq": 673
+  },
+  {
+    "word": "fall off",
+    "phonetic": "/fɔːl ɒf/",
+    "explains": "v. 掉落；减少；下降",
+    "freq": 673
+  },
+  {
+    "word": "hand in",
+    "phonetic": "/hænd ɪn/",
+    "explains": "v. 上交；提交",
+    "freq": 367
+  },
+  {
+    "word": "hand out",
+    "phonetic": "/hænd aʊt/",
+    "explains": "v. 分发；散发",
+    "freq": 367
+  },
+  {
+    "word": "hang out",
+    "phonetic": "/hæŋ aʊt/",
+    "explains": "v. 闲逛；晾晒",
+    "freq": 631
+  },
+  {
+    "word": "hang up",
+    "phonetic": "/hæŋ ʌp/",
+    "explains": "v. 挂断电话；悬挂",
+    "freq": 631
+  },
+  {
+    "word": "head for",
+    "phonetic": "/hed fɔːr/",
+    "explains": "v. 前往；朝…走去",
+    "freq": 290
+  },
+  {
+    "word": "join in",
+    "phonetic": "/dʒɔɪn ɪn/",
+    "explains": "v. 加入；参加",
+    "freq": 856
+  },
+  {
+    "word": "pay attention to",
+    "phonetic": "/peɪ əˈtenʃn tuː/",
+    "explains": "v. 注意；关注",
+    "freq": 845
+  },
+  {
+    "word": "pay back",
+    "phonetic": "/peɪ bæk/",
+    "explains": "v. 偿还；报复",
+    "freq": 388
+  },
+  {
+    "word": "pull out",
+    "phonetic": "/pʊl aʊt/",
+    "explains": "v. 拔出；退出；驶出",
+    "freq": 663
+  },
+  {
+    "word": "pull through",
+    "phonetic": "/pʊl θruː/",
+    "explains": "v. 度过难关；康复",
+    "freq": 663
+  },
+  {
+    "word": "pull up",
+    "phonetic": "/pʊl ʌp/",
+    "explains": "v. 停下；拉起；责备",
+    "freq": 663
+  },
+  {
+    "word": "push forward",
+    "phonetic": "/pʊʃ ˈfɔːwəd/",
+    "explains": "v. 推进；继续前进",
+    "freq": 1065
+  },
+  {
+    "word": "ring up",
+    "phonetic": "/rɪŋ ʌp/",
+    "explains": "v. 打电话给；记录",
+    "freq": 832
+  },
+  {
+    "word": "settle down",
+    "phonetic": "/ˈsetl daʊn/",
+    "explains": "v. 安定下来；定居；平静",
+    "freq": 1719
+  },
+  {
+    "word": "speed up",
+    "phonetic": "/spiːd ʌp/",
+    "explains": "v. 加速；加快",
+    "freq": 1447
+  },
+  {
+    "word": "stay up",
+    "phonetic": "/steɪ ʌp/",
+    "explains": "v. 熬夜；不睡觉",
+    "freq": 219
+  },
+  {
+    "word": "stick to",
+    "phonetic": "/stɪk tuː/",
+    "explains": "v. 坚持；遵守；粘住",
+    "freq": 908
+  },
+  {
+    "word": "try on",
+    "phonetic": "/traɪ ɒn/",
+    "explains": "v. 试穿；试戴",
+    "freq": 252
+  },
+  {
+    "word": "try out",
+    "phonetic": "/traɪ aʊt/",
+    "explains": "v. 尝试；试用；试验",
+    "freq": 252
+  },
+  {
+    "word": "use up",
+    "phonetic": "/juːz ʌp/",
+    "explains": "v. 用完；耗尽",
+    "freq": 310
+  },
+  {
+    "word": "wake up",
+    "phonetic": "/weɪk ʌp/",
+    "explains": "v. 醒来；叫醒；意识到",
+    "freq": 746
+  },
+  {
+    "word": "watch out",
+    "phonetic": "/wɒtʃ aʊt/",
+    "explains": "v. 小心；提防",
+    "freq": 365
+  },
+  {
+    "word": "wear out",
+    "phonetic": "/weər aʊt/",
+    "explains": "v. 穿破；耗尽；使疲惫",
+    "freq": 789
+  },
+  {
+    "word": "wipe out",
+    "phonetic": "/waɪp aʊt/",
+    "explains": "v. 消灭；彻底摧毁",
+    "freq": 3056
+  },
+  {
+    "word": "add up to",
+    "phonetic": "/æd ʌp tuː/",
+    "explains": "v. 合计达；意味着",
+    "freq": 1748
+  },
+  {
+    "word": "back up",
+    "phonetic": "/bæk ʌp/",
+    "explains": "v. 支持；备份；后退",
+    "freq": 83
+  },
+  {
+    "word": "blow up",
+    "phonetic": "/bləʊ ʌp/",
+    "explains": "v. 爆炸；爆发；放大",
+    "freq": 939
+  },
+  {
+    "word": "catch up with",
+    "phonetic": "/kætʃ ʌp wɪð/",
+    "explains": "v. 赶上；追上",
+    "freq": 636
+  },
+  {
+    "word": "count on",
+    "phonetic": "/kaʊnt ɒn/",
+    "explains": "v. 依靠；指望",
+    "freq": 872
+  },
+  {
+    "word": "drop by",
+    "phonetic": "/drɒp baɪ/",
+    "explains": "v. 顺便拜访",
+    "freq": 689
+  },
+  {
+    "word": "drop off",
+    "phonetic": "/drɒp ɒf/",
+    "explains": "v. 放下；打瞌睡；减少",
+    "freq": 689
+  },
+  {
+    "word": "drop out",
+    "phonetic": "/drɒp aʊt/",
+    "explains": "v. 退出；退学",
+    "freq": 689
+  },
+  {
+    "word": "open up",
+    "phonetic": "/ˈəʊpən ʌp/",
+    "explains": "v. 打开；开放；坦诚",
+    "freq": 343
+  },
+  {
+    "word": "send out",
+    "phonetic": "/send aʊt/",
+    "explains": "v. 发送；派遣；发出",
+    "freq": 521
+  },
+  {
+    "word": "step up",
+    "phonetic": "/step ʌp/",
+    "explains": "v. 增加；提高；走上前",
+    "freq": 692
+  },
+  {
+    "word": "talk over",
+    "phonetic": "/tɔːk ˈəʊvər/",
+    "explains": "v. 讨论；商量",
+    "freq": 164
+  },
+  {
+    "word": "think over",
+    "phonetic": "/θɪŋk ˈəʊvər/",
+    "explains": "v. 仔细考虑",
+    "freq": 119
+  },
+  {
+    "word": "think through",
+    "phonetic": "/θɪŋk θruː/",
+    "explains": "v. 全面考虑；想透",
+    "freq": 216
+  },
+  {
+    "word": "tie up",
+    "phonetic": "/taɪ ʌp/",
+    "explains": "v. 捆扎；绑好；占用",
+    "freq": 1673
+  },
+  {
+    "word": "wait for",
+    "phonetic": "/weɪt fɔːr/",
+    "explains": "v. 等待；等候",
+    "freq": 159
+  },
+  {
+    "word": "warm up",
+    "phonetic": "/wɔːm ʌp/",
+    "explains": "v. 热身；预热；变暖",
+    "freq": 1328
+  },
+  {
+    "word": "build up",
+    "phonetic": "/bɪld ʌp/",
+    "explains": "v. 积累；增强；建立",
+    "freq": 1264
+  },
+  {
+    "word": "clear up",
+    "phonetic": "/klɪər ʌp/",
+    "explains": "v. 清理；放晴；澄清",
+    "freq": 540
+  },
+  {
+    "word": "close down",
+    "phonetic": "/kləʊz daʊn/",
+    "explains": "v. 关闭；停业",
+    "freq": 431
+  },
+  {
+    "word": "come up against",
+    "phonetic": "/kʌm ʌp əˈɡenst/",
+    "explains": "v. 面对；遭遇",
+    "freq": 435
+  },
+  {
+    "word": "crack down on",
+    "phonetic": "/kræk daʊn ɒn/",
+    "explains": "v. 打击；镇压",
+    "freq": 2145
+  },
+  {
+    "word": "do without",
+    "phonetic": "/duː wɪˈðaʊt/",
+    "explains": "v. 没有…也行；凑合",
+    "freq": 273
+  },
+  {
+    "word": "draw up",
+    "phonetic": "/drɔː ʌp/",
+    "explains": "v. 起草；拟定；停下",
+    "freq": 1687
+  },
+  {
+    "word": "face up to",
+    "phonetic": "/feɪs ʌp tuː/",
+    "explains": "v. 勇敢面对",
+    "freq": 347
+  },
+  {
+    "word": "get through to",
+    "phonetic": "/ɡet θruː tuː/",
+    "explains": "v. 打通电话；使理解",
+    "freq": 216
+  },
+  {
+    "word": "give over",
+    "phonetic": "/ɡɪv ˈəʊvər/",
+    "explains": "v. 交给；停止；致力于",
+    "freq": 128
+  },
+  {
+    "word": "go through with",
+    "phonetic": "/ɡəʊ θruː wɪð/",
+    "explains": "v. 完成；坚持到底",
+    "freq": 216
+  },
+  {
+    "word": "kick off",
+    "phonetic": "/kɪk ɒf/",
+    "explains": "v. 开始；踢开",
+    "freq": 1237
+  },
+  {
+    "word": "knock out",
+    "phonetic": "/nɒk aʊt/",
+    "explains": "v. 击倒；淘汰；使震惊",
+    "freq": 1119
+  },
+  {
+    "word": "lead up to",
+    "phonetic": "/liːd ʌp tuː/",
+    "explains": "v. 导致；引向；铺垫",
+    "freq": 838
+  },
+  {
+    "word": "line up",
+    "phonetic": "/laɪn ʌp/",
+    "explains": "v. 排队；安排；组织",
+    "freq": 520
+  },
+  {
+    "word": "lock up",
+    "phonetic": "/lɒk ʌp/",
+    "explains": "v. 锁好；关起来",
+    "freq": 1270
+  },
+  {
+    "word": "mark down",
+    "phonetic": "/mɑːk daʊn/",
+    "explains": "v. 记下；减价",
+    "freq": 889
+  },
+  {
+    "word": "measure up",
+    "phonetic": "/ˈmeʒər ʌp/",
+    "explains": "v. 达到标准；衡量",
+    "freq": 4060
+  },
+  {
+    "word": "mix up",
+    "phonetic": "/mɪks ʌp/",
+    "explains": "v. 混淆；弄乱",
+    "freq": 3010
+  },
+  {
+    "word": "narrow down",
+    "phonetic": "/ˈnærəʊ daʊn/",
+    "explains": "v. 缩小范围",
+    "freq": 4956
+  },
+  {
+    "word": "note down",
+    "phonetic": "/nəʊt daʊn/",
+    "explains": "v. 记下；记录",
+    "freq": 1415
+  },
+  {
+    "word": "own up",
+    "phonetic": "/əʊn ʌp/",
+    "explains": "v. 承认；坦白",
+    "freq": 239
+  },
+  {
+    "word": "pack up",
+    "phonetic": "/pæk ʌp/",
+    "explains": "v. 打包；收拾；停止",
+    "freq": 1537
+  },
+  {
+    "word": "phase out",
+    "phonetic": "/feɪz aʊt/",
+    "explains": "v. 逐步淘汰；逐步停止",
+    "freq": 4216
+  },
+  {
+    "word": "play down",
+    "phonetic": "/pleɪ daʊn/",
+    "explains": "v. 淡化；贬低",
+    "freq": 334
+  },
+  {
+    "word": "polish up",
+    "phonetic": "/ˈpɒlɪʃ ʌp/",
+    "explains": "v. 磨光；改进；润色",
+    "freq": 4077
+  },
+  {
+    "word": "print out",
+    "phonetic": "/prɪnt aʊt/",
+    "explains": "v. 打印出来",
+    "freq": 3029
+  },
+  {
+    "word": "round up",
+    "phonetic": "/raʊnd ʌp/",
+    "explains": "v. 聚拢；围捕；四舍五入",
+    "freq": 796
+  },
+  {
+    "word": "rule out",
+    "phonetic": "/ruːl aʊt/",
+    "explains": "v. 排除；取消",
+    "freq": 1455
+  },
+  {
+    "word": "save up",
+    "phonetic": "/seɪv ʌp/",
+    "explains": "v. 储蓄；存钱",
+    "freq": 528
+  },
+  {
+    "word": "sell out",
+    "phonetic": "/sel aʊt/",
+    "explains": "v. 售完；出卖",
+    "freq": 761
+  },
+  {
+    "word": "sign up",
+    "phonetic": "/saɪn ʌp/",
+    "explains": "v. 报名；签约",
+    "freq": 651
+  },
+  {
+    "word": "slip up",
+    "phonetic": "/slɪp ʌp/",
+    "explains": "v. 出错；疏忽",
+    "freq": 2672
+  },
+  {
+    "word": "sort out",
+    "phonetic": "/sɔːt aʊt/",
+    "explains": "v. 整理；解决；分类",
+    "freq": 562
+  },
+  {
+    "word": "split up",
+    "phonetic": "/splɪt ʌp/",
+    "explains": "v. 分手；分开；分配",
+    "freq": 1745
+  },
+  {
+    "word": "stir up",
+    "phonetic": "/stɜːr ʌp/",
+    "explains": "v. 激起；煽动",
+    "freq": 6708
+  },
+  {
+    "word": "store up",
+    "phonetic": "/stɔːr ʌp/",
+    "explains": "v. 储存；积蓄",
+    "freq": 1034
+  },
+  {
+    "word": "sum up",
+    "phonetic": "/sʌm ʌp/",
+    "explains": "v. 总结；概括",
+    "freq": 4831
+  },
+  {
+    "word": "team up",
+    "phonetic": "/tiːm ʌp/",
+    "explains": "v. 合作；组队",
+    "freq": 516
+  },
+  {
+    "word": "tear down",
+    "phonetic": "/teər daʊn/",
+    "explains": "v. 拆除；拆毁",
+    "freq": 2345
+  },
+  {
+    "word": "tidy up",
+    "phonetic": "/ˈtaɪdi ʌp/",
+    "explains": "v. 整理；收拾",
+    "freq": 7361
+  },
+  {
+    "word": "trade in",
+    "phonetic": "/treɪd ɪn/",
+    "explains": "v. 以旧换新；交易",
+    "freq": 1835
+  },
+  {
+    "word": "trust in",
+    "phonetic": "/trʌst ɪn/",
+    "explains": "v. 信任；信赖",
+    "freq": 491
+  },
+  {
+    "word": "weigh up",
+    "phonetic": "/weɪ ʌp/",
+    "explains": "v. 权衡；估量",
+    "freq": 6179
+  },
+  {
+    "word": "wind up",
+    "phonetic": "/waɪnd ʌp/",
+    "explains": "v. 结束；上发条；最终",
+    "freq": 1088
+  },
+  {
+    "word": "write down",
+    "phonetic": "/raɪt daʊn/",
+    "explains": "v. 写下；记下",
+    "freq": 645
+  },
+  {
+    "word": "write off",
+    "phonetic": "/raɪt ɒf/",
+    "explains": "v. 注销；报废；认为…失败",
+    "freq": 645
+  },
+  {
+    "word": "ask for",
+    "phonetic": "/ɑːsk fɔːr/",
+    "explains": "v. 请求；要求；找（人）",
+    "freq": 238
+  },
+  {
+    "word": "ask out",
+    "phonetic": "/ɑːsk aʊt/",
+    "explains": "v. 邀请外出；约…出去",
+    "freq": 238
+  },
+  {
+    "word": "believe in",
+    "phonetic": "/bɪˈliːv ɪn/",
+    "explains": "v. 相信；信仰；信任",
+    "freq": 205
+  },
+  {
+    "word": "care about",
+    "phonetic": "/keər əˈbaʊt/",
+    "explains": "v. 关心；在乎",
+    "freq": 248
+  },
+  {
+    "word": "care for",
+    "phonetic": "/keər fɔːr/",
+    "explains": "v. 照顾；喜欢；想要",
+    "freq": 248
+  },
+  {
+    "word": "do away with",
+    "phonetic": "/duː əˈweɪ wɪð/",
+    "explains": "v. 废除；消灭；摆脱",
+    "freq": 165
+  },
+  {
+    "word": "eat out",
+    "phonetic": "/iːt aʊt/",
+    "explains": "v. 外出吃饭；下馆子",
+    "freq": 373
+  },
+  {
+    "word": "hand over",
+    "phonetic": "/hænd ˈəʊvər/",
+    "explains": "v. 移交；交出",
+    "freq": 367
+  },
+  {
+    "word": "help out",
+    "phonetic": "/help aʊt/",
+    "explains": "v. 帮忙；帮助解决",
+    "freq": 140
+  },
+  {
+    "word": "knock down",
+    "phonetic": "/nɒk daʊn/",
+    "explains": "v. 撞倒；拆除；降价",
+    "freq": 1119
+  },
+  {
+    "word": "laugh at",
+    "phonetic": "/lɑːf æt/",
+    "explains": "v. 嘲笑；因…而发笑",
+    "freq": 967
+  },
+  {
+    "word": "listen to",
+    "phonetic": "/ˈlɪsn tuː/",
+    "explains": "v. 听；倾听；听从",
+    "freq": 233
+  },
+  {
+    "word": "look up to",
+    "phonetic": "/lʊk ʌp tuː/",
+    "explains": "v. 尊敬；敬仰",
+    "freq": 84
+  },
+  {
+    "word": "move in",
+    "phonetic": "/muːv ɪn/",
+    "explains": "v. 搬进；搬来同住",
+    "freq": 278
+  },
+  {
+    "word": "move out",
+    "phonetic": "/muːv aʊt/",
+    "explains": "v. 搬出；搬走",
+    "freq": 278
+  },
+  {
+    "word": "move on",
+    "phonetic": "/muːv ɒn/",
+    "explains": "v. 继续前进；往前走",
+    "freq": 278
+  },
+  {
+    "word": "pay for",
+    "phonetic": "/peɪ fɔːr/",
+    "explains": "v. 支付；为…付出代价",
+    "freq": 388
+  },
+  {
+    "word": "point at",
+    "phonetic": "/pɔɪnt æt/",
+    "explains": "v. 指向；指着",
+    "freq": 416
+  },
+  {
+    "word": "see off",
+    "phonetic": "/siː ɒf/",
+    "explains": "v. 送行；送别",
+    "freq": 129
+  },
+  {
+    "word": "see through",
+    "phonetic": "/siː θruː/",
+    "explains": "v. 看穿；识破；坚持到底",
+    "freq": 216
+  },
+  {
+    "word": "serve as",
+    "phonetic": "/sɜːv æz/",
+    "explains": "v. 充当；担任；起…作用",
+    "freq": 1532
+  },
+  {
+    "word": "sit down",
+    "phonetic": "/sɪt daʊn/",
+    "explains": "v. 坐下；坐下来",
+    "freq": 372
+  },
+  {
+    "word": "stare at",
+    "phonetic": "/steər æt/",
+    "explains": "v. 盯着；凝视",
+    "freq": 4609
+  },
+  {
+    "word": "start over",
+    "phonetic": "/stɑːt ˈəʊvər/",
+    "explains": "v. 重新开始",
+    "freq": 309
+  },
+  {
+    "word": "stop by",
+    "phonetic": "/stɒp baɪ/",
+    "explains": "v. 顺道拜访；顺便过访",
+    "freq": 160
+  },
+  {
+    "word": "talk into",
+    "phonetic": "/tɔːk ˈɪntuː/",
+    "explains": "v. 说服…做…",
+    "freq": 164
+  },
+  {
+    "word": "talk out of",
+    "phonetic": "/tɔːk aʊt ɒv/",
+    "explains": "v. 说服…不做…",
+    "freq": 164
+  },
+  {
+    "word": "think about",
+    "phonetic": "/θɪŋk əˈbaʊt/",
+    "explains": "v. 考虑；思考",
+    "freq": 67
+  },
+  {
+    "word": "think of",
+    "phonetic": "/θɪŋk ɒv/",
+    "explains": "v. 想到；想起；认为",
+    "freq": 67
+  },
+  {
+    "word": "throw away",
+    "phonetic": "/θrəʊ əˈweɪ/",
+    "explains": "v. 扔掉；浪费（机会）",
+    "freq": 699
+  },
+  {
+    "word": "throw out",
+    "phonetic": "/θrəʊ aʊt/",
+    "explains": "v. 扔掉；赶走；否决",
+    "freq": 699
+  },
+  {
+    "word": "wait on",
+    "phonetic": "/weɪt ɒn/",
+    "explains": "v. 服侍；招待；等待",
+    "freq": 159
+  },
+  {
+    "word": "walk away",
+    "phonetic": "/wɔːk əˈweɪ/",
+    "explains": "v. 走开；脱身",
+    "freq": 489
+  },
+  {
+    "word": "walk out",
+    "phonetic": "/wɔːk aʊt/",
+    "explains": "v. 走出；罢工；退出",
+    "freq": 489
+  },
+  {
+    "word": "work on",
+    "phonetic": "/wɜːk ɒn/",
+    "explains": "v. 从事；努力改善",
+    "freq": 151
+  },
+  {
+    "word": "work at",
+    "phonetic": "/wɜːk æt/",
+    "explains": "v. 致力于；努力做",
+    "freq": 151
+  },
+  {
+    "word": "chop down",
+    "explains": "v. 砍倒",
+    "examples": [
+      {
+        "english": "They chopped down the dead tree in the yard.",
+        "chinese": "他们砍倒了院子里的枯树。"
+      }
+    ]
+  },
+  {
+    "word": "clean out",
+    "explains": "v. 清理干净；搬空",
+    "examples": [
+      {
+        "english": "We cleaned out the garage last weekend.",
+        "chinese": "上周末我们把车库清理干净了。"
+      }
+    ]
+  },
+  {
+    "word": "clear out",
+    "explains": "v. 清空；离开",
+    "examples": [
+      {
+        "english": "The landlord asked us to clear out by Friday.",
+        "chinese": "房东要我们周五前搬走。"
+      }
+    ]
+  },
+  {
+    "word": "clock in",
+    "explains": "v. 打卡上班",
+    "examples": [
+      {
+        "english": "Most staff clock in at nine sharp.",
+        "chinese": "大多数员工九点整打卡上班。"
+      }
+    ]
+  },
+  {
+    "word": "clock out",
+    "explains": "v. 打卡下班",
+    "examples": [
+      {
+        "english": "He clocked out early to catch his flight.",
+        "chinese": "他提早打卡下班去赶飞机。"
+      }
+    ]
+  },
+  {
+    "word": "close in on",
+    "explains": "v. 逼近；包围",
+    "examples": [
+      {
+        "english": "The police were closing in on the suspect.",
+        "chinese": "警方正在逼近嫌疑人。"
+      }
+    ]
+  },
+  {
+    "word": "come apart",
+    "explains": "v. 散架；裂开",
+    "examples": [
+      {
+        "english": "The cheap umbrella came apart in the wind.",
+        "chinese": "这把便宜伞在风中散架了。"
+      }
+    ]
+  },
+  {
+    "word": "come down on",
+    "explains": "v. 严厉批评；惩罚",
+    "examples": [
+      {
+        "english": "The coach came down hard on the lazy players.",
+        "chinese": "教练严厉批评了偷懒的球员。"
+      }
+    ]
+  },
+  {
+    "word": "come down to",
+    "explains": "v. 归结为；取决于",
+    "examples": [
+      {
+        "english": "It all comes down to how much you're willing to pay.",
+        "chinese": "归根结底取决于你愿意付多少钱。"
+      }
+    ]
+  },
+  {
+    "word": "come in for",
+    "explains": "v. 受到（批评等）",
+    "examples": [
+      {
+        "english": "The proposal came in for heavy criticism.",
+        "chinese": "这份提案遭到了严厉批评。"
+      }
+    ]
+  },
+  {
+    "word": "come out with",
+    "explains": "v. 推出；说出",
+    "examples": [
+      {
+        "english": "The company came out with a cheaper model.",
+        "chinese": "公司推出了一款更便宜的型号。"
+      }
+    ]
+  },
+  {
+    "word": "come to terms with",
+    "explains": "v. 接受；与…妥协",
+    "examples": [
+      {
+        "english": "It took him a year to come to terms with the loss.",
+        "chinese": "他花了一年才接受这次失去。"
+      }
+    ]
+  },
+  {
+    "word": "come to light",
+    "explains": "v. 显露；被知晓",
+    "examples": [
+      {
+        "english": "New facts came to light during the trial.",
+        "chinese": "庭审中出现了新的事实。"
+      }
+    ]
+  },
+  {
+    "word": "come under",
+    "explains": "v. 遭受；被…控制",
+    "examples": [
+      {
+        "english": "The plan came under attack from local residents.",
+        "chinese": "该计划遭到当地居民的抨击。"
+      }
+    ]
+  },
+  {
+    "word": "conjure up",
+    "explains": "v. 想起；使浮现",
+    "examples": [
+      {
+        "english": "That smell conjures up memories of my childhood.",
+        "chinese": "那种气味让我回想起童年。"
+      }
+    ]
+  },
+  {
+    "word": "cool down",
+    "explains": "v. 冷却；冷静下来",
+    "examples": [
+      {
+        "english": "Let the pie cool down before you slice it.",
+        "chinese": "馅饼放凉后你再切。"
+      }
+    ]
+  },
+  {
+    "word": "count in",
+    "explains": "v. 算上；包括",
+    "examples": [
+      {
+        "english": "If you're planning a trip, count me in.",
+        "chinese": "如果你们计划去旅行，算我一个。"
+      }
+    ]
+  },
+  {
+    "word": "count out",
+    "explains": "v. 数出；排除",
+    "examples": [
+      {
+        "english": "She counted out the exact change for me.",
+        "chinese": "她给我数出了正好数额的零钱。"
+      }
+    ]
+  },
+  {
+    "word": "cover up",
+    "explains": "v. 掩盖；遮盖",
+    "examples": [
+      {
+        "english": "He tried to cover up his mistake with a lie.",
+        "chinese": "他试图用谎言掩盖错误。"
+      }
+    ]
+  },
+  {
+    "word": "cross out",
+    "explains": "v. 划掉；删除",
+    "examples": [
+      {
+        "english": "Cross out any names you don't recognize.",
+        "chinese": "把你不认识的名字划掉。"
+      }
+    ]
+  },
+  {
+    "word": "cry out",
+    "explains": "v. 喊叫；大声呼喊",
+    "examples": [
+      {
+        "english": "She cried out in pain when she touched the hot pan.",
+        "chinese": "她碰到热锅时痛得叫了出来。"
+      }
+    ]
+  },
+  {
+    "word": "cut across",
+    "explains": "v. 抄近路穿过；跨越（界限）",
+    "examples": [
+      {
+        "english": "We cut across the park to reach the station faster.",
+        "chinese": "我们抄近路穿过公园，更快到达车站。"
+      }
+    ]
+  },
+  {
+    "word": "cut down on",
+    "explains": "v. 减少；削减",
+    "examples": [
+      {
+        "english": "The doctor told me to cut down on salt.",
+        "chinese": "医生让我少吃盐。"
+      }
+    ]
+  },
+  {
+    "word": "cut out for",
+    "explains": "v. 适合；天生于…",
+    "examples": [
+      {
+        "english": "He's not cut out for a desk job.",
+        "chinese": "他不适合坐办公室的工作。"
+      }
+    ]
+  },
+  {
+    "word": "cut through",
+    "explains": "v. 抄近路；穿透",
+    "examples": [
+      {
+        "english": "Take this path to cut through the woods.",
+        "chinese": "走这条小路可以穿过树林抄近道。"
+      }
+    ]
+  },
+  {
+    "word": "dawn on",
+    "explains": "v. 开始明白；被领悟",
+    "examples": [
+      {
+        "english": "The truth suddenly dawned on me.",
+        "chinese": "我突然明白了真相。"
+      }
+    ]
+  },
+  {
+    "word": "deal in",
+    "explains": "v. 经营；买卖",
+    "examples": [
+      {
+        "english": "That shop deals in rare books and maps.",
+        "chinese": "那家店经营珍本书籍和地图。"
+      }
+    ]
+  },
+  {
+    "word": "depend on",
+    "explains": "v. 依赖；取决于",
+    "examples": [
+      {
+        "english": "Our picnic depends on the weather.",
+        "chinese": "我们的野餐要看天气。"
+      }
+    ]
+  },
+  {
+    "word": "die down",
+    "explains": "v. 减弱；平息",
+    "examples": [
+      {
+        "english": "The wind died down after sunset.",
+        "chinese": "日落后风渐渐停了。"
+      }
+    ]
+  },
+  {
+    "word": "die out",
+    "explains": "v. 灭绝；消失",
+    "examples": [
+      {
+        "english": "Many local dialects are slowly dying out.",
+        "chinese": "许多地方方言正在慢慢消失。"
+      }
+    ]
+  },
+  {
+    "word": "dig in",
+    "explains": "v. 开始吃；坚守；深挖",
+    "examples": [
+      {
+        "english": "The food is here, so dig in!",
+        "chinese": "饭菜来了，开吃吧！"
+      }
+    ]
+  },
+  {
+    "word": "dig into",
+    "explains": "v. 深挖；开始研究；开始吃",
+    "examples": [
+      {
+        "english": "The journalist dug into the company's finances.",
+        "chinese": "记者深入调查了这家公司的财务。"
+      }
+    ]
+  },
+  {
+    "word": "dish out",
+    "explains": "v. 分发；给予（批评等）",
+    "examples": [
+      {
+        "english": "He loves to dish out advice to everyone.",
+        "chinese": "他喜欢给每个人指点一番。"
+      }
+    ]
+  },
+  {
+    "word": "dispose of",
+    "explains": "v. 处理掉；丢弃",
+    "examples": [
+      {
+        "english": "Please dispose of your trash properly.",
+        "chinese": "请妥善处理垃圾。"
+      }
+    ]
+  },
+  {
+    "word": "do over",
+    "explains": "v. 重做；重新装修",
+    "examples": [
+      {
+        "english": "The teacher made us do the exercise over.",
+        "chinese": "老师让我们重做这道练习。"
+      }
+    ]
+  },
+  {
+    "word": "do up",
+    "explains": "v. 扣好；装修；重新装饰",
+    "examples": [
+      {
+        "english": "Do up your coat; it's cold outside.",
+        "chinese": "把外套扣好，外面很冷。"
+      }
+    ]
+  },
+  {
+    "word": "doze off",
+    "explains": "v. 打瞌睡",
+    "examples": [
+      {
+        "english": "He dozed off in the middle of the lecture.",
+        "chinese": "他听讲座时睡着了。"
+      }
+    ]
+  },
+  {
+    "word": "drag on",
+    "explains": "v. 拖延；持续过久",
+    "examples": [
+      {
+        "english": "The meeting dragged on for three hours.",
+        "chinese": "会议拖了三个小时。"
+      }
+    ]
+  },
+  {
+    "word": "draw back",
+    "explains": "v. 后退；收回（承诺等）",
+    "examples": [
+      {
+        "english": "She drew back from the hot stove.",
+        "chinese": "她从滚烫的炉子旁退开。"
+      }
+    ]
+  },
+  {
+    "word": "draw out",
+    "explains": "v. 引出；使（某人）开口",
+    "examples": [
+      {
+        "english": "The counselor slowly drew out the whole story.",
+        "chinese": "辅导员慢慢引出了整个故事。"
+      }
+    ]
+  },
+  {
+    "word": "draw on",
+    "explains": "v. 利用；依靠；临近",
+    "examples": [
+      {
+        "english": "The speaker drew on her own experience.",
+        "chinese": "演讲者借鉴了自己的经历。"
+      }
+    ]
+  },
+  {
+    "word": "dream up",
+    "explains": "v. 凭空想出；发明",
+    "examples": [
+      {
+        "english": "Who dreamed up this crazy idea?",
+        "chinese": "这个疯狂的主意是谁想出来的？"
+      }
+    ]
+  },
+  {
+    "word": "drive at",
+    "explains": "v. 意指；暗示",
+    "examples": [
+      {
+        "english": "What are you driving at?",
+        "chinese": "你究竟想说什么？"
+      }
+    ]
+  },
+  {
+    "word": "drive off",
+    "explains": "v. 赶走；开车离开",
+    "examples": [
+      {
+        "english": "The dog drove off the stray cat.",
+        "chinese": "那条狗把流浪猫赶走了。"
+      }
+    ]
+  },
+  {
+    "word": "drop back",
+    "explains": "v. 后退；落后",
+    "examples": [
+      {
+        "english": "The runner dropped back to the middle of the pack.",
+        "chinese": "那名跑者落后到了队伍中间。"
+      }
+    ]
+  },
+  {
+    "word": "drop in",
+    "explains": "v. 顺便拜访；偶然到访",
+    "examples": [
+      {
+        "english": "Drop in for coffee anytime.",
+        "chinese": "随时过来喝杯咖啡。"
+      }
+    ]
+  },
+  {
+    "word": "dry out",
+    "explains": "v. 变干；使干透",
+    "examples": [
+      {
+        "english": "Wet clothes will dry out in the sun.",
+        "chinese": "湿衣服在太阳下会干。"
+      }
+    ]
+  },
+  {
+    "word": "dry up",
+    "explains": "v. 干涸；枯竭",
+    "examples": [
+      {
+        "english": "The river dries up in the summer.",
+        "chinese": "这条河在夏天会干涸。"
+      }
+    ]
+  },
+  {
+    "word": "drop out of",
+    "explains": "v. 退出；辍学",
+    "examples": [
+      {
+        "english": "He dropped out of college to start his own company.",
+        "chinese": "他大学辍学去创业了。"
+      }
+    ]
+  },
+  {
+    "word": "dwell on",
+    "explains": "v. 老是想着；详述",
+    "examples": [
+      {
+        "english": "Don't dwell on your mistakes too long.",
+        "chinese": "别老纠结于自己的错误。"
+      }
+    ]
+  },
+  {
+    "word": "ease off",
+    "explains": "v. 减缓；放松",
+    "examples": [
+      {
+        "english": "The rain finally eased off in the evening.",
+        "chinese": "傍晚时雨终于小了。"
+      }
+    ]
+  },
+  {
+    "word": "ease up",
+    "explains": "v. 缓和；放松",
+    "examples": [
+      {
+        "english": "You've been working hard; ease up a bit.",
+        "chinese": "你一直很辛苦，放松一下吧。"
+      }
+    ]
+  },
+  {
+    "word": "eat away",
+    "explains": "v. 侵蚀；蚕食；使消耗",
+    "examples": [
+      {
+        "english": "Rust was eating away the metal frame.",
+        "chinese": "锈在侵蚀金属框架。"
+      }
+    ]
+  },
+  {
+    "word": "eat into",
+    "explains": "v. 蚕食；耗费（时间、金钱）",
+    "examples": [
+      {
+        "english": "Repairs ate into our travel budget.",
+        "chinese": "修理费啃掉了我们的旅行预算。"
+      }
+    ]
+  },
+  {
+    "word": "eat up",
+    "explains": "v. 吃光；耗尽",
+    "examples": [
+      {
+        "english": "The kids ate up all the cookies.",
+        "chinese": "孩子们把饼干全吃光了。"
+      }
+    ]
+  },
+  {
+    "word": "egg on",
+    "explains": "v. 怂恿；鼓动",
+    "examples": [
+      {
+        "english": "His friends egged him on to jump into the lake.",
+        "chinese": "朋友们怂恿他跳进湖里。"
+      }
+    ]
+  },
+  {
+    "word": "even out",
+    "explains": "v. 变得均衡；扯平",
+    "examples": [
+      {
+        "english": "The bumps even out after the first mile.",
+        "chinese": "过了第一英里路面就平坦了。"
+      }
+    ]
+  },
+  {
+    "word": "face off",
+    "explains": "v. 对决；对阵",
+    "examples": [
+      {
+        "english": "The two teams will face off in the final.",
+        "chinese": "两队将在决赛中对决。"
+      }
+    ]
+  },
+  {
+    "word": "fade away",
+    "explains": "v. 逐渐消失；淡出",
+    "examples": [
+      {
+        "english": "The music faded away as the crowd left.",
+        "chinese": "人群散去时音乐渐渐消失。"
+      }
+    ]
+  },
+  {
+    "word": "fall for",
+    "explains": "v. 爱上；上当；迷上",
+    "examples": [
+      {
+        "english": "He fell for her the first time they met.",
+        "chinese": "他们第一次见面他就爱上她了。"
+      }
+    ]
+  },
+  {
+    "word": "fall in",
+    "explains": "v. 站队；排队；塌陷",
+    "examples": [
+      {
+        "english": "The soldiers fell in quickly at the command.",
+        "chinese": "士兵们听到命令迅速集合站队。"
+      }
+    ]
+  },
+  {
+    "word": "fall into",
+    "explains": "v. 陷入；归入；分成",
+    "examples": [
+      {
+        "english": "The debate fell into three main themes.",
+        "chinese": "这场辩论归为三大主题。"
+      }
+    ]
+  },
+  {
+    "word": "fall over",
+    "explains": "v. 跌倒；绊倒",
+    "examples": [
+      {
+        "english": "The toddler keeps falling over while learning to walk.",
+        "chinese": "这个学步的孩子不停地摔跤。"
+      }
+    ]
+  },
+  {
+    "word": "fall to",
+    "explains": "v. 开始（工作）；归于",
+    "examples": [
+      {
+        "english": "Everyone fell to work without a word.",
+        "chinese": "大家二话不说开始干活。"
+      }
+    ]
+  },
+  {
+    "word": "fan out",
+    "explains": "v. 散开；呈扇形展开",
+    "examples": [
+      {
+        "english": "The search team fanned out across the hills.",
+        "chinese": "搜救队散开搜寻山丘。"
+      }
+    ]
+  },
+  {
+    "word": "fend off",
+    "explains": "v. 抵挡；避开（质问等）",
+    "examples": [
+      {
+        "english": "She fended off questions about her salary.",
+        "chinese": "她避开了关于自己薪水的问题。"
+      }
+    ]
+  },
+  {
+    "word": "ferret out",
+    "explains": "v. 搜查出；探出",
+    "examples": [
+      {
+        "english": "He finally ferreted out the real reason.",
+        "chinese": "他终于查出了真正的原因。"
+      }
+    ]
+  },
+  {
+    "word": "fight back",
+    "explains": "v. 反击；反抗；忍住（泪）",
+    "examples": [
+      {
+        "english": "She fought back tears at the airport.",
+        "chinese": "她在机场强忍住眼泪。"
+      }
+    ]
+  },
+  {
+    "word": "fight off",
+    "explains": "v. 击退；抵御",
+    "examples": [
+      {
+        "english": "Take some rest to fight off the cold.",
+        "chinese": "休息一下以抵御感冒。"
+      }
+    ]
+  },
+  {
+    "word": "figure on",
+    "explains": "v. 指望；估计；计划",
+    "examples": [
+      {
+        "english": "We figure on arriving around noon.",
+        "chinese": "我们预计中午前后到达。"
+      }
+    ]
+  },
+  {
+    "word": "file away",
+    "explains": "v. 归档；记住",
+    "examples": [
+      {
+        "english": "File away these receipts for tax purposes.",
+        "chinese": "把这些收据归档以备报税。"
+      }
+    ]
+  },
+  {
+    "word": "fill in for",
+    "explains": "v. 代替；暂代",
+    "examples": [
+      {
+        "english": "Can you fill in for me while I'm on leave?",
+        "chinese": "我休假时你能代我一下吗？"
+      }
+    ]
+  },
+  {
+    "word": "find out about",
+    "explains": "v. 得知；打听",
+    "examples": [
+      {
+        "english": "I found out about the sale through a friend.",
+        "chinese": "我从朋友那里得知了这次促销。"
+      }
+    ]
+  },
+  {
+    "word": "firm up",
+    "explains": "v. 使更坚实；敲定",
+    "examples": [
+      {
+        "english": "We need to firm up the schedule by tomorrow.",
+        "chinese": "我们得在明天前把日程敲定。"
+      }
+    ]
+  },
+  {
+    "word": "fish out",
+    "explains": "v. 掏出；捞出",
+    "examples": [
+      {
+        "english": "He fished out a crumpled note from his pocket.",
+        "chinese": "他从口袋里掏出一张皱巴巴的纸条。"
+      }
+    ]
+  },
+  {
+    "word": "fit in",
+    "explains": "v. 融入；合适；安排时间",
+    "examples": [
+      {
+        "english": "It took her a month to fit in at the new school.",
+        "chinese": "她花了一个月才融入新学校。"
+      }
+    ]
+  },
+  {
+    "word": "fix up",
+    "explains": "v. 修理；整理；安排",
+    "examples": [
+      {
+        "english": "They fixed up the old cabin for visitors.",
+        "chinese": "他们翻修了旧木屋给游客住。"
+      }
+    ]
+  },
+  {
+    "word": "flesh out",
+    "explains": "v. 充实；使具体化",
+    "examples": [
+      {
+        "english": "Could you flesh out your plan with more details?",
+        "chinese": "你能把计划写得更具体些吗？"
+      }
+    ]
+  },
+  {
+    "word": "flip out",
+    "explains": "v. 发疯；失控；大发脾气",
+    "examples": [
+      {
+        "english": "My mom flipped out when she saw my grades.",
+        "chinese": "我妈看到我的成绩时气疯了。"
+      }
+    ]
+  },
+  {
+    "word": "flip through",
+    "explains": "v. 快速翻阅",
+    "examples": [
+      {
+        "english": "I flipped through the magazine while waiting.",
+        "chinese": "等待时我快速翻了翻杂志。"
+      }
+    ]
+  },
+  {
+    "word": "follow through",
+    "explains": "v. 坚持完成；落实到底",
+    "examples": [
+      {
+        "english": "It's important to follow through on your promises.",
+        "chinese": "兑现承诺很重要。"
+      }
+    ]
+  },
+  {
+    "word": "follow up",
+    "explains": "v. 跟进；追查",
+    "examples": [
+      {
+        "english": "I'll follow up on your request tomorrow.",
+        "chinese": "我明天跟进你的请求。"
+      }
+    ]
+  },
+  {
+    "word": "fool around",
+    "explains": "v. 胡闹；闲荡",
+    "examples": [
+      {
+        "english": "Stop fooling around and finish your homework.",
+        "chinese": "别胡闹了，把作业做完。"
+      }
+    ]
+  },
+  {
+    "word": "free up",
+    "explains": "v. 腾出；释放",
+    "examples": [
+      {
+        "english": "I cleared my desk to free up some space.",
+        "chinese": "我清理了桌子腾出空间。"
+      }
+    ]
+  },
+  {
+    "word": "frown on",
+    "explains": "v. 不赞成；反对",
+    "examples": [
+      {
+        "english": "The company frowns on personal calls at work.",
+        "chinese": "公司不赞成上班时间打私人电话。"
+      }
+    ]
+  },
+  {
+    "word": "fumble for",
+    "explains": "v. 笨拙地摸索",
+    "examples": [
+      {
+        "english": "She fumbled for her keys in the dark.",
+        "chinese": "她在黑暗中摸索着找钥匙。"
+      }
+    ]
+  },
+  {
+    "word": "gang up on",
+    "explains": "v. 联合起来对付",
+    "examples": [
+      {
+        "english": "The other kids ganged up on him at recess.",
+        "chinese": "课间休息时其他孩子联合起来对付他。"
+      }
+    ]
+  },
+  {
+    "word": "gear up",
+    "explains": "v. 准备好；装备",
+    "examples": [
+      {
+        "english": "The city is gearing up for the marathon.",
+        "chinese": "这座城市正在为马拉松做准备。"
+      }
+    ]
+  },
+  {
+    "word": "get a hold of",
+    "explains": "v. 联系上；抓住",
+    "examples": [
+      {
+        "english": "I couldn't get a hold of you all morning.",
+        "chinese": "整个上午我都联系不上你。"
+      }
+    ]
+  },
+  {
+    "word": "get at",
+    "explains": "v. 触及；意指；暗示",
+    "examples": [
+      {
+        "english": "The books are too high for me to get at.",
+        "chinese": "书放得太高，我够不着。"
+      }
+    ]
+  },
+  {
+    "word": "get down to",
+    "explains": "v. 开始认真做",
+    "examples": [
+      {
+        "english": "Let's get down to the details.",
+        "chinese": "我们来认真谈细节吧。"
+      }
+    ]
+  },
+  {
+    "word": "get even",
+    "explains": "v. 报复；扯平",
+    "examples": [
+      {
+        "english": "He's still trying to get even with his brother.",
+        "chinese": "他还在想办法和哥哥扯平。"
+      }
+    ]
+  },
+  {
+    "word": "get on",
+    "explains": "v. 上车；相处；继续",
+    "examples": [
+      {
+        "english": "Did you get on the right train?",
+        "chinese": "你上对车了吗？"
+      }
+    ]
+  },
+  {
+    "word": "get out of",
+    "explains": "v. 下车；摆脱；逃避",
+    "examples": [
+      {
+        "english": "He's trying to get out of helping with the dishes.",
+        "chinese": "他想逃避帮忙洗碗。"
+      }
+    ]
+  },
+  {
+    "word": "get over with",
+    "explains": "v. 尽快结束（不愉快的事）",
+    "examples": [
+      {
+        "english": "The exam is tomorrow; let's just get it over with.",
+        "chinese": "明天就考试了，赶紧考完算了。"
+      }
+    ]
+  },
+  {
+    "word": "get past",
+    "explains": "v. 通过；越过；使人翻过（某事）",
+    "examples": [
+      {
+        "english": "The guard wouldn't let us get past the gate.",
+        "chinese": "门卫不让我们通过大门。"
+      }
+    ]
+  },
+  {
+    "word": "get through with",
+    "explains": "v. 完成；结束",
+    "examples": [
+      {
+        "english": "I'll get through with the report by Friday.",
+        "chinese": "我周五前会把报告完成。"
+      }
+    ]
+  },
+  {
+    "word": "get up to",
+    "explains": "v. 从事；忙（某事）；达到",
+    "examples": [
+      {
+        "english": "What have you been getting up to lately?",
+        "chinese": "你最近都在忙些什么？"
+      }
+    ]
+  },
+  {
+    "word": "ghost away",
+    "explains": "v. 悄悄离开；不告而别",
+    "examples": [
+      {
+        "english": "He ghosted away from the party without saying goodbye.",
+        "chinese": "他没道别就悄悄离开了聚会。"
+      }
+    ]
+  },
+  {
+    "word": "give off",
+    "explains": "v. 发出（气味、光、热）",
+    "examples": [
+      {
+        "english": "The flowers give off a sweet scent at night.",
+        "chinese": "这些花在夜里散发香气。"
+      }
+    ]
+  },
+  {
+    "word": "give onto",
+    "explains": "v. 通向；朝向",
+    "examples": [
+      {
+        "english": "The room gives onto a tiny balcony.",
+        "chinese": "这个房间通向一个小阳台。"
+      }
+    ]
+  },
+  {
+    "word": "give rise to",
+    "explains": "v. 引起；导致",
+    "examples": [
+      {
+        "english": "The new rules gave rise to many complaints.",
+        "chinese": "新规定引起了很多抱怨。"
+      }
+    ]
+  },
+  {
+    "word": "go against",
+    "explains": "v. 反对；违背；对…不利",
+    "examples": [
+      {
+        "english": "The decision goes against everything we agreed on.",
+        "chinese": "这个决定违背了我们的所有共识。"
+      }
+    ]
+  },
+  {
+    "word": "go along with",
+    "explains": "v. 赞同；陪同",
+    "examples": [
+      {
+        "english": "I'll go along with your suggestion.",
+        "chinese": "我同意你的建议。"
+      }
+    ]
+  },
+  {
+    "word": "go around",
+    "explains": "v. 四处走动；传播；足够分配",
+    "examples": [
+      {
+        "english": "There's a rumor going around about the merger.",
+        "chinese": "关于并购的传言正在流传。"
+      }
+    ]
+  },
+  {
+    "word": "go at",
+    "explains": "v. 扑向；干劲十足地干",
+    "examples": [
+      {
+        "english": "They went at the project with great energy.",
+        "chinese": "他们劲头十足地投入到项目中。"
+      }
+    ]
+  },
+  {
+    "word": "go beyond",
+    "explains": "v. 超出；超越",
+    "examples": [
+      {
+        "english": "The repair went beyond what we expected.",
+        "chinese": "这次修理超出我们的预期。"
+      }
+    ]
+  },
+  {
+    "word": "go down with",
+    "explains": "v. 患（病）；生病倒下",
+    "examples": [
+      {
+        "english": "Half the office went down with the flu.",
+        "chinese": "办公室一半人得了流感。"
+      }
+    ]
+  },
+  {
+    "word": "go in for",
+    "explains": "v. 爱好；从事；参加",
+    "examples": [
+      {
+        "english": "She doesn't go in for team sports.",
+        "chinese": "她不喜欢团队运动。"
+      }
+    ]
+  },
+  {
+    "word": "go in with",
+    "explains": "v. 与…合作；合伙",
+    "examples": [
+      {
+        "english": "He went in with a friend to open a café.",
+        "chinese": "他和朋友合伙开了一家咖啡馆。"
+      }
+    ]
+  },
+  {
+    "word": "go off with",
+    "explains": "v. 携…潜逃；带…离开",
+    "examples": [
+      {
+        "english": "The cashier went off with the day's takings.",
+        "chinese": "收银员带着当天的营业额跑了。"
+      }
+    ]
+  },
+  {
+    "word": "go overboard",
+    "explains": "v. 过分；过火",
+    "examples": [
+      {
+        "english": "Don't go overboard with the decorations.",
+        "chinese": "装饰别搞得太过火。"
+      }
+    ]
+  },
+  {
+    "word": "go round",
+    "explains": "v. 绕行；走访；足够分配",
+    "examples": [
+      {
+        "english": "Is there enough cake to go round?",
+        "chinese": "蛋糕够大家分吗？"
+      }
+    ]
+  },
+  {
+    "word": "go under",
+    "explains": "v. 沉没；破产；失败",
+    "examples": [
+      {
+        "english": "The small bookstore went under last year.",
+        "chinese": "那家小书店去年倒闭了。"
+      }
+    ]
+  },
+  {
+    "word": "go up",
+    "explains": "v. 上升；上涨；被炸毁",
+    "examples": [
+      {
+        "english": "Gas prices went up again this month.",
+        "chinese": "这个月油价又涨了。"
+      }
+    ]
+  },
+  {
+    "word": "go with",
+    "explains": "v. 与…相配；同意；陪伴",
+    "examples": [
+      {
+        "english": "Those shoes go with your dress.",
+        "chinese": "那双鞋和你的裙子很配。"
+      }
+    ]
+  },
+  {
+    "word": "grab a bite",
+    "explains": "v. 随便吃点东西",
+    "examples": [
+      {
+        "english": "Let's grab a bite before the movie.",
+        "chinese": "看电影前我们随便吃点吧。"
+      }
+    ]
+  },
+  {
+    "word": "grind down",
+    "explains": "v. 磨损；压迫；使疲惫",
+    "examples": [
+      {
+        "english": "The constant noise ground me down.",
+        "chinese": "持续的噪音让我疲惫不堪。"
+      }
+    ]
+  },
+  {
+    "word": "grow apart",
+    "explains": "v. 疏远；渐渐分离",
+    "examples": [
+      {
+        "english": "Old friends sometimes grow apart over the years.",
+        "chinese": "老朋友有时会随着岁月疏远。"
+      }
+    ]
+  },
+  {
+    "word": "grow into",
+    "explains": "v. 长大成为；变得适合",
+    "examples": [
+      {
+        "english": "The puppy grew into a huge dog.",
+        "chinese": "这只小狗长成了一条大狗。"
+      }
+    ]
+  },
+  {
+    "word": "grow out of",
+    "explains": "v. 因长大而穿不下；逐渐摆脱（习惯）",
+    "examples": [
+      {
+        "english": "He's already grown out of those shoes.",
+        "chinese": "他已经穿不下那双鞋了。"
+      }
+    ]
+  },
+  {
+    "word": "gun for",
+    "explains": "v. 图谋；极力争取",
+    "examples": [
+      {
+        "english": "The young team is gunning for the championship.",
+        "chinese": "这支年轻的队伍志在夺冠。"
+      }
+    ]
+  },
+  {
+    "word": "hammer out",
+    "explains": "v. 敲定；努力达成（协议）",
+    "examples": [
+      {
+        "english": "The two sides hammered out a deal.",
+        "chinese": "双方敲定了一项协议。"
+      }
+    ]
+  },
+  {
+    "word": "hand down",
+    "explains": "v. 传下来；宣布（判决）",
+    "examples": [
+      {
+        "english": "These legends were handed down for generations.",
+        "chinese": "这些传说是世代流传下来的。"
+      }
+    ]
+  },
+  {
+    "word": "hang on to",
+    "explains": "v. 紧握；保留",
+    "examples": [
+      {
+        "english": "Hang on to your ticket; you'll need it later.",
+        "chinese": "收好你的票，等会儿要用。"
+      }
+    ]
+  },
+  {
+    "word": "hang onto",
+    "explains": "v. 紧抓不放；保留",
+    "examples": [
+      {
+        "english": "He's hanging onto hope that she'll call.",
+        "chinese": "他还抱着她会打电话的希望。"
+      }
+    ]
+  },
+  {
+    "word": "hang over",
+    "explains": "v. 笼罩；悬在…之上",
+    "examples": [
+      {
+        "english": "A cloud of suspicion hung over the meeting.",
+        "chinese": "一团疑云笼罩着这次会议。"
+      }
+    ]
+  },
+  {
+    "word": "haul up",
+    "explains": "v. 拖上来；传唤",
+    "examples": [
+      {
+        "english": "The fishermen hauled up their nets.",
+        "chinese": "渔民们把渔网拖了上来。"
+      }
+    ]
+  },
+  {
+    "word": "head off",
+    "explains": "v. 阻止；避开；出发",
+    "examples": [
+      {
+        "english": "They headed off the reporters at the gate.",
+        "chinese": "他们在门口挡住了记者。"
+      }
+    ]
+  },
+  {
+    "word": "head out",
+    "explains": "v. 出发；前往",
+    "examples": [
+      {
+        "english": "We should head out early to avoid traffic.",
+        "chinese": "我们应该早点出发以避开堵车。"
+      }
+    ]
+  },
+  {
+    "word": "heel over",
+    "explains": "v. （船）倾斜",
+    "examples": [
+      {
+        "english": "The sailboat heeled over in the strong wind.",
+        "chinese": "帆船在强风中倾斜了。"
+      }
+    ]
+  },
+  {
+    "word": "help out with",
+    "explains": "v. 帮助（做某事）",
+    "examples": [
+      {
+        "english": "Can you help out with the party decorations?",
+        "chinese": "你能帮忙布置聚会吗？"
+      }
+    ]
+  },
+  {
+    "word": "hinge on",
+    "explains": "v. 取决于；依…而定",
+    "examples": [
+      {
+        "english": "Everything hinges on getting the permit.",
+        "chinese": "一切取决于能否拿到许可。"
+      }
+    ]
+  },
+  {
+    "word": "hit on",
+    "explains": "v. 偶然想到；搭讪",
+    "examples": [
+      {
+        "english": "She hit on a clever solution during lunch.",
+        "chinese": "她午饭时偶然想到了一个巧妙的办法。"
+      }
+    ]
+  },
+  {
+    "word": "hit out at",
+    "explains": "v. 猛烈抨击",
+    "examples": [
+      {
+        "english": "The mayor hit out at critics of the new bridge.",
+        "chinese": "市长猛烈抨击了新桥的批评者。"
+      }
+    ]
+  },
+  {
+    "word": "hold forth",
+    "explains": "v. 长篇大论；说教",
+    "examples": [
+      {
+        "english": "He held forth about politics for an hour.",
+        "chinese": "他长篇大论地谈了一个小时政治。"
+      }
+    ]
+  },
+  {
+    "word": "hold off",
+    "explains": "v. 推迟；保持距离；不开始",
+    "examples": [
+      {
+        "english": "We can hold off making a decision until Monday.",
+        "chinese": "我们可以把决定推迟到周一。"
+      }
+    ]
+  },
+  {
+    "word": "hold onto",
+    "explains": "v. 抓紧；保留",
+    "examples": [
+      {
+        "english": "Hold onto the handrail please.",
+        "chinese": "请抓紧扶手。"
+      }
+    ]
+  },
+  {
+    "word": "hold over",
+    "explains": "v. 延期；以…威胁",
+    "examples": [
+      {
+        "english": "The film was held over for another week.",
+        "chinese": "这部电影延长放映了一周。"
+      }
+    ]
+  },
+  {
+    "word": "hold together",
+    "explains": "v. 保持团结；保持完整",
+    "examples": [
+      {
+        "english": "The team held together despite the criticism.",
+        "chinese": "尽管受到批评，团队依然团结。"
+      }
+    ]
+  },
+  {
+    "word": "hook up",
+    "explains": "v. 连接；安装；与…搭伙",
+    "examples": [
+      {
+        "english": "How do I hook up the new printer?",
+        "chinese": "这台新打印机怎么连接？"
+      }
+    ]
+  },
+  {
+    "word": "hunt down",
+    "explains": "v. 追捕；搜寻到",
+    "examples": [
+      {
+        "english": "They hunted down every stray dog in the area.",
+        "chinese": "他们搜捕了该地区所有的流浪狗。"
+      }
+    ]
+  },
+  {
+    "word": "hurry up",
+    "explains": "v. 赶紧；催促",
+    "examples": [
+      {
+        "english": "Hurry up, the bus is coming!",
+        "chinese": "快点，公交车来了！"
+      }
+    ]
+  },
+  {
+    "word": "hush up",
+    "explains": "v. 掩盖；使安静",
+    "examples": [
+      {
+        "english": "The company tried to hush up the accident.",
+        "chinese": "公司试图掩盖这起事故。"
+      }
+    ]
+  },
+  {
+    "word": "jack up",
+    "explains": "v. 急剧提高（价格）；抬高",
+    "examples": [
+      {
+        "english": "Merchants jacked up prices before the holiday.",
+        "chinese": "商家节前哄抬了价格。"
+      }
+    ]
+  },
+  {
+    "word": "jot down",
+    "explains": "v. 记下；草草记下",
+    "examples": [
+      {
+        "english": "Let me jot down the address.",
+        "chinese": "让我记一下地址。"
+      }
+    ]
+  },
+  {
+    "word": "jump at",
+    "explains": "v. 迫不及待地接受",
+    "examples": [
+      {
+        "english": "She jumped at the chance to work abroad.",
+        "chinese": "她欣然接受了出国工作的机会。"
+      }
+    ]
+  },
+  {
+    "word": "jump in",
+    "explains": "v. 突然加入；插话",
+    "examples": [
+      {
+        "english": "He jumped in with a clever remark.",
+        "chinese": "他插进来讲了一句妙语。"
+      }
+    ]
+  },
+  {
+    "word": "jump on",
+    "explains": "v. 迅速跳上；严厉批评",
+    "examples": [
+      {
+        "english": "The media jumped on the story immediately.",
+        "chinese": "媒体立刻大肆报道此事。"
+      }
+    ]
+  },
+  {
+    "word": "keep an eye out for",
+    "explains": "v. 留意；留心（某物）",
+    "examples": [
+      {
+        "english": "Please keep an eye out for my dog while I'm away.",
+        "chinese": "我不在时请留意一下我的狗。"
+      }
+    ]
+  },
+  {
+    "word": "keep at",
+    "explains": "v. 坚持；不停地做",
+    "examples": [
+      {
+        "english": "Keep at it; you'll get there eventually.",
+        "chinese": "坚持下去，你最终会达到目标的。"
+      }
+    ]
+  },
+  {
+    "word": "keep back",
+    "explains": "v. 留在后面；隐瞒；抑制",
+    "examples": [
+      {
+        "english": "The teacher kept him back after class.",
+        "chinese": "老师课后把他留了下来。"
+      }
+    ]
+  },
+  {
+    "word": "keep from",
+    "explains": "v. 防止；忍住",
+    "examples": [
+      {
+        "english": "Can you keep him from touching the wall?",
+        "chinese": "你能让他别碰那面墙吗？"
+      }
+    ]
+  },
+  {
+    "word": "keep in",
+    "explains": "v. 留…在家作为惩罚；保持",
+    "examples": [
+      {
+        "english": "He was kept in after school for being late.",
+        "chinese": "他因迟到被留下放学后补课。"
+      }
+    ]
+  },
+  {
+    "word": "keep to",
+    "explains": "v. 坚持；遵守；局限于",
+    "examples": [
+      {
+        "english": "Keep to the path; the woods are deep here.",
+        "chinese": "沿着小路走，这里树林很深。"
+      }
+    ]
+  },
+  {
+    "word": "keep up with",
+    "explains": "v. 跟上；与…保持联系",
+    "examples": [
+      {
+        "english": "It's hard to keep up with the news these days.",
+        "chinese": "如今很难跟上新闻的节奏。"
+      }
+    ]
+  },
+  {
+    "word": "kick in",
+    "explains": "v. 开始生效；贡献",
+    "examples": [
+      {
+        "english": "The new tax will kick in next April.",
+        "chinese": "新税项明年四月开始生效。"
+      }
+    ]
+  },
+  {
+    "word": "kick out",
+    "explains": "v. 赶走；开除",
+    "examples": [
+      {
+        "english": "They kicked him out for breaking the rules.",
+        "chinese": "他们因他违反规定把他开除了。"
+      }
+    ]
+  },
+  {
+    "word": "knock back",
+    "explains": "v. 喝下；使…震惊；击退",
+    "examples": [
+      {
+        "english": "He knocked back a glass of water in one go.",
+        "chinese": "他一口气喝下一杯水。"
+      }
+    ]
+  },
+  {
+    "word": "knock off",
+    "explains": "v. 下班；打掉；降价",
+    "examples": [
+      {
+        "english": "Let's knock off at five today.",
+        "chinese": "我们今天五点下班吧。"
+      }
+    ]
+  },
+  {
+    "word": "knock over",
+    "explains": "v. 撞倒；碰翻",
+    "examples": [
+      {
+        "english": "She knocked over the vase by accident.",
+        "chinese": "她不小心撞翻了花瓶。"
+      }
+    ]
+  },
+  {
+    "word": "know about",
+    "explains": "v. 了解；知道",
+    "examples": [
+      {
+        "english": "Does your boss know about the plan?",
+        "chinese": "你老板知道这个计划吗？"
+      }
+    ]
+  },
+  {
+    "word": "lag behind",
+    "explains": "v. 落后；滞后",
+    "examples": [
+      {
+        "english": "The youngest child lagged behind the group.",
+        "chinese": "最小的孩子落在了队伍后面。"
+      }
+    ]
+  },
+  {
+    "word": "last out",
+    "explains": "v. 维持；坚持到结束",
+    "examples": [
+      {
+        "english": "Our supplies will last out the winter.",
+        "chinese": "我们的物资能撑过这个冬天。"
+      }
+    ]
+  },
+  {
+    "word": "laugh off",
+    "explains": "v. 一笑置之；一笑了之",
+    "examples": [
+      {
+        "english": "He laughed off the rumors about his retirement.",
+        "chinese": "他对退休的谣言一笑置之。"
+      }
+    ]
+  },
+  {
+    "word": "lay out",
+    "explains": "v. 布置；铺开；说明",
+    "examples": [
+      {
+        "english": "They laid out the room before the guests arrived.",
+        "chinese": "客人到达前他们把房间布置好了。"
+      }
+    ]
+  },
+  {
+    "word": "lead on",
+    "explains": "v. 带路；误导（让人抱有希望）",
+    "examples": [
+      {
+        "english": "She led him on with false promises.",
+        "chinese": "她用虚假的承诺吊着他。"
+      }
+    ]
+  },
+  {
+    "word": "lead to",
+    "explains": "v. 导致；通向",
+    "examples": [
+      {
+        "english": "This road leads to the harbor.",
+        "chinese": "这条路通往港口。"
+      }
+    ]
+  },
+  {
+    "word": "leave off",
+    "explains": "v. 停止；省略",
+    "examples": [
+      {
+        "english": "Where did we leave off in the story?",
+        "chinese": "故事我们讲到哪儿了？"
+      }
+    ]
+  },
+  {
+    "word": "leave over",
+    "explains": "v. 留下；剩下",
+    "examples": [
+      {
+        "english": "There's some rice left over from lunch.",
+        "chinese": "午饭还剩了些米饭。"
+      }
+    ]
+  },
+  {
+    "word": "let go of",
+    "explains": "v. 放开；释怀",
+    "examples": [
+      {
+        "english": "Let go of the rope now!",
+        "chinese": "现在松开绳子！"
+      }
+    ]
+  },
+  {
+    "word": "let on",
+    "explains": "v. 透露；装作",
+    "examples": [
+      {
+        "english": "Don't let on that you know his secret.",
+        "chinese": "别透露你知道他的秘密。"
+      }
+    ]
+  },
+  {
+    "word": "let up",
+    "explains": "v. 停止；减弱",
+    "examples": [
+      {
+        "english": "The snow hasn't let up all day.",
+        "chinese": "雪下了一整天都没停。"
+      }
+    ]
+  },
+  {
+    "word": "level off",
+    "explains": "v. 变平；趋于稳定",
+    "examples": [
+      {
+        "english": "Sales leveled off after a rapid rise.",
+        "chinese": "销售在快速上升后趋于平稳。"
+      }
+    ]
+  },
+  {
+    "word": "level with",
+    "explains": "v. 对…说实话",
+    "examples": [
+      {
+        "english": "I'll level with you: the job is tough.",
+        "chinese": "我跟你说实话：这份工作很难。"
+      }
+    ]
+  },
+  {
+    "word": "look ahead",
+    "explains": "v. 展望未来；向前看",
+    "examples": [
+      {
+        "english": "Look ahead to next year and plan your budget.",
+        "chinese": "展望明年，计划好你的预算。"
+      }
+    ]
+  },
+  {
+    "word": "look around",
+    "explains": "v. 四处看看；环顾四周",
+    "examples": [
+      {
+        "english": "Let's look around the market before buying.",
+        "chinese": "买之前我们先到市场逛逛。"
+      }
+    ]
+  },
+  {
+    "word": "look back",
+    "explains": "v. 回顾；回头看",
+    "examples": [
+      {
+        "english": "Looking back, I'm glad I made that choice.",
+        "chinese": "回顾过去，我很高兴做了那个选择。"
+      }
+    ]
+  },
+  {
+    "word": "look in",
+    "explains": "v. 顺便拜访；查看",
+    "examples": [
+      {
+        "english": "Look in on the baby every few minutes.",
+        "chinese": "每隔几分钟去看看宝宝。"
+      }
+    ]
+  },
+  {
+    "word": "look on",
+    "explains": "v. 旁观；看待",
+    "examples": [
+      {
+        "english": "The crowd looked on as the firefighters worked.",
+        "chinese": "消防员工作时人群在旁观看。"
+      }
+    ]
+  },
+  {
+    "word": "look over",
+    "explains": "v. 检查；浏览",
+    "examples": [
+      {
+        "english": "I'll look over your essay tonight.",
+        "chinese": "我今晚看看你的文章。"
+      }
+    ]
+  },
+  {
+    "word": "look through",
+    "explains": "v. 翻阅；透过…看",
+    "examples": [
+      {
+        "english": "She looked through the file for the missing page.",
+        "chinese": "她翻看文件找缺失的那一页。"
+      }
+    ]
+  },
+  {
+    "word": "luck out",
+    "explains": "v. 走运；侥幸成功",
+    "examples": [
+      {
+        "english": "We lucked out with perfect weather for the hike.",
+        "chinese": "我们运气很好，徒步时天气很棒。"
+      }
+    ]
+  },
+  {
+    "word": "make for",
+    "explains": "v. 前往；有助于；促成",
+    "examples": [
+      {
+        "english": "The kids made for the door as soon as the bell rang.",
+        "chinese": "铃一响孩子们就朝门口跑去。"
+      }
+    ]
+  },
+  {
+    "word": "make into",
+    "explains": "v. 把…做成",
+    "examples": [
+      {
+        "english": "They made the old factory into a museum.",
+        "chinese": "他们把旧工厂改成了博物馆。"
+      }
+    ]
+  },
+  {
+    "word": "make over",
+    "explains": "v. 改造；重做",
+    "examples": [
+      {
+        "english": "She made over the spare room into a study.",
+        "chinese": "她把空房间改造成了书房。"
+      }
+    ]
+  },
+  {
+    "word": "map out",
+    "explains": "v. 规划；制定",
+    "examples": [
+      {
+        "english": "We mapped out the route before setting off.",
+        "chinese": "出发前我们规划好了路线。"
+      }
+    ]
+  },
+  {
+    "word": "mark off",
+    "explains": "v. 划出；在清单上勾销",
+    "examples": [
+      {
+        "english": "He marked off the days on the calendar.",
+        "chinese": "他在日历上划掉了这些天。"
+      }
+    ]
+  },
+  {
+    "word": "mess up",
+    "explains": "v. 弄乱；搞砸",
+    "examples": [
+      {
+        "english": "Sorry, I messed up the schedule.",
+        "chinese": "抱歉，我把日程搞乱了。"
+      }
+    ]
+  },
+  {
+    "word": "miss out on",
+    "explains": "v. 错过（机会、乐趣）",
+    "examples": [
+      {
+        "english": "Don't miss out on the early-bird discount.",
+        "chinese": "别错过早鸟折扣。"
+      }
+    ]
+  },
+  {
+    "word": "mull over",
+    "explains": "v. 仔细考虑；反复琢磨",
+    "examples": [
+      {
+        "english": "I need a few days to mull over your offer.",
+        "chinese": "我需要几天好好考虑你的提议。"
+      }
+    ]
+  },
+  {
+    "word": "nod off",
+    "explains": "v. 打盹；瞌睡",
+    "examples": [
+      {
+        "english": "Grandpa nods off in front of the TV every evening.",
+        "chinese": "爷爷每晚在电视前打盹。"
+      }
+    ]
+  },
+  {
+    "word": "opt out",
+    "explains": "v. 选择退出；不参与",
+    "examples": [
+      {
+        "english": "You can opt out of the newsletter anytime.",
+        "chinese": "你可以随时退出资讯邮件。"
+      }
+    ]
+  },
+  {
+    "word": "pass down",
+    "explains": "v. 传给后代；往下传",
+    "examples": [
+      {
+        "english": "This recipe has been passed down for generations.",
+        "chinese": "这个食谱世代相传。"
+      }
+    ]
+  },
+  {
+    "word": "pass off",
+    "explains": "v. 冒充；顺利进行",
+    "examples": [
+      {
+        "english": "He tried to pass off the copy as an original.",
+        "chinese": "他试图把仿品冒充成真品。"
+      }
+    ]
+  },
+  {
+    "word": "pass on",
+    "explains": "v. 传递；转告；传授",
+    "examples": [
+      {
+        "english": "Pass on my thanks to your team.",
+        "chinese": "代我向你的团队致谢。"
+      }
+    ]
+  },
+  {
+    "word": "pass up",
+    "explains": "v. 放弃；错过（机会）",
+    "examples": [
+      {
+        "english": "It's a great offer; don't pass it up.",
+        "chinese": "这是很好的机会，别错过。"
+      }
+    ]
+  },
+  {
+    "word": "pay off",
+    "explains": "v. 还清；成功；值得",
+    "examples": [
+      {
+        "english": "The extra study time paid off in the final exam.",
+        "chinese": "额外的学习时间在期末考试中见效了。"
+      }
+    ]
+  },
+  {
+    "word": "pay out",
+    "explains": "v. 付出（大笔钱）；支付",
+    "examples": [
+      {
+        "english": "The insurer paid out for the damaged roof.",
+        "chinese": "保险公司为受损的屋顶赔付了。"
+      }
+    ]
+  },
+  {
+    "word": "pay up",
+    "explains": "v. 付清；还清欠款",
+    "examples": [
+      {
+        "english": "You'd better pay up or the service will stop.",
+        "chinese": "你最好把钱付了，否则服务会停。"
+      }
+    ]
+  },
+  {
+    "word": "peel off",
+    "explains": "v. 剥下；分道而行",
+    "examples": [
+      {
+        "english": "Peel off the sticker before using the pan.",
+        "chinese": "用锅前把贴纸撕掉。"
+      }
+    ]
+  },
+  {
+    "word": "pencil in",
+    "explains": "v. 暂定；草拟安排",
+    "examples": [
+      {
+        "english": "I've penciled in lunch with Sarah on Friday.",
+        "chinese": "我暂定周五和莎拉吃午饭。"
+      }
+    ]
+  },
+  {
+    "word": "perk up",
+    "explains": "v. 振作；活跃起来",
+    "examples": [
+      {
+        "english": "The dog perked up at the sound of the leash.",
+        "chinese": "狗一听到牵引绳的声音就精神起来。"
+      }
+    ]
+  },
+  {
+    "word": "pick on",
+    "explains": "v. 找茬；欺负",
+    "examples": [
+      {
+        "english": "Stop picking on your little brother.",
+        "chinese": "别再欺负你弟弟了。"
+      }
+    ]
+  },
+  {
+    "word": "piece together",
+    "explains": "v. 拼凑出；拼合",
+    "examples": [
+      {
+        "english": "Police pieced together the sequence of events.",
+        "chinese": "警方拼凑出了事件经过。"
+      }
+    ]
+  },
+  {
+    "word": "pin down",
+    "explains": "v. 确定；使明确；压制",
+    "examples": [
+      {
+        "english": "We couldn't pin down the exact date.",
+        "chinese": "我们无法确定确切日期。"
+      }
+    ]
+  },
+  {
+    "word": "play along",
+    "explains": "v. 配合；假装同意",
+    "examples": [
+      {
+        "english": "I decided to play along with their plan for now.",
+        "chinese": "我决定暂时配合他们的计划。"
+      }
+    ]
+  },
+  {
+    "word": "play up",
+    "explains": "v. 尽量突出；大肆宣传；出毛病",
+    "examples": [
+      {
+        "english": "The teacher plays up the importance of reading.",
+        "chinese": "老师极力强调阅读的重要性。"
+      }
+    ]
+  },
+  {
+    "word": "plug in",
+    "explains": "v. 插上电源；接入",
+    "examples": [
+      {
+        "english": "Plug in the charger and you'll see the light turn on.",
+        "chinese": "插上充电器，你会看到指示灯亮起。"
+      }
+    ]
+  },
+  {
+    "word": "pop in",
+    "explains": "v. 顺便去；短暂造访",
+    "examples": [
+      {
+        "english": "I'll pop in at the bakery on my way home.",
+        "chinese": "我回家路上顺路去面包店。"
+      }
+    ]
+  },
+  {
+    "word": "pop up",
+    "explains": "v. 突然出现；弹出",
+    "examples": [
+      {
+        "english": "A window popped up on my screen.",
+        "chinese": "屏幕上弹出一个窗口。"
+      }
+    ]
+  },
+  {
+    "word": "press on",
+    "explains": "v. 继续前进；坚持",
+    "examples": [
+      {
+        "english": "Despite the rain, the team pressed on.",
+        "chinese": "尽管下雨，队伍继续前进。"
+      }
+    ]
+  },
+  {
+    "word": "prop up",
+    "explains": "v. 支撑；扶持",
+    "examples": [
+      {
+        "english": "The government propped up the failing bank.",
+        "chinese": "政府支撑了那家濒临破产的银行。"
+      }
+    ]
+  },
+  {
+    "word": "pull apart",
+    "explains": "v. 拉开；拆开",
+    "examples": [
+      {
+        "english": "Can you pull the pieces apart without breaking them?",
+        "chinese": "你能不弄坏它们就把部件拆开吗？"
+      }
+    ]
+  },
+  {
+    "word": "pull away",
+    "explains": "v. 驶离；脱身",
+    "examples": [
+      {
+        "english": "The bus pulled away before I could get on.",
+        "chinese": "我还没来得及上车公交车就开走了。"
+      }
+    ]
+  },
+  {
+    "word": "pull down",
+    "explains": "v. 拆毁；拉下",
+    "examples": [
+      {
+        "english": "They pulled down the old building to build a mall.",
+        "chinese": "他们拆掉旧楼来建商场。"
+      }
+    ]
+  },
+  {
+    "word": "pull in",
+    "explains": "v. 驶入；吸引；停下",
+    "examples": [
+      {
+        "english": "The car pulled in to the gas station.",
+        "chinese": "车驶进了加油站。"
+      }
+    ]
+  },
+  {
+    "word": "pull off",
+    "explains": "v. 成功完成；靠边停车",
+    "examples": [
+      {
+        "english": "They pulled off a surprising victory.",
+        "chinese": "他们取得了意外胜利。"
+      }
+    ]
+  },
+  {
+    "word": "pull over",
+    "explains": "v. 靠边停车",
+    "examples": [
+      {
+        "english": "The police signaled the van to pull over.",
+        "chinese": "警察示意那辆货车靠边停车。"
+      }
+    ]
+  },
+  {
+    "word": "push through",
+    "explains": "v. 推动；使通过",
+    "examples": [
+      {
+        "english": "The bill was pushed through by the ruling party.",
+        "chinese": "执政党推动通过了这项法案。"
+      }
+    ]
+  },
+  {
+    "word": "put across",
+    "explains": "v. 清楚传达；表达",
+    "examples": [
+      {
+        "english": "She can put across complex ideas simply.",
+        "chinese": "她能简单地表达复杂的想法。"
+      }
+    ]
+  },
+  {
+    "word": "put in for",
+    "explains": "v. 申请；要求",
+    "examples": [
+      {
+        "english": "He put in for a transfer to another branch.",
+        "chinese": "他申请调到另一个分公司。"
+      }
+    ]
+  },
+  {
+    "word": "put to",
+    "explains": "v. 向…提出；使面对",
+    "examples": [
+      {
+        "english": "I put the question to the whole class.",
+        "chinese": "我把这个问题向全班提出。"
+      }
+    ]
+  },
+  {
+    "word": "queue up",
+    "explains": "v. 排队",
+    "examples": [
+      {
+        "english": "Hundreds queued up for tickets to the concert.",
+        "chinese": "数百人排队买演唱会门票。"
+      }
+    ]
+  },
+  {
+    "word": "rack up",
+    "explains": "v. 累积；得分",
+    "examples": [
+      {
+        "english": "The team racked up ten wins in a row.",
+        "chinese": "这支队伍连续赢了十场。"
+      }
+    ]
+  },
+  {
+    "word": "read up on",
+    "explains": "v. 研读；系统阅读（资料）",
+    "examples": [
+      {
+        "english": "I need to read up on the new tax rules.",
+        "chinese": "我需要研读一下新的税务规则。"
+      }
+    ]
+  },
+  {
+    "word": "rent out",
+    "explains": "v. 出租",
+    "examples": [
+      {
+        "english": "She rents out her spare room to students.",
+        "chinese": "她把空房间租给学生。"
+      }
+    ]
+  },
+  {
+    "word": "ride out",
+    "explains": "v. 安然度过；渡过（风暴、危机）",
+    "examples": [
+      {
+        "english": "The company rode out the recession.",
+        "chinese": "公司安然度过了经济衰退。"
+      }
+    ]
+  },
+  {
+    "word": "rip off",
+    "explains": "v. 敲竹杠；剽窃",
+    "examples": [
+      {
+        "english": "That shop ripped us off for the water.",
+        "chinese": "那家店卖水敲了我们一笔。"
+      }
+    ]
+  },
+  {
+    "word": "roll out",
+    "explains": "v. 推出；铺开（新产品、政策）",
+    "examples": [
+      {
+        "english": "The new app will roll out in June.",
+        "chinese": "这款新应用将在六月推出。"
+      }
+    ]
+  },
+  {
+    "word": "roll over",
+    "explains": "v. 翻过身；转存；延期",
+    "examples": [
+      {
+        "english": "The dog rolled over to have its belly scratched.",
+        "chinese": "狗翻过身让人挠它肚子。"
+      }
+    ]
+  },
+  {
+    "word": "rub off",
+    "explains": "v. 擦掉；传染（不良习惯）",
+    "examples": [
+      {
+        "english": "His good habits rubbed off on his roommate.",
+        "chinese": "他的好习惯影响了他的室友。"
+      }
+    ]
+  },
+  {
+    "word": "run out",
+    "explains": "v. 用完；耗尽；到期",
+    "examples": [
+      {
+        "english": "Our milk runs out tomorrow.",
+        "chinese": "我们的牛奶明天就喝完了。"
+      }
+    ]
+  },
+  {
+    "word": "run up",
+    "explains": "v. 积欠；迅速爬上",
+    "examples": [
+      {
+        "english": "They ran up a huge phone bill on holiday.",
+        "chinese": "他们在度假时积了一笔巨额电话费。"
+      }
+    ]
+  },
+  {
+    "word": "screw up",
+    "explains": "v. 搞糟；弄乱",
+    "examples": [
+      {
+        "english": "I really screwed up at the interview.",
+        "chinese": "我在面试上真的搞砸了。"
+      }
+    ]
+  },
+  {
+    "word": "seal off",
+    "explains": "v. 封锁；隔离",
+    "examples": [
+      {
+        "english": "Police sealed off the street after the accident.",
+        "chinese": "事故发生后警方封锁了街道。"
+      }
+    ]
+  },
+  {
+    "word": "see about",
+    "explains": "v. 处理；办理",
+    "examples": [
+      {
+        "english": "I'll see about getting the paperwork sorted.",
+        "chinese": "我会处理文件的事。"
+      }
+    ]
+  },
+  {
+    "word": "see in",
+    "explains": "v. 迎入；庆祝（新年）",
+    "examples": [
+      {
+        "english": "They stayed up to see in the new year.",
+        "chinese": "他们熬夜迎接新年。"
+      }
+    ]
+  },
+  {
+    "word": "see out",
+    "explains": "v. 送…出门；坚持到…结束",
+    "examples": [
+      {
+        "english": "Let me see you out to the car.",
+        "chinese": "让我送你到车边。"
+      }
+    ]
+  },
+  {
+    "word": "set down",
+    "explains": "v. 放下；记下；规定",
+    "examples": [
+      {
+        "english": "Please set down the boxes near the door.",
+        "chinese": "请把箱子放在门边。"
+      }
+    ]
+  },
+  {
+    "word": "set forth",
+    "explains": "v. 提出；阐明；出发",
+    "examples": [
+      {
+        "english": "The document sets forth the new rules clearly.",
+        "chinese": "这份文件清楚地阐明了新规则。"
+      }
+    ]
+  },
+  {
+    "word": "set off for",
+    "explains": "v. 动身前往",
+    "examples": [
+      {
+        "english": "We set off for the coast early in the morning.",
+        "chinese": "我们一大早就动身去海边。"
+      }
+    ]
+  },
+  {
+    "word": "settle for",
+    "explains": "v. 勉强接受；满足于",
+    "examples": [
+      {
+        "english": "Don't settle for less than you deserve.",
+        "chinese": "别将就，要争取你应得的。"
+      }
+    ]
+  },
+  {
+    "word": "settle on",
+    "explains": "v. 决定；选定",
+    "examples": [
+      {
+        "english": "They finally settled on a name for the puppy.",
+        "chinese": "他们终于给小狗定下了名字。"
+      }
+    ]
+  },
+  {
+    "word": "shake off",
+    "explains": "v. 摆脱；抖掉",
+    "examples": [
+      {
+        "english": "I can't shake off this cold.",
+        "chinese": "我这感冒总好不了。"
+      }
+    ]
+  },
+  {
+    "word": "shake up",
+    "explains": "v. 改组；使震惊",
+    "examples": [
+      {
+        "english": "The new manager shook up the whole department.",
+        "chinese": "新经理彻底整顿了整个部门。"
+      }
+    ]
+  },
+  {
+    "word": "shape up",
+    "explains": "v. 变好；进展顺利；成形",
+    "examples": [
+      {
+        "english": "The plan is shaping up nicely.",
+        "chinese": "这个计划进展得不错。"
+      }
+    ]
+  },
+  {
+    "word": "shoot down",
+    "explains": "v. 击落；断然反驳",
+    "examples": [
+      {
+        "english": "The committee shot down our proposal.",
+        "chinese": "委员会否决了我们的提案。"
+      }
+    ]
+  },
+  {
+    "word": "shoot up",
+    "explains": "v. 猛涨；迅速生长",
+    "examples": [
+      {
+        "english": "Rents have shot up in the city center.",
+        "chinese": "市中心的租金猛涨。"
+      }
+    ]
+  },
+  {
+    "word": "shop around",
+    "explains": "v. 货比三家；比价",
+    "examples": [
+      {
+        "english": "It pays to shop around for insurance.",
+        "chinese": "买保险多比价是值得的。"
+      }
+    ]
+  },
+  {
+    "word": "shut off",
+    "explains": "v. 关掉；切断",
+    "examples": [
+      {
+        "english": "Shut off the water before you leave.",
+        "chinese": "离开前关掉水龙头。"
+      }
+    ]
+  },
+  {
+    "word": "shut out",
+    "explains": "v. 把…关在外面；排除",
+    "examples": [
+      {
+        "english": "The heavy curtains shut out the sunlight.",
+        "chinese": "厚窗帘挡住了阳光。"
+      }
+    ]
+  },
+  {
+    "word": "sink in",
+    "explains": "v. 被理解；渗入",
+    "examples": [
+      {
+        "english": "The news took a while to sink in.",
+        "chinese": "这个消息过了一阵子才被接受。"
+      }
+    ]
+  },
+  {
+    "word": "sit in on",
+    "explains": "v. 旁听；列席",
+    "examples": [
+      {
+        "english": "Can I sit in on the morning meeting?",
+        "chinese": "我能旁听上午的会议吗？"
+      }
+    ]
+  },
+  {
+    "word": "size up",
+    "explains": "v. 估量；判断",
+    "examples": [
+      {
+        "english": "He sized up the situation before speaking.",
+        "chinese": "他先估量了一下情况再开口。"
+      }
+    ]
+  },
+  {
+    "word": "skim through",
+    "explains": "v. 浏览；略读",
+    "examples": [
+      {
+        "english": "I skimmed through the report on the train.",
+        "chinese": "我在火车上浏览了报告。"
+      }
+    ]
+  },
+  {
+    "word": "slack off",
+    "explains": "v. 松懈；偷懒",
+    "examples": [
+      {
+        "english": "Don't slack off just because the boss is away.",
+        "chinese": "别因为老板不在就偷懒。"
+      }
+    ]
+  },
+  {
+    "word": "sleep on it",
+    "explains": "v. 睡一觉再决定；考虑一晚",
+    "examples": [
+      {
+        "english": "It's a big decision; why not sleep on it?",
+        "chinese": "这是个大决定，不如考虑一晚？"
+      }
+    ]
+  },
+  {
+    "word": "slow down",
+    "explains": "v. 减速；放慢",
+    "examples": [
+      {
+        "english": "Slow down at the corner; children are crossing.",
+        "chinese": "过拐角处慢点，有儿童在过马路。"
+      }
+    ]
+  },
+  {
+    "word": "smash up",
+    "explains": "v. 撞毁；砸坏",
+    "examples": [
+      {
+        "english": "He smashed up his car on the icy road.",
+        "chinese": "他在结冰的路上撞毁了车。"
+      }
+    ]
+  },
+  {
+    "word": "snap up",
+    "explains": "v. 抢购；急忙接受",
+    "examples": [
+      {
+        "english": "The tickets sold out because people snapped them up.",
+        "chinese": "人们抢购门票，所以票卖光了。"
+      }
+    ]
+  },
+  {
+    "word": "sneak out",
+    "explains": "v. 溜出去",
+    "examples": [
+      {
+        "english": "The boys sneaked out of the house after midnight.",
+        "chinese": "男孩们半夜后溜出了房子。"
+      }
+    ]
+  },
+  {
+    "word": "sneak in",
+    "explains": "v. 偷偷溜进来；混入",
+    "examples": [
+      {
+        "english": "She sneaked in a few minutes late.",
+        "chinese": "她迟到几分钟溜了进来。"
+      }
+    ]
+  },
+  {
+    "word": "soak up",
+    "explains": "v. 吸收；沉浸于",
+    "examples": [
+      {
+        "english": "We soaked up the sunshine on the beach.",
+        "chinese": "我们在海滩上尽情享受阳光。"
+      }
+    ]
+  },
+  {
+    "word": "spark off",
+    "explains": "v. 引发；触发",
+    "examples": [
+      {
+        "english": "The remark sparked off a heated debate.",
+        "chinese": "这句话引发了一场激烈辩论。"
+      }
+    ]
+  },
+  {
+    "word": "speak out",
+    "explains": "v. 直言；公开表达意见",
+    "examples": [
+      {
+        "english": "She spoke out against the unfair policy.",
+        "chinese": "她公开反对这项不公平的政策。"
+      }
+    ]
+  },
+  {
+    "word": "speak up",
+    "explains": "v. 大声说；直言",
+    "examples": [
+      {
+        "english": "Speak up, I can't hear you from the back.",
+        "chinese": "大声点，我在后面听不见。"
+      }
+    ]
+  },
+  {
+    "word": "spell out",
+    "explains": "v. 详细说明；拼写出来",
+    "examples": [
+      {
+        "english": "Could you spell out the steps for me?",
+        "chinese": "你能把步骤详细告诉我吗？"
+      }
+    ]
+  },
+  {
+    "word": "spill over",
+    "explains": "v. 溢出；波及",
+    "examples": [
+      {
+        "english": "The argument spilled over into the next meeting.",
+        "chinese": "争吵蔓延到了下一次会议。"
+      }
+    ]
+  },
+  {
+    "word": "spread out",
+    "explains": "v. 展开；分散",
+    "examples": [
+      {
+        "english": "Spread out the map so we can all see it.",
+        "chinese": "把地图摊开，让大家都看得见。"
+      }
+    ]
+  },
+  {
+    "word": "squeeze in",
+    "explains": "v. 挤出（时间）；挤进",
+    "examples": [
+      {
+        "english": "Can you squeeze in a short meeting tomorrow?",
+        "chinese": "你明天能挤时间开个短会吗？"
+      }
+    ]
+  },
+  {
+    "word": "stand down",
+    "explains": "v. 退下；辞职；解除戒备",
+    "examples": [
+      {
+        "english": "The security team stood down after the all-clear.",
+        "chinese": "警报解除后安保小队撤离了。"
+      }
+    ]
+  },
+  {
+    "word": "stand out against",
+    "explains": "v. 在…映衬下显眼",
+    "examples": [
+      {
+        "english": "The red roof stands out against the gray sky.",
+        "chinese": "红屋顶在灰蒙蒙的天空下格外显眼。"
+      }
+    ]
+  },
+  {
+    "word": "stand up for",
+    "explains": "v. 维护；支持",
+    "examples": [
+      {
+        "english": "You should stand up for your rights.",
+        "chinese": "你应该维护自己的权利。"
+      }
+    ]
+  },
+  {
+    "word": "stand up to",
+    "explains": "v. 勇敢面对；抵御",
+    "examples": [
+      {
+        "english": "The old bridge can't stand up to heavy trucks.",
+        "chinese": "这座旧桥承受不了重型卡车。"
+      }
+    ]
+  },
+  {
+    "word": "start in on",
+    "explains": "v. 开始着手；开始批评",
+    "examples": [
+      {
+        "english": "She started in on the cooking right away.",
+        "chinese": "她立刻动手开始做饭。"
+      }
+    ]
+  },
+  {
+    "word": "start off",
+    "explains": "v. 开始；动身",
+    "examples": [
+      {
+        "english": "Let's start off with a quick review.",
+        "chinese": "我们先从快速复习开始吧。"
+      }
+    ]
+  },
+  {
+    "word": "stay away from",
+    "explains": "v. 远离；避开",
+    "examples": [
+      {
+        "english": "Stay away from that wasp nest!",
+        "chinese": "离那个黄蜂窝远点！"
+      }
+    ]
+  },
+  {
+    "word": "stay out",
+    "explains": "v. 在外；不参与",
+    "examples": [
+      {
+        "english": "The children stayed out until dark.",
+        "chinese": "孩子们在外面待到天黑。"
+      }
+    ]
+  },
+  {
+    "word": "step aside",
+    "explains": "v. 让开；让位",
+    "examples": [
+      {
+        "english": "The manager stepped aside for a younger leader.",
+        "chinese": "经理让位给更年轻的领导。"
+      }
+    ]
+  },
+  {
+    "word": "step down",
+    "explains": "v. 辞职；下台",
+    "examples": [
+      {
+        "english": "The CEO stepped down after the scandal.",
+        "chinese": "丑闻后首席执行官下台了。"
+      }
+    ]
+  },
+  {
+    "word": "step in",
+    "explains": "v. 介入；干预；步入",
+    "examples": [
+      {
+        "english": "A neighbor stepped in to resolve the dispute.",
+        "chinese": "一位邻居介入调解纠纷。"
+      }
+    ]
+  },
+  {
+    "word": "step out",
+    "explains": "v. 暂时离开；外出",
+    "examples": [
+      {
+        "english": "She stepped out for a moment; I'll take a message.",
+        "chinese": "她刚出去一下，我帮你记个话。"
+      }
+    ]
+  }
+]

@@ -117,21 +117,23 @@ export const DEFAULT_PEG_SUGGESTIONS: Record<string, string> = {
 
 /** 获取推荐桩描述（无推荐返回空串） */
 export function getPegSuggestion(num: string): string {
-  return DEFAULT_PEG_SUGGESTIONS[num] || DEFAULT_PEG_SUGGESTIONS[num.replace(/^0/, '')] || ''
+  const key = num.length === 1 ? num.padStart(2, '0') : num
+  return DEFAULT_PEG_SUGGESTIONS[key] || DEFAULT_PEG_SUGGESTIONS[num] || DEFAULT_PEG_SUGGESTIONS[num.replace(/^0/, '')] || ''
 }
 
-/** 一键填充：为还没有桩的数字填入推荐描述，返回填充数 */
+/** 一键填充：为还没有桩的数字填入推荐描述，返回填充数（固定两位口径） */
 export function fillDefaultPegs(
   existing: Record<string, { description: string }>,
   fill: (num: string, desc: string) => void,
 ): number {
   let filled = 0
-  for (const [num, desc] of Object.entries(DEFAULT_PEG_SUGGESTIONS)) {
-    const key = num.padStart(2, '0')
-    if (!existing[key] || !existing[key].description) {
-      fill(key, desc)
-      filled++
-    }
+  for (let i = 0; i < 100; i++) {
+    const key = String(i).padStart(2, '0')
+    if (existing[key]?.description || existing[String(i)]?.description) continue
+    const desc = DEFAULT_PEG_SUGGESTIONS[key]
+    if (!desc) continue
+    fill(key, desc)
+    filled++
   }
   return filled
 }

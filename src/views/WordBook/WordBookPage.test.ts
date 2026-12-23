@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   updatePageContent: vi.fn(async () => ({ ok: true })),
   claimSampleBook: vi.fn(async () => ({ ok: true })),
   getAllWordBanks: vi.fn(async () => [] as any[]),
+  generateMnemonicText: vi.fn(async () => '场景联想助记'),
 }))
 
 const page = {
@@ -47,6 +48,7 @@ vi.mock('@/stores/wordBook', () => ({
   }),
 }))
 vi.mock('@/utils/wordbank-manager', () => ({ getAllWordBanks: mocks.getAllWordBanks }))
+vi.mock('@/utils/ai-assist', () => ({ generateMnemonicText: mocks.generateMnemonicText }))
 vi.mock('@/stores/words', () => ({
   useWordsStore: () => ({ autoSpeak: false, words: [], count: 0, listWords: vi.fn() }),
 }))
@@ -197,6 +199,55 @@ describe('词集学习页', () => {
     expect(screen.getByRole('radio', { name: '查看' })).toBeChecked()
     expect(localStorage.getItem('sr_wordbook_round_page_1')).toBeNull()
     confirm.mockRestore()
+  })
+
+  it('导图节点保留短语与句子中的空格，不会把字母连在一起', async () => {
+    page.key = { type: 'root', value: 'port' }
+    page.words = [
+      { entryId: 'entry_1', sourceId: 'word_1', text: 'take care of', explains: '照顾' },
+      { entryId: 'entry_2', sourceId: 'word_2', text: 'export goods', explains: '出口货物' },
+    ]
+    render(WordBookPage, { global: { plugins: [ElementPlus] } })
+    const takeCare = await screen.findByRole('button', { name: /take care of，标记为已记住/ })
+    expect(takeCare.querySelector('.node-word')?.textContent).toBe('take care of')
+    const exportGoods = screen.getByRole('button', { name: /export goods，标记为已记住/ })
+    expect(exportGoods.querySelector('.node-word')?.textContent).toBe('export goods')
+    const match = exportGoods.querySelector('.key-match-root')
+    expect(match?.textContent).toBe('port')
+  })
+
+  it('页头不再有 AI 菜单；编辑词条弹窗内可生成记忆点并随保存写入本页', async () => {
+    localStorage.setItem('slowlyrecord_ai_assistant_enabled', '1')
+    page.words = [
+      { entryId: 'entry_1', sourceId: 'word_1', text: 'fold', explains: '折叠' },
+      { entryId: 'entry_2', sourceId: 'word_2', text: 'bold', explains: '大胆的' },
+    ]
+    render(WordBookPage, { global: { plugins: [ElementPlus] } })
+    expect(screen.queryByTestId('wordbook-ai-menu')).toBeNull()
+    expect(screen.queryByTestId('wordbook-ai-trigger')).toBeNull()
+    const node = await screen.findByRole('button', { name: 'fold，标记为已记住' })
+    await fireEvent.click(node)
+    await fireEvent.click(await screen.findByRole('button', { name: '编辑单词' }))
+    const aiBtn = await screen.findByTestId('wordbook-ai-mnemonic')
+    await fireEvent.click(aiBtn)
+    await waitFor(() => expect(mocks.generateMnemonicText).toHaveBeenCalledWith('fold'))
+    const saveButtons = screen.getAllByRole('button', { name: '保存' })
+    await fireEvent.click(saveButtons[saveButtons.length - 1])
+    await waitFor(() => expect(mocks.updatePageContent).toHaveBeenCalled())
+    const [, content] = mocks.updatePageContent.mock.calls[0]
+    expect(content.words[0].memoryTip).toBe('场景联想助记')
+  })
+
+  it('AI 总开关关闭时编辑词条弹窗不显示 AI 生成按钮', async () => {
+    page.words = [
+      { entryId: 'entry_1', sourceId: 'word_1', text: 'fold', explains: '折叠' },
+      { entryId: 'entry_2', sourceId: 'word_2', text: 'bold', explains: '大胆的' },
+    ]
+    render(WordBookPage, { global: { plugins: [ElementPlus] } })
+    const node = await screen.findByRole('button', { name: 'fold，标记为已记住' })
+    await fireEvent.click(node)
+    await fireEvent.click(await screen.findByRole('button', { name: '编辑单词' }))
+    expect(screen.queryByTestId('wordbook-ai-mnemonic')).toBeNull()
   })
 
   it('导图节点按百分比定位，任何窗口尺寸都保持放射布局', async () => {

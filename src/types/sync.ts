@@ -41,7 +41,7 @@ export interface SyncUserSettings {
   /** AI 助手独立选择；空串表示未选择，不表示使用 uTools AI */
   aiProvider?: string
   aiModel?: string
-  /** 翻译与 OCR 各自当前 provider 的模型覆盖，空串使用凭据默认模型 */
+  /** 翻译与 OCR 各自当前 provider 选择的模型 ID；空串表示未选择，不自动回退默认模型 */
   translationModel?: string
   ocrModel?: string
   memoryFirmness: string

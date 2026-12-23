@@ -28,6 +28,9 @@ const PACK_CATEGORY_MAP: Record<string, PackDisplayCategory> = {
   'number-pegs-12': 'pegs',
   'body-pegs-12': 'pegs',
   'home-route-12': 'pegs',
+  'office-route-12': 'pegs',
+  'campus-route-12': 'pegs',
+  'job-roles-16': 'pegs',
   'room-pegs-12': 'pegs',
   'poker-pegs-52': 'pegs',
   'alphabet-pegs-26': 'pegs',
@@ -106,6 +109,10 @@ const PACK_CATEGORY_MAP: Record<string, PackDisplayCategory> = {
   'elements': 'science',
   'common-units': 'science',
   'biology-experiments': 'science',
+  'chemistry-equations-core': 'science',
+  'chemistry-lab-safety': 'science',
+  'physics-units-conditions': 'science',
+  'biology-cells-systems': 'science',
 
   // 其余全部归文史常识：constellations-12 星座、ethnic-groups-56 民族、cuisines-8 菜系、
   //   colors-12 颜色、thirty-six-stratagems 三十六计
@@ -117,6 +124,7 @@ const PACK_CATEGORY_MAP: Record<string, PackDisplayCategory> = {
   'provinces-capitals': 'geo',
   'world-capitals-40': 'geo',
   'geography-china': 'geo',
+  'geography-compare-terms': 'geo',
 }
 
 /** 查询包的展示分类（缺省 liberal/文史常识） */

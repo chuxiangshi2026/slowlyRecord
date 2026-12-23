@@ -90,11 +90,20 @@ export function localBulkEntries(): [string, any][] {
   return Array.from(memory.entries())
 }
 
-/** 写入：先更新内存（同步可读），再异步落 IndexedDB */
+/** 写入：先更新内存（同步可读），再异步落 IndexedDB；落盘失败回滚内存镜像 */
 export async function localBulkSet(key: string, value: any): Promise<boolean> {
+  const hadPrev = memory.has(key)
+  const prev = memory.get(key)
   memory.set(key, value)
+  const rollback = () => {
+    if (hadPrev) memory.set(key, prev)
+    else memory.delete(key)
+  }
   const db = await openDb()
-  if (!db) return false
+  if (!db) {
+    rollback()
+    return false
+  }
   try {
     await new Promise<void>((resolve, reject) => {
       const req = db.transaction(STORE_NAME, 'readwrite').objectStore(STORE_NAME).put(value, key)
@@ -103,6 +112,7 @@ export async function localBulkSet(key: string, value: any): Promise<boolean> {
     })
     return true
   } catch (e) {
+    rollback()
     console.warn('[local-bulk-store] 写入失败:', e)
     return false
   }

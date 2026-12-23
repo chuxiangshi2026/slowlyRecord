@@ -130,6 +130,19 @@ describe('TextImportDialog（统一添加/导入入口）', () => {
     expect(activeTabLabel()).toBe('内置库')
   })
 
+  it('AI 总开关开启时增加 AI 生成 tab 并展示生成面板', async () => {
+    localStorage.setItem('slowlyrecord_ai_assistant_enabled', '1')
+    try {
+      await setup()
+      const tabTexts = Array.from(document.querySelectorAll('.el-tabs__item')).map(el => el.textContent?.trim())
+      expect(tabTexts).toContain('AI 生成')
+      await fireEvent.click(screen.getByRole('tab', { name: 'AI 生成' }))
+      await waitFor(() => expect(document.querySelector('[data-testid="ai-text-prompt"]')).toBeTruthy())
+    } finally {
+      localStorage.removeItem('slowlyrecord_ai_assistant_enabled')
+    }
+  })
+
   it('initialTab=library + initialLibTab=knowledge 定位内置库-知识库，已导入包显示禁用态', async () => {
     await setup({ props: { initialTab: 'library', initialLibTab: 'knowledge' }, knowledgeImportedIds: ['pack-text'] })
 

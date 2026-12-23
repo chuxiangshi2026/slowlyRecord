@@ -45,7 +45,9 @@ export async function externalizeMappingImages<T extends WithImageUrl>(
     const url = item?.imageUrl
     if (typeof url === 'string' && url.startsWith('data:')) {
       const key = bulkKey(kind, keyOf(item))
-      await localBulkSet(key, url)
+      // 落盘失败必须中止文档改写，避免同步库写入指向不存在图片的悬空 bulk: 引用
+      const ok = await localBulkSet(key, url)
+      if (!ok) throw new Error('图片写入本机存储失败')
       item.imageUrl = key
     }
   }

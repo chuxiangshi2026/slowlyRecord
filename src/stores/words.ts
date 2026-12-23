@@ -23,7 +23,7 @@ import {isSharedCredentialPlatform} from "@/utils/model-credentials";
 // import {downloadAndStoreAudio} from "@/utils/audio-util.ts";
 // 导入翻译服务 abandon
 import {translateWithPlatform as externalTranslateWithPlatform, translateBatchWithPlatform as externalTranslateBatchWithPlatform} from "@/utils/translation-api";
-import {addAndUpdateSetDb, getSetDb} from "@/utils/user-set-db-util.ts";
+import {addAndUpdateSetDb, getSetDb, upsertSetDbFields} from "@/utils/user-set-db-util.ts";
 import {normalizeFocusBgPayload} from "@/utils/focus-bg-store";
 import {getAppBgImage} from "@/utils/app-bg-db.ts";
 import type {UserSetType, FocusModeSettings} from "@/types/user-set";
@@ -557,41 +557,31 @@ export const useWordsStore =
                 applyShortcutOverrides(sanitizeShortcutOverrides(overrides));
             }
 
-            // 刚切换开关且 user-set 异步落库尚未完成时，不用库内旧值覆盖内存
-            let builtinFreeLocalDirty = false;
+            let builtinPendingWrites = 0;
+            let noticeWritePromise: Promise<boolean> | null = null;
 
             /**
-             * 设置内置免费翻译额度开关并写入 user-set。
+             * 设置内置免费翻译额度开关并写入 user-set（字段级合并 + 冲突重试队列）。
              * 用户显式开启/关闭的选择不能只留在 localStorage：uTools 更新/长期闲置可能清空它。
              */
-            function setBuiltinFreeTranslate(enabled: boolean) {
+            function setBuiltinFreeTranslate(enabled: boolean): Promise<boolean> {
                 builtinFreeTranslate.value = enabled;
-                builtinFreeLocalDirty = true;
-                try {
-                    let userSet = getSetDb();
-                    if (userSet) {
-                        userSet.builtinFreeTranslate = enabled;
-                    } else {
-                        userSet = initUserSet();
-                        userSet.builtinFreeTranslate = enabled;
-                    }
-                    void Promise.resolve(addAndUpdateSetDb(userSet))
-                        .catch(e => log.e('保存内置免费翻译额度开关失败', e))
-                        .finally(() => { builtinFreeLocalDirty = false; });
-                } catch (e) {
-                    builtinFreeLocalDirty = false;
-                    log.e('保存内置免费翻译额度开关失败', e);
-                }
+                builtinPendingWrites++;
+                const task = Promise.resolve(upsertSetDbFields({ builtinFreeTranslate: enabled }))
+                    .then(ok => {
+                        if (!ok) log.e('保存内置免费翻译额度开关失败');
+                        return ok;
+                    })
+                    .catch(e => {
+                        log.e('保存内置免费翻译额度开关失败', e);
+                        return false;
+                    })
+                    .finally(() => { builtinPendingWrites = Math.max(0, builtinPendingWrites - 1); });
+                return task;
             }
 
-            /**
-             * 从 user-set 回填内置免费翻译额度开关与首次告知标记：
-             * - user-set 已有明确布尔值：以它为准（恢复用户显式开启/关闭）
-             * - user-set 缺省但 localStorage 为 true：旧数据迁移写入 user-set（之后清空 localStorage 也不丢）
-             * - 缺省且本地也未开启：保持关闭（商店版合规：必须显式开启）
-             */
             function syncBuiltinFreeTranslateFromUserSet() {
-                if (builtinFreeLocalDirty) return;
+                if (builtinPendingWrites > 0) return;
                 try {
                     const userSet = getSetDb();
                     if (typeof userSet?.builtinFreeTranslate === 'boolean') {
@@ -599,17 +589,15 @@ export const useWordsStore =
                             builtinFreeTranslate.value = userSet.builtinFreeTranslate;
                         }
                     } else if (builtinFreeTranslate.value === true) {
-                        let target = userSet;
-                        if (target) {
-                            target.builtinFreeTranslate = true;
-                        } else {
-                            target = initUserSet();
-                            target.builtinFreeTranslate = true;
-                        }
-                        void Promise.resolve(addAndUpdateSetDb(target)).catch(e => log.e('迁移内置免费翻译额度开关失败', e));
+                        void upsertSetDbFields({ builtinFreeTranslate: true }).catch(e => log.e('迁移内置免费翻译额度开关失败', e));
                     }
-                    if (userSet?.builtinFreeTranslateNoticeShown === true && typeof localStorage !== 'undefined') {
+                    if (typeof localStorage === 'undefined') return;
+                    if (userSet?.builtinFreeTranslateNoticeShown === true) {
                         try { localStorage.setItem(FREE_TRANSLATE_NOTICE_KEY, '1'); } catch { /* ignore */ }
+                    } else {
+                        try {
+                            if (localStorage.getItem(FREE_TRANSLATE_NOTICE_KEY) === '1') void markBuiltinFreeTranslateNoticeShown();
+                        } catch { /* ignore */ }
                     }
                 } catch {
                     // DB 适配器未就绪时沿用 localStorage 水合结果
@@ -617,17 +605,19 @@ export const useWordsStore =
             }
 
             /** 首次数据流向告知已展示：写 user-set，uTools 清空 localStorage 后不再重复提示 */
-            function markBuiltinFreeTranslateNoticeShown() {
+            function markBuiltinFreeTranslateNoticeShown(): Promise<boolean> {
                 if (typeof localStorage !== 'undefined') {
                     try { localStorage.setItem(FREE_TRANSLATE_NOTICE_KEY, '1'); } catch { /* ignore */ }
                 }
-                try {
-                    let userSet = getSetDb();
-                    if (userSet?.builtinFreeTranslateNoticeShown === true) return;
-                    if (!userSet) userSet = initUserSet();
-                    userSet.builtinFreeTranslateNoticeShown = true;
-                    void Promise.resolve(addAndUpdateSetDb(userSet)).catch(e => log.e('保存内置免费额度告知标记失败', e));
-                } catch { /* ignore */ }
+                if (!noticeWritePromise) {
+                    noticeWritePromise = Promise.resolve(upsertSetDbFields({ builtinFreeTranslateNoticeShown: true }))
+                        .catch(e => {
+                            log.e('保存内置免费额度告知标记失败', e);
+                            return false;
+                        })
+                        .finally(() => { noticeWritePromise = null; });
+                }
+                return noticeWritePromise;
             }
 
             /** 恢复默认：传 scope 仅恢复该作用域，缺省恢复全部 */
@@ -1440,6 +1430,43 @@ export const useWordsStore =
 
 
             /**
+             * 明确写入指定词库，忽略全局 addWordTarget 设置；目标为当前词库时同步刷新视图。
+             */
+            async function addAndUpdateWordsToBank(targetBankId: string, payload: Word[]): Promise<boolean> {
+                try {
+                    if (!targetBankId) return false
+                    const bank = await getWordBank(targetBankId)
+                    if (!bank) return false
+                    const now = Date.now()
+                    const cleanedPayload = payload.map(w => ({ ...w, text: normalizeItemText(w.text), updatedAt: w.updatedAt ?? now }))
+                    bank.words.forEach(w => { w.text = normalizeItemText(w.text) })
+                    const indexById = new Map(bank.words.map((w, idx) => [w._id, idx]))
+                    const existingKeys = new Set(bank.words.map(w => getItemKey(w.text)))
+
+                    for (const word of cleanedPayload) {
+                        const existingIndex = indexById.get(word._id)
+                        if (existingIndex !== undefined) {
+                            bank.words.splice(existingIndex, 1, word)
+                        } else if (!existingKeys.has(getItemKey(word.text))) {
+                            bank.words.push(word)
+                            existingKeys.add(getItemKey(word.text))
+                            indexById.set(word._id, bank.words.length - 1)
+                        }
+                    }
+                    const saved = await saveWordBank(bank)
+                    if (!saved) return false
+                    if (targetBankId === currentWordBankId.value) {
+                        currentWordBank.value = bank
+                        words.value = [...bank.words]
+                    }
+                    return true
+                } catch (error) {
+                    log.e('按目标词库更新单词失败', error)
+                    return false
+                }
+            }
+
+            /**
              * 更新 单个单词
              * @param word
              */
@@ -1594,6 +1621,7 @@ export const useWordsStore =
                 findWord,
                 addAndUpdateWord,
                 addAndUpdateWords,
+                addAndUpdateWordsToBank,
                 initWordBankInfo,
                 translateWithPlatform: async (query: string) => {
                     log.i('store翻译调用, 当前平台:', currentTranslationPlatform.value, '查询词:', query)

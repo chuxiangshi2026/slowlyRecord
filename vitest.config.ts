@@ -56,7 +56,7 @@ export default defineConfig({
       { find: /^@\/utils\/answer-tokens$/, replacement: resolve(__dirname, 'mobile/src/utils/answer-tokens.ts') },
       // mobile 首页快速入口注册表：mobile 代码以 @/utils/home-quick-entries 引用，同上
       { find: /^@\/utils\/home-quick-entries$/, replacement: resolve(__dirname, 'mobile/src/utils/home-quick-entries.ts') },
-      { find: /^@\/utils\/(onboarding|onboarding-starter-banks|wordbank-import-target|review-share-card|share-card-canvas|practice-feedback|daily-goal|encourage)$/, replacement: resolve(__dirname, 'mobile/src/utils') + '/$1' },
+      { find: /^@\/utils\/(onboarding|onboarding-starter-banks|wordbank-import-target|review-share-card|share-card-canvas|practice-feedback|daily-goal|encourage|navigation|feature-registry|today-tasks|ai-connection|theme-palettes)$/, replacement: resolve(__dirname, 'mobile/src/utils') + '/$1' },
       { find: /^@\/utils\/(quiz-utils|quiz-types|lab-mission-storage|lab-share-card)$/, replacement: resolve(__dirname, 'mobile/src/utils') + '/$1' },
       { find: /^@\/stores\/(useSignin|useAchievements|useTheme)$/, replacement: resolve(__dirname, 'mobile/src/stores') + '/$1' },
       { find: /^@\/components\/(LevelUpFloat|SharePreview)\.vue$/, replacement: resolve(__dirname, 'mobile/src/components') + '/$1.vue' },
@@ -68,17 +68,21 @@ export default defineConfig({
       // mobile 字母映射预设：mobile 代码以 @/utils/letter-preset 引用，同上需优先映射到 mobile 目录
       { find: /^@\/utils\/letter-preset$/, replacement: resolve(__dirname, 'mobile/src/utils/letter-preset.ts') },
       { find: /^@\/utils\/number-memory-preset$/, replacement: resolve(__dirname, 'mobile/src/utils/number-memory-preset.ts') },
+      // mobile 原生弹窗确认色常量：mobile 代码以 @/utils/ui-colors 引用，同上需优先映射到 mobile 目录
+      { find: /^@\/utils\/ui-colors$/, replacement: resolve(__dirname, 'mobile/src/utils/ui-colors.ts') },
       // mobile 轻量复习调度：subPackages 内代码以 @/utils/practice-srs 引用，同上
       { find: /^@\/utils\/practice-srs$/, replacement: resolve(__dirname, 'mobile/src/utils/practice-srs.ts') },
       // mobile 单词 store：mobile 代码以 @/stores/useMobileWords 引用，
       // 需优先映射到 mobile 目录，避免落到桌面端 src/stores（不存在该文件）
-      { find: /^@\/stores\/useMobileWords$/, replacement: resolve(__dirname, 'mobile/src/stores/useMobileWords.ts') },
+      { find: /^@\/stores\/(useMobileWords|useNumberMemory|useMemoryPalace|useLetterMemory)$/, replacement: resolve(__dirname, 'mobile/src/stores') + '/$1.ts' },
       // 移动端词集 store：播种与同步测试需要优先解析到 mobile 目录
       { find: /^@\/stores\/useWordBook$/, replacement: resolve(__dirname, 'mobile/src/stores/useWordBook.ts') },
       // 移动端文本记忆页面同样通过 @/stores 引用，测试时需优先于桌面端通用别名
       { find: /^@\/stores\/useTextMemory$/, replacement: resolve(__dirname, 'mobile/src/stores/useTextMemory.ts') },
       // 移动端音标记忆 store：mobile 单词页以 @/stores/usePhoneticMemory 引用，同上需优先映射到 mobile 目录
       { find: /^@\/stores\/usePhoneticMemory$/, replacement: resolve(__dirname, 'mobile/src/stores/usePhoneticMemory.ts') },
+      // 移动端句子收藏 store：首页以 @/stores/useSentences 引用，同上需优先映射到 mobile 目录
+      { find: /^@\/stores\/useSentences$/, replacement: resolve(__dirname, 'mobile/src/stores/useSentences.ts') },
       // mobile 端的 `import ... from '@/config'`（不带扩展名）指向 mobile/src/config.ts，
       // 桌面端使用 `@/config.ts`（带扩展名），由后面通用规则解析到 src/config.ts
       { find: /^@\/config$/, replacement: resolve(__dirname, 'mobile/src/config.ts') },
@@ -86,6 +90,9 @@ export default defineConfig({
       // 需要先匹配到 mobile 目录，避免被通用的 `@/` -> src/ 拦截
       { find: /^@\/stores\/useUtils\/(.+)$/, replacement: resolve(__dirname, 'mobile/src/stores/useUtils') + '/$1' },
       { find: /^@\/subPackages\/pages-tools\/(.+)$/, replacement: resolve(__dirname, 'mobile/src/subPackages/pages-tools') + '/$1' },
+      // pages-memory 分包内模块：list.vue 等以 @/subPackages/pages-memory/xxx 引用，
+      // 需优先映射到 mobile 目录，避免落到桌面端 src/（不存在 subPackages）
+      { find: /^@\/subPackages\/pages-memory\/(.+)$/, replacement: resolve(__dirname, 'mobile/src/subPackages/pages-memory') + '/$1' },
       // useUtils.ts 中 uni-app 条件编译里的动态 import 路径
       // 测试环境下用 stub 代替，避免 Vite import-analysis 报错
       { find: /^@\/wordbanks\/.*\.ts$/, replacement: resolve(__dirname, 'mobile/src/stores/__wordbank-stub.ts') },

@@ -7,6 +7,8 @@ import type { Word } from '@/types/words';
 import type { LanguageCode } from './language';
 import { PREFIXES_DATA, SUFFIXES_DATA, ROOTS_DATA, LETTER_COMBOS_DATA } from './affix-data';
 import {inferItemType} from '@/utils/text-utils';
+import { isStoreBundledWordbank, isRemoteWordbank, isBundledWordbank, getWordbankDelivery, hasPublishedRemoteWordbank, STORE_REMOTE_ENABLED } from '@/constants/wordbank-delivery';
+import { downloadRemoteWordbank, getRemoteCatalogItem } from './remote-content-loader';
 
 // 词库类型定义
 export type WordBankType =
@@ -71,7 +73,22 @@ export type WordBankType =
   | 'es-sentences'      // 西语常用句子
   | 'fr-common-phrases' // 法语常用短语短句
   | 'fr-collocations'   // 法语固定搭配
-  | 'fr-sentences';     // 法语常用句子
+  | 'fr-sentences'      // 法语常用句子
+  | 'travel-scenarios'   // 旅行与出行场景句（L0）
+  | 'medical-scenarios' // 日常就医场景句（L0）
+  | 'workplace-communication' // 职场沟通场景句（L0）
+  | 'emergency-help'    // 应急求助场景句（L0，非商店本地）
+  | 'rental-daily'      // 租房日常场景句（L1 远程）
+  | 'campus-study'     // 校园学习场景句（L1 远程）
+  | 'phrasal-verbs-plus' | 'collocations-plus' | 'idioms-plus' | 'common-phrases-plus'
+  | 'shopping-plus' | 'transport-plus' | 'dining-plus'
+  | 'ielts-topics-plus' | 'toefl-academic-plus'
+  | 'jlpt-n2' | 'es-b1' | 'ru-b1' | 'fr-b1'
+  | 'en-cefr-a1' | 'en-cefr-a2' | 'en-cefr-b1'
+  | 'kaogong-plus' | 'zsb-plus'
+  | 'banking-payment' | 'social-smalltalk'
+  | 'es-common-phrases-plus' | 'es-collocations-plus' | 'es-sentences-plus'
+  | 'fr-common-phrases-plus' | 'fr-collocations-plus' | 'fr-sentences-plus'; // L1 远程扩充/新增词库
 
 // 词库信息配置
 export interface WordBankInfo {
@@ -186,13 +203,49 @@ const EXTENDED_WORDBANKS: WordBankInfo[] = [
   { id: 'fr-common-phrases', name: '法语常用短语', description: '法语日常高频短语、寒暄与生活场景表达（法语）', wordCount: 213, language: 'fr' },
   { id: 'fr-collocations', name: '法语固定搭配', description: '法语常用动词短语、语法搭配与连接表达（法语）', wordCount: 166, language: 'fr' },
   { id: 'fr-sentences', name: '法语常用句子', description: '法语日常、旅行、就医、职场等场景实用句子（法语）', wordCount: 135, language: 'fr' },
+  { id: 'travel-scenarios', name: '旅行与出行场景', description: '机场值机、酒店入住、问路购票与景点沟通等旅行场景常用英文句子，附中文翻译', wordCount: 125, language: 'en' },
+  { id: 'medical-scenarios', name: '日常就医场景', description: '问诊挂号、描述症状与取药等日常就医英语表达参考，不构成医疗建议', wordCount: 117, language: 'en' },
+  { id: 'workplace-communication', name: '职场沟通场景', description: '会议讨论、邮件往来与汇报协调等职场沟通常用英文句子，附中文翻译', wordCount: 118, language: 'en' },
+  { id: 'emergency-help', name: '应急求助场景', description: '报警、失物求助、紧急送医与突发状况等应急场景常用英文句子，附中文翻译', wordCount: 98, language: 'en' },
+  { id: 'rental-daily', name: '租房日常场景', description: '看房咨询、租约沟通与维修报修等租房场景常用英文句子（在线按需）', wordCount: 99, language: 'en' },
+  { id: 'campus-study', name: '校园学习场景', description: '选课注册、课堂交流与图书馆学习等校园场景常用英文句子（在线按需）', wordCount: 99, language: 'en' },
+  { id: 'phrasal-verbs-plus', name: '短语动词·扩充版', description: '短语动词 L1 远程扩充版（600 条，底本 317 条 + 新写 283 条）（在线按需）', wordCount: 600, language: 'en' },
+  { id: 'collocations-plus', name: '固定搭配·扩充版', description: '固定搭配 L1 远程扩充版（500 条，底本 277 条 + 新写 223 条）（在线按需）', wordCount: 500, language: 'en' },
+  { id: 'idioms-plus', name: '习语·扩充版', description: '习语 L1 远程扩充版（450 条，底本 249 条 + 新写 201 条）（在线按需）', wordCount: 450, language: 'en' },
+  { id: 'common-phrases-plus', name: '常用短语短句·扩充版', description: '常用短语短句 L1 远程扩充版（500 条，底本 307 条 + 新写 193 条）（在线按需）', wordCount: 500, language: 'en' },
+  { id: 'shopping-plus', name: '日常购物·扩充版', description: '购物场景短句 L1 远程扩充版（200 条，底本 86 条 + 新写 114 条）（在线按需）', wordCount: 200, language: 'en' },
+  { id: 'transport-plus', name: '日常交通出行·扩充版', description: '交通出行场景短句 L1 远程扩充版（200 条，底本 105 条 + 新写 95 条）（在线按需）', wordCount: 200, language: 'en' },
+  { id: 'dining-plus', name: '日常吃饭点餐·扩充版', description: '就餐场景短句 L1 远程扩充版（200 条，底本 97 条 + 新写 103 条）（在线按需）', wordCount: 200, language: 'en' },
+  { id: 'ielts-topics-plus', name: '雅思话题词汇·扩充版', description: '雅思写作与口语话题词 L1 远程扩充版（600 条，底本 300 条 + 新写 300 条）（在线按需）', wordCount: 600, language: 'en' },
+  { id: 'toefl-academic-plus', name: '托福学术词汇·扩充版', description: '托福学术与学科场景词 L1 远程扩充版（600 条，底本 300 条 + 新写 300 条）（在线按需）', wordCount: 600, language: 'en' },
+  { id: 'jlpt-n2', name: 'JLPT N2', description: '日本语能力测试 N2 级自编核心词汇（日语，非官方指定词表）（在线按需）', wordCount: 2552, language: 'ja' },
+  { id: 'es-b1', name: '西语 B1', description: '西班牙语 B1 自编核心词汇（西班牙语，非官方指定词表）（在线按需）', wordCount: 882, language: 'es' },
+  { id: 'ru-b1', name: '俄语 B1', description: '俄语 B1 自编核心词汇（俄语，非官方指定词表）（在线按需）', wordCount: 895, language: 'ru' },
+  { id: 'fr-b1', name: '法语 B1', description: '法语 B1 自编核心词汇（法语，非官方指定词表）（在线按需）', wordCount: 823, language: 'fr' },
+  { id: 'en-cefr-a1', name: '英语 A1（入门）', description: '英语 CEFR A1 自编入门词表（非官方指定词表，前 200 词带例句）（在线按需）', wordCount: 944, language: 'en' },
+  { id: 'en-cefr-a2', name: '英语 A2（基础）', description: '英语 CEFR A2 自编核心词表（非官方指定词表，含例句）（在线按需）', wordCount: 1153, language: 'en' },
+  { id: 'kaogong-plus', name: '考公词汇·进阶卷', description: '考公英语进阶词汇 L1 远程版（900 条，底本 313 条 + 新写 587 条）（在线按需）', wordCount: 900, language: 'en' },
+  { id: 'zsb-plus', name: '专升本词汇·进阶卷', description: '专升本英语进阶词汇 L1 远程版（900 条，底本 297 条 + 新写 603 条）（在线按需）', wordCount: 900, language: 'en' },  { id: 'es-common-phrases-plus', name: '西语常用短语·扩充版', description: '西班牙语常用短语 L1 远程扩充版（260 条，底本 220 条 + 新写 40 条）（在线按需）', wordCount: 260, language: 'es' },
+  { id: 'es-collocations-plus', name: '西语固定搭配·扩充版', description: '西班牙语固定搭配 L1 远程扩充版（260 条，底本 149 条 + 新写 111 条）（在线按需）', wordCount: 260, language: 'es' },
+  { id: 'es-sentences-plus', name: '西语常用句子·扩充版', description: '西班牙语常用句子 L1 远程扩充版（260 条，底本 136 条 + 新写 124 条）（在线按需）', wordCount: 260, language: 'es' },
+  { id: 'fr-common-phrases-plus', name: '法语常用短语·扩充版', description: '法语常用短语 L1 远程扩充版（260 条，底本 213 条 + 新写 47 条）（在线按需）', wordCount: 260, language: 'fr' },
+  { id: 'fr-collocations-plus', name: '法语固定搭配·扩充版', description: '法语固定搭配 L1 远程扩充版（260 条，底本 166 条 + 新写 94 条）（在线按需）', wordCount: 260, language: 'fr' },
+  { id: 'fr-sentences-plus', name: '法语常用句子·扩充版', description: '法语常用句子 L1 远程扩充版（260 条，底本 135 条 + 新写 125 条）（在线按需）', wordCount: 260, language: 'fr' },
 ];
 
-// 商店构建只引用基础库，扩展库数组经 DCE 移除；其他端保持完整列表
-export const WORDBANK_LIST: WordBankInfo[] = IS_STORE_PACKAGE
-  ? STORE_BASE_WORDBANKS
-  : [...STORE_BASE_WORDBANKS, ...EXTENDED_WORDBANKS]
-/** 商店构建按白名单裁剪内置词库；其他端保持完整列表 */
+// 展示目录统一按 wordbank-delivery.json 过滤：
+// 非商店只展示 bundled:true 本地可离线导入或远程目录已发布的 L1；商店展示 storeBundled 项并在
+// storeRemoteEnabled 时追加已放行且目录已发布的 L1 项（未发布 L1 不显示为点了必报错的坏卡片）。
+// 本地层裁剪由构建脚本按同一配置对 dist/wordbanks 执行，绝不删 public/ 源文件。
+const ALL_WORDBANKS: WordBankInfo[] = [...STORE_BASE_WORDBANKS, ...EXTENDED_WORDBANKS]
+function isVisibleWordbank(wb: WordBankInfo): boolean {
+  if (!IS_STORE_PACKAGE) {
+    return isBundledWordbank(wb.id, false) || hasPublishedRemoteWordbank(wb.id)
+  }
+  return isStoreBundledWordbank(wb.id)
+    || (STORE_REMOTE_ENABLED && isRemoteWordbank(wb.id, true) && hasPublishedRemoteWordbank(wb.id))
+}
+export const WORDBANK_LIST: WordBankInfo[] = ALL_WORDBANKS.filter(isVisibleWordbank)
 /** 仅 uTools 商店包做内容裁剪；Web/Electron/移动端保持完整词库 */
 
 
@@ -388,6 +441,17 @@ function loadRootsFromAffixData(): Word[] {
   });
 }
 
+/** L1 远程词库未发布/未联网时抛出，调用方据此提示「首次使用需联网下载」，不走假兜底词 */
+export class RemoteWordbankUnavailableError extends Error {
+  readonly code = 'REMOTE_WORDBANK_UNAVAILABLE';
+  readonly wordbankId: WordBankType;
+  constructor(wordbankId: WordBankType, message?: string) {
+    super(message || `词库 ${wordbankId} 需在线按需下载，当前远程目录未发布`);
+    this.name = 'RemoteWordbankUnavailableError';
+    this.wordbankId = wordbankId;
+  }
+}
+
 /**
  * 获取词库
  * @param type 词库类型
@@ -406,6 +470,21 @@ export async function fetchWordBank(
     const words = loadRootsFromAffixData();
     console.log(`[WordBank] 从 affix-data 加载词根词缀: ${words.length} 条`);
     return words;
+  }
+
+  // L1 远程按需词库（配置为 bundled:false / storeBundled:false）：
+  // 不走本地 fetch、不走 localStorage 缓存、不返回假兜底词；未配置 delivery 的旧类型仍走本地路径
+  const deliveryCfg = getWordbankDelivery(type);
+  const isL1Remote = Boolean(deliveryCfg) && (IS_STORE_PACKAGE ? !deliveryCfg!.storeBundled : !deliveryCfg!.bundled);
+  if (isL1Remote) {
+    const item = getRemoteCatalogItem(type);
+    const storeBlocked = IS_STORE_PACKAGE && (!STORE_REMOTE_ENABLED || !item?.storeRemoteApproved);
+    if (!item || !hasPublishedRemoteWordbank(type) || storeBlocked) {
+      throw new RemoteWordbankUnavailableError(type);
+    }
+    const remote = await downloadRemoteWordbank(item, { forStore: IS_STORE_PACKAGE });
+    console.log(`[WordBank] 从远程目录加载 L1 词库: ${type}, 单词数: ${remote.words.length}`);
+    return remote.words;
   }
 
   // 先检查缓存（变体版用独立 key）

@@ -10,6 +10,8 @@ import { resolve } from 'node:path'
 // 内存 Map 兜底 uni storage
 const store = new Map<string, any>()
 let mockDownloadContent = ''
+// 目录通道按原样读取字节（无 encoding 的 readFile）；未指定时按字符串内容编码
+let mockBinaryContent: Uint8Array | null = null
 let downloadFails = false
 // 按 URL 前缀精确失败（用于模拟 jsDelivr 主域不通、镜像域可达的场景）
 let failUrlPrefixes: string[] = []
@@ -26,7 +28,13 @@ vi.stubGlobal('uni', {
   downloadFile,
   request,
   getFileSystemManager: () => ({
-    readFile: ({ success }: any) => success({ data: mockDownloadContent }),
+    readFile: ({ success, encoding }: any) => {
+      if (encoding) { success({ data: mockDownloadContent }); return }
+      const bytes = mockBinaryContent ?? new TextEncoder().encode(mockDownloadContent)
+      const buffer = new ArrayBuffer(bytes.byteLength)
+      new Uint8Array(buffer).set(bytes)
+      success({ data: buffer })
+    },
   }),
 })
 
@@ -42,10 +50,18 @@ import {
   buildCategoryTabs,
   hasSpeechAudio,
   PUBLIC_HOSTED_BANKS,
+  catalogBanksAsInfo,
+  listRemoteCatalogBanks,
   type RemoteWordBankInfo,
 } from '@/utils/remote-wordbank'
 
 const CACHE_KEY_PREFIX = 'slowlyrecord_remote_wordbank_'
+
+const CATALOG_BANKS = listRemoteCatalogBanks()
+const CATALOG_IDS = new Set(CATALOG_BANKS.map(bank => bank.id))
+const HOSTED_ONLY_COUNT = PUBLIC_HOSTED_BANKS.filter(bank => !CATALOG_IDS.has(bank.id)).length
+/** 单条非目录、非托管远端清单合并后的总数（如 cet4 / cet6） */
+const MERGED_WITH_ONE_REMOTE = 1 + HOSTED_ONLY_COUNT + CATALOG_BANKS.length
 
 /** 直接调用模块内部分块逻辑不可行（未导出），写入侧通过 downloadWordBank 端到端验证。 */
 
@@ -117,7 +133,7 @@ describe('downloadWordBank 缓存写入', () => {
 })
 
 describe('词库下载有效性', () => {
-  beforeEach(() => { store.clear(); mockDownloadContent = ''; downloadFails = false; failUrlPrefixes = []; downloadFile.mockClear() })
+  beforeEach(() => { store.clear(); mockDownloadContent = ''; mockBinaryContent = null; downloadFails = false; failUrlPrefixes = []; downloadFile.mockClear() })
 
   it('空词库文件视为下载失败：不写缓存、不标记已下载（newConcept = [] 回归）', async () => {
     mockDownloadContent = '[]'
@@ -137,7 +153,7 @@ describe('词库下载有效性', () => {
 })
 
 describe('jsDelivr 镜像容灾（手机流量主域不通场景）', () => {
-  beforeEach(() => { store.clear(); mockDownloadContent = ''; downloadFails = false; failUrlPrefixes = []; downloadFile.mockClear(); request.mockReset() })
+  beforeEach(() => { store.clear(); mockDownloadContent = ''; mockBinaryContent = null; downloadFails = false; failUrlPrefixes = []; downloadFile.mockClear(); request.mockReset() })
 
   it('词库下载：主域失败自动换镜像域，用户无感知拿到数据', async () => {
     failUrlPrefixes = ['https://cdn.jsdelivr.net']
@@ -274,6 +290,7 @@ describe('远程清单拉取', () => {
   beforeEach(() => {
     store.clear()
     mockDownloadContent = ''
+    mockBinaryContent = null
     downloadFails = false
     failUrlPrefixes = []
     request.mockReset()
@@ -285,7 +302,7 @@ describe('远程清单拉取', () => {
     const list = await fetchRemoteIndex()
     expect(request).not.toHaveBeenCalled()
     expect(list?.some(bank => bank.id === 'cet4')).toBe(true)
-    expect(list).toHaveLength(1 + PUBLIC_HOSTED_BANKS.length)
+    expect(list).toHaveLength(MERGED_WITH_ONE_REMOTE)
   })
 
   it('downloadFile 失败时回退 request，且字符串型 data 也能解析', async () => {
@@ -329,6 +346,7 @@ describe('多语言词库', () => {
   beforeEach(() => {
     store.clear()
     mockDownloadContent = ''
+    mockBinaryContent = null
     downloadFails = false
     failUrlPrefixes = []
     request.mockReset()
@@ -341,7 +359,7 @@ describe('多语言词库', () => {
       data: [{ id: 'cet4', name: '四级词汇', wordCount: 3739, sizeKB: 305 }],
     }))
     const list = await fetchRemoteIndex()
-    expect(list).toHaveLength(1 + PUBLIC_HOSTED_BANKS.length)
+    expect(list).toHaveLength(MERGED_WITH_ONE_REMOTE)
     expect(new Set(list?.map(bank => bank.language))).toEqual(new Set(['en', 'ja', 'ru', 'es', 'fr']))
     for (const bank of PUBLIC_HOSTED_BANKS) {
       const words = JSON.parse(readFileSync(resolve(process.cwd(), `public/wordbanks/${bank.id}.json`), 'utf-8'))
@@ -408,5 +426,155 @@ describe('词库分类', () => {
 
   it('未收录的英语 id 归「其他」', () => {
     expect(categoryIdOf({ id: 'xxx-new', name: '', wordCount: 1, sizeKB: 1, language: 'en' })).toBe('other')
+  })
+})
+
+
+describe('L1 远程目录合并与在线按需标记', () => {
+  beforeEach(() => {
+    store.clear()
+    mockDownloadContent = ''
+    mockBinaryContent = null
+    downloadFails = false
+    failUrlPrefixes = []
+    request.mockReset()
+    downloadFile.mockClear()
+  })
+
+  it('catalogBanksAsInfo 将目录条目映射为带 onlineOnDemand 的清单项', () => {
+    const items = listRemoteCatalogBanks()
+    const info = catalogBanksAsInfo()
+    expect(items.length).toBeGreaterThan(0)
+    expect(info).toHaveLength(items.length)
+    for (const item of items) {
+      expect(info.find(bank => bank.id === item.id), item.id).toEqual({
+        id: item.id,
+        name: item.name,
+        wordCount: item.wordCount,
+        sizeKB: Math.ceil(item.bytes / 1024),
+        language: item.language,
+        onlineOnDemand: true,
+      })
+    }
+  })
+
+  it('内置清单合入目录条目：同 id 由目录覆盖、零重复、仅目录项带标记', () => {
+    const list = getBundledIndex()
+    const ids = list.map(bank => bank.id)
+    expect(new Set(ids).size).toBe(ids.length)
+
+    for (const item of CATALOG_BANKS) {
+      const bank = list.find(b => b.id === item.id)!
+      expect(bank, item.id).toBeTruthy()
+      expect(bank.onlineOnDemand, item.id).toBe(true)
+      expect(bank.name, item.id).toBe(item.name)
+      expect(bank.wordCount, item.id).toBe(item.wordCount)
+      expect(bank.sizeKB, item.id).toBe(Math.ceil(item.bytes / 1024))
+      expect(bank.language, item.id).toBe(item.language)
+    }
+
+    // 同时出现在旧托管列表与目录的存量库只保留一条目录项
+    const jaCollocations = list.filter(bank => bank.id === 'ja-collocations')
+    expect(jaCollocations).toHaveLength(1)
+    expect(jaCollocations[0].onlineOnDemand).toBe(true)
+    expect(jaCollocations[0].wordCount).toBe(
+      CATALOG_BANKS.find(bank => bank.id === 'ja-collocations')!.wordCount,
+    )
+
+    // 不在目录里的旧托管库保持原样（无在线按需标记）
+    const jlptN5 = list.find(bank => bank.id === 'jlpt-n5')!
+    expect(jlptN5).toBeTruthy()
+    expect(jlptN5.onlineOnDemand).toBeUndefined()
+    expect(list.find(bank => bank.id === 'spoken-reductions-1')!.onlineOnDemand).toBeUndefined()
+  })
+
+  it('远端清单与目录同 id 时目录覆盖且不重复', async () => {
+    const bec = CATALOG_BANKS.find(bank => bank.id === 'bec')!
+    mockDownloadContent = JSON.stringify([
+      { id: 'bec', name: '旧名称', wordCount: 1, sizeKB: 1, language: 'en' },
+      { id: 'cet4', name: '四级词汇', wordCount: 3739, sizeKB: 305 },
+    ])
+    const list = await fetchRemoteIndex()
+    expect(list).toBeTruthy()
+    const ids = list!.map(bank => bank.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(list!.filter(bank => bank.id === 'bec')).toHaveLength(1)
+    expect(list!.find(bank => bank.id === 'bec')).toMatchObject({
+      name: bec.name,
+      wordCount: bec.wordCount,
+      sizeKB: Math.ceil(bec.bytes / 1024),
+      language: bec.language,
+      onlineOnDemand: true,
+    })
+    expect(list!.find(bank => bank.id === 'cet4')).toMatchObject({ wordCount: 3739 })
+    expect(list!.find(bank => bank.id === 'cet4')!.onlineOnDemand).toBeUndefined()
+    // cet4 一条 + 仅托管未在目录的 + 目录全部（bec 已由目录占位）
+    expect(list).toHaveLength(1 + HOSTED_ONLY_COUNT + CATALOG_BANKS.length)
+  })
+})
+
+describe('getWordBank 目录条目走 SHA 校验通道', () => {
+  const BEC_ITEM = CATALOG_BANKS.find(bank => bank.id === 'bec')!
+  const BEC_PATH = resolve(process.cwd(), 'public/wordbanks/bec.json')
+
+  beforeEach(() => {
+    store.clear()
+    mockDownloadContent = ''
+    mockBinaryContent = null
+    downloadFails = false
+    failUrlPrefixes = []
+    request.mockReset()
+    downloadFile.mockClear()
+  })
+
+  it('未缓存时走固定 commit URL 下载、校验后写缓存并返回词条', async () => {
+    mockBinaryContent = new Uint8Array(readFileSync(BEC_PATH))
+    const words = await getWordBank('bec')
+    expect(words).toHaveLength(BEC_ITEM.wordCount)
+    expect(words[0]).toHaveProperty('word')
+    expect(downloadFile).toHaveBeenCalled()
+    expect(downloadFile.mock.calls[0][0].url).toBe(
+      `https://cdn.jsdelivr.net/gh/chuxiangshi2026/slowlyRecord@${BEC_ITEM.dataCommit}/${BEC_ITEM.file}`,
+    )
+    // 不走旧 @master base 的旧下载路径
+    expect(downloadFile.mock.calls.every(
+      (call: any) => call[0].url.includes(`@${BEC_ITEM.dataCommit}/`) && !call[0].url.includes('@master'),
+    )).toBe(true)
+    expect(loadCachedWordBank('bec')).toEqual(words)
+    expect(getCachedBankIds()).toContain('bec')
+
+    const callsBefore = downloadFile.mock.calls.length
+    expect(await getWordBank('bec')).toEqual(words)
+    expect(downloadFile.mock.calls.length).toBe(callsBefore)
+  })
+
+  it('已缓存目录条目优先返回本地缓存，不触发下载', async () => {
+    const cached = [{ word: 'cached', explains: '缓存' }]
+    store.set(CACHE_KEY_PREFIX + 'bec', JSON.stringify(cached))
+    store.set('slowlyrecord_remote_wordbank_index', JSON.stringify(['bec']))
+    mockBinaryContent = new Uint8Array(readFileSync(BEC_PATH))
+    expect(await getWordBank('bec')).toEqual(cached)
+    expect(downloadFile).not.toHaveBeenCalled()
+  })
+
+  it('空缓存清理后重新走目录下载', async () => {
+    store.set(CACHE_KEY_PREFIX + 'bec', '[]')
+    store.set('slowlyrecord_remote_wordbank_index', JSON.stringify(['bec']))
+    mockBinaryContent = new Uint8Array(readFileSync(BEC_PATH))
+    const words = await getWordBank('bec')
+    expect(words).toHaveLength(BEC_ITEM.wordCount)
+    expect(downloadFile).toHaveBeenCalled()
+    expect(loadCachedWordBank('bec')).toEqual(words)
+    expect(getCachedBankIds()).toContain('bec')
+  })
+
+  it('SHA-256 不符时中止且不写缓存', async () => {
+    const tampered = new Uint8Array(readFileSync(BEC_PATH))
+    tampered[0] = tampered[0] === 0x5b ? 0x7b : 0x5b
+    mockBinaryContent = tampered
+    await expect(getWordBank('bec')).rejects.toThrow('SHA-256')
+    expect(downloadFile).toHaveBeenCalledTimes(1)
+    expect(getCachedBankIds()).not.toContain('bec')
+    expect(store.has(CACHE_KEY_PREFIX + 'bec')).toBe(false)
   })
 })

@@ -13,6 +13,7 @@ const hoisted = vi.hoisted(() => {
     generateNumberToImageQuiz: vi.fn(() => []),
     generateImageToNumberQuiz: vi.fn(() => []),
     saveResult: vi.fn(() => Promise.resolve({ok: true})),
+    associations: [] as Array<{number: string; imageUrl: string}>,
   }
   const wordsStore = {
     setLastVisitedPage: vi.fn(),
@@ -86,7 +87,7 @@ const ElTableColumnStub = {
   template: '<span />',
 }
 
-async function setup({associationCount = 4} = {}) {
+async function setup({associationCount = 4, query = ''} = {}) {
   const pinia = createPinia()
   setActivePinia(pinia)
   const router = createRouter({
@@ -96,7 +97,7 @@ async function setup({associationCount = 4} = {}) {
       {path: '/number-memory/training', component: NumberMemoryTraining},
     ],
   })
-  await router.push('/number-memory/training')
+  await router.push(`/number-memory/training${query}`)
   await router.isReady()
 
   vi.clearAllMocks()
@@ -135,6 +136,29 @@ function stubRandomAllOne() {
 }
 
 describe('NumberMemoryTraining', () => {
+  it('路由携带 mode 时直接进入对应训练，不重复停留在选择页', async () => {
+    await setup({ query: '?mode=randomSequence' })
+    expect(await screen.findByText(/第 1 轮 · 5 位/)).toBeInTheDocument()
+    expect(screen.queryByText('选择训练模式')).not.toBeInTheDocument()
+  })
+
+  it('随机序列在显示期间保持题目可见，用户点击开始回忆后才隐藏并显示桩链开关', async () => {
+    await setup({ query: '?mode=randomSequence' })
+    const display = await waitFor(() => {
+      const el = document.querySelector('.random-sequence-display')
+      expect(el).not.toBeNull()
+      return el!
+    })
+    expect(display.textContent?.trim()).toMatch(/^\d{5}$/)
+    const initialNumber = display.textContent
+    await new Promise(resolve => setTimeout(resolve, 2100))
+    expect(document.querySelector('.random-sequence-display')).toHaveTextContent(initialNumber!)
+    expect(screen.queryByPlaceholderText('输入记忆中的数字')).not.toBeInTheDocument()
+    await fireEvent.click(screen.getByLabelText('显示数字桩提示'))
+    expect(document.querySelector('.number-peg-chain')).toBeTruthy()
+    await fireEvent.click(screen.getByRole('button', { name: '开始回忆' }))
+    expect(await screen.findByPlaceholderText('输入记忆中的数字')).toBeInTheDocument()
+  }, 10000)
   afterEach(() => {
     vi.restoreAllMocks()
   })
@@ -164,9 +188,8 @@ describe('NumberMemoryTraining', () => {
     const display = await waitFor(() => screen.getByText(/^1{5}$/))
     expect(display).toHaveTextContent('11111')
 
-    // 显示 2 秒后隐藏，出现输入框
-    await delay(2300)
-    const input = screen.getByPlaceholderText('输入记忆中的数字')
+    await fireEvent.click(screen.getByRole('button', { name: '开始回忆' }))
+    const input = await screen.findByPlaceholderText('输入记忆中的数字')
     await fireEvent.update(input, '00000')
     await fireEvent.click(screen.getByText('提交'))
 
@@ -209,8 +232,8 @@ describe('NumberMemoryTraining', () => {
     const display = await waitFor(() => screen.getByText(/^1{5}$/))
     expect(display).toHaveTextContent('11111')
 
-    await delay(2300)
-    const input = screen.getByPlaceholderText('输入记忆中的数字')
+    await fireEvent.click(screen.getByRole('button', { name: '开始回忆' }))
+    const input = await screen.findByPlaceholderText('输入记忆中的数字')
     await fireEvent.update(input, '11111')
     await fireEvent.click(screen.getByText('提交'))
 
@@ -228,9 +251,8 @@ describe('NumberMemoryTraining', () => {
     // 过程中仍未落库
     expect(hoisted.numberStore.saveResult).not.toHaveBeenCalled()
 
-    // 等下一轮数字隐藏后答错，验证结束页完成轮数 = 通过轮数
-    await delay(2300)
-    const input2 = screen.getByPlaceholderText('输入记忆中的数字')
+    await fireEvent.click(screen.getByRole('button', { name: '开始回忆' }))
+    const input2 = await screen.findByPlaceholderText('输入记忆中的数字')
     await fireEvent.update(input2, '000000')
     await fireEvent.click(screen.getByText('提交'))
 

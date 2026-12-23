@@ -158,12 +158,14 @@ function calculateAccuracy(record: TrainingResult): number {
 function modeLabel(mode: string): string {
   if (mode === 'numberToImage') return '数字→图片';
   if (mode === 'imageToNumber') return '图片→数字';
+  if (mode === 'entryRecall') return '整串回忆';
   return '随机序列';
 }
 
-function modeTagType(mode: string): 'primary' | 'success' | 'warning' {
+function modeTagType(mode: string): 'primary' | 'success' | 'warning' | 'info' {
   if (mode === 'numberToImage') return 'primary';
   if (mode === 'imageToNumber') return 'success';
+  if (mode === 'entryRecall') return 'info';
   return 'warning';
 }
 

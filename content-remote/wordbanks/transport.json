@@ -1,0 +1,2947 @@
+[
+  {
+    "word": "Where is the nearest station?",
+    "explains": "最近的站在哪？",
+    "freq": 5690,
+    "examples": [
+      {
+        "english": "Where is the nearest subway station?",
+        "chinese": "最近的地铁站在哪？"
+      },
+      {
+        "english": "Is there a station near this hotel?",
+        "chinese": "这附近有车站吗？"
+      },
+      {
+        "english": "Could you point me to the nearest station?",
+        "chinese": "能指一下最近的车站吗？"
+      }
+    ]
+  },
+  {
+    "word": "Which line goes to the airport?",
+    "explains": "哪条线去机场？",
+    "freq": 1993,
+    "examples": [
+      {
+        "english": "Which train line goes to the airport?",
+        "chinese": "哪条地铁线去机场？"
+      },
+      {
+        "english": "Does this line stop at the airport?",
+        "chinese": "这条线在机场停吗？"
+      },
+      {
+        "english": "Take Line 5 for the airport.",
+        "chinese": "去机场坐 5 号线。"
+      }
+    ]
+  },
+  {
+    "word": "At which stop should I get off?",
+    "explains": "在哪站下车？",
+    "freq": 199,
+    "examples": [
+      {
+        "english": "At which stop should I get off for the museum?",
+        "chinese": "去博物馆该在哪站下车？"
+      },
+      {
+        "english": "How many stops until I get off?",
+        "chinese": "还有几站下车？"
+      },
+      {
+        "english": "Get off at the third stop.",
+        "chinese": "第三站下车。"
+      }
+    ]
+  },
+  {
+    "word": "Is this the last train?",
+    "explains": "这是末班车吗？",
+    "freq": 787,
+    "examples": [
+      {
+        "english": "Is this the last train tonight?",
+        "chinese": "这是今晚末班车吗？"
+      },
+      {
+        "english": "What time is the last train back?",
+        "chinese": "末班返程车几点？"
+      },
+      {
+        "english": "No, there is one more at eleven.",
+        "chinese": "不是，十一点还有一班。"
+      }
+    ]
+  },
+  {
+    "word": "What time is the first train?",
+    "explains": "首班车几点？",
+    "freq": 787,
+    "examples": [
+      {
+        "english": "What time is the first train to downtown?",
+        "chinese": "去市区的首班车几点？"
+      },
+      {
+        "english": "The first train leaves at six.",
+        "chinese": "首班车六点发车。"
+      },
+      {
+        "english": "Does the first train run on weekends?",
+        "chinese": "周末有首班车吗？"
+      }
+    ]
+  },
+  {
+    "word": "How often do buses run?",
+    "explains": "公交车多久一班？",
+    "freq": 9131,
+    "examples": [
+      {
+        "english": "How often do buses run on this route?",
+        "chinese": "这条线路公交多久一班？"
+      },
+      {
+        "english": "They come every ten minutes.",
+        "chinese": "每十分钟一班。"
+      },
+      {
+        "english": "Buses run less often on Sundays.",
+        "chinese": "周日公交班次更少。"
+      }
+    ]
+  },
+  {
+    "word": "Peak hours only.",
+    "explains": "仅高峰期运行",
+    "freq": 6568,
+    "examples": [
+      {
+        "english": "This express bus runs peak hours only.",
+        "chinese": "这趟快线只在高峰时段运行。"
+      },
+      {
+        "english": "The service is peak hours only, so don't come at noon.",
+        "chinese": "只在高峰运行，中午别来。"
+      },
+      {
+        "english": "Trains are frequent during peak hours only.",
+        "chinese": "只有高峰时段车次密集。"
+      }
+    ]
+  },
+  {
+    "word": "Next train in 5 minutes.",
+    "explains": "5 分钟后下一班",
+    "freq": 787,
+    "examples": [
+      {
+        "english": "The next train arrives in five minutes.",
+        "chinese": "下一班车五分钟后到。"
+      },
+      {
+        "english": "Next train in five minutes, please wait here.",
+        "chinese": "下一班五分钟到，请在这等。"
+      },
+      {
+        "english": "The display says next train in five minutes.",
+        "chinese": "屏幕显示下一班五分钟后。"
+      }
+    ]
+  },
+  {
+    "word": "The train is delayed.",
+    "explains": "火车延误了",
+    "freq": 6777,
+    "examples": [
+      {
+        "english": "The train is delayed by twenty minutes.",
+        "chinese": "火车晚点二十分钟。"
+      },
+      {
+        "english": "Our train is delayed due to the weather.",
+        "chinese": "因天气原因火车延误了。"
+      },
+      {
+        "english": "The train is delayed, so I'll be late.",
+        "chinese": "火车延误，我会迟到。"
+      }
+    ]
+  },
+  {
+    "word": "What's the reason for the delay?",
+    "explains": "为什么延误？",
+    "freq": 4046,
+    "examples": [
+      {
+        "english": "What's the reason for the delay today?",
+        "chinese": "今天延误的原因是什么？"
+      },
+      {
+        "english": "They said the delay was due to a signal problem.",
+        "chinese": "他们说延误是信号故障造成的。"
+      },
+      {
+        "english": "Do you know the reason for the delay?",
+        "chinese": "你知道延误原因吗？"
+      }
+    ]
+  },
+  {
+    "word": "Signal failure ahead.",
+    "explains": "前方信号故障",
+    "freq": 2620,
+    "examples": [
+      {
+        "english": "There's a signal failure ahead, so expect delays.",
+        "chinese": "前方信号故障，预计会延误。"
+      },
+      {
+        "english": "Signal failure ahead is causing slow service.",
+        "chinese": "前方信号故障导致运行缓慢。"
+      },
+      {
+        "english": "The announcement said signal failure ahead.",
+        "chinese": "广播说前方信号故障。"
+      }
+    ]
+  },
+  {
+    "word": "Track works in progress.",
+    "explains": "线路施工",
+    "freq": 2460,
+    "examples": [
+      {
+        "english": "Track works are in progress on this line.",
+        "chinese": "这条线正在施工。"
+      },
+      {
+        "english": "There are track works in progress, so take the bus.",
+        "chinese": "线路施工中，改坐公交吧。"
+      },
+      {
+        "english": "Track works in progress mean longer travel time.",
+        "chinese": "线路施工意味着路程更久。"
+      }
+    ]
+  },
+  {
+    "word": "Service suspended between X and Y.",
+    "explains": "X 到 Y 段停运",
+    "freq": 4927,
+    "examples": [
+      {
+        "english": "Service is suspended between the two stations.",
+        "chinese": "两站之间停运。"
+      },
+      {
+        "english": "The service is suspended between X and Y until evening.",
+        "chinese": "X 到 Y 段停运到晚上。"
+      },
+      {
+        "english": "Because of the flood, service is suspended between X and Y.",
+        "chinese": "因洪水，X 到 Y 段停运。"
+      }
+    ]
+  },
+  {
+    "word": "Shuttle bus provided.",
+    "explains": "提供摆渡车",
+    "freq": 6040,
+    "examples": [
+      {
+        "english": "A shuttle bus is provided during the closure.",
+        "chinese": "停运期间提供摆渡车。"
+      },
+      {
+        "english": "Shuttle buses are provided outside the station.",
+        "chinese": "站外有摆渡车。"
+      },
+      {
+        "english": "The shuttle bus runs every fifteen minutes.",
+        "chinese": "摆渡车每十五分钟一班。"
+      }
+    ]
+  },
+  {
+    "word": "Please stand clear of the doors.",
+    "explains": "请离车门远一点",
+    "freq": 1809,
+    "examples": [
+      {
+        "english": "Please stand clear of the doors before they close.",
+        "chinese": "车门关闭前请远离车门。"
+      },
+      {
+        "english": "Stand clear of the doors and let others off first.",
+        "chinese": "请远离车门，先下后上。"
+      },
+      {
+        "english": "For your safety, please stand clear of the doors.",
+        "chinese": "为了安全，请远离车门。"
+      }
+    ]
+  },
+  {
+    "word": "Mind the gap.",
+    "explains": "注意车缝",
+    "freq": 6365,
+    "examples": [
+      {
+        "english": "Mind the gap between the train and the platform.",
+        "chinese": "注意站台与列车之间的缝隙。"
+      },
+      {
+        "english": "Please mind the gap when you step off.",
+        "chinese": "下车时请注意缝隙。"
+      },
+      {
+        "english": "The announcement reminds us to mind the gap.",
+        "chinese": "广播提醒注意缝隙。"
+      }
+    ]
+  },
+  {
+    "word": "Last stop ahead.",
+    "explains": "下一站是终点",
+    "freq": 556,
+    "examples": [
+      {
+        "english": "The last stop is ahead, so get ready.",
+        "chinese": "前方是终点站，请准备下车。"
+      },
+      {
+        "english": "Last stop ahead—please take your belongings.",
+        "chinese": "前方终点站——请带好随身物品。"
+      },
+      {
+        "english": "After this, it's the last stop.",
+        "chinese": "下一站就是终点。"
+      }
+    ]
+  },
+  {
+    "word": "This is a smoking car.",
+    "explains": "吸烟车厢",
+    "freq": 2357,
+    "examples": [
+      {
+        "english": "This is a smoking car, so you may smoke here.",
+        "chinese": "这是吸烟车厢，可在此吸烟。"
+      },
+      {
+        "english": "If you don't smoke, avoid this car.",
+        "chinese": "不吸烟的话请避开这节车厢。"
+      },
+      {
+        "english": "The car ahead is a smoking car.",
+        "chinese": "前一节是吸烟车厢。"
+      }
+    ]
+  },
+  {
+    "word": "Quiet carriage.",
+    "explains": "静音车厢",
+    "freq": 5293,
+    "examples": [
+      {
+        "english": "This is a quiet carriage, so please lower your voice.",
+        "chinese": "这是静音车厢，请小声。"
+      },
+      {
+        "english": "In the quiet carriage, keep your phone silent.",
+        "chinese": "静音车厢里请把手机调静音。"
+      },
+      {
+        "english": "I prefer the quiet carriage for reading.",
+        "chinese": "我喜欢在静音车厢看书。"
+      }
+    ]
+  },
+  {
+    "word": "Priority seating.",
+    "explains": "优先座位（老幼病残孕）",
+    "freq": 16363,
+    "examples": [
+      {
+        "english": "These are priority seats for elderly passengers.",
+        "chinese": "这些是老弱优先座位。"
+      },
+      {
+        "english": "Please offer priority seating to those in need.",
+        "chinese": "请把优先座位让给有需要的人。"
+      },
+      {
+        "english": "The priority seating area is near the door.",
+        "chinese": "优先座位区在门边。"
+      }
+    ]
+  },
+  {
+    "word": "Reserved seating only.",
+    "explains": "仅限有票乘客",
+    "freq": 16363,
+    "examples": [
+      {
+        "english": "These seats are reserved seating only.",
+        "chinese": "这些座位仅限有预约的乘客。"
+      },
+      {
+        "english": "Reserved seating only—please check your ticket.",
+        "chinese": "仅限预约座位——请查看车票。"
+      },
+      {
+        "english": "If you have a reservation, take a reserved seat.",
+        "chinese": "有预约的请坐预约座位。"
+      }
+    ]
+  },
+  {
+    "word": "Standee zone.",
+    "explains": "站立区",
+    "freq": 2490,
+    "examples": [
+      {
+        "english": "Please move to the standee zone at the rear.",
+        "chinese": "请移到后部站立区。"
+      },
+      {
+        "english": "The standee zone is marked on the floor.",
+        "chinese": "站立区在地上有标记。"
+      },
+      {
+        "english": "Stand in the standee zone to leave seats free.",
+        "chinese": "站在站立区，把座位留出来。"
+      }
+    ]
+  },
+  {
+    "word": "Watch your belongings.",
+    "explains": "保管好随身物品",
+    "freq": 8798,
+    "examples": [
+      {
+        "english": "Watch your belongings during the trip.",
+        "chinese": "旅途中请保管好随身物品。"
+      },
+      {
+        "english": "Please watch your belongings at the station.",
+        "chinese": "在车站请保管好物品。"
+      },
+      {
+        "english": "I always watch my belongings on the train.",
+        "chinese": "在车上我总是看好自己的东西。"
+      }
+    ]
+  },
+  {
+    "word": "Watch out for pickpockets.",
+    "explains": "当心扒手",
+    "freq": 38665,
+    "examples": [
+      {
+        "english": "Watch out for pickpockets in crowded areas.",
+        "chinese": "人多处当心扒手。"
+      },
+      {
+        "english": "Keep your wallet safe and watch out for pickpockets.",
+        "chinese": "看好钱包，当心扒手。"
+      },
+      {
+        "english": "The guide warned us to watch out for pickpockets.",
+        "chinese": "导游提醒我们当心扒手。"
+      }
+    ]
+  },
+  {
+    "word": "Lost and found.",
+    "explains": "失物招领",
+    "freq": 349,
+    "examples": [
+      {
+        "english": "The lost and found office is on the second floor.",
+        "chinese": "失物招领处在二楼。"
+      },
+      {
+        "english": "Check the lost and found if you lose something.",
+        "chinese": "丢东西去失物招领处看看。"
+      },
+      {
+        "english": "I reported my umbrella to lost and found.",
+        "chinese": "我把雨伞报给失物招领处了。"
+      }
+    ]
+  },
+  {
+    "word": "I left my bag on the train.",
+    "explains": "我包落车上了",
+    "freq": 801,
+    "examples": [
+      {
+        "english": "I left my bag on the train this morning.",
+        "chinese": "今天早上我把包落在车上了。"
+      },
+      {
+        "english": "I think I left my bag on the train—can you help?",
+        "chinese": "我好像把包落车上了——能帮忙吗？"
+      },
+      {
+        "english": "I realized I left my bag on the train.",
+        "chinese": "我发现包落在车上了。"
+      }
+    ]
+  },
+  {
+    "word": "Do you have a transit pass?",
+    "explains": "你有交通卡吗？",
+    "freq": 11756,
+    "examples": [
+      {
+        "english": "Do you have a transit pass for the subway?",
+        "chinese": "你有地铁交通卡吗？"
+      },
+      {
+        "english": "A transit pass is cheaper than single tickets.",
+        "chinese": "交通卡比单程票便宜。"
+      },
+      {
+        "english": "You can buy a transit pass at the counter.",
+        "chinese": "柜台可以买交通卡。"
+      }
+    ]
+  },
+  {
+    "word": "Single ride or day pass?",
+    "explains": "单次还是日票？",
+    "freq": 853,
+    "examples": [
+      {
+        "english": "Would you like a single ride or a day pass?",
+        "chinese": "你要单程票还是日票？"
+      },
+      {
+        "english": "A day pass is better if you travel a lot.",
+        "chinese": "出行多的话日票更划算。"
+      },
+      {
+        "english": "I'll take a single ride, thanks.",
+        "chinese": "我要单程票，谢谢。"
+      }
+    ]
+  },
+  {
+    "word": "How much is a one-way ticket?",
+    "explains": "单程票多少钱？",
+    "freq": 1639,
+    "examples": [
+      {
+        "english": "How much is a one-way ticket to the center?",
+        "chinese": "到市中心的单程票多少钱？"
+      },
+      {
+        "english": "A one-way ticket costs three dollars.",
+        "chinese": "单程票三美元。"
+      },
+      {
+        "english": "Is a one-way ticket cheaper than a round trip?",
+        "chinese": "单程票比往返便宜吗？"
+      }
+    ]
+  },
+  {
+    "word": "Do you sell student fares?",
+    "explains": "有学生票吗？",
+    "freq": 21967,
+    "examples": [
+      {
+        "english": "Do you sell student fares with a valid ID?",
+        "chinese": "凭有效证件有学生票吗？"
+      },
+      {
+        "english": "Student fares are half price here.",
+        "chinese": "这里学生票半价。"
+      },
+      {
+        "english": "Sorry, student fares are not available on this line.",
+        "chinese": "抱歉，这条线没有学生票。"
+      }
+    ]
+  },
+  {
+    "word": "Senior discount available.",
+    "explains": "有老年优惠",
+    "freq": 6438,
+    "examples": [
+      {
+        "english": "A senior discount is available for passengers over 65.",
+        "chinese": "65 岁以上乘客有老年优惠。"
+      },
+      {
+        "english": "Is a senior discount available on this route?",
+        "chinese": "这条线有老年优惠吗？"
+      },
+      {
+        "english": "Show your ID to get the senior discount.",
+        "chinese": "出示证件享受老年优惠。"
+      }
+    ]
+  },
+  {
+    "word": "You're going the wrong way.",
+    "explains": "你坐反了",
+    "freq": 227,
+    "examples": [
+      {
+        "english": "You're going the wrong way—this is the outbound platform.",
+        "chinese": "你坐反了——这是出站站台。"
+      },
+      {
+        "english": "Excuse me, you're going the wrong way.",
+        "chinese": "不好意思，你坐反方向了。"
+      },
+      {
+        "english": "We're going the wrong way; we need the other platform.",
+        "chinese": "我们坐反了，得去对面站台。"
+      }
+    ]
+  },
+  {
+    "word": "Transfer here for Line 2.",
+    "explains": "在这里换乘 2 号线",
+    "freq": 2816,
+    "examples": [
+      {
+        "english": "Transfer here for Line 2 to the airport.",
+        "chinese": "在这换乘 2 号线去机场。"
+      },
+      {
+        "english": "You need to transfer here for Line 2.",
+        "chinese": "你需要在这换乘 2 号线。"
+      },
+      {
+        "english": "Follow the signs to transfer for Line 2.",
+        "chinese": "跟着指示牌换乘 2 号线。"
+      }
+    ]
+  },
+  {
+    "word": "Follow the exit signs.",
+    "explains": "跟着出口指示牌走",
+    "freq": 3147,
+    "examples": [
+      {
+        "english": "Follow the exit signs to get outside.",
+        "chinese": "跟着出口指示牌出去。"
+      },
+      {
+        "english": "Just follow the exit signs and you'll find the street.",
+        "chinese": "跟着出口标志就能到街上。"
+      },
+      {
+        "english": "The exit signs are green and easy to spot.",
+        "chinese": "出口标志是绿色的，很好找。"
+      }
+    ]
+  },
+  {
+    "word": "Take the escalator.",
+    "explains": "走扶梯",
+    "freq": 24860,
+    "examples": [
+      {
+        "english": "Take the escalator to the upper level.",
+        "chinese": "坐扶梯到上层。"
+      },
+      {
+        "english": "Take the escalator on your right.",
+        "chinese": "坐右边的扶梯。"
+      },
+      {
+        "english": "I always take the escalator at this station.",
+        "chinese": "在这个站我总是坐扶梯。"
+      }
+    ]
+  },
+  {
+    "word": "Use the lift instead.",
+    "explains": "坐电梯（无障碍）",
+    "freq": 1647,
+    "examples": [
+      {
+        "english": "Use the lift instead if you have a suitcase.",
+        "chinese": "带行李箱的话坐电梯。"
+      },
+      {
+        "english": "The stairs are busy, so use the lift instead.",
+        "chinese": "楼梯人多，改坐电梯吧。"
+      },
+      {
+        "english": "There's a lift at the end—use that instead.",
+        "chinese": "尽头有电梯，坐那个吧。"
+      }
+    ]
+  },
+  {
+    "word": "Elevator is out of order.",
+    "explains": "电梯坏了",
+    "freq": 2518,
+    "examples": [
+      {
+        "english": "The elevator is out of order, so take the stairs.",
+        "chinese": "电梯坏了，走楼梯吧。"
+      },
+      {
+        "english": "I'm sorry, the elevator is out of order today.",
+        "chinese": "抱歉，电梯今天坏了。"
+      },
+      {
+        "english": "Since the elevator is out of order, use the escalator.",
+        "chinese": "电梯坏了，请坐扶梯。"
+      }
+    ]
+  },
+  {
+    "word": "This station is under construction.",
+    "explains": "这个站在施工",
+    "freq": 3140,
+    "examples": [
+      {
+        "english": "This station is under construction until next month.",
+        "chinese": "这个站施工到下个月。"
+      },
+      {
+        "english": "The station is under construction, so use the temporary exit.",
+        "chinese": "车站在施工，请走临时出口。"
+      },
+      {
+        "english": "Expect changes because this station is under construction.",
+        "chinese": "车站在施工，路线会有调整。"
+      }
+    ]
+  },
+  {
+    "word": "Platform 7.",
+    "explains": "7 号站台",
+    "freq": 5327,
+    "examples": [
+      {
+        "english": "Your train leaves from Platform 7.",
+        "chinese": "你的车在 7 号站台发车。"
+      },
+      {
+        "english": "Platform 7 is on the left side.",
+        "chinese": "7 号站台在左边。"
+      },
+      {
+        "english": "Go to Platform 7 for the northbound train.",
+        "chinese": "去 7 号站台坐北向车。"
+      }
+    ]
+  },
+  {
+    "word": "Track 2, gate B.",
+    "explains": "2 号检票口 B",
+    "freq": 2028,
+    "examples": [
+      {
+        "english": "Your train is at Track 2, gate B.",
+        "chinese": "你的车在 2 号轨道 B 检票口。"
+      },
+      {
+        "english": "Gate B of Track 2 is near the café.",
+        "chinese": "2 号轨道 B 口在咖啡店附近。"
+      },
+      {
+        "english": "Please proceed to Track 2, gate B.",
+        "chinese": "请前往 2 号轨道 B 检票口。"
+      }
+    ]
+  },
+  {
+    "word": "Mind the step.",
+    "explains": "注意台阶",
+    "freq": 692,
+    "examples": [
+      {
+        "english": "Mind the step as you leave the train.",
+        "chinese": "下车时注意台阶。"
+      },
+      {
+        "english": "Mind the step—it's quite high here.",
+        "chinese": "注意台阶——这里挺高。"
+      },
+      {
+        "english": "The driver reminded us to mind the step.",
+        "chinese": "司机提醒我们注意台阶。"
+      }
+    ]
+  },
+  {
+    "word": "Boarding now.",
+    "explains": "正在检票上车",
+    "freq": 4908,
+    "examples": [
+      {
+        "english": "Passengers are boarding now.",
+        "chinese": "乘客正在上车。"
+      },
+      {
+        "english": "We're boarding now—please have your ticket ready.",
+        "chinese": "现在开始上车——请备好车票。"
+      },
+      {
+        "english": "Boarding now at gate C.",
+        "chinese": "C 检票口现在开始登机。"
+      }
+    ]
+  },
+  {
+    "word": "All aboard.",
+    "explains": "全体上车",
+    "freq": 2974,
+    "examples": [
+      {
+        "english": "All aboard—the train leaves in a minute.",
+        "chinese": "全体上车——车马上开。"
+      },
+      {
+        "english": "The conductor called 'All aboard' and we got on.",
+        "chinese": "列车员喊「全体上车」，我们就上车了。"
+      },
+      {
+        "english": "All aboard for the last stop.",
+        "chinese": "开往终点站，请全体上车。"
+      }
+    ]
+  },
+  {
+    "word": "Train is about to depart.",
+    "explains": "火车即将出发",
+    "freq": 9664,
+    "examples": [
+      {
+        "english": "The train is about to depart, please sit down.",
+        "chinese": "列车即将出发，请坐好。"
+      },
+      {
+        "english": "Our train is about to depart from Platform 4.",
+        "chinese": "我们的车即将从 4 号站台发车。"
+      },
+      {
+        "english": "Hurry, the train is about to depart.",
+        "chinese": "快点，车要开了。"
+      }
+    ]
+  },
+  {
+    "word": "Departures board.",
+    "explains": "出发信息板",
+    "freq": 38260,
+    "examples": [
+      {
+        "english": "Check the departures board for your flight.",
+        "chinese": "在出发信息板查你的航班。"
+      },
+      {
+        "english": "The departures board shows a delay.",
+        "chinese": "出发信息板显示延误。"
+      },
+      {
+        "english": "I couldn't find my flight on the departures board.",
+        "chinese": "我在出发板上没找到航班。"
+      }
+    ]
+  },
+  {
+    "word": "Arrivals board.",
+    "explains": "到达信息板",
+    "freq": 21524,
+    "examples": [
+      {
+        "english": "The arrivals board shows our flight landed.",
+        "chinese": "到达信息板显示航班已落地。"
+      },
+      {
+        "english": "Check the arrivals board for baggage claim info.",
+        "chinese": "在到达板查行李提取信息。"
+      },
+      {
+        "english": "The arrivals board is updated every minute.",
+        "chinese": "到达板每分钟更新。"
+      }
+    ]
+  },
+  {
+    "word": "Flight delayed.",
+    "explains": "航班延误",
+    "freq": 6777,
+    "examples": [
+      {
+        "english": "Our flight is delayed by an hour.",
+        "chinese": "我们的航班延误一小时。"
+      },
+      {
+        "english": "The flight is delayed because of storms.",
+        "chinese": "因暴雨航班延误。"
+      },
+      {
+        "english": "The screen says the flight is delayed.",
+        "chinese": "屏幕显示航班延误。"
+      }
+    ]
+  },
+  {
+    "word": "Flight cancelled.",
+    "explains": "航班取消",
+    "freq": 5837,
+    "examples": [
+      {
+        "english": "The flight is cancelled due to heavy snow.",
+        "chinese": "因大雪航班取消。"
+      },
+      {
+        "english": "Our flight was cancelled and we need to rebook.",
+        "chinese": "航班取消了，得改签。"
+      },
+      {
+        "english": "If the flight is cancelled, ask for a refund.",
+        "chinese": "航班取消的话要求退款。"
+      }
+    ]
+  },
+  {
+    "word": "Gate has changed to D12.",
+    "explains": "登机口改到 D12",
+    "freq": 1849,
+    "examples": [
+      {
+        "english": "Your gate has changed to D12.",
+        "chinese": "你的登机口改到 D12。"
+      },
+      {
+        "english": "The gate has changed to D12—please hurry.",
+        "chinese": "登机口改到 D12——请快点。"
+      },
+      {
+        "english": "I heard the gate has changed to D12.",
+        "chinese": "我听说登机口改到了 D12。"
+      }
+    ]
+  },
+  {
+    "word": "Last call for boarding.",
+    "explains": "最后一次登机呼叫",
+    "freq": 4908,
+    "examples": [
+      {
+        "english": "This is the last call for boarding.",
+        "chinese": "这是最后一次登机广播。"
+      },
+      {
+        "english": "Last call for boarding at gate D12.",
+        "chinese": "D12 登机口最后一次登机。"
+      },
+      {
+        "english": "Hurry, it's the last call for boarding.",
+        "chinese": "快点，最后登机了。"
+      }
+    ]
+  },
+  {
+    "word": "Please have your passport ready.",
+    "explains": "准备好护照",
+    "freq": 3506,
+    "examples": [
+      {
+        "english": "Please have your passport ready before boarding.",
+        "chinese": "登机前请准备好护照。"
+      },
+      {
+        "english": "Have your passport ready at the checkpoint.",
+        "chinese": "在关口准备好护照。"
+      },
+      {
+        "english": "The officer asked us to have our passports ready.",
+        "chinese": "官员让我们准备好护照。"
+      }
+    ]
+  },
+  {
+    "word": "Empty your pockets.",
+    "explains": "把口袋清空（安检）",
+    "freq": 4263,
+    "examples": [
+      {
+        "english": "Please empty your pockets at security.",
+        "chinese": "安检时请把口袋清空。"
+      },
+      {
+        "english": "Empty your pockets and remove your belt.",
+        "chinese": "清空口袋并取下腰带。"
+      },
+      {
+        "english": "I emptied my pockets before the scanner.",
+        "chinese": "过扫描仪前我清空了口袋。"
+      }
+    ]
+  },
+  {
+    "word": "Remove your laptop from the bag.",
+    "explains": "把笔记本电脑拿出来",
+    "freq": 5310,
+    "examples": [
+      {
+        "english": "Please remove your laptop from your bag.",
+        "chinese": "请把笔记本从包里拿出来。"
+      },
+      {
+        "english": "Remove your laptop from the bag and place it in a tray.",
+        "chinese": "把笔记本拿出来放进托盘。"
+      },
+      {
+        "english": "I had to remove my laptop from the bag at security.",
+        "chinese": "安检时我得把笔记本拿出来。"
+      }
+    ]
+  },
+  {
+    "word": "Liquids over 100ml are not allowed.",
+    "explains": "液体超过 100 毫升不能带",
+    "freq": 31526,
+    "examples": [
+      {
+        "english": "Liquids over 100 milliliters are not allowed on board.",
+        "chinese": "超过 100 毫升的液体不能带上飞机。"
+      },
+      {
+        "english": "Sorry, liquids over 100ml are not allowed in carry-on bags.",
+        "chinese": "抱歉，随身包里液体超 100 毫升不行。"
+      },
+      {
+        "english": "I had to throw away my water because liquids over 100ml are not allowed.",
+        "chinese": "我只好扔掉水，因为超 100 毫升的液体不让带。"
+      }
+    ]
+  },
+  {
+    "word": "Sharp objects must go in checked baggage.",
+    "explains": "利器需托运",
+    "freq": 7958,
+    "examples": [
+      {
+        "english": "Sharp objects must go in checked baggage.",
+        "chinese": "利器必须托运。"
+      },
+      {
+        "english": "Your scissors are sharp objects, so they must go in checked baggage.",
+        "chinese": "剪刀是利器，必须托运。"
+      },
+      {
+        "english": "Put knives in checked baggage—sharp objects must go there.",
+        "chinese": "刀具放托运行李——利器必须托运。"
+      }
+    ]
+  },
+  {
+    "word": "You can check in online.",
+    "explains": "可以网上值机",
+    "freq": 2728,
+    "examples": [
+      {
+        "english": "You can check in online twenty-four hours before the flight.",
+        "chinese": "航班起飞前 24 小时可网上值机。"
+      },
+      {
+        "english": "I checked in online and skipped the counter.",
+        "chinese": "我网上值机了，没去柜台。"
+      },
+      {
+        "english": "You can check in online to save time.",
+        "chinese": "可以网上值机省时间。"
+      }
+    ]
+  },
+  {
+    "word": "Boarding pass ready?",
+    "explains": "登机牌好了吗？",
+    "freq": 4908,
+    "examples": [
+      {
+        "english": "Boarding pass ready? Then head to the gate.",
+        "chinese": "登机牌好了吗？那就去登机口。"
+      },
+      {
+        "english": "Do you have your boarding pass ready?",
+        "chinese": "登机牌准备好了吗？"
+      },
+      {
+        "english": "Keep your boarding pass ready until you board.",
+        "chinese": "登机前把登机牌准备好。"
+      }
+    ]
+  },
+  {
+    "word": "Window or aisle?",
+    "explains": "靠窗还是靠过道？",
+    "freq": 7445,
+    "examples": [
+      {
+        "english": "Would you like a window or aisle seat?",
+        "chinese": "要靠窗还是靠过道的座位？"
+      },
+      {
+        "english": "I prefer a window seat for the view.",
+        "chinese": "我喜欢靠窗看风景。"
+      },
+      {
+        "english": "An aisle seat is easier to get up from.",
+        "chinese": "靠过道的座位起身更方便。"
+      }
+    ]
+  },
+  {
+    "word": "Seat 14A.",
+    "explains": "14A 座位",
+    "freq": 990,
+    "examples": [
+      {
+        "english": "Your seat is 14A, by the window.",
+        "chinese": "你的座位是 14A，靠窗。"
+      },
+      {
+        "english": "I'm in seat 14A—is that your seat?",
+        "chinese": "我坐 14A——这是你的座位吗？"
+      },
+      {
+        "english": "Seat 14A is in the middle of the cabin.",
+        "chinese": "14A 在机舱中部。"
+      }
+    ]
+  },
+  {
+    "word": "I'd like to upgrade to first class.",
+    "explains": "我想升头等舱",
+    "freq": 11747,
+    "examples": [
+      {
+        "english": "I'd like to upgrade to first class if seats are available.",
+        "chinese": "如果有位，我想升头等舱。"
+      },
+      {
+        "english": "Can I upgrade to first class with my miles?",
+        "chinese": "能用里程升头等舱吗？"
+      },
+      {
+        "english": "I'd like to upgrade to first class for this flight.",
+        "chinese": "这趟航班我想升头等舱。"
+      }
+    ]
+  },
+  {
+    "word": "Can I carry this item on board?",
+    "explains": "这个能带上飞机吗？",
+    "freq": 4118,
+    "examples": [
+      {
+        "english": "Can I carry this item on board with me?",
+        "chinese": "这个能随身带上飞机吗？"
+      },
+      {
+        "english": "Is this item small enough to carry on board?",
+        "chinese": "这个够小能带上飞机吗？"
+      },
+      {
+        "english": "You can carry this item on board if it fits the limit.",
+        "chinese": "不超尺寸的话可以带上飞机。"
+      }
+    ]
+  },
+  {
+    "word": "Extra baggage fee.",
+    "explains": "超重行李费",
+    "freq": 7958,
+    "examples": [
+      {
+        "english": "There's an extra baggage fee for the second bag.",
+        "chinese": "第二件行李要收超重费。"
+      },
+      {
+        "english": "I had to pay an extra baggage fee at the counter.",
+        "chinese": "我在柜台付了超重行李费。"
+      },
+      {
+        "english": "The extra baggage fee depends on the weight.",
+        "chinese": "超重费按重量计算。"
+      }
+    ]
+  },
+  {
+    "word": "Luggage is oversized.",
+    "explains": "行李超规",
+    "freq": 23894,
+    "examples": [
+      {
+        "english": "Your luggage is oversized and must be checked.",
+        "chinese": "你的行李超规，必须托运。"
+      },
+      {
+        "english": "The luggage is oversized, so there's an extra fee.",
+        "chinese": "行李超规，要加收费用。"
+      },
+      {
+        "english": "My bag was too big—the luggage is oversized.",
+        "chinese": "我的包太大——行李超规了。"
+      }
+    ]
+  },
+  {
+    "word": "Customs declaration.",
+    "explains": "海关申报",
+    "freq": 9794,
+    "examples": [
+      {
+        "english": "Please fill out the customs declaration form.",
+        "chinese": "请填写海关申报单。"
+      },
+      {
+        "english": "I wrote the customs declaration before landing.",
+        "chinese": "降落前我填好了海关申报。"
+      },
+      {
+        "english": "The customs declaration asked about food items.",
+        "chinese": "海关申报单问了食品情况。"
+      }
+    ]
+  },
+  {
+    "word": "Do you have anything to declare?",
+    "explains": "有物品要申报吗？",
+    "freq": 5282,
+    "examples": [
+      {
+        "english": "Do you have anything to declare at customs?",
+        "chinese": "海关有物品要申报吗？"
+      },
+      {
+        "english": "Nothing to declare, thank you.",
+        "chinese": "没有要申报的，谢谢。"
+      },
+      {
+        "english": "I have a gift to declare.",
+        "chinese": "我有件礼物要申报。"
+      }
+    ]
+  },
+  {
+    "word": "Immigration checkpoint.",
+    "explains": "移民局关口",
+    "freq": 14483,
+    "examples": [
+      {
+        "english": "Please proceed to the immigration checkpoint.",
+        "chinese": "请前往移民局关口。"
+      },
+      {
+        "english": "The immigration checkpoint was busy, so we waited.",
+        "chinese": "关口人多，我们等了一会儿。"
+      },
+      {
+        "english": "Have your passport ready at the immigration checkpoint.",
+        "chinese": "在关口准备好护照。"
+      }
+    ]
+  },
+  {
+    "word": "Have a nice stay!",
+    "explains": "祝停留愉快（边检）",
+    "freq": 219,
+    "examples": [
+      {
+        "english": "Welcome—have a nice stay in our city!",
+        "chinese": "欢迎——祝在本市停留愉快！"
+      },
+      {
+        "english": "The officer smiled and said, 'Have a nice stay!'",
+        "chinese": "官员微笑着说「祝停留愉快！」"
+      },
+      {
+        "english": "Thank you, I will enjoy my stay.",
+        "chinese": "谢谢，我会好好玩的。"
+      }
+    ]
+  },
+  {
+    "word": "Where's the baggage claim?",
+    "explains": "行李提取处在哪？",
+    "freq": 7958,
+    "examples": [
+      {
+        "english": "Where's the baggage claim for flight 302?",
+        "chinese": "302 航班的行李提取处在哪？"
+      },
+      {
+        "english": "The baggage claim is on the first floor.",
+        "chinese": "行李提取处在一楼。"
+      },
+      {
+        "english": "Excuse me, where's the baggage claim area?",
+        "chinese": "打扰一下，行李提取区在哪？"
+      }
+    ]
+  },
+  {
+    "word": "My suitcase is missing.",
+    "explains": "我的行李箱丢了",
+    "freq": 4208,
+    "examples": [
+      {
+        "english": "My suitcase is missing after the flight.",
+        "chinese": "航班后我的行李箱不见了。"
+      },
+      {
+        "english": "I think my suitcase is missing—can you check?",
+        "chinese": "我行李箱好像丢了——能查一下吗？"
+      },
+      {
+        "english": "My suitcase is missing, so I need to report it.",
+        "chinese": "行李箱丢了，我得报失。"
+      }
+    ]
+  },
+  {
+    "word": "I'd like to file a baggage report.",
+    "explains": "我要报失行李",
+    "freq": 7958,
+    "examples": [
+      {
+        "english": "I'd like to file a baggage report for my lost suitcase.",
+        "chinese": "我要为丢失的行李箱报失。"
+      },
+      {
+        "english": "Could you help me file a baggage report?",
+        "chinese": "能帮我报失行李吗？"
+      },
+      {
+        "english": "Fill out this form to file a baggage report.",
+        "chinese": "填这张表报失行李。"
+      }
+    ]
+  },
+  {
+    "word": "Where do I rent a car?",
+    "explains": "在哪租车？",
+    "freq": 1900,
+    "examples": [
+      {
+        "english": "Where do I rent a car at the airport?",
+        "chinese": "机场在哪租车？"
+      },
+      {
+        "english": "The car rental counter is across the hall.",
+        "chinese": "租车柜台在大厅对面。"
+      },
+      {
+        "english": "I'd like to know where to rent a car.",
+        "chinese": "我想知道在哪租车。"
+      }
+    ]
+  },
+  {
+    "word": "Do you need an international driving permit?",
+    "explains": "需要国际驾照吗？",
+    "freq": 4296,
+    "examples": [
+      {
+        "english": "Do you need an international driving permit to rent a car?",
+        "chinese": "租车需要国际驾照吗？"
+      },
+      {
+        "english": "Yes, an international driving permit is required here.",
+        "chinese": "是的，这里需要国际驾照。"
+      },
+      {
+        "english": "I forgot my international driving permit.",
+        "chinese": "我忘了带国际驾照。"
+      }
+    ]
+  },
+  {
+    "word": "Full tank on return.",
+    "explains": "还车需加满",
+    "freq": 2616,
+    "examples": [
+      {
+        "english": "Please return the car with a full tank.",
+        "chinese": "还车请加满油。"
+      },
+      {
+        "english": "The rental agreement says full tank on return.",
+        "chinese": "租车协议写明还车加满。"
+      },
+      {
+        "english": "I filled the tank before returning the car.",
+        "chinese": "还车前我加满了油。"
+      }
+    ]
+  },
+  {
+    "word": "I'd like to call an Uber.",
+    "explains": "我想叫个 Uber",
+    "freq": 18389,
+    "examples": [
+      {
+        "english": "I'd like to call an Uber to the hotel.",
+        "chinese": "我想叫 Uber 去酒店。"
+      },
+      {
+        "english": "The taxi line is long, so I'll call an Uber.",
+        "chinese": "出租车排队长，我叫 Uber。"
+      },
+      {
+        "english": "Can you help me call an Uber?",
+        "chinese": "能帮我叫个 Uber 吗？"
+      }
+    ]
+  },
+  {
+    "word": "Can I cancel the ride?",
+    "explains": "能取消订单吗？",
+    "freq": 3149,
+    "examples": [
+      {
+        "english": "Can I cancel the ride without a fee?",
+        "chinese": "能免费取消订单吗？"
+      },
+      {
+        "english": "I need to cancel the ride—the driver is too far.",
+        "chinese": "我要取消订单——司机太远了。"
+      },
+      {
+        "english": "You can cancel the ride within two minutes.",
+        "chinese": "两分钟内可以取消订单。"
+      }
+    ]
+  },
+  {
+    "word": "The driver can't find me.",
+    "explains": "司机找不到我",
+    "freq": 1356,
+    "examples": [
+      {
+        "english": "The driver can't find me at the station.",
+        "chinese": "司机在车站找不到我。"
+      },
+      {
+        "english": "I called the driver because he can't find me.",
+        "chinese": "司机找不到我，我打了他电话。"
+      },
+      {
+        "english": "The driver can't find me, so I'll go to the main entrance.",
+        "chinese": "司机找不到我，我去正门。"
+      }
+    ]
+  },
+  {
+    "word": "I'm at the north exit.",
+    "explains": "我在北出口",
+    "freq": 3147,
+    "examples": [
+      {
+        "english": "I'm at the north exit of the station.",
+        "chinese": "我在车站北出口。"
+      },
+      {
+        "english": "Tell the driver I'm at the north exit.",
+        "chinese": "告诉司机我在北出口。"
+      },
+      {
+        "english": "Meet me at the north exit, please.",
+        "chinese": "请在北出口见。"
+      }
+    ]
+  },
+  {
+    "word": "How do I rate the driver?",
+    "explains": "怎么给司机评分？",
+    "freq": 2259,
+    "examples": [
+      {
+        "english": "How do I rate the driver after the trip?",
+        "chinese": "行程结束后怎么给司机评分？"
+      },
+      {
+        "english": "You can rate the driver in the app.",
+        "chinese": "可以在应用里给司机评分。"
+      },
+      {
+        "english": "I rated the driver five stars.",
+        "chinese": "我给司机打了五星。"
+      }
+    ]
+  },
+  {
+    "word": "That was a smooth ride.",
+    "explains": "这趟开得很稳",
+    "freq": 3502,
+    "examples": [
+      {
+        "english": "That was a smooth ride—thank you.",
+        "chinese": "这趟很平稳——谢谢。"
+      },
+      {
+        "english": "It was a smooth ride despite the traffic.",
+        "chinese": "尽管堵车，这趟还是开得稳。"
+      },
+      {
+        "english": "I always enjoy a smooth ride with this driver.",
+        "chinese": "坐这位司机的车总是很平稳。"
+      }
+    ]
+  },
+  {
+    "word": "The driver took a shortcut.",
+    "explains": "司机抄了近道",
+    "freq": 9684,
+    "examples": [
+      {
+        "english": "The driver took a shortcut and saved us time.",
+        "chinese": "司机抄近道，省了时间。"
+      },
+      {
+        "english": "I think the driver took a shortcut through the alley.",
+        "chinese": "我觉得司机抄了巷子近道。"
+      },
+      {
+        "english": "The driver took a shortcut to avoid the jam.",
+        "chinese": "司机抄近道避开堵车。"
+      }
+    ]
+  },
+  {
+    "word": "Turn left at the next intersection.",
+    "explains": "下个路口左转",
+    "freq": 12501,
+    "examples": [
+      {
+        "english": "Turn left at the next intersection.",
+        "chinese": "下个路口左转。"
+      },
+      {
+        "english": "The map says turn left at the next intersection.",
+        "chinese": "地图说下个路口左转。"
+      },
+      {
+        "english": "Turn left at the next intersection and you'll see the shop.",
+        "chinese": "下个路口左转就能看到商店。"
+      }
+    ]
+  },
+  {
+    "word": "Take the second exit on the highway.",
+    "explains": "高速走第二个出口",
+    "freq": 3733,
+    "examples": [
+      {
+        "english": "Take the second exit on the highway.",
+        "chinese": "高速走第二个出口。"
+      },
+      {
+        "english": "You need to take the second exit for the city center.",
+        "chinese": "去市区走第二个出口。"
+      },
+      {
+        "english": "Take the second exit, then follow the signs.",
+        "chinese": "走第二个出口，然后看指示牌。"
+      }
+    ]
+  },
+  {
+    "word": "Merge into the left lane.",
+    "explains": "并入左车道",
+    "freq": 11637,
+    "examples": [
+      {
+        "english": "Merge into the left lane when it's safe.",
+        "chinese": "安全时并入左车道。"
+      },
+      {
+        "english": "The sign says merge into the left lane ahead.",
+        "chinese": "标志说前方并入左车道。"
+      },
+      {
+        "english": "You should merge into the left lane before the turn.",
+        "chinese": "转弯前并入左车道。"
+      }
+    ]
+  },
+  {
+    "word": "Keep to the right.",
+    "explains": "靠右行驶",
+    "freq": 181,
+    "examples": [
+      {
+        "english": "In this country, keep to the right on the road.",
+        "chinese": "这个国家靠右行驶。"
+      },
+      {
+        "english": "Please keep to the right on the escalator.",
+        "chinese": "扶梯上请靠右。"
+      },
+      {
+        "english": "Drivers here keep to the right.",
+        "chinese": "这里司机靠右行驶。"
+      }
+    ]
+  },
+  {
+    "word": "Slow down, speed camera ahead.",
+    "explains": "减速，前方有测速",
+    "freq": 1447,
+    "examples": [
+      {
+        "english": "Slow down—there's a speed camera ahead.",
+        "chinese": "减速——前方有测速摄像头。"
+      },
+      {
+        "english": "The sign warns to slow down for a speed camera ahead.",
+        "chinese": "标志提醒前方测速，减速慢行。"
+      },
+      {
+        "english": "I slowed down when I saw the speed camera ahead.",
+        "chinese": "看到前方测速我就减速了。"
+      }
+    ]
+  },
+  {
+    "word": "No parking here.",
+    "explains": "此处禁停",
+    "freq": 2453,
+    "examples": [
+      {
+        "english": "No parking here—you'll get a ticket.",
+        "chinese": "此处禁停——会被贴罚单。"
+      },
+      {
+        "english": "Sorry, no parking here on this street.",
+        "chinese": "抱歉，这条街禁停。"
+      },
+      {
+        "english": "The sign clearly says no parking here.",
+        "chinese": "标志明确写此处禁停。"
+      }
+    ]
+  },
+  {
+    "word": "One-way street.",
+    "explains": "单行道",
+    "freq": 630,
+    "examples": [
+      {
+        "english": "This is a one-way street, so we can't turn back.",
+        "chinese": "这是单行道，不能掉头。"
+      },
+      {
+        "english": "The one-way street goes north only.",
+        "chinese": "这条单行道只许北行。"
+      },
+      {
+        "english": "Check the sign—it's a one-way street.",
+        "chinese": "看标志——这是单行道。"
+      }
+    ]
+  },
+  {
+    "word": "Roundabout ahead.",
+    "explains": "前方环岛",
+    "freq": 21272,
+    "examples": [
+      {
+        "english": "There's a roundabout ahead, so slow down.",
+        "chinese": "前方有环岛，减速。"
+      },
+      {
+        "english": "At the roundabout ahead, take the second exit.",
+        "chinese": "前方环岛走第二个出口。"
+      },
+      {
+        "english": "The sign warns of a roundabout ahead.",
+        "chinese": "标志提醒前方环岛。"
+      }
+    ]
+  },
+  {
+    "word": "Traffic jam.",
+    "explains": "堵车",
+    "freq": 3782,
+    "examples": [
+      {
+        "english": "There's a traffic jam on the bridge.",
+        "chinese": "桥上堵车了。"
+      },
+      {
+        "english": "We're stuck in a traffic jam, so I'll be late.",
+        "chinese": "堵车了，我会迟到。"
+      },
+      {
+        "english": "The traffic jam cleared after twenty minutes.",
+        "chinese": "堵了二十分钟后通了。"
+      }
+    ]
+  },
+  {
+    "word": "The roads are clear.",
+    "explains": "路况畅通",
+    "freq": 4012,
+    "examples": [
+      {
+        "english": "The roads are clear this early in the morning.",
+        "chinese": "一大早路况畅通。"
+      },
+      {
+        "english": "After the snow, the roads are finally clear.",
+        "chinese": "雪后道路终于畅通了。"
+      },
+      {
+        "english": "The roads are clear, so the trip will be quick.",
+        "chinese": "路况畅通，路程会很快。"
+      }
+    ]
+  },
+  {
+    "word": "Road closed for maintenance.",
+    "explains": "道路维修封闭",
+    "freq": 6433,
+    "examples": [
+      {
+        "english": "The road is closed for maintenance this week.",
+        "chinese": "这条路本周维修封闭。"
+      },
+      {
+        "english": "Road closed for maintenance—use the side street.",
+        "chinese": "道路维修封闭——走小路。"
+      },
+      {
+        "english": "Because it's closed for maintenance, we must detour.",
+        "chinese": "因维修封闭，必须绕行。"
+      }
+    ]
+  },
+  {
+    "word": "Diversion in place.",
+    "explains": "有绕行方案",
+    "freq": 10022,
+    "examples": [
+      {
+        "english": "A diversion is in place because of the accident.",
+        "chinese": "因事故设置了绕行路线。"
+      },
+      {
+        "english": "There's a diversion in place—follow the signs.",
+        "chinese": "有绕行——跟着标志走。"
+      },
+      {
+        "english": "The diversion in place will last until evening.",
+        "chinese": "绕行持续到晚上。"
+      }
+    ]
+  },
+  {
+    "word": "Heavy snowfall.",
+    "explains": "大雪",
+    "freq": 33143,
+    "examples": [
+      {
+        "english": "Heavy snowfall is making the roads dangerous.",
+        "chinese": "大雪让道路很危险。"
+      },
+      {
+        "english": "Because of heavy snowfall, trains are delayed.",
+        "chinese": "因大雪列车延误。"
+      },
+      {
+        "english": "The forecast warns of heavy snowfall tonight.",
+        "chinese": "预报提醒今晚有大雪。"
+      }
+    ]
+  },
+  {
+    "word": "Fog is reducing visibility.",
+    "explains": "雾大能见度低",
+    "freq": 17099,
+    "examples": [
+      {
+        "english": "Fog is reducing visibility, so drive carefully.",
+        "chinese": "雾天能见度低，小心驾驶。"
+      },
+      {
+        "english": "Flights are delayed because fog is reducing visibility.",
+        "chinese": "因雾能见度低，航班延误。"
+      },
+      {
+        "english": "The fog is reducing visibility on the highway.",
+        "chinese": "高速上雾大能见度低。"
+      }
+    ]
+  },
+  {
+    "word": "Bike lane.",
+    "explains": "自行车道",
+    "freq": 2944,
+    "examples": [
+      {
+        "english": "This is a bike lane, so don't drive here.",
+        "chinese": "这是自行车道，不能开车。"
+      },
+      {
+        "english": "Please keep the bike lane clear.",
+        "chinese": "请保持自行车道畅通。"
+      },
+      {
+        "english": "I ride in the bike lane to stay safe.",
+        "chinese": "我在自行车道骑行更安全。"
+      }
+    ]
+  },
+  {
+    "word": "Walkway closed.",
+    "explains": "人行道封闭",
+    "freq": 33704,
+    "examples": [
+      {
+        "english": "The walkway is closed due to repairs.",
+        "chinese": "人行道因维修封闭。"
+      },
+      {
+        "english": "Walkway closed—please use the other side.",
+        "chinese": "人行道封闭——请走另一边。"
+      },
+      {
+        "english": "The walkway is closed, so we must detour.",
+        "chinese": "人行道封闭，得绕行。"
+      }
+    ]
+  },
+  {
+    "word": "Crosswalk ahead.",
+    "explains": "前方斑马线",
+    "freq": 39888,
+    "examples": [
+      {
+        "english": "There's a crosswalk ahead, so slow down.",
+        "chinese": "前方有斑马线，减速。"
+      },
+      {
+        "english": "Please stop at the crosswalk ahead.",
+        "chinese": "前方斑马线请停车。"
+      },
+      {
+        "english": "The crosswalk ahead has a traffic light.",
+        "chinese": "前方斑马线有红绿灯。"
+      }
+    ]
+  },
+  {
+    "word": "Pedestrians have right of way.",
+    "explains": "行人优先",
+    "freq": 28080,
+    "examples": [
+      {
+        "english": "At the crosswalk, pedestrians have right of way.",
+        "chinese": "在斑马线行人优先。"
+      },
+      {
+        "english": "Remember that pedestrians have right of way here.",
+        "chinese": "记住这里行人优先。"
+      },
+      {
+        "english": "The car stopped because pedestrians have right of way.",
+        "chinese": "车停了，因为行人优先。"
+      }
+    ]
+  },
+  {
+    "word": "Yield to oncoming traffic.",
+    "explains": "让对面来车",
+    "freq": 31917,
+    "examples": [
+      {
+        "english": "Yield to oncoming traffic before you turn.",
+        "chinese": "转弯前让对面来车。"
+      },
+      {
+        "english": "The sign says yield to oncoming traffic.",
+        "chinese": "标志说让对面来车。"
+      },
+      {
+        "english": "I slowed down to yield to oncoming traffic.",
+        "chinese": "我减速让对面来车先行。"
+      }
+    ]
+  },
+  {
+    "word": "I'm stranded.",
+    "explains": "我被困住了（打不到车/车坏了）",
+    "freq": 9876,
+    "examples": [
+      {
+        "english": "My car broke down—I'm stranded on the highway.",
+        "chinese": "车抛锚了——我被困在高速上。"
+      },
+      {
+        "english": "I missed the last bus and I'm stranded downtown.",
+        "chinese": "错过末班车，我被困市区了。"
+      },
+      {
+        "english": "Don't worry, I'm stranded but I'm safe.",
+        "chinese": "别担心，我被困住但很安全。"
+      }
+    ]
+  },
+  {
+    "word": "Can you give me a lift?",
+    "explains": "能捎我一程吗？",
+    "freq": 1647,
+    "examples": [
+      {
+        "english": "Can you give me a lift to the station?",
+        "chinese": "能捎我去车站吗？"
+      },
+      {
+        "english": "I missed the bus—could you give me a lift?",
+        "chinese": "我错过公交了——能捎我一程吗？"
+      },
+      {
+        "english": "Sure, I can give you a lift if you're going that way.",
+        "chinese": "顺路的话我可以捎你一程。"
+      }
+    ]
+  },
+  {
+    "word": "Let me walk, it's close.",
+    "explains": "我自己走，不远",
+    "freq": 489,
+    "examples": [
+      {
+        "english": "Let me walk—it's close to here.",
+        "chinese": "我自己走吧——离这很近。"
+      },
+      {
+        "english": "No need for a taxi, let me walk, it's close.",
+        "chinese": "不用打车，很近，我走过去。"
+      },
+      {
+        "english": "I'll walk instead since it's close.",
+        "chinese": "很近，我走过去。"
+      }
+    ]
+  },
+  {
+    "word": "I missed my flight.",
+    "explains": "我错过航班了",
+    "freq": 1320,
+    "examples": [
+      {
+        "english": "I missed my flight because of the traffic jam.",
+        "chinese": "因堵车我错过了航班。"
+      },
+      {
+        "english": "I missed my flight and need to rebook.",
+        "chinese": "我错过航班，需要改签。"
+      },
+      {
+        "english": "I arrived late and missed my flight.",
+        "chinese": "我到晚了，错过了航班。"
+      }
+    ]
+  },
+  {
+    "word": "Rearrange my booking.",
+    "explains": "帮我改签",
+    "freq": 19053,
+    "examples": [
+      {
+        "english": "Could you rearrange my booking to tomorrow?",
+        "chinese": "能把我的预订改到明天吗？"
+      },
+      {
+        "english": "I need to rearrange my booking because of the delay.",
+        "chinese": "因延误我需要改签。"
+      },
+      {
+        "english": "They helped me rearrange my booking for free.",
+        "chinese": "他们帮我免费改签了。"
+      }
+    ]
+  },
+  {
+    "word": "Get a refund for the unused ticket.",
+    "explains": "退未使用的票款",
+    "freq": 25077,
+    "examples": [
+      {
+        "english": "I'd like to get a refund for the unused ticket.",
+        "chinese": "我想退未使用的票。"
+      },
+      {
+        "english": "Can I get a refund for the unused ticket?",
+        "chinese": "未使用的票能退款吗？"
+      },
+      {
+        "english": "I went to the counter to get a refund for the unused ticket.",
+        "chinese": "我去柜台退未使用的票。"
+      }
+    ]
+  },
+  {
+    "word": "Two tickets to Central Station, please.",
+    "explains": "请给我两张到中央车站的票",
+    "examples": [
+      {
+        "english": "Two tickets to Central Station, please, one adult and one child.",
+        "chinese": "请给我两张到中央车站的票，一张成人一张儿童。"
+      }
+    ]
+  },
+  {
+    "word": "Return or one way?",
+    "explains": "往返还是单程？",
+    "examples": [
+      {
+        "english": "Return or one way, sir? The day return is cheaper.",
+        "chinese": "先生，往返还是单程？当日往返更便宜。"
+      }
+    ]
+  },
+  {
+    "word": "I'd like a day pass for the subway.",
+    "explains": "我想买一张地铁日票",
+    "examples": [
+      {
+        "english": "I'd like a day pass for the subway for two people.",
+        "chinese": "我想买两张地铁日票。"
+      }
+    ]
+  },
+  {
+    "word": "Is this ticket valid all day?",
+    "explains": "这张票全天有效吗？",
+    "examples": [
+      {
+        "english": "Is this ticket valid all day, including transfers?",
+        "chinese": "这张票全天有效吗，包括换乘？"
+      }
+    ]
+  },
+  {
+    "word": "Can I top up this transit card here?",
+    "explains": "可以在这里给交通卡充值吗？",
+    "examples": [
+      {
+        "english": "Can I top up this transit card here at the machine?",
+        "chinese": "可以在这台机器上给交通卡充值吗？"
+      }
+    ]
+  },
+  {
+    "word": "The machine won't accept my bill.",
+    "explains": "机器不收我的纸币",
+    "examples": [
+      {
+        "english": "The machine won't accept my bill; do you have a change window?",
+        "chinese": "机器不收我的纸币，你们有零钱兑换窗口吗？"
+      }
+    ]
+  },
+  {
+    "word": "Which platform does the airport train leave from?",
+    "explains": "机场列车从哪个站台出发？",
+    "examples": [
+      {
+        "english": "Which platform does the airport train leave from?",
+        "chinese": "机场列车从哪个站台出发？"
+      }
+    ]
+  },
+  {
+    "word": "Does this train stop at Riverside?",
+    "explains": "这趟车在河滨站停吗？",
+    "examples": [
+      {
+        "english": "Does this train stop at Riverside, or do I need a transfer?",
+        "chinese": "这趟车在河滨站停吗，还是我得换乘？"
+      }
+    ]
+  },
+  {
+    "word": "How long does the ride take to the airport?",
+    "explains": "到机场要坐多久？",
+    "examples": [
+      {
+        "english": "How long does the ride take to the airport, door to door?",
+        "chinese": "到机场要坐多久，从头到尾？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a direct bus to the museum?",
+    "explains": "有直达博物馆的公交吗？",
+    "examples": [
+      {
+        "english": "Is there a direct bus to the museum from here?",
+        "chinese": "从这里到博物馆有直达公交吗？"
+      }
+    ]
+  },
+  {
+    "word": "I just missed the last train.",
+    "explains": "我刚错过了末班车",
+    "examples": [
+      {
+        "english": "I just missed the last train by a minute.",
+        "chinese": "我差一分钟错过了末班车。"
+      }
+    ]
+  },
+  {
+    "word": "What time does the first train leave?",
+    "explains": "首班车几点发车？",
+    "examples": [
+      {
+        "english": "What time does the first train leave on Sundays?",
+        "chinese": "周日首班车几点发车？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a night bus on this route?",
+    "explains": "这条线路有夜班车吗？",
+    "examples": [
+      {
+        "english": "Is there a night bus on this route after midnight?",
+        "chinese": "这条线路午夜后有夜班车吗？"
+      }
+    ]
+  },
+  {
+    "word": "The bus is full; let's wait for the next one.",
+    "explains": "公交车满人了，我们等下一班吧",
+    "examples": [
+      {
+        "english": "The bus is full; let's wait for the next one.",
+        "chinese": "公交车满人了，我们等下一班吧。"
+      }
+    ]
+  },
+  {
+    "word": "Does this bus run on weekends?",
+    "explains": "这路公交周末运行吗？",
+    "examples": [
+      {
+        "english": "Does this bus run on weekends, or is it weekdays only?",
+        "chinese": "这路公交周末运行吗，还是只工作日？"
+      }
+    ]
+  },
+  {
+    "word": "Where can I buy a bottle of water before the train?",
+    "explains": "上车前在哪里能买瓶水？",
+    "examples": [
+      {
+        "english": "Where can I buy a bottle of water before the train?",
+        "chinese": "上车前在哪里能买瓶水？"
+      }
+    ]
+  },
+  {
+    "word": "Could you tell me when to get off?",
+    "explains": "你能告诉我什么时候下车吗？",
+    "examples": [
+      {
+        "english": "Could you tell me when to get off near the river?",
+        "chinese": "到河边时你能告诉我何时下车吗？"
+      }
+    ]
+  },
+  {
+    "word": "Please press the stop button.",
+    "explains": "请按停车按钮",
+    "examples": [
+      {
+        "english": "Please press the stop button for the next stop.",
+        "chinese": "请在下一个站按停车按钮。"
+      }
+    ]
+  },
+  {
+    "word": "Is the next stop mine?",
+    "explains": "下一站是我的站吗？",
+    "examples": [
+      {
+        "english": "Is the next stop mine, or do I stay on one more?",
+        "chinese": "下一站是我的站吗，还是再坐一站？"
+      }
+    ]
+  },
+  {
+    "word": "How many stops left?",
+    "explains": "还剩几站？",
+    "examples": [
+      {
+        "english": "How many stops left to the terminus?",
+        "chinese": "到终点站还剩几站？"
+      }
+    ]
+  },
+  {
+    "word": "Does this train have power outlets?",
+    "explains": "这趟车有电源插座吗？",
+    "examples": [
+      {
+        "english": "Does this train have power outlets in second class?",
+        "chinese": "这趟车二等座有电源插座吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a luggage rack above the seats?",
+    "explains": "座位上方有行李架吗？",
+    "examples": [
+      {
+        "english": "Is there a luggage rack above the seats for a big suitcase?",
+        "chinese": "座位上方有行李架能放大箱子吗？"
+      }
+    ]
+  },
+  {
+    "word": "Someone is sitting in my seat.",
+    "explains": "有人坐在我的座位上",
+    "examples": [
+      {
+        "english": "Excuse me, someone is sitting in my seat by the window.",
+        "chinese": "不好意思，有人坐在我的靠窗座位上。"
+      }
+    ]
+  },
+  {
+    "word": "Could you help me put my bag up?",
+    "explains": "能帮我把包放上去吗？",
+    "examples": [
+      {
+        "english": "Could you help me put my bag up on the rack?",
+        "chinese": "能帮我把包放到架子上吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is this car the quiet carriage?",
+    "explains": "这节车厢是静音车厢吗？",
+    "examples": [
+      {
+        "english": "Is this car the quiet carriage, or is that one at the front?",
+        "chinese": "这节车厢是静音车厢吗，还是前面那节？"
+      }
+    ]
+  },
+  {
+    "word": "Where is the dining car?",
+    "explains": "餐车在哪里？",
+    "examples": [
+      {
+        "english": "Where is the dining car on this long-distance train?",
+        "chinese": "这趟长途列车的餐车在哪里？"
+      }
+    ]
+  },
+  {
+    "word": "Can I move to another seat?",
+    "explains": "我可以换到别的座位吗？",
+    "examples": [
+      {
+        "english": "Can I move to another seat if this one is noisy?",
+        "chinese": "如果这个座位吵，我可以换到别的座位吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a sleeper compartment available?",
+    "explains": "有卧铺包厢吗？",
+    "examples": [
+      {
+        "english": "Is there a sleeper compartment available for tonight?",
+        "chinese": "今晚有卧铺包厢吗？"
+      }
+    ]
+  },
+  {
+    "word": "Does the ferry leave on time in bad weather?",
+    "explains": "恶劣天气轮渡准时出发吗？",
+    "examples": [
+      {
+        "english": "Does the ferry leave on time in bad weather?",
+        "chinese": "恶劣天气轮渡准时出发吗？"
+      }
+    ]
+  },
+  {
+    "word": "Do I need to show ID to board?",
+    "explains": "登车需要出示身份证件吗？",
+    "examples": [
+      {
+        "english": "Do I need to show ID to board the ferry?",
+        "chinese": "登船需要出示身份证件吗？"
+      }
+    ]
+  },
+  {
+    "word": "Where can I find a taxi rank?",
+    "explains": "出租车站在哪里？",
+    "examples": [
+      {
+        "english": "Where can I find a taxi rank outside the terminal?",
+        "chinese": "航站楼外出租车站在哪里？"
+      }
+    ]
+  },
+  {
+    "word": "Could you recommend an app for booking a ride?",
+    "explains": "能推荐一个叫车的软件吗？",
+    "examples": [
+      {
+        "english": "Could you recommend an app for booking a ride here?",
+        "chinese": "你能推荐一个在这里叫车的软件吗？"
+      }
+    ]
+  },
+  {
+    "word": "How much is the fare to the city center?",
+    "explains": "到市中心的票价是多少？",
+    "examples": [
+      {
+        "english": "How much is the fare to the city center by taxi?",
+        "chinese": "打车到市中心的费用是多少？"
+      }
+    ]
+  },
+  {
+    "word": "Could you turn on the meter, please?",
+    "explains": "请开计价器好吗？",
+    "examples": [
+      {
+        "english": "Could you turn on the meter, please? A flat rate was not agreed.",
+        "chinese": "请开计价器好吗？我们没有约定固定价。"
+      }
+    ]
+  },
+  {
+    "word": "Could you drop me at the corner?",
+    "explains": "能让我在拐角下车吗？",
+    "examples": [
+      {
+        "english": "Could you drop me at the corner near the bank?",
+        "chinese": "能让我在银行附近的拐角下车吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you wait a couple of minutes?",
+    "explains": "能等几分钟吗？",
+    "examples": [
+      {
+        "english": "Could you wait a couple of minutes while I grab my bag?",
+        "chinese": "能等我几分钟拿包吗？"
+      }
+    ]
+  },
+  {
+    "word": "How do I pay for the ride without cash?",
+    "explains": "不用现金怎么付车费？",
+    "examples": [
+      {
+        "english": "How do I pay for the ride without cash?",
+        "chinese": "不用现金我怎么付车费？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a taxi surcharge at night?",
+    "explains": "夜间有出租车附加费吗？",
+    "examples": [
+      {
+        "english": "Is there a taxi surcharge at night on top of the meter?",
+        "chinese": "夜间出租车在计价器之外还有附加费吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you help me with my luggage?",
+    "explains": "能帮我搬一下行李吗？",
+    "examples": [
+      {
+        "english": "Could you help me with my luggage at the curb?",
+        "chinese": "在路边能帮我搬一下行李吗？"
+      }
+    ]
+  },
+  {
+    "word": "Where do I check in for my flight?",
+    "explains": "我在哪里办理值机？",
+    "examples": [
+      {
+        "english": "Where do I check in for my flight to London?",
+        "chinese": "我在哪里办理飞伦敦的值机？"
+      }
+    ]
+  },
+  {
+    "word": "I'm here for the 6:30 flight to Paris.",
+    "explains": "我来赶6:30飞巴黎的航班",
+    "examples": [
+      {
+        "english": "I'm here for the 6:30 flight to Paris; which desk should I use?",
+        "chinese": "我来赶6:30飞巴黎的航班，该用哪个柜台？"
+      }
+    ]
+  },
+  {
+    "word": "Could I change to an earlier flight?",
+    "explains": "我能改到更早的航班吗？",
+    "examples": [
+      {
+        "english": "Could I change to an earlier flight if seats are available?",
+        "chinese": "如果有座位，我能改到更早的航班吗？"
+      }
+    ]
+  },
+  {
+    "word": "Can I get on standby?",
+    "explains": "我能候补吗？",
+    "examples": [
+      {
+        "english": "Can I get on standby for the next flight?",
+        "chinese": "我能候补下一班航班吗？"
+      }
+    ]
+  },
+  {
+    "word": "How many bags can I check?",
+    "explains": "我可以托运几件行李？",
+    "examples": [
+      {
+        "english": "How many bags can I check with this ticket?",
+        "chinese": "用这张票我可以托运几件行李？"
+      }
+    ]
+  },
+  {
+    "word": "My bag is overweight; what are my options?",
+    "explains": "我的行李超重了，有什么办法？",
+    "examples": [
+      {
+        "english": "My bag is overweight; what are my options for the extra weight?",
+        "chinese": "我的行李超重了，多出的重量有什么办法？"
+      }
+    ]
+  },
+  {
+    "word": "Can I take my carry-on as hand luggage?",
+    "explains": "我的随身行李箱能带上飞机吗？",
+    "examples": [
+      {
+        "english": "Can I take my carry-on as hand luggage on this flight?",
+        "chinese": "这班飞机我的随身行李箱能带上飞机吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you weigh this bag, please?",
+    "explains": "请称一下这个包好吗？",
+    "examples": [
+      {
+        "english": "Could you weigh this bag, please, before I check it?",
+        "chinese": "托运前请称一下这个包好吗？"
+      }
+    ]
+  },
+  {
+    "word": "Do I need a boarding pass printed?",
+    "explains": "需要打印登机牌吗？",
+    "examples": [
+      {
+        "english": "Do I need a boarding pass printed, or can I use my phone?",
+        "chinese": "需要打印登机牌吗，还是可以用手机？"
+      }
+    ]
+  },
+  {
+    "word": "Which gate is it and how far is it?",
+    "explains": "登机口是哪个，有多远？",
+    "examples": [
+      {
+        "english": "Which gate is it and how far is it from here?",
+        "chinese": "登机口是哪个，离这里多远？"
+      }
+    ]
+  },
+  {
+    "word": "Is boarding closed already?",
+    "explains": "已经开始登机了吗？",
+    "examples": [
+      {
+        "english": "Is boarding closed already, or is there still time?",
+        "chinese": "已经开始登机了吗，还有时间吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you page someone for me?",
+    "explains": "能帮我广播找人吗？",
+    "examples": [
+      {
+        "english": "Could you page someone for me at the information desk?",
+        "chinese": "信息台能帮我广播找人吗？"
+      }
+    ]
+  },
+  {
+    "word": "Where do I claim the item I lost?",
+    "explains": "我在哪里认领失物？",
+    "examples": [
+      {
+        "english": "Where do I claim the item I lost on the train?",
+        "chinese": "我在哪里认领在列车上丢的东西？"
+      }
+    ]
+  },
+  {
+    "word": "I left a black umbrella on the bus.",
+    "explains": "我把一把黑伞落在公交车上了",
+    "examples": [
+      {
+        "english": "I left a black umbrella on the bus this morning.",
+        "chinese": "今天早上我把一把黑伞落在公交车上了。"
+      }
+    ]
+  },
+  {
+    "word": "What's the number for the lost property office?",
+    "explains": "失物招领处的电话是多少？",
+    "examples": [
+      {
+        "english": "What's the number for the lost property office?",
+        "chinese": "失物招领处的电话是多少？"
+      }
+    ]
+  },
+  {
+    "word": "Could you help me find my stop on the map?",
+    "explains": "能帮我在地图上找到我的站吗？",
+    "examples": [
+      {
+        "english": "Could you help me find my stop on the map?",
+        "chinese": "能帮我在地图上找到我的站吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is this the right direction for downtown?",
+    "explains": "这是去市中心的方向吗？",
+    "examples": [
+      {
+        "english": "Is this the right direction for downtown on this platform?",
+        "chinese": "这个站台是去市中心的方向吗？"
+      }
+    ]
+  },
+  {
+    "word": "I think I'm on the wrong platform.",
+    "explains": "我觉得我在错误的站台上",
+    "examples": [
+      {
+        "english": "I think I'm on the wrong platform for the eastbound train.",
+        "chinese": "我觉得我在错误的站台上等向东的车。"
+      }
+    ]
+  },
+  {
+    "word": "Could you tell me which line to take?",
+    "explains": "你能告诉我要坐哪条线吗？",
+    "examples": [
+      {
+        "english": "Could you tell me which line to take to the park?",
+        "chinese": "你能告诉我去公园要坐哪条线吗？"
+      }
+    ]
+  },
+  {
+    "word": "Do I need to change trains at the next station?",
+    "explains": "我需要在下一站换乘吗？",
+    "examples": [
+      {
+        "english": "Do I need to change trains at the next station for the airport?",
+        "chinese": "去机场我需要到下一站换乘吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is the transfer free within the hour?",
+    "explains": "一小时内换乘免费吗？",
+    "examples": [
+      {
+        "english": "Is the transfer free within the hour on this ticket?",
+        "chinese": "这张票在一小时内换乘免费吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is this seat taken?",
+    "explains": "这个座位有人吗？",
+    "examples": [
+      {
+        "english": "Excuse me, is this seat taken on the aisle?",
+        "chinese": "打扰一下，这个靠过道的座位有人吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could I sit by the window?",
+    "explains": "我可以坐靠窗吗？",
+    "examples": [
+      {
+        "english": "Could I sit by the window if it's free?",
+        "chinese": "如果空着，我可以坐靠窗吗？"
+      }
+    ]
+  },
+  {
+    "word": "Where is the bus stop for line 12?",
+    "explains": "12路公交站在哪里？",
+    "examples": [
+      {
+        "english": "Where is the bus stop for line 12 from here?",
+        "chinese": "从这里12路公交站在哪里？"
+      }
+    ]
+  },
+  {
+    "word": "Does this bus go past the university?",
+    "explains": "这路公交经过大学吗？",
+    "examples": [
+      {
+        "english": "Does this bus go past the university, or should I take another?",
+        "chinese": "这路公交经过大学吗，还是我该坐别的？"
+      }
+    ]
+  },
+  {
+    "word": "How often does the tram come?",
+    "explains": "有轨电车多久一班？",
+    "examples": [
+      {
+        "english": "How often does the tram come on weekday mornings?",
+        "chinese": "工作日早上有轨电车多久一班？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a night fare?",
+    "explains": "有夜间票价吗？",
+    "examples": [
+      {
+        "english": "Is there a night fare on this route after eleven?",
+        "chinese": "这条线路十一点后有夜间票价吗？"
+      }
+    ]
+  },
+  {
+    "word": "Do I need a reservation for the express?",
+    "explains": "坐特快需要预订吗？",
+    "examples": [
+      {
+        "english": "Do I need a reservation for the express train to the coast?",
+        "chinese": "坐去海边的特快需要预订吗？"
+      }
+    ]
+  },
+  {
+    "word": "Are bikes allowed on the train?",
+    "explains": "自行车能带上火车吗？",
+    "examples": [
+      {
+        "english": "Are bikes allowed on the train on weekends?",
+        "chinese": "周末自行车能带上火车吗？"
+      }
+    ]
+  },
+  {
+    "word": "Does the ferry take cars?",
+    "explains": "轮渡载车吗？",
+    "examples": [
+      {
+        "english": "Does the ferry take cars, or only passengers?",
+        "chinese": "轮渡载车吗，还是只载乘客？"
+      }
+    ]
+  },
+  {
+    "word": "Where do I buy the ticket for the cable car?",
+    "explains": "缆车票在哪里买？",
+    "examples": [
+      {
+        "english": "Where do I buy the ticket for the cable car up the mountain?",
+        "chinese": "上山的缆车票在哪里买？"
+      }
+    ]
+  },
+  {
+    "word": "Is the cable car running today?",
+    "explains": "缆车今天运行吗？",
+    "examples": [
+      {
+        "english": "Is the cable car running today in this wind?",
+        "chinese": "今天风这么大，缆车运行吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you call me a cab to the airport?",
+    "explains": "能替我订一辆去机场的出租车吗？",
+    "examples": [
+      {
+        "english": "Could you call me a cab to the airport for five tomorrow?",
+        "chinese": "能替我订一辆明早五点去机场的出租车吗？"
+      }
+    ]
+  },
+  {
+    "word": "How long is the taxi ride to the airport?",
+    "explains": "打车到机场多久？",
+    "examples": [
+      {
+        "english": "How long is the taxi ride to the airport at this hour?",
+        "chinese": "这个点打车到机场要多久？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a flat fare to the airport?",
+    "explains": "到机场是固定票价吗？",
+    "examples": [
+      {
+        "english": "Is there a flat fare to the airport, or does the meter run?",
+        "chinese": "到机场是固定票价吗，还是打表？"
+      }
+    ]
+  },
+  {
+    "word": "Could you put my case in the trunk?",
+    "explains": "能把我的箱子放后备箱吗？",
+    "examples": [
+      {
+        "english": "Could you put my case in the trunk, please?",
+        "chinese": "能把我的箱子放后备箱吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you drop me at the hotel entrance?",
+    "explains": "能把我送到酒店门口吗？",
+    "examples": [
+      {
+        "english": "Could you drop me at the hotel entrance, please?",
+        "chinese": "能把我送到酒店门口吗？"
+      }
+    ]
+  },
+  {
+    "word": "Is the driver's number on the app?",
+    "explains": "司机号码在软件上吗？",
+    "examples": [
+      {
+        "english": "Is the driver's number on the app, or should I call the office?",
+        "chinese": "司机号码在软件上吗，还是我该打给公司？"
+      }
+    ]
+  },
+  {
+    "word": "The driver says he can't find the pin.",
+    "explains": "司机说他找不到定位点",
+    "examples": [
+      {
+        "english": "The driver says he can't find the pin; I'll walk to the corner.",
+        "chinese": "司机说他找不到定位点，我走到路口去。"
+      }
+    ]
+  },
+  {
+    "word": "Could you share your live location?",
+    "explains": "你能共享实时位置吗？",
+    "examples": [
+      {
+        "english": "Could you share your live location so I can meet you?",
+        "chinese": "你能共享实时位置让我跟你汇合吗？"
+      }
+    ]
+  },
+  {
+    "word": "I'm outside the main gate.",
+    "explains": "我在大门外",
+    "examples": [
+      {
+        "english": "I'm outside the main gate, in a red jacket.",
+        "chinese": "我在大门外，穿着红夹克。"
+      }
+    ]
+  },
+  {
+    "word": "Where exactly is the pick-up point?",
+    "explains": "上车点具体在哪里？",
+    "examples": [
+      {
+        "english": "Where exactly is the pick-up point for this ride?",
+        "chinese": "这趟车的上车点具体在哪里？"
+      }
+    ]
+  },
+  {
+    "word": "The timetable shows a platform change.",
+    "explains": "时刻表显示站台变了",
+    "examples": [
+      {
+        "english": "The timetable shows a platform change for the 8:15 departure.",
+        "chinese": "时刻表显示8:15那班车换了站台。"
+      }
+    ]
+  },
+  {
+    "word": "Is the ticket refundable if the train is cancelled?",
+    "explains": "如果列车取消，车票能退吗？",
+    "examples": [
+      {
+        "english": "Is the ticket refundable if the train is cancelled by the railway?",
+        "chinese": "如果铁路公司取消列车，车票能退吗？"
+      }
+    ]
+  },
+  {
+    "word": "Can I change my ticket to another day?",
+    "explains": "我能把票改到别的日期吗？",
+    "examples": [
+      {
+        "english": "Can I change my ticket to another day without a fee?",
+        "chinese": "我能免费把票改到别的日期吗？"
+      }
+    ]
+  },
+  {
+    "word": "The ticket machine only takes coins.",
+    "explains": "售票机只收硬币",
+    "examples": [
+      {
+        "english": "The ticket machine only takes coins, not notes.",
+        "chinese": "售票机只收硬币，不收纸币。"
+      }
+    ]
+  },
+  {
+    "word": "Where is the customer service counter?",
+    "explains": "客服柜台在哪里？",
+    "examples": [
+      {
+        "english": "Where is the customer service counter for ticket refunds?",
+        "chinese": "办理退票的客服柜台在哪里？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a police station in this station?",
+    "explains": "这个车站有警察岗吗？",
+    "examples": [
+      {
+        "english": "Is there a police station in this station?",
+        "chinese": "这个车站有警察岗吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you point me to the bicycle parking?",
+    "explains": "能指给我自行车停放处吗？",
+    "examples": [
+      {
+        "english": "Could you point me to the bicycle parking?",
+        "chinese": "能指给我自行车停放处吗？"
+      }
+    ]
+  },
+  {
+    "word": "Where can I rent a bike for the day?",
+    "explains": "我在哪里能租一天的自行车？",
+    "examples": [
+      {
+        "english": "Where can I rent a bike for the day near the park?",
+        "chinese": "公园附近我在哪里能租一天的自行车？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a lock on this rental bike?",
+    "explains": "这辆租的车有锁吗？",
+    "examples": [
+      {
+        "english": "Is there a lock on this rental bike, and where do I return it?",
+        "chinese": "这辆租的车有锁吗，我在哪里还车？"
+      }
+    ]
+  },
+  {
+    "word": "Does the shuttle bus go to the ferry terminal?",
+    "explains": "摆渡车去轮渡码头吗？",
+    "examples": [
+      {
+        "english": "Does the shuttle bus go to the ferry terminal or only the hotel?",
+        "chinese": "摆渡车去轮渡码头吗，还是只到酒店？"
+      }
+    ]
+  },
+  {
+    "word": "Where do I wait for the shuttle?",
+    "explains": "摆渡车在哪里等？",
+    "examples": [
+      {
+        "english": "Where do I wait for the shuttle after the last train?",
+        "chinese": "末班车后摆渡车在哪里等？"
+      }
+    ]
+  },
+  {
+    "word": "Is there a service road for taxis?",
+    "explains": "有出租车专用通道吗？",
+    "examples": [
+      {
+        "english": "Is there a service road for taxis at this side of the terminal?",
+        "chinese": "航站楼这一侧有出租车专用通道吗？"
+      }
+    ]
+  },
+  {
+    "word": "Could you check the route on your phone?",
+    "explains": "你能在手机上查一下路线吗？",
+    "examples": [
+      {
+        "english": "Could you check the route on your phone for the fastest way?",
+        "chinese": "你能在手机上查一下路线看哪条最快吗？"
+      }
+    ]
+  },
+  {
+    "word": "How much is the toll to the airport?",
+    "explains": "到机场的过路费是多少？",
+    "examples": [
+      {
+        "english": "How much is the toll to the airport, and is it included?",
+        "chinese": "到机场的过路费是多少，包含在车费里吗？"
+      }
+    ]
+  }
+]

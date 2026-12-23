@@ -264,7 +264,7 @@ function goBack() {
 
 .packs-subtitle {
   margin-top: 8rpx;
-  color: var(--sr-text-secondary);
+  color: var(--sr-text-2);
   font-size: 25rpx;
 }
 
@@ -304,7 +304,7 @@ function goBack() {
 
 .pack-desc {
   margin-top: 10rpx;
-  color: var(--sr-text-secondary);
+  color: var(--sr-text-2);
   font-size: 23rpx;
   line-height: 1.5;
 }
@@ -326,7 +326,7 @@ function goBack() {
 .selection-count,
 .chapter-count,
 .page-count {
-  color: var(--sr-text-secondary);
+  color: var(--sr-text-2);
   font-size: 22rpx;
 }
 
@@ -421,7 +421,7 @@ function goBack() {
   box-sizing: border-box;
   border: 1rpx solid var(--sr-border);
   border-radius: 14rpx;
-  color: var(--sr-text-secondary);
+  color: var(--sr-text-2);
   font-size: 24rpx;
 
   &.on {
@@ -437,7 +437,7 @@ function goBack() {
 .target-tip {
   display: block;
   margin-top: 10rpx;
-  color: var(--sr-text-secondary);
+  color: var(--sr-text-2);
   font-size: 22rpx;
   line-height: 1.5;
 }
@@ -466,6 +466,6 @@ function goBack() {
 .empty-state {
   padding: 80rpx 0;
   text-align: center;
-  color: var(--sr-text-secondary);
+  color: var(--sr-text-2);
 }
 </style>

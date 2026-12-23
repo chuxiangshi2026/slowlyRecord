@@ -110,6 +110,33 @@ describe('useMobileWords Store', () => {
       const store = useMobileWords()
       expect(store.reviewWords).toEqual([])
     })
+
+    it('真实到期 getter 不受 customReviewWords 覆盖且支持显式 now', async () => {
+      const store = useMobileWords()
+      const now = Date.now()
+      const due = await store.addWord({
+        word: 'due-real', meaning: '到期', addTime: 1, reviewCount: 0,
+        nextReviewTime: now - 1000, needsReview: false,
+      })
+      await store.addWord({
+        word: 'future-real', meaning: '未到期', addTime: 1, reviewCount: 0,
+        nextReviewTime: now + 60_000, needsReview: false,
+      })
+      const custom = {
+        id: 'custom-future', word: 'custom-future', meaning: '自定义未到期', addTime: 1, reviewCount: 0,
+        nextReviewTime: now + 3600_000, needsReview: false, remembered: false, bankId: 'default',
+      }
+      store.setCustomReviewWords([custom as any])
+
+      expect(store.reviewWords.map(w => w.id)).toEqual(['custom-future'])
+      expect(store.getDueWords(now).map(w => w.id)).toEqual([due.id])
+      expect(store.dueWords.map(w => w.id)).toEqual([due.id])
+      expect(store.getDueWords(now + 120_000).map(w => w.id)).toHaveLength(2)
+      expect(custom.remembered).toBeFalsy()
+
+      store.setCustomReviewWords(null)
+      expect(store.reviewWords.map(w => w.id)).toEqual([due.id])
+    })
   })
 
   describe('loadWords', () => {

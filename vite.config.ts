@@ -1,4 +1,8 @@
 import {fileURLToPath, URL} from 'node:url'
+import {createRequire} from 'node:module'
+
+const require = createRequire(import.meta.url)
+const {pruneBundledWordbanks} = require('./scripts/prune-bundled-wordbanks.cjs')
 
 import {defineConfig} from 'vite'
 import vue from '@vitejs/plugin-vue'
@@ -16,6 +20,7 @@ export default defineConfig({
         vueDevTools(),
         // Element Plus 按需引入：自动解析模板里的 <el-*> 组件并注入对应样式，避免全量打包
         Components({resolvers: [ElementPlusResolver({importStyle: 'css'})]}),
+        pruneBundledWordbanks(),
     ],
     resolve: {
         alias: {

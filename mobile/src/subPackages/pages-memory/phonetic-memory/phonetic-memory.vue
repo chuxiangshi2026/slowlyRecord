@@ -17,16 +17,10 @@
       </view>
     </view>
     <!-- 进度统计 -->
-    <view class="progress-row">
-      <view class="progress-stat">
-        <text class="stat-num">{{ phoneticStore.masteredCount }}<text class="stat-total">/48</text></text>
-        <text class="stat-label">已掌握音</text>
-      </view>
-      <view class="progress-stat">
-        <text class="stat-num" :class="{ active: phoneticStore.dueCount > 0 }">{{ phoneticStore.dueCount }}</text>
-        <text class="stat-label">待练习音</text>
-      </view>
-    </view>
+    <StatRow :items="[
+      { value: phoneticStore.masteredCount, total: 48, label: '已掌握音' },
+      { value: phoneticStore.dueCount, label: '待练习音', active: phoneticStore.dueCount > 0 },
+    ]" />
 
     <!-- 练习入口 -->
     <view class="practice-cards">
@@ -150,6 +144,7 @@ import { PHONEME_TABLE, PHONEME_CHANT, findPhoneme, type Phoneme } from '@/utils
 import { playPhoneme } from '@/utils/phoneme-audio'
 import { usePhoneticMemory } from '@/stores/usePhoneticMemory'
 import { getTtsAdapter } from '@/adapters/index'
+import StatRow from '../../../components/StatRow.vue'
 
 const phoneticStore = usePhoneticMemory()
 const activeIpa = ref('')
@@ -268,43 +263,7 @@ function goBreakdown() {
   line-height: 1.9;
 }
 
-/* 进度统计 */
-.progress-row {
-  display: flex;
-  gap: 16rpx;
-  margin-bottom: 20rpx;
-}
-
-.progress-stat {
-  flex: 1;
-  background: var(--sr-card);
-  border-radius: 16rpx;
-  padding: 24rpx 28rpx;
-  display: flex;
-  align-items: baseline;
-  gap: 14rpx;
-}
-
-.stat-num {
-  font-size: 44rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-}
-
-.stat-num.active {
-  color: var(--sr-primary);
-}
-
-.stat-total {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-  font-weight: 400;
-}
-
-.stat-label {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-}
+/* 进度统计（StatRow 公共组件） */
 
 /* 练习入口 */
 .practice-cards {

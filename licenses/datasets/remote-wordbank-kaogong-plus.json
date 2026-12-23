@@ -1,0 +1,21 @@
+{
+  "id": "wordbank:remote-kaogong-plus",
+  "kind": "wordbank",
+  "files": [
+    "content-remote/wordbanks/kaogong-plus.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": false,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "公考词汇 L1 远程进阶卷（900 条，前 313 条沿用原考公词汇，后 587 条为自写进阶词）：全部词条配英式 IPA 音标与词性中文释义，新增词条为项目自写，AI 辅助起草后人工审校，仅作 L1 远程按需发布、尚未申请商店放行。"
+}

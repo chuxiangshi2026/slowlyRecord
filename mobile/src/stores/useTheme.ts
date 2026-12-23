@@ -1,18 +1,21 @@
 /**
- * 主题模式管理：跟随系统 / 浅色 / 深色 三档
- *
- * 页面内容配色由全局 CSS 变量负责（App.vue 中定义，每页根节点挂 :class="themeClass"），
- * 这里只负责模式状态、系统主题检测和原生导航栏/tabBar/窗口背景色同步。
+ * 主题管理：明亮度模式（跟随系统/浅色/深色）与配色包（四套）独立组合并持久化。
  */
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
+import {
+  getNormalTabIcon,
+  getPaletteDefinition,
+  getSelectedTabIcon,
+  normalizePaletteId,
+  THEME_PALETTES,
+  type ThemePaletteId,
+} from '../utils/theme-palettes'
 
 export type ThemeMode = 'system' | 'light' | 'dark'
 
 const THEME_STORAGE_KEY = 'slowlyrecord-theme-mode'
 
-// 微信小程序 / 抖音小程序无 localStorage，persistedstate 默认 storage 会静默失效，
-// 统一用 uni storage 做持久化后端（同 useUserProfile）
 const uniStorage = {
   getItem: (key: string): string | null => {
     try {
@@ -23,22 +26,13 @@ const uniStorage = {
     }
   },
   setItem: (key: string, value: string) => {
-    try {
-      uni.setStorageSync(key, value)
-    } catch {
-      // 存储失败不影响本次使用
-    }
+    try { uni.setStorageSync(key, value) } catch { /* 存储失败不影响切换 */ }
   },
   removeItem: (key: string) => {
-    try {
-      uni.removeStorageSync(key)
-    } catch {
-      // ignore
-    }
+    try { uni.removeStorageSync(key) } catch { /* ignore */ }
   },
 }
 
-/** 读取系统当前是否深色（微信小程序需在 app.json 开启 darkmode 才能拿到该字段） */
 function getSystemDark(): boolean {
   try {
     // #ifdef MP-WEIXIN || MP-TOUTIAO
@@ -54,52 +48,97 @@ function getSystemDark(): boolean {
   return false
 }
 
+function syncH5ColorSchemeMeta(mode: ThemeMode) {
+  if (typeof document === 'undefined') return
+  try {
+    let meta = document.querySelector('meta[name="color-scheme"]') as HTMLMetaElement | null
+    if (!meta) {
+      meta = document.createElement('meta')
+      meta.setAttribute('name', 'color-scheme')
+      document.head?.appendChild(meta)
+    }
+    meta.setAttribute('content', mode === 'system' ? 'light dark' : mode)
+  } catch { /* 小程序无 DOM */ }
+}
+
 export const useTheme = defineStore('theme', () => {
   const mode = ref<ThemeMode>('system')
+  const palette = ref<ThemePaletteId>('jade')
   const systemDark = ref(false)
 
+  const paletteId = computed(() => normalizePaletteId(palette.value))
   const isDark = computed(() => mode.value === 'dark' || (mode.value === 'system' && systemDark.value))
-  /** 页面根节点类名：暗色时挂 theme-dark，触发全局 CSS 变量覆盖 */
-  const themeClass = computed(() => (isDark.value ? 'theme-dark' : ''))
+  const themeClass = computed(() => `${isDark.value ? 'theme-dark' : 'theme-light'} sr-palette-${paletteId.value}`)
   const modeText = computed(() => ({ system: '跟随系统', light: '浅色', dark: '深色' } as Record<ThemeMode, string>)[mode.value])
+  const paletteName = computed(() => getPaletteDefinition(paletteId.value).name)
+  const primaryColor = computed(() => getPaletteDefinition(paletteId.value)[isDark.value ? 'dark' : 'light'].primary)
 
   function setMode(m: ThemeMode) {
     mode.value = m
     apply()
   }
 
-  /** 同步系统主题到 state，返回是否有变化 */
+  function setPalette(next: ThemePaletteId) {
+    palette.value = normalizePaletteId(next)
+    apply()
+  }
+
   function syncSystemTheme(): boolean {
     const dark = getSystemDark()
     const changed = dark !== systemDark.value
     systemDark.value = dark
+    if (changed) apply()
     return changed
   }
 
-  /** 套用原生导航栏 / tabBar / 窗口背景色（wx.setNavigationBarColor 只作用于当前页，需在页面 onShow 时重放） */
   function apply() {
     const dark = isDark.value
-    // 失败以异步 Promise 拒绝形式上报（如子包页面 setTabBarStyle、H5 setNavigationBarColor），try/catch 接不住，需显式吞掉
+    const colors = getPaletteDefinition(paletteId.value)[dark ? 'dark' : 'light']
+    const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
+    const route = pages[pages.length - 1]?.route || ''
+    const inFocus = route === 'subPackages/pages-tools/focus/focus'
+    syncH5ColorSchemeMeta(mode.value)
     try {
       Promise.resolve(uni.setNavigationBarColor({
-        frontColor: dark ? '#ffffff' : '#000000',
-        backgroundColor: dark ? '#151a18' : '#F8F8F8',
+        frontColor: (inFocus ? (dark ? '#ffffff' : '#000000') : colors.navFront) as '#ffffff' | '#000000',
+        backgroundColor: inFocus ? colors.focusBg : colors.navBg,
       })).catch(() => { /* 平台不支持时忽略 */ })
-    } catch { /* 平台不支持时忽略 */ }
+    } catch { /* ignore */ }
     try {
       Promise.resolve(uni.setTabBarStyle({
-        color: dark ? '#77847e' : '#999999',
-        selectedColor: dark ? '#83c5a8' : '#52796f',
-        backgroundColor: dark ? '#151a18' : '#eaf1ea',
+        color: colors.tabColor,
+        selectedColor: colors.tabSelected,
+        backgroundColor: colors.tabBg,
         borderStyle: dark ? 'white' : 'black',
-      })).catch(() => { /* 非 tabBar 环境时忽略 */ })
-    } catch { /* 非 tabBar 环境时忽略 */ }
+      })).catch(() => { /* 非 tabBar 环境忽略 */ })
+    } catch { /* ignore */ }
     try {
-      Promise.resolve(uni.setBackgroundColor({ backgroundColor: dark ? '#151a18' : '#f5f5f5' })).catch(() => { /* 平台不支持时忽略 */ })
-    } catch { /* 平台不支持时忽略 */ }
+      if (typeof uni.setTabBarItem === 'function') {
+        const items: Array<{ index: number; name: 'home' | 'grid' | 'profile' }> = [
+          { index: 0, name: 'home' },
+          { index: 1, name: 'grid' },
+          { index: 2, name: 'profile' },
+        ]
+        for (const item of items) {
+          Promise.resolve(uni.setTabBarItem({
+            index: item.index,
+            iconPath: getNormalTabIcon(paletteId.value, item.name, dark),
+            selectedIconPath: getSelectedTabIcon(paletteId.value, item.name, dark),
+          })).catch(() => { /* 非 tab 页面忽略 */ })
+        }
+      }
+    } catch { /* ignore */ }
+    try {
+      const backgroundColor = inFocus ? colors.focusBg : colors.bg
+      Promise.resolve(uni.setBackgroundColor({ backgroundColor, backgroundColorTop: backgroundColor, backgroundColorBottom: backgroundColor })).catch(() => { /* ignore */ })
+    } catch { /* ignore */ }
   }
 
-  return { mode, systemDark, isDark, themeClass, modeText, setMode, syncSystemTheme, apply }
+  return {
+    mode, palette, paletteId, paletteName, primaryColor, paletteOptions: THEME_PALETTES,
+    systemDark, isDark, themeClass, modeText,
+    setMode, setPalette, syncSystemTheme, apply,
+  }
 }, {
   persist: {
     key: THEME_STORAGE_KEY,

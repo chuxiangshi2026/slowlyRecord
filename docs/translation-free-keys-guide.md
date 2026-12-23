@@ -51,7 +51,7 @@
 
 ### 七牛 AI（OpenAI 兼容大模型网关）
 
-- 新用户有免费 token 额度，默认模型 `deepseek-v3`，可在设置页改其他模型
+- 新用户有免费 token 额度；请到「设置 → 模型与密钥」点击获取模型并明确选择（目录中可选用 `deepseek-v3` 等，推荐不自动生效）
 - 申请：<https://portal.qiniu.com/ai-inference> 创建 API Key
 
 ## 三、传统翻译 API（免费额度，按月重置）

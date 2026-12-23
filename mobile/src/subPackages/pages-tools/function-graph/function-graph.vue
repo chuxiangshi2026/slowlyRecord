@@ -62,7 +62,7 @@
           :max="10"
           :step="0.1"
           :value="params[key]"
-          activeColor="#52796f"
+          :activeColor="theme.primaryColor"
           backgroundColor="#e3ece7"
           :block-size="20"
           @change="onParamChange(key, $event)"
@@ -76,8 +76,11 @@
 <script setup lang="ts">
 import { ref, reactive, watch, getCurrentInstance, nextTick } from 'vue'
 import { onReady } from '@dcloudio/uni-app'
+import { useTheme } from '@/stores/useTheme'
 import { compileExpression, findRoots, sampleCurve, type ExprEvaluator } from './func-expr'
 import { drawFunctionGraph, type GraphCtx } from './graph-draw'
+
+const theme = useTheme()
 
 /**
  * 函数图像工具页：输入表达式 → canvas 2d 绘制曲线与坐标轴，

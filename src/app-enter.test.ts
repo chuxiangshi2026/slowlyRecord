@@ -611,6 +611,26 @@ describe('App uTools 入口分派（fake utools 宿主）', () => {
     delete (window as any).__pluginEnterQueue
   })
 
+  it('numMemory 数字输入进入新工作台并携带数字，不再跳旧条目弹窗', async () => {
+    mountApp()
+    hoisted.enterCallback!({ code: 'numMemory', from: 'main', type: 'over', payload: '13912345678' })
+    await vi.waitFor(() => {
+      expect(hoisted.routerPush).toHaveBeenCalledWith({ path: '/number-memory', query: { numbers: '13912345678' } })
+    })
+    expect(hoisted.routerPush).not.toHaveBeenCalledWith(expect.objectContaining({ path: '/number-memory/entries' }))
+  })
+
+  it('numMemory 关键词进入工作台，超级面板选中数字同样预填', async () => {
+    mountApp()
+    hoisted.enterCallback!({ code: 'numMemory', from: 'main', payload: '数字记忆' })
+    await vi.waitFor(() => expect(hoisted.routerPush).toHaveBeenCalledWith('/number-memory'))
+    hoisted.routerPush.mockClear()
+    hoisted.enterCallback!({ code: 'numMemory', from: 'hotkey', type: 'over', payload: '备用号码 13900000000' })
+    await vi.waitFor(() => {
+      expect(hoisted.routerPush).toHaveBeenCalledWith({ path: '/number-memory', query: { numbers: '13900000000' } })
+    })
+  })
+
   it('批量加词失败时给出可见错误', async () => {
     hoisted.batchAddWords.mockRejectedValueOnce(new Error('translate failed'))
     const wrapper = mountApp()

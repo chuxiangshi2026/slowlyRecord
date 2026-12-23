@@ -9,6 +9,7 @@ export interface NumberImageAssociation {
   imageUrl: string;         // 图片路径/URL
   description?: string;     // 图片描述（可选）
   source: 'upload' | 'preset'; // 图片来源：用户上传或预设
+  updatedAt?: number;       // 最后修改时间（用于墓碑与同步时间比较，旧数据缺省为 0）
 }
 
 // 数字记忆训练记录
@@ -26,7 +27,7 @@ export interface TrainingResult {
   _id: string;
   _rev?: string;
   type: 'number_memory_result';
-  mode: 'numberToImage' | 'imageToNumber' | 'randomSequence'; // 训练模式（randomSequence 按轮计）
+  mode: 'numberToImage' | 'imageToNumber' | 'randomSequence' | 'entryRecall'; // 训练模式（randomSequence 按轮计）
   totalQuestions: number;   // 总题数
   correctAnswers: number;   // 答对题数
   duration: number;         // 用时（秒）
@@ -121,6 +122,7 @@ export interface NumberMemoryPrompt {
   order: number;            // 显示顺序
   enabled: boolean;         // 是否启用
   createdAt: number;
+  updatedAt?: number;       // 最后修改时间（用于同步合并）
 }
 
 // 未完成的训练进度信息

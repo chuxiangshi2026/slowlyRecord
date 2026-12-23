@@ -48,6 +48,8 @@ export interface MnemonicDeps {
   storage: StorageLike
   lookupLetter: (letters: string) => LetterChainMapping | undefined
   lookupNumber: (num: string) => string | undefined
+  /** 额外优先匹配的字母组合（如用户在字母映射里自定义的组合） */
+  comboLetters?: () => string[]
 }
 
 interface CacheEntry {
@@ -111,7 +113,7 @@ function buildLocalMnemonic(text: string, deps: MnemonicDeps): AiToolResult<Mnem
   }
 
   if (/^[a-zA-Z\s'-]+$/.test(compact) && /[a-zA-Z]/.test(compact)) {
-    const chain = letterChainOf(compact, deps.lookupLetter)
+    const chain = letterChainOf(compact, deps.lookupLetter, deps.comboLetters?.())
     const links = chain.map(link => ({
       text: link.letters,
       label: link.description || link.letters,
@@ -218,6 +220,15 @@ export function createDefaultMnemonicDeps(): MnemonicDeps {
     storage,
     lookupLetter: defaultLookupLetter,
     lookupNumber: defaultLookupNumber,
+    comboLetters: () => {
+      try {
+        return useLetterMemoryStore().associations
+          .filter(item => item.letter.length > 1)
+          .map(item => item.letter)
+      } catch {
+        return []
+      }
+    },
   }
 }
 

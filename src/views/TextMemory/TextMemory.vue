@@ -234,6 +234,16 @@
                 <el-dropdown-item @click="handleMountToPalace(article)">
                   <el-icon><OfficeBuilding /></el-icon> 挂载到记忆宫殿
                 </el-dropdown-item>
+                <el-dropdown-item
+                  v-if="aiAssistantEnabled"
+                  divided
+                  data-testid="text-ai-palace"
+                  :disabled="aiBuildingPalaceId === article._id"
+                  @click="handleAiBuildPalace(article)"
+                >
+                  <el-icon><MagicStick /></el-icon>
+                  {{ aiBuildingPalaceId === article._id ? '生成记忆宫殿中…' : 'AI 生成记忆宫殿' }}
+                </el-dropdown-item>
                 <el-dropdown-item class="action-danger-item" @click="handleDelete(article)">
                   <el-icon><Delete /></el-icon> 删除
                 </el-dropdown-item>
@@ -349,7 +359,7 @@ import {
   Search, Plus, More, Edit, Delete,
   EditPen, QuestionFilled, Notebook, Memo,
   User, Clock, View, List, MapLocation, CircleClose,
-  Finished, Printer, Picture, OfficeBuilding
+  Finished, Printer, Picture, OfficeBuilding, MagicStick
 } from '@element-plus/icons-vue';
 import PipIcon from '@/components/icons/PipIcon.vue';
 import KeyboardIcon from '@/components/icons/KeyboardIcon.vue';
@@ -370,6 +380,8 @@ import { getAliveTextFocusWindowCount, consumeLatestTextFocusPendingAction } fro
 
 // 导入子组件
 import TextEditDialog from './components/TextEditDialog.vue';
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled';
+import { createPalaceForTextArticle } from '@/utils/ai-content-gen';
 import TextImportDialog from './components/TextImportDialog.vue';
 import FillBlanksDialog from './components/FillBlanksDialog.vue';
 import ChoiceQuestionsDialog from './components/ChoiceQuestionsDialog.vue';
@@ -423,6 +435,8 @@ function applyViewFromQuery() {
 
 // 对话框显示状态
 const showEditDialog = ref(false);
+const aiAssistantEnabled = useAiAssistantEnabled();
+const aiBuildingPalaceId = ref('');
 const showImportDialog = ref(false);
 // 统一「添加/导入」对话框的初始 tab（manual/batch/file/library）
 const importInitialTab = ref('manual');
@@ -802,6 +816,23 @@ function handleLocateArticle(article: TextArticle) {
 function handleEdit(article: TextArticle) {
   editingArticle.value = article;
   showEditDialog.value = true;
+}
+
+async function handleAiBuildPalace(article: TextArticle) {
+  if (aiBuildingPalaceId.value) return;
+  aiBuildingPalaceId.value = article._id;
+  const loading = ElMessage({ message: 'AI 正在挑选记忆桩并生成记忆宫殿…', type: 'info', duration: 0 });
+  try {
+    const result = await createPalaceForTextArticle(article);
+    loading.close();
+    ElMessage.success(`已生成「${result.palaceName}」，挂载 ${result.mounted}/${result.totalChunks} 句，开始记忆`);
+    await router.push(result.pagePath);
+  } catch (error) {
+    loading.close();
+    ElMessage.error((error as Error)?.message || 'AI 生成记忆宫殿失败');
+  } finally {
+    aiBuildingPalaceId.value = '';
+  }
 }
 
 // 打开统一的「添加/导入」对话框并定位到指定 tab（library 时用 libTab 定位二级面板）

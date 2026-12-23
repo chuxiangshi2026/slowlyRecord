@@ -13,6 +13,9 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     AiAssistantDialog: typeof import('./src/components/AiAssistantDialog.vue')['default']
+    AiInlineAction: typeof import('./src/components/AiInlineAction.vue')['default']
+    AiKnowledgePackPanel: typeof import('./src/components/AiKnowledgePackPanel.vue')['default']
+    AiModelSwitcher: typeof import('./src/components/AiModelSwitcher.vue')['default']
     AppHeader: typeof import('./src/components/AppHeader.vue')['default']
     DebugPanel: typeof import('./src/components/DebugPanel.vue')['default']
     ElAlert: typeof import('element-plus/es')['ElAlert']
@@ -58,8 +61,6 @@ declare module 'vue' {
     ElSkeleton: typeof import('element-plus/es')['ElSkeleton']
     ElSlider: typeof import('element-plus/es')['ElSlider']
     ElStatistic: typeof import('element-plus/es')['ElStatistic']
-    ElStep: typeof import('element-plus/es')['ElStep']
-    ElSteps: typeof import('element-plus/es')['ElSteps']
     ElSwitch: typeof import('element-plus/es')['ElSwitch']
     ElTable: typeof import('element-plus/es')['ElTable']
     ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
@@ -75,6 +76,7 @@ declare module 'vue' {
     ListIcon: typeof import('./src/components/icons/ListIcon.vue')['default']
     MoreDrawer: typeof import('./src/components/MoreDrawer.vue')['default']
     OnboardingOverlay: typeof import('./src/components/OnboardingOverlay.vue')['default']
+    PdfExportButton: typeof import('./src/components/PdfExportButton.vue')['default']
     PinyinLines: typeof import('./src/components/PinyinLines.vue')['default']
     PipIcon: typeof import('./src/components/icons/PipIcon.vue')['default']
     PrivacyDialog: typeof import('./src/components/PrivacyDialog.vue')['default']
@@ -92,6 +94,9 @@ declare module 'vue' {
 // For TSX support
 declare global {
   const AiAssistantDialog: typeof import('./src/components/AiAssistantDialog.vue')['default']
+  const AiInlineAction: typeof import('./src/components/AiInlineAction.vue')['default']
+  const AiKnowledgePackPanel: typeof import('./src/components/AiKnowledgePackPanel.vue')['default']
+  const AiModelSwitcher: typeof import('./src/components/AiModelSwitcher.vue')['default']
   const AppHeader: typeof import('./src/components/AppHeader.vue')['default']
   const DebugPanel: typeof import('./src/components/DebugPanel.vue')['default']
   const ElAlert: typeof import('element-plus/es')['ElAlert']
@@ -137,8 +142,6 @@ declare global {
   const ElSkeleton: typeof import('element-plus/es')['ElSkeleton']
   const ElSlider: typeof import('element-plus/es')['ElSlider']
   const ElStatistic: typeof import('element-plus/es')['ElStatistic']
-  const ElStep: typeof import('element-plus/es')['ElStep']
-  const ElSteps: typeof import('element-plus/es')['ElSteps']
   const ElSwitch: typeof import('element-plus/es')['ElSwitch']
   const ElTable: typeof import('element-plus/es')['ElTable']
   const ElTableColumn: typeof import('element-plus/es')['ElTableColumn']
@@ -154,6 +157,7 @@ declare global {
   const ListIcon: typeof import('./src/components/icons/ListIcon.vue')['default']
   const MoreDrawer: typeof import('./src/components/MoreDrawer.vue')['default']
   const OnboardingOverlay: typeof import('./src/components/OnboardingOverlay.vue')['default']
+  const PdfExportButton: typeof import('./src/components/PdfExportButton.vue')['default']
   const PinyinLines: typeof import('./src/components/PinyinLines.vue')['default']
   const PipIcon: typeof import('./src/components/icons/PipIcon.vue')['default']
   const PrivacyDialog: typeof import('./src/components/PrivacyDialog.vue')['default']

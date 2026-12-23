@@ -88,6 +88,7 @@
 </template>
 
 <script setup lang="ts">
+import { goReview as openReviewPage } from '@/utils/navigation'
 import { ref, computed } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { MINIMAL_PAIRS, findPhoneme, type MinimalPair } from '@/utils/phoneme-data'
@@ -223,7 +224,7 @@ function goBack() {
 
 // 完成页引导：去主复习页接着练单词
 function goReview() {
-  uni.switchTab({ url: '/pages/review/review' })
+  void openReviewPage()
 }
 
 onLoad(() => {

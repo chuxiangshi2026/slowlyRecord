@@ -5,8 +5,7 @@ import {
     getEntryKind,
     buildEntriesExportJson,
     KIND_LABELS,
-    DEFAULT_KIND,
-} from './number-memory-format'
+    DEFAULT_KIND, parseEntriesImportJson } from './number-memory-format'
 import type {NumberMemoryEntry} from '@/types/number-memory'
 
 describe('number-memory-format', () => {
@@ -208,6 +207,65 @@ describe('number-memory-format', () => {
             const parsed = JSON.parse(buildEntriesExportJson([entry({_id: 'a'}), entry({_id: 'b', title: '第二条'})]))
             expect(parsed).toHaveLength(2)
             expect(parsed[1].title).toBe('第二条')
+        })
+    })
+
+    describe('parseEntriesImportJson 导入安全解析', () => {
+        it('非法 JSON 与非数组根节点明确抛错', () => {
+            expect(() => parseEntriesImportJson('{bad json', [])).toThrow('不是有效的 JSON')
+            expect(() => parseEntriesImportJson('{"title":"x"}', [])).toThrow('根节点必须是数组')
+            expect(() => parseEntriesImportJson('null', [])).toThrow('根节点必须是数组')
+        })
+
+        it('坏项（null/数组/空标题/无数字/对象字段）跳过且不影响后续有效项', () => {
+            const raw = JSON.stringify([
+                null,
+                ['x'],
+                {title: '', numbers: '123'},
+                {title: 'abc', numbers: '无数字'},
+                {title: {}, numbers: '123'},
+                {title: '有效条目', numbers: '13800138000'},
+            ])
+            const res = parseEntriesImportJson(raw, [])
+            expect(res.totalCount).toBe(6)
+            expect(res.invalidCount).toBe(5)
+            expect(res.duplicateCount).toBe(0)
+            expect(res.items).toEqual([expect.objectContaining({ title: '有效条目', numbers: '13800138000', kind: 'custom', tags: [] })])
+        })
+
+        it('与已有条目按标题+忽略空白的数字去重，且文件内部重复也去重，不修改已有对象', () => {
+            const existing = [{ title: '我的手机号', numbers: '138 0013 8000', mnemonic: '不要动我' }]
+            const raw = JSON.stringify([
+                { title: '我的手机号', numbers: '13800138000' },
+                { title: '新号码', numbers: '13912345678' },
+                { title: '新号码', numbers: '139 1234 5678' },
+            ])
+            const res = parseEntriesImportJson(raw, existing)
+            expect(res.items).toHaveLength(1)
+            expect(res.items[0].title).toBe('新号码')
+            expect(res.duplicateCount).toBe(2)
+            expect(existing[0].mnemonic).toBe('不要动我')
+        })
+
+        it('非法 kind 兜底为 custom，合法 kind 保留，tags 清洗非字符串与空白', () => {
+            const raw = JSON.stringify([
+                { title: 'A', numbers: '123', kind: 'evil-kind', tags: [' 数学 ', '', 42, {}] },
+                { title: 'B', numbers: '3.14', kind: 'pi' },
+            ])
+            const res = parseEntriesImportJson(raw, [])
+            expect(res.items[0].kind).toBe('custom')
+            expect(res.items[0].tags).toEqual(['数学', '42'])
+            expect(res.items[1].kind).toBe('pi')
+        })
+
+        it('导出条目缺失 tags 时不抛错，导出→导入往返业务字段一致', () => {
+            const e = { _id: 'x', type: 'number_memory_entry' as const, title: '测试', numbers: '12345', tags: undefined as any, kind: 'custom' as const, createdAt: 1, updatedAt: 1, reviewCount: 0 }
+            const json = buildEntriesExportJson([e])
+            const res = parseEntriesImportJson(json, [])
+            expect(res.items).toHaveLength(1)
+            expect(res.items[0].title).toBe(e.title)
+            expect(res.items[0].numbers).toBe(e.numbers)
+            expect(res.items[0].tags).toEqual([])
         })
     })
 })

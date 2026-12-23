@@ -19,6 +19,7 @@ const KEY = {
   bankWordsPrefix: 'slowlyrecord_bank_',
   bankWordsSuffix: '_words',
   translationPlatform: 'slowly_translation_platform',
+  aiPreferredProvider: 'slowly_ai_preferred_provider',
   translationKeys: 'slowly_translation_keys',
   aiEnabled: 'slowlyrecord_ai_assistant_enabled',
   letterMemory: 'slowlyrecord_letter-memory-data',
@@ -144,11 +145,15 @@ function readBankWords(bankId) {
   return Array.isArray(doc && doc.data) ? doc.data : []
 }
 
+function isStringOrEmpty(value) {
+  return typeof value === 'string' ? value : ''
+}
+
 function readTranslationConfig() {
   const platform = readKey(KEY.translationPlatform)
   const keys = readKey(KEY.translationKeys)
   return {
-    platform: typeof platform === 'string' ? platform : '',
+    platform: isStringOrEmpty(readKey(KEY.aiPreferredProvider)) || (typeof platform === 'string' ? platform : ''),
     keys: keys && typeof keys === 'object' ? keys : {},
   }
 }
@@ -159,6 +164,46 @@ function readLetterMappings() {
     ? doc.data.letters
     : doc && doc.letters && typeof doc.letters === 'object' ? doc.letters : {}
   return letters && typeof letters === 'object' ? letters : {}
+}
+
+const DEFAULT_INTERVALS = [1, 5, 30, 360, 720, 1440, 2880, 5760, 10080, 21600, 43200, 129600, 259200, 518400]
+
+function isPracticeDueAt(nextReview, now) {
+  return !nextReview || Number(nextReview) <= now
+}
+
+function isPegDueAt(peg, now) {
+  if (!peg || !peg.learnDate) return true
+  const level = Math.min(12, Math.max(0, Math.floor(Number(peg.level) || 0)))
+  const minutes = DEFAULT_INTERVALS[level] || DEFAULT_INTERVALS[0]
+  return now - Number(peg.learnDate) >= minutes * 60 * 1000
+}
+
+function readTodayTaskCounts(now = Date.now()) {
+  const bankId = readCurrentBankId()
+  const words = readBankWords(bankId)
+  const wordCount = words.filter(word => word && !word.remembered && ((word.nextReviewTime === undefined || word.nextReviewTime <= now) || word.needsReview === true)).length
+
+  const articles = readTextMemory().articles
+  const textCount = articles.filter(article => article && isPracticeDueAt(article.nextReview, now)).length
+
+  const numberEntries = readNumberMemory().entries
+  const numberCount = numberEntries.filter(entry => entry && isPracticeDueAt(entry.nextReview, now)).length
+
+  const letterMap = readLetterMappings()
+  const letterCount = Object.keys(letterMap).filter(key => {
+    const entry = letterMap[key]
+    return entry && typeof entry === 'object' && isPracticeDueAt(entry.nextReview, now)
+  }).length
+
+  let palaceCount = 0
+  for (const palace of readPalaces()) {
+    if (!palace || !palace._id) continue
+    palaceCount += readPalacePegs(palace._id).filter(peg => isPegDueAt(peg, now)).length
+  }
+
+  const counts = { words: wordCount, text: textCount, number: numberCount, letter: letterCount, palace: palaceCount }
+  return { counts, total: Object.values(counts).reduce((sum, value) => sum + value, 0) }
 }
 
 module.exports = {
@@ -175,4 +220,5 @@ module.exports = {
   readBankWords,
   readTranslationConfig,
   readLetterMappings,
+  readTodayTaskCounts,
 }

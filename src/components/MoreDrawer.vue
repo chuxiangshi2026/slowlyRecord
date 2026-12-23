@@ -27,6 +27,14 @@
       <div class="d-item" @click="onExportCommand('exportJson')"><span>导出 JSON</span></div>
       <div class="d-item" @click="onExportCommand('exportText')"><span>导出 TXT</span></div>
       <div class="d-item" @click="onExportCommand('exportAnki')"><span>导出 Anki CSV</span></div>
+      <div class="d-item pdf-export-item">
+        <span>导出 PDF<small class="pdf-export-sub">当前筛选的单词</small></span>
+        <PdfExportButton
+            :disabled="wordsStore.count === 0"
+            tooltip="导出 PDF 选项"
+            @export="onPdfExport"
+        />
+      </div>
     </template>
 
     <!-- 主面板 -->
@@ -46,7 +54,7 @@
         <span>🎧 独立听写窗</span>
         <small>置顶悬浮 · 听写练习</small>
       </div>
-      <div v-if="showAiAssistant" class="d-item" data-testid="open-ai-assistant-menu" @click="openAiAssistant">
+      <div class="d-item" data-testid="open-ai-assistant-menu" @click="openAiAssistant">
         <span>✨ AI 助手</span>
         <small>{{ aiMenuDescription }}</small>
       </div>
@@ -82,15 +90,20 @@ import {useMemoryStore} from '@/stores/memory';
 import {useWordsStore} from '@/stores/words';
 import {useUiStore} from '@/stores/ui';
 import {getDbStorage} from '@/adapters/db';
-import {isElectron, isUtools} from '@/adapters/platform';
+import {isElectron} from '@/adapters/platform';
 import {WORD_BOOK_ENABLED} from '@/constants';
 import AiAssistantDialog from '@/components/AiAssistantDialog.vue';
+import PdfExportButton from '@/components/PdfExportButton.vue';
 
 const props = defineProps<{
   modelValue: boolean;
   /** 已复习/已记完模式下禁用导入（与原工具栏导入下拉一致） */
   importDisabled?: boolean;
 }>();
+
+function onPdfExport(mode: 'none' | 'footer' | 'full') {
+  onExportCommand(`exportPdf:${mode}`);
+}
 
 const emit = defineEmits<{
   (e: 'update:modelValue', v: boolean): void;
@@ -242,10 +255,10 @@ const memoryItems = computed(() => [
 ].filter(item => WORD_BOOK_ENABLED || item.key !== 'word-book'));
 
 const isElectronEnv = isElectron();
-const showAiAssistant = isUtools();
 const aiMenuDescription = computed(() => {
-  if (wordsStore.aiAssistantProvider === 'utoolsai') return '在插件内直接对话调用慢记工具';
-  return wordsStore.aiAssistantProvider ? '当前模型以纯对话方式回答' : '先选择模型，再开始对话';
+  if (!wordsStore.aiAssistantProvider) return '先选择模型，再开始对话';
+  if (wordsStore.aiAssistantProvider === 'utoolsai') return '宿主 uTools AI 对话与慢记工具';
+  return '当前模型对话，支持工具调用时可直接执行慢记工具';
 });
 const aiAssistantVisible = ref(false);
 
@@ -263,7 +276,7 @@ function openDictationWindow() {
 const toolItems = computed(() => sortByUsage([
   {key: 'translate', label: '⚡ 快速翻译', summary: '', path: '/translate'},
   {key: 'memory', label: '🧪 记忆力测试', summary: memoryTestSummary.value, path: '/memory'},
-  {key: 'physics-lab', label: '⚡ 物理实验室', summary: '电学 / 光学 / 电磁交互演示', path: '/physics-lab'},
+  {key: 'physics-lab', label: '🧪 科学实验室', summary: '自由实验与电路闯关', path: '/physics-lab'},
   {key: 'knowledge-quiz', label: '🎯 知识闯关', summary: '五类知识闯关与错题回炉', path: '/knowledge-quiz'},
 ]));
 
@@ -345,5 +358,18 @@ onMounted(async () => {
       font-size: 12px;
     }
   }
+}
+
+.pdf-export-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pdf-export-sub {
+  margin-left: 8px;
+  color: var(--utools-text-tertiary);
+  font-size: 11px;
 }
 </style>

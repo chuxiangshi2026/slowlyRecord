@@ -1,0 +1,42 @@
+{
+  "id": "shortcut-pack:feishu",
+  "kind": "shortcut-pack",
+  "files": [
+    "public/shortcuts/feishu.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [
+    {
+      "title": "飞书帮助中心 - 使用桌面端快捷键",
+      "url": "https://www.feishu.cn/hc/zh-CN/articles/894529368028",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    },
+    {
+      "title": "飞书帮助中心 - 在文档中使用快捷键",
+      "url": "https://www.feishu.cn/hc/zh-CN/articles/500625665207",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    },
+    {
+      "title": "飞书帮助中心 - 在表格中使用快捷键",
+      "url": "https://www.feishu.cn/hc/zh-CN/articles/661397729819",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    },
+    {
+      "title": "飞书帮助中心 - 使用邮箱快捷键",
+      "url": "https://www.feishu.cn/hc/zh-CN/articles/961507807785",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    }
+  ],
+  "notes": "飞书桌面端 Windows 默认快捷键；键位事实对照飞书帮助中心官方文章核对，中文功能名与用途说明为项目自写"
+}

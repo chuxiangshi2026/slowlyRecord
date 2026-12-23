@@ -1199,11 +1199,11 @@ function handlePluginReview() {
 function handlePluginNumMemory(action?: any) {
   // 显示主窗口
   showMainWindow()
-  // 超级面板选中文本进入：若文本含数字则直达条目页并预填添加对话框，否则只打开主页
+  // 输入或选中数字时直达新工作台并预填桩链预览，不再落到旧条目添加弹窗
   const raw = typeof action?.payload === 'string' ? action.payload : ''
   const numbers = raw.replace(/[^\d.]/g, '')
   if (/\d/.test(numbers)) {
-    router.push({ path: '/number-memory/entries', query: { numbers } })
+    router.push({ path: '/number-memory', query: { numbers } })
   } else {
     router.push('/number-memory')
   }

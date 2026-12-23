@@ -13,7 +13,7 @@ vi.mock('@/utils/logger', () => ({
   log: { i: vi.fn(), d: vi.fn(), e: vi.fn(), w: vi.fn() },
 }))
 
-import { addAndUpdateSetDb, decryptSyncedSecrets, getSetDb, mergeHydratedApiKeys } from './user-set-db-util'
+import { addAndUpdateSetDb, decryptSyncedSecrets, getSetDb, mergeHydratedApiKeys, upsertSetDbFields } from './user-set-db-util'
 
 const createMockDb = (): { db: DbAdapter; storage: Map<string, any> } => {
   const storage = new Map<string, any>()
@@ -69,6 +69,22 @@ afterEach(() => {
 })
 
 describe('user-set 密钥加密（商店版）', () => {
+  it('免费开关与告知标记字段级并发写入互不覆盖，固定文档缺字段时从旧文档恢复', async () => {
+    await upsertSetDbFields({ theme: 'dark' })
+    await Promise.all([
+      upsertSetDbFields({ builtinFreeTranslate: true }),
+      upsertSetDbFields({ builtinFreeTranslateNoticeShown: true }),
+    ])
+    expect(getSetDb(true)).toMatchObject({ theme: 'dark', builtinFreeTranslate: true, builtinFreeTranslateNoticeShown: true })
+
+    const fixed = { ...storage.get('user-set') }
+    delete fixed.builtinFreeTranslate
+    delete fixed.builtinFreeTranslateNoticeShown
+    storage.set('user-set', fixed)
+    storage.set('user-set-legacy-uuid', { _id: 'user-set-legacy-uuid', builtinFreeTranslate: true, builtinFreeTranslateNoticeShown: true })
+
+    expect(getSetDb(true)).toMatchObject({ theme: 'dark', builtinFreeTranslate: true, builtinFreeTranslateNoticeShown: true })
+  })
   it('写入同步库的文档 keys/ocrKeys 为密文，调用方对象保持明文', async () => {
     const userSet: any = {
       _id: 'user-set',

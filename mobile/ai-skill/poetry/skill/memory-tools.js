@@ -23,6 +23,7 @@ const LOCAL_CAPABILITIES = [
   'create_palace_from_knowledge',
   'mount_article_to_palace',
   'build_memory_mnemonic:local',
+  'get_today_study_summary',
 ]
 const GENERATIVE_CAPABILITIES = ['build_memory_mnemonic:custom']
 
@@ -427,30 +428,49 @@ const handlers = {
     const blocked = requireEnabled()
     if (blocked) return blocked
     const palaceId = typeof params.palaceId === 'string' ? params.palaceId.trim() : ''
+    const palaceName = typeof params.palaceName === 'string' ? params.palaceName.trim() : ''
     const articleId = typeof params.articleId === 'string' ? params.articleId.trim() : ''
-    if (!palaceId || !articleId) return errorResult('INVALID_PARAMS', 'palaceId 与 articleId 必填')
+    if (!articleId || (!palaceId && !palaceName)) return errorResult('INVALID_PARAMS', 'articleId 必填，且 palaceId 与 palaceName 至少填写一个')
     const mode = params.mode === 'paragraph' ? 'paragraph' : 'sentence'
     try {
-      const palace = store.readPalaces().find(item => item && item._id === palaceId)
-      if (!palace) return errorResult('NOT_FOUND', '记忆宫殿不存在')
+      const normalizeName = value => String(value || '').trim().replace(/\s+/g, '').replace(/^我的/, '')
+      const palaces = store.readPalaces()
+      let palace = palaceId ? palaces.find(item => item && item._id === palaceId) : null
+      if (!palace && palaceName) {
+        const targetName = normalizeName(palaceName)
+        palace = palaces.find(item => item && normalizeName(item.name) === targetName)
+          || palaces.find(item => {
+            if (!item) return false
+            const current = normalizeName(item.name)
+            if (!current) return false
+            return (targetName.length >= 2 && current.includes(targetName))
+              || (current.length >= 2 && targetName.includes(current))
+          })
+          || null
+      }
+      if (!palace) {
+        return errorResult('NOT_FOUND', palaceName ? `未找到宫殿「${palaceName}」，请先在插件中创建同名宫殿` : '记忆宫殿不存在')
+      }
+      const resolvedPalaceId = palace._id
       const article = store.readTextMemory().articles.find(item => item && item._id === articleId)
       if (!article) return errorResult('NOT_FOUND', '文本文章不存在')
       const chunks = chunkContent(article.content || '', mode)
       if (chunks.length === 0) return errorResult('EMPTY_CONTENT', '文章内容为空')
       const loci = Array.isArray(palace.loci) ? palace.loci : []
-      const occupied = new Set(store.readPalacePegs(palaceId).map(peg => peg && peg.locusOrder))
+      const occupied = new Set(store.readPalacePegs(resolvedPalaceId).map(peg => peg && peg.locusOrder))
       const freeLoci = loci.filter(locus => locus && !occupied.has(locus.order)).length
       if (freeLoci === 0) return errorResult('NO_FREE_LOCUS', '宫殿没有空桩，请先解除一个挂载')
       const totalChunks = chunks.length
       const payload = {
         execution: 'confirmation_required',
-        palaceId,
+        palaceId: resolvedPalaceId,
         articleId,
         mode,
+        name: `挂载到「${palace.name || '宫殿'}」`,
         totalChunks,
         freeLoci,
         skipped: Math.max(0, totalChunks - freeLoci),
-        pagePath: `/subPackages/pages-memory/memory-palace/review?palaceId=${encodeURIComponent(palaceId)}&articleId=${encodeURIComponent(articleId)}&mode=${mode}`,
+        pagePath: `/subPackages/pages-memory/memory-palace/review?palaceId=${encodeURIComponent(resolvedPalaceId)}&articleId=${encodeURIComponent(articleId)}&mode=${mode}`,
       }
       return okResult(payload, '请打开确认页，在页面中确认后才会挂载；未直接写入数据')
     } catch (error) {
@@ -473,6 +493,29 @@ const handlers = {
     if (blocked) return blocked
     const status = getAccessStatus()
     return okResult(status, status.customAiReady ? 'AI 助手已开启，自配 AI 可用' : 'AI 助手已开启，尚未配置自己的 AI')
+  },
+
+  async get_today_study_summary() {
+    const blocked = requireEnabled()
+    if (blocked) return blocked
+    try {
+      const { counts, total } = store.readTodayTaskCounts()
+      const labels = [['words', '单词'], ['text', '文本'], ['number', '数字'], ['letter', '字母'], ['palace', '宫殿']]
+      const items = labels.filter(([key]) => counts[key] > 0).map(([key, label]) => ({
+        type: key, label, count: counts[key], displayCount: counts[key] > 99 ? '99+' : String(counts[key]),
+      }))
+      const breakdownText = items.map(item => `${item.label} ${item.displayCount}`).join(' · ')
+      const payload = {
+        totalTasks: total,
+        breakdownText,
+        items,
+        pageTitle: '打开学习助手',
+        pagePath: '/subPackages/pages-tools/ai-assistant/ai-assistant',
+      }
+      return okResult(payload, `今日待复习 ${total} 个任务${breakdownText ? `（${breakdownText}）` : ''}`)
+    } catch (error) {
+      return mapError(error, 'STORAGE_WRITE_FAILED')
+    }
   },
 }
 

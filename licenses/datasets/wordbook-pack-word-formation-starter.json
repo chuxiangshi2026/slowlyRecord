@@ -1,0 +1,21 @@
+{
+  "id": "wordbook-pack:word-formation-starter",
+  "kind": "wordbook-pack",
+  "files": [
+    "public/wordbook-packs/word-formation-starter.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "包装源数据格式化导出（exportedAt 统一由 sourceDate 派生），词集正文与 HEAD 原版一致；项目自写编排内容"
+}

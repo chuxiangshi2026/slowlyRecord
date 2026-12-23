@@ -1,4 +1,9 @@
 import { fileURLToPath, URL } from 'node:url'
+import { createRequire } from 'node:module'
+
+const require = createRequire(import.meta.url)
+const { pruneBundledWordbanks } = require('./scripts/prune-bundled-wordbanks.cjs')
+
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
@@ -18,6 +23,7 @@ export default defineConfig({
     vueJsx(),
     vueDevTools(),
     Components({resolvers: [ElementPlusResolver({importStyle: 'css'})]}),
+    pruneBundledWordbanks(),
     // PWA 只给 Web 目标启用。uTools/Electron 有自己的窗口与更新机制，不能套 Service Worker。
     VitePWA({
       // 自动更新：新 SW 立即接管并清理旧缓存，避免旧版 SW 长期把根路径锁在旧应用壳上

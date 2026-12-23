@@ -36,19 +36,21 @@ function resolveProviderConfig(provider, entry) {
   const appkey = String(entry.appkey || '').trim()
   if (!appkey) return null
   if (provider === 'ollama') {
+    if (!String(entry.key || '').trim()) return null
     const endpoint = resolveOllamaEndpoint(appkey)
     if (!endpoint) return null
     return {
       provider: 'ollama',
       apiKey: '',
-      model: String(entry.key || '').trim() || 'qwen2.5:0.5b',
+      model: String(entry.key || '').trim(),
       endpoint,
     }
   }
   const defaults = PROVIDER_DEFAULTS[provider]
   const endpoint = resolveOpenAiEndpoint(entry.baseUrl, defaults.endpoint)
   if (!endpoint) return null
-  const model = String(entry.key || '').trim() || defaults.model
+  const model = String(entry.key || '').trim()
+  if (!model) return null
   return { provider, apiKey: appkey, model, endpoint }
 }
 

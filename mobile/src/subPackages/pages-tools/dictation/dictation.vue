@@ -2,17 +2,10 @@
   <view class="dictation-page" :class="themeClass">
     <AppBackground />
     <!-- 顶部进度栏 -->
-    <view class="dictation-header">
-      <view class="header-left">
-        <text class="title">拼写练习</text>
-      </view>
-      <view class="header-right" v-if="wordList.length > 0">
-        <text class="progress">{{ currentIndex + 1 }} / {{ wordList.length }}</text>
-      </view>
-    </view>
 
     <!-- 单词范围选择 -->
     <view class="range-bar">
+      <text v-if="wordList.length > 0" class="progress-inline">{{ currentIndex + 1 }} / {{ wordList.length }}</text>
       <picker mode="selector" :range="wordRanges" :value="rangeIndex" @change="onRangeChange">
         <view class="range-picker">
           <text>{{ wordRanges[rangeIndex] }}</text>
@@ -1335,4 +1328,12 @@ onUnmounted(() => {
   color: var(--sr-on-primary);
   background: var(--sr-primary);
 }
+
+
+.dictation-page { min-height: 100vh; background: var(--sr-bg); padding: 20rpx 28rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.range-bar { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 18rpx; padding: 16rpx 20rpx; margin-bottom: 22rpx; display: flex; align-items: center; flex-wrap: wrap; gap: 16rpx; box-shadow: none; }
+.progress-inline { font-size: 24rpx; color: var(--sr-text-2); margin-right: auto; }
+.review-panel { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 26rpx; box-shadow: var(--sr-shadow); backdrop-filter: none; }
+.hint-content { color: var(--sr-text); }
+
 </style>

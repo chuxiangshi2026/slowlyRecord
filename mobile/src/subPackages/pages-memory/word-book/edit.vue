@@ -55,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+import { goWords as openWordsList } from '@/utils/navigation'
 import { computed, ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useWordBook } from '@/stores/useWordBook'
@@ -128,7 +129,7 @@ function onChapterChange(event: any) {
 }
 
 function goWords() {
-  uni.switchTab({ url: '/pages/words/words' })
+  void openWordsList()
 }
 
 function createBook() {
@@ -349,7 +350,7 @@ function confirm() {
   line-height: 76rpx;
   border-radius: 38rpx;
   background: var(--sr-primary);
-  color: #fff;
+  color: var(--sr-on-primary);
   font-size: 28rpx;
 }
 </style>

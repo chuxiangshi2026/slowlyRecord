@@ -47,7 +47,7 @@ const ROUTE_MATRIX = [
   { route: 'phonetic-memory', expect: '音标学习' },
   { route: 'knowledge-memory', expect: '知识库（含内置知识包）' },
   { route: 'knowledge-quiz', expect: '知识闯关分类与今日挑战入口可见' },
-  { route: 'physics-lab', expect: '电学实验室预设、电路图与读数可见' },
+  { route: 'physics-lab', expect: '科学实验室自由实验预设、电路图与读数可见' },
   { route: 'memory-palace', expect: '记忆宫殿' },
   { route: 'memory-palace/edit', expect: '记忆宫殿新建/编辑器' },
   { route: 'word-book', expect: '词集首页、继续学习或示例词集可见' },
@@ -55,6 +55,7 @@ const ROUTE_MATRIX = [
   { route: 'shortcut-memory/training', expect: '快捷键训练' },
   { route: 'sign', expect: '打卡页' },
   { route: 'number-memory/training', expect: '数字记忆训练页' },
+  { route: 'number-memory/recall', expect: '数字记忆整串回忆页' },
   { route: 'number-memory/entries', expect: '数字记忆条目列表或空态' },
   { route: 'number-memory/mapping', expect: '数字编码映射页' },
   { route: 'phonetic-memory/recognition', expect: '音标认读' },
@@ -100,7 +101,15 @@ function visible(el) {
 }
 
 async function setupNoStats(page) {
-  await page.evaluateOnNewDocument(() => { localStorage.setItem('sr_stats_optout', '1') })
+  await page.evaluateOnNewDocument(() => {
+    localStorage.setItem('sr_stats_optout', '1')
+    // PWA autoUpdate 首次接管会触发 controllerchange 并 reload，干扰连续路由冒烟
+    if (navigator.serviceWorker) {
+      navigator.serviceWorker.register = () => new Promise(() => {})
+    }
+  })
+  const cdp = await page.createCDPSession()
+  await cdp.send('Network.setBypassServiceWorker', { bypass: true })
   await page.setRequestInterception(true)
   page.on('request', req => {
     if (req.url().includes('/collect')) req.abort()
@@ -562,7 +571,7 @@ async function main() {
   )
   await legacyPage.close()
 
-  // H3：知识库物理实验室入口、物理实验室与五类知识闯关真实交互
+  // H3：知识库科学实验室入口、自由实验、闯关挑战与知识闯关真实交互
   const wait = (ms) => new Promise(r => setTimeout(r, ms))
   await page.goto(`${base}#/knowledge-memory`, { waitUntil: 'networkidle2' })
   await wait(700)
@@ -571,14 +580,14 @@ async function main() {
     const r = el?.getBoundingClientRect()
     return { visible: !!el && !!r && r.width > 0 && r.height > 0, text: (el?.innerText || '').slice(0, 60) }
   })
-  check('knowledge-memory: 首页展示物理实验室入口', labEntry.visible && labEntry.text.includes('物理实验室'), JSON.stringify(labEntry))
+  check('knowledge-memory: 首页展示科学实验室入口', labEntry.visible && labEntry.text.includes('科学实验室'), JSON.stringify(labEntry))
   await page.click('[data-testid="physics-lab-entry"]')
   await wait(700)
   const labRoute = await page.evaluate(() => ({
     hash: location.hash,
     hasLab: !!document.querySelector('[data-testid="lab-scene-optics"]'),
   }))
-  check('knowledge-memory: 点击物理实验室入口进入 /physics-lab', labRoute.hash.includes('/physics-lab') && labRoute.hasLab, JSON.stringify(labRoute))
+  check('knowledge-memory: 点击科学实验室入口进入 /physics-lab', labRoute.hash.includes('/physics-lab') && labRoute.hasLab, JSON.stringify(labRoute))
 
   await page.goto(`${base}#/physics-lab`, { waitUntil: 'networkidle2' })
   await wait(600)
@@ -613,6 +622,67 @@ async function main() {
     coilBefore.field.includes('μT') && coilAfter.field === coilBefore.field && coilAfter.status.includes('磁场方向向左'),
     JSON.stringify({ coilBefore, coilAfter }),
   )
+
+  await page.evaluate(() => localStorage.removeItem('slowlyrecord_circuit_adventure_progress_v1'))
+  await page.click('[data-testid="lab-mode-adventure"]')
+  await wait(500)
+  const advMap = await page.evaluate(() => ({
+    cards: document.querySelectorAll('.level-card').length,
+    level2Locked: document.querySelector('[data-testid="adv-level-2"]')?.getAttribute('data-locked'),
+    presetCleared: !location.hash.includes('preset='),
+    overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+  }))
+  check('physics-lab: 闯关地图加载且初始锁定与参数清理正确', advMap.cards === 8 && advMap.level2Locked === 'true' && advMap.presetCleared && !advMap.overflow, JSON.stringify(advMap))
+
+  await page.click('[data-testid="adv-level-1"]')
+  await wait(250)
+  await page.click('[data-testid="adv-stage-switch"]')
+  await wait(950)
+  const advClear = await page.evaluate(() => ({
+    visible: !!document.querySelector('[data-testid="adv-clear"]'),
+    text: document.querySelector('.result-stars')?.textContent || '',
+    saved: localStorage.getItem('slowlyrecord_circuit_adventure_progress_v1') || '',
+  }))
+  check('physics-lab: 第一关通电通关得 3 星并写入本机进度', advClear.visible && advClear.text.includes('★★★') && advClear.saved.includes('"plays":1'), JSON.stringify(advClear))
+
+  await page.goto(`${base}#/physics-lab?mode=adventure`, { waitUntil: 'networkidle2' })
+  await page.reload({ waitUntil: 'networkidle2' })
+  await wait(600)
+  const advPersisted = await page.evaluate(() => ({
+    stars: document.querySelector('.summary-row')?.textContent || '',
+    level2Locked: document.querySelector('[data-testid="adv-level-2"]')?.getAttribute('data-locked'),
+    overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+  }))
+  check('physics-lab: 刷新后闯关星级与第二关解锁仍保留', advPersisted.stars.includes('3/24') && advPersisted.level2Locked === 'false' && !advPersisted.overflow, JSON.stringify(advPersisted))
+
+  await page.goto(`${base}#/physics-lab?preset=circuit-ohm`, { waitUntil: 'networkidle2' })
+  await wait(350)
+  await page.click('[data-testid="lab-mode-adventure"]')
+  await wait(350)
+  const advFromPreset = await page.evaluate(() => ({
+    mode: location.hash.includes('mode=adventure'),
+    presetGone: !location.hash.includes('preset='),
+    panel: !!document.querySelector('[data-testid="circuit-adventure-panel"]'),
+  }))
+  check('physics-lab: preset 深链切闯关不被 URL 参数拉回', advFromPreset.mode && advFromPreset.presetGone && advFromPreset.panel, JSON.stringify(advFromPreset))
+
+  await page.goto(`${base}#/physics-lab?mode=adventure&level=8`, { waitUntil: 'networkidle2' })
+  await wait(350)
+  const lockedTarget = await page.evaluate(() => ({
+    notice: document.querySelector('[data-testid="adv-target-notice"]')?.textContent || '',
+    playing: !!document.querySelector('[data-testid="adv-play"]'),
+  }))
+  check('physics-lab: 未解锁 level 深链停留地图并显示持续目标提示', !lockedTarget.playing && lockedTarget.notice.includes('第 8 关') && lockedTarget.notice.includes('第 1–7 关'), JSON.stringify(lockedTarget))
+
+  await page.setViewport({ width: 480, height: 800 })
+  await page.click('[data-testid="adv-target-recommended"]')
+  await wait(300)
+  const narrowPlay = await page.evaluate(() => ({
+    playing: !!document.querySelector('[data-testid="adv-play"]'),
+    overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+  }))
+  check('physics-lab: 480px 窄窗口闯关页无横向溢出', narrowPlay.playing && !narrowPlay.overflow, JSON.stringify(narrowPlay))
+  await page.setViewport({ width: 1280, height: 800 })
 
   await page.goto(`${base}#/knowledge-quiz`, { waitUntil: 'networkidle2' })
   await wait(600)

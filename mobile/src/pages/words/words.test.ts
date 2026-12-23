@@ -24,11 +24,15 @@ vi.stubGlobal('uni', {
   setStorageSync: (key: string, value: string) => { storage[key] = value },
   removeStorageSync: (key: string) => { delete storage[key] },
 })
+import { resetModuleVisibilityCache } from '../../utils/module-visibility'
+
+const wordsLifecycle = vi.hoisted(() => ({ show: undefined as (() => void) | undefined }))
 
 vi.mock('@dcloudio/uni-app', () => ({
+  onLoad: vi.fn(),
   onReachBottom: vi.fn(),
   onHide: vi.fn(),
-  onShow: vi.fn(),
+  onShow: vi.fn((cb: () => void) => { wordsLifecycle.show = cb }),
 }))
 
 vi.mock('@/stores/useMobileWords', async () => {
@@ -57,8 +61,10 @@ vi.mock('@/stores/useMobileWords', async () => {
   return { useMobileWords: () => store }
 })
 
+const wordBookSetDraft = vi.hoisted(() => vi.fn())
+
 vi.mock('@/stores/useWordBook', () => ({
-  useWordBook: () => ({ setDraft: vi.fn() }),
+  useWordBook: () => ({ setDraft: wordBookSetDraft }),
 }))
 
 vi.mock('@/stores/usePhoneticMemory', () => ({
@@ -154,17 +160,57 @@ describe('移动端单词页待复习计数', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     for (const key of Object.keys(storage)) delete storage[key]
+    resetModuleVisibilityCache()
     store.__state.words.value = [
       wordItem('due', 'due-word', '已到期'),
       { ...wordItem('future', 'future-word', '未到期'), needsReview: false, nextReviewTime: Date.now() + 86400000 },
     ]
   })
 
-  it('角标只统计到期或显式待复习单词，与列表口径一致', () => {
+  it('分段标签只统计到期或显式待复习单词，与列表口径一致', () => {
     const wrapper = mountWords()
 
-    expect(wrapper.find('.mode-item .mode-num').text()).toBe('1')
+    expect(wrapper.find('.mode-item.active .mode-count').text()).toBe('1')
     expect(wrapper.findAll('.word-item')).toHaveLength(1)
+  })
+
+  it('词集入口与动作检查模块开关并在 onShow 刷新', async () => {
+    storage['sr-module-visibility'] = JSON.stringify({ wordbook: false })
+    const wrapper = mountWords()
+    await wrapper.find('.filter-toggle').trigger('click')
+    expect(wrapper.find('.word-book-row').exists()).toBe(false)
+
+    storage['sr-module-visibility'] = JSON.stringify({ wordbook: true })
+    wordsLifecycle.show?.()
+    await nextTick()
+    expect(wrapper.find('.word-book-row').exists()).toBe(true)
+
+    await wrapper.find('.word-book-btn.plain').trigger('click')
+    expect(uni.navigateTo).toHaveBeenCalledWith(expect.objectContaining({
+      url: '/subPackages/pages-memory/word-book/list',
+    }))
+
+    // 开关已关闭但尚未触发 DOM 隐藏前，直接调用动作也受守卫拦截
+    storage['sr-module-visibility'] = JSON.stringify({ wordbook: false })
+    const vm = wrapper.vm as any
+    const setupState = vm.$?.setupState || {}
+    const callWordBook = setupState.goWordBooks || vm.goWordBooks
+    const callCreate = setupState.goCreateWordBook || vm.goCreateWordBook
+    expect(typeof callWordBook).toBe('function')
+    expect(typeof callCreate).toBe('function')
+    callWordBook()
+    callCreate()
+    expect(uni.navigateTo).not.toHaveBeenCalledWith(expect.objectContaining({
+      url: '/subPackages/pages-memory/word-book/edit',
+    }))
+    expect(wordBookSetDraft).not.toHaveBeenCalled()
+    expect(vi.mocked(uni.navigateTo).mock.calls.filter(([opts]) =>
+      (opts as any).url.includes('word-book'))).toHaveLength(1)
+
+    wordsLifecycle.show?.()
+    await nextTick()
+    expect(wrapper.find('.word-book-row').exists()).toBe(false)
+    wrapper.unmount()
   })
 })
 
@@ -184,7 +230,8 @@ describe('移动端单词页批量操作（D32：中途失败有可见反馈，�
   })
 
   async function enterBatchAndSelectAll(wrapper: ReturnType<typeof mountWords>) {
-    await wrapper.findAll('.filter-toggle')[1].trigger('click')
+    await wrapper.find('.filter-toggle').trigger('click')
+    await wrapper.find('.filter-batch-btn').trigger('click')
     for (const item of wrapper.findAll('.word-item')) {
       await item.trigger('click')
     }

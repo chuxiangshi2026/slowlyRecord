@@ -270,6 +270,14 @@ const handleBackupImport = (event: Event) => {
     importingBackup.value = true
     try {
       const res = await applyLocalBackup(backup)
+      if (res.failedDocs > 0 || res.failedBulk > 0) {
+        await ElMessageBox.alert(
+          `已恢复 ${res.docs} 个文档，但有 ${res.failedDocs} 个文档、${res.failedBulk} 项本机图片/数据写入失败。请检查存储空间后重新导入备份。点击「确定」后刷新页面加载已恢复数据。`,
+          '部分数据恢复失败',
+          { confirmButtonText: '确定并刷新', type: 'error' }
+        ).catch(() => {}).finally(() => location.reload())
+        return
+      }
       ElMessage.success(`已恢复 ${res.docs} 个文档${res.bulk ? `、${res.bulk} 项本机数据` : ''}，即将刷新页面`)
       setTimeout(() => location.reload(), 1000)
     } catch (err) {

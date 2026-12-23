@@ -145,6 +145,7 @@ const pageSummary = computed(() => {
 });
 
 const isWordPage = computed(() => route.name === 'word');
+
 // 左上角品牌 + 当前页面：慢记单词 / 慢记词集 / 慢记打卡…
 const pageTitle = computed(() => {
   const t = (route.meta?.title as string) || '单词';

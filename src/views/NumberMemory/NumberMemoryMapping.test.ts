@@ -6,9 +6,9 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createRouter, createMemoryHistory } from 'vue-router'
 import '@testing-library/jest-dom'
 import NumberMemoryMapping from './NumberMemoryMapping.vue'
-import { getAllAssociations } from '@/utils/number-memory-db'
+import { getAllAssociations, saveAssociation } from '@/utils/number-memory-db'
 import { exportMappingAsImage } from '@/utils/mapping-image-export'
-import { ElMessage } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 // Mock element-plus 消息相关
 vi.mock('element-plus', async (importOriginal) => {
@@ -18,12 +18,10 @@ vi.mock('element-plus', async (importOriginal) => {
     ElMessageBox: {
       confirm: vi.fn(() => Promise.resolve()),
     },
-    ElMessage: {
-      success: vi.fn(),
-      error: vi.fn(),
-      warning: vi.fn(),
-      info: vi.fn(),
-    },
+    ElMessage: Object.assign(
+      vi.fn(() => ({ close: vi.fn() })),
+      { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
+    ),
   }
 })
 
@@ -290,5 +288,75 @@ describe('NumberMemoryMapping 映射设置页', () => {
 
       expect(pushSpy).toHaveBeenCalledWith(expect.objectContaining({ path: '/number-memory' }))
     })
+  })
+})
+
+describe('数字桩「一键导入预设」数据保护', () => {
+  beforeEach(() => {
+    vi.resetAllMocks()
+    vi.mocked(getAllAssociations).mockReturnValue([])
+    vi.mocked(saveAssociation).mockResolvedValue({ ok: true, id: 'ok' } as any)
+    vi.mocked(ElMessageBox.confirm).mockResolvedValue(undefined as any)
+    localStorageMock.getItem.mockReturnValue('shown')
+  })
+
+  it('已有自定义上传桩不被覆盖：只填空位，确认文案明确说明跳过已有桩', async () => {
+    const custom0 = { number: '0', imageUrl: 'data:image/png;base64,CUSTOM0', source: 'upload' as const, description: '我的自定义0' }
+    vi.mocked(getAllAssociations).mockReturnValue([custom0])
+
+    const { user } = setup()
+    await user.click(screen.getByRole('button', { name: /一键导入预设/ }))
+
+    await waitFor(() => {
+      expect(saveAssociation).toHaveBeenCalledTimes(9)
+    })
+    expect(ElMessageBox.confirm).toHaveBeenCalledWith(
+      expect.stringContaining('保持不变'),
+      expect.any(String),
+      expect.any(Object),
+    )
+    // 数字 0 绝不被预设覆盖
+    expect(saveAssociation).not.toHaveBeenCalledWith(expect.objectContaining({ number: '0' }))
+    expect(ElMessage.success).toHaveBeenCalledWith(expect.stringContaining('跳过已设置 1 个'))
+  })
+
+  it('当前范围全部已设置时直接提示，不弹确认框也不写库', async () => {
+    vi.mocked(getAllAssociations).mockReturnValue(
+      Array.from({ length: 10 }, (_, i) => ({ number: String(i), imageUrl: `img${i}`, source: 'upload' as const })),
+    )
+
+    const { user } = setup()
+    await user.click(screen.getByRole('button', { name: /一键导入预设/ }))
+
+    await waitFor(() => {
+      expect(ElMessage.info).toHaveBeenCalledWith(expect.stringContaining('都已设置'))
+    })
+    expect(ElMessageBox.confirm).not.toHaveBeenCalled()
+    expect(saveAssociation).not.toHaveBeenCalled()
+  })
+
+  it('用户取消确认时不写入任何桩', async () => {
+    vi.mocked(ElMessageBox.confirm).mockRejectedValueOnce('cancel')
+    const { user } = setup()
+    await user.click(screen.getByRole('button', { name: /一键导入预设/ }))
+
+    await waitFor(() => {
+      expect(ElMessageBox.confirm).toHaveBeenCalled()
+    })
+    expect(saveAssociation).not.toHaveBeenCalled()
+  })
+
+  it('部分桩写入失败时给出含失败数的告警而非纯成功提示', async () => {
+    vi.mocked(saveAssociation)
+      .mockResolvedValueOnce({ ok: true, id: '1' } as any)
+      .mockResolvedValue({ ok: false, id: 'x', error: true, message: 'fail' } as any)
+
+    const { user } = setup()
+    await user.click(screen.getByRole('button', { name: /一键导入预设/ }))
+
+    await waitFor(() => {
+      expect(ElMessage.warning).toHaveBeenCalledWith(expect.stringContaining('9 个写入失败'))
+    })
+    expect(ElMessage.success).not.toHaveBeenCalled()
   })
 })

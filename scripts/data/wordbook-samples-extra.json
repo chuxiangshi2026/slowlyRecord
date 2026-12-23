@@ -1,0 +1,4130 @@
+[
+  {
+    "id": "scene_ext",
+    "name": "场景词汇扩展册",
+    "desc": "12 个高频生活主题：饮食、衣物、家居、出行、健康、天气、动植物、城市与方位，每页标准音标、词性释义与原创例句",
+    "language": "en",
+    "chapters": [
+      {
+        "id": "food_drink",
+        "name": "食物饮料",
+        "pages": [
+          {
+            "keySlug": "food_drink",
+            "keyType": "text",
+            "keyValue": "食物饮料",
+            "note": "点餐、描述口味与日常饮食时最常用的食物饮料词；注意 bread 不可数，noodle 常以复数出现。",
+            "language": "en",
+            "words": [
+              {
+                "text": "bread",
+                "explains": "n. 面包",
+                "phonetic": "/bred/",
+                "examples": [
+                  {
+                    "english": "We had fresh bread for breakfast.",
+                    "chinese": "早餐我们吃了新鲜面包。"
+                  }
+                ]
+              },
+              {
+                "text": "noodle",
+                "explains": "n. 面条",
+                "phonetic": "/ˈnuːdl/",
+                "examples": [
+                  {
+                    "english": "She cooked noodles with vegetables.",
+                    "chinese": "她煮了蔬菜面。"
+                  }
+                ]
+              },
+              {
+                "text": "soup",
+                "explains": "n. 汤",
+                "phonetic": "/suːp/",
+                "examples": [
+                  {
+                    "english": "The soup tastes a little salty.",
+                    "chinese": "这汤有点咸。"
+                  }
+                ]
+              },
+              {
+                "text": "salad",
+                "explains": "n. 沙拉",
+                "phonetic": "/ˈsæləd/",
+                "examples": [
+                  {
+                    "english": "He ordered a salad before the main course.",
+                    "chinese": "他在主菜前点了一份沙拉。"
+                  }
+                ]
+              },
+              {
+                "text": "coffee",
+                "explains": "n. 咖啡",
+                "phonetic": "/ˈkɒfi/",
+                "examples": [
+                  {
+                    "english": "I drink coffee every morning.",
+                    "chinese": "我每天早上喝咖啡。"
+                  }
+                ]
+              },
+              {
+                "text": "tea",
+                "explains": "n. 茶；茶叶",
+                "phonetic": "/tiː/",
+                "examples": [
+                  {
+                    "english": "Would you like a cup of tea?",
+                    "chinese": "你想喝一杯茶吗？"
+                  }
+                ]
+              },
+              {
+                "text": "juice",
+                "explains": "n. 果汁",
+                "phonetic": "/dʒuːs/",
+                "examples": [
+                  {
+                    "english": "The children shared a bottle of orange juice.",
+                    "chinese": "孩子们分享了一瓶橙汁。"
+                  }
+                ]
+              },
+              {
+                "text": "milk",
+                "explains": "n. 牛奶",
+                "phonetic": "/mɪlk/",
+                "examples": [
+                  {
+                    "english": "Please warm the milk before feeding the baby.",
+                    "chinese": "喂宝宝之前请把牛奶温一下。"
+                  }
+                ]
+              },
+              {
+                "text": "dessert",
+                "explains": "n. 甜点",
+                "phonetic": "/dɪˈzɜːt/",
+                "examples": [
+                  {
+                    "english": "We ordered ice cream for dessert.",
+                    "chinese": "我们点了冰激凌当甜点。"
+                  }
+                ]
+              },
+              {
+                "text": "rice",
+                "explains": "n. 米饭；大米",
+                "phonetic": "/raɪs/",
+                "examples": [
+                  {
+                    "english": "We eat rice with vegetables.",
+                    "chinese": "我们配着蔬菜吃米饭。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fruit_veg",
+        "name": "水果蔬菜",
+        "pages": [
+          {
+            "keySlug": "fruit_veg",
+            "keyType": "text",
+            "keyValue": "水果蔬菜",
+            "note": "市集买菜与描述果蔬外观口味时常用；注意 tomato、potato 的复数加 -es。",
+            "language": "en",
+            "words": [
+              {
+                "text": "apple",
+                "explains": "n. 苹果",
+                "phonetic": "/ˈæpl/",
+                "examples": [
+                  {
+                    "english": "She bought an apple at the market.",
+                    "chinese": "她在市场买了一个苹果。"
+                  }
+                ]
+              },
+              {
+                "text": "banana",
+                "explains": "n. 香蕉",
+                "phonetic": "/bəˈnɑːnə/",
+                "examples": [
+                  {
+                    "english": "A ripe banana is easy to peel.",
+                    "chinese": "熟香蕉很容易剥皮。"
+                  }
+                ]
+              },
+              {
+                "text": "orange",
+                "explains": "n. 橙子",
+                "phonetic": "/ˈɒrɪndʒ/",
+                "examples": [
+                  {
+                    "english": "The orange is sweet and juicy.",
+                    "chinese": "这个橙子又甜又多汁。"
+                  }
+                ]
+              },
+              {
+                "text": "grape",
+                "explains": "n. 葡萄",
+                "phonetic": "/ɡreɪp/",
+                "examples": [
+                  {
+                    "english": "Each grape was green and round.",
+                    "chinese": "每颗葡萄都是绿色圆润的。"
+                  }
+                ]
+              },
+              {
+                "text": "tomato",
+                "explains": "n. 番茄；西红柿",
+                "phonetic": "/təˈmɑːtəʊ/",
+                "examples": [
+                  {
+                    "english": "Slice the tomato for the sandwich.",
+                    "chinese": "把番茄切片做三明治。"
+                  }
+                ]
+              },
+              {
+                "text": "potato",
+                "explains": "n. 土豆",
+                "phonetic": "/pəˈteɪtəʊ/",
+                "examples": [
+                  {
+                    "english": "They boiled a potato for lunch.",
+                    "chinese": "他们午餐煮了一个土豆。"
+                  }
+                ]
+              },
+              {
+                "text": "carrot",
+                "explains": "n. 胡萝卜",
+                "phonetic": "/ˈkærət/",
+                "examples": [
+                  {
+                    "english": "Rabbits love to eat carrots.",
+                    "chinese": "兔子爱吃胡萝卜。"
+                  }
+                ]
+              },
+              {
+                "text": "onion",
+                "explains": "n. 洋葱",
+                "phonetic": "/ˈʌnjən/",
+                "examples": [
+                  {
+                    "english": "Cutting an onion can make you cry.",
+                    "chinese": "切洋葱会让人流泪。"
+                  }
+                ]
+              },
+              {
+                "text": "cabbage",
+                "explains": "n. 卷心菜",
+                "phonetic": "/ˈkæbɪdʒ/",
+                "examples": [
+                  {
+                    "english": "My grandmother grows cabbage in her garden.",
+                    "chinese": "我奶奶在园子里种卷心菜。"
+                  }
+                ]
+              },
+              {
+                "text": "pear",
+                "explains": "n. 梨",
+                "phonetic": "/peə/",
+                "examples": [
+                  {
+                    "english": "The pear is soft and sweet.",
+                    "chinese": "这个梨又软又甜。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "clothes_wear",
+        "name": "衣物穿戴",
+        "pages": [
+          {
+            "keySlug": "clothes_wear",
+            "keyType": "text",
+            "keyValue": "衣物穿戴",
+            "note": "描述穿着与购物试衣时常用；trousers 通常用复数，dress 既可作名词也可作动词。",
+            "language": "en",
+            "words": [
+              {
+                "text": "shirt",
+                "explains": "n. 衬衫",
+                "phonetic": "/ʃɜːt/",
+                "examples": [
+                  {
+                    "english": "He wore a white shirt to the interview.",
+                    "chinese": "他穿白衬衫去面试。"
+                  }
+                ]
+              },
+              {
+                "text": "coat",
+                "explains": "n. 外套；大衣",
+                "phonetic": "/kəʊt/",
+                "examples": [
+                  {
+                    "english": "Put on your coat before going out.",
+                    "chinese": "出门前穿上外套。"
+                  }
+                ]
+              },
+              {
+                "text": "jacket",
+                "explains": "n. 夹克",
+                "phonetic": "/ˈdʒækɪt/",
+                "examples": [
+                  {
+                    "english": "This jacket keeps me warm in autumn.",
+                    "chinese": "这件夹克让我在秋天保持温暖。"
+                  }
+                ]
+              },
+              {
+                "text": "sweater",
+                "explains": "n. 毛衣",
+                "phonetic": "/ˈswetə/",
+                "examples": [
+                  {
+                    "english": "She knitted a sweater for her son.",
+                    "chinese": "她给儿子织了一件毛衣。"
+                  }
+                ]
+              },
+              {
+                "text": "trousers",
+                "explains": "n. 裤子",
+                "phonetic": "/ˈtraʊzəz/",
+                "examples": [
+                  {
+                    "english": "These trousers are too long for me.",
+                    "chinese": "这条裤子对我来说太长了。"
+                  }
+                ]
+              },
+              {
+                "text": "skirt",
+                "explains": "n. 半身裙",
+                "phonetic": "/skɜːt/",
+                "examples": [
+                  {
+                    "english": "Her skirt matched her blouse.",
+                    "chinese": "她的半身裙和衬衫很配。"
+                  }
+                ]
+              },
+              {
+                "text": "dress",
+                "explains": "n. 连衣裙；v. 穿衣",
+                "phonetic": "/dres/",
+                "examples": [
+                  {
+                    "english": "She chose a blue dress for the party.",
+                    "chinese": "她为聚会选了一条蓝色连衣裙。"
+                  }
+                ]
+              },
+              {
+                "text": "sock",
+                "explains": "n. 短袜",
+                "phonetic": "/sɒk/",
+                "examples": [
+                  {
+                    "english": "One sock fell behind the bed.",
+                    "chinese": "一只袜子掉到床后面了。"
+                  }
+                ]
+              },
+              {
+                "text": "scarf",
+                "explains": "n. 围巾",
+                "phonetic": "/skɑːf/",
+                "examples": [
+                  {
+                    "english": "Wear a scarf when the wind is strong.",
+                    "chinese": "风大时围上围巾。"
+                  }
+                ]
+              },
+              {
+                "text": "glove",
+                "explains": "n. 手套",
+                "phonetic": "/ɡlʌv/",
+                "examples": [
+                  {
+                    "english": "He lost one glove in the snow.",
+                    "chinese": "他在雪地里丢了一只手套。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "home_appliance",
+        "name": "家居电器",
+        "pages": [
+          {
+            "keySlug": "home_appliance",
+            "keyType": "text",
+            "keyValue": "家居电器",
+            "note": "描述房间布置与家用设备时常用；电器名称多可数，注意 wardrobe 与 cupboard 的区别。",
+            "language": "en",
+            "words": [
+              {
+                "text": "fridge",
+                "explains": "n. 冰箱",
+                "phonetic": "/frɪdʒ/",
+                "examples": [
+                  {
+                    "english": "Put the milk in the fridge.",
+                    "chinese": "把牛奶放进冰箱。"
+                  }
+                ]
+              },
+              {
+                "text": "sofa",
+                "explains": "n. 沙发",
+                "phonetic": "/ˈsəʊfə/",
+                "examples": [
+                  {
+                    "english": "The cat is sleeping on the sofa.",
+                    "chinese": "猫正在沙发上睡觉。"
+                  }
+                ]
+              },
+              {
+                "text": "curtain",
+                "explains": "n. 窗帘",
+                "phonetic": "/ˈkɜːtn/",
+                "examples": [
+                  {
+                    "english": "Please draw the curtain at night.",
+                    "chinese": "晚上请拉上窗帘。"
+                  }
+                ]
+              },
+              {
+                "text": "lamp",
+                "explains": "n. 台灯；灯",
+                "phonetic": "/læmp/",
+                "examples": [
+                  {
+                    "english": "She turned on the lamp to read.",
+                    "chinese": "她打开台灯看书。"
+                  }
+                ]
+              },
+              {
+                "text": "television",
+                "explains": "n. 电视",
+                "phonetic": "/ˈtelɪvɪʒn/",
+                "examples": [
+                  {
+                    "english": "They turned off the television before bed.",
+                    "chinese": "他们睡前关掉了电视。"
+                  }
+                ]
+              },
+              {
+                "text": "kettle",
+                "explains": "n. 水壶",
+                "phonetic": "/ˈketl/",
+                "examples": [
+                  {
+                    "english": "The kettle is boiling water for tea.",
+                    "chinese": "水壶正在烧水泡茶。"
+                  }
+                ]
+              },
+              {
+                "text": "mirror",
+                "explains": "n. 镜子",
+                "phonetic": "/ˈmɪrə/",
+                "examples": [
+                  {
+                    "english": "He looked at himself in the mirror.",
+                    "chinese": "他照了照镜子。"
+                  }
+                ]
+              },
+              {
+                "text": "wardrobe",
+                "explains": "n. 衣柜",
+                "phonetic": "/ˈwɔːdrəʊb/",
+                "examples": [
+                  {
+                    "english": "Hang your coat in the wardrobe.",
+                    "chinese": "把外套挂在衣柜里。"
+                  }
+                ]
+              },
+              {
+                "text": "blanket",
+                "explains": "n. 毯子",
+                "phonetic": "/ˈblæŋkɪt/",
+                "examples": [
+                  {
+                    "english": "She put an extra blanket on the bed.",
+                    "chinese": "她在床上多放了一条毯子。"
+                  }
+                ]
+              },
+              {
+                "text": "cupboard",
+                "explains": "n. 橱柜",
+                "phonetic": "/ˈkʌbəd/",
+                "examples": [
+                  {
+                    "english": "The plates are in the cupboard.",
+                    "chinese": "盘子在橱柜里。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "transport_airport",
+        "name": "交通机场",
+        "pages": [
+          {
+            "keySlug": "transport_airport",
+            "keyType": "text",
+            "keyValue": "交通机场",
+            "note": "出行问路、坐车值机时常用；注意 luggage 不可数，platform 指站台，departure 指出发。",
+            "language": "en",
+            "words": [
+              {
+                "text": "airport",
+                "explains": "n. 机场",
+                "phonetic": "/ˈeəpɔːt/",
+                "examples": [
+                  {
+                    "english": "We arrived at the airport two hours early.",
+                    "chinese": "我们提前两小时到了机场。"
+                  }
+                ]
+              },
+              {
+                "text": "flight",
+                "explains": "n. 航班；飞行",
+                "phonetic": "/flaɪt/",
+                "examples": [
+                  {
+                    "english": "Our flight leaves at nine in the morning.",
+                    "chinese": "我们的航班上午九点起飞。"
+                  }
+                ]
+              },
+              {
+                "text": "ticket",
+                "explains": "n. 票",
+                "phonetic": "/ˈtɪkɪt/",
+                "examples": [
+                  {
+                    "english": "Keep your ticket until you leave the station.",
+                    "chinese": "离开车站前请保留车票。"
+                  }
+                ]
+              },
+              {
+                "text": "luggage",
+                "explains": "n. 行李",
+                "phonetic": "/ˈlʌɡɪdʒ/",
+                "examples": [
+                  {
+                    "english": "Her luggage was too heavy to carry alone.",
+                    "chinese": "她的行李太重，一个人拿不动。"
+                  }
+                ]
+              },
+              {
+                "text": "passport",
+                "explains": "n. 护照",
+                "phonetic": "/ˈpɑːspɔːt/",
+                "examples": [
+                  {
+                    "english": "Show your passport at the check-in desk.",
+                    "chinese": "在值机柜台出示护照。"
+                  }
+                ]
+              },
+              {
+                "text": "subway",
+                "explains": "n. 地铁",
+                "phonetic": "/ˈsʌbweɪ/",
+                "examples": [
+                  {
+                    "english": "The subway is faster than a bus in the morning.",
+                    "chinese": "早上乘地铁比坐公交快。"
+                  }
+                ]
+              },
+              {
+                "text": "station",
+                "explains": "n. 车站",
+                "phonetic": "/ˈsteɪʃn/",
+                "examples": [
+                  {
+                    "english": "The train station is across the street.",
+                    "chinese": "火车站就在街对面。"
+                  }
+                ]
+              },
+              {
+                "text": "platform",
+                "explains": "n. 站台",
+                "phonetic": "/ˈplætfɔːm/",
+                "examples": [
+                  {
+                    "english": "Meet me on platform three.",
+                    "chinese": "在3号站台等我。"
+                  }
+                ]
+              },
+              {
+                "text": "departure",
+                "explains": "n. 出发；离站",
+                "phonetic": "/dɪˈpɑːtʃə/",
+                "examples": [
+                  {
+                    "english": "Check the departure time on the screen.",
+                    "chinese": "看一下屏幕上的出发时间。"
+                  }
+                ]
+              },
+              {
+                "text": "arrival",
+                "explains": "n. 到达",
+                "phonetic": "/əˈraɪvl/",
+                "examples": [
+                  {
+                    "english": "The arrival time is on the ticket.",
+                    "chinese": "到达时间在票上。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "office_supplies",
+        "name": "办公学习用品",
+        "pages": [
+          {
+            "keySlug": "office_supplies",
+            "keyType": "text",
+            "keyValue": "办公学习用品",
+            "note": "教室、办公室与文具店常见物品；stationery 是文具总称，具体物品要能说出用途。",
+            "language": "en",
+            "words": [
+              {
+                "text": "notebook",
+                "explains": "n. 笔记本",
+                "phonetic": "/ˈnəʊtbʊk/",
+                "examples": [
+                  {
+                    "english": "I wrote the address in my notebook.",
+                    "chinese": "我把地址写在笔记本上。"
+                  }
+                ]
+              },
+              {
+                "text": "pencil",
+                "explains": "n. 铅笔",
+                "phonetic": "/ˈpensl/",
+                "examples": [
+                  {
+                    "english": "Can I borrow your pencil for a moment?",
+                    "chinese": "可以借一下你的铅笔吗？"
+                  }
+                ]
+              },
+              {
+                "text": "eraser",
+                "explains": "n. 橡皮",
+                "phonetic": "/ɪˈreɪzə/",
+                "examples": [
+                  {
+                    "english": "Use an eraser to fix the mistake.",
+                    "chinese": "用橡皮擦改这个错误。"
+                  }
+                ]
+              },
+              {
+                "text": "folder",
+                "explains": "n. 文件夹",
+                "phonetic": "/ˈfəʊldə/",
+                "examples": [
+                  {
+                    "english": "Put all the reports in one folder.",
+                    "chinese": "把所有报告放进一个文件夹。"
+                  }
+                ]
+              },
+              {
+                "text": "stapler",
+                "explains": "n. 订书机",
+                "phonetic": "/ˈsteɪplə/",
+                "examples": [
+                  {
+                    "english": "The stapler is next to the printer.",
+                    "chinese": "订书机在打印机旁边。"
+                  }
+                ]
+              },
+              {
+                "text": "printer",
+                "explains": "n. 打印机",
+                "phonetic": "/ˈprɪntə/",
+                "examples": [
+                  {
+                    "english": "The printer is out of paper again.",
+                    "chinese": "打印机又没纸了。"
+                  }
+                ]
+              },
+              {
+                "text": "dictionary",
+                "explains": "n. 词典",
+                "phonetic": "/ˈdɪkʃənri/",
+                "examples": [
+                  {
+                    "english": "Look up the new word in a dictionary.",
+                    "chinese": "用词典查这个新词。"
+                  }
+                ]
+              },
+              {
+                "text": "ruler",
+                "explains": "n. 尺子",
+                "phonetic": "/ˈruːlə/",
+                "examples": [
+                  {
+                    "english": "Draw a straight line with a ruler.",
+                    "chinese": "用尺子画一条直线。"
+                  }
+                ]
+              },
+              {
+                "text": "marker",
+                "explains": "n. 记号笔",
+                "phonetic": "/ˈmɑːkə/",
+                "examples": [
+                  {
+                    "english": "Write the date with a marker.",
+                    "chinese": "用记号笔写日期。"
+                  }
+                ]
+              },
+              {
+                "text": "clip",
+                "explains": "n. 回形针",
+                "phonetic": "/klɪp/",
+                "examples": [
+                  {
+                    "english": "A paper clip holds these pages together.",
+                    "chinese": "回形针把这些纸夹在一起。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "health_medical",
+        "name": "医疗健康",
+        "pages": [
+          {
+            "keySlug": "health_medical",
+            "keyType": "text",
+            "keyValue": "医疗健康",
+            "note": "看病、买药与描述症状时常用；fever 多作名词，cough 可作名词或动词，medicine 通常不可数。",
+            "language": "en",
+            "words": [
+              {
+                "text": "doctor",
+                "explains": "n. 医生",
+                "phonetic": "/ˈdɒktə/",
+                "examples": [
+                  {
+                    "english": "You should see a doctor about that cough.",
+                    "chinese": "你咳嗽应该去看医生。"
+                  }
+                ]
+              },
+              {
+                "text": "nurse",
+                "explains": "n. 护士",
+                "phonetic": "/nɜːs/",
+                "examples": [
+                  {
+                    "english": "The nurse checked my temperature first.",
+                    "chinese": "护士先给我量了体温。"
+                  }
+                ]
+              },
+              {
+                "text": "fever",
+                "explains": "n. 发烧",
+                "phonetic": "/ˈfiːvə/",
+                "examples": [
+                  {
+                    "english": "The child has a high fever tonight.",
+                    "chinese": "孩子今晚发高烧。"
+                  }
+                ]
+              },
+              {
+                "text": "cough",
+                "explains": "n./v. 咳嗽",
+                "phonetic": "/kɒf/",
+                "examples": [
+                  {
+                    "english": "This cough has lasted for a week.",
+                    "chinese": "这个咳嗽已经持续一周了。"
+                  }
+                ]
+              },
+              {
+                "text": "headache",
+                "explains": "n. 头痛",
+                "phonetic": "/ˈhedeɪk/",
+                "examples": [
+                  {
+                    "english": "Lack of sleep gave him a headache.",
+                    "chinese": "睡眠不足让他头痛。"
+                  }
+                ]
+              },
+              {
+                "text": "medicine",
+                "explains": "n. 药",
+                "phonetic": "/ˈmedsn/",
+                "examples": [
+                  {
+                    "english": "Take the medicine after meals.",
+                    "chinese": "饭后服药。"
+                  }
+                ]
+              },
+              {
+                "text": "clinic",
+                "explains": "n. 诊所",
+                "phonetic": "/ˈklɪnɪk/",
+                "examples": [
+                  {
+                    "english": "The clinic opens at eight on weekdays.",
+                    "chinese": "诊所工作日八点开门。"
+                  }
+                ]
+              },
+              {
+                "text": "pharmacy",
+                "explains": "n. 药房",
+                "phonetic": "/ˈfɑːməsi/",
+                "examples": [
+                  {
+                    "english": "Ask the pharmacy how to take it.",
+                    "chinese": "问药房怎么服用。"
+                  }
+                ]
+              },
+              {
+                "text": "patient",
+                "explains": "n. 病人；adj. 耐心的",
+                "phonetic": "/ˈpeɪʃnt/",
+                "examples": [
+                  {
+                    "english": "The patient waited calmly for the results.",
+                    "chinese": "病人平静地等待结果。"
+                  }
+                ]
+              },
+              {
+                "text": "symptom",
+                "explains": "n. 症状",
+                "phonetic": "/ˈsɪmptəm/",
+                "examples": [
+                  {
+                    "english": "A dry cough is a common symptom.",
+                    "chinese": "干咳是常见症状。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "weather_nature",
+        "name": "天气自然",
+        "pages": [
+          {
+            "keySlug": "weather_nature",
+            "keyType": "text",
+            "keyValue": "天气自然",
+            "note": "天气预报与描述自然现象时常用；注意 sunny、rainy、cloudy 等形容词多由名词加 -y 构成。",
+            "language": "en",
+            "words": [
+              {
+                "text": "sunny",
+                "explains": "adj. 晴朗的",
+                "phonetic": "/ˈsʌni/",
+                "examples": [
+                  {
+                    "english": "It will be sunny all weekend.",
+                    "chinese": "整个周末都会是晴天。"
+                  }
+                ]
+              },
+              {
+                "text": "rainy",
+                "explains": "adj. 下雨的",
+                "phonetic": "/ˈreɪni/",
+                "examples": [
+                  {
+                    "english": "We stayed inside on a rainy day.",
+                    "chinese": "下雨天我们待在室内。"
+                  }
+                ]
+              },
+              {
+                "text": "cloudy",
+                "explains": "adj. 多云的",
+                "phonetic": "/ˈklaʊdi/",
+                "examples": [
+                  {
+                    "english": "The sky is cloudy this afternoon.",
+                    "chinese": "今天下午天空多云。"
+                  }
+                ]
+              },
+              {
+                "text": "storm",
+                "explains": "n. 暴风雨",
+                "phonetic": "/stɔːm/",
+                "examples": [
+                  {
+                    "english": "A heavy storm hit the coast last night.",
+                    "chinese": "昨晚一场暴风雨袭击了海岸。"
+                  }
+                ]
+              },
+              {
+                "text": "thunder",
+                "explains": "n. 雷声",
+                "phonetic": "/ˈθʌndə/",
+                "examples": [
+                  {
+                    "english": "The thunder woke the sleeping dog.",
+                    "chinese": "雷声吵醒了睡觉的狗。"
+                  }
+                ]
+              },
+              {
+                "text": "rainbow",
+                "explains": "n. 彩虹",
+                "phonetic": "/ˈreɪnbəʊ/",
+                "examples": [
+                  {
+                    "english": "A rainbow appeared after the rain.",
+                    "chinese": "雨后出现了彩虹。"
+                  }
+                ]
+              },
+              {
+                "text": "breeze",
+                "explains": "n. 微风",
+                "phonetic": "/briːz/",
+                "examples": [
+                  {
+                    "english": "A cool breeze came from the sea.",
+                    "chinese": "一阵凉风从海上吹来。"
+                  }
+                ]
+              },
+              {
+                "text": "frost",
+                "explains": "n. 霜",
+                "phonetic": "/frɒst/",
+                "examples": [
+                  {
+                    "english": "Frost covered the grass this morning.",
+                    "chinese": "今天早上草地结了霜。"
+                  }
+                ]
+              },
+              {
+                "text": "sunshine",
+                "explains": "n. 阳光",
+                "phonetic": "/ˈsʌnʃaɪn/",
+                "examples": [
+                  {
+                    "english": "The room is full of warm sunshine.",
+                    "chinese": "房间里洒满温暖的阳光。"
+                  }
+                ]
+              },
+              {
+                "text": "fog",
+                "explains": "n. 雾",
+                "phonetic": "/fɒɡ/",
+                "examples": [
+                  {
+                    "english": "Thick fog covered the bridge.",
+                    "chinese": "浓雾笼罩着桥。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "animals_common",
+        "name": "常见动物",
+        "pages": [
+          {
+            "keySlug": "animals_common",
+            "keyType": "text",
+            "keyValue": "常见动物",
+            "note": "动物园、自然环境与宠物话题常见动物；注意部分动物复数不规则，如 mouse → mice、goose → geese。",
+            "language": "en",
+            "words": [
+              {
+                "text": "rabbit",
+                "explains": "n. 兔子",
+                "phonetic": "/ˈræbɪt/",
+                "examples": [
+                  {
+                    "english": "A small rabbit hid behind the bush.",
+                    "chinese": "一只小兔子躲在了灌木后。"
+                  }
+                ]
+              },
+              {
+                "text": "elephant",
+                "explains": "n. 大象",
+                "phonetic": "/ˈelɪfənt/",
+                "examples": [
+                  {
+                    "english": "An elephant can drink a lot of water.",
+                    "chinese": "大象能喝很多水。"
+                  }
+                ]
+              },
+              {
+                "text": "monkey",
+                "explains": "n. 猴子",
+                "phonetic": "/ˈmʌŋki/",
+                "examples": [
+                  {
+                    "english": "The monkey climbed the tree quickly.",
+                    "chinese": "猴子很快爬上了树。"
+                  }
+                ]
+              },
+              {
+                "text": "tiger",
+                "explains": "n. 老虎",
+                "phonetic": "/ˈtaɪɡə/",
+                "examples": [
+                  {
+                    "english": "The tiger rested in the shade.",
+                    "chinese": "老虎在阴凉处休息。"
+                  }
+                ]
+              },
+              {
+                "text": "dolphin",
+                "explains": "n. 海豚",
+                "phonetic": "/ˈdɒlfɪn/",
+                "examples": [
+                  {
+                    "english": "We saw a dolphin jump from the waves.",
+                    "chinese": "我们看见一只海豚跃出波浪。"
+                  }
+                ]
+              },
+              {
+                "text": "squirrel",
+                "explains": "n. 松鼠",
+                "phonetic": "/ˈskwɪrəl/",
+                "examples": [
+                  {
+                    "english": "A squirrel buried nuts under the tree.",
+                    "chinese": "松鼠把坚果埋在树下。"
+                  }
+                ]
+              },
+              {
+                "text": "penguin",
+                "explains": "n. 企鹅",
+                "phonetic": "/ˈpeŋɡwɪn/",
+                "examples": [
+                  {
+                    "english": "Penguins live in very cold places.",
+                    "chinese": "企鹅生活在非常寒冷的地方。"
+                  }
+                ]
+              },
+              {
+                "text": "butterfly",
+                "explains": "n. 蝴蝶",
+                "phonetic": "/ˈbʌtəflaɪ/",
+                "examples": [
+                  {
+                    "english": "A butterfly landed on the flower.",
+                    "chinese": "一只蝴蝶落在花上。"
+                  }
+                ]
+              },
+              {
+                "text": "camel",
+                "explains": "n. 骆驼",
+                "phonetic": "/ˈkæml/",
+                "examples": [
+                  {
+                    "english": "The camel carried water across the desert.",
+                    "chinese": "骆驼驮着水穿越沙漠。"
+                  }
+                ]
+              },
+              {
+                "text": "wolf",
+                "explains": "n. 狼",
+                "phonetic": "/wʊlf/",
+                "examples": [
+                  {
+                    "english": "A wolf howled in the mountains.",
+                    "chinese": "一只狼在山里嚎叫。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plants_common",
+        "name": "常见植物",
+        "pages": [
+          {
+            "keySlug": "plants_common",
+            "keyType": "text",
+            "keyValue": "常见植物",
+            "note": "公园、花园和自然写作中常见植物词；区分树名 oak/pine、花名 rose/tulip/lotus 与低等植物 moss/fern。",
+            "language": "en",
+            "words": [
+              {
+                "text": "oak",
+                "explains": "n. 橡树",
+                "phonetic": "/əʊk/",
+                "examples": [
+                  {
+                    "english": "An old oak stands by the river.",
+                    "chinese": "河边立着一棵老橡树。"
+                  }
+                ]
+              },
+              {
+                "text": "pine",
+                "explains": "n. 松树",
+                "phonetic": "/paɪn/",
+                "examples": [
+                  {
+                    "english": "The pine keeps its needles in winter.",
+                    "chinese": "松树冬天仍保有针叶。"
+                  }
+                ]
+              },
+              {
+                "text": "bamboo",
+                "explains": "n. 竹子",
+                "phonetic": "/bæmˈbuː/",
+                "examples": [
+                  {
+                    "english": "Bamboo grows quickly in warm rain.",
+                    "chinese": "竹子在暖雨中长得很快。"
+                  }
+                ]
+              },
+              {
+                "text": "rose",
+                "explains": "n. 玫瑰",
+                "phonetic": "/rəʊz/",
+                "examples": [
+                  {
+                    "english": "He gave her a single red rose.",
+                    "chinese": "他送了她一枝红玫瑰。"
+                  }
+                ]
+              },
+              {
+                "text": "tulip",
+                "explains": "n. 郁金香",
+                "phonetic": "/ˈtjuːlɪp/",
+                "examples": [
+                  {
+                    "english": "Tulips bloom in early spring.",
+                    "chinese": "郁金香在早春开花。"
+                  }
+                ]
+              },
+              {
+                "text": "sunflower",
+                "explains": "n. 向日葵",
+                "phonetic": "/ˈsʌnflaʊə/",
+                "examples": [
+                  {
+                    "english": "The sunflower turns toward the sun.",
+                    "chinese": "向日葵朝着太阳转。"
+                  }
+                ]
+              },
+              {
+                "text": "fern",
+                "explains": "n. 蕨类植物",
+                "phonetic": "/fɜːn/",
+                "examples": [
+                  {
+                    "english": "A fern grew in the damp corner.",
+                    "chinese": "潮湿的角落里长着一株蕨。"
+                  }
+                ]
+              },
+              {
+                "text": "moss",
+                "explains": "n. 苔藓",
+                "phonetic": "/mɒs/",
+                "examples": [
+                  {
+                    "english": "Green moss covered the stones.",
+                    "chinese": "绿色的苔藓覆盖着石头。"
+                  }
+                ]
+              },
+              {
+                "text": "lotus",
+                "explains": "n. 莲花",
+                "phonetic": "/ˈləʊtəs/",
+                "examples": [
+                  {
+                    "english": "The lotus opened in the summer morning.",
+                    "chinese": "莲花在夏日清晨绽放。"
+                  }
+                ]
+              },
+              {
+                "text": "willow",
+                "explains": "n. 柳树",
+                "phonetic": "/ˈwɪləʊ/",
+                "examples": [
+                  {
+                    "english": "A willow grows beside the pond.",
+                    "chinese": "池塘边长着一棵柳树。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "city_places",
+        "name": "城市公共场所",
+        "pages": [
+          {
+            "keySlug": "city_places",
+            "keyType": "text",
+            "keyValue": "城市公共场所",
+            "note": "在城市里问路、约见和描述地点时常用；注意 library、bakery 等地点词前常加 the 或冠词。",
+            "language": "en",
+            "words": [
+              {
+                "text": "museum",
+                "explains": "n. 博物馆",
+                "phonetic": "/mjuˈziːəm/",
+                "examples": [
+                  {
+                    "english": "The museum is free on weekdays.",
+                    "chinese": "博物馆工作日免费。"
+                  }
+                ]
+              },
+              {
+                "text": "library",
+                "explains": "n. 图书馆",
+                "phonetic": "/ˈlaɪbrəri/",
+                "examples": [
+                  {
+                    "english": "I studied at the library all afternoon.",
+                    "chinese": "我在图书馆学了一下午。"
+                  }
+                ]
+              },
+              {
+                "text": "bakery",
+                "explains": "n. 面包店",
+                "phonetic": "/ˈbeɪkəri/",
+                "examples": [
+                  {
+                    "english": "The bakery smells of fresh bread.",
+                    "chinese": "面包店飘着新鲜面包的香味。"
+                  }
+                ]
+              },
+              {
+                "text": "cinema",
+                "explains": "n. 电影院",
+                "phonetic": "/ˈsɪnəmə/",
+                "examples": [
+                  {
+                    "english": "They met in front of the cinema.",
+                    "chinese": "他们在电影院门口碰面。"
+                  }
+                ]
+              },
+              {
+                "text": "stadium",
+                "explains": "n. 体育场",
+                "phonetic": "/ˈsteɪdiəm/",
+                "examples": [
+                  {
+                    "english": "The stadium was full of cheering fans.",
+                    "chinese": "体育场挤满了欢呼的球迷。"
+                  }
+                ]
+              },
+              {
+                "text": "supermarket",
+                "explains": "n. 超市",
+                "phonetic": "/ˈsuːpəmɑːkɪt/",
+                "examples": [
+                  {
+                    "english": "The supermarket closes at ten.",
+                    "chinese": "超市十点关门。"
+                  }
+                ]
+              },
+              {
+                "text": "playground",
+                "explains": "n. 操场；游乐场",
+                "phonetic": "/ˈpleɪɡraʊnd/",
+                "examples": [
+                  {
+                    "english": "Children ran across the playground.",
+                    "chinese": "孩子们跑过操场。"
+                  }
+                ]
+              },
+              {
+                "text": "bookstore",
+                "explains": "n. 书店",
+                "phonetic": "/ˈbʊkstɔː/",
+                "examples": [
+                  {
+                    "english": "A small bookstore opened near my home.",
+                    "chinese": "我家附近开了一家小书店。"
+                  }
+                ]
+              },
+              {
+                "text": "cafe",
+                "explains": "n. 咖啡馆",
+                "phonetic": "/ˈkæfeɪ/",
+                "examples": [
+                  {
+                    "english": "We talked for hours in a quiet cafe.",
+                    "chinese": "我们在一家安静的咖啡馆聊了几个小时。"
+                  }
+                ]
+              },
+              {
+                "text": "post office",
+                "explains": "n. 邮局",
+                "phonetic": "/ˈpəʊst ɒfɪs/",
+                "examples": [
+                  {
+                    "english": "The post office is next to the bank.",
+                    "chinese": "邮局在银行旁边。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "number_time_direction",
+        "name": "数字时间方位",
+        "pages": [
+          {
+            "keySlug": "number_time_direction",
+            "keyType": "text",
+            "keyValue": "数字时间方位",
+            "note": "报时、问路和描述位置时常用；注意 dozen 前接具体数字时不用复数，quarter 可表示一刻钟或四分之一。",
+            "language": "en",
+            "words": [
+              {
+                "text": "dozen",
+                "explains": "n. 一打（十二个）",
+                "phonetic": "/ˈdʌzn/",
+                "examples": [
+                  {
+                    "english": "She bought a dozen eggs.",
+                    "chinese": "她买了一打鸡蛋。"
+                  }
+                ]
+              },
+              {
+                "text": "quarter",
+                "explains": "n. 四分之一；一刻钟",
+                "phonetic": "/ˈkwɔːtə/",
+                "examples": [
+                  {
+                    "english": "It is a quarter past eight.",
+                    "chinese": "现在八点一刻。"
+                  }
+                ]
+              },
+              {
+                "text": "minute",
+                "explains": "n. 分钟",
+                "phonetic": "/ˈmɪnɪt/",
+                "examples": [
+                  {
+                    "english": "Wait a minute please.",
+                    "chinese": "请等一分钟。"
+                  }
+                ]
+              },
+              {
+                "text": "century",
+                "explains": "n. 世纪；百年",
+                "phonetic": "/ˈsentʃəri/",
+                "examples": [
+                  {
+                    "english": "The bridge was built a century ago.",
+                    "chinese": "这座桥建于一个世纪前。"
+                  }
+                ]
+              },
+              {
+                "text": "north",
+                "explains": "n./adj. 北；北方的",
+                "phonetic": "/nɔːθ/",
+                "examples": [
+                  {
+                    "english": "The airport is north of the city.",
+                    "chinese": "机场在城市北面。"
+                  }
+                ]
+              },
+              {
+                "text": "south",
+                "explains": "n./adj. 南；南方的",
+                "phonetic": "/saʊθ/",
+                "examples": [
+                  {
+                    "english": "They drove south along the coast.",
+                    "chinese": "他们沿海岸向南行驶。"
+                  }
+                ]
+              },
+              {
+                "text": "east",
+                "explains": "n./adj. 东；东方的",
+                "phonetic": "/iːst/",
+                "examples": [
+                  {
+                    "english": "The sun rises in the east.",
+                    "chinese": "太阳从东边升起。"
+                  }
+                ]
+              },
+              {
+                "text": "west",
+                "explains": "n./adj. 西；西方的",
+                "phonetic": "/west/",
+                "examples": [
+                  {
+                    "english": "The library is on the west side.",
+                    "chinese": "图书馆在西侧。"
+                  }
+                ]
+              },
+              {
+                "text": "corner",
+                "explains": "n. 角落；拐角",
+                "phonetic": "/ˈkɔːnə/",
+                "examples": [
+                  {
+                    "english": "Turn left at the corner.",
+                    "chinese": "在拐角处左转。"
+                  }
+                ]
+              },
+              {
+                "text": "distance",
+                "explains": "n. 距离",
+                "phonetic": "/ˈdɪstəns/",
+                "examples": [
+                  {
+                    "english": "The distance between the two towns is short.",
+                    "chinese": "两个镇之间的距离很近。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "patterns_ext",
+    "name": "高频场景句式扩展册",
+    "desc": "10 个高频口语场景的完整句式：时间频率、数量价格、喜好意见、理由因果、同意反对、道歉感谢、建议邀请、购物餐厅、医院症状与旅行住宿",
+    "language": "en",
+    "chapters": [
+      {
+        "id": "time_frequency",
+        "name": "时间频率",
+        "pages": [
+          {
+            "keySlug": "time_frequency",
+            "keyType": "text",
+            "keyValue": "时间频率",
+            "note": "询问与表达频率、时间点：How often 问频率，usually/always/twice a month 等放在实义动词前或句末。",
+            "language": "en",
+            "words": [
+              {
+                "text": "How often do you exercise?",
+                "explains": "你多久锻炼一次？"
+              },
+              {
+                "text": "I usually get up at six.",
+                "explains": "我通常六点起床。"
+              },
+              {
+                "text": "She goes shopping every weekend.",
+                "explains": "她每个周末去购物。"
+              },
+              {
+                "text": "We have a meeting twice a month.",
+                "explains": "我们每月开两次会。"
+              },
+              {
+                "text": "He is always late for class.",
+                "explains": "他上课总是迟到。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "quantity_price",
+        "name": "数量价格",
+        "pages": [
+          {
+            "keySlug": "quantity_price",
+            "keyType": "text",
+            "keyValue": "数量价格",
+            "note": "购物问价与报数量的固定表达：How much 问价格，a discount 指折扣，total 指总价。",
+            "language": "en",
+            "words": [
+              {
+                "text": "How much does this cost?",
+                "explains": "这个多少钱？"
+              },
+              {
+                "text": "Two kilos of apples, please.",
+                "explains": "请给我两公斤苹果。"
+              },
+              {
+                "text": "It is too expensive for me.",
+                "explains": "对我来说太贵了。"
+              },
+              {
+                "text": "Can I get a discount?",
+                "explains": "可以给我打个折吗？"
+              },
+              {
+                "text": "The total is thirty yuan.",
+                "explains": "一共三十元。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "likes_opinions",
+        "name": "喜好意见",
+        "pages": [
+          {
+            "keySlug": "likes_opinions",
+            "keyType": "text",
+            "keyValue": "喜好意见",
+            "note": "表达喜欢、偏好和看法：like 后接名词或动名词，prefer A to B 表示二者中更喜欢 A。",
+            "language": "en",
+            "words": [
+              {
+                "text": "I really like this song.",
+                "explains": "我非常喜欢这首歌。"
+              },
+              {
+                "text": "What do you think of the plan?",
+                "explains": "你觉得这个计划怎么样？"
+              },
+              {
+                "text": "In my opinion, it works well.",
+                "explains": "在我看来，它很有效。"
+              },
+              {
+                "text": "I am not fond of spicy food.",
+                "explains": "我不太喜欢辣的食物。"
+              },
+              {
+                "text": "She prefers tea to coffee.",
+                "explains": "她更喜欢茶，而不是咖啡。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reason_cause",
+        "name": "理由因果",
+        "pages": [
+          {
+            "keySlug": "reason_cause",
+            "keyType": "text",
+            "keyValue": "理由因果",
+            "note": "询问与说明原因：Why 问原因，because 引从句，so 引结果，so that is why 承接前文。",
+            "language": "en",
+            "words": [
+              {
+                "text": "Why did you choose this one?",
+                "explains": "你为什么选这一个？"
+              },
+              {
+                "text": "Because it is cheaper.",
+                "explains": "因为它更便宜。"
+              },
+              {
+                "text": "I stayed home since it was raining.",
+                "explains": "因为下雨我待在家里。"
+              },
+              {
+                "text": "So that is why you were late.",
+                "explains": "所以这就是你迟到的原因。"
+              },
+              {
+                "text": "He missed the bus, so he walked.",
+                "explains": "他错过了公交，所以走着去了。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "agree_disagree",
+        "name": "同意反对",
+        "pages": [
+          {
+            "keySlug": "agree_disagree",
+            "keyType": "text",
+            "keyValue": "同意反对",
+            "note": "表达赞同与委婉反对：I agree with you 后接人或观点，I am afraid I disagree 更礼貌。",
+            "language": "en",
+            "words": [
+              {
+                "text": "I agree with you on that point.",
+                "explains": "在那一点上我同意你。"
+              },
+              {
+                "text": "That sounds like a good idea.",
+                "explains": "这听起来是个好主意。"
+              },
+              {
+                "text": "I am afraid I disagree.",
+                "explains": "恐怕我不同意。"
+              },
+              {
+                "text": "You have a point, but...",
+                "explains": "你说得有道理，但是……"
+              },
+              {
+                "text": "Let us agree to try it first.",
+                "explains": "我们先同意试一试吧。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "apology_thanks",
+        "name": "道歉感谢",
+        "pages": [
+          {
+            "keySlug": "apology_thanks",
+            "keyType": "text",
+            "keyValue": "道歉感谢",
+            "note": "礼貌回应感谢与道歉：sorry for doing 表抱歉，Thank you for 接名词或动名词。",
+            "language": "en",
+            "words": [
+              {
+                "text": "I am sorry for being late.",
+                "explains": "抱歉我迟到了。"
+              },
+              {
+                "text": "Thank you for your help.",
+                "explains": "谢谢你的帮助。"
+              },
+              {
+                "text": "It was very kind of you.",
+                "explains": "你真是太好了。"
+              },
+              {
+                "text": "Please excuse me for a moment.",
+                "explains": "请原谅我失陪一下。"
+              },
+              {
+                "text": "No worries at all.",
+                "explains": "完全没关系。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "suggestion_invite",
+        "name": "建议邀请",
+        "pages": [
+          {
+            "keySlug": "suggestion_invite",
+            "keyType": "text",
+            "keyValue": "建议邀请",
+            "note": "提出建议与邀请：How about 和 Why not 后接动名词或动词原形，Would you like to 接动词原形。",
+            "language": "en",
+            "words": [
+              {
+                "text": "How about going for a walk?",
+                "explains": "去散步怎么样？"
+              },
+              {
+                "text": "Would you like to join us for dinner?",
+                "explains": "你愿意来和我们一起吃晚饭吗？"
+              },
+              {
+                "text": "Why not take a short break?",
+                "explains": "为什么不休息一下呢？"
+              },
+              {
+                "text": "Let us meet at the park tomorrow.",
+                "explains": "我们明天在公园见吧。"
+              },
+              {
+                "text": "You should try this dish.",
+                "explains": "你应该尝尝这道菜。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shopping_restaurant",
+        "name": "购物餐厅",
+        "pages": [
+          {
+            "keySlug": "shopping_restaurant",
+            "keyType": "text",
+            "keyValue": "购物餐厅",
+            "note": "购物试衣与餐厅点餐的实用句：a table for two 表示两人桌，Keep the change 表示不用找零。",
+            "language": "en",
+            "words": [
+              {
+                "text": "Do you have this in a larger size?",
+                "explains": "这件有大一号的吗？"
+              },
+              {
+                "text": "I would like a table for two.",
+                "explains": "我想要一张两人桌。"
+              },
+              {
+                "text": "Could we see the menu, please?",
+                "explains": "请给我们看一下菜单好吗？"
+              },
+              {
+                "text": "Keep the change, please.",
+                "explains": "不用找零了。"
+              },
+              {
+                "text": "Can I pay by card?",
+                "explains": "可以刷卡吗？"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hospital_symptoms",
+        "name": "医院症状",
+        "pages": [
+          {
+            "keySlug": "hospital_symptoms",
+            "keyType": "text",
+            "keyValue": "医院症状",
+            "note": "描述身体不适与问诊：have had a sore throat since 表持续至今，hurts 用于身体部位。",
+            "language": "en",
+            "words": [
+              {
+                "text": "I have had a sore throat since Monday.",
+                "explains": "我从周一开始喉咙痛。"
+              },
+              {
+                "text": "My stomach hurts after meals.",
+                "explains": "我饭后胃疼。"
+              },
+              {
+                "text": "I cannot sleep well these days.",
+                "explains": "我这几天睡不好。"
+              },
+              {
+                "text": "Do I need to take this medicine daily?",
+                "explains": "我需要每天吃这个药吗？"
+              },
+              {
+                "text": "How long will it take to recover?",
+                "explains": "恢复需要多久？"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "travel_lodging",
+        "name": "旅行住宿",
+        "pages": [
+          {
+            "keySlug": "travel_lodging",
+            "keyType": "text",
+            "keyValue": "旅行住宿",
+            "note": "入住酒店与出行咨询：reservation under my name 表预订人，check-out 指退房。",
+            "language": "en",
+            "words": [
+              {
+                "text": "I have a reservation under my name.",
+                "explains": "我用我的名字预订了房间。"
+              },
+              {
+                "text": "Does the room include breakfast?",
+                "explains": "房间含早餐吗？"
+              },
+              {
+                "text": "What time is check-out?",
+                "explains": "几点退房？"
+              },
+              {
+                "text": "Is there a bus to the airport?",
+                "explains": "有去机场的公交吗？"
+              },
+              {
+                "text": "Could you recommend a good hotel?",
+                "explains": "你能推荐一家好酒店吗？"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "verbs_core_ext",
+    "name": "高频动词册",
+    "desc": "按易混搭配分章：make/do、take/get、keep/hold、bring/send、give/put、turn/look，每页讲用法区别并配原创例句",
+    "language": "en",
+    "chapters": [
+      {
+        "id": "make_do",
+        "name": "make 与 do",
+        "pages": [
+          {
+            "keySlug": "make_do",
+            "keyType": "text",
+            "keyValue": "make 与 do 常见搭配",
+            "note": "make 多指「制作、使变成、产生结果」；do 指「从事、完成」任务。make 后常接名词或 make sb do，do 多接工作和活动。",
+            "language": "en",
+            "words": [
+              {
+                "text": "make",
+                "explains": "v. 做；制作；使",
+                "phonetic": "/meɪk/",
+                "examples": [
+                  {
+                    "english": "She made a cake for her friend.",
+                    "chinese": "她给朋友做了一个蛋糕。"
+                  }
+                ]
+              },
+              {
+                "text": "do",
+                "explains": "v. 做；从事",
+                "phonetic": "/duː/",
+                "examples": [
+                  {
+                    "english": "Please do your homework before dinner.",
+                    "chinese": "请晚饭前做完作业。"
+                  }
+                ]
+              },
+              {
+                "text": "build",
+                "explains": "v. 建造；建立",
+                "phonetic": "/bɪld/",
+                "examples": [
+                  {
+                    "english": "They plan to build a bridge across the river.",
+                    "chinese": "他们计划在河上建一座桥。"
+                  }
+                ]
+              },
+              {
+                "text": "create",
+                "explains": "v. 创造",
+                "phonetic": "/kriˈeɪt/",
+                "examples": [
+                  {
+                    "english": "The artist created a new painting.",
+                    "chinese": "这位艺术家创作了一幅新画。"
+                  }
+                ]
+              },
+              {
+                "text": "produce",
+                "explains": "v. 生产；制造",
+                "phonetic": "/prəˈdjuːs/",
+                "examples": [
+                  {
+                    "english": "This factory produces bicycles.",
+                    "chinese": "这家工厂生产自行车。"
+                  }
+                ]
+              },
+              {
+                "text": "perform",
+                "explains": "v. 表演；执行",
+                "phonetic": "/pəˈfɔːm/",
+                "examples": [
+                  {
+                    "english": "The students will perform a short play.",
+                    "chinese": "学生们将表演一个小短剧。"
+                  }
+                ]
+              },
+              {
+                "text": "prepare",
+                "explains": "v. 准备",
+                "phonetic": "/prɪˈpeə/",
+                "examples": [
+                  {
+                    "english": "We prepared dinner for six guests.",
+                    "chinese": "我们为六位客人准备了晚餐。"
+                  }
+                ]
+              },
+              {
+                "text": "arrange",
+                "explains": "v. 安排；整理",
+                "phonetic": "/əˈreɪndʒ/",
+                "examples": [
+                  {
+                    "english": "She arranged the books on the shelf.",
+                    "chinese": "她把书整理到书架上。"
+                  }
+                ]
+              },
+              {
+                "text": "cause",
+                "explains": "v. 引起；导致",
+                "phonetic": "/kɔːz/",
+                "examples": [
+                  {
+                    "english": "Heavy rain caused the delay.",
+                    "chinese": "大雨导致了延误。"
+                  }
+                ]
+              },
+              {
+                "text": "manage",
+                "explains": "v. 管理；设法做到",
+                "phonetic": "/ˈmænɪdʒ/",
+                "examples": [
+                  {
+                    "english": "She manages a small team.",
+                    "chinese": "她管理着一个小团队。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "take_get",
+        "name": "take 与 get",
+        "pages": [
+          {
+            "keySlug": "take_get",
+            "keyType": "text",
+            "keyValue": "take 与 get 常见搭配",
+            "note": "take 强调「拿起、带走、花费」，get 强调「得到、到达、变得」。take 可接时间，get 后接形容词表状态变化。",
+            "language": "en",
+            "words": [
+              {
+                "text": "take",
+                "explains": "v. 拿；乘坐；花费",
+                "phonetic": "/teɪk/",
+                "examples": [
+                  {
+                    "english": "Please take an umbrella with you.",
+                    "chinese": "请带上一把伞。"
+                  }
+                ]
+              },
+              {
+                "text": "get",
+                "explains": "v. 得到；到达；变得",
+                "phonetic": "/ɡet/",
+                "examples": [
+                  {
+                    "english": "I got a letter from my cousin.",
+                    "chinese": "我收到了表兄的一封信。"
+                  }
+                ]
+              },
+              {
+                "text": "obtain",
+                "explains": "v. 获得（较正式）",
+                "phonetic": "/əbˈteɪn/",
+                "examples": [
+                  {
+                    "english": "You must obtain a permit first.",
+                    "chinese": "你必须先取得许可证。"
+                  }
+                ]
+              },
+              {
+                "text": "receive",
+                "explains": "v. 收到",
+                "phonetic": "/rɪˈsiːv/",
+                "examples": [
+                  {
+                    "english": "They received the package this morning.",
+                    "chinese": "他们今早收到了包裹。"
+                  }
+                ]
+              },
+              {
+                "text": "fetch",
+                "explains": "v. 去取来",
+                "phonetic": "/fetʃ/",
+                "examples": [
+                  {
+                    "english": "Could you fetch me some water?",
+                    "chinese": "你能去给我取点水吗？"
+                  }
+                ]
+              },
+              {
+                "text": "grab",
+                "explains": "v. 抓起；匆忙拿",
+                "phonetic": "/ɡræb/",
+                "examples": [
+                  {
+                    "english": "He grabbed his bag and ran out.",
+                    "chinese": "他抓起包跑了出去。"
+                  }
+                ]
+              },
+              {
+                "text": "pick",
+                "explains": "v. 挑选；摘",
+                "phonetic": "/pɪk/",
+                "examples": [
+                  {
+                    "english": "She picked a few fresh apples.",
+                    "chinese": "她摘了几个新鲜苹果。"
+                  }
+                ]
+              },
+              {
+                "text": "collect",
+                "explains": "v. 收集",
+                "phonetic": "/kəˈlekt/",
+                "examples": [
+                  {
+                    "english": "The children collected fallen leaves.",
+                    "chinese": "孩子们收集了落叶。"
+                  }
+                ]
+              },
+              {
+                "text": "capture",
+                "explains": "v. 捕捉；记录",
+                "phonetic": "/ˈkæptʃə/",
+                "examples": [
+                  {
+                    "english": "The photo captured a quiet street.",
+                    "chinese": "这张照片拍下了一条安静的街道。"
+                  }
+                ]
+              },
+              {
+                "text": "earn",
+                "explains": "v. 赚得；获得",
+                "phonetic": "/ɜːn/",
+                "examples": [
+                  {
+                    "english": "He earns money by fixing bikes.",
+                    "chinese": "他靠修自行车赚钱。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "keep_hold",
+        "name": "keep 与 hold",
+        "pages": [
+          {
+            "keySlug": "keep_hold",
+            "keyType": "text",
+            "keyValue": "keep 与 hold 常见搭配",
+            "note": "keep 强调「保持状态、持续拥有」，hold 强调「用手握住、托住、举行」。maintain 偏维护，retain 偏留住，preserve 偏保护。",
+            "language": "en",
+            "words": [
+              {
+                "text": "keep",
+                "explains": "v. 保持；保留",
+                "phonetic": "/kiːp/",
+                "examples": [
+                  {
+                    "english": "Keep the door closed, please.",
+                    "chinese": "请把门关着。"
+                  }
+                ]
+              },
+              {
+                "text": "hold",
+                "explains": "v. 握住；举行",
+                "phonetic": "/həʊld/",
+                "examples": [
+                  {
+                    "english": "She held the cup carefully.",
+                    "chinese": "她小心地端着杯子。"
+                  }
+                ]
+              },
+              {
+                "text": "maintain",
+                "explains": "v. 维持；保养",
+                "phonetic": "/meɪnˈteɪn/",
+                "examples": [
+                  {
+                    "english": "It is hard to maintain a routine.",
+                    "chinese": "保持规律很不容易。"
+                  }
+                ]
+              },
+              {
+                "text": "retain",
+                "explains": "v. 保留；记住",
+                "phonetic": "/rɪˈteɪn/",
+                "examples": [
+                  {
+                    "english": "The school retains its old building.",
+                    "chinese": "学校保留了老建筑。"
+                  }
+                ]
+              },
+              {
+                "text": "preserve",
+                "explains": "v. 保存；保护",
+                "phonetic": "/prɪˈzɜːv/",
+                "examples": [
+                  {
+                    "english": "We should preserve food in the fridge.",
+                    "chinese": "我们应该把食物放在冰箱里保存。"
+                  }
+                ]
+              },
+              {
+                "text": "store",
+                "explains": "v. 储存",
+                "phonetic": "/stɔː/",
+                "examples": [
+                  {
+                    "english": "Store the seeds in a dry box.",
+                    "chinese": "把种子储存在干燥的盒子里。"
+                  }
+                ]
+              },
+              {
+                "text": "protect",
+                "explains": "v. 保护",
+                "phonetic": "/prəˈtekt/",
+                "examples": [
+                  {
+                    "english": "Wear gloves to protect your hands.",
+                    "chinese": "戴上手套保护双手。"
+                  }
+                ]
+              },
+              {
+                "text": "reserve",
+                "explains": "v. 预订；保留",
+                "phonetic": "/rɪˈzɜːv/",
+                "examples": [
+                  {
+                    "english": "We reserved two seats by the window.",
+                    "chinese": "我们订了靠窗的两个座位。"
+                  }
+                ]
+              },
+              {
+                "text": "save",
+                "explains": "v. 节省；拯救",
+                "phonetic": "/seɪv/",
+                "examples": [
+                  {
+                    "english": "Using warm water saves energy.",
+                    "chinese": "用温水能节省能源。"
+                  }
+                ]
+              },
+              {
+                "text": "guard",
+                "explains": "v. 守卫；看守",
+                "phonetic": "/ɡɑːd/",
+                "examples": [
+                  {
+                    "english": "Two dogs guard the gate at night.",
+                    "chinese": "夜里两只狗看守大门。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bring_send",
+        "name": "bring 与 send",
+        "pages": [
+          {
+            "keySlug": "bring_send",
+            "keyType": "text",
+            "keyValue": "bring 与 send 常见搭配",
+            "note": "bring 是「带来（朝向说话处）」，take 是「带走」；send 强调通过邮寄或传递送达，deliver 强调送到目的地。",
+            "language": "en",
+            "words": [
+              {
+                "text": "bring",
+                "explains": "v. 带来",
+                "phonetic": "/brɪŋ/",
+                "examples": [
+                  {
+                    "english": "Please bring your notes to class.",
+                    "chinese": "请把笔记带到课堂。"
+                  }
+                ]
+              },
+              {
+                "text": "send",
+                "explains": "v. 寄送；派遣",
+                "phonetic": "/send/",
+                "examples": [
+                  {
+                    "english": "I will send the file this evening.",
+                    "chinese": "我今晚把文件发过去。"
+                  }
+                ]
+              },
+              {
+                "text": "deliver",
+                "explains": "v. 递送",
+                "phonetic": "/dɪˈlɪvə/",
+                "examples": [
+                  {
+                    "english": "The shop delivers goods in the morning.",
+                    "chinese": "商店上午送货。"
+                  }
+                ]
+              },
+              {
+                "text": "hand",
+                "explains": "v. 递给",
+                "phonetic": "/hænd/",
+                "examples": [
+                  {
+                    "english": "He handed me the receipt.",
+                    "chinese": "他把收据递给我。"
+                  }
+                ]
+              },
+              {
+                "text": "pass",
+                "explains": "v. 递过去；经过",
+                "phonetic": "/pɑːs/",
+                "examples": [
+                  {
+                    "english": "Could you pass me the salt?",
+                    "chinese": "能把盐递给我吗？"
+                  }
+                ]
+              },
+              {
+                "text": "return",
+                "explains": "v. 归还；返回",
+                "phonetic": "/rɪˈtɜːn/",
+                "examples": [
+                  {
+                    "english": "You must return the book on Friday.",
+                    "chinese": "你必须在周五归还这本书。"
+                  }
+                ]
+              },
+              {
+                "text": "offer",
+                "explains": "v. 提供；主动给予",
+                "phonetic": "/ˈɒfə/",
+                "examples": [
+                  {
+                    "english": "They offered us a ride home.",
+                    "chinese": "他们提出开车送我们回家。"
+                  }
+                ]
+              },
+              {
+                "text": "supply",
+                "explains": "v. 供应",
+                "phonetic": "/səˈplaɪ/",
+                "examples": [
+                  {
+                    "english": "The farm supplies fresh milk.",
+                    "chinese": "这家农场供应新鲜牛奶。"
+                  }
+                ]
+              },
+              {
+                "text": "carry",
+                "explains": "v. 携带",
+                "phonetic": "/ˈkæri/",
+                "examples": [
+                  {
+                    "english": "She carried the box upstairs.",
+                    "chinese": "她把箱子搬上楼。"
+                  }
+                ]
+              },
+              {
+                "text": "transfer",
+                "explains": "v. 转移；换乘",
+                "phonetic": "/trænsˈfɜː/",
+                "examples": [
+                  {
+                    "english": "We transfer to another train at noon.",
+                    "chinese": "我们中午换乘另一趟火车。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "give_put",
+        "name": "give 与 put",
+        "pages": [
+          {
+            "keySlug": "give_put",
+            "keyType": "text",
+            "keyValue": "give 与 put 常见搭配",
+            "note": "give 是「给予」，put/set/place 都表「放置」：put 最口语，set 偏摆放或设置，place 更正式；lay 强调平放铺开。",
+            "language": "en",
+            "words": [
+              {
+                "text": "give",
+                "explains": "v. 给",
+                "phonetic": "/ɡɪv/",
+                "examples": [
+                  {
+                    "english": "She gave him a warm smile.",
+                    "chinese": "她给了他一个温暖的微笑。"
+                  }
+                ]
+              },
+              {
+                "text": "put",
+                "explains": "v. 放",
+                "phonetic": "/pʊt/",
+                "examples": [
+                  {
+                    "english": "Put the keys on the table.",
+                    "chinese": "把钥匙放在桌上。"
+                  }
+                ]
+              },
+              {
+                "text": "set",
+                "explains": "v. 设置；摆放",
+                "phonetic": "/set/",
+                "examples": [
+                  {
+                    "english": "Set the alarm for seven.",
+                    "chinese": "把闹钟设到七点。"
+                  }
+                ]
+              },
+              {
+                "text": "place",
+                "explains": "v. 放置（较正式）",
+                "phonetic": "/pleɪs/",
+                "examples": [
+                  {
+                    "english": "Place the bowl in the center.",
+                    "chinese": "把碗放在中央。"
+                  }
+                ]
+              },
+              {
+                "text": "lay",
+                "explains": "v. 铺设；平放",
+                "phonetic": "/leɪ/",
+                "examples": [
+                  {
+                    "english": "He laid the cloth over the table.",
+                    "chinese": "他把布铺在桌上。"
+                  }
+                ]
+              },
+              {
+                "text": "drop",
+                "explains": "v. 掉落；放下",
+                "phonetic": "/drɒp/",
+                "examples": [
+                  {
+                    "english": "Do not drop the glass.",
+                    "chinese": "别把玻璃杯摔了。"
+                  }
+                ]
+              },
+              {
+                "text": "leave",
+                "explains": "v. 留下；离开",
+                "phonetic": "/liːv/",
+                "examples": [
+                  {
+                    "english": "Leave the ticket on the desk.",
+                    "chinese": "把票留在桌上。"
+                  }
+                ]
+              },
+              {
+                "text": "lend",
+                "explains": "v. 借出",
+                "phonetic": "/lend/",
+                "examples": [
+                  {
+                    "english": "Can you lend me a pen?",
+                    "chinese": "你能借我一支笔吗？"
+                  }
+                ]
+              },
+              {
+                "text": "donate",
+                "explains": "v. 捐赠",
+                "phonetic": "/dəʊˈneɪt/",
+                "examples": [
+                  {
+                    "english": "They donated books to the village school.",
+                    "chinese": "他们向村校捐赠了书籍。"
+                  }
+                ]
+              },
+              {
+                "text": "insert",
+                "explains": "v. 插入",
+                "phonetic": "/ɪnˈsɜːt/",
+                "examples": [
+                  {
+                    "english": "Insert the card into the machine.",
+                    "chinese": "把卡插入机器。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "turn_look",
+        "name": "turn 与 look",
+        "pages": [
+          {
+            "keySlug": "turn_look",
+            "keyType": "text",
+            "keyValue": "turn 与 look 常见搭配",
+            "note": "turn 表转动或转变，look 强调有意识地看，watch 强调观看过程，stare 是盯着看，glance 是快速一瞥，notice 是注意到。",
+            "language": "en",
+            "words": [
+              {
+                "text": "turn",
+                "explains": "v. 转动；转变",
+                "phonetic": "/tɜːn/",
+                "examples": [
+                  {
+                    "english": "Turn right at the next corner.",
+                    "chinese": "在下一个路口右转。"
+                  }
+                ]
+              },
+              {
+                "text": "look",
+                "explains": "v. 看",
+                "phonetic": "/lʊk/",
+                "examples": [
+                  {
+                    "english": "Look at the map before you go.",
+                    "chinese": "出发前看看地图。"
+                  }
+                ]
+              },
+              {
+                "text": "watch",
+                "explains": "v. 观看；注视",
+                "phonetic": "/wɒtʃ/",
+                "examples": [
+                  {
+                    "english": "We watched the match together.",
+                    "chinese": "我们一起看了比赛。"
+                  }
+                ]
+              },
+              {
+                "text": "stare",
+                "explains": "v. 盯着看",
+                "phonetic": "/steə/",
+                "examples": [
+                  {
+                    "english": "It is rude to stare at strangers.",
+                    "chinese": "盯着陌生人看是不礼貌的。"
+                  }
+                ]
+              },
+              {
+                "text": "glance",
+                "explains": "v. 瞥一眼",
+                "phonetic": "/ɡlɑːns/",
+                "examples": [
+                  {
+                    "english": "She glanced at her watch.",
+                    "chinese": "她瞥了一眼手表。"
+                  }
+                ]
+              },
+              {
+                "text": "notice",
+                "explains": "v. 注意到",
+                "phonetic": "/ˈnəʊtɪs/",
+                "examples": [
+                  {
+                    "english": "I noticed a small change in his voice.",
+                    "chinese": "我注意到他的声音有些变化。"
+                  }
+                ]
+              },
+              {
+                "text": "observe",
+                "explains": "v. 观察",
+                "phonetic": "/əbˈzɜːv/",
+                "examples": [
+                  {
+                    "english": "Scientists observe the stars at night.",
+                    "chinese": "科学家在夜间观察星星。"
+                  }
+                ]
+              },
+              {
+                "text": "focus",
+                "explains": "v. 集中；聚焦",
+                "phonetic": "/ˈfəʊkəs/",
+                "examples": [
+                  {
+                    "english": "Focus on one task at a time.",
+                    "chinese": "一次专注一项任务。"
+                  }
+                ]
+              },
+              {
+                "text": "review",
+                "explains": "v. 复习；回顾",
+                "phonetic": "/rɪˈvjuː/",
+                "examples": [
+                  {
+                    "english": "Review your notes before the test.",
+                    "chinese": "考试前复习笔记。"
+                  }
+                ]
+              },
+              {
+                "text": "examine",
+                "explains": "v. 检查",
+                "phonetic": "/ɪɡˈzæmɪn/",
+                "examples": [
+                  {
+                    "english": "The doctor examined my eyes.",
+                    "chinese": "医生检查了我的眼睛。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "confuse_ext",
+    "name": "易混词与形近词册",
+    "desc": "6 页 30 组高频易混词：形近词、易混动词、易混形容词与名词，每词附辨析笔记与原创例句",
+    "language": "en",
+    "chapters": [
+      {
+        "id": "similar_spelling",
+        "name": "形近词辨析",
+        "pages": [
+          {
+            "keySlug": "affect_effect",
+            "keyType": "text",
+            "keyValue": "affect 与 effect 等形近词",
+            "note": "形近词拼写只差一两个字母，词性和意思却不同。先看例句中的词性，再记住整组搭配。",
+            "language": "en",
+            "words": [
+              {
+                "text": "affect",
+                "explains": "v. 影响；感动",
+                "phonetic": "/əˈfekt/",
+                "note": "affect 多作动词「影响」；effect 多作名词「效果」，如 have an effect on。",
+                "examples": [
+                  {
+                    "english": "Lack of sleep can affect your memory.",
+                    "chinese": "睡眠不足会影响记忆。"
+                  }
+                ]
+              },
+              {
+                "text": "adopt",
+                "explains": "v. 采用；收养",
+                "phonetic": "/əˈdɒpt/",
+                "note": "adopt 是「采用/收养」；adapt 是「适应/改编」，注意元音位置不同。",
+                "examples": [
+                  {
+                    "english": "The team adopted a new method.",
+                    "chinese": "团队采用了新方法。"
+                  }
+                ]
+              },
+              {
+                "text": "principal",
+                "explains": "adj. 主要的；n. 校长",
+                "phonetic": "/ˈprɪnsəpl/",
+                "note": "principal 指「主要/校长」；principle 是「原则」，词尾不同。",
+                "examples": [
+                  {
+                    "english": "The principal idea is easy to follow.",
+                    "chinese": "主要观点很容易理解。"
+                  }
+                ]
+              },
+              {
+                "text": "desert",
+                "explains": "n. 沙漠；v. 抛弃",
+                "phonetic": "/ˈdezət/",
+                "note": "desert 是「沙漠」；dessert 多一个 s，是「甜点」。",
+                "examples": [
+                  {
+                    "english": "They crossed the desert by camel.",
+                    "chinese": "他们骑骆驼穿越沙漠。"
+                  }
+                ]
+              },
+              {
+                "text": "quiet",
+                "explains": "adj. 安静的",
+                "phonetic": "/ˈkwaɪət/",
+                "note": "quiet 是「安静」；quite 是「相当」，结尾字母顺序不同。",
+                "examples": [
+                  {
+                    "english": "The library stays quiet in the morning.",
+                    "chinese": "图书馆早上很安静。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "keySlug": "diary_dairy",
+            "keyType": "text",
+            "keyValue": "diary 与 dairy 等形近词",
+            "note": "继续区分拼写相近、读音易混的词。注意字母顺序与结尾形式，记词时连同短语一起记。",
+            "language": "en",
+            "words": [
+              {
+                "text": "adapt",
+                "explains": "v. 适应；改编",
+                "phonetic": "/əˈdæpt/",
+                "note": "adapt 是「适应/改编」；adopt 是「采用」，注意 o 与 a 的位置。",
+                "examples": [
+                  {
+                    "english": "Children adapt quickly to new schools.",
+                    "chinese": "孩子们很快适应新学校。"
+                  }
+                ]
+              },
+              {
+                "text": "diary",
+                "explains": "n. 日记",
+                "phonetic": "/ˈdaɪəri/",
+                "note": "diary 是「日记」；dairy 是「乳制品」，字母次序不同。",
+                "examples": [
+                  {
+                    "english": "She writes in her diary every night.",
+                    "chinese": "她每晚写日记。"
+                  }
+                ]
+              },
+              {
+                "text": "weather",
+                "explains": "n. 天气",
+                "phonetic": "/ˈweðə/",
+                "note": "weather 是「天气」；whether 是「是否」，结尾不同。",
+                "examples": [
+                  {
+                    "english": "The weather changes quickly in spring.",
+                    "chinese": "春天天气变化快。"
+                  }
+                ]
+              },
+              {
+                "text": "loose",
+                "explains": "adj. 松的",
+                "phonetic": "/luːs/",
+                "note": "loose 是形容词「松的」；lose 是动词「丢失」，少一个 o。",
+                "examples": [
+                  {
+                    "english": "This button is loose on my coat.",
+                    "chinese": "我外套上这颗扣子松了。"
+                  }
+                ]
+              },
+              {
+                "text": "principle",
+                "explains": "n. 原则",
+                "phonetic": "/ˈprɪnsəpl/",
+                "note": "principle 是「原则」；principal 是「主要/校长」。",
+                "examples": [
+                  {
+                    "english": "Honesty is an important principle.",
+                    "chinese": "诚实是重要原则。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "confusing_verbs",
+        "name": "易混动词",
+        "pages": [
+          {
+            "keySlug": "borrow_lend",
+            "keyType": "text",
+            "keyValue": "borrow 与 lend 等易混动词",
+            "note": "这些动词中文都译成「借」「躺」「升起」等，关键区别在动作方向与是否及物。",
+            "language": "en",
+            "words": [
+              {
+                "text": "borrow",
+                "explains": "v. 借入",
+                "phonetic": "/ˈbɒrəʊ/",
+                "note": "borrow 是「借入」，常与 from 连用；lend 是「借出」，常与 to 连用。",
+                "examples": [
+                  {
+                    "english": "I borrowed a book from the library.",
+                    "chinese": "我从图书馆借了一本书。"
+                  }
+                ]
+              },
+              {
+                "text": "lie",
+                "explains": "v. 躺；撒谎",
+                "phonetic": "/laɪ/",
+                "note": "lie 作「躺」时过去式是 lay；作「放」的 lay 过去式是 laid。",
+                "examples": [
+                  {
+                    "english": "He likes to lie on the grass.",
+                    "chinese": "他喜欢躺在草地上。"
+                  }
+                ]
+              },
+              {
+                "text": "rise",
+                "explains": "v. 上升",
+                "phonetic": "/raɪz/",
+                "note": "rise 不及物，后面不接宾语；raise 及物，必须接宾语。",
+                "examples": [
+                  {
+                    "english": "The sun rises in the east.",
+                    "chinese": "太阳从东方升起。"
+                  }
+                ]
+              },
+              {
+                "text": "sit",
+                "explains": "v. 坐",
+                "phonetic": "/sɪt/",
+                "note": "sit 是不及物动词「坐」；set 是及物动词「放置」，拼写和过去式都不同。",
+                "examples": [
+                  {
+                    "english": "Please sit down by the window.",
+                    "chinese": "请靠窗坐下。"
+                  }
+                ]
+              },
+              {
+                "text": "hear",
+                "explains": "v. 听见",
+                "phonetic": "/hɪə/",
+                "note": "hear 强调听见的结果；listen 强调听的动作，常与 to 连用。",
+                "examples": [
+                  {
+                    "english": "Can you hear the music outside?",
+                    "chinese": "你能听见外面的音乐吗？"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "keySlug": "raise_lay",
+            "keyType": "text",
+            "keyValue": "raise 与 lay 等易混动词",
+            "note": "继续区分及物与不及物、动作与结果。记动词时同时记住过去式和常见介词。",
+            "language": "en",
+            "words": [
+              {
+                "text": "raise",
+                "explains": "v. 举起；提高",
+                "phonetic": "/reɪz/",
+                "note": "raise 及物，后接宾语；rise 不及物，表示自行上升。",
+                "examples": [
+                  {
+                    "english": "Raise your hand if you know.",
+                    "chinese": "知道的话请举手。"
+                  }
+                ]
+              },
+              {
+                "text": "lay",
+                "explains": "v. 放置；铺设",
+                "phonetic": "/leɪ/",
+                "note": "lay 过去式是 laid；lie（躺）的过去式才是 lay。",
+                "examples": [
+                  {
+                    "english": "She laid the papers on the desk.",
+                    "chinese": "她把文件放在桌上。"
+                  }
+                ]
+              },
+              {
+                "text": "listen",
+                "explains": "v. 听（动作）",
+                "phonetic": "/ˈlɪsn/",
+                "note": "listen 常与 to 连用，强调动作；hear 强调听到结果。",
+                "examples": [
+                  {
+                    "english": "Listen to the teacher carefully.",
+                    "chinese": "认真听老师讲。"
+                  }
+                ]
+              },
+              {
+                "text": "lose",
+                "explains": "v. 丢失；输",
+                "phonetic": "/luːz/",
+                "note": "lose 是动词「丢失/输」；loose 是形容词「松的」。",
+                "examples": [
+                  {
+                    "english": "Do not lose your ticket.",
+                    "chinese": "别丢票。"
+                  }
+                ]
+              },
+              {
+                "text": "fall",
+                "explains": "v. 落下；跌倒",
+                "phonetic": "/fɔːl/",
+                "note": "fall 不及物，fall down 表跌倒；过去式是 fell。",
+                "examples": [
+                  {
+                    "english": "Leaves fall in autumn.",
+                    "chinese": "秋天树叶飘落。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "confusing_adjectives",
+        "name": "易混形容词与名词",
+        "pages": [
+          {
+            "keySlug": "economic_economical",
+            "keyType": "text",
+            "keyValue": "economic 与 economical 等易混词",
+            "note": "同一词根加不同后缀，意思分得更细：有的讲性质，有的讲节省，有的讲范围。",
+            "language": "en",
+            "words": [
+              {
+                "text": "economic",
+                "explains": "adj. 经济的",
+                "phonetic": "/ˌiːkəˈnɒmɪk/",
+                "note": "economic 侧重「经济的」；economical 侧重「节省的、划算的」。",
+                "examples": [
+                  {
+                    "english": "The country faces economic pressure.",
+                    "chinese": "国家面临经济压力。"
+                  }
+                ]
+              },
+              {
+                "text": "sensible",
+                "explains": "adj. 明智的",
+                "phonetic": "/ˈsensəbl/",
+                "note": "sensible 是「明智的」；sensitive 是「敏感的」。",
+                "examples": [
+                  {
+                    "english": "It was a sensible choice to wait.",
+                    "chinese": "等等是明智的选择。"
+                  }
+                ]
+              },
+              {
+                "text": "historic",
+                "explains": "adj. 有历史意义的",
+                "phonetic": "/hɪˈstɒrɪk/",
+                "note": "historic 表示「有历史意义的」；historical 表示「历史的、与历史有关的」。",
+                "examples": [
+                  {
+                    "english": "They signed the historic agreement today.",
+                    "chinese": "他们今天签署了具有历史意义的协议。"
+                  }
+                ]
+              },
+              {
+                "text": "considerable",
+                "explains": "adj. 相当大的",
+                "phonetic": "/kənˈsɪdərəbl/",
+                "note": "considerate 是「体贴的」；considerable 是「相当大的」，词尾不同。",
+                "examples": [
+                  {
+                    "english": "The project took a considerable amount of time.",
+                    "chinese": "这个项目花了相当多时间。"
+                  }
+                ]
+              },
+              {
+                "text": "imaginary",
+                "explains": "adj. 想象中的",
+                "phonetic": "/ɪˈmædʒɪnəri/",
+                "note": "imaginary 是「虚构的」；imaginative 是「富有想象力的」。",
+                "examples": [
+                  {
+                    "english": "The child told stories about an imaginary friend.",
+                    "chinese": "孩子讲着虚构朋友的故事。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "keySlug": "personal_personnel",
+            "keyType": "text",
+            "keyValue": "personal 与 personnel 等易混词",
+            "note": "最后一组易混词常出现在正式文体，注意名词、形容词词性及多出的字母。",
+            "language": "en",
+            "words": [
+              {
+                "text": "personal",
+                "explains": "adj. 个人的",
+                "phonetic": "/ˈpɜːsənl/",
+                "note": "personal 是「个人的」；personnel 是「人员」，多一个 n。",
+                "examples": [
+                  {
+                    "english": "This is my personal notebook.",
+                    "chinese": "这是我的个人笔记本。"
+                  }
+                ]
+              },
+              {
+                "text": "industrial",
+                "explains": "adj. 工业的",
+                "phonetic": "/ɪnˈdʌstriəl/",
+                "note": "industrial 是「工业的」；industrious 是「勤奋的」。",
+                "examples": [
+                  {
+                    "english": "The city has a large industrial area.",
+                    "chinese": "这座城市有大片工业区。"
+                  }
+                ]
+              },
+              {
+                "text": "successful",
+                "explains": "adj. 成功的",
+                "phonetic": "/səkˈsesfl/",
+                "note": "successful 是「成功的」；successive 是「连续的」。",
+                "examples": [
+                  {
+                    "english": "She is a successful designer.",
+                    "chinese": "她是一位成功的设计师。"
+                  }
+                ]
+              },
+              {
+                "text": "valuable",
+                "explains": "adj. 有价值的",
+                "phonetic": "/ˈvæljuəbl/",
+                "note": "valuable 是「有价值的」；invaluable 是「非常宝贵的」，不是否定意思。",
+                "examples": [
+                  {
+                    "english": "This old map is very valuable.",
+                    "chinese": "这张旧地图很有价值。"
+                  }
+                ]
+              },
+              {
+                "text": "continuous",
+                "explains": "adj. 持续的",
+                "phonetic": "/kənˈtɪnjuəs/",
+                "note": "continuous 强调不间断；continual 强调反复发生。",
+                "examples": [
+                  {
+                    "english": "The machine made a continuous noise.",
+                    "chinese": "机器发出连续的噪音。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "forms_ext",
+    "name": "词形变化与不规则变化册",
+    "desc": "名词复数规则与不规则变化、比较级规则与不规则变化、常见不规则动词三态，以及动词变名词和形容词变副词",
+    "language": "en",
+    "chapters": [
+      {
+        "id": "noun_plurals",
+        "name": "名词复数变化",
+        "pages": [
+          {
+            "keySlug": "noun_plural_regular",
+            "keyType": "text",
+            "keyValue": "名词复数 · 规则变化",
+            "note": "规则复数并非只加 -s：以 s/x/ch 结尾加 -es，辅音字母 + y 变 i 加 -es，部分 -f/-fe 变 -ves。",
+            "language": "en",
+            "words": [
+              {
+                "text": "box",
+                "explains": "n. 箱子【复数 boxes】",
+                "phonetic": "/bɒks/",
+                "note": "变化形态：box → boxes（以 x 结尾加 -es）",
+                "examples": [
+                  {
+                    "english": "Two boxes of books arrived today.",
+                    "chinese": "今天来了两箱书。"
+                  }
+                ]
+              },
+              {
+                "text": "bus",
+                "explains": "n. 公共汽车【复数 buses】",
+                "phonetic": "/bʌs/",
+                "note": "变化形态：bus → buses（以 s 结尾加 -es）",
+                "examples": [
+                  {
+                    "english": "The buses run every ten minutes.",
+                    "chinese": "公交车每十分钟一班。"
+                  }
+                ]
+              },
+              {
+                "text": "city",
+                "explains": "n. 城市【复数 cities】",
+                "phonetic": "/ˈsɪti/",
+                "note": "变化形态：city → cities（辅音字母 + y 变 i 加 -es）",
+                "examples": [
+                  {
+                    "english": "Many cities have similar problems.",
+                    "chinese": "许多城市有类似问题。"
+                  }
+                ]
+              },
+              {
+                "text": "leaf",
+                "explains": "n. 叶子【复数 leaves】",
+                "phonetic": "/liːf/",
+                "note": "变化形态：leaf → leaves（-f 变 -ves）",
+                "examples": [
+                  {
+                    "english": "The leaves turn yellow in autumn.",
+                    "chinese": "秋天叶子变黄。"
+                  }
+                ]
+              },
+              {
+                "text": "knife",
+                "explains": "n. 刀【复数 knives】",
+                "phonetic": "/naɪf/",
+                "note": "变化形态：knife → knives（-fe 变 -ves）",
+                "examples": [
+                  {
+                    "english": "The knives need sharpening.",
+                    "chinese": "这些刀需要磨。"
+                  }
+                ]
+              },
+              {
+                "text": "tomato",
+                "explains": "n. 番茄【复数 tomatoes】",
+                "phonetic": "/təˈmɑːtəʊ/",
+                "note": "变化形态：tomato → tomatoes（以 o 结尾加 -es）",
+                "examples": [
+                  {
+                    "english": "We picked ripe tomatoes.",
+                    "chinese": "我们摘了成熟的西红柿。"
+                  }
+                ]
+              },
+              {
+                "text": "hero",
+                "explains": "n. 英雄【复数 heroes】",
+                "phonetic": "/ˈhɪərəʊ/",
+                "note": "变化形态：hero → heroes（以 o 结尾加 -es）",
+                "examples": [
+                  {
+                    "english": "The firemen were heroes that day.",
+                    "chinese": "那天消防员是英雄。"
+                  }
+                ]
+              },
+              {
+                "text": "baby",
+                "explains": "n. 婴儿【复数 babies】",
+                "phonetic": "/ˈbeɪbi/",
+                "note": "变化形态：baby → babies（辅音字母 + y 变 i 加 -es）",
+                "examples": [
+                  {
+                    "english": "The babies slept peacefully.",
+                    "chinese": "婴儿们睡得很安稳。"
+                  }
+                ]
+              },
+              {
+                "text": "watch",
+                "explains": "n. 手表【复数 watches】",
+                "phonetic": "/wɒtʃ/",
+                "note": "变化形态：watch → watches（以 ch 结尾加 -es）",
+                "examples": [
+                  {
+                    "english": "My watch is five minutes fast.",
+                    "chinese": "我的表快了五分钟。"
+                  }
+                ]
+              },
+              {
+                "text": "party",
+                "explains": "n. 聚会【复数 parties】",
+                "phonetic": "/ˈpɑːti/",
+                "note": "变化形态：party → parties（辅音字母 + y 变 i 加 -es）",
+                "examples": [
+                  {
+                    "english": "They held two parties this month.",
+                    "chinese": "他们这个月办了两场聚会。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "keySlug": "noun_plural_irregular",
+            "keyType": "text",
+            "keyValue": "名词复数 · 不规则变化",
+            "note": "不规则复数要整组记：元音变化（man → men）、-en 后缀（child → children）、单复数同形（sheep/deer）以及外来词复数。",
+            "language": "en",
+            "words": [
+              {
+                "text": "man",
+                "explains": "n. 男人【复数 men】",
+                "phonetic": "/mæn/",
+                "note": "变化形态：man → men（元音字母 a 变 e）",
+                "examples": [
+                  {
+                    "english": "Two men repaired the roof.",
+                    "chinese": "两个男人修了屋顶。"
+                  }
+                ]
+              },
+              {
+                "text": "woman",
+                "explains": "n. 女人【复数 women】",
+                "phonetic": "/ˈwʊmən/",
+                "note": "变化形态：woman → women（元音变化）",
+                "examples": [
+                  {
+                    "english": "The women shared their notes.",
+                    "chinese": "女士们分享了笔记。"
+                  }
+                ]
+              },
+              {
+                "text": "child",
+                "explains": "n. 孩子【复数 children】",
+                "phonetic": "/tʃaɪld/",
+                "note": "变化形态：child → children（加 -ren 变成 children）",
+                "examples": [
+                  {
+                    "english": "The children played in the yard.",
+                    "chinese": "孩子们在院子里玩。"
+                  }
+                ]
+              },
+              {
+                "text": "foot",
+                "explains": "n. 脚【复数 feet】",
+                "phonetic": "/fʊt/",
+                "note": "变化形态：foot → feet（双 o 变双 e）",
+                "examples": [
+                  {
+                    "english": "The table has four feet.",
+                    "chinese": "桌子有四条腿。"
+                  }
+                ]
+              },
+              {
+                "text": "tooth",
+                "explains": "n. 牙齿【复数 teeth】",
+                "phonetic": "/tuːθ/",
+                "note": "变化形态：tooth → teeth（oo 变 ee）",
+                "examples": [
+                  {
+                    "english": "Brush your teeth twice a day.",
+                    "chinese": "每天刷牙两次。"
+                  }
+                ]
+              },
+              {
+                "text": "mouse",
+                "explains": "n. 老鼠【复数 mice】",
+                "phonetic": "/maʊs/",
+                "note": "变化形态：mouse → mice（元音变化）",
+                "examples": [
+                  {
+                    "english": "Two mice ran under the bed.",
+                    "chinese": "两只老鼠跑到床下。"
+                  }
+                ]
+              },
+              {
+                "text": "goose",
+                "explains": "n. 鹅【复数 geese】",
+                "phonetic": "/ɡuːs/",
+                "note": "变化形态：goose → geese（oo 变 ee）",
+                "examples": [
+                  {
+                    "english": "The geese flew over the lake.",
+                    "chinese": "鹅群飞过湖面。"
+                  }
+                ]
+              },
+              {
+                "text": "sheep",
+                "explains": "n. 绵羊【单复数同形】",
+                "phonetic": "/ʃiːp/",
+                "note": "变化形态：sheep → sheep（单复数同形）",
+                "examples": [
+                  {
+                    "english": "The sheep stayed in the field.",
+                    "chinese": "羊群待在田里。"
+                  }
+                ]
+              },
+              {
+                "text": "deer",
+                "explains": "n. 鹿【单复数同形】",
+                "phonetic": "/dɪə/",
+                "note": "变化形态：deer → deer（单复数同形）",
+                "examples": [
+                  {
+                    "english": "Several deer crossed the path.",
+                    "chinese": "几只鹿穿过小路。"
+                  }
+                ]
+              },
+              {
+                "text": "medium",
+                "explains": "n. 媒介【复数 media】",
+                "phonetic": "/ˈmiːdiəm/",
+                "note": "变化形态：medium → media（外来词复数）",
+                "examples": [
+                  {
+                    "english": "News media reported the event.",
+                    "chinese": "新闻媒体报道了此事。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "comparatives",
+        "name": "比较级与最高级",
+        "pages": [
+          {
+            "keySlug": "comparative_regular",
+            "keyType": "text",
+            "keyValue": "形容词比较级 · 规则变化",
+            "note": "短词一般加 -er/-est；重读闭音节双写末尾辅音（big → bigger）；辅音 + y 变 i 加 -er；多音节词前加 more/most。",
+            "language": "en",
+            "words": [
+              {
+                "text": "big",
+                "explains": "adj. 大的【bigger / biggest】",
+                "phonetic": "/bɪɡ/",
+                "note": "变化形态：big → bigger → biggest（双写 g）",
+                "examples": [
+                  {
+                    "english": "This room is bigger than mine.",
+                    "chinese": "这个房间比我的大。"
+                  }
+                ]
+              },
+              {
+                "text": "hot",
+                "explains": "adj. 热的【hotter / hottest】",
+                "phonetic": "/hɒt/",
+                "note": "变化形态：hot → hotter → hottest（双写 t）",
+                "examples": [
+                  {
+                    "english": "Today is hotter than yesterday.",
+                    "chinese": "今天比昨天更热。"
+                  }
+                ]
+              },
+              {
+                "text": "easy",
+                "explains": "adj. 容易的【easier / easiest】",
+                "phonetic": "/ˈiːzi/",
+                "note": "变化形态：easy → easier → easiest（y 变 i）",
+                "examples": [
+                  {
+                    "english": "This question is easier than it looks.",
+                    "chinese": "这个问题比看起来更容易。"
+                  }
+                ]
+              },
+              {
+                "text": "busy",
+                "explains": "adj. 忙的【busier / busiest】",
+                "phonetic": "/ˈbɪzi/",
+                "note": "变化形态：busy → busier → busiest（y 变 i）",
+                "examples": [
+                  {
+                    "english": "Friday is the busiest day of the week.",
+                    "chinese": "周五是一周中最忙的一天。"
+                  }
+                ]
+              },
+              {
+                "text": "gentle",
+                "explains": "adj. 温柔的【gentler / gentlest】",
+                "phonetic": "/ˈdʒentl/",
+                "note": "变化形态：gentle → gentler → gentlest（直接加 -er/-est）",
+                "examples": [
+                  {
+                    "english": "She spoke in a gentler voice.",
+                    "chinese": "她用更温柔的声音说话。"
+                  }
+                ]
+              },
+              {
+                "text": "simple",
+                "explains": "adj. 简单的【simpler / simplest】",
+                "phonetic": "/ˈsɪmpl/",
+                "note": "变化形态：simple → simpler → simplest（直接加 -er/-est）",
+                "examples": [
+                  {
+                    "english": "This is the simplest way to explain it.",
+                    "chinese": "这是最简单的解释方法。"
+                  }
+                ]
+              },
+              {
+                "text": "modern",
+                "explains": "adj. 现代的【more modern / most modern】",
+                "phonetic": "/ˈmɒdn/",
+                "note": "变化形态：modern → more modern → most modern（多音节前加 more/most）",
+                "examples": [
+                  {
+                    "english": "The new library is more modern than the old one.",
+                    "chinese": "新图书馆比旧馆更现代。"
+                  }
+                ]
+              },
+              {
+                "text": "clever",
+                "explains": "adj. 聪明的【cleverer / cleverest】",
+                "phonetic": "/ˈklevə/",
+                "note": "变化形态：clever → cleverer → cleverest（直接加 -er/-est）",
+                "examples": [
+                  {
+                    "english": "That was the cleverest answer I heard.",
+                    "chinese": "那是我听到的最聪明的回答。"
+                  }
+                ]
+              },
+              {
+                "text": "narrow",
+                "explains": "adj. 窄的【narrower / narrowest】",
+                "phonetic": "/ˈnærəʊ/",
+                "note": "变化形态：narrow → narrower → narrowest（直接加 -er/-est）",
+                "examples": [
+                  {
+                    "english": "The path gets narrower near the river.",
+                    "chinese": "靠近河边小路变窄了。"
+                  }
+                ]
+              },
+              {
+                "text": "thin",
+                "explains": "adj. 薄的；瘦的【thinner / thinnest】",
+                "phonetic": "/θɪn/",
+                "note": "变化形态：thin → thinner → thinnest（双写 n）",
+                "examples": [
+                  {
+                    "english": "Cut the bread into thinner slices.",
+                    "chinese": "把面包切成更薄的片。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "keySlug": "comparative_irregular",
+            "keyType": "text",
+            "keyValue": "比较级最高级 · 不规则变化",
+            "note": "不规则比较级需整体记忆：good/well → better → best，bad/ill → worse → worst，far 有两种形式，old 的 elder 多表长幼。",
+            "language": "en",
+            "words": [
+              {
+                "text": "good",
+                "explains": "adj. 好的【better / best】",
+                "phonetic": "/ɡʊd/",
+                "note": "变化形态：good → better → best",
+                "examples": [
+                  {
+                    "english": "This book is better than that one.",
+                    "chinese": "这本书比那本好。"
+                  }
+                ]
+              },
+              {
+                "text": "bad",
+                "explains": "adj. 坏的【worse / worst】",
+                "phonetic": "/bæd/",
+                "note": "变化形态：bad → worse → worst",
+                "examples": [
+                  {
+                    "english": "The weather got worse in the afternoon.",
+                    "chinese": "下午天气变糟了。"
+                  }
+                ]
+              },
+              {
+                "text": "ill",
+                "explains": "adj. 生病的【worse / worst】",
+                "phonetic": "/ɪl/",
+                "note": "变化形态：ill → worse → worst（与 bad 同形）",
+                "examples": [
+                  {
+                    "english": "He felt ill last night and worse this morning.",
+                    "chinese": "他昨晚不舒服，今早更严重。"
+                  }
+                ]
+              },
+              {
+                "text": "many",
+                "explains": "adj. 许多的【more / most】",
+                "phonetic": "/ˈmeni/",
+                "note": "变化形态：many → more → most（修饰可数名词）",
+                "examples": [
+                  {
+                    "english": "More people came than we expected.",
+                    "chinese": "来的人比我们预期的多。"
+                  }
+                ]
+              },
+              {
+                "text": "much",
+                "explains": "adj. 许多的【more / most】",
+                "phonetic": "/mʌtʃ/",
+                "note": "变化形态：much → more → most（修饰不可数名词）",
+                "examples": [
+                  {
+                    "english": "She spends more time reading.",
+                    "chinese": "她花更多时间阅读。"
+                  }
+                ]
+              },
+              {
+                "text": "little",
+                "explains": "adj. 少的【less / least】",
+                "phonetic": "/ˈlɪtl/",
+                "note": "变化形态：little → less → least",
+                "examples": [
+                  {
+                    "english": "There is less water in the bottle now.",
+                    "chinese": "瓶里的水现在更少了。"
+                  }
+                ]
+              },
+              {
+                "text": "far",
+                "explains": "adj. 远的【farther / further】",
+                "phonetic": "/fɑː/",
+                "note": "变化形态：far → farther/further → farthest/furthest（距离 farther，程度 further）",
+                "examples": [
+                  {
+                    "english": "The station is farther than I thought.",
+                    "chinese": "车站比我想的更远。"
+                  }
+                ]
+              },
+              {
+                "text": "old",
+                "explains": "adj. 老的【older/elder / oldest/eldest】",
+                "phonetic": "/əʊld/",
+                "note": "变化形态：old → older/elder → oldest/eldest（elder 多用于家庭成员长幼）",
+                "examples": [
+                  {
+                    "english": "My elder sister works in a hospital.",
+                    "chinese": "我姐姐在医院工作。"
+                  }
+                ]
+              },
+              {
+                "text": "late",
+                "explains": "adj. 晚的【later / latest】",
+                "phonetic": "/leɪt/",
+                "note": "变化形态：late → later → latest（later 也表「之后」）",
+                "examples": [
+                  {
+                    "english": "The latest train leaves at ten.",
+                    "chinese": "末班火车十点发车。"
+                  }
+                ]
+              },
+              {
+                "text": "well",
+                "explains": "adv. 好地【better / best】",
+                "phonetic": "/wel/",
+                "note": "变化形态：well → better → best（副词与 good 共用比较级）",
+                "examples": [
+                  {
+                    "english": "She sings better than before.",
+                    "chinese": "她唱得比以前好。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "irregular_verbs",
+        "name": "不规则动词变化",
+        "pages": [
+          {
+            "keySlug": "verbs_same_form",
+            "keyType": "text",
+            "keyValue": "不规则动词 · 三态同形",
+            "note": "这一组动词原形、过去式、过去分词拼写相同，主要靠语境和发音区分；read 拼写相同但过去式读音不同。",
+            "language": "en",
+            "words": [
+              {
+                "text": "put",
+                "explains": "v. 放【put-put-put】",
+                "phonetic": "/pʊt/",
+                "note": "变化形态：put → put → put（三态同形）",
+                "examples": [
+                  {
+                    "english": "Put the cup on the shelf.",
+                    "chinese": "把杯子放在架子上。"
+                  }
+                ]
+              },
+              {
+                "text": "cut",
+                "explains": "v. 切【cut-cut-cut】",
+                "phonetic": "/kʌt/",
+                "note": "变化形态：cut → cut → cut（三态同形）",
+                "examples": [
+                  {
+                    "english": "She cut the paper into stars.",
+                    "chinese": "她把纸剪成星星。"
+                  }
+                ]
+              },
+              {
+                "text": "hit",
+                "explains": "v. 击中【hit-hit-hit】",
+                "phonetic": "/hɪt/",
+                "note": "变化形态：hit → hit → hit（三态同形）",
+                "examples": [
+                  {
+                    "english": "The ball hit the window.",
+                    "chinese": "球打中了窗户。"
+                  }
+                ]
+              },
+              {
+                "text": "cost",
+                "explains": "v. 花费【cost-cost-cost】",
+                "phonetic": "/kɒst/",
+                "note": "变化形态：cost → cost → cost（三态同形）",
+                "examples": [
+                  {
+                    "english": "The repair cost fifty yuan.",
+                    "chinese": "修理花了五十元。"
+                  }
+                ]
+              },
+              {
+                "text": "let",
+                "explains": "v. 让【let-let-let】",
+                "phonetic": "/let/",
+                "note": "变化形态：let → let → let（三态同形）",
+                "examples": [
+                  {
+                    "english": "Let me help you with the bags.",
+                    "chinese": "让我帮你拿包。"
+                  }
+                ]
+              },
+              {
+                "text": "shut",
+                "explains": "v. 关闭【shut-shut-shut】",
+                "phonetic": "/ʃʌt/",
+                "note": "变化形态：shut → shut → shut（三态同形）",
+                "examples": [
+                  {
+                    "english": "Please shut the door quietly.",
+                    "chinese": "请轻轻关上门。"
+                  }
+                ]
+              },
+              {
+                "text": "spread",
+                "explains": "v. 铺开【spread-spread-spread】",
+                "phonetic": "/spred/",
+                "note": "变化形态：spread → spread → spread（三态同形）",
+                "examples": [
+                  {
+                    "english": "He spread butter on the bread.",
+                    "chinese": "他把黄油涂在面包上。"
+                  }
+                ]
+              },
+              {
+                "text": "split",
+                "explains": "v. 分开【split-split-split】",
+                "phonetic": "/splɪt/",
+                "note": "变化形态：split → split → split（三态同形）",
+                "examples": [
+                  {
+                    "english": "They split the bill at the restaurant.",
+                    "chinese": "他们在餐厅平摊了账单。"
+                  }
+                ]
+              },
+              {
+                "text": "hurt",
+                "explains": "v. 疼痛；伤害【hurt-hurt-hurt】",
+                "phonetic": "/hɜːt/",
+                "note": "变化形态：hurt → hurt → hurt（三态同形）",
+                "examples": [
+                  {
+                    "english": "My feet hurt after the long walk.",
+                    "chinese": "走了很久后我的脚疼。"
+                  }
+                ]
+              },
+              {
+                "text": "read",
+                "explains": "v. 读【read-read-read】",
+                "phonetic": "/riːd/",
+                "note": "变化形态：read → read → read（拼写不变，过去式读音变为 /red/）",
+                "examples": [
+                  {
+                    "english": "I read the note twice this morning.",
+                    "chinese": "今天早上我把便条读了两遍。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "keySlug": "verbs_three_forms",
+            "keyType": "text",
+            "keyValue": "不规则动词 · 三态变化",
+            "note": "这一组原形、过去式、过去分词各不相同，重点记过去分词，用于 have done 与被动语态。",
+            "language": "en",
+            "words": [
+              {
+                "text": "go",
+                "explains": "v. 去【go-went-gone】",
+                "phonetic": "/ɡəʊ/",
+                "note": "变化形态：go → went → gone",
+                "examples": [
+                  {
+                    "english": "They went to the park after lunch.",
+                    "chinese": "午饭后他们去了公园。"
+                  }
+                ]
+              },
+              {
+                "text": "see",
+                "explains": "v. 看见【see-saw-seen】",
+                "phonetic": "/siː/",
+                "note": "变化形态：see → saw → seen",
+                "examples": [
+                  {
+                    "english": "I have seen that film twice.",
+                    "chinese": "那部电影我看过两遍。"
+                  }
+                ]
+              },
+              {
+                "text": "take",
+                "explains": "v. 拿；乘【take-took-taken】",
+                "phonetic": "/teɪk/",
+                "note": "变化形态：take → took → taken",
+                "examples": [
+                  {
+                    "english": "She took a photo of the bridge.",
+                    "chinese": "她拍了桥的照片。"
+                  }
+                ]
+              },
+              {
+                "text": "write",
+                "explains": "v. 写【write-wrote-written】",
+                "phonetic": "/raɪt/",
+                "note": "变化形态：write → wrote → written",
+                "examples": [
+                  {
+                    "english": "He wrote a letter to his teacher.",
+                    "chinese": "他给老师写了一封信。"
+                  }
+                ]
+              },
+              {
+                "text": "speak",
+                "explains": "v. 说话【speak-spoke-spoken】",
+                "phonetic": "/spiːk/",
+                "note": "变化形态：speak → spoke → spoken",
+                "examples": [
+                  {
+                    "english": "The guest spoke about his hometown.",
+                    "chinese": "客人谈起了他的家乡。"
+                  }
+                ]
+              },
+              {
+                "text": "begin",
+                "explains": "v. 开始【begin-began-begun】",
+                "phonetic": "/bɪˈɡɪn/",
+                "note": "变化形态：begin → began → begun",
+                "examples": [
+                  {
+                    "english": "The concert began at seven.",
+                    "chinese": "音乐会七点开始。"
+                  }
+                ]
+              },
+              {
+                "text": "drive",
+                "explains": "v. 驾驶【drive-drove-driven】",
+                "phonetic": "/draɪv/",
+                "note": "变化形态：drive → drove → driven",
+                "examples": [
+                  {
+                    "english": "She drove us to the station.",
+                    "chinese": "她开车送我们去车站。"
+                  }
+                ]
+              },
+              {
+                "text": "choose",
+                "explains": "v. 选择【choose-chose-chosen】",
+                "phonetic": "/tʃuːz/",
+                "note": "变化形态：choose → chose → chosen",
+                "examples": [
+                  {
+                    "english": "They chose a quiet place to rest.",
+                    "chinese": "他们选了安静的地方休息。"
+                  }
+                ]
+              },
+              {
+                "text": "break",
+                "explains": "v. 打破【break-broke-broken】",
+                "phonetic": "/breɪk/",
+                "note": "变化形态：break → broke → broken",
+                "examples": [
+                  {
+                    "english": "The child broke the cup by mistake.",
+                    "chinese": "孩子不小心打碎了杯子。"
+                  }
+                ]
+              },
+              {
+                "text": "steal",
+                "explains": "v. 偷【steal-stole-stolen】",
+                "phonetic": "/stiːl/",
+                "note": "变化形态：steal → stole → stolen",
+                "examples": [
+                  {
+                    "english": "Someone stole his bike last week.",
+                    "chinese": "上周有人偷了他的自行车。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "word_derivation",
+        "name": "词形转换",
+        "pages": [
+          {
+            "keySlug": "verb_to_noun",
+            "keyType": "text",
+            "keyValue": "词性转换 · 动词变名词",
+            "note": "动词变名词常见后缀：-sion/-tion、-ment、-al、-ance。先记住整组，再注意拼写变化。",
+            "language": "en",
+            "words": [
+              {
+                "text": "decide",
+                "explains": "v. 决定【名词 decision】",
+                "phonetic": "/dɪˈsaɪd/",
+                "note": "变化形态：decide → decision（去 -e 加 -sion）",
+                "examples": [
+                  {
+                    "english": "We need to make a decision soon.",
+                    "chinese": "我们需要尽快做决定。"
+                  }
+                ]
+              },
+              {
+                "text": "invite",
+                "explains": "v. 邀请【名词 invitation】",
+                "phonetic": "/ɪnˈvaɪt/",
+                "note": "变化形态：invite → invitation（加 -ation）",
+                "examples": [
+                  {
+                    "english": "She sent me an invitation to the party.",
+                    "chinese": "她给我发了聚会邀请。"
+                  }
+                ]
+              },
+              {
+                "text": "explain",
+                "explains": "v. 解释【名词 explanation】",
+                "phonetic": "/ɪkˈspleɪn/",
+                "note": "变化形态：explain → explanation（说明：explain 变 explanation 时隐含 i 去掉）",
+                "examples": [
+                  {
+                    "english": "His explanation was clear and short.",
+                    "chinese": "他的解释清楚简短。"
+                  }
+                ]
+              },
+              {
+                "text": "discuss",
+                "explains": "v. 讨论【名词 discussion】",
+                "phonetic": "/dɪˈskʌs/",
+                "note": "变化形态：discuss → discussion（加 -ion）",
+                "examples": [
+                  {
+                    "english": "We had a long discussion about the plan.",
+                    "chinese": "我们就这个计划讨论了很久。"
+                  }
+                ]
+              },
+              {
+                "text": "describe",
+                "explains": "v. 描述【名词 description】",
+                "phonetic": "/dɪˈskraɪb/",
+                "note": "变化形态：describe → description（-be 变 -ption）",
+                "examples": [
+                  {
+                    "english": "The description matches the photo.",
+                    "chinese": "描述与照片相符。"
+                  }
+                ]
+              },
+              {
+                "text": "arrive",
+                "explains": "v. 到达【名词 arrival】",
+                "phonetic": "/əˈraɪv/",
+                "note": "变化形态：arrive → arrival（-ve 变 -val）",
+                "examples": [
+                  {
+                    "english": "Their arrival was delayed by snow.",
+                    "chinese": "他们的到达因雪延误。"
+                  }
+                ]
+              },
+              {
+                "text": "depart",
+                "explains": "v. 出发【名词 departure】",
+                "phonetic": "/dɪˈpɑːt/",
+                "note": "变化形态：depart → departure（加 -ure）",
+                "examples": [
+                  {
+                    "english": "The departure gate changed to five.",
+                    "chinese": "登机口改到了5号。"
+                  }
+                ]
+              },
+              {
+                "text": "select",
+                "explains": "v. 选择【名词 selection】",
+                "phonetic": "/sɪˈlekt/",
+                "note": "变化形态：select → selection（加 -ion）",
+                "examples": [
+                  {
+                    "english": "The shop offers a wide selection of fruit.",
+                    "chinese": "这家店提供丰富的果蔬选择。"
+                  }
+                ]
+              },
+              {
+                "text": "celebrate",
+                "explains": "v. 庆祝【名词 celebration】",
+                "phonetic": "/ˈselɪbreɪt/",
+                "note": "变化形态：celebrate → celebration（去 -e 加 -ion）",
+                "examples": [
+                  {
+                    "english": "The celebration lasted until midnight.",
+                    "chinese": "庆祝活动持续到午夜。"
+                  }
+                ]
+              },
+              {
+                "text": "agree",
+                "explains": "v. 同意【名词 agreement】",
+                "phonetic": "/əˈɡriː/",
+                "note": "变化形态：agree → agreement（加 -ment）",
+                "examples": [
+                  {
+                    "english": "They finally reached an agreement.",
+                    "chinese": "他们最终达成了一致。"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "keySlug": "adj_to_adverb",
+            "keyType": "text",
+            "keyValue": "词性转换 · 形容词变副词",
+            "note": "形容词变副词通常加 -ly：辅音 + y 变 i 加 -ly；-le 结尾去 e 加 -y；true 变 truly 去 e。",
+            "language": "en",
+            "words": [
+              {
+                "text": "quick",
+                "explains": "adj. 快的【副词 quickly】",
+                "phonetic": "/kwɪk/",
+                "note": "变化形态：quick → quickly（加 -ly）",
+                "examples": [
+                  {
+                    "english": "She quickly finished her homework.",
+                    "chinese": "她很快完成了作业。"
+                  }
+                ]
+              },
+              {
+                "text": "serious",
+                "explains": "adj. 严肃的【副词 seriously】",
+                "phonetic": "/ˈsɪəriəs/",
+                "note": "变化形态：serious → seriously（加 -ly）",
+                "examples": [
+                  {
+                    "english": "He spoke seriously about the problem.",
+                    "chinese": "他严肃地谈起了这个问题。"
+                  }
+                ]
+              },
+              {
+                "text": "careful",
+                "explains": "adj. 仔细的【副词 carefully】",
+                "phonetic": "/ˈkeəfl/",
+                "note": "变化形态：careful → carefully（加 -ly）",
+                "examples": [
+                  {
+                    "english": "Read the instructions carefully.",
+                    "chinese": "仔细阅读说明。"
+                  }
+                ]
+              },
+              {
+                "text": "happy",
+                "explains": "adj. 快乐的【副词 happily】",
+                "phonetic": "/ˈhæpi/",
+                "note": "变化形态：happy → happily（y 变 i 加 -ly）",
+                "examples": [
+                  {
+                    "english": "The children played happily in the yard.",
+                    "chinese": "孩子们在院子里快乐地玩耍。"
+                  }
+                ]
+              },
+              {
+                "text": "rapid",
+                "explains": "adj. 迅速的【副词 rapidly】",
+                "phonetic": "/ˈræpɪd/",
+                "note": "变化形态：rapid → rapidly（加 -ly）",
+                "examples": [
+                  {
+                    "english": "The water level rose rapidly.",
+                    "chinese": "水位迅速上升。"
+                  }
+                ]
+              },
+              {
+                "text": "final",
+                "explains": "adj. 最终的【副词 finally】",
+                "phonetic": "/ˈfaɪnl/",
+                "note": "变化形态：final → finally（加 -ly）",
+                "examples": [
+                  {
+                    "english": "We finally reached the top of the hill.",
+                    "chinese": "我们终于到达了山顶。"
+                  }
+                ]
+              },
+              {
+                "text": "basic",
+                "explains": "adj. 基本的【副词 basically】",
+                "phonetic": "/ˈbeɪsɪk/",
+                "note": "变化形态：basic → basically（加 -ally）",
+                "examples": [
+                  {
+                    "english": "Basically, the plan is simple.",
+                    "chinese": "基本上，这个计划很简单。"
+                  }
+                ]
+              },
+              {
+                "text": "true",
+                "explains": "adj. 真实的【副词 truly】",
+                "phonetic": "/truː/",
+                "note": "变化形态：true → truly（去 -e 加 -ly）",
+                "examples": [
+                  {
+                    "english": "She was truly surprised by the gift.",
+                    "chinese": "她对这份礼物真的很惊讶。"
+                  }
+                ]
+              },
+              {
+                "text": "whole",
+                "explains": "adj. 全部的【副词 wholly】",
+                "phonetic": "/həʊl/",
+                "note": "变化形态：whole → wholly（加 -ly，注意拼写 wholly）",
+                "examples": [
+                  {
+                    "english": "The building was wholly redesigned.",
+                    "chinese": "这座建筑被彻底重新设计。"
+                  }
+                ]
+              },
+              {
+                "text": "dramatic",
+                "explains": "adj. 戏剧性的【副词 dramatically】",
+                "phonetic": "/drəˈmætɪk/",
+                "note": "变化形态：dramatic → dramatically（加 -ally）",
+                "examples": [
+                  {
+                    "english": "The weather changed dramatically in an hour.",
+                    "chinese": "天气一小时内急剧变化。"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

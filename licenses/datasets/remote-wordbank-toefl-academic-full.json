@@ -1,0 +1,21 @@
+{
+  "id": "wordbank:remote-toefl-academic-full",
+  "kind": "wordbank",
+  "files": [
+    "content-remote/wordbanks/toefl-academic.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": false,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "托福学术场景 L1 远程扩充完整版：前 300 条沿用 public/wordbanks/toefl-academic.json 项目既有学术词库原条目（内容与顺序未变），后 300 条为项目新编学术核心词条与自写例句及中文释义，非官方指定词表，AI 辅助起草后人工审校，仅作 L1 远程按需发布、尚未申请商店放行。"
+}

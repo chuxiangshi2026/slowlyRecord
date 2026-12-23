@@ -102,6 +102,11 @@
           {{ entry.mnemonic }}
         </div>
 
+        <div class="entry-peg-line" :title="entryStoryText(entry)">
+          <span class="peg-chain-label">数字桩</span>
+          <span>{{ entryPegLine(entry) }}</span>
+        </div>
+
         <!-- 标签行 -->
         <div class="entry-tags-line">
           <el-tag
@@ -124,6 +129,7 @@
         <!-- 操作按钮（inline icon + tooltip） -->
         <div class="operate">
           <div class="operate-group">
+            <button type="button" class="recall-entry-btn" @click="handleRecall(entry)">整串回忆</button>
             <el-tooltip class="box-item" effect="dark" content="图片联想" placement="top" popper-class="small-tooltip">
               <el-icon class="iconHover" :size="20" @click="handleImageAssociation(entry)"><Picture /></el-icon>
             </el-tooltip>
@@ -238,6 +244,10 @@
             <el-icon><Warning /></el-icon>
             {{ validationResult.message }}
           </div>
+          <div v-if="entryFormChain.length" class="form-peg-preview">
+            <NumberPegChain :chain="entryFormChain" />
+            <p>{{ pegStoryText(entryFormChain) }}</p>
+          </div>
         </el-form-item>
         <el-form-item label="助记">
           <el-input
@@ -248,11 +258,18 @@
             maxlength="200"
             show-word-limit
           />
-          <div v-if="entryForm.kind === 'pi'" class="mnemonic-example-tip">
-            <el-button link type="primary" size="small" @click="fillMnemonicExample">
+          <div v-if="entryForm.kind === 'pi' || aiAssistantEnabled" class="mnemonic-example-tip">
+            <el-button v-if="entryForm.kind === 'pi'" link type="primary" size="small" @click="fillMnemonicExample">
               <el-icon><MagicStick /></el-icon>
               填入示例谐音
             </el-button>
+            <AiInlineAction
+              v-if="aiAssistantEnabled"
+              label="AI 编成故事"
+              :loading="generatingMnemonic"
+              data-testid="number-ai-mnemonic"
+              @click="generateAiMnemonic"
+            />
           </div>
         </el-form-item>
         <el-form-item label="标签">
@@ -286,7 +303,7 @@
       </el-form>
       <template #footer>
         <el-button @click="showAddDialog = false">取消</el-button>
-        <el-button type="primary" @click="saveEntry" :disabled="!canSave">
+        <el-button type="primary" @click="saveEntry" :disabled="!canSave || savingEntry">
           保存
         </el-button>
       </template>
@@ -333,9 +350,20 @@ import {
   validateNumber,
   getEntryKind,
   buildEntriesExportJson,
+  parseEntriesImportJson,
 } from '@/utils/number-memory-format';
 import {getEntryLevel, isDue} from '@/utils/number-memory-srs';
 import {getMnemonicExample} from '@/utils/number-mnemonic-data';
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled';
+import { generateMnemonicText } from '@/utils/ai-assist';
+import { getAiAccessStatus } from '@/utils/ai-access';
+import {
+  buildNumberPegChain,
+  buildPegMnemonicPrompt,
+  pegStoryText,
+  type NumberPegDisplay,
+} from '@/utils/number-memory-peg';
+import NumberPegChain from './components/NumberPegChain.vue';
 
 // 导入子组件
 import ImageAssociationDialog from './components/ImageAssociationDialog.vue';
@@ -513,53 +541,80 @@ function goBack() {
 
 // 去训练
 function goToTraining() {
-  router.push('/number-memory/training');
+  router.push('/number-memory/recall');
 }
 
-// 保存条目
-async function saveEntry() {
-  // 校验不通过时仅提示，不阻断保存
-  const validation = validateNumber(entryForm.value.numbers, entryForm.value.kind);
-  if (!validation.valid) {
-    ElMessage.warning(validation.message || '格式可能有误，仍允许保存');
-  }
+function chainForNumbers(numbers: string): NumberPegDisplay[] {
+  return buildNumberPegChain(numbers, store.associations || []);
+}
 
-  if (editingEntry.value) {
-    // 更新
-    const updated: NumberMemoryEntry = {
-      ...editingEntry.value,
-      title: entryForm.value.title.trim(),
-      numbers: entryForm.value.numbers.trim(),
-      kind: entryForm.value.kind,
-      tags: entryForm.value.tags,
-      description: entryForm.value.description?.trim(),
-      mnemonic: entryForm.value.mnemonic?.trim()
-    };
-    const result = await store.updateEntryItem(updated);
-    if (result.ok) {
-      ElMessage.success('更新成功');
-      showAddDialog.value = false;
-      resetForm();
-    } else {
-      ElMessage.error('更新失败');
+function entryPegLine(entry: NumberMemoryEntry): string {
+  return chainForNumbers(entry.numbers).map(item => `${item.number}·${item.label}`).join('  ');
+}
+
+function entryStoryText(entry: NumberMemoryEntry): string {
+  return entry.mnemonic || pegStoryText(chainForNumbers(entry.numbers));
+}
+
+function handleRecall(entry: NumberMemoryEntry) {
+  router.push({ path: '/number-memory/recall', query: { entryId: entry._id } });
+}
+
+const savingEntry = ref(false);
+
+// 保存条目（带防重复提交锁）
+async function saveEntry() {
+  if (savingEntry.value || !canSave.value) return;
+  savingEntry.value = true;
+  try {
+    // 校验不通过时仅提示，不阻断保存
+    const validation = validateNumber(entryForm.value.numbers, entryForm.value.kind);
+    if (!validation.valid) {
+      ElMessage.warning(validation.message || '格式可能有误，仍允许保存');
     }
-  } else {
-    // 新增
-    const result = await store.addEntry(
-      entryForm.value.title.trim(),
-      entryForm.value.numbers.trim(),
-      entryForm.value.tags,
-      entryForm.value.description?.trim(),
-      entryForm.value.kind,
-      entryForm.value.mnemonic?.trim()
-    );
-    if (result.ok) {
-      ElMessage.success('添加成功');
-      showAddDialog.value = false;
-      resetForm();
+
+    if (editingEntry.value) {
+      // 更新：基于最新 store 数据带上最新 _rev，减少冲突
+      const latest = store.entries.find(e => e._id === editingEntry.value!._id);
+      const updated: NumberMemoryEntry = {
+        ...(latest || editingEntry.value),
+        title: entryForm.value.title.trim(),
+        numbers: entryForm.value.numbers.trim(),
+        kind: entryForm.value.kind,
+        tags: entryForm.value.tags,
+        description: entryForm.value.description?.trim(),
+        mnemonic: entryForm.value.mnemonic?.trim()
+      };
+      const result = await store.updateEntryItem(updated);
+      if (result.ok) {
+        ElMessage.success('更新成功');
+        showAddDialog.value = false;
+        resetForm();
+      } else {
+        ElMessage.error('更新失败，请重试');
+      }
     } else {
-      ElMessage.error('添加失败');
+      // 新增
+      const result = await store.addEntry(
+        entryForm.value.title.trim(),
+        entryForm.value.numbers.trim(),
+        entryForm.value.tags,
+        entryForm.value.description?.trim(),
+        entryForm.value.kind,
+        entryForm.value.mnemonic?.trim()
+      );
+      if (result.ok) {
+        ElMessage.success('添加成功');
+        showAddDialog.value = false;
+        resetForm();
+      } else {
+        ElMessage.error('添加失败，请重试');
+      }
     }
+  } catch (error) {
+    ElMessage.error(error instanceof Error ? error.message : '保存失败');
+  } finally {
+    savingEntry.value = false;
   }
 }
 
@@ -591,6 +646,34 @@ function handleEdit(entry: NumberMemoryEntry) {
 }
 
 // 填入谐音示例
+const aiAssistantEnabled = useAiAssistantEnabled();
+const generatingMnemonic = ref(false);
+const entryFormChain = computed(() => chainForNumbers(entryForm.value.numbers));
+
+async function generateAiMnemonic() {
+  const numbers = entryForm.value.numbers?.trim();
+  if (!numbers) {
+    ElMessage.warning('请先填写数字');
+    return;
+  }
+  if (generatingMnemonic.value) return;
+  generatingMnemonic.value = true;
+  try {
+    if (getAiAccessStatus().customAiReady) {
+      entryForm.value.mnemonic = await generateMnemonicText(
+        buildPegMnemonicPrompt(entryForm.value.title, numbers, entryFormChain.value),
+      );
+    } else {
+      entryForm.value.mnemonic = pegStoryText(entryFormChain.value);
+      ElMessage.info('已按当前数字桩更新故事');
+    }
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || 'AI 助记生成失败');
+  } finally {
+    generatingMnemonic.value = false;
+  }
+}
+
 function fillMnemonicExample() {
   const example = getMnemonicExample(entryForm.value.kind, entryForm.value.numbers);
   if (example) {
@@ -693,38 +776,52 @@ const handleExportJson = () => {
   ElMessage.success(`已导出 ${filteredEntries.value.length} 条条目`);
 };
 
-// 处理导入文件选择
+// 处理导入文件选择：只新增不覆盖已有条目，重复/无效项跳过并如实反馈计数
 const handleImportFileChange = async (e: Event) => {
   const input = e.target as HTMLInputElement;
   const file = input.files?.[0];
   if (!file) return;
 
   try {
-    const text = await file.text();
-    const data = JSON.parse(text);
-
-    if (!Array.isArray(data)) {
-      throw new Error('文件格式错误：根节点必须是数组');
+    if (file.size > 10 * 1024 * 1024) {
+      throw new Error('文件过大（上限 10MB）');
     }
+    const text = await file.text();
+    // 先刷新最新条目做去重比对，避免把刚保存或同步来的条目重复导入
+    await store.loadEntries();
+    const parsed = parseEntriesImportJson(text, store.entries);
 
     let successCount = 0;
-    for (const item of data) {
-      const title = String(item.title || '').trim();
-      const numbers = String(item.numbers || '').trim();
-      if (!title || !numbers) continue;
-
-      const tags = Array.isArray(item.tags) ? item.tags.map(String).filter(Boolean) : [];
-      const description = item.description ? String(item.description).trim() : undefined;
-      const kind = item.kind || 'custom';
-      const mnemonic = item.mnemonic ? String(item.mnemonic).trim() : undefined;
-
-      const result = await store.addEntry(title, numbers, tags, description, kind, mnemonic);
-      if (result.ok) {
-        successCount++;
+    let failCount = 0;
+    for (const item of parsed.items) {
+      try {
+        const result = await store.addEntry(
+          item.title,
+          item.numbers,
+          item.tags,
+          item.description,
+          item.kind,
+          item.mnemonic,
+        );
+        if (result.ok) successCount++;
+        else failCount++;
+      } catch {
+        failCount++;
       }
     }
 
-    ElMessage.success(`成功导入 ${successCount} 条条目`);
+    const parts = [`成功导入 ${successCount} 条`];
+    if (parsed.duplicateCount > 0) parts.push(`跳过重复 ${parsed.duplicateCount} 条（已有数据未改动）`);
+    if (parsed.invalidCount > 0) parts.push(`跳过无效 ${parsed.invalidCount} 条`);
+    if (failCount > 0) parts.push(`写入失败 ${failCount} 条`);
+
+    if (successCount > 0 && failCount === 0) {
+      ElMessage.success(parts.join('，'));
+    } else if (failCount > 0) {
+      ElMessage.warning(parts.join('，') + '，可重试导入');
+    } else {
+      ElMessage.warning(parts.join('，') + '，没有新增条目');
+    }
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : '导入失败');
   } finally {
@@ -1018,6 +1115,19 @@ watch(
     word-break: break-all;
   }
 
+  .entry-peg-line {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: -2px 0 10px;
+    color: var(--utools-text-secondary);
+    font-size: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    .peg-chain-label { flex-shrink: 0; color: var(--utools-primary); font-weight: 600; }
+  }
+
   .entry-tags-line {
     display: flex;
     flex-wrap: wrap;
@@ -1097,6 +1207,21 @@ watch(
 }
 
 // 表单校验提示
+.form-peg-preview {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--utools-bg-secondary);
+  p { margin: 8px 0 0; font-size: 12px; color: var(--utools-text-secondary); line-height: 1.6; }
+}
+
+.recall-entry-btn {
+  margin-right: 6px; padding: 4px 6px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--utools-primary); font-size: 14px; font-weight: 600; cursor: pointer;
+  &:hover { background: var(--utools-primary-light); }
+}
+
 .validation-tip {
   margin-top: 4px;
   font-size: 12px;

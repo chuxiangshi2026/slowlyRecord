@@ -28,6 +28,11 @@
       "type": "stdio",
       "command": "/mnt/c/Users/skj/AppData/Local/Programs/Python/Python310/Scripts/winremote-mcp.exe",
       "args": ["--transport", "stdio"]
+    },
+    "slowrecap_content": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["scripts/mcp/content-author-server.mjs"]
     }
   }
 }

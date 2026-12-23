@@ -157,6 +157,7 @@ const store = useNumberMemoryStore();
 const blankCount = ref(3);
 const showPromptsPanel = ref(false);
 const showAnswers = ref(false);
+const reviewed = ref(false);
 
 // 练习项
 interface ExerciseItem {
@@ -219,6 +220,7 @@ function generateNewExercise() {
   });
 
   showAnswers.value = false;
+  reviewed.value = false;
 }
 
 // 检查单个答案
@@ -242,6 +244,8 @@ function toggleShowAnswers() {
 
 // 检查所有答案
 function checkAllAnswers() {
+  if (reviewed.value || !props.entry) return;
+  reviewed.value = true;
   let correct = 0;
   let total = 0;
 
@@ -255,22 +259,13 @@ function checkAllAnswers() {
   });
 
   const percentage = total > 0 ? (correct / total) * 100 : 0;
+  void store.reviewEntryOnce(props.entry._id, percentage >= 50);
   if (correct === total) {
     ElMessage.success(`恭喜！全部正确！(${correct}/${total})`);
-    if (props.entry) {
-      store.markEntryCorrect(props.entry._id);
-      updateReviewCount();
-    }
   } else if (percentage < 50) {
     ElMessage.warning(`答对 ${correct}/${total} 题，正确率不足 50%，已降级`);
-    if (props.entry) {
-      store.markEntryWrong(props.entry._id);
-    }
   } else {
     ElMessage.warning(`答对 ${correct}/${total} 题，继续加油！`);
-    if (props.entry) {
-      updateReviewCount();
-    }
   }
 }
 
@@ -284,6 +279,7 @@ function resetExercise() {
     }
   });
   showAnswers.value = false;
+  reviewed.value = false;
   ElMessage.info('练习已重置');
 }
 
@@ -324,14 +320,9 @@ function loadProgress() {
   }
 }
 
-// 更新复习次数
-async function updateReviewCount() {
-  if (!props.entry) return;
-  await store.updateReviewCount(props.entry._id);
-}
-
 // 监听条目变化
 watch(() => props.entry, async (newEntry) => {
+  reviewed.value = false;
   if (newEntry) {
     // 加载提示词
     await store.loadPrompts(newEntry._id);

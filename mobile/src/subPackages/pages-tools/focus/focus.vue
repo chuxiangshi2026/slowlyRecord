@@ -1,12 +1,21 @@
 <template>
-  <view class="focus-page" @touchmove.stop>
-    <!-- 专注模式专属深色古风背景（不跟随主题，避免亮色主题下浅底浅字看不清） -->
-    <image class="focus-bg" :src="bgSrc" mode="aspectFill" />
+  <view class="focus-page" :class="themeClass">
     <!-- 顶栏（右距/顶距按微信胶囊位置动态避让，防止设置按钮被胶囊盖住） -->
     <view class="top-bar" :style="topBarStyle">
       <text class="exit-btn" @click="exitFocus">✕ 退出</text>
       <text class="progress-text" v-if="wordList.length > 0">{{ currentIndex + 1 }} / {{ wordList.length }}</text>
       <text class="settings-btn" @click="showSettings = !showSettings">⚙ 设置</text>
+    </view>
+
+    <!-- 模式快捷切换：不用进设置即可在标准/拼写/听写/听词间切换 -->
+    <view class="mode-bar">
+      <view
+        v-for="m in modeOptions"
+        :key="m.value"
+        class="mode-pill"
+        :class="{ on: settings.mode === m.value }"
+        @click="setMode(m.value)"
+      >{{ m.label }}</view>
     </view>
 
     <!-- 设置面板 -->
@@ -141,14 +150,16 @@
           </view>
         </view>
       </view>
-      <text class="settings-hint">当前词库：{{ bankName }} · 待复习 {{ wordList.length }} 词</text>
+      <text class="settings-hint">{{ scopeHintText }}</text>
     </view>
 
     <!-- 空状态 -->
     <view v-if="wordList.length === 0" class="empty-state">
       <text class="empty-icon">🌙</text>
-      <text class="empty-text">当前词库没有待复习单词</text>
-      <text class="empty-hint">先去复习页或词库导入单词吧</text>
+      <text class="empty-text">{{ hasBankWords ? '当前词库暂时没有待复习单词' : '当前词库还没有单词' }}</text>
+      <text class="empty-hint">{{ hasBankWords ? '可以直接练习本词库全部单词' : '先添加或导入单词后再来专注' }}</text>
+      <button v-if="hasBankWords" class="btn-exit primary-empty" @click="startAllBankWords">练习本词库全部单词</button>
+      <button v-else class="btn-exit primary-empty" @click="goAddWord">去添加单词</button>
       <button class="btn-exit" @click="exitFocus">返回</button>
     </view>
 
@@ -258,9 +269,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { onHide } from '@dcloudio/uni-app'
+import { ref, computed, onMounted, nextTick, watch } from 'vue'
+import { onHide, onLoad, onShow, onUnload } from '@dcloudio/uni-app'
 import { useMobileWords, type MobileWord } from '@/stores/useMobileWords'
+import { useTheme } from '@/stores/useTheme'
 import { getTtsAdapter } from '@/adapters/index'
 import { speakWord, stopSpeaking, prefetchWords } from '@/utils/word-audio'
 import { ListenPlayer } from './listen-play'
@@ -272,9 +284,7 @@ import { applyFocusOrder, isFocusOrder, FOCUS_ORDERS, type FocusOrder } from './
 import { isStageDoubleTap, isStageLongPress, STAGE_DOUBLE_TAP_MS, STAGE_LONG_PRESS_MS } from './focus-tap'
 
 const wordsStore = useMobileWords()
-
-// 背景图在 pages-tools 分包 static 目录（动态绑定避免构建期当模块解析），由 scripts/render-focus-bg-png.cjs 预渲染
-const bgSrc = '/subPackages/pages-tools/static/focus/focus-bg.jpg'
+const { themeClass } = useTheme()
 
 // ========== 设置（持久化到 slowlyrecord-focus-settings） ==========
 const SETTINGS_KEY = 'slowlyrecord-focus-settings'
@@ -396,9 +406,27 @@ function setMode(mode: FocusMode) {
   resetWordState()
 }
 
-/** 按当前顺序设置重建词单并从头开始（首次进入/切换顺序/再来一轮共用）；无待复习词返回 false */
+const usingAllWords = ref(false)
+const hasBankWords = computed(() => wordsStore.words.length > 0)
+const scopeHintText = computed(() =>
+  `当前词库：${bankName.value} · ${usingAllWords.value ? '本词库全部' : '待复习'} ${wordList.value.length} 词`
+)
+
+/** 优先取待复习队列；无到期词但本词库有词时回退全词库，避免进入后面对空页 */
+function buildRoundList(): MobileWord[] {
+  const due = applyFocusOrder([...wordsStore.reviewWords], settings.value.order)
+  if (due.length > 0) {
+    usingAllWords.value = false
+    return due
+  }
+  const all = applyFocusOrder([...wordsStore.words], settings.value.order)
+  usingAllWords.value = all.length > 0
+  return all
+}
+
+/** 按当前顺序设置重建词单并从头开始（首次进入/切换顺序/再来一轮共用）；无词返回 false */
 function startFreshRound(): boolean {
-  const list = applyFocusOrder([...wordsStore.reviewWords], settings.value.order)
+  const list = buildRoundList()
   if (list.length === 0) return false
   clearSession()
   wordList.value = list
@@ -411,6 +439,24 @@ function startFreshRound(): boolean {
   return true
 }
 
+function startAllBankWords() {
+  const all = applyFocusOrder([...wordsStore.words], settings.value.order)
+  if (all.length === 0) return
+  clearSession()
+  usingAllWords.value = true
+  wordList.value = all
+  currentIndex.value = 0
+  rememberCount.value = 0
+  forgetCount.value = 0
+  skipCount.value = 0
+  showComplete.value = false
+  resetWordState()
+}
+
+function goAddWord() {
+  uni.navigateTo({ url: '/subPackages/pages-tools/add-word/add-word' })
+}
+
 /** 切换取词顺序：旧队列顺序作废，按新顺序从头开始；随机档每点一次重洗一次 */
 function setOrder(order: FocusOrder) {
   if (settings.value.order === order && order !== 'random') return
@@ -419,17 +465,24 @@ function setOrder(order: FocusOrder) {
   if (startFreshRound()) {
     uni.showToast({ title: '已按新顺序开始', icon: 'none' })
   } else {
-    // 没有待复习词：只落设置，空状态照常显示
+    // 本词库也没有词：只落设置，空状态照常显示
     wordList.value = []
     clearSession()
   }
 }
 
 /** 防熄屏只保到非听词模式：听词走后台音频，锁屏/息屏应可继续连播（常亮反而费电且挡住息屏听） */
-function applyKeepScreenOn() {
+function setScreenOnSafe(keepScreenOn: boolean) {
   try {
-    uni.setKeepScreenOn({ keepScreenOn: settings.value.mode !== 'listen' })
-  } catch {}
+    const result = uni.setKeepScreenOn({ keepScreenOn, fail: () => {} }) as unknown
+    if (result && typeof (result as Promise<unknown>).catch === 'function') {
+      (result as Promise<unknown>).catch(() => {})
+    }
+  } catch { /* 浏览器/低版本不支持时忽略 */ }
+}
+
+function applyKeepScreenOn() {
+  setScreenOnSafe(settings.value.mode !== 'listen')
 }
 
 function setIntervalSec(sec: number) {
@@ -586,8 +639,18 @@ const listenPlaying = ref(false)
 const bgAudioActive = ref(false)
 /** 单例后台播放器：BackgroundAudioManager 事件全局只能 on 一次，整个页面生命周期复用同一实例 */
 let bgPlayer: BackgroundWordPlayer | null = null
-/** 最近一次页面主动 stop() 的时间戳：异步 onStop 事件据此豁免对新连播链的误暂停 */
-let lastProgrammaticStopAt = 0
+/** 用户主动暂停（页面按钮/锁屏暂停）：回到前台不自动恢复 */
+let listenUserPaused = false
+/** 弱网/断网导致的自动暂停：不是用户意图，回到前台或网络恢复后要自动续播 */
+let listenNetworkPaused = false
+/** 系统侧停止（来电/闹钟/切后台被掐断，含 onAudioInterruptionBegin 系统打断）：非用户暂停时自动续播 */
+let listenInterrupted = false
+/** 非听词模式（标准/拼写/听写）当前词自动发音被系统打断：打断 end 后据此恢复当前词发音 */
+let speechInterrupted = false
+/** 系统打断后的延时自动续播定时器（打断 end 后稍作延迟再恢复，避免与系统音频会话争抢） */
+let listenResumeTimer: ReturnType<typeof setTimeout> | null = null
+/** 小程序当前是否处于后台：后台模式下听词连播取消无声期 setTimeout，直接在播完回调里接力下一首 */
+let appInBackground = false
 
 const listenHint = computed(() =>
   bgAudioActive.value
@@ -604,19 +667,32 @@ function getOrCreateBgPlayer(): BackgroundWordPlayer | null {
       onNext: () => listenNext(),
       onPrev: () => listenPrev(),
       onPlay: () => {
+        // 连播已结束或已销毁后的残余 onPlay（旧音源迟到事件）不再修改播放状态，更不得把结束态置回播放中
+        if (!listenPlayer || listenPlayer.isFinished) return
         // 锁屏/耳机按播放：连播链处于暂停时续播当前词（正常起播也会触发，此时 isPlaying 已为 true 不重复调度）
-        if (listenPlayer && !listenPlayer.isPlaying) listenPlayer.resume()
+        listenUserPaused = false
+        listenNetworkPaused = false
+        listenInterrupted = false
+        clearListenResume()
+        if (!listenPlayer.isPlaying) listenPlayer.resume()
         listenPlaying.value = true
       },
       onPause: () => {
         // 锁屏/耳机暂停必须同时停掉连播调度（词间停顿定时器/推进），否则几秒后音频自动恢复
         listenPlayer?.pause()
+        listenUserPaused = true
+        listenInterrupted = false
         listenPlaying.value = false
       },
       onStop: () => {
-        // 系统侧停止（锁屏停止键/被掐断）：连播链一并停下，否则播放失败回退会自动重播。
-        // 页面自己调 stop()（重启/退出连播）也会异步触发本事件：1s 内的视作程序化停止，不动新连播链
-        if (Date.now() - lastProgrammaticStopAt > 1000) listenPlayer?.pause()
+        // 锁屏/控制中心「停止」视为用户主动停止：连播链停下且不再自动续播，
+        // 之后只有用户在锁屏/页面重新按播放才恢复；系统来电/闹钟走打断 begin/end 与 onShow 对账。
+        // 程序化 stop 与旧音源换源回声已在 BackgroundWordPlayer 内按原生 paused 复核过滤。
+        listenPlayer?.pause()
+        listenUserPaused = true
+        listenNetworkPaused = false
+        listenInterrupted = false
+        clearListenResume()
         listenPlaying.value = false
       }
     },
@@ -801,8 +877,12 @@ function buildMeaningUnits(index: number): string[][] {
 }
 
 function startListen() {
-  if (settings.value.mode !== 'listen' || showComplete.value || wordList.value.length === 0) return
+  if (pageUnloaded || settings.value.mode !== 'listen' || showComplete.value || wordList.value.length === 0) return
   stopListenPlayer()
+  clearListenResume()
+  listenUserPaused = false
+  listenNetworkPaused = false
+  listenInterrupted = false
   // 优先后台音频（锁屏可连播、锁屏/耳机按键可控）；不支持的平台回退亮屏连播
   const bg = getOrCreateBgPlayer()
   bgAudioActive.value = !!bg
@@ -821,8 +901,18 @@ function startListen() {
         showComplete.value = true
       },
       onError: () => {
-        // 连播失败静默跳过该词（降噪：不弹 toast），只留控制台告警便于排查
+        // 单词失败静默跳过（降噪：不弹 toast），连续失败过多由 onQueueStalled 统一提示并暂停
         console.warn('ListenPlayer: 单词发音全部音源失败，已跳过')
+      },
+      onQueueStalled: () => {
+        listenPlaying.value = false
+        listenNetworkPaused = true
+        listenUserPaused = false
+        uni.showToast({ title: '网络不佳，发音连续失败，恢复后自动续播', icon: 'none' })
+      },
+      onStallResumed: () => {
+        listenNetworkPaused = false
+        listenPlaying.value = true
       },
       onAutoAdvance: (i) => {
         if (!settings.value.autoMark) return
@@ -838,7 +928,8 @@ function startListen() {
     wordList.value.map(w => w.speechBankId),
     buildMeaningUnits,
     // 从当前下标起播：恢复上次进度（或切出重进听词模式）时从断点继续连播
-    currentIndex.value
+    currentIndex.value,
+    () => appInBackground
   )
   listenPlaying.value = true
   // 起播前先写好锁屏元数据（title 为必填，且首条音频起播后再改会闪）
@@ -847,29 +938,131 @@ function startListen() {
 }
 
 function stopListenPlayer() {
+  clearListenResume()
+  listenNetworkPaused = false
   if (listenPlayer) {
     listenPlayer.destroy()
     listenPlayer = null
   }
   // 后台音频也要收掉（InnerAudioContext 由 getTtsAdapter().stop() 负责，两者互不影响）。
-  // 程序化 stop 的异步 onStop 事件可能落在下一条连播链上，记录时间戳供事件侧豁免
-  if (bgPlayer) lastProgrammaticStopAt = Date.now()
+  // 程序化 stop 的异步回声由 BackgroundWordPlayer 内部过滤，不会误伤新连播链
   bgPlayer?.stop()
   listenPlaying.value = false
 }
 
+/** 系统/弱网中断后的自动续播（用户没主动暂停时重播当前词，锁屏无人守也接得上） */
+function scheduleListenResume(delayMs: number) {
+  clearListenResume()
+  listenResumeTimer = setTimeout(() => {
+    listenResumeTimer = null
+    if (pageUnloaded || settings.value.mode !== 'listen' || showComplete.value) return
+    if (!listenPlayer || listenPlayer.isFinished || listenPlayer.isPlaying) return
+    if (listenUserPaused) return
+    listenInterrupted = false
+    listenNetworkPaused = false
+    listenPlaying.value = true
+    listenPlayer.resume()
+  }, delayMs)
+}
+
+function clearListenResume() {
+  if (listenResumeTimer) {
+    clearTimeout(listenResumeTimer)
+    listenResumeTimer = null
+  }
+}
+
+/** 网络恢复：弱网暂停中的连播立即续播（不必等 15s 重试定时器） */
+function onNetworkStatusChange(res?: { isConnected?: boolean }) {
+  if (!res?.isConnected) return
+  if (pageUnloaded || settings.value.mode !== 'listen' || showComplete.value) return
+  if (!listenNetworkPaused || !listenPlayer || listenPlayer.isFinished) return
+  clearListenResume()
+  listenNetworkPaused = false
+  listenInterrupted = false
+  listenPlaying.value = true
+  listenPlayer.resume()
+}
+
+/**
+ * 系统音频打断开始（来电/闹钟等）：官方语义为 begin 后小程序内所有音频已暂停、end 后才可再次播放。
+ * 听词模式：仅记录打断并暂停连播调度，不记为用户主动暂停；打断期间系统禁止播放，清掉待执行的恢复定时器。
+ * 标准/拼写/听写模式：当前词正在自动发音（页面真实状态 played）时停掉发音链与自动翻页定时器并记录打断，
+ * 由 end 决定是否恢复；用户没开自动播放或当前词未发音时不标记，end 不会误播。
+ */
+function onAudioInterruptionBegin() {
+  if (pageUnloaded) return
+  if (settings.value.mode !== 'listen') {
+    if (!settings.value.autoPlay || showComplete.value) return
+    // 当前词没有起播过发音（如拼写模式只看释义提示）：无可恢复对象，不标记打断
+    if (!played.value || !currentWord.value) return
+    speechInterrupted = true
+    clearAutoTimer()
+    // 停掉 InnerAudioContext 发音链与音源回退（代次作废，打断期间的 reject 不会误切词）
+    stopSpeaking()
+    try { getTtsAdapter().stop() } catch { /* 静默 */ }
+    return
+  }
+  if (!listenPlayer || listenPlayer.isFinished) return
+  if (listenUserPaused) return
+  const wasPlaying = listenPlaying.value || listenPlayer.isPlaying
+  // 本来就没在播：不标记打断，end/onShow 才不会误触发自动续播
+  if (!wasPlaying) return
+  listenInterrupted = true
+  clearListenResume()
+  // 暂停连播链（session 自增，打断期间音频 reject 不会误切词/计入断网重试）
+  listenPlayer.pause()
+  // bgPlayer.pause 内部已置 paused，可吞掉系统随后补发的 onPause 回声，不会误判为用户暂停
+  bgPlayer?.pause()
+  listenPlaying.value = false
+}
+
+/** 系统音频打断结束：只有打断前在播且用户期间没手动暂停/关闭自动播放时才自动续播，其余情况仅清标记 */
+function onAudioInterruptionEnd() {
+  if (pageUnloaded) return
+  if (settings.value.mode !== 'listen') {
+    // 打断前在自动发音、期间用户没有关闭自动播放/退出页面才恢复当前词发音（标准模式同时补回自动翻页定时器）
+    const canResumeSpeech =
+      speechInterrupted && settings.value.autoPlay && !showComplete.value && !!currentWord.value
+    speechInterrupted = false
+    listenInterrupted = false
+    if (!canResumeSpeech) return
+    playCurrent()
+    if (settings.value.mode === 'standard') scheduleAutoTimer()
+    return
+  }
+  speechInterrupted = false
+  const canResume =
+    listenInterrupted && !listenUserPaused && !showComplete.value &&
+    !!listenPlayer && !listenPlayer.isFinished && !listenPlayer.isPlaying
+  if (!canResume) {
+    listenInterrupted = false
+    return
+  }
+  // 复用现有自动续播路径：内部二次校验（用户暂停/完成/已在播）并清理标记，与 onShow 恢复幂等
+  scheduleListenResume(300)
+}
+
 function toggleListenPlay() {
-  if (!listenPlayer) {
+  if (!listenPlayer || listenPlayer.isFinished) {
     startListen()
     return
   }
-  if (listenPlaying.value) {
+  if (listenPlayer.isPlaying) {
+    listenUserPaused = true
+    listenNetworkPaused = false
+    listenInterrupted = false
+    clearListenResume()
     listenPlayer.pause()
     try { getTtsAdapter().stop() } catch { /* 静默 */ }
     // 后台音频用 pause 而非 stop：保留锁屏控制条，从锁屏/耳机可直接恢复
     bgPlayer?.pause()
     listenPlaying.value = false
   } else {
+    listenUserPaused = false
+    listenNetworkPaused = false
+    listenInterrupted = false
+    clearListenResume()
     listenPlaying.value = true
     listenPlayer.resume()
   }
@@ -893,6 +1086,7 @@ function listenNext() {
 // ========== 流程控制 ==========
 function resetWordState() {
   // 切词/切模式先停旧朗读，并作废旧词待完成的音源回退
+  speechInterrupted = false
   stopSpeaking()
   userInput.value = ''
   checked.value = false
@@ -1023,12 +1217,17 @@ function restart() {
 }
 
 // ========== 会话进度快照（退出/切后台后再次进入可续学） ==========
-/** 保存进度快照；本轮已完成时改为清除快照（下次进入是全新队列） */
+/** 首次词库加载与恢复完成后才可覆盖/清空旧快照，避免加载期退出误删进度 */
+let sessionReady = false
+let pageUnloaded = false
+
+/** 保存进度快照；本轮已完成时清除快照，加载未完成或空词单时不触碰旧快照 */
 function persistSession() {
-  if (showComplete.value || wordList.value.length === 0) {
+  if (showComplete.value) {
     clearSession()
     return
   }
+  if (!sessionReady || wordList.value.length === 0) return
   saveSession({
     bankId: wordsStore.currentBankId,
     wordIds: wordList.value.map(w => w.id),
@@ -1039,6 +1238,31 @@ function persistSession() {
   })
 }
 
+// 进度变化后延迟落盘：不依赖退出钩子是否触发（系统返回/小程序被回收也能续学）
+let persistTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearScheduledPersist() {
+  if (persistTimer) {
+    clearTimeout(persistTimer)
+    persistTimer = null
+  }
+}
+
+function schedulePersistSession() {
+  if (persistTimer) return
+  persistTimer = setTimeout(() => {
+    persistTimer = null
+    persistSession()
+  }, 2000)
+}
+
+watch([currentIndex, rememberCount, forgetCount, skipCount], schedulePersistSession)
+watch(showComplete, (done) => {
+  if (!done) return
+  clearScheduledPersist()
+  clearSession()
+})
+
 /** 尝试恢复上次退出的会话进度：词库一致且快照词条仍可解析才恢复，成功返回 true */
 function restoreSession(): boolean {
   const snap = loadSession()
@@ -1047,9 +1271,9 @@ function restoreSession(): boolean {
     return false
   }
   const byId = new Map(wordsStore.words.map(w => [w.id, w]))
-  const resolved = snap.wordIds.map(id => byId.get(id)).filter((w): w is MobileWord => !!w)
+  const resolved = snap.wordIds.map(id => byId.get(id as string)).filter((w): w is MobileWord => !!w)
   if (resolved.length === 0) {
-    clearSession()
+    // 词条暂不可解析（如数据尚未加载）时保留快照，不能直接把上次进度清掉
     return false
   }
   wordList.value = resolved
@@ -1062,12 +1286,36 @@ function restoreSession(): boolean {
 }
 
 function exitFocus() {
+  clearScheduledPersist()
   persistSession()
+  pageUnloaded = true
   clearAutoTimer()
   stopListenPlayer()
   try { getTtsAdapter().stop() } catch { /* 静默 */ }
-  uni.navigateBack()
+  try {
+    const pages = typeof getCurrentPages === 'function' ? getCurrentPages() : []
+    if (Array.isArray(pages) && pages.length > 1) {
+      uni.navigateBack({
+        delta: 1,
+        fail: () => {
+          try { uni.reLaunch?.({ url: '/pages/index/index' }) } catch { /* 忽略 */ }
+        },
+      } as any)
+      return
+    }
+  } catch { /* 忽略栈读取异常，走兜底退出 */ }
+  try { uni.reLaunch?.({ url: '/pages/index/index' }) } catch { /* 忽略 */ }
+  try { uni.navigateBack?.({ delta: 1 } as any) } catch { /* 忽略 */ }
 }
+
+onLoad((opt: any) => {
+  const mode = String(opt?.mode || '') as FocusMode
+  if (modeOptions.some(item => item.value === mode)) {
+    settings.value.mode = mode
+    persistSettings()
+    applyKeepScreenOn()
+  }
+})
 
 // ========== 生命周期 ==========
 onMounted(async () => {
@@ -1075,32 +1323,78 @@ onMounted(async () => {
   applyKeepScreenOn()
   // 摇一摇 = 记住（盲操作；页面卸载时注销）
   try { uni.onAccelerometerChange?.(onAccelerometer) } catch {}
+  // 网络恢复时立即续播弱网暂停的听词连播（页面卸载时注销）
+  try { uni.onNetworkStatusChange?.(onNetworkStatusChange) } catch {}
+  // 系统音频打断（来电/闹钟）：begin 后系统已暂停全部音频，end 后才允许恢复（页面卸载时注销）
+  try { uni.onAudioInterruptionBegin?.(onAudioInterruptionBegin) } catch {}
+  try { uni.onAudioInterruptionEnd?.(onAudioInterruptionEnd) } catch {}
   measureCapsule()
-  // 数据由首页加载，这里兜底调用（幂等）
-  await wordsStore.loadWords()
-  // 优先恢复上次退出的会话进度；无有效快照则按顺序设置从全新待复习队列开始
+  // 数据由首页加载，这里兜底调用（幂等）；加载失败也要继续渲染页面而不是悬挂
+  try { await wordsStore.loadWords() } catch (e) { console.warn('专注模式加载词库失败:', e) }
+  if (pageUnloaded) return
+  // 优先恢复上次退出的会话进度；无有效快照则按顺序设置从全新队列开始（无到期词回退全词库）
   if (!restoreSession()) {
-    wordList.value = applyFocusOrder([...wordsStore.reviewWords], settings.value.order)
+    wordList.value = buildRoundList()
+    if (usingAllWords.value) uni.showToast({ title: '暂无到期词，练习本词库单词', icon: 'none' })
   }
+  sessionReady = true
   resetWordState()
 })
 
 // 页面切后台（用户直接退回桌面/切换小程序）时落盘进度，微信强杀也能续学
 onHide(() => {
+  appInBackground = true
+  clearScheduledPersist()
   persistSession()
+  // 前台已排的词间停顿定时器退后台后会被系统挂起（停顿后再也不切词）：
+  // 连播中且用户没暂停时取消该停顿，趁音频会话还在立即接力下一词；之后由后台 onEnded 链路续播
+  if (!listenUserPaused && listenPlayer?.isPlaying) {
+    listenPlayer.skipScheduledPause()
+  }
 })
 
-onUnmounted(() => {
+// 回到前台：后台期间被系统掐断或假死（状态在播但原生已停）的听词连播自动续上（用户主动暂停的不自动恢复）
+onShow(() => {
+  appInBackground = false
+  if (pageUnloaded) return
+  // 空词库跳去添加单词再返回：词库就绪后重建本轮队列（startFreshRound 内 resetWordState 会自动起播听词）
+  if (sessionReady && wordList.value.length === 0 && !showComplete.value) {
+    if (startFreshRound() && usingAllWords.value) {
+      uni.showToast({ title: '暂无到期词，练习本词库单词', icon: 'none' })
+    }
+  }
+  if (settings.value.mode !== 'listen' || showComplete.value) return
+  if (!listenPlayer || listenUserPaused) return
+  if (!listenPlayer.isPlaying) {
+    if (!listenInterrupted && !listenNetworkPaused) return
+    clearListenResume()
+    listenInterrupted = false
+    listenNetworkPaused = false
+    listenPlaying.value = true
+    listenPlayer.resume()
+    return
+  }
+  if (bgAudioActive.value && bgPlayer && bgPlayer.isNativePaused && !bgPlayer.isBusy) {
+    listenPlayer.pause()
+    listenPlayer.resume()
+    listenPlaying.value = true
+  }
+})
+
+onUnload(() => {
+  pageUnloaded = true
+  clearScheduledPersist()
   persistSession()
   clearAutoTimer()
   clearSingleTap()
   stopListenPlayer()
   try { getTtsAdapter().stop() } catch { /* 静默 */ }
   try { uni.offAccelerometerChange?.(onAccelerometer) } catch {}
+  try { uni.offNetworkStatusChange?.(onNetworkStatusChange) } catch {}
+  try { uni.offAudioInterruptionBegin?.(onAudioInterruptionBegin) } catch {}
+  try { uni.offAudioInterruptionEnd?.(onAudioInterruptionEnd) } catch {}
   if (markFlashTimer) clearTimeout(markFlashTimer)
-  try {
-    uni.setKeepScreenOn({ keepScreenOn: false })
-  } catch {}
+  setScreenOnSafe(false)
 })
 </script>
 
@@ -1115,15 +1409,6 @@ onUnmounted(() => {
   z-index: 0;
 }
 
-.focus-bg {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
 
 /* 顶栏 */
 .top-bar {
@@ -1149,6 +1434,34 @@ onUnmounted(() => {
   font-size: 28rpx;
   color: rgba(234, 241, 234, 0.9);
   padding: 10rpx 20rpx;
+}
+
+.mode-bar {
+  display: flex;
+  gap: 12rpx;
+  margin: 12rpx 30rpx 6rpx;
+}
+
+.mode-pill {
+  flex: 1;
+  text-align: center;
+  padding: 14rpx 0;
+  border-radius: 30rpx;
+  background: var(--sr-focus-panel, var(--sr-card));
+  color: var(--sr-focus-muted, var(--sr-text-2));
+  font-size: 25rpx;
+  border: 1rpx solid var(--sr-focus-border, var(--sr-border));
+}
+
+.mode-pill.on {
+  background: var(--sr-focus-accent, var(--sr-primary));
+  color: var(--sr-focus-on-accent, #fff);
+  font-weight: 600;
+}
+
+.primary-empty {
+  background: var(--sr-focus-accent, var(--sr-primary)) !important;
+  color: var(--sr-focus-on-accent, #fff) !important;
 }
 
 /* 设置面板 */
@@ -1572,11 +1885,57 @@ onUnmounted(() => {
   border: none;
   width: 100%;
 }
-</style>
 
-<style>
-/* 页面级底色兜底：背景图未就绪时保持深色沉浸（scoped 样式命中不了 page 元素） */
-page {
-  background: #10241e;
+/* 专注页全部配色跟随主题配色包（--sr-focus-*），不再使用独立古风底图或全局 page 样式 */
+.focus-page {
+  background: var(--sr-focus-bg, var(--sr-bg));
+  color: var(--sr-focus-text, var(--sr-text));
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: env(safe-area-inset-bottom);
 }
+.exit-btn, .settings-btn {
+  color: var(--sr-focus-text, var(--sr-text));
+  background: var(--sr-focus-panel, var(--sr-card));
+  border: 1rpx solid var(--sr-focus-border, var(--sr-border));
+  border-radius: 18rpx;
+  padding: 12rpx 22rpx;
+}
+.progress-text, .settings-hint, .listen-hint, .audio-text { color: var(--sr-focus-muted, var(--sr-text-2)); }
+.settings-panel {
+  background: var(--sr-focus-panel, var(--sr-card));
+  border: 1rpx solid var(--sr-focus-border, var(--sr-border));
+  border-radius: 22rpx;
+  box-shadow: 0 10rpx 28rpx rgba(20, 36, 30, .08);
+}
+.setting-label { color: var(--sr-focus-text, var(--sr-text)); }
+.chip { position: relative; background: var(--sr-focus-soft, var(--sr-card-2)); color: var(--sr-focus-text, var(--sr-text)); border: 1rpx solid transparent; }
+.chip::after { content: ''; position: absolute; top: -16rpx; right: 0; bottom: -16rpx; left: 0; }
+.chip.on { background: var(--sr-focus-accent, var(--sr-primary)); color: var(--sr-focus-on-accent, #fff); border-color: transparent; }
+.word-stage {
+  background: var(--sr-focus-card, var(--sr-card));
+  border: 1rpx solid var(--sr-focus-border, var(--sr-border));
+  border-top: 6rpx solid var(--sr-focus-accent, var(--sr-primary));
+  box-shadow: 0 20rpx 48rpx rgba(20, 36, 30, .12);
+  border-radius: 30rpx;
+}
+.focus-word, .focus-meaning, .focus-meaning.prompt { color: var(--sr-focus-text, var(--sr-text)); }
+.focus-word.answer, .focus-phonetic, .listen-state, .result-icon.ok { color: var(--sr-focus-accent, var(--sr-primary)); }
+.focus-meaning { color: var(--sr-focus-text, var(--sr-text)); }
+.focus-example { color: var(--sr-focus-muted, var(--sr-text-2)); }
+.spell-input { background: var(--sr-focus-soft, var(--sr-bg)); color: var(--sr-focus-text, var(--sr-text)); border-color: var(--sr-focus-border, var(--sr-border)); }
+.btn-check, .listen-btn.main, .btn-restart { background: var(--sr-focus-accent, var(--sr-primary)); color: var(--sr-focus-on-accent, #fff); }
+.btn-remember { background: var(--sr-focus-accent, var(--sr-primary)); color: var(--sr-focus-on-accent, #fff); border: 1rpx solid var(--sr-focus-accent, var(--sr-primary)); }
+.empty-text { color: var(--sr-focus-text, var(--sr-text)); }
+.empty-hint { color: var(--sr-focus-muted, var(--sr-text-2)); }
+.btn-forget { background: var(--sr-focus-card, var(--sr-card)); color: var(--sr-focus-danger, #b34f47); border: 1rpx solid var(--sr-focus-danger, #b34f47); }
+.btn-play, .listen-btn, .btn-next, .btn-exit { background: var(--sr-focus-soft, var(--sr-card-2)); color: var(--sr-focus-text, var(--sr-text)); border: 1rpx solid var(--sr-focus-border, var(--sr-border)); }
+.result-icon.bad, .wrong-input { color: var(--sr-focus-danger, #b34f47); }
+.mark-flash { background: var(--sr-focus-accent, var(--sr-primary)); color: var(--sr-focus-on-accent, #fff); }
+.complete-overlay { background: var(--sr-focus-overlay, rgba(15, 28, 24, .72)); }
+.complete-card { background: var(--sr-focus-card, var(--sr-card)); border: 1rpx solid var(--sr-focus-border, var(--sr-border)); border-radius: 28rpx; box-shadow: 0 20rpx 50rpx rgba(0,0,0,.2); }
+.complete-title, .stat-value { color: var(--sr-focus-text, var(--sr-text)); }
+.stat-value.ok { color: var(--sr-focus-accent, var(--sr-primary)); }
+.stat-value.bad { color: var(--sr-focus-danger, #b34f47); }
+.stat-value.skip, .stat-label { color: var(--sr-focus-muted, var(--sr-text-2)); }
 </style>

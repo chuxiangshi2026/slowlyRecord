@@ -1,0 +1,19 @@
+{
+  "id": "wordbook-pack:workplace-communication-pack",
+  "kind": "wordbook-pack",
+  "files": ["public/wordbook-packs/workplace-communication-pack.json"],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "职场沟通学习包五章十五页共 115 句英文表达与对应中文翻译由项目自写、AI 辅助起草并经人工语义与表达审校；未转写或模仿任何教材、商务英语书籍、词典网站例句或影视台词，人名、公司、数字均为通用虚构值。"
+}

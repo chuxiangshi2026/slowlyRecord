@@ -1759,3 +1759,152 @@ describe('sync-manager 数字记忆还原（numberMemory scope）', () => {
     expect((mockDb.get!('shortcut_memory_progress_1') as any).value).toBe('local-new')
   })
 })
+
+describe('sync-manager 数字记忆合并安全补充', () => {
+  const PREFIX = 'number_memory_'
+  let mockDb: DbAdapter
+
+  beforeEach(() => {
+    mockDb = createMockDb()
+    setDbAdapter(mockDb)
+    resetPlatformCache()
+    setPlatform('web')
+    vi.clearAllMocks()
+  })
+
+  afterEach(() => {
+    resetDbAdapter()
+    resetPlatformCache()
+  })
+
+  const baseSyncData = (numberMemory: any, exportedAt = 500): any => ({
+    version: 1,
+    exportedAt,
+    platform: 'test',
+    wordBanks: [],
+    currentWordBankId: '',
+    userSettings: null,
+    textMemory: null,
+    numberMemory,
+    shortcutMemory: null,
+    letterMemory: null,
+  })
+
+  it('删除后又重新设置的桩不被旧墓碑拦截，同号合并按单桩 updatedAt 新者胜', async () => {
+    mockDb.put({ _id: 'slowly-record-sync-tombstones', type: 'sync-tombstones', tombstones: { '7': 100, '9': 100, '10': 100 }, updatedAt: 100 })
+    mockDb.put({
+      _id: PREFIX + 'training_1',
+      type: 'number_memory_training',
+      associations: [
+        { number: '7', imageUrl: '本地重建的新图', source: 'upload', updatedAt: 300 },
+        { number: '8', imageUrl: '本地未删桩', source: 'upload' },
+      ],
+      createdAt: 1,
+      updatedAt: 50,
+    })
+
+    const { restoreSyncData } = await loadModule()
+    await restoreSyncData(baseSyncData({
+      entries: [],
+      notes: [],
+      prompts: [],
+      associations: [
+        { number: '7', imageUrl: '远端更早的旧图', source: 'upload', updatedAt: 50 },
+        { number: '9', imageUrl: '远端在删除后新建的图', source: 'upload', updatedAt: 250 },
+        { number: '10', imageUrl: '远端在删除前的旧图', source: 'upload', updatedAt: 80 },
+      ],
+      trainingResults: [],
+    }))
+
+    const { getAllAssociations } = await import('./number-memory-db')
+    const all = getAllAssociations()
+    expect(all.find(a => a.number === '7')?.imageUrl).toBe('本地重建的新图')
+    expect(all.some(a => a.number === '8')).toBe(true)
+    expect(all.find(a => a.number === '9')?.imageUrl).toBe('远端在删除后新建的图')
+    expect(all.some(a => a.number === '10')).toBe(false)
+
+    // 远端同号 updatedAt 更晚时覆盖本地
+    await restoreSyncData(baseSyncData({
+      entries: [],
+      notes: [],
+      prompts: [],
+      associations: [{ number: '7', imageUrl: '远端更新版本', source: 'upload', updatedAt: 400 }],
+      trainingResults: [],
+    }, 600))
+    expect(getAllAssociations().find(a => a.number === '7')?.imageUrl).toBe('远端更新版本')
+  })
+
+  it('多份本地训练文档时同步还原合并非首份文档的桩，不丢失', async () => {
+    mockDb.put({
+      _id: PREFIX + 'training_a',
+      type: 'number_memory_training',
+      associations: [{ number: '1', imageUrl: 'A1', source: 'upload' }],
+      createdAt: 1,
+      updatedAt: 10,
+    })
+    mockDb.put({
+      _id: PREFIX + 'training_b',
+      type: 'number_memory_training',
+      associations: [{ number: '2', imageUrl: 'B2', source: 'upload' }],
+      createdAt: 1,
+      updatedAt: 5,
+    })
+
+    const { restoreSyncData } = await loadModule()
+    await restoreSyncData(baseSyncData({
+      entries: [],
+      notes: [],
+      prompts: [],
+      associations: [{ number: '3', imageUrl: 'R3', source: 'upload' }],
+      trainingResults: [],
+    }, 100))
+
+    const { getAllAssociations } = await import('./number-memory-db')
+    const numbers = getAllAssociations().map(a => a.number).sort()
+    expect(numbers).toEqual(['1', '2', '3'])
+  })
+
+  it('提示词带 updatedAt 时远端较新覆盖本地（保留本地 _rev），无 updatedAt 旧数据保持本地优先', async () => {
+    mockDb.put({ _id: PREFIX + 'prompt_1', type: 'number_memory_prompt', entryId: 'e', title: '本地旧', content: 'L', order: 0, enabled: true, createdAt: 100, updatedAt: 100, _rev: '7-local' })
+    mockDb.put({ _id: PREFIX + 'prompt_legacy', type: 'number_memory_prompt', entryId: 'e', title: '本地旧legacy', content: 'L', order: 1, enabled: true, createdAt: 100, _rev: '8-local' })
+
+    const { restoreSyncData } = await loadModule()
+    await restoreSyncData(baseSyncData({
+      entries: [],
+      notes: [],
+      prompts: [
+        { _id: PREFIX + 'prompt_1', type: 'number_memory_prompt', entryId: 'e', title: '远端新', content: 'R', order: 0, enabled: true, createdAt: 100, updatedAt: 300, _rev: '99-remote' },
+        { _id: PREFIX + 'prompt_legacy', type: 'number_memory_prompt', entryId: 'e', title: '远端旧legacy', content: 'R', order: 1, enabled: true, createdAt: 100, _rev: '99-remote' },
+      ],
+      associations: [],
+      trainingResults: [],
+    }))
+
+    const p1 = mockDb.get(PREFIX + 'prompt_1') as any
+    expect(p1.title).toBe('远端新')
+    expect(p1._rev).toBe('7-local')
+    expect((mockDb.get(PREFIX + 'prompt_legacy') as any).title).toBe('本地旧legacy')
+  })
+
+  it('collectSyncData 收集数字记忆时合并多份训练文档的关联', async () => {
+    mockDb.put({
+      _id: PREFIX + 'training_a',
+      type: 'number_memory_training',
+      associations: [{ number: '1', imageUrl: 'A1', source: 'upload' }],
+      createdAt: 1,
+      updatedAt: 10,
+    })
+    mockDb.put({
+      _id: PREFIX + 'training_b',
+      type: 'number_memory_training',
+      associations: [{ number: '2', imageUrl: 'B2', source: 'upload' }],
+      createdAt: 1,
+      updatedAt: 5,
+    })
+
+    const { collectSyncData } = await loadModule()
+    const data = await collectSyncData()
+    const assocs = data.numberMemory?.associations || []
+    expect(assocs.map(a => a.number).sort()).toEqual(['1', '2'])
+  })
+})

@@ -85,6 +85,26 @@ describe('AI 助记生成', () => {
     expect(requestModel).not.toHaveBeenCalled()
   })
 
+  it('本地助记优先使用最长字母组合与自定义组合', async () => {
+    const lookupLetter = vi.fn((letters: string) => {
+      if (letters === 'tch') return { imageUrl: '🍳', description: '厨房' }
+      if (letters === 'll') return { imageUrl: '🔔', description: '铃铛' }
+      if (letters === 'ch') return { imageUrl: '🪑', description: '椅子' }
+      return undefined
+    })
+    const { deps } = makeDeps({ lookupLetter })
+    const kitchen = await generateMnemonic({ text: 'kitchen', mode: 'local' }, deps)
+    expect(kitchen.structuredContent?.links?.map(link => link.text)).toEqual(['k', 'i', 'tch', 'e', 'n'])
+    expect(kitchen.structuredContent?.story).toContain('厨房')
+
+    const custom = await generateMnemonic({ text: 'hello', mode: 'local' }, makeDeps({
+      lookupLetter,
+      comboLetters: () => ['ll'],
+    }).deps)
+    expect(custom.structuredContent?.links?.map(link => link.text)).toEqual(['h', 'e', 'll', 'o'])
+    expect(custom.structuredContent?.story).toContain('铃铛')
+  })
+
   it('本地数字规则使用用户或推荐桩并生成故事', async () => {
     const { deps, requestModel } = makeDeps()
     const result = await generateMnemonic({ text: '134', mode: 'local' }, deps)

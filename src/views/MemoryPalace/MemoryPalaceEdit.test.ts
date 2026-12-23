@@ -8,6 +8,7 @@ import { flushPromises } from '@vue/test-utils'
 import MemoryPalaceEdit from './MemoryPalaceEdit.vue'
 
 const hoisted = vi.hoisted(() => {
+  const generatePalaceLociDraft = vi.fn()
   const palace = {
     _id: 'palace-1',
     name: '我的家',
@@ -31,11 +32,15 @@ const hoisted = vi.hoisted(() => {
     ),
   }
 
-  return { palace, store }
+  return { palace, store, generatePalaceLociDraft }
 })
 
 vi.mock('@/stores/memoryPalace', () => ({
   useMemoryPalaceStore: vi.fn(() => hoisted.store),
+}))
+
+vi.mock('@/utils/ai-content-gen', () => ({
+  generatePalaceLociDraft: hoisted.generatePalaceLociDraft,
 }))
 
 vi.mock('@/utils/image-compress', () => ({
@@ -61,6 +66,7 @@ vi.mock('@element-plus/icons-vue', () => ({
   Delete: { template: '<span>delete</span>' },
   Plus: { template: '<span>plus</span>' },
   Top: { template: '<span>top</span>' },
+  MagicStick: { template: '<span>magic</span>' },
 }))
 
 // el-input 未注册 ElementPlus，用真实 <input> stub 让 v-model / display value 查询生效
@@ -101,6 +107,9 @@ async function setup(routeId = 'palace-1') {
 }
 
 describe('MemoryPalaceEdit', () => {
+  beforeEach(() => {
+    localStorage.removeItem('slowlyrecord_ai_assistant_enabled')
+  })
   it('加载现有宫殿名称与桩列表', async () => {
     await setup()
     expect(screen.getByDisplayValue('我的家')).toBeInTheDocument()
@@ -133,6 +142,23 @@ describe('MemoryPalaceEdit', () => {
     const inputs = screen.getAllByPlaceholderText('桩名称（如：大门）') as HTMLInputElement[]
     expect(inputs[0].value).toBe('客厅')
     expect(inputs[1].value).toBe('大门')
+  })
+
+  it('AI 生成地点桩并追加到列表', async () => {
+    localStorage.setItem('slowlyrecord_ai_assistant_enabled', '1')
+    hoisted.generatePalaceLociDraft.mockResolvedValue([
+      { name: '玄关', description: '进门第一眼', emoji: '🚪' },
+      { name: '书桌', description: '', emoji: '📚' },
+    ])
+    await setup()
+    const promptInput = screen.getByPlaceholderText('描述宫殿主题或路线，AI 生成地点桩')
+    await fireEvent.update(promptInput, '我的书房')
+    await fireEvent.click(screen.getByText('生成地点桩'))
+    await waitFor(() => {
+      expect(hoisted.generatePalaceLociDraft).toHaveBeenCalledWith({ prompt: '我的书房', count: 8 })
+    })
+    expect(screen.getByText('地点桩（4 个，按过一遍顺序排列）')).toBeInTheDocument()
+    expect(screen.getByDisplayValue('玄关')).toBeInTheDocument()
   })
 
   it('保存编辑调用 store.updatePalace', async () => {

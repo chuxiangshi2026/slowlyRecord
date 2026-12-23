@@ -15,6 +15,12 @@
         <el-button size="small" @click="openWordPicker">＋ 添加单词</el-button>
         <el-button v-if="mode === 'view'" size="small" :loading="refreshingMeanings"
                    title="从词库同步最新释义与音标（保留本页自改的例句和备注）" @click="refreshMeaningsFromSource">刷新释义</el-button>
+        <PdfExportButton
+            :forced-watermark="pageForcesWatermark"
+            :forced-reason="'内置示例 / 分享内容强制每页水印'"
+            tooltip="导出 PDF"
+            @export="exportPdf"
+        />
       </div>
     </header>
 
@@ -206,6 +212,12 @@
         </el-form-item>
       </el-form>
       <template #footer>
+        <el-button
+            v-if="aiAssistantEnabled"
+            plain
+            data-testid="wordbook-ai-fix-from-editor"
+            @click="openAiFixFromEditor"
+        >修正本页</el-button>
         <el-button @click="cancelEdit">取消</el-button>
         <el-button type="primary" :disabled="!draftName.trim()" :loading="editSaving" @click="savePageEdit">保存</el-button>
       </template>
@@ -226,7 +238,16 @@
             <el-input v-model="selectedDraftWord.phonetic" maxlength="80"/>
           </el-form-item>
           <el-form-item label="记忆点">
-            <el-input v-model="selectedDraftWord.memoryTip" maxlength="200" placeholder="如：inter- 相互 + act 做 → 互动"/>
+            <div class="memory-tip-row">
+              <el-input v-model="selectedDraftWord.memoryTip" maxlength="200" placeholder="如：inter- 相互 + act 做 → 互动"/>
+              <AiInlineAction
+                  v-if="aiAssistantEnabled"
+                  label="生成记忆点"
+                  :loading="generatingMnemonic"
+                  data-testid="wordbook-ai-mnemonic"
+                  @click="generateDraftWordMnemonic"
+              />
+            </div>
           </el-form-item>
           <el-form-item label="例句">
             <div class="example-editor">
@@ -263,7 +284,16 @@
     </el-dialog>
 
     <WordBookWordPicker v-model="pickerVisible" :existing-texts="page?.words.map(word => word.text) || []"
-                        @select="addPickedWord"/>
+                        @select="addPickedWord" @ai-generate="onPickerAiGenerate"/>
+
+    <AiWordBookDialog
+        v-if="page"
+        v-model="aiWordDialogVisible"
+        :mode="aiWordMode"
+        :page="page"
+        :book-name="pageBookName"
+        @apply="onAiWordBookApply"
+    />
   </div>
 </template>
 
@@ -272,9 +302,17 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { EditPen, Headset } from '@element-plus/icons-vue'
+import AiWordBookDialog, { type AiWordBookApplyPayload, type AiWordBookMode } from './AiWordBookDialog.vue'
 import { useWordBookStore } from '@/stores/wordBook'
 import { useWordsStore } from '@/stores/words'
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled'
+import { generateMnemonicText } from '@/utils/ai-assist'
 import { analyzeWord } from '@/utils/word-analysis'
+import { printHtmlDocument } from '@/utils/print-export'
+import { buildWordBookPageBodyHtml, isPublicShareWordBookPage, WORD_BOOK_PRINT_CSS } from '@/utils/word-book-pdf'
+import PdfExportButton from '@/components/PdfExportButton.vue'
+import AiInlineAction from '@/components/AiInlineAction.vue'
+import type { PrintWatermarkMode } from '@/utils/print-export'
 import {
   WORD_BOOK_KEY_TYPE_LABEL,
   buildWordBookChapterDirectory,
@@ -339,6 +377,113 @@ const moveTargetPageId = ref('')
 const dragEntryId = ref('')
 const dropTargetEntryId = ref('')
 const refreshingMeanings = ref(false)
+const aiAssistantEnabled = useAiAssistantEnabled()
+const generatingMnemonic = ref(false)
+const aiWordDialogVisible = ref(false)
+const aiWordMode = ref<AiWordBookMode>('cards')
+const pageBook = computed(() => {
+  if (!page.value) return undefined
+  try {
+    return (store as any).getBook?.(page.value.bookId)
+  } catch {
+    return undefined
+  }
+})
+const pageBookName = computed(() => pageBook.value?.name)
+const pageForcesWatermark = computed(() => {
+  if (!page.value) return false
+  return pageBook.value?.isSample === true || isPublicShareWordBookPage(page.value)
+})
+async function exportPdf(mode: PrintWatermarkMode) {
+  if (!page.value) return
+  try {
+    await printHtmlDocument({
+      title: `${page.value.name} - 慢记词集`,
+      bodyHtml: buildWordBookPageBodyHtml(page.value, pageBookName.value),
+      watermark: mode,
+      watermarkText: '慢记 SlowRecap',
+      extraCss: WORD_BOOK_PRINT_CSS,
+    })
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || '导出 PDF 失败')
+  }
+}
+
+function onPickerAiGenerate() {
+  pickerVisible.value = false
+  openAiWordDialog('cards')
+}
+
+async function openAiFixFromEditor() {
+  if (editDirty.value) {
+    const confirmed = await ElMessageBox.confirm(
+      'AI 修正会基于已保存的内容，当前未保存的修改将丢弃，继续吗？',
+      '修正本页',
+      { type: 'warning' },
+    ).then(() => true).catch(() => false)
+    if (!confirmed) return
+  }
+  pageEditorVisible.value = false
+  openAiWordDialog('fix')
+}
+
+function openAiWordDialog(mode: AiWordBookMode) {
+  aiWordMode.value = mode
+  aiWordDialogVisible.value = true
+}
+
+async function onAiWordBookApply(payload: AiWordBookApplyPayload) {
+  if (!page.value) return
+  if (payload.mode === 'cards' && payload.words?.length) {
+    const existing = new Set(page.value.words.map(word => word.text.trim().toLowerCase()))
+    const incoming = payload.words
+      .filter(word => !existing.has(word.text.trim().toLowerCase()))
+      .map(word => ({ ...word, sourceId: word.sourceId || '' }))
+    if (!incoming.length) {
+      ElMessage.info('没有新增词卡（都已存在）')
+      return
+    }
+    const saved = await persistPageContent(currentPageContent([...page.value.words, ...incoming]))
+    if (saved) {
+      aiWordDialogVisible.value = false
+      ElMessage.success(`已添加 ${incoming.length} 张 AI 词卡`)
+    }
+    return
+  }
+  if (payload.mode === 'page' && payload.page) {
+    const draft = payload.page
+    const result = await store.createPage({
+      bookId: page.value.bookId,
+      chapterId: page.value.chapterId,
+      name: draft.name,
+      key: draft.key,
+      words: draft.words,
+      note: draft.note,
+      source: { language: page.value.source?.language || wordsStore.currentLanguage || 'en' },
+    })
+    if (!result.ok || !result.item) {
+      ElMessage.error(result.message || '创建学习页失败')
+      return
+    }
+    aiWordDialogVisible.value = false
+    ElMessage.success(`已生成学习页「${result.item.name}」`)
+    await router.push(`/word-book/page/${result.item._id}`)
+    return
+  }
+  if (payload.mode === 'fix' && payload.fix) {
+    const draft = payload.fix
+    const saved = await persistPageContent({
+      name: draft.name,
+      key: draft.key,
+      words: draft.words,
+      note: draft.note ?? page.value.note,
+    })
+    if (saved) {
+      aiWordDialogVisible.value = false
+      ElMessage.success('已应用 AI 修正')
+    }
+  }
+}
 
 // 复习模式「直接显示释义」开关：生词免点按，第一次点击即标记已记住（R9）
 const DIRECT_MEANING_KEY = 'sr_wordbook_direct_meaning'
@@ -510,6 +655,23 @@ function isKeyComponent(component: WordComponent, keyType: string, keyValue: str
   return text.includes(value) || value.includes(text)
 }
 
+function analyzePreservingSpaces(text: string, key?: { type: string; value: string }): WordComponent[] {
+  const result: WordComponent[] = []
+  for (const token of text.split(/(\s+)/)) {
+    if (!token) continue
+    if (/^\s+$/.test(token)) {
+      result.push({ text: token, type: 'plain' })
+      continue
+    }
+    for (const component of analyzeWord(token)) {
+      result.push(key && (key.type === 'root' || key.type === 'prefix' || key.type === 'suffix')
+        ? { ...component, matched: isKeyComponent(component, key.type, key.value) }
+        : component)
+    }
+  }
+  return result.length ? result : [{ text, type: 'whole' }]
+}
+
 function wordComponents(word: WordBookWord): WordComponent[] {
   const key = page.value?.key
   const text = String(word.text || '')
@@ -527,13 +689,7 @@ function wordComponents(word: WordBookWord): WordComponent[] {
     }
     return [{ text, type: 'whole' }]
   }
-  if (key?.type === 'root' || key?.type === 'prefix' || key?.type === 'suffix') {
-    return analyzeWord(text).map(component => ({
-      ...component,
-      matched: isKeyComponent(component, key.type, key.value),
-    }))
-  }
-  return analyzeWord(text)
+  return analyzePreservingSpaces(text, key)
 }
 
 function componentClass(part: WordComponent) {
@@ -947,6 +1103,19 @@ async function refreshMeaningsFromSource() {
     if (saved) ElMessage.success(`已刷新 ${updated} 个词条${missing ? `，${missing} 个未找到来源` : ''}`)
   } finally {
     refreshingMeanings.value = false
+  }
+}
+
+async function generateDraftWordMnemonic() {
+  const word = selectedDraftWord.value
+  if (!word || !String(word.text || '').trim() || generatingMnemonic.value) return
+  generatingMnemonic.value = true
+  try {
+    word.memoryTip = await generateMnemonicText(word.text)
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || 'AI 助记生成失败')
+  } finally {
+    generatingMnemonic.value = false
   }
 }
 
@@ -1452,6 +1621,7 @@ function dueLabel(nextReviewAt: number): string {
   line-height: 1.2;
   text-align: center;
   word-break: break-word;
+  white-space: pre-wrap;
 }
 
 .node-phonetic {
@@ -1547,6 +1717,17 @@ function dueLabel(nextReviewAt: number): string {
     min-width: 0;
     margin: 0;
     word-break: break-word;
+  }
+}
+
+.memory-tip-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  .el-input {
+    flex: 1;
+    min-width: 0;
   }
 }
 

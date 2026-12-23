@@ -184,10 +184,10 @@ describe('翻译 API 密钥管理', () => {
     expect(keys.key).toBeTruthy()
   })
 
-  it('没有默认密钥的平台应返回空字符串（deepseek）', () => {
+  it('没有默认密钥的平台应返回空字符串（deepseek 不再内置默认模型）', () => {
     const keys = getTranslationApiKey('deepseek')
     expect(keys.appkey).toBe('')
-    expect(keys.key).toBe('deepseek-chat') // 默认模型名
+    expect(keys.key).toBe('')
   })
 
   it('setTranslationApiKey 应保存自定义密钥', () => {

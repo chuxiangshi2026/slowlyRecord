@@ -11,20 +11,33 @@ export interface LetterChainMapping {
   description?: string
 }
 
-const COMBOS_BY_LENGTH = [...getComboLetters()].sort((a, b) => b.length - a.length)
+const PRESET_COMBOS = [...getComboLetters()].sort((a, b) => b.length - a.length)
 
-export function splitLetters(text: string): string[] {
-  const clean = text.toLowerCase().replace(/[^a-z]/g, '')
+function combosByLength(extraCombos: readonly string[] = []): string[] {
+  const merged = new Set<string>(PRESET_COMBOS)
+  for (const combo of extraCombos) {
+    const normalized = String(combo || '').toLowerCase().replace(/[^a-z]/g, '')
+    if (normalized.length > 1) merged.add(normalized)
+  }
+  return [...merged].sort((a, b) => b.length - a.length)
+}
+
+export function splitLetters(text: string, extraCombos: readonly string[] = []): string[] {
+  const combos = combosByLength(extraCombos)
   const segments: string[] = []
-  let index = 0
-  while (index < clean.length) {
-    const combo = COMBOS_BY_LENGTH.find(candidate => clean.startsWith(candidate, index))
-    if (combo) {
-      segments.push(combo)
-      index += combo.length
-    } else {
-      segments.push(clean[index])
-      index += 1
+  // 按非字母分隔成词，避免字母组合跨单词边界误拼（如 "not chair" 不应拆出 "tch"）
+  const words = String(text || '').toLowerCase().split(/[^a-z]+/).filter(Boolean)
+  for (const word of words) {
+    let index = 0
+    while (index < word.length) {
+      const combo = combos.find(candidate => word.startsWith(candidate, index))
+      if (combo) {
+        segments.push(combo)
+        index += combo.length
+      } else {
+        segments.push(word[index])
+        index += 1
+      }
     }
   }
   return segments
@@ -33,8 +46,9 @@ export function splitLetters(text: string): string[] {
 export function letterChainOf(
   text: string,
   lookup: (letters: string) => LetterChainMapping | undefined,
+  extraCombos: readonly string[] = [],
 ): LetterChainLink[] {
-  return splitLetters(text).map(letters => {
+  return splitLetters(text, extraCombos).map(letters => {
     const mapping = lookup(letters)
     return {
       letters,

@@ -130,6 +130,13 @@
             maxlength="200"
             show-word-limit
           />
+          <AiInlineAction
+            v-if="aiAssistantEnabled"
+            label="生成助记"
+            :loading="generatingFreeTextMnemonic"
+            data-testid="palace-ai-mnemonic"
+            @click="generateFreeTextMnemonic"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -180,6 +187,9 @@ import {ArrowLeft, Close, Collection, Edit, EditPen, View} from '@element-plus/i
 import {useMemoryPalaceStore} from '@/stores/memoryPalace';
 import {useTextMemoryStore} from '@/stores/textMemory';
 import {useNumberMemoryStore} from '@/stores/numberMemory';
+import {useAiAssistantEnabled} from '@/utils/use-ai-assistant-enabled';
+import {generateMnemonicText} from '@/utils/ai-assist';
+import AiInlineAction from '@/components/AiInlineAction.vue';
 import {chunkArticleContent, resolvePegContent} from '@/utils/memory-palace-util';
 import {getPegLevel, isMastered} from '@/utils/memory-palace-srs';
 import type {ChunkMode, PalaceLocus, ResolvedPegContent} from '@/types/memory-palace';
@@ -194,6 +204,8 @@ const palaceId = route.params.id as string;
 
 // 对话框状态
 const showFreeTextDialog = ref(false);
+const aiAssistantEnabled = useAiAssistantEnabled();
+const generatingFreeTextMnemonic = ref(false);
 const showArticleDialog = ref(false);
 const freeTextForm = ref({locusOrder: 0, text: '', mnemonic: ''});
 const articleForm = ref<{articleId: string; mode: ChunkMode}>({articleId: '', mode: 'sentence'});
@@ -284,6 +296,18 @@ function pegLevel(locusOrder: number): number {
 function pegLevelTagType(locusOrder: number): 'success' | 'info' {
   const peg = pegOf(locusOrder);
   return peg && isMastered(peg) ? 'success' : 'info';
+}
+
+async function generateFreeTextMnemonic() {
+  if (generatingFreeTextMnemonic.value) return;
+  try {
+    generatingFreeTextMnemonic.value = true;
+    freeTextForm.value.mnemonic = await generateMnemonicText(freeTextForm.value.text);
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || 'AI 助记生成失败');
+  } finally {
+    generatingFreeTextMnemonic.value = false;
+  }
 }
 
 // 自由文本挂载

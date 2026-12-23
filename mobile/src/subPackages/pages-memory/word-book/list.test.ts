@@ -32,11 +32,11 @@ vi.mock('@/stores/useWordBook', () => ({
     createBook: api.createBook,
   }),
 }))
-vi.mock('@/utils/wordbook-seed', () => ({
+vi.mock('@/subPackages/pages-memory/utils/wordbook-seed', () => ({
   seedWordBookSamples: api.seed,
   addWordBookSample: api.addSample,
 }))
-vi.mock('@/utils/wordbook-samples', () => ({
+vi.mock('@/subPackages/pages-memory/utils/wordbook-samples', () => ({
   WORDBOOK_SAMPLES: data.samples,
 }))
 
@@ -53,7 +53,7 @@ function stubUni() {
 
 function mountPage() {
   return mount(WordBookList, {
-    global: { mixins: [{ computed: { themeClass: () => '' } }] },
+    global: { mixins: [{ computed: { themeClass: () => '' } }], stubs: { AppBackground: true } },
   })
 }
 

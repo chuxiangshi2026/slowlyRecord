@@ -16,7 +16,8 @@
     "gen:ai-tools": "node scripts/sync-ai-memory-tools.cjs",
     "gen:wordbook-packs": "node mobile/scripts/convert-wordbook-packs.cjs",
     "test": "vitest",
-    "test:run": "vitest run",
+    "test:run": "vitest run && npm run test:content-author",
+    "test:content-author": "node --test scripts/content-author/core.test.mjs",
     "test:coverage": "vitest run --coverage",
     "dev:electron": "vite --config vite.config.electron.ts",
     "build:electron": "vite build --config vite.config.electron.ts",
@@ -42,7 +43,7 @@
   "main": "dist-electron/main.js",
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.1",
-    "axios": "^1.13.4",
+    "axios": "^1.23.0",
     "crypto-js": "^4.2.0",
     "echarts": "^6.1.0",
     "element-plus": "2.11.3",
@@ -54,11 +55,12 @@
     "qrcode": "^1.5.4",
     "tesseract.js": "^7.0.0",
     "uuid": "^11.1.0",
-    "vue": "^3.5.13",
+    "vue": "^3.5.48",
     "vue-router": "^4.5.0",
     "vue-virtual-scroller": "^2.0.0-beta.8"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@pinia/testing": "^1.0.3",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/user-event": "^14.6.1",
@@ -90,12 +92,13 @@
     "typescript": "~5.8.0",
     "unplugin-vue-components": "^32.1.0",
     "utools-api-types": "^7.5.1",
-    "vite": "^6.4.2",
+    "vite": "^6.4.6",
     "vite-plugin-electron": "^0.29.1",
     "vite-plugin-electron-renderer": "^0.14.7",
     "vite-plugin-pwa": "^2.0.0",
     "vite-plugin-vue-devtools": "^7.7.2",
     "vitest": "^4.1.4",
-    "vue-tsc": "^2.2.8"
+    "vue-tsc": "^2.2.8",
+    "zod": "3.25.76"
   }
 }

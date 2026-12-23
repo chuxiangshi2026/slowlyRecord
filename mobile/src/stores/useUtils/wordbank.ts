@@ -5,7 +5,13 @@
 
 import type { MobileItemType, WordBankType, WordBankInfo, Word, LoadStrategy } from './types'
 import { inferMobileItemType, normalizeMobileItemText } from './text'
-import { downloadWordBank as fetchRemoteWordBank, getCachedBankIds, loadCachedWordBank } from '@/utils/remote-wordbank'
+import {
+  downloadWordBank as fetchRemoteWordBank,
+  downloadRemoteCatalogBank,
+  getCachedBankIds,
+  listRemoteCatalogBanks,
+  loadCachedWordBank,
+} from '@/utils/remote-wordbank'
 
 export type { WordBankType, WordBankInfo, Word, LoadStrategy }
 
@@ -114,8 +120,10 @@ export async function loadWordBank(
     throw new Error('请先在"词库管理"页面下载词库')
     // #endif
     // #ifndef MP-WEIXIN || MP-TOUTIAO
-    // H5/App 端也走远程下载（jsDelivr CDN）
-    rawData = await fetchRemoteWordBank(type)
+    // H5/App 端：L1 目录条目走固定 commit + SHA-256 校验的新下载函数，不走旧 base 与旧缓存
+    rawData = listRemoteCatalogBanks().some((b) => b.id === type)
+      ? await downloadRemoteCatalogBank(type)
+      : await fetchRemoteWordBank(type)
     const words = (Array.isArray(rawData) ? rawData : []).map((w: any) => {
       const wordText = normalizeMobileItemText(w.word || '')
       return {

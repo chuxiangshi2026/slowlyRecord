@@ -77,6 +77,7 @@ import { ref, computed, onMounted } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useTextMemory } from '@/stores/useTextMemory'
 import type { MobileTextArticle } from '@/stores/useUtils/types'
+import { DANGER_CONFIRM_COLOR } from '@/utils/ui-colors'
 
 const store = useTextMemory()
 
@@ -180,7 +181,7 @@ function onDelete() {
     title: '删除文章',
     content: '确定删除这篇文章吗？',
     confirmText: '删除',
-    confirmColor: '#e64340',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: (res) => {
       if (res.confirm) {
         store.deleteArticle(editingId.value)

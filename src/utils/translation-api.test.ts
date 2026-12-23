@@ -256,7 +256,9 @@ describe('AI 翻译平台调用', () => {
     const req = lastRequest()
     expect(req.url).toBe('https://index-translate.bilibili.com/v1/chat/completions')
     expect(req.headers['Authorization']).toBeUndefined()
-    expect(req.headers['User-Agent']).toBe('Index-Translate-Client/1.0')
+    // 浏览器 fetch 禁止设置 User-Agent，改发标准 Accept，让宿主保留正常浏览器 UA
+    expect(req.headers['User-Agent']).toBeUndefined()
+    expect(req.headers['Accept']).toBe('application/json')
     expect(req.body.model).toBe('Index-Translate-35B-A3B')
     expect(req.body.chat_template_kwargs).toEqual({ enable_thinking: false })
     expect(req.body.max_tokens).toBe(2048)
@@ -550,6 +552,123 @@ describe('DeepL / 微软翻译 / Google 免费接口', () => {
     const invalid = await translateWithPlatform('hello-mymemory-invalid', 'mymemory' as any, 'auto', 'zh')
     expect(invalid.success).toBe(false)
     expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('mymemory 超过 500 字符时自然分段请求并合并完整译文', async () => {
+    const longQuery = Array.from({ length: 18 }, (_, i) => `Sentence number ${i} is part of a longer memory passage.`).join(' ')
+    let index = 0
+    fetchMock.mockImplementation(async (input: any) => {
+      const url = new URL(String(input))
+      const q = url.searchParams.get('q') || ''
+      expect(q.length).toBeLessThanOrEqual(450)
+      index++
+      return new Response(JSON.stringify({
+        responseData: { translatedText: `第${index}段译文` }, quotaFinished: false, responseStatus: 200,
+      }), { status: 200 })
+    })
+
+    const result = await translateWithPlatform(`${longQuery}-${Date.now()}`, 'mymemory', 'en', 'zh')
+    expect(result.success).toBe(true)
+    expect(index).toBeGreaterThanOrEqual(2)
+    expect(result.explains).toContain('第1段译文')
+    expect(result.explains).toContain(`第${index}段译文`)
+  })
+
+  it('长句 B站超时与 Google 失败后 MyMemory 分段兜底成功，且 B站句段用纯译文 prompt', async () => {
+    storeFlags.builtinFreeTranslate = true
+    const longQuery = 'Language memory improves when stories connect ideas clearly. '.repeat(11) + ` unique-${Date.now()}`
+    const httpGet = vi.mocked(http.get)
+    httpGet.mockReset()
+    httpGet.mockRejectedValue(new Error('builtin http unavailable'))
+    const mmLengths: number[] = []
+    fetchMock.mockImplementation(async (input: any, init: any) => {
+      const url = String(input)
+      if (url.includes('index-translate')) return new Response('gateway timeout', { status: 504 })
+      if (url.includes('translate.googleapis.com')) return new Response('bad gateway', { status: 502 })
+      if (url.includes('mymemory.translated.net')) {
+        const q = new URL(url).searchParams.get('q') || ''
+        mmLengths.push(q.length)
+        return new Response(JSON.stringify({
+          responseData: { translatedText: `分段中文译文` }, quotaFinished: false, responseStatus: 200,
+        }), { status: 200 })
+      }
+      return new Response('{}', { status: 503 })
+    })
+
+    try {
+      const result = await translateWithPlatform(longQuery, 'bilibili', 'en', 'zh')
+      expect(result.success).toBe(true)
+      expect(result.explains).toContain('分段中文译文')
+      const biliBody = JSON.parse(String(fetchMock.mock.calls.find(call => String(call[0]).includes('index-translate'))?.[1]?.body))
+      expect(biliBody.messages[0].content).toContain('只输出译文纯文本')
+      expect(biliBody.messages[0].content).not.toContain('memoryTip')
+      expect(mmLengths.length).toBeGreaterThanOrEqual(2)
+      expect(mmLengths.every(len => len <= 450)).toBe(true)
+    } finally {
+      httpGet.mockReset()
+      storeFlags.builtinFreeTranslate = undefined
+    }
+  })
+
+  it('降级链全部失败时错误信息保留各平台原因而非只显示最后一家', async () => {
+    storeFlags.builtinFreeTranslate = true
+    const httpGet = vi.mocked(http.get)
+    httpGet.mockReset()
+    httpGet.mockRejectedValue(new Error('youdao offline'))
+    fetchMock.mockImplementation(async (input: any) => {
+      const url = String(input)
+      if (url.includes('mymemory.translated.net')) {
+        return new Response(JSON.stringify({
+          responseData: { translatedText: '' }, quotaFinished: false, responseStatus: 403, responseDetails: 'LANGUAGE PAIR ERROR',
+        }), { status: 200 })
+      }
+      return new Response('bad gateway', { status: 502 })
+    })
+    try {
+      const result = await translateWithPlatform(`chain-error-summary-${Date.now()}`, 'google', 'en', 'zh')
+      expect(result.success).toBe(false)
+      expect(result.errorMsg).toContain('自动降级均失败')
+      expect(result.errorMsg).toContain('google:')
+      expect(result.errorMsg).toContain('Google 翻译请求失败: 502')
+      expect(result.errorMsg).toContain('mymemory:')
+      expect(result.errorMsg).toContain('LANGUAGE PAIR ERROR')
+    } finally {
+      httpGet.mockReset()
+      storeFlags.builtinFreeTranslate = undefined
+    }
+  })
+
+  it('用户配置平台标识的非内置路径不套用分段与长句纯译文改造', async () => {
+    apiKeys.google = { appkey: 'user-google-id', key: '' }
+    apiKeys.mymemory = { appkey: 'user-mm-id', key: '' }
+    apiKeys.bilibili = { appkey: 'user-bili-id', key: '' }
+    const longText = `Custom path long query ${'abcdefgh '.repeat(90)}-${Date.now()}`
+    const seenLengths: Record<string, number> = {}
+    fetchMock.mockImplementation(async (input: any) => {
+      const url = String(input)
+      if (url.includes('index-translate')) {
+        return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ translation: '自定义路径译文' }) } }] }), { status: 200 })
+      }
+      if (url.includes('translate.googleapis.com')) {
+        seenLengths.google = new URL(url).searchParams.get('q')?.length || 0
+        return new Response(JSON.stringify([[['自定义 Google 译文']]]), { status: 200 })
+      }
+      if (url.includes('mymemory.translated.net')) {
+        seenLengths.mymemory = new URL(url).searchParams.get('q')?.length || 0
+        return new Response(JSON.stringify({ responseData: { translatedText: '自定义 MM 译文' }, responseStatus: 200 }), { status: 200 })
+      }
+      return new Response('{}', { status: 500 })
+    })
+
+    await translateWithPlatform(longText, 'bilibili', 'en', 'zh')
+    const biliCall = fetchMock.mock.calls.find(call => String(call[0]).includes('index-translate'))
+    const biliPrompt = JSON.parse(String(biliCall?.[1]?.body)).messages[0].content
+    expect(biliPrompt).not.toContain('只输出译文纯文本')
+
+    await translateWithPlatform(longText, 'google', 'en', 'zh')
+    await translateWithPlatform(longText, 'mymemory', 'en', 'zh')
+    expect(seenLengths.google).toBe(longText.length)
+    expect(seenLengths.mymemory).toBe(longText.length)
   })
 
   it('mymemory 额度用尽判失败并触发降级链', async () => {

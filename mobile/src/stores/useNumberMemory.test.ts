@@ -147,6 +147,65 @@ describe('useNumberMemory：数字桩 CRUD', () => {
     expect(cleared.imageSource).toBeUndefined()
   })
 
+  it('setAssociations 批量新增与更新只写库一次，并复用字段归一与复习进度保留', () => {
+    const store = useNumberMemory()
+    store.load()
+    store.setAssociation({ number: '12', description: '旧婴儿', imageUrl: 'data:image/png;base64,a', imageSource: 'base64' })
+    store.rateAssociation('12', true, 1_000_000)
+    const prev = store.getAssociation('12')!
+
+    const adapter = getDbAdapter()
+    const putSpy = vi.spyOn(adapter, 'put')
+
+    const ok = store.setAssociations([
+      { number: '12', description: '新婴儿', source: 'preset' },
+      { number: '13', description: '雨伞', source: 'preset' },
+    ])
+
+    expect(ok).toBe(true)
+    expect(putSpy).toHaveBeenCalledTimes(1)
+    expect(store.associationCount).toBe(2)
+    expect(store.getAssociation('12')).toMatchObject({
+      description: '新婴儿',
+      source: 'preset',
+      type: 'image',
+      imageUrl: 'data:image/png;base64,a',
+      level: prev.level,
+      nextReview: prev.nextReview,
+    })
+    expect(store.getAssociation('13')).toMatchObject({ description: '雨伞', type: 'text', source: 'preset' })
+    expect(store.persistError).toBe(false)
+  })
+
+  it('setAssociations 空批次返回 true 且不写库', () => {
+    const store = useNumberMemory()
+    store.load()
+    const putSpy = vi.spyOn(getDbAdapter(), 'put')
+    expect(store.setAssociations([])).toBe(true)
+    expect(putSpy).not.toHaveBeenCalled()
+  })
+
+  it('setAssociations 写库失败时返回 false、只尝试写一次并由 persist 回滚内存', () => {
+    const store = useNumberMemory()
+    store.load()
+    store.setAssociation({ number: '12', description: '原描述' })
+    const before = store.getAssociation('12')!
+
+    vi.spyOn(getDbAdapter(), 'put').mockReturnValue({ ok: false, id: DOC_ID, error: true, message: 'quota exceeded' } as any)
+
+    const ok = store.setAssociations([
+      { number: '12', description: '不应落库' },
+      { number: '13', description: '也不应落库' },
+    ])
+
+    expect(ok).toBe(false)
+    expect(vi.mocked(getDbAdapter().put).mock.calls.length).toBe(1)
+    expect(store.persistError).toBe(true)
+    expect(store.associationCount).toBe(1)
+    expect(store.getAssociation('12')?.description).toBe(before.description)
+    expect(store.getAssociation('13')).toBeUndefined()
+  })
+
   it('deleteAssociation 写墓碑；不存在时不写', () => {
     const store = useNumberMemory()
     store.load()
@@ -225,9 +284,9 @@ describe('useNumberMemory：条目 CRUD', () => {
   it('addEntry 置顶插入并生成 id', () => {
     const store = useNumberMemory()
     store.load()
-    const entry = store.addEntry({ title: '圆周率', numbers: '3.14' })
+    const entry = store.addEntry({ title: '圆周率', numbers: '3.14', mnemonic: '山巅一寺一壶酒' })
     expect(entry._id).toMatch(/^numentry_/)
-    expect(entry).toMatchObject({ title: '圆周率', numbers: '3.14', tags: [], reviewCount: 0 })
+    expect(entry).toMatchObject({ title: '圆周率', numbers: '3.14', mnemonic: '山巅一寺一壶酒', tags: [], reviewCount: 0 })
     expect(store.entries[0]).toEqual(entry)
   })
 
@@ -340,13 +399,15 @@ describe('useNumberMemory：同步合并', () => {
     const store = useNumberMemory()
     store.load()
     store.setAssociation({ number: '1', description: '本地旧' })
+    // 本地桩为较早修改（updatedAt=100），远端 updatedAt=200 更新才应覆盖内容
+    store.associations[0].updatedAt = 100
     // 直接写入固定 _id，避免 addEntry 生成 id
     store.entries.push(makeEntry({ _id: 'local', title: '本地', updatedAt: 500 }))
 
     const tombstones = { deleted: Date.now() }
     const result = store.restore({
       associations: [
-        { number: '1', type: 'text', description: '远端新', source: 'user' },
+        { number: '1', type: 'text', description: '远端新', source: 'user', updatedAt: 200 },
         { number: '2', type: 'text', description: '远端新增', source: 'user' },
         { number: 'deleted', type: 'text', description: '应删除', source: 'user' },
       ],
@@ -414,3 +475,115 @@ describe('useNumberMemory：同步合并', () => {
     expect(store.associationCount).toBe(1)
   })
 })
+
+describe('useNumberMemory：数据安全与防丢失补充', () => {
+  beforeEach(() => {
+    mockStorage.clear()
+    setActivePinia(createPinia())
+    setDbAdapter(new MiniProgramDbAdapter())
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    resetDbAdapter()
+  })
+
+  it('编辑已评分数字桩的文字或图片后保留 level 与 nextReview 复习进度', () => {
+    const store = useNumberMemory()
+    store.load()
+    store.setAssociation({ number: '12', description: '婴儿' })
+    store.rateAssociation('12', true, 1_000_000)
+    const before = store.getAssociation('12')!
+    expect(before.level).toBeGreaterThan(0)
+    expect(before.nextReview).toBeGreaterThan(1_000_000)
+
+    store.setAssociation({ number: '12', description: '婴儿（我自己的版本）' })
+    const afterText = store.getAssociation('12')!
+    expect(afterText.description).toBe('婴儿（我自己的版本）')
+    expect(afterText.level).toBe(before.level)
+    expect(afterText.nextReview).toBe(before.nextReview)
+    expect(typeof afterText.updatedAt).toBe('number')
+
+    store.setAssociation({ number: '12', description: afterText.description, imageUrl: 'data:image/png;base64,x' })
+    const afterImg = store.getAssociation('12')!
+    expect(afterImg.type).toBe('image')
+    expect(afterImg.level).toBe(before.level)
+    expect(afterImg.nextReview).toBe(before.nextReview)
+  })
+
+  it('持久化失败时回滚内存状态、置 persistError 并返回 false，重启读库也是旧值', () => {
+    const store = useNumberMemory()
+    store.load()
+    store.addEntry({ title: '原始条目', numbers: '123' })
+    const entryId = store.entries[0]._id
+    const adapter = getDbAdapter()
+
+    // 模拟小程序 storage 配额写满返回 ok:false
+    vi.spyOn(adapter, 'put').mockReturnValue({ ok: false, id: DOC_ID, error: true, message: 'quota exceeded' } as any)
+
+    expect(store.updateEntry(entryId, { title: '不应落库' })).toBe(false)
+    expect(store.persistError).toBe(true)
+    expect(store.entries.find(e => e._id === entryId)?.title).toBe('原始条目')
+
+    expect(store.rateEntry(entryId, true, 5000)).toBe(false)
+    expect(store.entries.find(e => e._id === entryId)?.reviewCount).toBe(0)
+
+    store.setAssociation({ number: '5', description: '不应落库的桩' })
+    expect(store.persistError).toBe(true)
+    expect(store.getAssociation('5')).toBeUndefined()
+
+    vi.restoreAllMocks()
+    store2ReloadCheck()
+  })
+
+  it('删除条目落库失败时不写删除墓碑，条目保留在列表中', () => {
+    const store = useNumberMemory()
+    store.load()
+    store.addEntry({ title: '别误删', numbers: '123' })
+    const entryId = store.entries[0]._id
+    const tombstonesBefore = Object.keys(getTombstones())
+
+    vi.spyOn(getDbAdapter(), 'put').mockReturnValue({ ok: false, id: DOC_ID, error: true, message: 'io error' } as any)
+    store.deleteEntry(entryId)
+
+    expect(store.entries.some(e => e._id === entryId)).toBe(true)
+    expect(store.persistError).toBe(true)
+    expect(Object.keys(getTombstones())).toEqual(tombstonesBefore)
+  })
+
+  it('restore(merge)：旧墓碑不拦截删除后重建的桩；远端旧 updatedAt 不覆盖本地新桩；保留本地复习进度', () => {
+    const store = useNumberMemory()
+    store.load()
+    store.setAssociation({ number: '6', description: '本地新描述' })
+    store.associations[0].updatedAt = 500
+    store.rateAssociation('6', true, 500)
+    store.associations[0].updatedAt = 500
+
+    const result = store.restore({
+      associations: [
+        // 远端 updatedAt 更旧：不覆盖本地描述
+        { number: '6', type: 'text', description: '远端旧描述', source: 'preset', level: 0, nextReview: 0, updatedAt: 200 },
+        // 远端有 updatedAt 且本地无此桩：直接新增
+        { number: '7', type: 'text', description: '远端新桩', source: 'user', updatedAt: 600 },
+      ],
+      entries: [],
+      notes: [],
+      prompts: [],
+    }, 'merge', { '6': 100, '7': 100 })
+
+    expect(result.addedAssoc).toBe(1)
+    const a6 = store.getAssociation('6')!
+    expect(a6.description).toBe('本地新描述')
+    expect(a6.level).toBe(1)
+    expect(a6.nextReview).toBeGreaterThan(0)
+    expect(store.getAssociation('7')?.description).toBe('远端新桩')
+  })
+})
+
+function store2ReloadCheck() {
+  const fresh = useNumberMemory()
+  ;(fresh as any).initialized = false
+  fresh.load()
+  expect(fresh.entries[0].title).toBe('原始条目')
+  expect(fresh.getAssociation('5')).toBeUndefined()
+}

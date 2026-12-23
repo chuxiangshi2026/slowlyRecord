@@ -573,6 +573,8 @@ class MiniProgramTtsAdapter implements TtsAdapter {
   private generation = 0
   /** 进行中的缓存下载（按 key 去重）：播放补缓存与预取撞车时只下载一次 */
   private inflightDownloads = new Set<string>()
+  /** 预取单飞锁：同一时间最多 1 个预取下载，避免弱网下多个预取与当前流媒体播放抢带宽 */
+  private prefetchInFlight = false
   /** 清单上次持久化时间：缓存命中刷新 lastUsed 是高频操作，同步写存储会卡 UI 线程，做节流 */
   private lastManifestPersistAt = 0
 
@@ -631,7 +633,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     throw lastErr
   }
 
-  /** 预取音频：本地缓存缺失时后台下载落盘，下次 playAudio 命中缓存即可即时发音 */
+  /** 预取音频：本地缓存缺失时后台下载落盘，下次 playAudio 命中缓存即可即时发音；预取全局单飞，不堆积过期任务 */
   prefetchAudio(url: string): void {
     const word = parseAudioCacheWord(url)
     if (!word) return
@@ -641,7 +643,11 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     } catch {
       return
     }
-    this.downloadAndCache(url, key).catch(() => { /* 预取失败静默，播放时仍走在线地址 */ })
+    if (this.prefetchInFlight) return
+    this.prefetchInFlight = true
+    this.downloadAndCache(url, key)
+      .catch(() => { /* 预取失败静默，播放时仍走在线地址 */ })
+      .finally(() => { this.prefetchInFlight = false })
   }
 
   /** 查询音源地址的本地缓存路径（命中即离线可播）；任何异常返回 null */

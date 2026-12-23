@@ -1,0 +1,21 @@
+{
+  "id": "wordbook-pack:daily-life-scenarios",
+  "kind": "wordbook-pack",
+  "files": [
+    "public/wordbook-packs/daily-life-scenarios.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "日常生活场景英语短句与自写中文翻译，项目自写并经过版权指纹与格式门禁检查"
+}

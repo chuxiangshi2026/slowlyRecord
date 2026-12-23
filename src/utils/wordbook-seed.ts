@@ -40,7 +40,7 @@ async function createSampleBook(sample: WordBookSampleBook): Promise<WordBookIte
             key,
             words: chunks[index],
             note: samplePage.note,
-            source: { bankName: '内置词库', filter: { sample: true } },
+            source: { bankName: '内置词库', filter: { sample: true }, language: samplePage.language ?? sample.language ?? 'en' },
           })
           if (!result.ok) throw new Error(result.message || '创建示例学习页失败')
         }

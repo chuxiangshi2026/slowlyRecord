@@ -35,6 +35,32 @@ interface NumberMemoryDoc {
   updatedAt: number
 }
 
+interface AssociationInput {
+  number: string
+  description: string
+  source?: 'user' | 'preset' | 'upload'
+  imageUrl?: string
+  imageSource?: 'base64' | 'local' | 'remote' | 'preset'
+}
+
+function buildAssociation(input: AssociationInput, prev?: MobileNumberAssociation): MobileNumberAssociation {
+  // 图片桩以 base64 dataURL 存 imageUrl（与桌面端格式一致，保证同步互通）
+  // 传 undefined 表示沿用原值，传 '' 表示显式清除
+  const imageUrl = input.imageUrl !== undefined ? (input.imageUrl || undefined) : prev?.imageUrl
+  return {
+    number: input.number,
+    type: imageUrl ? 'image' : 'text',
+    description: input.description,
+    source: input.source || prev?.source || 'user',
+    imageUrl,
+    imageSource: imageUrl ? (input.imageSource || prev?.imageSource) : undefined,
+    // 编辑文字/图片时保留已积累的复习调度进度
+    level: prev?.level,
+    nextReview: prev?.nextReview,
+    updatedAt: Date.now(),
+  }
+}
+
 function generateId(): string {
   return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
 }
@@ -78,15 +104,19 @@ function readDoc(): NumberMemoryDoc {
   return { associations: [], entries: [], notes: [], prompts: [], updatedAt: 0 }
 }
 
-function writeDoc(doc: NumberMemoryDoc) {
+function writeDoc(doc: NumberMemoryDoc): boolean {
   doc.updatedAt = Date.now()
   try {
-    const result = getDbAdapter().put({ _id: DOC_ID, data: doc })
-    if (result.error) {
+    const existing = getDbAdapter().get(DOC_ID) as { _rev?: string } | null
+    const result = getDbAdapter().put({ _id: DOC_ID, ...(existing?._rev ? { _rev: existing._rev } : {}), data: doc })
+    if (!result.ok || result.error) {
       console.error('持久化数字记忆失败:', result.message)
+      return false
     }
+    return true
   } catch (e) {
     console.error('持久化数字记忆失败:', e)
+    return false
   }
 }
 
@@ -97,6 +127,8 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
   const prompts = ref<MobileNumberPrompt[]>([])
   const loading = ref(false)
   const initialized = ref(false)
+  /** 最近一次持久化是否失败（失败时内存已回滚到上次落库状态） */
+  const persistError = ref(false)
 
   // ===== Getters =====
 
@@ -154,29 +186,41 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
 
   // ===== 加载 / 持久化 =====
 
+  function applyDoc(doc: NumberMemoryDoc) {
+    // 拷贝数组与对象，切断内存响应式数据与 readDoc 返回对象的引用共享
+    associations.value = doc.associations.map(a => ({ ...a }))
+    entries.value = doc.entries.map(e => ({ ...e, tags: [...(e.tags || [])] }))
+    notes.value = doc.notes.map(n => ({ ...n }))
+    prompts.value = doc.prompts.map(p => ({ ...p }))
+  }
+
   function load() {
     if (initialized.value) return
     loading.value = true
     try {
-      const doc = readDoc()
-      associations.value = doc.associations
-      entries.value = doc.entries
-      notes.value = doc.notes
-      prompts.value = doc.prompts
+      applyDoc(readDoc())
     } finally {
       loading.value = false
       initialized.value = true
     }
   }
 
-  function persist() {
-    writeDoc({
-      associations: associations.value,
-      entries: entries.value,
-      notes: notes.value,
-      prompts: prompts.value,
+  /** 落库；失败时把内存回滚到最后一次持久化成功的数据并置 persistError，避免界面假成功、重启丢数据 */
+  function persist(): boolean {
+    // 写库快照同样拷贝，避免适配器未深拷贝时后续内存修改污染已存储对象
+    const snapshot: NumberMemoryDoc = {
+      associations: associations.value.map(a => ({ ...a })),
+      entries: entries.value.map(e => ({ ...e, tags: [...(e.tags || [])] })),
+      notes: notes.value.map(n => ({ ...n })),
+      prompts: prompts.value.map(p => ({ ...p })),
       updatedAt: Date.now(),
-    })
+    }
+    const ok = writeDoc(snapshot)
+    persistError.value = !ok
+    if (!ok) {
+      applyDoc(readDoc())
+    }
+    return ok
   }
 
   // ===== 数字桩 CRUD =====
@@ -185,39 +229,39 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
    * 添加或更新数字桩
    * 传 imageUrl 时为图片桩（type='image'），否则为文字桩（type='text'）
    */
-  function setAssociation(input: {
-    number: string
-    description: string
-    source?: 'user' | 'preset' | 'upload'
-    imageUrl?: string
-    imageSource?: 'base64' | 'local' | 'remote' | 'preset'
-  }) {
+  function setAssociation(input: AssociationInput) {
     const idx = associations.value.findIndex((a) => a.number === input.number)
-    const prev = idx >= 0 ? associations.value[idx] : undefined
-    // 图片桩以 base64 dataURL 存 imageUrl（与桌面端格式一致，保证同步互通）
-    // 传 undefined 表示沿用原值，传 '' 表示显式清除
-    const imageUrl = input.imageUrl !== undefined ? (input.imageUrl || undefined) : prev?.imageUrl
-    const next: MobileNumberAssociation = {
-      number: input.number,
-      type: imageUrl ? 'image' : 'text',
-      description: input.description,
-      source: input.source || prev?.source || 'user',
-      imageUrl,
-      imageSource: imageUrl ? (input.imageSource || prev?.imageSource) : undefined,
-    }
+    const next = buildAssociation(input, idx >= 0 ? associations.value[idx] : undefined)
     if (idx >= 0) associations.value[idx] = next
     else associations.value.push(next)
     persist()
     return next
   }
 
+  /** 批量写入数字桩：内存一次更新、一次落库；失败由 persist 回滚并返回 false */
+  function setAssociations(inputs: AssociationInput[]): boolean {
+    if (!inputs.length) return true
+    const indexByNumber = new Map(associations.value.map((a, i) => [a.number, i]))
+    for (const input of inputs) {
+      const idx = indexByNumber.get(input.number)
+      const prev = idx !== undefined ? associations.value[idx] : undefined
+      const next = buildAssociation(input, prev)
+      if (idx !== undefined) associations.value[idx] = next
+      else {
+        indexByNumber.set(input.number, associations.value.length)
+        associations.value.push(next)
+      }
+    }
+    return persist()
+  }
+
   function deleteAssociation(number: string) {
     const before = associations.value.length
     associations.value = associations.value.filter((a) => a.number !== number)
     if (associations.value.length !== before) {
-      // 同步墓碑：数字桩以「数字本身」为墓碑键（与桌面端一致），防止另一端推送时「删除复活」
-      recordTombstones([number])
       persist()
+      // 墓碑在落库成功后再写，避免本地删除失败却阻止远端数据回来
+      recordTombstones([number])
     }
   }
 
@@ -229,21 +273,20 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
     const schedule = remembered
       ? scheduleOnRemembered(prev.level, now)
       : scheduleOnForgotten(prev.level, now)
-    associations.value[idx] = { ...prev, level: schedule.level, nextReview: schedule.nextReview }
-    persist()
-    return true
+    associations.value[idx] = { ...prev, level: schedule.level, nextReview: schedule.nextReview, updatedAt: now }
+    return persist()
   }
 
   function clearAllAssociations() {
     if (associations.value.length === 0) return
-    recordTombstones(associations.value.map((a) => a.number))
+    const numbers = associations.value.map((a) => a.number)
     associations.value = []
-    persist()
+    if (persist()) recordTombstones(numbers)
   }
 
   // ===== 条目 CRUD =====
 
-  function addEntry(input: { title: string; numbers: string; tags?: string[]; description?: string }) {
+  function addEntry(input: { title: string; numbers: string; tags?: string[]; description?: string; mnemonic?: string }) {
     const now = Date.now()
     const entry: MobileNumberEntry = {
       _id: `numentry_${generateId()}`,
@@ -251,6 +294,7 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
       numbers: input.numbers,
       tags: input.tags || [],
       description: input.description,
+      mnemonic: input.mnemonic || undefined,
       createdAt: now,
       updatedAt: now,
       reviewCount: 0,
@@ -270,13 +314,11 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
       createdAt: entries.value[idx].createdAt,
       updatedAt: Date.now(),
     }
-    persist()
-    return true
+    return persist()
   }
 
   function deleteEntry(id: string) {
     const before = entries.value.length
-    // 同步墓碑：条目及其级联删除的笔记/提示词一并埋点，防止另一端推送时「删除复活」
     const cascadeIds = [
       id,
       ...notes.value.filter((n) => n.entryId === id).map((n) => n._id),
@@ -286,8 +328,7 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
     notes.value = notes.value.filter((n) => n.entryId !== id)
     prompts.value = prompts.value.filter((p) => p.entryId !== id)
     if (entries.value.length !== before) {
-      recordTombstones(cascadeIds)
-      persist()
+      if (persist()) recordTombstones(cascadeIds)
     }
   }
 
@@ -306,8 +347,7 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
       lastReviewTime: now,
       reviewCount: (prev.reviewCount || 0) + 1,
     }
-    persist()
-    return true
+    return persist()
   }
 
   // ===== 同步辅助 =====
@@ -329,8 +369,12 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
     const empty = { addedAssoc: 0, addedEntry: 0, deletedAssoc: 0, deletedEntry: 0 }
     if (!data) return empty
 
-    const isDeletedAssoc = (a: MobileNumberAssociation) =>
-      tombstones[a.number] !== undefined && tombstones[a.number] >= 0
+    // 墓碑时间早于重新创建/修改的 updatedAt 时不再拦截（与 filterByTombstones 口径一致）
+    const isDeletedAssoc = (a: MobileNumberAssociation) => {
+      if (!a || a.number === undefined || a.number === null || a.number === '') return true
+      const deletedAt = tombstones[a.number]
+      return deletedAt !== undefined && deletedAt >= 0 && deletedAt >= (a.updatedAt || 0)
+    }
 
     if (mode === 'replace') {
       associations.value = (data.associations || []).filter(a => !isDeletedAssoc(a))
@@ -367,13 +411,22 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
         addedAssoc++
       } else {
         const local = localAssoc.get(a.number)!
-        if (
-          (a.description && a.description !== local.description) ||
-          (a.imageUrl && a.imageUrl !== local.imageUrl)
-        ) {
-          const idx = associations.value.findIndex((x) => x.number === a.number)
-          if (idx >= 0) associations.value[idx] = { ...local, ...a }
+        // 内容按 updatedAt 新者胜（都无时间字段时保持原「远端覆盖」口径收敛），复习调度保留本地已有进度不被文案同步覆盖
+        const localTime = local.updatedAt || 0
+        const remoteTime = a.updatedAt || 0
+        const base = remoteTime >= localTime ? { ...local, ...a } : { ...a, ...local }
+        const nextImage = base.imageUrl || undefined
+        const merged: MobileNumberAssociation = {
+          ...base,
+          type: nextImage ? 'image' : 'text',
+          imageUrl: nextImage,
+          level: local.level ?? a.level,
+          nextReview: local.nextReview ?? a.nextReview,
+          updatedAt: Math.max(localTime, remoteTime) || undefined,
         }
+        const idx = associations.value.findIndex((x) => x.number === a.number)
+        if (idx >= 0) associations.value[idx] = merged
+        localAssoc.set(a.number, merged)
       }
     }
 
@@ -416,6 +469,7 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
     notes,
     prompts,
     loading,
+    persistError,
     // getters
     associationCount,
     totalEntries,
@@ -431,6 +485,7 @@ export const useNumberMemory = defineStore('mobileNumberMemory', () => {
     // actions
     load,
     setAssociation,
+    setAssociations,
     deleteAssociation,
     clearAllAssociations,
     rateAssociation,

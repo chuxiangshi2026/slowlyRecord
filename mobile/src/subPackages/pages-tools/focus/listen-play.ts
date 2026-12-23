@@ -22,11 +22,24 @@ export interface ListenPlayCallbacks {
   onError?: (index: number) => void
   /** 单词播放完成后自动推进（不含手动上/下一个；音源失败跳过不触发），参数为刚播完的词下标 */
   onAutoAdvance?: (prevIndex: number) => void
+  /** 连续多个词全部音源均失败（疑似断网/弱网），连播已自动暂停等待自动/手动重试 */
+  onQueueStalled?: () => void
+  /** 弱网暂停后的定时自动重试开始续播（页面同步播放状态） */
+  onStallResumed?: () => void
 }
+
+/** 连续失败词数上限：断网时避免一路空转到队尾把列表刷空 */
+const MAX_CONSECUTIVE_WORD_ERRORS = 5
+/** 弱网暂停后的自动重试间隔：网络恢复或定时到点都重播当前词，不依赖用户手动点 ▶（锁屏时看不到提示） */
+const STALL_RETRY_MS = 15000
+/** 后台断网重试间隔：后台无音频在播时定时器可能被系统挂起，间隔要短，尽量在挂起前再次起播保持会话 */
+const BG_STALL_RETRY_MS = 3000
 
 export class ListenPlayer {
   private index = 0
   private pauseTimer: ReturnType<typeof setTimeout> | null = null
+  /** 弱网暂停后的自动重试定时器 */
+  private stallTimer: ReturnType<typeof setTimeout> | null = null
   private playing = false
   private finished = false
   /** 播放代次：每次起播、暂停或销毁后，旧 playAudio 的回调一律作废 */
@@ -37,6 +50,9 @@ export class ListenPlayer {
   private meaningQueue: string[][] = []
   /** 当前播放阶段：释义阶段音源失败只静默跳过，不当成整词失败 */
   private stage: 'word' | 'meaning' = 'word'
+  private consecutiveWordErrors = 0
+  /** 后台连续失败后进入「原地重试」：只重播当前词，不再跳词把队列刷空 */
+  private bgRetrying = false
 
   constructor(
     private readonly words: string[],
@@ -53,7 +69,13 @@ export class ListenPlayer {
     /** 释义（中文翻译）发音：返回按顺序播放的多个「音源回退链」单元，空数组表示该词不读释义 */
     private readonly getMeaningUnits?: (index: number) => string[][],
     /** 起始下标：恢复上次进度时从断点起播（越界自动钳制到有效范围），默认 0 */
-    startIndex: number = 0
+    startIndex: number = 0,
+    /**
+     * 当前是否处于小程序后台（默认 false）。
+     * 微信后台只在音频播放期间保证 JS 持续运行：无声停顿期的 setTimeout 退后台几分钟后会被系统挂起，
+     * 导致词间停顿后再也不切下一词。后台模式下在 onEnded 回调链上同步接力下一词，保持音频会话连续。
+     */
+    private readonly getInBackground: () => boolean = () => false,
   ) {
     const maxIndex = Math.max(0, words.length - 1)
     this.index = Math.max(0, Math.min(Math.trunc(startIndex) || 0, maxIndex))
@@ -67,9 +89,14 @@ export class ListenPlayer {
     return this.playing
   }
 
+  get isFinished(): boolean {
+    return this.finished
+  }
+
   start(): void {
     if (this.playing || this.finished) return
     this.playing = true
+    this.consecutiveWordErrors = 0
     this.playCurrent()
   }
 
@@ -77,12 +104,17 @@ export class ListenPlayer {
   pause(): void {
     this.session++
     this.playing = false
+    this.bgRetrying = false
     this.clearPauseTimer()
+    this.clearStallTimer()
   }
 
   resume(): void {
     if (this.playing || this.finished) return
     this.playing = true
+    this.consecutiveWordErrors = 0
+    this.bgRetrying = false
+    this.clearStallTimer()
     this.playCurrent()
   }
 
@@ -111,6 +143,19 @@ export class ListenPlayer {
     this.playing = false
     this.finished = true
     this.clearPauseTimer()
+    this.clearStallTimer()
+  }
+
+  /**
+   * 前台词间停顿期间退入后台：取消待触发的停顿定时器，立即接力下一词。
+   * 后台无声期的 setTimeout 会被系统挂起（停顿后再也不切词），必须趁音频会话还在立即续接；
+   * 无待触发停顿（正在发音/已暂停/已结束）时不做任何事。
+   */
+  skipScheduledPause(): void {
+    if (!this.playing || this.finished || !this.pauseTimer) return
+    this.clearPauseTimer()
+    this.callbacks.onAutoAdvance?.(this.index)
+    this.advance()
   }
 
   private replayCurrent(): void {
@@ -130,15 +175,18 @@ export class ListenPlayer {
     this.repeatLeft = Math.max(1, Math.floor(this.getRepeatCount()))
     this.stage = 'word'
     this.meaningQueue = this.getMeaningUnits?.(this.index) ?? []
-    this.playWithFallback(buildPlayUrls(word, this.language, this.speechBankIds[this.index]), 0, session)
-    // 预取后续 3 个词的发音与释义首选音源（适配器内部按本地缓存去重，重复预取代价极低）
-    for (let ahead = 1; ahead <= 3; ahead++) {
-      const nextWord = this.words[this.index + ahead]
-      if (!nextWord) break
-      const nextUrl = buildPlayUrls(nextWord, this.language, this.speechBankIds[this.index + ahead])[0]
+    const urls = (buildPlayUrls(word, this.language, this.speechBankIds[this.index]) || []).filter(u => typeof u === 'string' && !!u)
+    if (urls.length === 0) {
+      this.handleWordError()
+      return
+    }
+    this.playWithFallback(urls, 0, session)
+    // 预取下一个词的首选音源（弱网只提前 1 词，避免并发下载抢占正在播放的音频带宽）
+    const nextIndex = this.index + 1
+    const nextWord = this.words[nextIndex]
+    if (nextWord) {
+      const nextUrl = buildPlayUrls(nextWord, this.language, this.speechBankIds[nextIndex])[0]
       if (nextUrl) this.player.prefetchAudio?.(nextUrl)
-      const nextMeaning = this.getMeaningUnits?.(this.index + ahead)?.[0]?.[0]
-      if (nextMeaning) this.player.prefetchAudio?.(nextMeaning)
     }
   }
 
@@ -147,6 +195,10 @@ export class ListenPlayer {
     this.player.playAudio(urls[urlIndex], { rate: this.getRate() }).then(
       () => {
         if (session !== this.session || !this.playing) return
+        if (this.stage === 'word') {
+          this.consecutiveWordErrors = 0
+          this.bgRetrying = false
+        }
         // 遍数未完：同词重播一遍（音频已命中本地缓存，重播无网络开销）
         if (this.stage === 'word' && this.repeatLeft > 1) {
           this.repeatLeft--
@@ -181,15 +233,66 @@ export class ListenPlayer {
           this.scheduleNext(session)
           return
         }
-        // 全部音源失败：跳过该词，不卡住播放队列
-        this.callbacks.onError?.(this.index)
-        this.advance()
+        // 全部音源失败：跳过该词，不卡住播放队列（连续失败过多则暂停等待网络恢复）
+        this.handleWordError()
       }
     )
   }
 
+  private handleWordError(): void {
+    this.consecutiveWordErrors++
+    this.callbacks.onError?.(this.index)
+    if (this.consecutiveWordErrors >= MAX_CONSECUTIVE_WORD_ERRORS) {
+      if (this.getInBackground()) {
+        // 后台不能长时间暂停：没有音频在播时系统会挂起 JS，定时器与回调全部停摆，连播彻底卡死。
+        // 留在当前词循环重试，保持音频会话连续，网络恢复后自然接上。
+        this.bgRetrying = true
+        this.scheduleBgRetry()
+        return
+      }
+      this.pause()
+      this.callbacks.onQueueStalled?.()
+      this.scheduleStallRetry()
+      return
+    }
+    if (this.bgRetrying && this.getInBackground()) {
+      // 已判定断网：不再跳词把队列刷空，原地等下一次重试
+      this.scheduleBgRetry()
+      return
+    }
+    this.advance()
+  }
+
+  /** 后台断网重试：只重播当前词，间隔小于系统挂起阈值，保持后台音频会话 */
+  private scheduleBgRetry(): void {
+    this.consecutiveWordErrors = 0
+    this.clearStallTimer()
+    this.stallTimer = setTimeout(() => {
+      this.stallTimer = null
+      if (this.finished || !this.playing) return
+      this.playCurrent()
+    }, BG_STALL_RETRY_MS)
+  }
+
+  /** 弱网暂停后定时重试当前词：网络恢复或到点都自动续播，不依赖用户手动点 ▶（锁屏时看不到提示） */
+  private scheduleStallRetry(): void {
+    this.clearStallTimer()
+    this.stallTimer = setTimeout(() => {
+      this.stallTimer = null
+      if (this.finished || this.playing) return
+      this.callbacks.onStallResumed?.()
+      this.resume()
+    }, STALL_RETRY_MS)
+  }
+
   private scheduleNext(session: number): void {
     this.clearPauseTimer()
+    if (this.getInBackground()) {
+      // 后台不做无声期 setTimeout：在 onEnded 的微任务链里直接推进并设置下一首 src，音频会话不中断
+      this.callbacks.onAutoAdvance?.(this.index)
+      this.advance()
+      return
+    }
     this.pauseTimer = setTimeout(() => {
       this.pauseTimer = null
       if (session !== this.session || !this.playing) return
@@ -212,6 +315,7 @@ export class ListenPlayer {
     this.finished = true
     this.playing = false
     this.clearPauseTimer()
+    this.clearStallTimer()
     this.callbacks.onFinished?.()
   }
 
@@ -219,6 +323,13 @@ export class ListenPlayer {
     if (this.pauseTimer) {
       clearTimeout(this.pauseTimer)
       this.pauseTimer = null
+    }
+  }
+
+  private clearStallTimer(): void {
+    if (this.stallTimer) {
+      clearTimeout(this.stallTimer)
+      this.stallTimer = null
     }
   }
 }

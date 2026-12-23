@@ -75,6 +75,7 @@ describe('导入页地图与内置库加载', () => {
         stubs: {
           PoetryMapTab: PoetryMapTabStub,
           MapBottomSheet: MapBottomSheetStub,
+          AppBackground: true,
           InkBackground: true,
           picker: { template: '<div><slot /></div>' },
           'scroll-view': { template: '<div><slot /></div>' },

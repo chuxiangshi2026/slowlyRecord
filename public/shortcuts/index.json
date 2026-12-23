@@ -19,5 +19,11 @@
   { "name": "双拼 · 小鹤", "file": "shuangpin-xiaohe.json", "icon": "🕊️", "group": "输入法", "description": "小鹤双拼声韵母键位练习" },
   { "name": "双拼 · 自然码", "file": "shuangpin-ziranma.json", "icon": "🌿", "group": "输入法", "description": "自然码双拼声韵母键位练习" },
   { "name": "双拼 · 微软", "file": "shuangpin-weiruan.json", "icon": "🪟", "group": "输入法", "description": "微软双拼声韵母键位练习" },
-  { "name": "双拼 · 搜狗", "file": "shuangpin-sogou.json", "icon": "🐾", "group": "输入法", "description": "搜狗双拼声韵母键位练习" }
+  { "name": "双拼 · 搜狗", "file": "shuangpin-sogou.json", "icon": "🐾", "group": "输入法", "description": "搜狗双拼声韵母键位练习" },
+  { "name": "WPS", "file": "wps.json", "icon": "📝", "group": "办公", "description": "WPS Office 文字、表格与演示快捷键" },
+  { "name": "飞书", "file": "feishu.json", "icon": "💬", "group": "办公", "description": "飞书桌面端协作与办公快捷键" },
+  { "name": "Notion", "file": "notion.json", "icon": "📓", "group": "办公", "description": "Notion 笔记与知识管理快捷键" },
+  { "name": "Figma", "file": "figma.json", "icon": "🎨", "group": "设计", "description": "Figma 界面设计快捷键" },
+  { "name": "Premiere Pro", "file": "premiere.json", "icon": "🎬", "group": "设计", "description": "Adobe Premiere Pro 视频剪辑快捷键" },
+  { "name": "剪映专业版", "file": "jianying.json", "icon": "✂️", "group": "设计", "description": "剪映专业版视频剪辑快捷键" }
 ]

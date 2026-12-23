@@ -7,6 +7,8 @@
       <text v-if="article?.author" class="article-author">{{ article.author }}</text>
     </view>
 
+    <TextPracticeNav v-if="article" :article-id="article._id" current="fill-blanks" />
+
     <!-- 操作条 -->
     <view class="toolbar">
       <view class="toolbar-btn" @click="rebuild">
@@ -73,6 +75,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { useTextMemory } from '@/stores/useTextMemory'
 import type { MobileTextArticle } from '@/stores/useUtils/types'
 import { buildClozeUnits, type ClozeUnit } from './fill-blanks'
+import TextPracticeNav from './components/TextPracticeNav.vue'
 
 const store = useTextMemory()
 
@@ -163,18 +166,18 @@ function goBack() {
 }
 
 .article-head {
-  background: var(--sr-header-grad);
+  background: var(--sr-primary);
   padding: 50rpx 40rpx 32rpx;
 }
 .article-title {
   font-size: 36rpx;
   font-weight: bold;
-  color: #fff;
+  color: var(--sr-on-primary);
   display: block;
 }
 .article-author {
   font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--sr-on-primary);
   margin-top: 8rpx;
   display: block;
 }

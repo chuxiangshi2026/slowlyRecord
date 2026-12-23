@@ -25,6 +25,13 @@
           show-word-limit
         />
         <div class="add-note-actions">
+          <AiInlineAction
+              v-if="aiAssistantEnabled"
+              label="生成助记"
+              :loading="generatingMnemonic"
+              data-testid="notes-ai-mnemonic"
+              @click="generateNoteMnemonic"
+          />
           <el-button type="primary" @click="addNote" :disabled="!newNoteContent.trim()">
             <el-icon><Plus /></el-icon>
             添加笔记
@@ -121,6 +128,9 @@ import { useTextMemoryStore } from '@/stores/textMemory';
 import type { TextArticle, TextNote } from '@/types/text-memory';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { Plus, Edit, Delete, Clock } from '@element-plus/icons-vue';
+import AiInlineAction from '@/components/AiInlineAction.vue';
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled';
+import { generateMnemonicText } from '@/utils/ai-assist';
 
 interface Props {
   modelValue: boolean;
@@ -136,6 +146,21 @@ const textStore = useTextMemoryStore();
 
 // 新笔记内容
 const newNoteContent = ref('');
+const aiAssistantEnabled = useAiAssistantEnabled();
+const generatingMnemonic = ref(false);
+
+async function generateNoteMnemonic() {
+  if (!props.article || generatingMnemonic.value) return;
+  generatingMnemonic.value = true;
+  try {
+    const excerpt = props.article.content.slice(0, 300);
+    newNoteContent.value = await generateMnemonicText(`${props.article.title}\n${excerpt}`);
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || 'AI 助记生成失败');
+  } finally {
+    generatingMnemonic.value = false;
+  }
+}
 
 // 编辑状态
 const editingNoteId = ref<string | null>(null);

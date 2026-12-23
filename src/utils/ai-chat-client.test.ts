@@ -268,42 +268,42 @@ describe('AI 对话传输客户端', () => {
     {
       provider: 'siliconflow',
       key: 'sk-siliconflow',
-      model: '',
+      model: 'tencent/Hunyuan-MT-7B',
       endpoint: 'https://api.siliconflow.cn/v1/chat/completions',
       expectedModel: 'tencent/Hunyuan-MT-7B',
     },
     {
       provider: 'minimax',
       key: 'sk-minimax',
-      model: '',
+      model: 'MiniMax-M2.7',
       endpoint: 'https://api.minimaxi.com/v1/chat/completions',
       expectedModel: 'MiniMax-M2.7',
     },
     {
       provider: 'hunyuan',
       key: 'sk-hunyuan',
-      model: '',
+      model: 'hunyuan-lite',
       endpoint: 'https://api.hunyuan.cloud.tencent.com/v1/chat/completions',
       expectedModel: 'hunyuan-lite',
     },
     {
       provider: 'qiniu',
       key: 'sk-qiniu',
-      model: '',
+      model: 'deepseek-v3',
       endpoint: 'https://openai.qiniu.com/v1/chat/completions',
       expectedModel: 'deepseek-v3',
     },
     {
       provider: 'spark',
       key: 'legacy-spark-password',
-      model: '',
+      model: 'lite',
       endpoint: 'https://spark-api-open.xf-yun.com/v1/chat/completions',
       expectedModel: 'lite',
     },
-  ])('$provider 走 OpenAI 兼容 chat 传输', async ({ provider, key, model, endpoint, expectedModel }) => {
+  ])('$provider 使用显式选择的模型走 OpenAI 兼容 chat 传输', async ({ provider, key, model, endpoint, expectedModel }) => {
     const config = resolveCustomAiConfig({
-      [provider]: { appkey: key, key: model },
-    }, provider, false)
+      [provider]: { appkey: key, key: '' },
+    }, provider, false, model)
     expect(config).not.toBeNull()
     const fetchMock = vi.fn(async () => jsonResponse({
       choices: [{ message: { content: `${provider} 回答` } }],
@@ -327,12 +327,19 @@ describe('AI 对话传输客户端', () => {
     ])
   })
 
+  it.each(['deepseek', 'qwen', 'kimi', 'glm', 'siliconflow', 'minimax', 'hunyuan', 'qiniu', 'spark', 'openai', 'custom', 'ollama', 'utoolsai'])('%s 未显式选择模型时配置不可用，不自动填默认模型', (provider) => {
+    const config = resolveCustomAiConfig({
+      [provider]: { appkey: provider === 'ollama' ? 'http://localhost:11434' : 'sk-test', key: '' },
+    }, provider, true, '')
+    expect(config).toBeNull()
+  })
+
   it('新 provider 请求失败时直接报错，不降级到 uTools AI', async () => {
     const utoolsAi = vi.fn(async () => ({ content: '不应调用' }))
     ;(window as any).utools = { ai: utoolsAi }
     const config = resolveCustomAiConfig({
       minimax: { appkey: 'sk-minimax', key: '' },
-    }, 'minimax', true)
+    }, 'minimax', true, 'MiniMax-M2.7')
     expect(config).not.toBeNull()
     const fetchMock = vi.fn(async () => jsonResponse({ error: 'boom' }, 500))
 

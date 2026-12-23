@@ -3,9 +3,9 @@
     "category": "essays",
     "name": "英文经典散文",
     "description": "英美散文名篇节选；仅收录已进入公有领域的篇目",
-    "count": 5,
+    "count": 17,
     "version": "1.0",
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-12-24"
   },
   "items": [
     {
@@ -80,6 +80,186 @@
       ],
       "source": "A Tale of Two Cities, 1859",
       "year": 1859,
+      "language": "en",
+      "location": "伦敦"
+    },
+    {
+      "id": "eng_essay_orig_01",
+      "title": "A Morning at the Market",
+      "author": "SlowRecap 原创",
+      "content": "Every Saturday, my grandmother and I walk to the market near the river. We leave home at eight o'clock, when the streets are still quiet and the air smells of bread and rain. She carries a blue cloth bag, and I carry the list of things to buy.\n\nAt the market, the fruit seller knows my grandmother by name and puts the sweetest oranges in our bag. A baker gives me a small piece of warm bread to taste. Near the flower stand, an old man arranges yellow flowers in a white bucket, and my grandmother buys a bunch for the kitchen table.\n\nMy favourite part is the tea shop at the corner. We sit outside with two paper cups, watch the dogs and bicycles pass by, and talk about the week. Then we walk home slowly. Our bag is heavy, but I feel light and happy. These quiet Saturday mornings are not special to anyone else, yet they are the best part of my week.",
+      "tags": [
+        "日常",
+        "生活",
+        "记叙"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "伦敦"
+    },
+    {
+      "id": "eng_essay_orig_02",
+      "title": "My Bicycle",
+      "author": "SlowRecap 原创",
+      "content": "When I was twelve, my uncle gave me an old bicycle. It was red, but most of the paint had come off. My father fixed the brakes and put oil on the chain. The first time I rode it, I fell into a bush in front of our house. My knee hurt, and I wanted to give up.\n\nMy father did not laugh. He helped me stand up and said, \"Look at the road far away, not at your feet.\" I tried again, and slowly the bicycle became steady under me.\n\nSince then, the bicycle has taken me many places. I ride it to school every morning, which saves money and keeps me healthy. On weekends, I follow the small road along the river and stop at the top of the bridge. From there, I can see the whole town and the hills behind it.\n\nThe bicycle is old now, and it makes a funny sound when I turn a corner. But I still love it, because it taught me to stand up and try again.",
+      "tags": [
+        "日常",
+        "成长",
+        "校园"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "牛津"
+    },
+    {
+      "id": "eng_essay_orig_03",
+      "title": "The Rainy Day",
+      "author": "SlowRecap 原创",
+      "content": "Rain has been falling since early morning. I stand by the window and watch the gray sky. My plan to play football with my friends is ruined, and I feel disappointed.\n\nMy mother sees my face and says, \"Why don't you call your friends and play inside?\" I think it is a silly idea, but I call them anyway. Tom arrives first, with wet shoes and a big smile. Sarah brings a box of old games. We sit on the floor of my room and play cards until lunchtime.\n\nThe rain does not seem so bad anymore. We make hot chocolate and listen to the sound of water on the roof. Tom tells us a funny story about his cat, and Sarah draws a picture of all three of us standing in the rain.\n\nIn the afternoon, the clouds open, and a rainbow appears above the trees. We run outside and jump into the fresh puddles. My clothes are dirty, but I am laughing. I remember that a rainy day can still become a good day.",
+      "tags": [
+        "日常",
+        "天气",
+        "生活"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "曼彻斯特"
+    },
+    {
+      "id": "eng_essay_orig_04",
+      "title": "A Family Dinner",
+      "author": "SlowRecap 原创",
+      "content": "Every Sunday evening, my family eats dinner together. It is the only time in the week when everyone is home, so my mother always cooks something special. My father peels the vegetables, my sister sets the table, and I wash the glasses.\n\nThe best part is not the food, although the soup is always delicious. The best part is the talking. My father tells us about his work, and my sister talks about her new piano teacher. My mother shares stories from her day at the hospital. We laugh a lot, and sometimes we argue about the film we watched last night.\n\nAfter dinner, we clean the kitchen together. My sister plays a song on the piano, and the rest of us listen quietly. Then my father makes tea, and we sit by the window to watch the lights in the street.\n\nWhen I go to bed, I feel warm and safe. I know that next Sunday will be the same, and that is exactly why I love it.",
+      "tags": [
+        "日常",
+        "家庭",
+        "温暖"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "布里斯托"
+    },
+    {
+      "id": "eng_essay_orig_05",
+      "title": "Learning to Cook",
+      "author": "SlowRecap 原创",
+      "content": "Last winter, I decided to learn how to cook. I could already make noodles and tea, but I wanted to prepare a real meal for my parents. My first plan was to cook a simple dinner: rice, fish, and green vegetables.\n\nThe rice was easy, but the fish burned on one side because the fire was too strong. My mother opened the kitchen door and waved a towel to clear the smoke. I felt ashamed, but she only smiled and showed me how to lower the heat.\n\nThe second time, I was more careful. I cut the vegetables slowly, and I added salt a little at a time. The fish looked good, and the rice was soft and hot. When my parents sat at the table, they tasted every dish and gave me their honest opinion. My father said the soup was too salty, and I agreed.\n\nNow I cook once a week. I still make mistakes, but each dinner teaches me something new. Cooking has made me patient, and it has also helped me understand how much work my mother does every day.",
+      "tags": [
+        "日常",
+        "学习",
+        "生活"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "利物浦"
+    },
+    {
+      "id": "eng_essay_orig_06",
+      "title": "The Library on the Corner",
+      "author": "SlowRecap 原创",
+      "content": "There is a small public library on the corner of my street. It is not beautiful from outside, and the sign is old and gray, so many people walk past it without noticing. But inside, it is one of my favourite places in the city.\n\nThe library is quiet and full of light. The librarian, Mrs. Clark, always knows which books young readers will enjoy. She keeps a chair near the window, and I like to sit there for hours. In winter, the room is warm and full of the smell of paper. In summer, the trees outside throw green shadows across the tables.\n\nI read stories, travel books, and books about animals and space. Sometimes I borrow too many books and have to carry them home in two bags. My mother says I would live there if I could.\n\nThis library is free, open to everyone, and very simple. It costs almost nothing to run, yet it gives the whole neighborhood a place to learn, rest, and dream.",
+      "tags": [
+        "日常",
+        "阅读",
+        "校园"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "剑桥"
+    },
+    {
+      "id": "eng_essay_orig_07",
+      "title": "The Old Tree in the Square",
+      "author": "SlowRecap 原创",
+      "content": "For a hundred years, an old tree stood in the middle of our town square. Children climbed it, families met under it, and local writers wrote poems about its long shade. So when the town council announced plans to cut the tree down to widen the road, many residents were angry.\n\nI went to the first public meeting with my father. The officials showed us a plan with a wider street and more parking spaces. They explained that the tree blocked traffic and that a few cars were damaged by falling branches each year. Their arguments seemed reasonable, and for a moment the room was quiet.\n\nThen an elderly woman stood up with a photograph in her hand. It showed her mother sitting under the same tree more than sixty years ago. \"We are not only talking about a road,\" she said. \"We are talking about a memory.\"\n\nAfter that, the discussion changed. A young architect offered to design a road that curved around the tree. A shop owner promised to pay for a new fence to protect it. In the end, the council accepted a revised plan.\n\nThe tree is still there today. I walk past it on my way to school and see children playing in its shade. It no longer seems like an ordinary tree to me. It is a small victory for people who chose to stand up and speak.",
+      "tags": [
+        "叙事",
+        "成长",
+        "社区"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "约克"
+    },
+    {
+      "id": "eng_essay_orig_08",
+      "title": "Why I Keep a Notebook",
+      "author": "SlowRecap 原创",
+      "content": "I have carried a small notebook in my bag for seven years. It is nothing special: just paper and a cover, easy to buy in any stationery shop. Yet it has changed the way I notice the world.\n\nAt first, I used it only for school and phone numbers. Then one day, while waiting for a bus, I wrote down three sentences I had heard on the street. One was funny, one was sad, and one made me think. That evening I read them again and discovered something I had not seen before: ordinary places are full of stories.\n\nNow I write something every day, usually for five minutes in the evening. Sometimes I record a conversation, a smell, or a strange idea that comes just before sleep. Some pages are careful and neat; others are messy and half finished. I do not judge them. The notebook is not a product to show to others; it is a tool for thinking.\n\nWhen I feel lost, I read old pages. They remind me how much I have learned and how often I have changed my mind. A notebook does not solve every problem, but it helps me see clearly. For that reason, I will probably carry one for the rest of my life.",
+      "tags": [
+        "思考",
+        "写作",
+        "习惯"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "爱丁堡"
+    },
+    {
+      "id": "eng_essay_orig_09",
+      "title": "A Journey by Train",
+      "author": "SlowRecap 原创",
+      "content": "Last summer I took a slow train across the north. I chose the slow train on purpose, because I wanted to watch the land change instead of flying over it. At six in the morning, the station was cold and almost empty, and the train waited at the far end of the platform.\n\nFor the first hour, I had a compartment to myself. Then an old farmer joined me with a basket of apples. He gave me one without asking, and we began to talk. He told me that he had worked in the fields since he was thirteen and that he had never lived in a city. I told him about my work in an office, and he listened as if I were describing a foreign country.\n\nAt noon, the train passed mountains. Clouds moved across the dark slopes, and small towns appeared and disappeared in the glass. I stopped writing and just watched. The farmer closed his eyes and slept with a smile.\n\nWhen I arrived at my destination, I felt calm, as if I had been traveling for a week instead of a day. Since that trip, I have taken the slow train whenever I can. It costs more time, but it gives me back something I did not know I had lost.",
+      "tags": [
+        "旅行",
+        "观察",
+        "叙事"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "格拉斯哥"
+    },
+    {
+      "id": "eng_essay_orig_10",
+      "title": "Small Habits, Big Changes",
+      "author": "SlowRecap 原创",
+      "content": "People often believe that big goals need big actions. I used to agree. I waited for special days to begin exercising, cleaning my room, or reading serious books. But the waiting went on for years, and nothing changed.\n\nThen a teacher gave me a simple rule: do one small thing every day, and do not worry about the result. I started by reading ten pages of a book before bed. Ten pages is a short time, so I could not say I was too busy. Some days I read more; most days I read just enough. A year later, I had finished thirty books and understood why slow effort works.\n\nSmall habits are powerful because they are easy to continue. They do not make us feel afraid or tired. Each small action quietly builds a new path, and soon our mind follows that path without struggle.\n\nThis does not mean that great goals are unimportant. It means that great goals are reached through modest daily steps. If you want to change your life, do not wait for a perfect morning. Choose one small thing and begin today.",
+      "tags": [
+        "习惯",
+        "励志",
+        "观点"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "布里斯托"
+    },
+    {
+      "id": "eng_essay_orig_11",
+      "title": "The Value of Doing Nothing",
+      "author": "SlowRecap 原创",
+      "content": "Our world rewards busy people. We are told to fill every hour with work, study, or useful activities. A quiet afternoon can feel like a waste of time, and many of us open our phones the moment we sit still. But I have come to believe that doing nothing is not a waste at all.\n\nWhen I was a student, I filled my day with study plans and endless notes. I was proud of how little time I rested. Yet I often felt worried and tired, and my best ideas came late at night, when nothing was happening.\n\nNow I try to leave a small space in every day. I walk without music, sit by a window, or drink tea slowly. At first, these moments felt strange. My mind kept looking for something to do. After a few minutes, however, my thoughts grew quieter and clearer.\n\nDoing nothing does not mean being lazy. It means giving attention room to settle. A blank hour can be where a hard problem finally becomes simple. In a life full of work, rest quietly and see what you think, what you notice, and what you suddenly understand.",
+      "tags": [
+        "思考",
+        "生活",
+        "观点"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "en",
+      "location": "牛津"
+    },
+    {
+      "id": "eng_essay_orig_12",
+      "title": "A Letter to My Younger Self",
+      "author": "SlowRecap 原创",
+      "content": "Dear younger me,\n\nI know you are worried about the future. You think you must choose the right school, the right friends, and the right path immediately. You believe a single mistake will ruin everything. I want to tell you that this is not true.\n\nThe people who will matter most in your life have not met you yet. Some of them are sitting in classes you have not taken, in cities you have never visited. Be open to them. Do not hold so tightly to plans that you cannot see new possibilities.\n\nYou will also fail at things you care about. You will lose friends and miss chances. These days will hurt, and I will not tell you to be brave all the time. Still, I want you to know that you are stronger than you think, and that you can start again more than once.\n\nOne last thing: spend more time with your grandparents. Ask them questions about their childhood. Their stories will become part of you.\n\nSee you soon,\nyour older self",
+      "tags": [
+        "成长",
+        "回望",
+        "观点"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
       "language": "en",
       "location": "伦敦"
     }

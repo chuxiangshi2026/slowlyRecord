@@ -29,13 +29,16 @@ vi.mock('@/adapters/db', () => {
     getDbAdapterAsync: async () => adapter,
   }
 })
-vi.mock('@/adapters/platform', () => ({ isElectron: () => false, isUtools: () => true }))
+const platformState = vi.hoisted(() => ({ utools: true, electron: false }))
+vi.mock('@/adapters/platform', () => ({ isElectron: () => platformState.electron, isUtools: () => platformState.utools }))
 
 describe('MoreDrawer AI 模型设置入口', () => {
   beforeEach(() => {
     document.body.innerHTML = ''
     localStorage.clear()
     localStorage.setItem('slowlyrecord_ai_assistant_enabled', '1')
+    platformState.utools = true
+    platformState.electron = false
   })
 
   it('从 AI 对话进入模型与密钥，并关闭对话和更多抽屉', async () => {
@@ -60,7 +63,7 @@ describe('MoreDrawer AI 模型设置入口', () => {
     wrapper.unmount()
   })
 
-  it('选择 DeepSeek 时菜单标明纯对话，不宣称调用 uTools 工具', () => {
+  it('选择 DeepSeek 时菜单说明支持工具调用的模型可直接执行慢记工具', () => {
     const pinia = createTestingPinia({ stubActions: false })
     const wordsStore = useWordsStore(pinia)
     wordsStore.aiAssistantProvider = 'deepseek'
@@ -77,8 +80,28 @@ describe('MoreDrawer AI 模型设置入口', () => {
     })
 
     const description = wrapper.find('[data-testid="open-ai-assistant-menu"] small').text()
-    expect(description).toContain('纯对话')
-    expect(description).not.toContain('调用慢记工具')
+    expect(description).toContain('支持工具调用')
+    expect(description).toContain('慢记工具')
+    expect(description).not.toContain('需显式选择 uTools AI')
+    wrapper.unmount()
+  })
+
+  it('非 uTools 的桌面环境同样展示 AI 助手入口', () => {
+    platformState.utools = false
+    platformState.electron = true
+    const pinia = createTestingPinia({ stubActions: false })
+    const wrapper = mount(MoreDrawer, {
+      props: { modelValue: true },
+      attachTo: document.body,
+      global: {
+        plugins: [pinia, ElementPlus],
+        stubs: {
+          AiAssistantDialog: true,
+          'el-drawer': { template: '<div><slot /></div>' },
+        },
+      },
+    })
+    expect(wrapper.find('[data-testid="open-ai-assistant-menu"]').exists()).toBe(true)
     wrapper.unmount()
   })
 })

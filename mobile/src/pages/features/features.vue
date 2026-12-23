@@ -1,253 +1,259 @@
 <template>
-  <view class="features-container" :class="themeClass">
+  <view class="features-container sr-page" :class="themeClass">
     <AppBackground />
-    <view class="section-title">全部功能</view>
-    <view class="menu-list">
-      <view class="menu-item" v-for="item in features" :key="item.text" @click="item.action">
-        <view class="menu-icon" :class="item.cls">{{ item.icon }}</view>
-        <view class="menu-info">
-          <text class="menu-text">{{ item.text }}</text>
-          <text class="menu-desc">{{ item.desc }}</text>
-          <text v-if="item.text === '记忆测试' && testBestText" class="menu-best">{{ testBestText }}</text>
+
+    <view class="feature-group quick-section">
+      <view class="section-header">
+        <text class="sr-section-title group-title">快捷入口</text>
+        <text class="edit-btn" data-testid="quick-edit-btn" @click="openQuickEditor">编辑</text>
+      </view>
+      <view v-if="quickEntries.length" class="quick-grid">
+        <view
+          v-for="entry in quickEntries"
+          :key="entry.id"
+          class="quick-card"
+          :data-id="entry.id"
+          @click="openQuickEntry(entry)"
+        >
+          <text class="quick-text">{{ entry.text }}</text>
         </view>
-        <text class="menu-arrow">›</text>
+      </view>
+      <view v-else class="quick-empty">还没有快捷入口，点右上角编辑添加</view>
+    </view>
+
+    <view v-for="group in groups" :key="group.name" class="feature-group" :data-group="group.name">
+      <text class="sr-section-title group-title">{{ group.name }}</text>
+      <view class="sr-surface feature-list">
+        <view
+          v-for="item in group.items"
+          :key="item.id"
+          class="feature-row"
+          hover-class="sr-row-hover"
+          :hover-stay-time="120"
+          :data-id="item.id"
+          @click="openFeatureItem(item)"
+        >
+          <view class="feature-copy">
+            <text class="feature-text">{{ item.text }}</text>
+            <text class="feature-desc">{{ item.id === 'memorytest' && testBestText ? testBestText : item.desc }}</text>
+          </view>
+          <text class="feature-arrow">›</text>
+        </view>
+      </view>
+    </view>
+
+    <view v-if="editorVisible" class="popup-overlay" @click="closeQuickEditor">
+      <view class="quick-editor-sheet sr-surface" @click.stop>
+        <view class="editor-header">
+          <text class="editor-title">编辑快捷入口</text>
+          <text class="editor-subtitle">勾选功能并通过箭头调整顺序</text>
+        </view>
+        <view class="editor-list">
+          <view v-for="item in editorCandidates" :key="item.id" class="editor-row" :data-id="item.id">
+            <view class="editor-copy">
+              <text class="editor-name">{{ item.text }}</text>
+              <text class="editor-desc">{{ item.desc }}</text>
+            </view>
+            <view class="editor-actions">
+              <template v-if="draftIndex(item.id) >= 0">
+                <view
+                  class="order-btn move-up"
+                  :class="{ disabled: draftIndex(item.id) === 0 }"
+                  :data-testid="`move-up-${item.id}`"
+                  data-action="up"
+                  :data-id="item.id"
+                  @click="moveDraft(item.id, -1)"
+                >↑</view>
+                <view
+                  class="order-btn move-down"
+                  :class="{ disabled: draftIndex(item.id) === draftIds.length - 1 }"
+                  :data-testid="`move-down-${item.id}`"
+                  data-action="down"
+                  :data-id="item.id"
+                  @click="moveDraft(item.id, 1)"
+                >↓</view>
+              </template>
+              <view
+                class="toggle-btn"
+                :class="draftIndex(item.id) >= 0 ? 'remove' : 'add'"
+                :data-testid="`toggle-${item.id}`"
+                @click="toggleDraft(item.id)"
+              >{{ draftIndex(item.id) >= 0 ? '移除' : '添加' }}</view>
+            </view>
+          </view>
+        </view>
+        <view class="editor-footer">
+          <view class="footer-btn cancel-btn" data-testid="quick-cancel-btn" @click="closeQuickEditor">取消</view>
+          <view class="footer-btn save-btn" data-testid="quick-save-btn" @click="saveQuickEditor">保存</view>
+        </view>
       </view>
     </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { getMemoryTestBest } from '@/utils/memory-test-best'
-import { WORD_BOOK_ENABLED, QUIZ_ENABLED, PHYSICS_LAB_ENABLED } from '@/utils/feature-flags'
+import { ref, computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import { onShow } from '@dcloudio/uni-app'
+import { useTheme } from '@/stores/useTheme'
+import { getMemoryTestBest } from '../../utils/memory-test-best'
+import { getVisibleFeatures, type FeatureItem } from '../../utils/feature-registry'
+import { loadQuickEntryIds, saveQuickEntryIds, loadQuickEntries, mergeQuickEntryIds, type QuickEntry } from '../../utils/home-quick-entries'
+import { openPage, openAddContentMenu } from '../../utils/navigation'
 
-// 「全部功能」列表页：收纳首页宫格收敛后移除的入口，路由保持不变
-const navigate = (url: string) => {
-  uni.navigateTo({ url })
-}
+const { themeClass } = storeToRefs(useTheme())
+const bestTick = ref(0)
+const moduleTick = ref(0)
+const quickIds = ref<string[]>(loadQuickEntryIds())
+const editorVisible = ref(false)
+const draftIds = ref<string[]>([])
+const hiddenDraftIds = ref<string[]>([])
 
-// 记忆测评历史最佳（等级优先展示，两个模式取更高者）
+onShow(() => {
+  bestTick.value++
+  moduleTick.value++
+  quickIds.value = loadQuickEntryIds()
+})
+
 const testBestText = computed(() => {
+  void bestTick.value
   const color = getMemoryTestBest('color')
   const sequence = getMemoryTestBest('sequence')
   let best = color
   if (sequence && (!best || sequence.level > best.level || (sequence.level === best.level && sequence.score > best.score))) {
     best = sequence
   }
-  return best ? `最佳：Lv ${best.level} · ${best.score} 分` : ''
+  return best ? `历史最佳：Lv ${best.level} · ${best.score} 分` : ''
 })
 
-const allFeatures = [
-  {
-    icon: '➕',
-    cls: 'add',
-    text: '添加单词',
-    desc: '手动添加或拍照取词',
-    action: () => navigate('/subPackages/pages-tools/add-word/add-word'),
-  },
-  {
-    icon: '📚',
-    cls: 'bank',
-    text: '词库管理',
-    desc: '切换 / 导入 / 管理词库',
-    action: () => navigate('/subPackages/pages-data/wordbank/wordbank'),
-  },
-  {
-    icon: '🔤',
-    cls: 'phonetic',
-    text: '音标学习',
-    desc: '音标识别 / 辨音练习',
-    action: () => navigate('/subPackages/pages-memory/phonetic-memory/phonetic-memory'),
-  },
-  {
-    icon: '🧩',
-    cls: 'phonetic',
-    text: '自然拼读',
-    desc: '拼读练习 / 听音选词',
-    action: () => navigate('/subPackages/pages-memory/phonics/phonics'),
-  },
-  {
-    icon: '🔡',
-    cls: 'phonetic',
-    text: '字母映射',
-    desc: '字母图像联想 / 编码成故事',
-    action: () => navigate('/subPackages/pages-memory/letter-memory/letter-memory'),
-  },
-  {
-    icon: '🤖',
-    cls: 'ai',
-    text: 'AI 记忆助手',
-    desc: '搜索 / 建宫殿 / 挂载 / 助记',
-    action: () => navigate('/subPackages/pages-tools/ai-assistant/ai-assistant'),
-  },
-  {
-    icon: '🧠',
-    cls: 'test',
-    text: '记忆测试',
-    desc: '测评当前记忆水平',
-    action: () => navigate('/subPackages/pages-memory/memory-test/memory-test'),
-  },
-  {
-    icon: '📖',
-    cls: 'knowledge',
-    text: '知识库',
-    desc: '内置知识包学习',
-    action: () => navigate('/subPackages/pages-knowledge/knowledge-list'),
-  },
-  {
-    icon: '🏛️',
-    cls: 'palace',
-    text: '记忆宫殿',
-    desc: '查看宫殿 / 按桩过一遍',
-    action: () => navigate('/subPackages/pages-memory/memory-palace/list'),
-  },
-  {
-    icon: '🗺️',
-    cls: 'palace',
-    text: '词集',
-    desc: '筛选建页 / 思维导图 / 章节练习',
-    action: () => navigate('/subPackages/pages-memory/word-book/list'),
-  },
-  {
-    icon: '💬',
-    cls: 'sentences',
-    text: '句子收藏',
-    desc: '收藏的句子与译文',
-    action: () => navigate('/subPackages/pages-memory/sentences/sentences'),
-  },
-  {
-    icon: '🗣️',
-    cls: 'speak',
-    text: '口语翻译',
-    desc: '地道英文口语翻译 / 回复并朗读',
-    action: () => navigate('/subPackages/pages-tools/speak/speak'),
-  },
-  {
-    icon: '🌙',
-    cls: 'focus',
-    text: '专注模式',
-    desc: '沉浸式学习 / 连播听词（防熄屏）',
-    action: () => navigate('/subPackages/pages-tools/focus/focus'),
-  },
-  {
-    icon: '📈',
-    cls: 'graph',
-    text: '函数图像',
-    desc: '公式 / 函数可视化动态展示',
-    action: () => navigate('/subPackages/pages-tools/function-graph/function-graph'),
-  },
-  {
-    icon: '🎯',
-    cls: 'quiz',
-    text: '知识闯关',
-    desc: '五类知识闯关与错题回炉',
-    action: () => navigate('/subPackages/pages-quiz/quiz-home'),
-  },
-  {
-    icon: '⚗️',
-    cls: 'graph',
-    text: '物理实验室',
-    desc: '电学 / 光学 / 电磁交互演示',
-    action: () => navigate('/subPackages/pages-knowledge/physics-lab'),
-  },
-]
+const visibleFeatures = computed(() => {
+  void moduleTick.value
+  return getVisibleFeatures()
+})
 
-// 功能入口按开关控制
-const features = computed(() => allFeatures.filter(item =>
-  (WORD_BOOK_ENABLED || item.text !== '词集')
-    && (QUIZ_ENABLED || item.text !== '知识闯关')
-    && (PHYSICS_LAB_ENABLED || item.text !== '物理实验室'),
-))
+const quickEntries = computed<QuickEntry[]>(() => {
+  void moduleTick.value
+  return loadQuickEntries(quickIds.value)
+})
+
+const editorCandidates = computed<FeatureItem[]>(() => {
+  void moduleTick.value
+  return getVisibleFeatures()
+})
+
+const groups = computed(() => {
+  const visible = visibleFeatures.value
+  return ['记忆空间', '知识与闯关']
+    .map((name) => ({ name, items: visible.filter((item) => item.group === name) }))
+    .filter((group) => group.items.length > 0) as Array<{ name: string; items: FeatureItem[] }>
+})
+
+function openFeatureItem(item: FeatureItem) {
+  if (item.id === 'add-content') {
+    openAddContentMenu()
+    return
+  }
+  void openPage(item.path)
+}
+
+function openQuickEntry(entry: QuickEntry) {
+  if (entry.id === 'add-content') {
+    openAddContentMenu()
+    return
+  }
+  void openPage(entry.url)
+}
+
+function draftIndex(id: string): number {
+  return draftIds.value.indexOf(id)
+}
+
+function openQuickEditor() {
+  const candidateIds = new Set(editorCandidates.value.map((item) => item.id))
+  const seen = new Set<string>()
+  const next: string[] = []
+  const hidden: string[] = []
+  for (const id of loadQuickEntryIds()) {
+    if (seen.has(id)) continue
+    seen.add(id)
+    if (candidateIds.has(id)) next.push(id)
+    else hidden.push(id)
+  }
+  draftIds.value = next
+  hiddenDraftIds.value = hidden
+  editorVisible.value = true
+}
+
+function closeQuickEditor() {
+  editorVisible.value = false
+}
+
+function toggleDraft(id: string) {
+  const index = draftIndex(id)
+  if (index >= 0) {
+    draftIds.value.splice(index, 1)
+  } else {
+    draftIds.value.push(id)
+  }
+}
+
+function moveDraft(id: string, delta: number) {
+  const index = draftIndex(id)
+  if (index < 0) return
+  const target = index + delta
+  if (target < 0 || target >= draftIds.value.length) return
+  const next = [...draftIds.value]
+  next[index] = next[target]
+  next[target] = id
+  draftIds.value = next
+}
+
+function saveQuickEditor() {
+  const merged = mergeQuickEntryIds(draftIds.value, hiddenDraftIds.value)
+  saveQuickEntryIds(merged)
+  quickIds.value = merged
+  editorVisible.value = false
+}
 </script>
 
 <style scoped>
-.features-container {
-  min-height: 100vh;
-  padding: 20rpx;
-}
+.features-container { padding-top: 12rpx; }
+.feature-group { margin-bottom: 30rpx; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin: 18rpx 6rpx 14rpx; }
+.section-header .group-title { margin: 0; }
+.group-title { margin: 18rpx 6rpx 14rpx; font-size: 27rpx; color: var(--sr-text-2); font-weight: 600; }
+.edit-btn { min-height: 72rpx; box-sizing: border-box; display: inline-flex; align-items: center; font-size: 25rpx; color: var(--sr-primary); padding: 0 24rpx; border-radius: 36rpx; background: var(--sr-primary-bg); }
+.quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16rpx; }
+.quick-card { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 20rpx; box-shadow: var(--sr-shadow); padding: 28rpx 20rpx; display: flex; align-items: center; justify-content: center; text-align: center; box-sizing: border-box; min-height: 104rpx; }
+.quick-text { font-size: 28rpx; color: var(--sr-text); line-height: 1.3; }
+.quick-empty { background: var(--sr-card); border: 1rpx dashed var(--sr-border); border-radius: 20rpx; padding: 28rpx 24rpx; text-align: center; font-size: 24rpx; color: var(--sr-text-2); }
+.feature-list { padding: 0 26rpx; }
+.feature-row { min-height: 108rpx; display: flex; align-items: center; justify-content: space-between; padding: 22rpx 0; border-bottom: 1rpx solid var(--sr-border); border-radius: 12rpx; }
+.feature-row:last-child { border-bottom: 0; }
+.feature-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8rpx; }
+.feature-text { font-size: 29rpx; font-weight: 500; color: var(--sr-text); line-height: 1.3; }
+.feature-desc { font-size: 24rpx; color: var(--sr-text-2); line-height: 1.4; }
+.feature-arrow { margin-left: 18rpx; color: var(--sr-text-2); font-size: 34rpx; font-weight: 300; }
 
-.section-title {
-  font-size: 32rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-  padding: 20rpx 10rpx;
-}
-
-.menu-list {
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  border-radius: 16rpx;
-  overflow: hidden;
-  box-shadow: var(--sr-shadow);
-}
-
-.menu-item {
-  display: flex;
-  align-items: center;
-  padding: 30rpx;
-  border-bottom: 1rpx solid var(--sr-border);
-}
-
-.menu-item:last-child {
-  border-bottom: none;
-}
-
-.menu-icon {
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 16rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32rpx;
-  color: #fff;
-  margin-right: 24rpx;
-}
-
-/* 主色 #52796f 系列的低饱和同族色 */
-.menu-icon.add { background: #74937d; }
-.menu-icon.bank { background: #52796f; }
-.menu-icon.phonetic { background: #6f9a8d; }
-.menu-icon.test { background: #3d5a52; }
-.menu-icon.ai { background: #4f7a6e; }
-.menu-icon.knowledge { background: #83a89a; }
-.menu-icon.palace { background: #4a6b62; }
-.menu-icon.sentences { background: #8ba89c; }
-.menu-icon.speak { background: #5f8577; }
-.menu-icon.focus { background: #5c7a6b; }
-.menu-icon.graph { background: #6b8f7f; }
-.menu-icon.quiz { background: #6b8f7f; }
-
-.menu-info {
-  flex: 1;
-}
-
-.menu-text {
-  font-size: 30rpx;
-  color: var(--sr-text);
-  display: block;
-}
-
-.menu-desc {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-  margin-top: 6rpx;
-  display: block;
-}
-
-.menu-best {
-  display: inline-block;
-  margin-top: 8rpx;
-  font-size: 22rpx;
-  color: var(--sr-primary);
-  background: rgba(82, 121, 111, 0.12);
-  padding: 2rpx 14rpx;
-  border-radius: 18rpx;
-}
-
-.menu-arrow {
-  font-size: 36rpx;
-  color: var(--sr-text-3);
-}
+/* 原生 tabBar 层级高于页内 DOM：底部预留 150rpx 避免「取消/保存」被 tabBar 遮挡 */
+.popup-overlay { position: fixed; inset: 0; z-index: 1200; background: var(--sr-mask); display: flex; align-items: center; justify-content: center; padding: 34rpx 34rpx 150rpx; box-sizing: border-box; }
+.quick-editor-sheet { width: 100%; max-height: 84vh; border-radius: 28rpx; padding: 28rpx 26rpx 26rpx; box-sizing: border-box; background: var(--sr-card); display: flex; flex-direction: column; }
+.editor-header { display: flex; flex-direction: column; gap: 8rpx; margin-bottom: 20rpx; }
+.editor-title { font-size: 30rpx; font-weight: 600; color: var(--sr-text); }
+.editor-subtitle { font-size: 23rpx; color: var(--sr-text-2); }
+.editor-list { flex: 1; min-height: 0; max-height: 46vh; overflow-y: auto; border-top: 1rpx solid var(--sr-border); }
+.editor-row { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; padding: 20rpx 0; border-bottom: 1rpx solid var(--sr-border); }
+.editor-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4rpx; }
+.editor-name { font-size: 27rpx; color: var(--sr-text); font-weight: 500; }
+.editor-desc { font-size: 22rpx; color: var(--sr-text-2); }
+.editor-actions { display: flex; align-items: center; gap: 10rpx; flex-shrink: 0; }
+.order-btn { width: 72rpx; height: 72rpx; border-radius: 16rpx; background: var(--sr-primary-bg); color: var(--sr-primary); display: flex; align-items: center; justify-content: center; font-size: 28rpx; }
+.order-btn.disabled { opacity: 0.4; }
+.toggle-btn { min-width: 104rpx; height: 72rpx; padding: 0 20rpx; border-radius: 16rpx; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 25rpx; }
+.toggle-btn.add { background: var(--sr-primary); color: var(--sr-on-primary); }
+.toggle-btn.remove { background: var(--sr-primary-bg); color: var(--sr-text-2); }
+.editor-footer { display: flex; gap: 20rpx; margin-top: 24rpx; }
+.footer-btn { flex: 1; height: 88rpx; border-radius: 20rpx; display: flex; align-items: center; justify-content: center; font-size: 27rpx; }
+.cancel-btn { background: var(--sr-primary-bg); color: var(--sr-text-2); }
+.save-btn { background: var(--sr-primary); color: var(--sr-on-primary); }
 </style>

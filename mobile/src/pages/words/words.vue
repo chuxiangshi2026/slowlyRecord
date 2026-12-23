@@ -1,40 +1,23 @@
 <template>
-  <view class="words-container" :class="themeClass">
+  <view class="words-container sr-page" :class="themeClass">
     <AppBackground />
-    <view class="bank-selector" @click="goToWordBank" v-if="currentBankName">
-      <text class="bank-label">当前词库：</text>
-      <text class="bank-name-text">{{ currentBankName }}</text>
-      <text class="bank-arrow">›</text>
-    </view>
-
-    <!-- 搜索栏 -->
     <view class="search-bar">
-      <input 
-        class="search-input" 
-        v-model="searchInput"
-        placeholder="搜索单词/释义 (*通配符)"
-      />
-      <view class="search-actions">
-        <view class="filter-toggle" :class="{ active: showFilterPanel }" @click="showFilterPanel = !showFilterPanel">
-          <text class="filter-icon">◬</text>
-        </view>
-        <view class="filter-toggle" :class="{ active: batchMode }" @click="toggleBatchMode">
-          <text class="batch-toggle-text">批量</text>
-        </view>
-        <view class="add-btn" @click="showAddDialog"><text class="add-btn-text">+</text></view>
-      </view>
+      <input class="search-input" v-model="searchInput" placeholder="搜索单词或释义" confirm-type="search" />
+      <button class="filter-toggle" :class="{ active: showFilterPanel }" hover-class="press" @click="showFilterPanel = !showFilterPanel">筛选</button>
+      <button class="add-btn" aria-label="添加单词" hover-class="press" @click="showAddDialog">+</button>
     </view>
 
-    <!-- 筛选面板 -->
-    <view v-if="showFilterPanel" class="filter-panel">
-      <!-- 长度筛选 -->
+    <view v-if="showFilterPanel" class="filter-panel sr-surface">
+      <view class="filter-row">
+        <text class="filter-label">当前词库</text>
+        <view class="bank-entry" @click="goToWordBank">{{ currentBankName || '选择词库' }} ›</view>
+      </view>
       <view class="filter-row">
         <text class="filter-label">长度</text>
         <input class="filter-input" type="number" v-model.number="filterState.minLength" placeholder="最短" />
         <text class="filter-sep">~</text>
         <input class="filter-input" type="number" v-model.number="filterState.maxLength" placeholder="不限" />
       </view>
-      <!-- 词根词缀筛选 -->
       <view class="filter-row">
         <text class="filter-label">词根词缀</text>
         <picker :range="affixTypeOptions" range-key="label" :value="affixTypeIndex" @change="selectAffixType">
@@ -42,28 +25,19 @@
         </picker>
         <input class="filter-input wide" v-model="filterState.affixText" placeholder="如 spect, pre, tion" />
       </view>
-      <!-- 音标筛选 -->
       <view class="filter-row">
         <text class="filter-label">音标</text>
         <input class="filter-input wide" v-model="filterState.phonetic" placeholder="如 æ, ɪŋ" />
       </view>
-      <!-- 排序 -->
-      <view class="filter-row">
+      <view class="filter-row sort-row">
         <text class="filter-label">排序</text>
         <view class="sort-chips">
-          <view
-            v-for="opt in sortOptions"
-            :key="opt.key"
-            class="sort-chip"
-            :class="{ on: filterState.sortBy === opt.key }"
-            @click="toggleSort(opt.key)"
-          >
+          <view v-for="opt in sortOptions" :key="opt.key" class="sort-chip" :class="{ on: filterState.sortBy === opt.key }" @click="toggleSort(opt.key)">
             <text>{{ opt.label }}</text>
             <text v-if="filterState.sortBy === opt.key" class="sort-arrow">{{ filterState.sortAsc ? '↑' : '↓' }}</text>
           </view>
         </view>
       </view>
-      <!-- 错题本入口 -->
       <view class="filter-row">
         <text class="filter-label">错题</text>
         <view class="wrong-words-entry" @click="goToWrongWords">
@@ -71,56 +45,47 @@
           <text class="wrong-entry-arrow">›</text>
         </view>
       </view>
-      <!-- 词集 -->
-      <view v-if="WORD_BOOK_ENABLED" class="filter-row">
+      <view v-if="WORD_BOOK_ENABLED && wordBookModuleEnabled" class="filter-row word-book-row">
         <text class="filter-label">词集</text>
         <view class="word-book-actions">
-          <button class="word-book-btn" :disabled="filteredWords.length === 0" @click="goCreateWordBook">生成学习页</button>
-          <button class="word-book-btn plain" @click="goWordBooks">进入词集</button>
+          <button class="word-book-btn plain" @click="goWordBooks">打开词集</button>
+          <button class="word-book-btn" :disabled="filteredWords.length === 0" @click="goCreateWordBook">筛选建学习页</button>
         </view>
       </view>
-      <!-- 重置 -->
-      <view class="filter-row" v-if="hasAnyFilter">
-        <view class="reset-btn" @click="resetFilter">
-          <text class="reset-text">清除筛选</text>
-        </view>
+      <view class="filter-footer">
+        <button v-if="hasAnyFilter" class="reset-btn" @click="resetFilter">清除筛选</button>
+        <button class="filter-batch-btn" @click="toggleBatchMode">批量管理</button>
       </view>
     </view>
 
-    <!-- 列表模式切换（与桌面端对齐） -->
     <view class="mode-bar">
       <view class="mode-item" :class="{ active: listMode === 0 }" @click="listMode = 0">
-        <text class="mode-num">{{ modeCounts.pending }}</text>
-        <text class="mode-label">待复习</text>
+        <text class="mode-label">待复习</text><text class="mode-count">{{ modeCounts.pending }}</text>
       </view>
       <view class="mode-item" :class="{ active: listMode === 1 }" @click="listMode = 1">
-        <text class="mode-num">{{ modeCounts.reviewed }}</text>
-        <text class="mode-label">已复习</text>
+        <text class="mode-label">已复习</text><text class="mode-count">{{ modeCounts.reviewed }}</text>
       </view>
       <view class="mode-item" :class="{ active: listMode === 2 }" @click="listMode = 2">
-        <text class="mode-num">{{ modeCounts.remembered }}</text>
-        <text class="mode-label">已记完</text>
+        <text class="mode-label">已记完</text><text class="mode-count">{{ modeCounts.remembered }}</text>
       </view>
       <view class="mode-item" :class="{ active: listMode === 3 }" @click="listMode = 3">
-        <text class="mode-num">{{ modeCounts.total }}</text>
-        <text class="mode-label">全部</text>
-      </view>
-      <view class="mode-item" @click="goToReview">
-        <text class="mode-action">去复习 →</text>
+        <text class="mode-label">全部</text><text class="mode-count">{{ modeCounts.total }}</text>
       </view>
     </view>
 
-    <!-- 匹配数 -->
     <view v-if="hasAnyFilter || listMode !== 0" class="match-info">
       <text class="match-text">匹配 {{ filteredWords.length }} 个</text>
     </view>
 
-    <view class="word-list">
+    <view class="word-list sr-surface">
       <view
         v-for="word in displayedWords"
         :key="word.id"
         class="word-item"
+        hover-class="word-item-hover"
+        :hover-stay-time="120"
         @click="batchMode ? toggleSelectWord(word.id) : showWordDetail(word)"
+        @longpress.stop="enterBatchFor(word.id)"
       >
         <view v-if="batchMode" class="batch-check" :class="{ checked: selectedIds.has(word.id) }">
           <text v-if="selectedIds.has(word.id)" class="batch-check-mark">✓</text>
@@ -130,22 +95,29 @@
             <text class="word-text">{{ word.word }}</text>
             <text v-if="word.freq" class="word-freq">#{{ word.freq }}</text>
           </view>
-          <text class="word-meaning">{{ word.meaning }}</text>
+          <text class="word-meaning">{{ word.meaning || '暂无释义' }}</text>
         </view>
         <view class="word-meta">
-          <text v-if="word.needsReview" class="review-badge">待复习</text>
-          <text v-else-if="word.remembered" class="remembered-badge">已记完</text>
-          <text v-else class="reviewed-badge">已复习</text>
-          <text class="word-level">Lv{{ word.level || 1 }}</text>
+          <text class="word-status">{{ word.needsReview ? '待复习' : word.remembered ? '已记完' : '已复习' }} · Lv{{ word.level || 1 }}</text>
         </view>
       </view>
     </view>
 
-    <!-- 批量操作栏 -->
-    <view v-if="batchMode" class="batch-bar">
-      <view class="batch-info">
-        <text class="batch-count">已选 {{ selectedIds.size }}</text>
+    <view v-if="displayedWords.length < filteredWords.length" class="load-more-tip">
+      <text>上拉加载更多 · 还有 {{ filteredWords.length - displayedWords.length }} 个</text>
+    </view>
+
+    <view v-if="filteredWords.length === 0" class="empty-state sr-surface">
+      <text class="empty-text">{{ searchInput || hasAnyFilter ? '没有匹配的单词' : '当前还没有待复习单词' }}</text>
+      <text class="empty-hint">可以调整筛选条件、切换词库或添加新单词</text>
+      <view class="empty-actions">
+        <button class="btn-goto-bank" @click="goToWordBank">管理词库</button>
+        <button class="btn-add-empty" @click="showAddDialog">添加单词</button>
       </view>
+    </view>
+
+    <view v-if="batchMode" class="batch-bar">
+      <view class="batch-info"><text class="batch-count">已选 {{ selectedIds.size }}</text></view>
       <view class="batch-actions">
         <text class="batch-action" @click="toggleSelectAllWords">{{ allDisplayedSelected ? '取消全选' : '全选' }}</text>
         <text class="batch-action" @click="selectedIds = new Set()">清空</text>
@@ -155,28 +127,11 @@
       </view>
     </view>
 
-    <view v-if="displayedWords.length < filteredWords.length" class="load-more-tip">
-      <text>上拉加载更多 · 还有 {{ filteredWords.length - displayedWords.length }} 个</text>
-    </view>
-
-    <view v-if="filteredWords.length === 0" class="empty-state">
-      <text class="empty-text">暂无单词</text>
-      <text class="empty-hint">点击右上角 + 添加单词，或去词库导入</text>
-      <button class="btn-goto-bank" @click="goToWordBank">📚 去词库导入</button>
-    </view>
-
-    <!-- 单词详情弹窗 -->
     <view v-if="showDetail" class="popup-overlay" @click="closeDetail" @touchmove.stop.prevent="() => {}">
-      <scroll-view scroll-y class="detail-content" @click.stop @touchmove.stop>
+      <scroll-view scroll-y class="detail-content sr-surface" @click.stop @touchmove.stop>
         <view class="detail-word">{{ detailWord.word }}</view>
-        <!-- 音标按音素切分着色：绿=已掌握，黄=学习中；点击跳到音标学习 -->
         <view v-if="detailWord.phonetic" class="detail-phonetic" @click="goPhonetic">
-          <template v-if="detailPhonemes.length">[<text
-            v-for="(ph, i) in detailPhonemes"
-            :key="i"
-            class="ph"
-            :class="phonemeMasteryClass(ph.ipa)"
-          >{{ ph.ipa }}</text>]</template>
+          <template v-if="detailPhonemes.length">[<text v-for="(ph, i) in detailPhonemes" :key="i" class="ph" :class="phonemeMasteryClass(ph.ipa)">{{ ph.ipa }}</text>]</template>
           <template v-else>[{{ detailWord.phonetic }}]</template>
         </view>
         <view class="detail-meaning">{{ detailWord.meaning }}</view>
@@ -190,6 +145,7 @@
         </view>
         <view class="detail-actions">
           <button class="btn-cancel" @click="goLetterMemory">字母助记</button>
+          <button class="btn-cancel" @click="goWordAssistant">学习助手</button>
           <button class="btn-cancel" @click="closeDetail">关闭</button>
           <button class="btn-delete" @click="deleteCurrentWord">删除</button>
         </view>
@@ -198,9 +154,12 @@
   </view>
 </template>
 
+
 <script setup lang="ts">
+import { goReview } from '@/utils/navigation'
+import { DANGER_CONFIRM_COLOR } from '@/utils/ui-colors'
 import { ref, computed, reactive, onMounted, watch } from 'vue'
-import { onReachBottom, onHide, onShow } from '@dcloudio/uni-app'
+import { onLoad, onReachBottom, onHide, onShow } from '@dcloudio/uni-app'
 import { useMobileWords } from '@/stores/useMobileWords'
 import { useWordBook } from '@/stores/useWordBook'
 import { analyzeWord } from '@/utils/word-analysis'
@@ -209,10 +168,12 @@ import type { Phoneme } from '@/utils/phoneme-data'
 import { usePhoneticMemory } from '@/stores/usePhoneticMemory'
 import { buildWordBookSource, getDefaultPageName, resolveWordBookKey } from '@/utils/word-book'
 import { WORD_BOOK_ENABLED } from '@/utils/feature-flags'
+import { isModuleEnabled } from '../../utils/module-visibility'
 
 const wordsStore = useMobileWords()
 const phoneticStore = usePhoneticMemory()
 const wordBookStore = useWordBook()
+const wordBookModuleEnabled = ref(isModuleEnabled('wordbook'))
 
 // ========== 筛选状态持久化 ==========
 const FILTER_STORAGE_KEY = 'slowly-record-words-filter'
@@ -250,7 +211,7 @@ function saveFilterState() {
       phonetic: filterState.phonetic,
       sortBy: filterState.sortBy,
       sortAsc: filterState.sortAsc,
-      showFilterPanel: showFilterPanel.value,
+      showFilterPanel: false,
     })
   } catch {}
 }
@@ -270,6 +231,18 @@ const allDisplayedSelected = computed(() =>
 function toggleBatchMode() {
   batchMode.value = !batchMode.value
   if (!batchMode.value) selectedIds.value = new Set()
+}
+
+function enterBatchFor(id: string) {
+  if (!batchMode.value) batchMode.value = true
+  toggleSelectWord(id)
+}
+
+function goWordAssistant() {
+  if (!detailWord.value?.id) return
+  uni.navigateTo({
+    url: `/subPackages/pages-tools/ai-assistant/ai-assistant?wordId=${encodeURIComponent(detailWord.value.id)}&keyword=${encodeURIComponent(detailWord.value.word || '')}`,
+  })
 }
 
 function toggleSelectWord(id: string) {
@@ -324,7 +297,7 @@ function batchDeleteWords() {
   uni.showModal({
     title: '批量删除',
     content: `确定删除所选的 ${ids.length} 个单词？此操作不可恢复。`,
-    confirmColor: '#ff5252',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: async (res) => {
       if (!res.confirm) return
       let deleted = 0
@@ -382,7 +355,7 @@ function selectAffixType(event: any) {
   if (option) filterState.affixType = option.value
 }
 
-const showFilterPanel = ref(savedFilter?.showFilterPanel ?? false)
+const showFilterPanel = ref(false)
 
 // 搜索输入防抖：输入框直连 searchInput，300ms 后才写入 filterState.pattern，
 // 避免每次击键都触发全量过滤/排序 + deep watch 写 storage
@@ -567,7 +540,18 @@ onMounted(() => {
 })
 
 // 从词集页「添加学习页」跳回来：一次性打开筛选面板（switchTab 不能带参，用标记位）
+onLoad((query) => {
+  if (query?.openFilter) showFilterPanel.value = true
+  if (query?.keyword) {
+    const keyword = decodeURIComponent(String(query.keyword))
+    searchInput.value = keyword
+    filterState.pattern = keyword
+    listMode.value = 3
+  }
+})
+
 onShow(() => {
+  wordBookModuleEnabled.value = isModuleEnabled('wordbook')
   try {
     if (uni.getStorageSync('sr_wb_open_word_filter') === '1') {
       uni.removeStorageSync('sr_wb_open_word_filter')
@@ -582,6 +566,8 @@ onHide(() => {
 })
 
 const goCreateWordBook = () => {
+  wordBookModuleEnabled.value = isModuleEnabled('wordbook')
+  if (!wordBookModuleEnabled.value) return
   if (filteredWords.value.length === 0) {
     uni.showToast({title: '当前筛选没有单词', icon: 'none'})
     return
@@ -603,13 +589,15 @@ const goCreateWordBook = () => {
 }
 
 const goWordBooks = () => {
+  wordBookModuleEnabled.value = isModuleEnabled('wordbook')
+  if (!wordBookModuleEnabled.value) return
   uni.navigateTo({url: '/subPackages/pages-memory/word-book/list'})
 }
 
 const goToReview = () => {
   // 将当前筛选后的单词列表设为自定义复习列表
   wordsStore.setCustomReviewWords(filteredWords.value.length > 0 ? [...filteredWords.value] : null)
-  uni.switchTab({ url: '/pages/review/review' })
+  void goReview()
 }
 
 const goToWordBank = () => {
@@ -919,7 +907,7 @@ const formatDate = (timestamp: number): string => {
   justify-content: space-between;
   padding: 12rpx 24rpx;
   border-radius: 24rpx;
-  background: var(--sr-danger-bg, #fff0f0);
+  background: var(--sr-danger-bg);
 }
 
 /* 浅红底暗色下刺眼，换深红半透明底（文字 danger 语义红保留） */
@@ -929,18 +917,18 @@ const formatDate = (timestamp: number): string => {
 
 .wrong-entry-text {
   font-size: 24rpx;
-  color: var(--sr-danger, #c0564f);
+  color: var(--sr-danger);
 }
 
 .wrong-entry-arrow {
   font-size: 26rpx;
-  color: var(--sr-danger, #c0564f);
+  color: var(--sr-danger);
 }
 
 .reset-btn {
   padding: 8rpx 24rpx;
   border-radius: 24rpx;
-  background: var(--sr-danger-bg, #fff0f0);
+  background: var(--sr-danger-bg);
 }
 
 /* 浅红底暗色下刺眼，换深红半透明底（文字 danger 语义红保留） */
@@ -950,7 +938,7 @@ const formatDate = (timestamp: number): string => {
 
 .reset-text {
   font-size: 24rpx;
-  color: var(--sr-danger, #c0564f);
+  color: var(--sr-danger);
 }
 
 /* 列表模式切换 */
@@ -1082,7 +1070,7 @@ const formatDate = (timestamp: number): string => {
 }
 
 .review-badge {
-  background: var(--sr-danger, #c0564f);
+  background: var(--sr-danger);
   color: #fff;
   font-size: 20rpx;
   padding: 4rpx 12rpx;
@@ -1186,7 +1174,7 @@ const formatDate = (timestamp: number): string => {
 }
 
 .detail-phonetic .ph.learning {
-  color: var(--sr-warning, #e6a23c);
+  color: var(--sr-warning);
 }
 
 .detail-meaning {
@@ -1276,7 +1264,7 @@ const formatDate = (timestamp: number): string => {
 }
 
 .batch-check-mark {
-  color: #fff;
+  color: var(--sr-on-primary);
   font-size: 24rpx;
   line-height: 1;
 }
@@ -1328,4 +1316,44 @@ const formatDate = (timestamp: number): string => {
     opacity: 0.4;
   }
 }
+
+.words-container { padding-top: 20rpx; padding-bottom: calc(140rpx + env(safe-area-inset-bottom)); }
+.search-bar { display: flex; align-items: center; gap: 14rpx; margin-bottom: 20rpx; }
+.search-input { flex: 1; min-width: 0; height: 84rpx; background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 18rpx; padding: 0 26rpx; font-size: 28rpx; color: var(--sr-text); }
+.filter-toggle { min-width: 104rpx; height: 84rpx; padding: 0 22rpx; margin: 0; border-radius: 18rpx; background: var(--sr-card); color: var(--sr-text-2); border: 1rpx solid var(--sr-border); font-size: 26rpx; line-height: 82rpx; }
+.filter-toggle::after, .add-btn::after, .filter-batch-btn::after, .word-book-btn::after { border: none; }
+.filter-toggle.active { background: var(--sr-primary-bg); color: var(--sr-primary); border-color: var(--sr-primary); }
+.add-btn { width: 84rpx; height: 84rpx; padding: 0; margin: 0; border-radius: 18rpx; background: var(--sr-primary); color: var(--sr-on-primary); font-size: 38rpx; font-weight: 400; line-height: 80rpx; }
+.press { opacity: 0.72; }
+.filter-panel { margin-bottom: 20rpx; padding: 6rpx 24rpx 20rpx; }
+.filter-row { min-height: 84rpx; padding: 16rpx 0; border-bottom: 1rpx solid var(--sr-border); }
+.filter-label { min-width: 112rpx; font-size: 25rpx; color: var(--sr-text-2); }
+.bank-entry { color: var(--sr-primary); font-size: 26rpx; }
+.filter-footer { display: flex; justify-content: flex-end; gap: 18rpx; padding-top: 20rpx; }
+.reset-btn, .filter-batch-btn { margin: 0; height: 72rpx; line-height: 70rpx; padding: 0 24rpx; border-radius: 14rpx; font-size: 25rpx; background: var(--sr-card-2); color: var(--sr-text-2); }
+.filter-batch-btn { background: var(--sr-primary-bg); color: var(--sr-primary); }
+.mode-bar { display: flex; background: transparent; border-bottom: 1rpx solid var(--sr-border); margin: 4rpx 0 18rpx; }
+.mode-item { flex: 1; min-height: 86rpx; display: flex; align-items: center; justify-content: center; gap: 8rpx; position: relative; background: transparent; border-radius: 0; }
+.mode-item.active { color: var(--sr-primary); font-weight: 600; }
+.mode-item.active::after { content: ''; position: absolute; left: 30%; right: 30%; bottom: -1rpx; height: 4rpx; border-radius: 4rpx; background: var(--sr-primary); }
+.mode-label { font-size: 27rpx; color: inherit; }
+.mode-count { font-size: 23rpx; color: var(--sr-text-3); font-weight: 400; }
+.mode-item.active .mode-count { color: var(--sr-primary); }
+.word-list { padding: 0 24rpx; }
+.word-item { min-height: 112rpx; padding: 22rpx 0; background: transparent; border-bottom: 1rpx solid var(--sr-border); border-radius: 0; box-shadow: none; }
+.word-item:last-child { border-bottom: 0; }
+.word-item-hover { background: var(--sr-card-2); }
+.word-text { font-size: 31rpx; font-weight: 600; color: var(--sr-text); }
+.word-meaning { font-size: 25rpx; color: var(--sr-text-2); line-height: 1.45; margin-top: 8rpx; }
+.word-meta { margin-left: 16rpx; }
+.word-status { font-size: 23rpx; color: var(--sr-text-3); white-space: nowrap; }
+.review-badge, .reviewed-badge, .remembered-badge { display: none; }
+.empty-state { padding: 44rpx 28rpx; text-align: center; }
+.empty-actions { display: flex; justify-content: center; gap: 20rpx; margin-top: 24rpx; }
+.btn-goto-bank, .btn-add-empty { margin: 0; height: 80rpx; line-height: 78rpx; padding: 0 28rpx; border-radius: 16rpx; font-size: 26rpx; background: var(--sr-card-2); color: var(--sr-primary); }
+.btn-add-empty { background: var(--sr-primary); color: var(--sr-on-primary); }
+.detail-actions { flex-wrap: wrap; gap: 14rpx; }
+.detail-actions button { margin: 0; font-size: 25rpx; }
+.batch-bar { background: var(--sr-card); box-shadow: 0 -4rpx 20rpx rgba(42,73,59,.06); }
+.batch-action { min-height: 64rpx; display: inline-flex; align-items: center; }
 </style>

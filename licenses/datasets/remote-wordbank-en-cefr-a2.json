@@ -1,0 +1,21 @@
+{
+  "id": "wordbank:remote-en-cefr-a2",
+  "kind": "wordbank",
+  "files": [
+    "content-remote/wordbanks/en-cefr-a2.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": false,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "英语 CEFR A2 自编核心词表 L1 远程专用版（1153 条，非官方指定词表）：全量配英式 IPA 音标与词性中文释义，其中 216 条配项目自写英文例句与中文翻译；全部词条、释义与例句为项目自写，AI 辅助起草后人工审校，仅作 L1 远程按需发布、尚未申请商店放行。"
+}

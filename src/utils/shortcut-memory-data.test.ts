@@ -181,8 +181,8 @@ describe('shortcut-memory-data 域分组与 tag', () => {
       const byName = Object.fromEntries(groups.map(g => [g.name, g]))
       expect(byName['系统'].categoryCount).toBe(2)   // Windows、键位练习
       expect(byName['开发'].categoryCount).toBe(5)   // VS Code、Chrome、IDEA、Claude Code、Vim
-      expect(byName['办公'].categoryCount).toBe(6)   // Word、Excel、PPT、Outlook、Obsidian、思源
-      expect(byName['设计'].categoryCount).toBe(3)   // Photoshop、Illustrator、CAD
+      expect(byName['办公'].categoryCount).toBe(19)  // 原有 6 + WPS 4 + 飞书 5 + Notion 4
+      expect(byName['设计'].categoryCount).toBe(17)  // 原有 3 + Figma 5 + Premiere 5 + 剪映 4
       expect(byName['财务'].categoryCount).toBe(1)   // 数字小键盘练习
       expect(byName['输入法'].categoryCount).toBe(6) // 五笔86/98 + 双拼4
     })
@@ -393,6 +393,50 @@ describe('双拼 PRESET 兜底与 JSON 一致', () => {
   }
 })
 
+// 新增软件库：PRESET 兜底与 public/shortcuts/*.json 必须一致，分类归域与 index 映射必须正确
+describe('新增软件库 PRESET 兜底与 JSON 一致', () => {
+  const packs: Array<[string, string, string]> = [
+    ['wps', 'wps.json', '办公'],
+    ['feishu', 'feishu.json', '办公'],
+    ['notion', 'notion.json', '办公'],
+    ['figma', 'figma.json', '设计'],
+    ['premiere', 'premiere.json', '设计'],
+    ['jianying', 'jianying.json', '设计'],
+  ]
+  const pick = (list: ShortcutItem[]) => list
+    .map(s => [s.id, s.category, s.functionName, s.description, s.keys, s.platform])
+    .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
+
+  for (const [prefix, file, group] of packs) {
+    it(`${file} 与 PRESET 一致且分类归属 ${group}`, () => {
+      const url = new URL(`../../public/shortcuts/${file}`, import.meta.url)
+      const json = JSON.parse(readFileSync(url, 'utf-8')) as ShortcutItem[]
+      expect(json.length).toBeGreaterThan(0)
+      const categories = new Set(json.map(s => s.category))
+      const preset = PRESET_SHORTCUTS.filter(s => categories.has(s.category))
+      expect(pick(preset)).toEqual(pick(json))
+      for (const cat of categories) {
+        expect(CATEGORY_CONFIG[cat]?.group, `${cat} 应归 ${group}`).toBe(group)
+      }
+      for (const s of json) {
+        expect(s.platform).toBe('win')
+        expect(s.id.startsWith(`${prefix}-`), `${s.id} 前缀应为 ${prefix}-`).toBe(true)
+      }
+    })
+  }
+
+  it('index.json 登记新库并映射到现有分组', () => {
+    const url = new URL('../../public/shortcuts/index.json', import.meta.url)
+    const index = JSON.parse(readFileSync(url, 'utf-8')) as Array<Record<string, string>>
+    for (const [, file, group] of packs) {
+      const entry = index.find(i => i.file === file)
+      expect(entry, `${file} 应在 index.json 中登记`).toBeTruthy()
+      expect(entry?.group).toBe(group)
+      expect(entry?.name && entry?.icon && entry?.description).toBeTruthy()
+    }
+  })
+})
+
 describe('extractYunmu 韵母提取', () => {
   it('提取纯韵母描述', () => {
     expect(extractYunmu('韵母：iu')).toBe('iu')
@@ -592,6 +636,56 @@ describe('loadAllShortcuts 集成（黑箱）', () => {
     expect(sp.length).toBeGreaterThan(0)
     for (const s of sp) {
       expect(s.group).toBe('输入法')
+    }
+  })
+})
+
+describe('loadAllShortcuts 加载新增软件库（mock fetch）', () => {
+  const packs: Array<[string, string, string]> = [
+    ['WPS', 'wps.json', '办公'],
+    ['飞书', 'feishu.json', '办公'],
+    ['Notion', 'notion.json', '办公'],
+    ['Figma', 'figma.json', '设计'],
+    ['Premiere Pro', 'premiere.json', '设计'],
+    ['剪映专业版', 'jianying.json', '设计'],
+  ]
+  const readPack = (file: string) =>
+    JSON.parse(readFileSync(new URL(`../../public/shortcuts/${file}`, import.meta.url), 'utf-8')) as ShortcutItem[]
+
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url === '/shortcuts/index.json') {
+        return {
+          ok: true,
+          json: async () => packs.map(([name, file, group]) => ({ name, file, icon: '📝', group, description: `${name} 快捷键` })),
+        }
+      }
+      const hit = packs.find(([, file]) => url === `/shortcuts/${file}`)
+      if (hit) return { ok: true, json: async () => readPack(hit[1]) }
+      return { ok: true, json: async () => [] }
+    }))
+  })
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('新库按分类全部加载且 group 与 index/CATEGORY_CONFIG 一致', async () => {
+    await loadAllShortcuts(true)
+    for (const [, file, group] of packs) {
+      const json = readPack(file)
+      const categories = [...new Set(json.map(s => s.category))]
+      let total = 0
+      for (const cat of categories) {
+        const items = getShortcutsByCategory(cat)
+        const expected = json.filter(s => s.category === cat).length
+        expect(items.length).toBe(expected)
+        expect(items.every(i => i.group === group)).toBe(true)
+        const meta = getCategories().find(c => c.name === cat)
+        expect(meta?.group, `${cat} 应归 ${group}`).toBe(group)
+        total += items.length
+      }
+      expect(total).toBe(json.length)
+      expect(total).toBe(PRESET_SHORTCUTS.filter(s => categories.includes(s.category)).length)
     }
   })
 })

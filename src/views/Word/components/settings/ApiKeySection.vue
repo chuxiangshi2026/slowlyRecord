@@ -31,19 +31,20 @@
         </el-select>
       </div>
       <div class="purpose-model-row">
-        <label for="translation-model-override">模型覆盖</label>
-              <ModelOverrideInput
-                input-id="translation-model-override"
-                data-testid="translation-model-input"
-                :model-value="translationModelValue"
-                :disabled="!translationModelEditable"
-                :placeholder="translationModelPlaceholder"
-                @update:model-value="(val: string) => onTranslationModelInput(val)"
-              />
+        <label id="translation-model-label" class="purpose-model-label">模型（必选）</label>
+        <ModelCatalogSelect
+            v-if="translationUsesCatalog"
+            data-testid="translation-model-catalog"
+            :provider="wordsStore.currentTranslationPlatform"
+            purpose="translation"
+            :model-value="wordsStore.translationModel || ''"
+            :credential="credentialOf(wordsStore.currentTranslationPlatform)"
+            labelledby="translation-model-label"
+            :has-utools-ai="hasUtoolsAiRuntime()"
+            @update:model-value="onTranslationModelSelect"
+        />
+        <span v-else class="purpose-model-fixed" data-testid="translation-model-fixed">{{ translationFixedModelText }}</span>
       </div>
-      <p v-if="translationModelBuiltinBlocked" class="purpose-model-hint" data-testid="translation-model-hint">
-        使用内置共享 Key 时模型固定为 {{ translationActualKey.key || '默认模型' }}，填写自己的 AppKey 后可覆盖。
-      </p>
       <div class="purpose-status">当前：{{ translationStatusText }}</div>
     </div>
 
@@ -72,19 +73,20 @@
         </el-select>
       </div>
       <div class="purpose-model-row">
-        <label for="ocr-model-override">模型覆盖</label>
-        <ModelOverrideInput
-            input-id="ocr-model-override"
-            data-testid="ocr-model-input"
-            :model-value="ocrModelValue"
-            :disabled="!ocrModelEditable"
-            :placeholder="ocrModelPlaceholder"
-            @update:model-value="(val: string) => onOcrModelInput(val)"
+        <label id="ocr-model-label" class="purpose-model-label">模型（必选）</label>
+        <ModelCatalogSelect
+            v-if="ocrUsesCatalog"
+            data-testid="ocr-model-catalog"
+            :provider="wordsStore.currentOcrPlatform"
+            purpose="ocr"
+            :model-value="wordsStore.ocrModel || ''"
+            :credential="credentialOf(wordsStore.currentOcrPlatform)"
+            labelledby="ocr-model-label"
+            :has-utools-ai="hasUtoolsAiRuntime()"
+            @update:model-value="onOcrModelSelect"
         />
+        <span v-else class="purpose-model-fixed" data-testid="ocr-model-fixed">{{ ocrFixedModelText }}</span>
       </div>
-      <p v-if="ocrModelBuiltinBlocked" class="purpose-model-hint" data-testid="ocr-model-hint">
-        使用内置共享 Key 时 OCR 模型固定为 {{ ocrActualKey.key || '默认模型' }}，填写自己的 AppKey 后可覆盖。
-      </p>
       <div class="purpose-status">当前：{{ ocrStatusText }}</div>
       <p v-if="isWebEnv" class="purpose-web-hint">
         Web 端建议使用 B站 Index-Translate、Google 或本地词典；其他引擎可能受浏览器跨域限制。
@@ -115,15 +117,19 @@
         </el-select>
       </div>
       <div class="purpose-model-row">
-        <label for="ai-model-override">模型覆盖</label>
-        <ModelOverrideInput
-            input-id="ai-model-override"
-            data-testid="ai-model-input"
-            :model-value="wordsStore.aiAssistantModel"
-            :disabled="!wordsStore.aiAssistantProvider"
-            :placeholder="aiModelPlaceholder"
-            @update:model-value="(val: string) => onAiModelInput(val)"
+        <label id="ai-model-label" class="purpose-model-label">模型（必选）</label>
+        <ModelCatalogSelect
+            v-if="wordsStore.aiAssistantProvider"
+            data-testid="ai-model-catalog"
+            :provider="wordsStore.aiAssistantProvider"
+            purpose="ai"
+            :model-value="wordsStore.aiAssistantModel || ''"
+            :credential="credentialOf(wordsStore.aiAssistantProvider)"
+            labelledby="ai-model-label"
+            :has-utools-ai="hasUtoolsAiRuntime()"
+            @update:model-value="onAiModelSelect"
         />
+        <span v-else class="purpose-model-fixed" data-testid="ai-model-fixed">请先选择 AI 模型服务</span>
       </div>
       <div class="purpose-status">当前：{{ aiStatusText }}</div>
     </div>
@@ -156,26 +162,19 @@
           </el-tag>
         </template>
         <div class="key-field">
-          <label>AppKey</label>
+          <label>{{ engine.value === 'ollama' ? '服务地址' : 'AppKey' }}</label>
           <el-input v-model="wordsStore.userApiKeys[engine.value].appkey"
                     @update:model-value="(val: string) => updateKey(engine.value, 'appkey', val)"
                     :placeholder="keyPlaceholders(engine.value).appkey" clearable/>
         </div>
-        <div class="key-field">
+        <div v-if="!isLlmCredential(engine.value)" class="key-field">
           <label>{{ keyFieldLabel(engine.value) }}</label>
-          <el-select v-if="engine.value === 'siliconflow'"
-                     :model-value="wordsStore.userApiKeys[engine.value].key"
-                     :disabled="keyFieldDisabled(engine.value)"
-                     :placeholder="keyPlaceholders(engine.value).key"
-                     filterable allow-create default-first-option clearable
-                     @update:model-value="(val: string) => updateKey(engine.value, 'key', val || '')">
-            <el-option v-for="model in siliconflowModelOptions" :key="model" :label="model" :value="model"/>
-          </el-select>
-          <el-input v-else v-model="wordsStore.userApiKeys[engine.value].key"
+          <el-input v-model="wordsStore.userApiKeys[engine.value].key"
                     :disabled="keyFieldDisabled(engine.value)"
                     @update:model-value="(val: string) => updateKey(engine.value, 'key', val)"
                     :placeholder="keyPlaceholders(engine.value).key" clearable/>
         </div>
+        <p v-else class="credential-model-hint">模型不在这里填写，请在上方对应用途卡片中点击「获取模型」并选择。</p>
         <div v-if="engine.value === 'custom'" class="key-field">
           <label>接口协议</label>
           <el-select data-testid="custom-ai-protocol"
@@ -189,11 +188,6 @@
           <el-input v-model="wordsStore.userApiKeys[engine.value].baseUrl"
                     @update:model-value="(val: string) => updateKey(engine.value, 'baseUrl', val)"
                     :placeholder="engine.value === 'openai' ? '可选，默认 https://api.openai.com/v1，也可填代理地址' : customServicePlaceholder" clearable/>
-        </div>
-        <div v-if="engine.value === 'siliconflow'" class="model-actions">
-          <el-button size="small" :loading="siliconflowModelsLoading" @click="loadSiliconflowModels">获取可选模型</el-button>
-          <span v-if="siliconflowModelsError" class="model-error">{{ siliconflowModelsError }}</span>
-          <span v-else class="model-hint">可选择或手动输入模型 ID</span>
         </div>
         <div class="key-test-row">
           <el-button size="small" :loading="translationTesting[engine.value]" @click="runTranslationTest(engine.value)">测试配置</el-button>
@@ -209,7 +203,7 @@
     <div class="apply-key-block">
       <h5 style="text-align:center;">申请密钥</h5>
       <p class="limit-info">
-        翻译与 OCR 共用同一份凭据：同 provider 只需填写一次。截图识别可优先使用本地识别（离线、不限次数）或 B站 Index 视觉（免配置、不限次数）；uTools AI 免配置但消耗 uTools AI 额度（需手动选择）。需 Key 的引擎填写自己的密钥后不限次数。计次只在截图/选图成功时发生，取消不消耗次数。</p>
+        翻译、OCR 与 AI 助手共用同一份凭据：同 provider 只需填写一次，模型在上方用途卡片中单独获取并选择。截图识别可优先使用本地识别（离线、不限次数）或 B站 Index 视觉（免配置、不限次数）；uTools AI 免配置但消耗 uTools AI 额度（需手动选择具体模型）。需 Key 的引擎填写自己的密钥后不限次数。计次只在截图/选图成功时发生，取消不消耗次数。</p>
 
       <div v-for="platform in TRANSLATION_PLATFORM_LINKS"
            :key="platform.key"
@@ -226,11 +220,10 @@
 </template>
 
 <script setup lang="ts">
-import {computed, defineComponent, h, ref} from 'vue'
-import {ElInput} from "element-plus"
+import {computed, ref} from 'vue'
 import {useWordsStore} from "@/stores/words.ts";
 import type {CustomAiProtocol, OcrPlatform, TranslationPlatform} from "@/types/words";
-import {AppInfo, TRANSLATION_PLATFORM_LINKS} from "@/config.ts";
+import {TRANSLATION_PLATFORM_LINKS} from "@/config.ts";
 import {USAGE_LIMITS} from "@/constants";
 import {isUtools, isWeb} from "@/adapters/platform";
 import {
@@ -242,12 +235,13 @@ import {
   OCR_KEY_PLATFORMS,
   TRANSLATION_KEY_PLATFORMS,
 } from "@/utils/engine-options";
-import {fetchSiliconflowModels} from "@/utils/translation-api";
 import {testTranslationConnection, type ConnectionTestResult} from "@/utils/api-connection-test";
 import {CUSTOM_AI_PROTOCOL_OPTIONS, normalizeCustomAiProtocol} from "@/utils/custom-ai-protocol";
-import {getDefaultPlatformModel, getAiProviderStatusText, canApplyModelOverride, hasBuiltinAppkey, isModelEditablePlatform} from "@/utils/model-credentials";
+import {getAiProviderStatusText, canApplyModelOverride, hasBuiltinAppkey, isModelEditablePlatform} from "@/utils/model-credentials";
 import {getOcrApiKey, getTranslationApiKey} from "@/utils/get-api-key";
 import {getCustomAiConfig} from "@/utils/ai-access";
+import type {ModelCatalogCredential} from "@/utils/model-catalog";
+import ModelCatalogSelect from "./ModelCatalogSelect.vue";
 
 const openUrl = (url: string) => {
   if (isUtools()) {
@@ -259,29 +253,6 @@ const openUrl = (url: string) => {
 
 const props = defineProps<{ initialEngine?: TranslationPlatform }>()
 const wordsStore = useWordsStore();
-// 模型覆盖输入：外层组件根节点承接 data-testid，内部复用 el-input
-const ModelOverrideInput = defineComponent({
-  name: 'ModelOverrideInput',
-  props: {
-    modelValue: {type: String, default: ''},
-    inputId: {type: String, default: undefined},
-    disabled: {type: Boolean, default: false},
-    placeholder: {type: String, default: ''},
-  },
-  emits: ['update:modelValue'],
-  setup(inputProps, {emit}) {
-    return () => h('div', {class: 'model-override-input'}, [
-      h(ElInput, {
-        id: inputProps.inputId,
-        modelValue: inputProps.modelValue,
-        disabled: inputProps.disabled,
-        placeholder: inputProps.placeholder,
-        clearable: true,
-        'onUpdate:modelValue': (val: string) => emit('update:modelValue', val ?? ''),
-      }),
-    ])
-  },
-})
 const customAiProtocol = computed<CustomAiProtocol>(() =>
   normalizeCustomAiProtocol(wordsStore.userApiKeys.custom?.protocol)
 )
@@ -291,32 +262,6 @@ const customServicePlaceholder = computed(() => {
   if (customAiProtocol.value === 'gemini') return '如 https://generativelanguage.googleapis.com/v1beta，按模型自动补全'
   return '如 https://api.openai.com/v1，也可填到 /chat/completions'
 })
-const siliconflowModels = ref<string[]>([])
-const siliconflowModelsLoading = ref(false)
-const siliconflowModelsError = ref('')
-const siliconflowModelOptions = computed(() => {
-  const models = [AppInfo.siliconflow.key, wordsStore.userApiKeys.siliconflow?.key, ...siliconflowModels.value]
-    .filter((model): model is string => Boolean(model))
-  return [...new Set(models)]
-})
-
-const loadSiliconflowModels = async () => {
-  const apiKey = wordsStore.userApiKeys.siliconflow?.appkey?.trim() || ''
-  if (!apiKey) {
-    siliconflowModelsError.value = '请先填写硅基流动 API Key'
-    return
-  }
-  siliconflowModelsLoading.value = true
-  siliconflowModelsError.value = ''
-  try {
-    siliconflowModels.value = await fetchSiliconflowModels(apiKey)
-  } catch (error) {
-    siliconflowModelsError.value = `${(error as Error).message}，仍可手动输入模型 ID`
-  } finally {
-    siliconflowModelsLoading.value = false
-  }
-}
-
 // ===== 模型中心：三用途 provider / 模型覆盖 =====
 const hasUtoolsAiRuntime = () =>
   isUtools() && typeof window !== 'undefined' && typeof (window as any).utools?.ai === 'function'
@@ -361,38 +306,42 @@ const translationModelBuiltinBlocked = computed(() =>
 const ocrModelBuiltinBlocked = computed(() =>
   isModelEditablePlatform(wordsStore.currentOcrPlatform, 'ocr') && !ocrModelEditable.value
 )
-const translationModelValue = computed(() =>
-  translationModelEditable.value ? wordsStore.translationModel : ''
+// 免费公共视觉/翻译模型固定使用内置模型，不展示模型目录
+const translationFreePublic = computed(() => wordsStore.currentTranslationPlatform === 'bilibili')
+const ocrFreePublic = computed(() => wordsStore.currentOcrPlatform === 'bilibili')
+const translationUsesCatalog = computed(() =>
+  isModelEditablePlatform(wordsStore.currentTranslationPlatform, 'translation')
+  && !translationModelBuiltinBlocked.value
+  && !translationFreePublic.value
 )
-const ocrModelValue = computed(() =>
-  ocrModelEditable.value ? wordsStore.ocrModel : ''
+const ocrUsesCatalog = computed(() =>
+  isModelEditablePlatform(wordsStore.currentOcrPlatform, 'ocr')
+  && !ocrModelBuiltinBlocked.value
+  && !ocrFreePublic.value
 )
-const translationModelPlaceholder = computed(() => {
+const translationFixedModelText = computed(() => {
   const provider = wordsStore.currentTranslationPlatform
-  if (!isModelEditablePlatform(provider, 'translation')) return '传统引擎使用 SecretKey，无需模型覆盖'
-  if (translationModelBuiltinBlocked.value) {
-    const fixed = (translationActualKey.value.key || '').trim() || getDefaultPlatformModel(provider, 'translation')
-    return `使用内置共享 Key 时模型固定为 ${fixed || '默认模型'}，填写自己的 AppKey 后可覆盖`
-  }
-  const defaultModel = getDefaultPlatformModel(provider, 'translation')
-  return `留空使用默认模型${defaultModel ? ` ${defaultModel}` : ''}`
+  if (!isModelEditablePlatform(provider, 'translation')) return '传统引擎使用 SecretKey，无需选择模型'
+  if (translationFreePublic.value) return `免费公共模型固定为 ${(translationActualKey.value.key || '').trim() || '内置模型'}`
+  return `使用内置共享 Key 时模型固定为 ${(translationActualKey.value.key || '').trim() || '内置模型'}，填写自己的 AppKey 后可获取并选择模型`
 })
-const ocrModelPlaceholder = computed(() => {
+const ocrFixedModelText = computed(() => {
   const provider = wordsStore.currentOcrPlatform
-  if (!isModelEditablePlatform(provider, 'ocr')) return '传统 OCR 使用 SecretKey，无需模型覆盖'
-  if (ocrModelBuiltinBlocked.value) {
-    const fixed = (ocrActualKey.value.key || '').trim() || getDefaultPlatformModel(provider, 'ocr')
-    return `使用内置共享 Key 时 OCR 模型固定为 ${fixed || '默认模型'}，填写自己的 AppKey 后可覆盖`
+  if (!isModelEditablePlatform(provider, 'ocr')) return '传统 OCR 使用 SecretKey，无需选择模型'
+  if (ocrFreePublic.value) return `免费公共模型固定为 ${(ocrActualKey.value.key || '').trim() || '内置模型'}`
+  return `使用内置共享 Key 时模型固定为 ${(ocrActualKey.value.key || '').trim() || '内置模型'}，填写自己的 AppKey 后可获取并选择模型`
+})
+const credentialOf = (provider: string): ModelCatalogCredential => {
+  const shared = (wordsStore.userApiKeys as any)?.[provider]
+  const legacyOcr = (wordsStore.userOcrApiKeys as any)?.[provider]
+  const entry = shared || legacyOcr || {}
+  return {
+    appkey: entry.appkey || '',
+    key: entry.key || '',
+    baseUrl: entry.baseUrl || '',
+    protocol: entry.protocol,
   }
-  const defaultModel = getDefaultPlatformModel(provider, 'ocr')
-  return `留空使用默认模型${defaultModel ? ` ${defaultModel}` : ''}`
-})
-const aiModelPlaceholder = computed(() => {
-  const provider = wordsStore.aiAssistantProvider
-  if (!provider) return '请先选择 AI 模型 provider'
-  const defaultModel = getDefaultPlatformModel(provider, 'translation')
-  return defaultModel ? `留空使用默认模型 ${defaultModel}` : '留空使用服务默认模型'
-})
+}
 
 const engineStatusSuffix = (
   engine: { config: string; quota?: boolean } | undefined,
@@ -440,13 +389,13 @@ const aiStatusText = computed(() => {
   })
 })
 
-const onTranslationModelInput = (val: string) => {
+const onTranslationModelSelect = (val: string) => {
   if (translationModelEditable.value) wordsStore.setTranslationModel(val || '')
 }
-const onOcrModelInput = (val: string) => {
+const onOcrModelSelect = (val: string) => {
   if (ocrModelEditable.value) wordsStore.setOcrModel(val || '')
 }
-const onAiModelInput = (val: string) => {
+const onAiModelSelect = (val: string) => {
   if (!wordsStore.aiAssistantProvider) return
   wordsStore.setAiAssistantModel(wordsStore.aiAssistantProvider, val || '')
 }
@@ -481,10 +430,6 @@ const updateKey = (index: TranslationPlatform, field: 'appkey' | 'key' | 'baseUr
   translationTestRuns[index] = (translationTestRuns[index] || 0) + 1
   translationTesting.value[index] = false
   delete translationTestResults.value[index]
-  if (index === 'siliconflow' && field === 'appkey') {
-    siliconflowModels.value = []
-    siliconflowModelsError.value = ''
-  }
   // 服务地址与自定义协议随对应字段更新，其余字段保留原值；共用 provider 由 store 同步 OCR 槽
   const current = wordsStore.userApiKeys[index];
   wordsStore.setApiKey(
@@ -497,10 +442,11 @@ const updateKey = (index: TranslationPlatform, field: 'appkey' | 'key' | 'baseUr
 }
 
 // ===== 共用凭据列表 =====
-// 只需 AppKey、无需 SecretKey 的翻译引擎
-const singleKeyPlatforms = ['deepseek', 'qwen', 'kimi', 'glm', 'minimax', 'hunyuan', 'deepl', 'qiniu', 'spark']
-// AI 引擎的第二个字段是「模型名」，允许用户自定义模型版本（留空则用内置默认模型）
-const modelEditablePlatforms = ['deepseek', 'qwen', 'kimi', 'glm', 'minimax', 'hunyuan', 'qiniu', 'ollama', 'spark', 'siliconflow', 'openai', 'custom']
+// 只需 AppKey、无需 SecretKey 的引擎
+const singleKeyPlatforms = ['deepl']
+// 生成式模型 provider：凭据行只维护 Key/服务地址/协议，模型在用途卡片中选择
+const llmCredentialPlatforms = ['deepseek', 'qwen', 'kimi', 'glm', 'minimax', 'hunyuan', 'qiniu', 'ollama', 'spark', 'siliconflow', 'openai', 'custom']
+const isLlmCredential = (platform: string) => llmCredentialPlatforms.includes(platform)
 type ApiKeyMap = Record<string, { appkey: string; key: string; baseUrl?: string; protocol?: CustomAiProtocol }>
 
 const credentialEngines = computed(() => {
@@ -512,43 +458,30 @@ const credentialEngines = computed(() => {
   }))
 })
 
-const hasKey = (keys: ApiKeyMap, name: string) => !!(keys[name]?.appkey || keys[name]?.key)
+const hasKey = (keys: ApiKeyMap, name: string) => {
+  if (isLlmCredential(name)) return !!keys[name]?.appkey?.trim()
+  return !!(keys[name]?.appkey || keys[name]?.key)
+}
 
-// 第二个字段的标题：AI 引擎是模型名，其余是 SecretKey
-const keyFieldLabel = (platform: string) =>
-  platform === 'custom' ? '模型 ID（必填）' : modelEditablePlatforms.includes(platform) ? '模型名（可选）' : 'SecretKey'
+// 第二个字段的标题：传统引擎是 SecretKey / 区域
+const keyFieldLabel = (platform: string) => platform === 'azure' ? '区域' : 'SecretKey'
 
-// 第二个字段是否禁用：AI 引擎可编辑模型名，但使用内置共享 key 时锁死（防止改成付费模型扣内置 key 持有人的钱）
 const userAppkeyOf = (platform: string) =>
   (wordsStore.userApiKeys as ApiKeyMap)[platform]?.appkey?.trim()
 
-const keyFieldDisabled = (platform: string) => {
-  // 自定义 / OpenAI 引擎没有内置共享 key，模型 ID 不需要跟随 API Key 锁定
-  if (platform === 'custom' || platform === 'openai') return false
-  if (modelEditablePlatforms.includes(platform)) {
-    return !userAppkeyOf(platform)
-  }
-  return singleKeyPlatforms.includes(platform)
-}
+const keyFieldDisabled = (platform: string) => singleKeyPlatforms.includes(platform)
 
 const keyPlaceholders = (platform: string) => {
-  if (platform === 'ollama') return { appkey: '服务地址，如 http://localhost:11434', key: '模型名，如 qwen2.5:0.5b' }
+  if (platform === 'ollama') return { appkey: '服务地址，如 http://localhost:11434', key: '' }
   if (platform === 'azure') return { appkey: '必填，订阅 Key', key: '区域，如 eastasia' }
   if (platform === 'xftrans') return { appkey: '必填，APPID:APIKey（冒号分隔）', key: '必填，APISecret' }
-  if (platform === 'spark') return { appkey: 'MaaS 平台填 ak- 开头的 APIKey；旧平台填 APIPassword', key: 'MaaS 必填服务卡片 modelId；旧平台留空默认 lite' }
-  if (platform === 'siliconflow') return { appkey: '必填，硅基流动 API Key', key: '留空默认 tencent/Hunyuan-MT-7B' }
-  if (platform === 'custom') return { appkey: '必填，服务商 API Key', key: '必填，模型 ID，如 gpt-4o-mini' }
-  if (platform === 'openai') return { appkey: '必填，OpenAI API Key', key: '留空默认 gpt-4o-mini' }
-  if (modelEditablePlatforms.includes(platform)) {
-    const defaultModel = (AppInfo as Record<string, { appkey: string; key: string }>)[platform]?.key
-    const usingBuiltin = !userAppkeyOf(platform)
-    if (usingBuiltin && defaultModel) {
-      return { appkey: '必填，API Key', key: `使用内置 key 时模型固定为 ${defaultModel}` }
-    }
-    return { appkey: '必填，API Key', key: defaultModel ? `留空默认 ${defaultModel}` : '模型名（可选）' }
-  }
+  if (platform === 'spark') return { appkey: '留空使用内置共享 Key；MaaS 填 ak- 开头 APIKey，旧平台填 APIPassword', key: '' }
+  if (platform === 'siliconflow') return { appkey: '必填，硅基流动 API Key', key: '' }
+  if (platform === 'custom') return { appkey: '必填，服务商 API Key', key: '' }
+  if (platform === 'openai') return { appkey: '必填，OpenAI API Key', key: '' }
+  if (platform === 'glm') return { appkey: '留空使用内置共享 Key，填写后使用自己的 API Key', key: '' }
+  if (llmCredentialPlatforms.includes(platform)) return { appkey: '必填，API Key', key: '' }
   if (platform === 'deepl') return { appkey: '必填，API Key（免费版以 :fx 结尾）', key: '该引擎无需 SecretKey' }
-  if (singleKeyPlatforms.includes(platform)) return { appkey: '必填，API Key', key: '该引擎无需 SecretKey' }
   return { appkey: 'AppID / AppKey', key: 'SecretKey' }
 }
 
@@ -618,19 +551,24 @@ const activeCredentialKeys = ref<string[]>(
 
   .purpose-model-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 8px;
     margin-top: 8px;
 
-    label {
-      flex: 0 0 60px;
+    .purpose-model-label {
+      flex: 0 0 72px;
+      padding-top: 6px;
       text-align: right;
       color: var(--utools-text-secondary);
       font-size: 12px;
     }
 
-    .el-input {
+    .purpose-model-fixed {
       flex: 1;
+      padding-top: 6px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--utools-text-tertiary);
     }
   }
 
@@ -726,6 +664,13 @@ const activeCredentialKeys = ref<string[]>(
   .model-error {
     color: var(--el-color-danger);
   }
+}
+
+.credential-model-hint {
+  margin: 4px 0 8px 80px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--utools-text-tertiary);
 }
 
 .key-test-row {

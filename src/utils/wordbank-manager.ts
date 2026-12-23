@@ -10,6 +10,8 @@ import cloneDeep from 'lodash.clonedeep';
 import {getDbAdapter} from '@/adapters/db';
 import {normalizeItemText} from '@/utils/text-utils';
 import {recordTombstone} from '@/utils/sync-tombstone';
+import { isRemoteWordbank } from '@/constants/wordbank-delivery';
+import { downloadRemoteWordbank, getRemoteCatalogItem, REMOTE_CONTENT_CATALOG } from './remote-content-loader';
 
 // 词库数据结构
 export interface WordBank {
@@ -806,19 +808,29 @@ export async function importFromBuiltinWordBank(
 
     const { fetchWordBank, WORDBANK_LIST } = await import('./wordbank-service');
     
-    // 验证词库类型是否有效
-    const validTypes = WORDBANK_LIST.map(wb => wb.id);
+    // 验证词库类型是否有效（含 L1 远程目录条目）
+    const validTypes = [...WORDBANK_LIST.map(wb => wb.id), ...REMOTE_CONTENT_CATALOG.items.map(it => it.id)];
     if (!validTypes.includes(builtinBankType as any)) {
       console.error(`[WordBankManager] 无效的词库类型: ${builtinBankType}`);
       return { success: false, count: 0, error: `无效的词库类型: ${builtinBankType}` };
     }
-    
-    // 使用本地词库策略；带例句版走 CDN 变体（商店包自动退回本地标准版）
-    const fetchedWords = await fetchWordBank(builtinBankType as any, {
-      priority: 'local',
-      useCache: true,
-      variant: options.variant,
-    });
+
+    const forStore = __PLATFORM__ === 'utools' && __STORE_BUILD__;
+    let fetchedWords: Word[];
+    if (isRemoteWordbank(builtinBankType, forStore)) {
+      // L1 远程按需下载：固定 commit + SHA-256 校验，绕过 fetchWordBank 的 localStorage 缓存与假兜底词
+      const item = getRemoteCatalogItem(builtinBankType);
+      if (!item) return { success: false, count: 0, error: '远程词库目录缺失，请稍后重试' };
+      const remote = await downloadRemoteWordbank(item, { forStore });
+      fetchedWords = remote.words;
+    } else {
+      // 使用本地词库策略；带例句版走 CDN 变体（商店包自动退回本地标准版）
+      fetchedWords = await fetchWordBank(builtinBankType as any, {
+        priority: 'local',
+        useCache: true,
+        variant: options.variant,
+      });
+    }
 
     // limit：只导入前 N 词（如首启「轻量体验」取四级词库前 50 词），不影响全量导入调用方
     const words = options.limit && options.limit > 0 && fetchedWords.length > options.limit

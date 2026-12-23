@@ -1,0 +1,24 @@
+{
+  "id": "wordbank:phonetic-fill-existing",
+  "kind": "wordbank",
+  "files": [
+    "public/wordbanks/cet4.json",
+    "public/wordbanks/cet6.json",
+    "public/wordbanks/ielts.json",
+    "public/wordbanks/jlpt-n5.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "底本为仓库存量词库（cet4、cet6、ielts、jlpt-n5），本次仅补齐原 phonetic 为空的条目：英语音标优先取仓库内其他词库同词交叉音标，未命中者经公开词典标准英式 IPA 核验补写（4 个非标准拼写条目仍留空）；jlpt-n5 按原文件惯例补平假名读音（纯假名条目沿用原词形，汉字词按释义补读音）。词序、条数、其他字段与原有 phonetic 均未改动。"
+}

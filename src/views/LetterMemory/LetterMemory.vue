@@ -323,6 +323,10 @@ const encodeInput = ref<string>("");
 
 const encodeChain = computed(() => {
   if (!encodeInput.value.trim()) return [];
+  const extraCombos = [
+    ...customCombos.value,
+    ...store.associations.filter(item => item.letter.length > 1).map(item => item.letter),
+  ];
   return letterChainOf(encodeInput.value, (letters) => {
     const saved = store.getAssociation(letters);
     if (saved) {
@@ -332,7 +336,7 @@ const encodeChain = computed(() => {
     return recommendation
       ? {imageUrl: recommendation.url, description: recommendation.description || recommendation.name}
       : undefined;
-  });
+  }, extraCombos);
 });
 const encodeStory = computed(() => chainToStory(encodeChain.value));
 

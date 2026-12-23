@@ -22,6 +22,8 @@ const CHUNK_SIZE = 800 * 1024
 import { splitStringByUtf8Bytes } from '@/adapters/index'
 import { cdnUrlVariants } from '@/utils/cdn-mirror'
 import { getProfile, type LanguageCode } from '@/utils/language'
+import { sha256Hex, utf8Decode } from './sha256'
+import remoteCatalogJson from '../data/remote-content-catalog.json'
 // 随包内置的清单快照（约 5KB）：首屏先展示，远端刷新只负责更新，弱网/慢 CDN 时不再空白
 import bundledIndexJson from '../../wordbank-json/index.json'
 
@@ -33,6 +35,8 @@ export interface RemoteWordBankInfo {
   language?: LanguageCode
   /** 带预合成连读音频（public/speech-audio/<id>/），播放时优先于在线 TTS */
   speechAudio?: boolean
+  /** 来自内嵌 L1 远程目录：按固定 commit URL + SHA-256 校验下载，界面显示「在线按需」 */
+  onlineOnDemand?: boolean
 }
 
 /** 词库分类（英语按用途分，非英语按语种分） */
@@ -245,6 +249,24 @@ export function removeCachedWordBank(id: string): void {
 function downloadOnce(url: string, onProgress?: (percent: number) => void): Promise<{ data: any[]; raw: string }> {
   return new Promise((resolve, reject) => {
     const rejectRetryable = (e: Error) => { (e as any).retryable = true; reject(e) }
+    if (typeof (uni as any).getFileSystemManager !== 'function') {
+      uni.request({
+        url,
+        timeout: 60000,
+        success: (res: any) => {
+          if (res.statusCode !== 200) { rejectRetryable(new Error(`下载失败（${res.statusCode}）`)); return }
+          try {
+            const data = typeof res.data === 'string' ? JSON.parse(res.data) : res.data
+            if (!Array.isArray(data) || data.length === 0) throw new Error('词库内容为空或格式错误')
+            resolve({ data, raw: typeof res.data === 'string' ? res.data : JSON.stringify(res.data) })
+          } catch (e: any) {
+            reject(new Error(`解析失败：${e.message}`))
+          }
+        },
+        fail: () => rejectRetryable(new Error('下载失败')),
+      })
+      return
+    }
     const task = uni.downloadFile({
       url,
       success: (res) => {
@@ -339,7 +361,11 @@ export async function downloadWordBank(
   throw lastError ?? new Error('下载失败')
 }
 
-/** 获取词库：优先本地缓存，未缓存则下载 */
+/**
+ * 获取词库：优先本地缓存，未缓存则下载。
+ * L1 远程目录中的条目走固定 commit URL + SHA-256 校验的 downloadRemoteCatalogBank，
+ * 不调用旧的 downloadWordBank（旧 base 为 @master 且无目录校验）。
+ */
 export async function getWordBank(
   id: string,
   onProgress?: (percent: number) => void,
@@ -348,6 +374,15 @@ export async function getWordBank(
   if (cached && cached.length > 0) return cached
   // 空缓存（旧版本把空文件写进了 storage）视为无效，清掉后重新下载
   if (cached) removeCachedWordBank(id)
+  if (listRemoteCatalogBanks().some((bank) => bank.id === id)) {
+    const words = await downloadRemoteCatalogBank(id)
+    try {
+      saveCacheWithChunks(id, JSON.stringify(words))
+    } catch {
+      // 缓存写失败不阻塞，下次重新下
+    }
+    return words
+  }
   return downloadWordBank(id, onProgress)
 }
 
@@ -356,31 +391,64 @@ export async function getWordBank(
  */
 const INDEX_CACHE_KEY = 'slowlyrecord_remote_wordbank_index_list'
 
-/** 补齐清单外的托管词库（多语言 + 口语句库） */
+/** L1 远程目录条目 → 词库清单项（界面用「在线按需」标记） */
+export function catalogBanksAsInfo(): RemoteWordBankInfo[] {
+  return listRemoteCatalogBanks().map((item) => ({
+    id: item.id,
+    name: item.name,
+    wordCount: item.wordCount,
+    sizeKB: Math.ceil(item.bytes / 1024),
+    language: item.language,
+    onlineOnDemand: true,
+  }))
+}
+
+/**
+ * 合并旧远程/内置清单、托管词库与内嵌 L1 目录。
+ * 同 id 时目录条目覆盖（目录是权威来源，含已降级的存量库），保证零重复。
+ */
 function mergeIndex(data: RemoteWordBankInfo[]): RemoteWordBankInfo[] {
-  const remoteIds = new Set(data.map(bank => bank.id))
-  return [
-    ...data.map(bank => ({ ...bank, language: bank.language || 'en' })),
-    ...PUBLIC_HOSTED_BANKS.filter(bank => !remoteIds.has(bank.id)),
-  ]
+  const merged = new Map<string, RemoteWordBankInfo>()
+  for (const bank of data) {
+    if (!merged.has(bank.id)) merged.set(bank.id, { ...bank, language: bank.language || 'en' })
+  }
+  for (const bank of PUBLIC_HOSTED_BANKS) {
+    if (!merged.has(bank.id)) merged.set(bank.id, bank)
+  }
+  for (const bank of catalogBanksAsInfo()) {
+    merged.set(bank.id, bank)
+  }
+  return [...merged.values()]
 }
 
 /** downloadFile 通道读 JSON：与词库下载共用 downloadFile 合法域名，不额外依赖 request 域名 */
 function fetchJsonByDownload(url: string): Promise<any | null> {
   return new Promise((resolve) => {
-    uni.downloadFile({
-      url,
-      success: (res) => {
-        if (res.statusCode !== 200) return resolve(null)
-        uni.getFileSystemManager().readFile({
-          filePath: res.tempFilePath,
-          encoding: 'utf-8',
-          success: (readRes) => { try { resolve(JSON.parse(String(readRes.data))) } catch { resolve(null) } },
-          fail: () => resolve(null),
-        })
-      },
-      fail: () => resolve(null),
-    })
+    if (typeof (uni as any).getFileSystemManager !== 'function') {
+      resolve(null)
+      return
+    }
+    try {
+      uni.downloadFile({
+        url,
+        success: (res) => {
+          if (res.statusCode !== 200) return resolve(null)
+          try {
+            (uni as any).getFileSystemManager().readFile({
+              filePath: res.tempFilePath,
+              encoding: 'utf-8',
+              success: (readRes: any) => { try { resolve(JSON.parse(String(readRes.data))) } catch { resolve(null) } },
+              fail: () => resolve(null),
+            })
+          } catch {
+            resolve(null)
+          }
+        },
+        fail: () => resolve(null),
+      })
+    } catch {
+      resolve(null)
+    }
   })
 }
 
@@ -445,4 +513,127 @@ export async function fetchRemoteIndex(): Promise<RemoteWordBankInfo[] | null> {
     if (Array.isArray(data)) return mergeAndCacheIndex(data as RemoteWordBankInfo[])
   }
   return readCachedIndex() ?? getBundledIndex()
+}
+
+/** L1 远程按需内容目录条目（与 src/constants/remote-content-catalog.json 字节一致同步） */
+export interface RemoteCatalogBank {
+  id: string
+  kind: string
+  name: string
+  language: LanguageCode
+  category: string
+  version: number
+  /** 仅允许 content-remote/wordbanks/... 或 public/wordbanks/... */
+  file: string
+  wordCount: number
+  bytes: number
+  sha256: string
+  dataCommit: string
+  licenseId: string
+  storeRemoteApproved: boolean
+}
+
+const CATALOG_ALLOWED_PREFIXES = ['content-remote/wordbanks/', 'public/wordbanks/']
+const CATALOG_JSDELIVR_PREFIX = 'https://cdn.jsdelivr.net'
+const CATALOG_MIRRORS = ['https://jsd.onmicrosoft.cn', 'https://fastly.jsdelivr.net']
+const CATALOG_MAX_BYTES = 5 * 1024 * 1024
+
+/** 内嵌 L1 目录（不返回词条正文） */
+export function listRemoteCatalogBanks(): RemoteCatalogBank[] {
+  return ((remoteCatalogJson as any).items || []) as RemoteCatalogBank[]
+}
+
+function catalogUrlVariants(item: RemoteCatalogBank): string[] {
+  const primary = `${CATALOG_JSDELIVR_PREFIX}/gh/chuxiangshi2026/slowlyRecord@${item.dataCommit}/${item.file}`
+  return [primary, ...CATALOG_MIRRORS.map((h) => h + primary.slice(CATALOG_JSDELIVR_PREFIX.length))]
+}
+
+/** 单次下载原始字节（不指定 encoding 取 ArrayBuffer，保证 SHA 针对原始字节） */
+function downloadCatalogOnce(url: string): Promise<Uint8Array> {
+  return new Promise((resolve, reject) => {
+    const fail = (retryable: boolean, msg: string) => {
+      const e: any = new Error(msg)
+      e.retryable = retryable
+      reject(e)
+    }
+    if (typeof (uni as any).getFileSystemManager === 'function') {
+      uni.downloadFile({
+        url,
+        success: (res) => {
+          if (res.statusCode !== 200) return fail(true, `下载失败（${res.statusCode}）`)
+          try {
+            (uni as any).getFileSystemManager().readFile({
+              filePath: res.tempFilePath,
+              success: (readRes: any) => {
+                const data = readRes.data
+                if (data instanceof ArrayBuffer) resolve(new Uint8Array(data))
+                else if (Array.isArray(data)) resolve(new Uint8Array(data))
+                else fail(false, '读取下载文件字节失败')
+              },
+              fail: () => fail(true, '读取下载文件失败'),
+            })
+          } catch {
+            fail(true, '读取下载文件异常')
+          }
+        },
+        fail: (err: any) => fail(true, err?.errMsg || '下载失败'),
+      })
+      return
+    }
+    uni.request({
+      url,
+      responseType: 'arraybuffer',
+      success: (res: any) => {
+        if (res.statusCode !== 200) return fail(true, `下载失败（${res.statusCode}）`)
+        const data = res.data
+        if (data instanceof ArrayBuffer) resolve(new Uint8Array(data))
+        else if (Array.isArray(data)) resolve(new Uint8Array(data))
+        else fail(false, '响应不是字节数组')
+      },
+      fail: () => fail(true, '下载失败'),
+    })
+  })
+}
+
+/**
+ * 下载 L1 远程目录条目：固定 commit URL + 镜像容灾 + bytes/SHA-256 校验。
+ * 绝不调用旧 downloadWordBank / saveCacheWithChunks，也不写旧缓存；
+ * 校验通过后返回词库数组，由调用方按「只新增不覆盖」导入本地词库 DB。
+ */
+export async function downloadRemoteCatalogBank(id: string): Promise<any[]> {
+  const item = listRemoteCatalogBanks().find((b) => b.id === id)
+  if (!item) throw new Error(`L1 远程目录中不存在: ${id}`)
+  if (!CATALOG_ALLOWED_PREFIXES.some((p) => item.file.startsWith(p)) || item.file.includes('..')) {
+    throw new Error('非法远程文件路径')
+  }
+  if (!/^[0-9a-f]{40}$/i.test(item.dataCommit) || !/^[0-9a-f]{64}$/i.test(item.sha256)) {
+    throw new Error('远程目录 commit 或 SHA 格式非法')
+  }
+  const urls = catalogUrlVariants(item)
+  let lastError: Error | null = null
+  for (const url of urls) {
+    try {
+      const bytes = await downloadCatalogOnce(url)
+      if (bytes.byteLength > CATALOG_MAX_BYTES) throw new Error('远程词库超过 5MB 硬上限')
+      if (Math.abs(bytes.byteLength - item.bytes) > Math.min(item.bytes * 0.01, 2048)) {
+        throw new Error('远程词库字节数不符')
+      }
+      if (sha256Hex(bytes) !== item.sha256.toLowerCase()) {
+        throw new Error('远程词库 SHA-256 校验失败，已中止')
+      }
+      let data: any
+      try { data = JSON.parse(utf8Decode(bytes)) } catch { throw new Error('远程词库 JSON 解析失败') }
+      if (!Array.isArray(data) || data.length !== item.wordCount) {
+        throw new Error('远程词库词条数或格式不符')
+      }
+      if (data.some((e: any) => !e || typeof e.word !== 'string' || !e.word.trim() || !e.explains)) {
+        throw new Error('远程词库存在空 word 或 explains')
+      }
+      return data
+    } catch (e: any) {
+      lastError = e
+      if (!e?.retryable) break // 内容类错误（SHA/字节/格式）不切镜像
+    }
+  }
+  throw lastError ?? new Error('下载失败')
 }

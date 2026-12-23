@@ -64,6 +64,31 @@ describe('user-set-db-util', () => {
       expect(result).toBeNull()
     })
 
+    it('固定文档存在但缺免费开关/告知字段时，合并旧 uuid 文档中的显式开启与已告知标记', () => {
+      mockAllDocs.mockReturnValue([
+        { _id: 'user-set', _rev: 'r2', theme: 'light' },
+        { _id: 'user-set-old-uuid', _rev: 'r1', builtinFreeTranslate: true, builtinFreeTranslateNoticeShown: true },
+      ])
+
+      const result = getSetDb(true)
+
+      expect(result?.builtinFreeTranslate).toBe(true)
+      expect(result?.builtinFreeTranslateNoticeShown).toBe(true)
+      expect(result?.theme).toBe('light')
+    })
+
+    it('固定文档显式关闭时不被旧文档覆盖，但已告知标记按单调 true 合并', () => {
+      mockAllDocs.mockReturnValue([
+        { _id: 'user-set', _rev: 'r2', builtinFreeTranslate: false },
+        { _id: 'user-set-old-uuid', _rev: 'r1', builtinFreeTranslate: true, builtinFreeTranslateNoticeShown: true },
+      ])
+
+      const result = getSetDb(true)
+
+      expect(result?.builtinFreeTranslate).toBe(false)
+      expect(result?.builtinFreeTranslateNoticeShown).toBe(true)
+    })
+
     it('静默模式不输出日志', () => {
       const mockUserSet = { _id: DB_KEY_USER_SET }
       mockAllDocs.mockReturnValue([mockUserSet])

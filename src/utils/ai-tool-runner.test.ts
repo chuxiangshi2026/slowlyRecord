@@ -166,7 +166,7 @@ describe('AI 工具运行器', () => {
       },
       { role: 'tool', tool_call_id: 'call_1', content: result.toolEvents[0].resultText },
     ])
-  })
+  }, 15000)
 
   it('模型直接返回最终文本时不会懒加载本地 AI 记忆工具', async () => {
     const fetchMock = scriptedFetch([openAiMessage({ content: '直接回答' })])

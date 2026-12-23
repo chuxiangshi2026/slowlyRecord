@@ -550,6 +550,27 @@ describe('MiniProgramTtsAdapter 代际作废与提示降噪', () => {
     expect(manifest[hashAudioCacheKey('hello')]?.filePath).toBe('saved://tmp://audio.mp3')
   })
 
+  it('预取单飞：多个不同词同时预取时最多 1 个下载进行中，完成后再放行新的预取', async () => {
+    const pendingDownloads: Array<(res: any) => void> = []
+    uniMock.downloadFile = vi.fn(({ success }: any) => { pendingDownloads.push(success) })
+    const urlA = 'https://dict.youdao.com/dictvoice?audio=prefetcha&type=2'
+    const urlB = 'https://dict.youdao.com/dictvoice?audio=prefetchb&type=2'
+    const urlC = 'https://dict.youdao.com/dictvoice?audio=prefetchc&type=2'
+
+    getTtsAdapter().prefetchAudio?.(urlA)
+    getTtsAdapter().prefetchAudio?.(urlB)
+    getTtsAdapter().prefetchAudio?.(urlC)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(uniMock.downloadFile).toHaveBeenCalledTimes(1)
+
+    // 第一个下载完成后锁释放，后续新预取可以继续，但不会并发堆积
+    pendingDownloads[0]({ statusCode: 200, tempFilePath: 'tmp://a.mp3' })
+    await vi.advanceTimersByTimeAsync(20)
+    getTtsAdapter().prefetchAudio?.(urlC)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(uniMock.downloadFile).toHaveBeenCalledTimes(2)
+  })
+
   it('语速在播放开始（canplay）后才设置，且钳制在 0.5–2.0', async () => {
     const url = 'https://dict.youdao.com/dictvoice?audio=hello&type=2'
     // rate=1.5：play 前不得设置（部分机型 play 前赋值会无声），canplay 后生效

@@ -1,0 +1,21 @@
+{
+  "id": "knowledge-pack:chemistry-equations-core",
+  "kind": "knowledge-pack",
+  "files": [
+    "public/knowledgebanks/chemistry-equations-core.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "项目自写化学方程式与说明；方程式经 Python 脚本逐条验证元素守恒与电荷守恒，不含危险合成操作指南。"
+}

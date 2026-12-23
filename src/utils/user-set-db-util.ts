@@ -135,9 +135,33 @@ function getSetDb(silent = false): UserSetType | null {
         migrateLegacyDocAsync(single);
         return single;
     }
+    const booleanValues = (allDocs as UserSetType[])
+        .map(doc => doc?.builtinFreeTranslate)
+        .filter((value): value is boolean => typeof value === 'boolean');
+    const anyLegacyNotice = (allDocs as UserSetType[]).some(doc => doc?.builtinFreeTranslateNoticeShown === true);
     if (fixed) {
+        const merged = cloneDeep(fixed);
+        let recovered = false;
+        if (typeof merged.builtinFreeTranslate !== 'boolean' && booleanValues.length) {
+            merged.builtinFreeTranslate = booleanValues.includes(true);
+            recovered = true;
+        }
+        if (merged.builtinFreeTranslateNoticeShown !== true && anyLegacyNotice) {
+            merged.builtinFreeTranslateNoticeShown = true;
+            recovered = true;
+        }
         migrateLegacyDocAsync(fixed);
-        return fixed;
+        if (recovered && !silent) {
+            void updateSetDbWithRetry((latest) => {
+                if (typeof latest.builtinFreeTranslate !== 'boolean' && typeof merged.builtinFreeTranslate === 'boolean') {
+                    latest.builtinFreeTranslate = merged.builtinFreeTranslate;
+                }
+                if (latest.builtinFreeTranslateNoticeShown !== true && merged.builtinFreeTranslateNoticeShown === true) {
+                    latest.builtinFreeTranslateNoticeShown = true;
+                }
+            });
+        }
+        return merged;
     }
     // 无固定 _id（历史多 uuid 文档）：合并出一份并集
     const merged = JSON.parse(JSON.stringify(allDocs[0])) as UserSetType;
@@ -154,6 +178,12 @@ function getSetDb(silent = false): UserSetType | null {
             }
         }
     }
+    if (merged.builtinFreeTranslate !== false && booleanValues.includes(true)) {
+        merged.builtinFreeTranslate = true;
+    } else if (typeof merged.builtinFreeTranslate !== 'boolean' && booleanValues.length) {
+        merged.builtinFreeTranslate = booleanValues.includes(true);
+    }
+    if (anyLegacyNotice) merged.builtinFreeTranslateNoticeShown = true;
     merged._id = DB_KEY_USER_SET;
     // 合并结果写到固定 _id 是新文档，不能带旧文档的 _rev，否则 uTools 直接判冲突
     delete (merged as any)._rev;

@@ -1,5 +1,5 @@
 import 'fake-indexeddb/auto'
-import {afterEach, describe, expect, it} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 import {
   _setStoreLocalOnlyForTest,
   initLocalBulkStore,
@@ -47,5 +47,22 @@ describe('local-bulk-store', () => {
     })
     expect(raw).toBe('v')
     await localBulkRemove('persist-key')
+  })
+  it('IndexedDB 写入抛错时 localBulkSet 返回 false 并回滚内存镜像（含覆盖已有值与新增键）', async () => {
+    await initLocalBulkStore()
+    await localBulkSet('rollback-overwrite', '旧值')
+    await localBulkSet('rollback-existing', '别的旧值')
+
+    const spy = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(() => {
+      throw new Error('QuotaExceededError')
+    })
+    try {
+      expect(await localBulkSet('rollback-overwrite', '新值')).toBe(false)
+      expect(localBulkGet('rollback-overwrite')).toBe('旧值')
+      expect(await localBulkSet('rollback-brand-new', '全新')).toBe(false)
+      expect(localBulkHas('rollback-brand-new')).toBe(false)
+    } finally {
+      spy.mockRestore()
+    }
   })
 })

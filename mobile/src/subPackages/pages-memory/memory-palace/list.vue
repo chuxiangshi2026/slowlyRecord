@@ -29,8 +29,7 @@
       </view>
 
       <view v-if="sortedPalaces.length === 0" class="empty-state">
-        <text class="empty-icon">🏛️</text>
-        <text class="empty-text">还没有自己的宫殿</text>
+                <text class="empty-text">还没有自己的宫殿</text>
         <text class="empty-desc">可直接使用上方案例，或从头选择熟悉的地点</text>
         <button class="create-btn" @click="goCreate">自己建一座</button>
       </view>
@@ -44,6 +43,7 @@
           :key="palace._id"
           class="palace-card"
           @click="goReview(palace._id)"
+          @longpress.stop="onPalaceMore(palace)"
         >
           <view class="palace-main">
             <text class="palace-name">{{ palace.name }}</text>
@@ -75,6 +75,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { useMemoryPalace } from '@/stores/useMemoryPalace'
 import { pegPackToLoci } from '@/utils/memory-palace'
 import { getPegPack } from '../utils/peg-packs'
+import { DANGER_CONFIRM_COLOR } from '@/utils/ui-colors'
 import { PALACE_EXAMPLES, type MobilePalaceExample } from './examples'
 
 // 记忆宫殿列表（查看版）：展示名称 / 桩数 / 待过一遍状态，点击进过一遍页
@@ -87,7 +88,7 @@ onLoad((query) => {
   entryId.value = String(query?.entryId || '')
 })
 
-const examplesExpanded = ref(true)
+const examplesExpanded = ref(false)
 const creatingExample = ref('')
 
 const sortedPalaces = computed(() =>
@@ -140,6 +141,19 @@ function goCreate() {
   uni.navigateTo({ url: '/subPackages/pages-memory/memory-palace/edit' })
 }
 
+function onPalaceMore(palace: { _id: string }) {
+  uni.showActionSheet({
+    itemList: ['用学习助手处理', '编辑宫殿'],
+    success: (res) => {
+      if (res.tapIndex === 0) {
+        uni.navigateTo({ url: `/subPackages/pages-tools/ai-assistant/ai-assistant?palaceId=${encodeURIComponent(palace._id)}` })
+      } else if (res.tapIndex === 1) {
+        goEdit(palace._id)
+      }
+    },
+  })
+}
+
 function goEdit(palaceId: string) {
   uni.navigateTo({ url: `/subPackages/pages-memory/memory-palace/edit?id=${palaceId}` })
 }
@@ -148,7 +162,7 @@ function confirmDelete(palaceId: string, name: string) {
   uni.showModal({
     title: '删除宫殿',
     content: `删除「${name}」将同时删除其所有桩与学习进度，不可恢复`,
-    confirmColor: '#c0564f',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: (res) => {
       if (res.confirm) {
         store.deletePalace(palaceId)
@@ -411,6 +425,7 @@ function confirmDelete(palaceId: string, name: string) {
 }
 
 .edit-btn {
+  position: relative;
   font-size: 28rpx;
   color: var(--sr-primary);
   width: 44rpx;
@@ -420,7 +435,17 @@ function confirmDelete(palaceId: string, name: string) {
   justify-content: center;
 }
 
+.edit-btn::after {
+  content: '';
+  position: absolute;
+  top: -22rpx;
+  right: -22rpx;
+  bottom: -22rpx;
+  left: -22rpx;
+}
+
 .delete-btn {
+  position: relative;
   font-size: 32rpx;
   color: #c0564f;
   width: 44rpx;
@@ -429,4 +454,27 @@ function confirmDelete(palaceId: string, name: string) {
   align-items: center;
   justify-content: center;
 }
+
+.delete-btn::after {
+  content: '';
+  position: absolute;
+  top: -22rpx;
+  right: -22rpx;
+  bottom: -22rpx;
+  left: -22rpx;
+}
+
+
+.palace-list-container { min-height: 100vh; background: var(--sr-bg); padding: 20rpx 28rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.example-section, .palace-card { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 22rpx; box-shadow: var(--sr-shadow); backdrop-filter: none; }
+.example-section { padding: 22rpx 24rpx; margin-bottom: 22rpx; }
+.example-card { border-radius: 18rpx; border: 1rpx solid var(--sr-border); background: var(--sr-bg); box-shadow: none; }
+.example-title, .palace-name { font-size: 29rpx; color: var(--sr-text); font-weight: 600; }
+.example-subtitle, .palace-meta, .palace-time { font-size: 24rpx; color: var(--sr-text-2); }
+.create-btn { background: var(--sr-primary); color: var(--sr-on-primary); border-radius: 18rpx; font-size: 27rpx; }
+.create-btn.small { height: 80rpx; line-height: 80rpx; font-size: 25rpx; }
+.palace-card { padding: 24rpx; margin-bottom: 16rpx; }
+.due-badge { background: var(--sr-primary-bg); color: var(--sr-primary); border-radius: 12rpx; font-size: 22rpx; }
+.due-clear { font-size: 22rpx; color: var(--sr-text-3); }
+
 </style>

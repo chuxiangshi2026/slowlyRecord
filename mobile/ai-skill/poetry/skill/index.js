@@ -2,13 +2,14 @@
 // 宿主不支持 modelContext 时静默降级，不影响正常小程序运行。
 'use strict'
 
-const SKILL_DIR = '/subPackages/ai-poetry/skill'
+const SKILL_DIR = 'subPackages/ai-poetry/skill'
 const TOOL_NAMES = [
   'search_memory_content',
   'create_palace_from_knowledge',
   'mount_article_to_palace',
   'build_memory_mnemonic',
   'get_ai_access_status',
+  'get_today_study_summary',
 ]
 
 function createSkillInstance() {

@@ -1,0 +1,5521 @@
+{
+  "version": 1,
+  "capturedAt": "2026-12-24",
+  "items": {
+    "idiom:idiom_001": {
+      "file": "idiom.json",
+      "prompt": "「守株待兔」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_002": {
+      "file": "idiom.json",
+      "prompt": "「刻舟求剑」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_003": {
+      "file": "idiom.json",
+      "prompt": "「画蛇添足」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_004": {
+      "file": "idiom.json",
+      "prompt": "「亡羊补牢」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_005": {
+      "file": "idiom.json",
+      "prompt": "「井底之蛙」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_006": {
+      "file": "idiom.json",
+      "prompt": "「杯弓蛇影」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_007": {
+      "file": "idiom.json",
+      "prompt": "「掩耳盗铃」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_008": {
+      "file": "idiom.json",
+      "prompt": "「拔苗助长」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_009": {
+      "file": "idiom.json",
+      "prompt": "「南辕北辙」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_010": {
+      "file": "idiom.json",
+      "prompt": "「叶公好龙」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_011": {
+      "file": "idiom.json",
+      "prompt": "「卧薪尝胆」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_012": {
+      "file": "idiom.json",
+      "prompt": "「破釜沉舟」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_013": {
+      "file": "idiom.json",
+      "prompt": "「四面楚歌」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_014": {
+      "file": "idiom.json",
+      "prompt": "「纸上谈兵」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_015": {
+      "file": "idiom.json",
+      "prompt": "「完璧归赵」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_016": {
+      "file": "idiom.json",
+      "prompt": "「负荆请罪」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_017": {
+      "file": "idiom.json",
+      "prompt": "「围魏救赵」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_018": {
+      "file": "idiom.json",
+      "prompt": "「草木皆兵」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_019": {
+      "file": "idiom.json",
+      "prompt": "「退避三舍」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_020": {
+      "file": "idiom.json",
+      "prompt": "「毛遂自荐」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_021": {
+      "file": "idiom.json",
+      "prompt": "「悬梁刺股」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_022": {
+      "file": "idiom.json",
+      "prompt": "「凿壁偷光」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_023": {
+      "file": "idiom.json",
+      "prompt": "「囊萤映雪」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_024": {
+      "file": "idiom.json",
+      "prompt": "「韦编三绝」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_025": {
+      "file": "idiom.json",
+      "prompt": "「废寝忘食」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_026": {
+      "file": "idiom.json",
+      "prompt": "「孜孜不倦」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_027": {
+      "file": "idiom.json",
+      "prompt": "「持之以恒」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_028": {
+      "file": "idiom.json",
+      "prompt": "「锲而不舍」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_029": {
+      "file": "idiom.json",
+      "prompt": "「学富五车」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_030": {
+      "file": "idiom.json",
+      "prompt": "「博古通今」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_031": {
+      "file": "idiom.json",
+      "prompt": "「自强不息」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_032": {
+      "file": "idiom.json",
+      "prompt": "「厚德载物」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_033": {
+      "file": "idiom.json",
+      "prompt": "「众志成城」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_034": {
+      "file": "idiom.json",
+      "prompt": "「百折不挠」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_035": {
+      "file": "idiom.json",
+      "prompt": "「迎难而上」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_036": {
+      "file": "idiom.json",
+      "prompt": "「披荆斩棘」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_037": {
+      "file": "idiom.json",
+      "prompt": "「勇往直前」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_038": {
+      "file": "idiom.json",
+      "prompt": "「再接再厉」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_039": {
+      "file": "idiom.json",
+      "prompt": "「磨杵成针」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_040": {
+      "file": "idiom.json",
+      "prompt": "「水滴石穿」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_041": {
+      "file": "idiom.json",
+      "prompt": "「愚公移山」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_042": {
+      "file": "idiom.json",
+      "prompt": "「精益求精」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_043": {
+      "file": "idiom.json",
+      "prompt": "「光明磊落」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_044": {
+      "file": "idiom.json",
+      "prompt": "「兢兢业业」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_045": {
+      "file": "idiom.json",
+      "prompt": "「鞠躬尽瘁」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_046": {
+      "file": "idiom.json",
+      "prompt": "「克己奉公」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_047": {
+      "file": "idiom.json",
+      "prompt": "「舍己为人」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_048": {
+      "file": "idiom.json",
+      "prompt": "「拾金不昧」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_049": {
+      "file": "idiom.json",
+      "prompt": "「助人为乐」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_050": {
+      "file": "idiom.json",
+      "prompt": "「尊师重道」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_051": {
+      "file": "idiom.json",
+      "prompt": "「诲人不倦」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_052": {
+      "file": "idiom.json",
+      "prompt": "「春暖花开」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_053": {
+      "file": "idiom.json",
+      "prompt": "「鸟语花香」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_054": {
+      "file": "idiom.json",
+      "prompt": "「山清水秀」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_055": {
+      "file": "idiom.json",
+      "prompt": "「湖光山色」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_056": {
+      "file": "idiom.json",
+      "prompt": "「万紫千红」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_057": {
+      "file": "idiom.json",
+      "prompt": "「秋高气爽」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_058": {
+      "file": "idiom.json",
+      "prompt": "「冰天雪地」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_059": {
+      "file": "idiom.json",
+      "prompt": "「风和日丽」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_060": {
+      "file": "idiom.json",
+      "prompt": "「草长莺飞」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_061": {
+      "file": "idiom.json",
+      "prompt": "「胸有成竹」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_062": {
+      "file": "idiom.json",
+      "prompt": "「举一反三」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_063": {
+      "file": "idiom.json",
+      "prompt": "「融会贯通」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_064": {
+      "file": "idiom.json",
+      "prompt": "「深思熟虑」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_065": {
+      "file": "idiom.json",
+      "prompt": "「运筹帷幄」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_066": {
+      "file": "idiom.json",
+      "prompt": "「未雨绸缪」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_067": {
+      "file": "idiom.json",
+      "prompt": "「防患未然」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_068": {
+      "file": "idiom.json",
+      "prompt": "「三思而行」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_069": {
+      "file": "idiom.json",
+      "prompt": "「对症下药」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_070": {
+      "file": "idiom.json",
+      "prompt": "「因材施教」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_071": {
+      "file": "idiom.json",
+      "prompt": "「高山流水」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_072": {
+      "file": "idiom.json",
+      "prompt": "「管鲍之交」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_073": {
+      "file": "idiom.json",
+      "prompt": "「刎颈之交」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_074": {
+      "file": "idiom.json",
+      "prompt": "「推心置腹」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_075": {
+      "file": "idiom.json",
+      "prompt": "「肝胆相照」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_076": {
+      "file": "idiom.json",
+      "prompt": "「情同手足」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_077": {
+      "file": "idiom.json",
+      "prompt": "「雪中送炭」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_078": {
+      "file": "idiom.json",
+      "prompt": "「锦上添花」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_079": {
+      "file": "idiom.json",
+      "prompt": "「饮水思源」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_080": {
+      "file": "idiom.json",
+      "prompt": "「知恩图报」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_081": {
+      "file": "idiom.json",
+      "prompt": "「滥竽充数」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_082": {
+      "file": "idiom.json",
+      "prompt": "「郑人买履」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_083": {
+      "file": "idiom.json",
+      "prompt": "「狐假虎威」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_084": {
+      "file": "idiom.json",
+      "prompt": "「惊弓之鸟」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_085": {
+      "file": "idiom.json",
+      "prompt": "「对牛弹琴」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_086": {
+      "file": "idiom.json",
+      "prompt": "「买椟还珠」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_087": {
+      "file": "idiom.json",
+      "prompt": "「杞人忧天」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_088": {
+      "file": "idiom.json",
+      "prompt": "「夜郎自大」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_089": {
+      "file": "idiom.json",
+      "prompt": "「塞翁失马」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_090": {
+      "file": "idiom.json",
+      "prompt": "「庖丁解牛」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_091": {
+      "file": "idiom.json",
+      "prompt": "「螳臂当车」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_092": {
+      "file": "idiom.json",
+      "prompt": "「黔驴技穷」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_093": {
+      "file": "idiom.json",
+      "prompt": "「三顾茅庐」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_094": {
+      "file": "idiom.json",
+      "prompt": "「图穷匕见」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_095": {
+      "file": "idiom.json",
+      "prompt": "「鸿门宴」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_096": {
+      "file": "idiom.json",
+      "prompt": "「指鹿为马」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_097": {
+      "file": "idiom.json",
+      "prompt": "「约法三章」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_098": {
+      "file": "idiom.json",
+      "prompt": "「暗度陈仓」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_099": {
+      "file": "idiom.json",
+      "prompt": "「背水一战」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_100": {
+      "file": "idiom.json",
+      "prompt": "「请君入瓮」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_101": {
+      "file": "idiom.json",
+      "prompt": "「望梅止渴」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_102": {
+      "file": "idiom.json",
+      "prompt": "「草船借箭」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_103": {
+      "file": "idiom.json",
+      "prompt": "「桃园结义」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_104": {
+      "file": "idiom.json",
+      "prompt": "「洛阳纸贵」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_105": {
+      "file": "idiom.json",
+      "prompt": "「投笔从戎」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_106": {
+      "file": "idiom.json",
+      "prompt": "「入木三分」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_107": {
+      "file": "idiom.json",
+      "prompt": "「不耻下问」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_108": {
+      "file": "idiom.json",
+      "prompt": "「温故知新」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_109": {
+      "file": "idiom.json",
+      "prompt": "「学而不厌」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_110": {
+      "file": "idiom.json",
+      "prompt": "「手不释卷」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_111": {
+      "file": "idiom.json",
+      "prompt": "「闻鸡起舞」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_112": {
+      "file": "idiom.json",
+      "prompt": "「熟能生巧」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_113": {
+      "file": "idiom.json",
+      "prompt": "「见贤思齐」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_114": {
+      "file": "idiom.json",
+      "prompt": "「勤能补拙」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_115": {
+      "file": "idiom.json",
+      "prompt": "「发愤图强」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_116": {
+      "file": "idiom.json",
+      "prompt": "「励精图治」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_117": {
+      "file": "idiom.json",
+      "prompt": "「知难而进」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_118": {
+      "file": "idiom.json",
+      "prompt": "「知难而退」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_119": {
+      "file": "idiom.json",
+      "prompt": "「矢志不渝」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_120": {
+      "file": "idiom.json",
+      "prompt": "「坚忍不拔」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_121": {
+      "file": "idiom.json",
+      "prompt": "「坚持不懈」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_122": {
+      "file": "idiom.json",
+      "prompt": "「力争上游」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_123": {
+      "file": "idiom.json",
+      "prompt": "「奋发有为」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_124": {
+      "file": "idiom.json",
+      "prompt": "「百尺竿头」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_125": {
+      "file": "idiom.json",
+      "prompt": "「一言九鼎」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_126": {
+      "file": "idiom.json",
+      "prompt": "「一诺千金」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_127": {
+      "file": "idiom.json",
+      "prompt": "「大公无私」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_128": {
+      "file": "idiom.json",
+      "prompt": "「舍生取义」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_129": {
+      "file": "idiom.json",
+      "prompt": "「明察秋毫」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_130": {
+      "file": "idiom.json",
+      "prompt": "「刚正不阿」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_131": {
+      "file": "idiom.json",
+      "prompt": "「两袖清风」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_132": {
+      "file": "idiom.json",
+      "prompt": "「清正廉洁」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_133": {
+      "file": "idiom.json",
+      "prompt": "「言而有信」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_134": {
+      "file": "idiom.json",
+      "prompt": "「见义勇为」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_135": {
+      "file": "idiom.json",
+      "prompt": "「万水千山」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_136": {
+      "file": "idiom.json",
+      "prompt": "「层峦叠嶂」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_137": {
+      "file": "idiom.json",
+      "prompt": "「崇山峻岭」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_138": {
+      "file": "idiom.json",
+      "prompt": "「江山如画」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_139": {
+      "file": "idiom.json",
+      "prompt": "「气象万千」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_140": {
+      "file": "idiom.json",
+      "prompt": "「海阔天空」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_141": {
+      "file": "idiom.json",
+      "prompt": "「水天一色」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_142": {
+      "file": "idiom.json",
+      "prompt": "「春回大地」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_143": {
+      "file": "idiom.json",
+      "prompt": "「随机应变」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_144": {
+      "file": "idiom.json",
+      "prompt": "「因地制宜」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_145": {
+      "file": "idiom.json",
+      "prompt": "「量力而行」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_146": {
+      "file": "idiom.json",
+      "prompt": "「博采众长」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_147": {
+      "file": "idiom.json",
+      "prompt": "「有的放矢」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_148": {
+      "file": "idiom.json",
+      "prompt": "「事半功倍」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_149": {
+      "file": "idiom.json",
+      "prompt": "「事倍功半」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_150": {
+      "file": "idiom.json",
+      "prompt": "「见微知著」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_151": {
+      "file": "idiom.json",
+      "prompt": "「一叶知秋」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_152": {
+      "file": "idiom.json",
+      "prompt": "「未卜先知」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_153": {
+      "file": "idiom.json",
+      "prompt": "「望其项背」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_154": {
+      "file": "idiom.json",
+      "prompt": "「望尘莫及」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_155": {
+      "file": "idiom.json",
+      "prompt": "「门庭若市」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_156": {
+      "file": "idiom.json",
+      "prompt": "「脱颖而出」的意思是？",
+      "correctText": 2
+    },
+    "idiom:idiom_157": {
+      "file": "idiom.json",
+      "prompt": "「崭露头角」的意思是？",
+      "correctText": 1
+    },
+    "idiom:idiom_158": {
+      "file": "idiom.json",
+      "prompt": "「出类拔萃」的意思是？",
+      "correctText": 0
+    },
+    "idiom:idiom_159": {
+      "file": "idiom.json",
+      "prompt": "「鹤立鸡群」的意思是？",
+      "correctText": 3
+    },
+    "idiom:idiom_160": {
+      "file": "idiom.json",
+      "prompt": "「名垂青史」的意思是？",
+      "correctText": 3
+    },
+    "knowledge:alphabet-pegs-26-1": {
+      "file": "knowledge.json",
+      "prompt": "A 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:alphabet-pegs-26-2": {
+      "file": "knowledge.json",
+      "prompt": "B 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:alphabet-pegs-26-3": {
+      "file": "knowledge.json",
+      "prompt": "C 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:ba-yin-8-1": {
+      "file": "knowledge.json",
+      "prompt": "金 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:ba-yin-8-2": {
+      "file": "knowledge.json",
+      "prompt": "石 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:ba-yin-8-3": {
+      "file": "knowledge.json",
+      "prompt": "丝 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:bagua-8-1": {
+      "file": "knowledge.json",
+      "prompt": "乾 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:bagua-8-2": {
+      "file": "knowledge.json",
+      "prompt": "兑 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:bagua-8-3": {
+      "file": "knowledge.json",
+      "prompt": "离 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:big-dipper-7-1": {
+      "file": "knowledge.json",
+      "prompt": "天枢 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:big-dipper-7-2": {
+      "file": "knowledge.json",
+      "prompt": "天璇 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:big-dipper-7-3": {
+      "file": "knowledge.json",
+      "prompt": "天玑 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:biology-basics-1": {
+      "file": "knowledge.json",
+      "prompt": "细胞的基本结构 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:biology-basics-2": {
+      "file": "knowledge.json",
+      "prompt": "光合作用 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:biology-basics-3": {
+      "file": "knowledge.json",
+      "prompt": "呼吸作用 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:biology-experiments-1": {
+      "file": "knowledge.json",
+      "prompt": "练习使用显微镜 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:biology-experiments-2": {
+      "file": "knowledge.json",
+      "prompt": "制作并观察植物细胞临时装片 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:biology-experiments-3": {
+      "file": "knowledge.json",
+      "prompt": "观察种子的结构 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:body-pegs-12-1": {
+      "file": "knowledge.json",
+      "prompt": "头 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:body-pegs-12-2": {
+      "file": "knowledge.json",
+      "prompt": "眼 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:body-pegs-12-3": {
+      "file": "knowledge.json",
+      "prompt": "鼻 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:chemistry-formulas-1": {
+      "file": "knowledge.json",
+      "prompt": "水的化学式 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:chemistry-formulas-2": {
+      "file": "knowledge.json",
+      "prompt": "二氧化碳的化学式 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:chemistry-formulas-3": {
+      "file": "knowledge.json",
+      "prompt": "氧气（单质）的化学式 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:chemistry-valences-1": {
+      "file": "knowledge.json",
+      "prompt": "化合价口诀（元素篇） 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:chemistry-valences-2": {
+      "file": "knowledge.json",
+      "prompt": "化合价口诀（原子团篇） 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:chemistry-valences-3": {
+      "file": "knowledge.json",
+      "prompt": "化合价基本规则 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:chinese-classical-words-1": {
+      "file": "knowledge.json",
+      "prompt": "虚词：之 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:chinese-classical-words-2": {
+      "file": "knowledge.json",
+      "prompt": "虚词：其 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:chinese-classical-words-3": {
+      "file": "knowledge.json",
+      "prompt": "虚词：而 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:colors-12-1": {
+      "file": "knowledge.json",
+      "prompt": "红 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:colors-12-2": {
+      "file": "knowledge.json",
+      "prompt": "橙 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:colors-12-3": {
+      "file": "knowledge.json",
+      "prompt": "黄 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:common-units-1": {
+      "file": "knowledge.json",
+      "prompt": "长度 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:common-units-2": {
+      "file": "knowledge.json",
+      "prompt": "面积 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:common-units-3": {
+      "file": "knowledge.json",
+      "prompt": "体积 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:constellations-12-1": {
+      "file": "knowledge.json",
+      "prompt": "白羊座 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:constellations-12-2": {
+      "file": "knowledge.json",
+      "prompt": "金牛座 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:constellations-12-3": {
+      "file": "knowledge.json",
+      "prompt": "双子座 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:cuisines-8-1": {
+      "file": "knowledge.json",
+      "prompt": "鲁菜 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:cuisines-8-2": {
+      "file": "knowledge.json",
+      "prompt": "川菜 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:cuisines-8-3": {
+      "file": "knowledge.json",
+      "prompt": "粤菜 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:day-night-2-1": {
+      "file": "knowledge.json",
+      "prompt": "「昼」的答案是「第 2 桩：黑夜，日落到日出」，对吗？",
+      "correctText": false
+    },
+    "knowledge:day-night-2-2": {
+      "file": "knowledge.json",
+      "prompt": "「夜」的答案是「第 2 桩：黑夜，日落到日出」，对吗？",
+      "correctText": true
+    },
+    "knowledge:dynasties-china-1": {
+      "file": "knowledge.json",
+      "prompt": "夏 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:dynasties-china-2": {
+      "file": "knowledge.json",
+      "prompt": "商 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:dynasties-china-3": {
+      "file": "knowledge.json",
+      "prompt": "西周 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:earthly-branches-12-1": {
+      "file": "knowledge.json",
+      "prompt": "子 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:earthly-branches-12-2": {
+      "file": "knowledge.json",
+      "prompt": "丑 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:earthly-branches-12-3": {
+      "file": "knowledge.json",
+      "prompt": "寅 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:eight-directions-8-1": {
+      "file": "knowledge.json",
+      "prompt": "东 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:eight-directions-8-2": {
+      "file": "knowledge.json",
+      "prompt": "东南 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:eight-directions-8-3": {
+      "file": "knowledge.json",
+      "prompt": "南 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:eight-immortals-8-1": {
+      "file": "knowledge.json",
+      "prompt": "铁拐李 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:eight-immortals-8-2": {
+      "file": "knowledge.json",
+      "prompt": "汉钟离 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:eight-immortals-8-3": {
+      "file": "knowledge.json",
+      "prompt": "张果老 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:eight-solar-nodes-8-1": {
+      "file": "knowledge.json",
+      "prompt": "立春 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:eight-solar-nodes-8-2": {
+      "file": "knowledge.json",
+      "prompt": "春分 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:eight-solar-nodes-8-3": {
+      "file": "knowledge.json",
+      "prompt": "立夏 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:elements-H": {
+      "file": "knowledge.json",
+      "prompt": "H 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:elements-He": {
+      "file": "knowledge.json",
+      "prompt": "He 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:elements-Li": {
+      "file": "knowledge.json",
+      "prompt": "Li 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:eleven-luminaries-11-1": {
+      "file": "knowledge.json",
+      "prompt": "日 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:eleven-luminaries-11-2": {
+      "file": "knowledge.json",
+      "prompt": "月 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:eleven-luminaries-11-3": {
+      "file": "knowledge.json",
+      "prompt": "荧惑（火） 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:english-roots-affixes-1": {
+      "file": "knowledge.json",
+      "prompt": "词根 spect 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:english-roots-affixes-2": {
+      "file": "knowledge.json",
+      "prompt": "词根 port 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:english-roots-affixes-3": {
+      "file": "knowledge.json",
+      "prompt": "词根 dict 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:ethnic-groups-56-1": {
+      "file": "knowledge.json",
+      "prompt": "汉族 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:ethnic-groups-56-2": {
+      "file": "knowledge.json",
+      "prompt": "壮族 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:ethnic-groups-56-3": {
+      "file": "knowledge.json",
+      "prompt": "满族 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:five-colors-5-1": {
+      "file": "knowledge.json",
+      "prompt": "青 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:five-colors-5-2": {
+      "file": "knowledge.json",
+      "prompt": "赤 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:five-colors-5-3": {
+      "file": "knowledge.json",
+      "prompt": "黄 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:five-directions-5-1": {
+      "file": "knowledge.json",
+      "prompt": "东 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:five-directions-5-2": {
+      "file": "knowledge.json",
+      "prompt": "南 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:five-directions-5-3": {
+      "file": "knowledge.json",
+      "prompt": "西 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:five-flavors-5-1": {
+      "file": "knowledge.json",
+      "prompt": "酸 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:five-flavors-5-2": {
+      "file": "knowledge.json",
+      "prompt": "甜 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:five-flavors-5-3": {
+      "file": "knowledge.json",
+      "prompt": "苦 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:five-tones-5-1": {
+      "file": "knowledge.json",
+      "prompt": "宫 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:five-tones-5-2": {
+      "file": "knowledge.json",
+      "prompt": "商 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:five-tones-5-3": {
+      "file": "knowledge.json",
+      "prompt": "角 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:five-virtues-5-1": {
+      "file": "knowledge.json",
+      "prompt": "仁 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:five-virtues-5-2": {
+      "file": "knowledge.json",
+      "prompt": "义 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:five-virtues-5-3": {
+      "file": "knowledge.json",
+      "prompt": "礼 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:football-xi-11-1": {
+      "file": "knowledge.json",
+      "prompt": "门将 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:football-xi-11-2": {
+      "file": "knowledge.json",
+      "prompt": "右后卫 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:football-xi-11-3": {
+      "file": "knowledge.json",
+      "prompt": "左后卫 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:four-arts-4-1": {
+      "file": "knowledge.json",
+      "prompt": "琴 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:four-arts-4-2": {
+      "file": "knowledge.json",
+      "prompt": "棋 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:four-arts-4-3": {
+      "file": "knowledge.json",
+      "prompt": "书 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:four-directions-4-1": {
+      "file": "knowledge.json",
+      "prompt": "东 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:four-directions-4-2": {
+      "file": "knowledge.json",
+      "prompt": "南 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:four-directions-4-3": {
+      "file": "knowledge.json",
+      "prompt": "西 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:four-elements-4-1": {
+      "file": "knowledge.json",
+      "prompt": "地 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:four-elements-4-2": {
+      "file": "knowledge.json",
+      "prompt": "水 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:four-elements-4-3": {
+      "file": "knowledge.json",
+      "prompt": "火 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:four-gentlemen-4-1": {
+      "file": "knowledge.json",
+      "prompt": "梅 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:four-gentlemen-4-2": {
+      "file": "knowledge.json",
+      "prompt": "兰 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:four-gentlemen-4-3": {
+      "file": "knowledge.json",
+      "prompt": "竹 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:four-seasons-4-1": {
+      "file": "knowledge.json",
+      "prompt": "春 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:four-seasons-4-2": {
+      "file": "knowledge.json",
+      "prompt": "夏 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:four-seasons-4-3": {
+      "file": "knowledge.json",
+      "prompt": "秋 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:four-symbols-4-1": {
+      "file": "knowledge.json",
+      "prompt": "青龙 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:four-symbols-4-2": {
+      "file": "knowledge.json",
+      "prompt": "白虎 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:four-symbols-4-3": {
+      "file": "knowledge.json",
+      "prompt": "朱雀 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:geography-china-1": {
+      "file": "knowledge.json",
+      "prompt": "我国地势三级阶梯中，第一级阶梯以什么高原为主体？ 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:geography-china-2": {
+      "file": "knowledge.json",
+      "prompt": "我国地势第二、三级阶梯的分界线是哪三座山？ 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:geography-china-3": {
+      "file": "knowledge.json",
+      "prompt": "我国地势第一、二级阶梯的分界线是哪些山脉？ 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:geography-concepts-1": {
+      "file": "knowledge.json",
+      "prompt": "经线与纬线 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:geography-concepts-2": {
+      "file": "knowledge.json",
+      "prompt": "经度与纬度 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:geography-concepts-3": {
+      "file": "knowledge.json",
+      "prompt": "本初子午线 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:heavenly-stems-10-1": {
+      "file": "knowledge.json",
+      "prompt": "甲 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:heavenly-stems-10-2": {
+      "file": "knowledge.json",
+      "prompt": "乙 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:heavenly-stems-10-3": {
+      "file": "knowledge.json",
+      "prompt": "丙 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:history-mnemonics-1": {
+      "file": "knowledge.json",
+      "prompt": "朝代歌（通行版） 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:history-mnemonics-2": {
+      "file": "knowledge.json",
+      "prompt": "朝代歌（另一通行版本） 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:history-mnemonics-3": {
+      "file": "knowledge.json",
+      "prompt": "战国七雄方位速记 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:home-route-12-1": {
+      "file": "knowledge.json",
+      "prompt": "大门 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:home-route-12-2": {
+      "file": "knowledge.json",
+      "prompt": "鞋柜 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:home-route-12-3": {
+      "file": "knowledge.json",
+      "prompt": "玄关 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:jianpu-7-1": {
+      "file": "knowledge.json",
+      "prompt": "do 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:jianpu-7-2": {
+      "file": "knowledge.json",
+      "prompt": "re 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:jianpu-7-3": {
+      "file": "knowledge.json",
+      "prompt": "mi 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:left-right-2-1": {
+      "file": "knowledge.json",
+      "prompt": "「左」的答案是「第 1 桩：左手一侧，古人以左为尊（虚左以待）」，对吗？",
+      "correctText": true
+    },
+    "knowledge:left-right-2-2": {
+      "file": "knowledge.json",
+      "prompt": "「右」的答案是「第 1 桩：左手一侧，古人以左为尊（虚左以待）」，对吗？",
+      "correctText": false
+    },
+    "knowledge:liu-he-6-1": {
+      "file": "knowledge.json",
+      "prompt": "上（天） 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:liu-he-6-2": {
+      "file": "knowledge.json",
+      "prompt": "下（地） 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:liu-he-6-3": {
+      "file": "knowledge.json",
+      "prompt": "东 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:liu-lv-6-1": {
+      "file": "knowledge.json",
+      "prompt": "黄钟 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:liu-lv-6-2": {
+      "file": "knowledge.json",
+      "prompt": "太簇 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:liu-lv-6-3": {
+      "file": "knowledge.json",
+      "prompt": "姑洗 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:liu-shu-6-1": {
+      "file": "knowledge.json",
+      "prompt": "象形 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:liu-shu-6-2": {
+      "file": "knowledge.json",
+      "prompt": "指事 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:liu-shu-6-3": {
+      "file": "knowledge.json",
+      "prompt": "会意 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:luo-shu-9-1": {
+      "file": "knowledge.json",
+      "prompt": "坎一宫 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:luo-shu-9-2": {
+      "file": "knowledge.json",
+      "prompt": "坤二宫 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:luo-shu-9-3": {
+      "file": "knowledge.json",
+      "prompt": "震三宫 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:math-calculus-1": {
+      "file": "knowledge.json",
+      "prompt": "极限的定义 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:math-calculus-2": {
+      "file": "knowledge.json",
+      "prompt": "重要极限一 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:math-calculus-3": {
+      "file": "knowledge.json",
+      "prompt": "重要极限二 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:math-formulas-2-1": {
+      "file": "knowledge.json",
+      "prompt": "等差数列求和 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:math-formulas-2-2": {
+      "file": "knowledge.json",
+      "prompt": "等比数列通项 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:math-formulas-2-3": {
+      "file": "knowledge.json",
+      "prompt": "等比数列求和 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:math-formulas-1": {
+      "file": "knowledge.json",
+      "prompt": "圆的面积 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:math-formulas-2": {
+      "file": "knowledge.json",
+      "prompt": "圆的周长 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:math-formulas-3": {
+      "file": "knowledge.json",
+      "prompt": "长方形面积 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:math-linalg-1": {
+      "file": "knowledge.json",
+      "prompt": "矩阵的加法 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:math-linalg-2": {
+      "file": "knowledge.json",
+      "prompt": "矩阵的乘法 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:math-linalg-3": {
+      "file": "knowledge.json",
+      "prompt": "矩阵的转置 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:math-probability-1": {
+      "file": "knowledge.json",
+      "prompt": "排列数 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:math-probability-2": {
+      "file": "knowledge.json",
+      "prompt": "组合数 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:math-probability-3": {
+      "file": "knowledge.json",
+      "prompt": "加法原理与乘法原理 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:meng-zhong-ji-3-1": {
+      "file": "knowledge.json",
+      "prompt": "「孟」的答案是「第 2 桩：排行第二，如仲夏为五月」，对吗？",
+      "correctText": false
+    },
+    "knowledge:meng-zhong-ji-3-2": {
+      "file": "knowledge.json",
+      "prompt": "「仲」的答案是「第 2 桩：排行第二，如仲夏为五月」，对吗？",
+      "correctText": true
+    },
+    "knowledge:meng-zhong-ji-3-3": {
+      "file": "knowledge.json",
+      "prompt": "「季」的答案是「第 1 桩：排行第一，如孟春为正月」，对吗？",
+      "correctText": false
+    },
+    "knowledge:multiplication-19x19-1": {
+      "file": "knowledge.json",
+      "prompt": "10×10 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:multiplication-19x19-2": {
+      "file": "knowledge.json",
+      "prompt": "10×11 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:multiplication-19x19-3": {
+      "file": "knowledge.json",
+      "prompt": "10×12 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:multiplication-9x9-1": {
+      "file": "knowledge.json",
+      "prompt": "1×1 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:multiplication-9x9-2": {
+      "file": "knowledge.json",
+      "prompt": "1×2 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:multiplication-9x9-3": {
+      "file": "knowledge.json",
+      "prompt": "1×3 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:musical-notes-1": {
+      "file": "knowledge.json",
+      "prompt": "C 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:musical-notes-2": {
+      "file": "knowledge.json",
+      "prompt": "C# 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:musical-notes-3": {
+      "file": "knowledge.json",
+      "prompt": "D 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:nine-heavens-9-1": {
+      "file": "knowledge.json",
+      "prompt": "钧天 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:nine-heavens-9-2": {
+      "file": "knowledge.json",
+      "prompt": "苍天 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:nine-heavens-9-3": {
+      "file": "knowledge.json",
+      "prompt": "旻天 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:nine-planets-9-1": {
+      "file": "knowledge.json",
+      "prompt": "水星 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:nine-planets-9-2": {
+      "file": "knowledge.json",
+      "prompt": "金星 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:nine-planets-9-3": {
+      "file": "knowledge.json",
+      "prompt": "地球 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:nine-stars-9-1": {
+      "file": "knowledge.json",
+      "prompt": "天枢 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:nine-stars-9-2": {
+      "file": "knowledge.json",
+      "prompt": "天璇 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:nine-stars-9-3": {
+      "file": "knowledge.json",
+      "prompt": "天玑 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:nine-zhou-9-1": {
+      "file": "knowledge.json",
+      "prompt": "冀州 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:nine-zhou-9-2": {
+      "file": "knowledge.json",
+      "prompt": "兖州 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:nine-zhou-9-3": {
+      "file": "knowledge.json",
+      "prompt": "青州 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:number-pegs-12-1": {
+      "file": "knowledge.json",
+      "prompt": "蜡烛 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:number-pegs-12-2": {
+      "file": "knowledge.json",
+      "prompt": "鸭子 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:number-pegs-12-3": {
+      "file": "knowledge.json",
+      "prompt": "耳朵 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:physics-electricity-1": {
+      "file": "knowledge.json",
+      "prompt": "构成闭合电路的四个基本部分 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:physics-electricity-2": {
+      "file": "knowledge.json",
+      "prompt": "电路的三种状态 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:physics-electricity-3": {
+      "file": "knowledge.json",
+      "prompt": "串联电路的电流规律 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:physics-experiments-1": {
+      "file": "knowledge.json",
+      "prompt": "测量固体的密度 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:physics-experiments-2": {
+      "file": "knowledge.json",
+      "prompt": "测量液体的密度 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:physics-experiments-3": {
+      "file": "knowledge.json",
+      "prompt": "探究杠杆的平衡条件 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:physics-formulas-high-1": {
+      "file": "knowledge.json",
+      "prompt": "匀变速直线运动速度公式 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:physics-formulas-high-2": {
+      "file": "knowledge.json",
+      "prompt": "匀变速直线运动位移公式 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:physics-formulas-high-3": {
+      "file": "knowledge.json",
+      "prompt": "速度—位移关系式 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:physics-formulas-1": {
+      "file": "knowledge.json",
+      "prompt": "速度 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:physics-formulas-2": {
+      "file": "knowledge.json",
+      "prompt": "密度 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:physics-formulas-3": {
+      "file": "knowledge.json",
+      "prompt": "重力 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:physics-laws-1": {
+      "file": "knowledge.json",
+      "prompt": "牛顿第一定律（惯性定律） 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:physics-laws-2": {
+      "file": "knowledge.json",
+      "prompt": "牛顿第二定律 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:physics-laws-3": {
+      "file": "knowledge.json",
+      "prompt": "牛顿第三定律 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:physics-magnetism-1": {
+      "file": "knowledge.json",
+      "prompt": "磁场方向如何规定 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:physics-magnetism-2": {
+      "file": "knowledge.json",
+      "prompt": "磁极间的相互作用规律 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:physics-magnetism-3": {
+      "file": "knowledge.json",
+      "prompt": "磁感线的特点 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:physics-optics-1": {
+      "file": "knowledge.json",
+      "prompt": "光的反射定律 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:physics-optics-2": {
+      "file": "knowledge.json",
+      "prompt": "光从空气斜射入玻璃时的偏折方向 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:physics-optics-3": {
+      "file": "knowledge.json",
+      "prompt": "发生全反射的条件 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:poker-pegs-52-1": {
+      "file": "knowledge.json",
+      "prompt": "🂡A 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:poker-pegs-52-2": {
+      "file": "knowledge.json",
+      "prompt": "🂢2 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:poker-pegs-52-3": {
+      "file": "knowledge.json",
+      "prompt": "🂣3 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:primes-under-100-1": {
+      "file": "knowledge.json",
+      "prompt": "第 1 个质数 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:primes-under-100-2": {
+      "file": "knowledge.json",
+      "prompt": "第 2 个质数 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:primes-under-100-3": {
+      "file": "knowledge.json",
+      "prompt": "第 3 个质数 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:provinces-capitals-1": {
+      "file": "knowledge.json",
+      "prompt": "北京市 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:provinces-capitals-2": {
+      "file": "knowledge.json",
+      "prompt": "天津市 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:provinces-capitals-3": {
+      "file": "knowledge.json",
+      "prompt": "河北省 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:qi-yao-7-1": {
+      "file": "knowledge.json",
+      "prompt": "日 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:qi-yao-7-2": {
+      "file": "knowledge.json",
+      "prompt": "月 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:qi-yao-7-3": {
+      "file": "knowledge.json",
+      "prompt": "火 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:rainbow-7-1": {
+      "file": "knowledge.json",
+      "prompt": "红 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:rainbow-7-2": {
+      "file": "knowledge.json",
+      "prompt": "橙 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:rainbow-7-3": {
+      "file": "knowledge.json",
+      "prompt": "黄 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:room-pegs-12-1": {
+      "file": "knowledge.json",
+      "prompt": "玄关 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:room-pegs-12-2": {
+      "file": "knowledge.json",
+      "prompt": "客厅 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:room-pegs-12-3": {
+      "file": "knowledge.json",
+      "prompt": "餐厅 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:san-cai-3-1": {
+      "file": "knowledge.json",
+      "prompt": "「天」的答案是「第 2 桩：三才之中：地利，山川土地承载」，对吗？",
+      "correctText": false
+    },
+    "knowledge:san-cai-3-2": {
+      "file": "knowledge.json",
+      "prompt": "「地」的答案是「第 2 桩：三才之中：地利，山川土地承载」，对吗？",
+      "correctText": true
+    },
+    "knowledge:san-cai-3-3": {
+      "file": "knowledge.json",
+      "prompt": "「人」的答案是「第 1 桩：三才之首：天时，日月星辰运行」，对吗？",
+      "correctText": false
+    },
+    "knowledge:san-guang-3-1": {
+      "file": "knowledge.json",
+      "prompt": "「日」的答案是「第 1 桩：太阳，昼之光源」，对吗？",
+      "correctText": true
+    },
+    "knowledge:san-guang-3-2": {
+      "file": "knowledge.json",
+      "prompt": "「月」的答案是「第 1 桩：太阳，昼之光源」，对吗？",
+      "correctText": false
+    },
+    "knowledge:san-guang-3-3": {
+      "file": "knowledge.json",
+      "prompt": "「星」的答案是「第 3 桩：星辰，夜空的点缀」，对吗？",
+      "correctText": true
+    },
+    "knowledge:seven-emotions-7-1": {
+      "file": "knowledge.json",
+      "prompt": "喜 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:seven-emotions-7-2": {
+      "file": "knowledge.json",
+      "prompt": "怒 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:seven-emotions-7-3": {
+      "file": "knowledge.json",
+      "prompt": "忧 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:six-arts-6-1": {
+      "file": "knowledge.json",
+      "prompt": "礼 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:six-arts-6-2": {
+      "file": "knowledge.json",
+      "prompt": "乐 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:six-arts-6-3": {
+      "file": "knowledge.json",
+      "prompt": "射 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:six-fu-6-1": {
+      "file": "knowledge.json",
+      "prompt": "胆 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:six-fu-6-2": {
+      "file": "knowledge.json",
+      "prompt": "胃 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:six-fu-6-3": {
+      "file": "knowledge.json",
+      "prompt": "小肠 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:six-roots-6-1": {
+      "file": "knowledge.json",
+      "prompt": "眼 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:six-roots-6-2": {
+      "file": "knowledge.json",
+      "prompt": "耳 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:six-roots-6-3": {
+      "file": "knowledge.json",
+      "prompt": "鼻 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:solar-terms-24-1": {
+      "file": "knowledge.json",
+      "prompt": "立春 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:solar-terms-24-2": {
+      "file": "knowledge.json",
+      "prompt": "雨水 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:solar-terms-24-3": {
+      "file": "knowledge.json",
+      "prompt": "惊蛰 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:squares-cubes-powers-1": {
+      "file": "knowledge.json",
+      "prompt": "1² 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:squares-cubes-powers-2": {
+      "file": "knowledge.json",
+      "prompt": "2² 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:squares-cubes-powers-3": {
+      "file": "knowledge.json",
+      "prompt": "3² 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:ten-directions-10-1": {
+      "file": "knowledge.json",
+      "prompt": "东 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:ten-directions-10-2": {
+      "file": "knowledge.json",
+      "prompt": "南 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:ten-directions-10-3": {
+      "file": "knowledge.json",
+      "prompt": "西 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:ten-fingers-10-1": {
+      "file": "knowledge.json",
+      "prompt": "左拇指 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:ten-fingers-10-2": {
+      "file": "knowledge.json",
+      "prompt": "左食指 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:ten-fingers-10-3": {
+      "file": "knowledge.json",
+      "prompt": "左中指 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:ten-marshals-10-1": {
+      "file": "knowledge.json",
+      "prompt": "朱德 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:ten-marshals-10-2": {
+      "file": "knowledge.json",
+      "prompt": "彭德怀 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:ten-marshals-10-3": {
+      "file": "knowledge.json",
+      "prompt": "林彪 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:ten-yama-10-1": {
+      "file": "knowledge.json",
+      "prompt": "秦广王 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:ten-yama-10-2": {
+      "file": "knowledge.json",
+      "prompt": "楚江王 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:ten-yama-10-3": {
+      "file": "knowledge.json",
+      "prompt": "宋帝王 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:thirty-six-stratagems-1": {
+      "file": "knowledge.json",
+      "prompt": "第 1 计（胜战计） 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:thirty-six-stratagems-2": {
+      "file": "knowledge.json",
+      "prompt": "第 2 计（胜战计） 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:thirty-six-stratagems-3": {
+      "file": "knowledge.json",
+      "prompt": "第 3 计（胜战计） 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:three-primary-colors-3-1": {
+      "file": "knowledge.json",
+      "prompt": "「红」的答案是「第 2 桩：三原色之一，最亮的颜色」，对吗？",
+      "correctText": false
+    },
+    "knowledge:three-primary-colors-3-2": {
+      "file": "knowledge.json",
+      "prompt": "「黄」的答案是「第 2 桩：三原色之一，最亮的颜色」，对吗？",
+      "correctText": true
+    },
+    "knowledge:three-primary-colors-3-3": {
+      "file": "knowledge.json",
+      "prompt": "「蓝」的答案是「第 1 桩：三原色之一，最暖的颜色」，对吗？",
+      "correctText": false
+    },
+    "knowledge:three-tenses-3-1": {
+      "file": "knowledge.json",
+      "prompt": "「过去」的答案是「第 1 桩：已经发生的时段，回忆之所在」，对吗？",
+      "correctText": true
+    },
+    "knowledge:three-tenses-3-2": {
+      "file": "knowledge.json",
+      "prompt": "「现在」的答案是「第 1 桩：已经发生的时段，回忆之所在」，对吗？",
+      "correctText": false
+    },
+    "knowledge:three-tenses-3-3": {
+      "file": "knowledge.json",
+      "prompt": "「未来」的答案是「第 3 桩：尚未到来的时段，规划之所在」，对吗？",
+      "correctText": true
+    },
+    "knowledge:tian-di-2-1": {
+      "file": "knowledge.json",
+      "prompt": "「天」的答案是「第 1 桩：天在上，覆盖万物」，对吗？",
+      "correctText": true
+    },
+    "knowledge:tian-di-2-2": {
+      "file": "knowledge.json",
+      "prompt": "「地」的答案是「第 1 桩：天在上，覆盖万物」，对吗？",
+      "correctText": false
+    },
+    "knowledge:up-down-2-1": {
+      "file": "knowledge.json",
+      "prompt": "「上」的答案是「第 1 桩：上方、高处」，对吗？",
+      "correctText": true
+    },
+    "knowledge:up-down-2-2": {
+      "file": "knowledge.json",
+      "prompt": "「下」的答案是「第 1 桩：上方、高处」，对吗？",
+      "correctText": false
+    },
+    "knowledge:world-capitals-40-1": {
+      "file": "knowledge.json",
+      "prompt": "中国 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:world-capitals-40-2": {
+      "file": "knowledge.json",
+      "prompt": "日本 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:world-capitals-40-3": {
+      "file": "knowledge.json",
+      "prompt": "韩国 的答案是？",
+      "correctText": 0
+    },
+    "knowledge:world-geography-records-1": {
+      "file": "knowledge.json",
+      "prompt": "最大的大洋 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:world-geography-records-2": {
+      "file": "knowledge.json",
+      "prompt": "最小的大洋 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:world-geography-records-3": {
+      "file": "knowledge.json",
+      "prompt": "最大的大陆 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:wuxing-5-1": {
+      "file": "knowledge.json",
+      "prompt": "金 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:wuxing-5-2": {
+      "file": "knowledge.json",
+      "prompt": "木 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:wuxing-5-3": {
+      "file": "knowledge.json",
+      "prompt": "水 的答案是？",
+      "correctText": 1
+    },
+    "knowledge:yin-yang-2-1": {
+      "file": "knowledge.json",
+      "prompt": "「阴」的答案是「第 1 桩：两仪之一，主静、主暗、主柔，如月、夜、地」，对吗？",
+      "correctText": true
+    },
+    "knowledge:yin-yang-2-2": {
+      "file": "knowledge.json",
+      "prompt": "「阳」的答案是「第 1 桩：两仪之一，主静、主暗、主柔，如月、夜、地」，对吗？",
+      "correctText": false
+    },
+    "knowledge:zodiac-12-1": {
+      "file": "knowledge.json",
+      "prompt": "鼠 的答案是？",
+      "correctText": 3
+    },
+    "knowledge:zodiac-12-2": {
+      "file": "knowledge.json",
+      "prompt": "牛 的答案是？",
+      "correctText": 2
+    },
+    "knowledge:zodiac-12-3": {
+      "file": "knowledge.json",
+      "prompt": "虎 的答案是？",
+      "correctText": 1
+    },
+    "poetry:tang_001": {
+      "file": "poetry.json",
+      "prompt": "《静夜思》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_002": {
+      "file": "poetry.json",
+      "prompt": "《将进酒》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_003": {
+      "file": "poetry.json",
+      "prompt": "《春望》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_004": {
+      "file": "poetry.json",
+      "prompt": "《登高》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_005": {
+      "file": "poetry.json",
+      "prompt": "《赋得古原草送别》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_006": {
+      "file": "poetry.json",
+      "prompt": "《登鹳雀楼》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_007": {
+      "file": "poetry.json",
+      "prompt": "《出塞》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_008": {
+      "file": "poetry.json",
+      "prompt": "《送元二使安西》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_009": {
+      "file": "poetry.json",
+      "prompt": "《江雪》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_010": {
+      "file": "poetry.json",
+      "prompt": "《春晓》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_011": {
+      "file": "poetry.json",
+      "prompt": "《望岳》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_012": {
+      "file": "poetry.json",
+      "prompt": "《蜀道难》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_013": {
+      "file": "poetry.json",
+      "prompt": "《琵琶行》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_014": {
+      "file": "poetry.json",
+      "prompt": "《黄鹤楼》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_015": {
+      "file": "poetry.json",
+      "prompt": "《山居秋暝》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_016": {
+      "file": "poetry.json",
+      "prompt": "《无题·相见时难别亦难》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_017": {
+      "file": "poetry.json",
+      "prompt": "《泊秦淮》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_018": {
+      "file": "poetry.json",
+      "prompt": "《行路难·其一》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_019": {
+      "file": "poetry.json",
+      "prompt": "《酬乐天扬州初逢席上见赠》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_020": {
+      "file": "poetry.json",
+      "prompt": "《登幽州台歌》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_021": {
+      "file": "poetry.json",
+      "prompt": "《使至塞上》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_022": {
+      "file": "poetry.json",
+      "prompt": "《锦瑟》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_023": {
+      "file": "poetry.json",
+      "prompt": "《钱塘湖春行》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_024": {
+      "file": "poetry.json",
+      "prompt": "《送杜少府之任蜀州》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_025": {
+      "file": "poetry.json",
+      "prompt": "《茅屋为秋风所破歌》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_026": {
+      "file": "poetry.json",
+      "prompt": "《师说》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_027": {
+      "file": "poetry.json",
+      "prompt": "《阿房宫赋》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_028": {
+      "file": "poetry.json",
+      "prompt": "《陋室铭》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_029": {
+      "file": "poetry.json",
+      "prompt": "《小石潭记》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_030": {
+      "file": "poetry.json",
+      "prompt": "《马说》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_031": {
+      "file": "poetry.json",
+      "prompt": "《白雪歌送武判官归京》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_032": {
+      "file": "poetry.json",
+      "prompt": "《早发白帝城》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_033": {
+      "file": "poetry.json",
+      "prompt": "《望天门山》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_034": {
+      "file": "poetry.json",
+      "prompt": "《闻王昌龄左迁龙标遥有此寄》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_035": {
+      "file": "poetry.json",
+      "prompt": "《游子吟》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_036": {
+      "file": "poetry.json",
+      "prompt": "《卖炭翁》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_037": {
+      "file": "poetry.json",
+      "prompt": "《赤壁》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_038": {
+      "file": "poetry.json",
+      "prompt": "《江南春》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_039": {
+      "file": "poetry.json",
+      "prompt": "《夜雨寄北》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_040": {
+      "file": "poetry.json",
+      "prompt": "《雁门太守行》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_041": {
+      "file": "poetry.json",
+      "prompt": "《梦游天姥吟留别》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_042": {
+      "file": "poetry.json",
+      "prompt": "《枫桥夜泊》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_043": {
+      "file": "poetry.json",
+      "prompt": "《回乡偶书》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_044": {
+      "file": "poetry.json",
+      "prompt": "《咏柳》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_045": {
+      "file": "poetry.json",
+      "prompt": "《凉州词》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_046": {
+      "file": "poetry.json",
+      "prompt": "《滁州西涧》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_047": {
+      "file": "poetry.json",
+      "prompt": "《石壕吏》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_048": {
+      "file": "poetry.json",
+      "prompt": "《望庐山瀑布》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_049": {
+      "file": "poetry.json",
+      "prompt": "《春江花月夜》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_050": {
+      "file": "poetry.json",
+      "prompt": "《别董大》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_051": {
+      "file": "poetry.json",
+      "prompt": "《乐游原》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_052": {
+      "file": "poetry.json",
+      "prompt": "《嫦娥》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_053": {
+      "file": "poetry.json",
+      "prompt": "《贾生》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_054": {
+      "file": "poetry.json",
+      "prompt": "《九月九日忆山东兄弟》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_055": {
+      "file": "poetry.json",
+      "prompt": "《相思》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_056": {
+      "file": "poetry.json",
+      "prompt": "《终南别业》的作者是谁？",
+      "correctText": 2
+    },
+    "poetry:tang_057": {
+      "file": "poetry.json",
+      "prompt": "《过华清宫绝句》的作者是谁？",
+      "correctText": 1
+    },
+    "poetry:tang_058": {
+      "file": "poetry.json",
+      "prompt": "《山行》的作者是谁？",
+      "correctText": 0
+    },
+    "poetry:tang_059": {
+      "file": "poetry.json",
+      "prompt": "《滕王阁诗》的作者是谁？",
+      "correctText": 3
+    },
+    "poetry:tang_060": {
+      "file": "poetry.json",
+      "prompt": "《乌衣巷》的作者是谁？",
+      "correctText": 3
+    },
+    "sentence:sp-0": {
+      "file": "sentence.json",
+      "prompt": "“Hey Tom, how's it going at the new job?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-1": {
+      "file": "sentence.json",
+      "prompt": "“Long time no see! You look great.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-2": {
+      "file": "sentence.json",
+      "prompt": "“What have you been up to since graduation?” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-3": {
+      "file": "sentence.json",
+      "prompt": "“What are you doing these days? — Not much, just busy with work.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-4": {
+      "file": "sentence.json",
+      "prompt": "“Say hi to your family for me when you get home.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-5": {
+      "file": "sentence.json",
+      "prompt": "“See you later—have a good one!” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-6": {
+      "file": "sentence.json",
+      "prompt": "“Take care—see you next week.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-7": {
+      "file": "sentence.json",
+      "prompt": "“I have to run—catch you later.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-8": {
+      "file": "sentence.json",
+      "prompt": "“It's late; I'd better get going.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-9": {
+      "file": "sentence.json",
+      "prompt": "“It was nice talking to you—let's do it again.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-10": {
+      "file": "sentence.json",
+      "prompt": "“Could you give me a hand with these boxes?” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-11": {
+      "file": "sentence.json",
+      "prompt": "“Would you mind opening the window? It's hot.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-12": {
+      "file": "sentence.json",
+      "prompt": "“Do you think you could help me move this sofa?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-13": {
+      "file": "sentence.json",
+      "prompt": "“I was wondering if you could help me with the form.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-14": {
+      "file": "sentence.json",
+      "prompt": "“Can I ask you a favor? I need a ride.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-15": {
+      "file": "sentence.json",
+      "prompt": "“Could I borrow your charger for a minute? My phone is dead.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-16": {
+      "file": "sentence.json",
+      "prompt": "“Would it be OK if I sat here next to you?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-17": {
+      "file": "sentence.json",
+      "prompt": "“Is it all right if I open the window a bit?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-18": {
+      "file": "sentence.json",
+      "prompt": "“I'd appreciate it if you could send it by Friday.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-19": {
+      "file": "sentence.json",
+      "prompt": "“Please let me know if you need anything during your stay.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-20": {
+      "file": "sentence.json",
+      "prompt": "“Let me know if there's anything I can do to help.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-21": {
+      "file": "sentence.json",
+      "prompt": "“No rush—take your time and reply when you can.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-22": {
+      "file": "sentence.json",
+      "prompt": "“Thanks a lot for your help with the move.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-23": {
+      "file": "sentence.json",
+      "prompt": "“You saved me—I really appreciate it.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-24": {
+      "file": "sentence.json",
+      "prompt": "“You brought me dinner? That's very kind of you.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-25": {
+      "file": "sentence.json",
+      "prompt": "“I couldn't have done it without you—thank you.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-26": {
+      "file": "sentence.json",
+      "prompt": "“Thanks for the ride. — Don't mention it.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-27": {
+      "file": "sentence.json",
+      "prompt": "“Sorry for the trouble. — No problem at all.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-28": {
+      "file": "sentence.json",
+      "prompt": "“Thanks for listening. — Anytime.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-29": {
+      "file": "sentence.json",
+      "prompt": "“You helped me so much. — It was the least I could do.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-30": {
+      "file": "sentence.json",
+      "prompt": "“I'm really sorry about that mistake.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-31": {
+      "file": "sentence.json",
+      "prompt": "“I apologize for the delay in replying.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-32": {
+      "file": "sentence.json",
+      "prompt": "“I'm sorry—it won't happen again.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-33": {
+      "file": "sentence.json",
+      "prompt": "“That was my fault—I sent the wrong file.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-34": {
+      "file": "sentence.json",
+      "prompt": "“Sorry I'm late. — No worries.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-35": {
+      "file": "sentence.json",
+      "prompt": "“I broke a glass. — Don't worry about it.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-36": {
+      "file": "sentence.json",
+      "prompt": "“I spilled some water. — It's totally fine.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-37": {
+      "file": "sentence.json",
+      "prompt": "“I'm sorry I forgot. — I understand—these things happen.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-38": {
+      "file": "sentence.json",
+      "prompt": "“Do you feel like grabbing a coffee after work?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-39": {
+      "file": "sentence.json",
+      "prompt": "“Are you free this Friday for dinner?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-40": {
+      "file": "sentence.json",
+      "prompt": "“We'd love to have you over for dinner on Saturday.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-41": {
+      "file": "sentence.json",
+      "prompt": "“Want to join us for lunch? — I'd love to, thanks!” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-42": {
+      "file": "sentence.json",
+      "prompt": "“Dinner at seven? That sounds great.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-43": {
+      "file": "sentence.json",
+      "prompt": "“I'd love to, but I'm tied up that day.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-44": {
+      "file": "sentence.json",
+      "prompt": "“Can't make it today—maybe another time.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-45": {
+      "file": "sentence.json",
+      "prompt": "“I'm sick, so I'll have to take a rain check.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-46": {
+      "file": "sentence.json",
+      "prompt": "“Thanks for the invite, but I can't make it.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-47": {
+      "file": "sentence.json",
+      "prompt": "“We're playing basketball—count me in.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-48": {
+      "file": "sentence.json",
+      "prompt": "“You look tired—you should probably get some rest.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-49": {
+      "file": "sentence.json",
+      "prompt": "“Why don't you try again tomorrow after a good sleep?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-50": {
+      "file": "sentence.json",
+      "prompt": "“The bus is late—how about taking a taxi?” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-51": {
+      "file": "sentence.json",
+      "prompt": "“I'd suggest booking in advance for the weekend.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-52": {
+      "file": "sentence.json",
+      "prompt": "“It might be worth checking online for discounts.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-53": {
+      "file": "sentence.json",
+      "prompt": "“You'd better not miss the last train—it's late.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-54": {
+      "file": "sentence.json",
+      "prompt": "“If I were you, I'd wait a bit before buying.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-55": {
+      "file": "sentence.json",
+      "prompt": "“Make sure you keep the receipt for the warranty.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-56": {
+      "file": "sentence.json",
+      "prompt": "“Don't forget to lock the door when you leave.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-57": {
+      "file": "sentence.json",
+      "prompt": "“Where shall we eat? — It's up to you.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-58": {
+      "file": "sentence.json",
+      "prompt": "“In my opinion, it's worth the money.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-59": {
+      "file": "sentence.json",
+      "prompt": "“As far as I'm concerned, it's not a big deal.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-60": {
+      "file": "sentence.json",
+      "prompt": "“I see your point, but I don't quite agree.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-61": {
+      "file": "sentence.json",
+      "prompt": "“That's a fair point—I hadn't considered it.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-62": {
+      "file": "sentence.json",
+      "prompt": "“We should start early. — I couldn't agree more.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-63": {
+      "file": "sentence.json",
+      "prompt": "“I'm not sure about that plan.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-64": {
+      "file": "sentence.json",
+      "prompt": "“Can you come? — It depends.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-65": {
+      "file": "sentence.json",
+      "prompt": "“There's something in what you say—let me think.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-66": {
+      "file": "sentence.json",
+      "prompt": "“We'll never convince each other—let's agree to disagree.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-67": {
+      "file": "sentence.json",
+      "prompt": "“To be honest, I have mixed feelings about the move.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-68": {
+      "file": "sentence.json",
+      "prompt": "“I'm leaning towards the first option for the price.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-69": {
+      "file": "sentence.json",
+      "prompt": "“On the whole, I think it's a good idea.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-70": {
+      "file": "sentence.json",
+      "prompt": "“So we split the cost? That makes sense to me.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-71": {
+      "file": "sentence.json",
+      "prompt": "“I beg to differ—the data shows otherwise.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-72": {
+      "file": "sentence.json",
+      "prompt": "“Could you tell me where the nearest bank is?” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-73": {
+      "file": "sentence.json",
+      "prompt": "“Do you happen to know if this bus goes downtown?” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-74": {
+      "file": "sentence.json",
+      "prompt": "“I'm not sure I follow you—can you explain?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-75": {
+      "file": "sentence.json",
+      "prompt": "“What exactly do you mean by that comment?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-76": {
+      "file": "sentence.json",
+      "prompt": "“Could you say that again, please? It was noisy.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-77": {
+      "file": "sentence.json",
+      "prompt": "“Sorry, I didn't catch that—could you repeat?” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-78": {
+      "file": "sentence.json",
+      "prompt": "“Just to confirm, the meeting is at three, right?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-79": {
+      "file": "sentence.json",
+      "prompt": "“Let me get this straight—you want to cancel?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-80": {
+      "file": "sentence.json",
+      "prompt": "“So what you're saying is we need more time?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-81": {
+      "file": "sentence.json",
+      "prompt": "“Correct me if I'm wrong, but you're new here?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-82": {
+      "file": "sentence.json",
+      "prompt": "“We'll start at nine—does that make sense?” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-83": {
+      "file": "sentence.json",
+      "prompt": "“No phones during the exam—am I making myself clear?” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-84": {
+      "file": "sentence.json",
+      "prompt": "“Can I help you? — I'm just looking, thanks.” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-85": {
+      "file": "sentence.json",
+      "prompt": "“How much is this jacket?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-86": {
+      "file": "sentence.json",
+      "prompt": "“Do you have this in a smaller size?” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-87": {
+      "file": "sentence.json",
+      "prompt": "“Can I try this on before buying?” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-88": {
+      "file": "sentence.json",
+      "prompt": "“Where's the fitting room in this store?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-89": {
+      "file": "sentence.json",
+      "prompt": "“Is this on sale this week?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-90": {
+      "file": "sentence.json",
+      "prompt": "“Can I get a discount if I buy two?” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-91": {
+      "file": "sentence.json",
+      "prompt": "“It fits perfectly—I'll take it.” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-92": {
+      "file": "sentence.json",
+      "prompt": "“Can I pay by card here?” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-93": {
+      "file": "sentence.json",
+      "prompt": "“Could I have a receipt, please?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-94": {
+      "file": "sentence.json",
+      "prompt": "“I'd like to return this shirt—it doesn't fit.” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-95": {
+      "file": "sentence.json",
+      "prompt": "“It doesn't fit. Can I exchange it for a larger one?” 的意思是？",
+      "correctText": 2
+    },
+    "sentence:sp-96": {
+      "file": "sentence.json",
+      "prompt": "“A table for two, please—by the window.” 的意思是？",
+      "correctText": 3
+    },
+    "sentence:sp-97": {
+      "file": "sentence.json",
+      "prompt": "“Could I see the menu, please?” 的意思是？",
+      "correctText": 0
+    },
+    "sentence:sp-98": {
+      "file": "sentence.json",
+      "prompt": "“What do you recommend for a first visit?” 的意思是？",
+      "correctText": 1
+    },
+    "sentence:sp-99": {
+      "file": "sentence.json",
+      "prompt": "“I'll have the chicken, please—no sauce.” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-pronoun": {
+      "file": "word.json",
+      "prompt": "“pronoun” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-inhabitant": {
+      "file": "word.json",
+      "prompt": "“inhabitant” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-comprise": {
+      "file": "word.json",
+      "prompt": "“comprise” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-condense": {
+      "file": "word.json",
+      "prompt": "“condense” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-measurable": {
+      "file": "word.json",
+      "prompt": "“measurable” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-footstep": {
+      "file": "word.json",
+      "prompt": "“footstep” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-conversely": {
+      "file": "word.json",
+      "prompt": "“conversely” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-idiom": {
+      "file": "word.json",
+      "prompt": "“idiom” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-deepen": {
+      "file": "word.json",
+      "prompt": "“deepen” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-respectively": {
+      "file": "word.json",
+      "prompt": "“respectively” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-enclose": {
+      "file": "word.json",
+      "prompt": "“enclose” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-materialism": {
+      "file": "word.json",
+      "prompt": "“materialism” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-gaseous": {
+      "file": "word.json",
+      "prompt": "“gaseous” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-volt": {
+      "file": "word.json",
+      "prompt": "“volt” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-automation": {
+      "file": "word.json",
+      "prompt": "“automation” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-astonish": {
+      "file": "word.json",
+      "prompt": "“astonish” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-displease": {
+      "file": "word.json",
+      "prompt": "“displease” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-Marxism": {
+      "file": "word.json",
+      "prompt": "“Marxism” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-underline": {
+      "file": "word.json",
+      "prompt": "“underline” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-mechanically": {
+      "file": "word.json",
+      "prompt": "“mechanically” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-equip": {
+      "file": "word.json",
+      "prompt": "“equip” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-kilogram": {
+      "file": "word.json",
+      "prompt": "“kilogram” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-incline": {
+      "file": "word.json",
+      "prompt": "“incline” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-preface": {
+      "file": "word.json",
+      "prompt": "“preface” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-omit": {
+      "file": "word.json",
+      "prompt": "“omit” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-storey": {
+      "file": "word.json",
+      "prompt": "“storey” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-submerge": {
+      "file": "word.json",
+      "prompt": "“submerge” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-indignant": {
+      "file": "word.json",
+      "prompt": "“indignant” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-millimetre": {
+      "file": "word.json",
+      "prompt": "“millimetre” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-proportional": {
+      "file": "word.json",
+      "prompt": "“proportional” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-undergraduate": {
+      "file": "word.json",
+      "prompt": "“undergraduate” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-applicable": {
+      "file": "word.json",
+      "prompt": "“applicable” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-outwards": {
+      "file": "word.json",
+      "prompt": "“outwards” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-waken": {
+      "file": "word.json",
+      "prompt": "“waken” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-successive": {
+      "file": "word.json",
+      "prompt": "“successive” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-preceding": {
+      "file": "word.json",
+      "prompt": "“preceding” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-oppress": {
+      "file": "word.json",
+      "prompt": "“oppress” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-shear": {
+      "file": "word.json",
+      "prompt": "“shear” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-bough": {
+      "file": "word.json",
+      "prompt": "“bough” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-refine": {
+      "file": "word.json",
+      "prompt": "“refine” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-transistor": {
+      "file": "word.json",
+      "prompt": "“transistor” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-intermediate": {
+      "file": "word.json",
+      "prompt": "“intermediate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-noun": {
+      "file": "word.json",
+      "prompt": "“noun” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-vapour": {
+      "file": "word.json",
+      "prompt": "“vapour” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-infer": {
+      "file": "word.json",
+      "prompt": "“infer” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-adjective": {
+      "file": "word.json",
+      "prompt": "“adjective” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-continual": {
+      "file": "word.json",
+      "prompt": "“continual” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-compile": {
+      "file": "word.json",
+      "prompt": "“compile” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-indefinite": {
+      "file": "word.json",
+      "prompt": "“indefinite” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-derive": {
+      "file": "word.json",
+      "prompt": "“derive” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-mutter": {
+      "file": "word.json",
+      "prompt": "“mutter” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-breadth": {
+      "file": "word.json",
+      "prompt": "“breadth” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-kilometre": {
+      "file": "word.json",
+      "prompt": "“kilometre” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-reliability": {
+      "file": "word.json",
+      "prompt": "“reliability” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-limitation": {
+      "file": "word.json",
+      "prompt": "“limitation” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-dialog": {
+      "file": "word.json",
+      "prompt": "“dialog” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-habitual": {
+      "file": "word.json",
+      "prompt": "“habitual” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-illustration": {
+      "file": "word.json",
+      "prompt": "“illustration” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-comparative": {
+      "file": "word.json",
+      "prompt": "“comparative” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-amplify": {
+      "file": "word.json",
+      "prompt": "“amplify” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-depress": {
+      "file": "word.json",
+      "prompt": "“depress” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-prohibit": {
+      "file": "word.json",
+      "prompt": "“prohibit” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-circumference": {
+      "file": "word.json",
+      "prompt": "“circumference” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-Marxist": {
+      "file": "word.json",
+      "prompt": "“Marxist” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-outset": {
+      "file": "word.json",
+      "prompt": "“outset” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-centigrade": {
+      "file": "word.json",
+      "prompt": "“centigrade” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-indirect": {
+      "file": "word.json",
+      "prompt": "“indirect” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-pollute": {
+      "file": "word.json",
+      "prompt": "“pollute” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-dishonour": {
+      "file": "word.json",
+      "prompt": "“dishonour” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-typist": {
+      "file": "word.json",
+      "prompt": "“typist” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-workman": {
+      "file": "word.json",
+      "prompt": "“workman” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-favourable": {
+      "file": "word.json",
+      "prompt": "“favourable” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-clothe": {
+      "file": "word.json",
+      "prompt": "“clothe” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-aluminium": {
+      "file": "word.json",
+      "prompt": "“aluminium” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-odour": {
+      "file": "word.json",
+      "prompt": "“odour” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-doubtless": {
+      "file": "word.json",
+      "prompt": "“doubtless” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-subtract": {
+      "file": "word.json",
+      "prompt": "“subtract” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-durable": {
+      "file": "word.json",
+      "prompt": "“durable” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-inefficient": {
+      "file": "word.json",
+      "prompt": "“inefficient” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-summarize": {
+      "file": "word.json",
+      "prompt": "“summarize” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-classify": {
+      "file": "word.json",
+      "prompt": "“classify” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-inexpensive": {
+      "file": "word.json",
+      "prompt": "“inexpensive” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-evaporate": {
+      "file": "word.json",
+      "prompt": "“evaporate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-classification": {
+      "file": "word.json",
+      "prompt": "“classification” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-advisable": {
+      "file": "word.json",
+      "prompt": "“advisable” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-postage": {
+      "file": "word.json",
+      "prompt": "“postage” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-deduce": {
+      "file": "word.json",
+      "prompt": "“deduce” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-restrict": {
+      "file": "word.json",
+      "prompt": "“restrict” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-rotary": {
+      "file": "word.json",
+      "prompt": "“rotary” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-fable": {
+      "file": "word.json",
+      "prompt": "“fable” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-metric": {
+      "file": "word.json",
+      "prompt": "“metric” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-quotation": {
+      "file": "word.json",
+      "prompt": "“quotation” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-sportsman": {
+      "file": "word.json",
+      "prompt": "“sportsman” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-eleventh": {
+      "file": "word.json",
+      "prompt": "“eleventh” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-emit": {
+      "file": "word.json",
+      "prompt": "“emit” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-consist": {
+      "file": "word.json",
+      "prompt": "“consist” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-pronunciation": {
+      "file": "word.json",
+      "prompt": "“pronunciation” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-stair": {
+      "file": "word.json",
+      "prompt": "“stair” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-badminton": {
+      "file": "word.json",
+      "prompt": "“badminton” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-exclaim": {
+      "file": "word.json",
+      "prompt": "“exclaim” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-inward": {
+      "file": "word.json",
+      "prompt": "“inward” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-congratulation": {
+      "file": "word.json",
+      "prompt": "“congratulation” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-gradual": {
+      "file": "word.json",
+      "prompt": "“gradual” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-preferable": {
+      "file": "word.json",
+      "prompt": "“preferable” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-lessen": {
+      "file": "word.json",
+      "prompt": "“lessen” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-dictation": {
+      "file": "word.json",
+      "prompt": "“dictation” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-plentiful": {
+      "file": "word.json",
+      "prompt": "“plentiful” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-feasible": {
+      "file": "word.json",
+      "prompt": "“feasible” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-brisk": {
+      "file": "word.json",
+      "prompt": "“brisk” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-turbine": {
+      "file": "word.json",
+      "prompt": "“turbine” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-harden": {
+      "file": "word.json",
+      "prompt": "“harden” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-compress": {
+      "file": "word.json",
+      "prompt": "“compress” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-sulphur": {
+      "file": "word.json",
+      "prompt": "“sulphur” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-accumulate": {
+      "file": "word.json",
+      "prompt": "“accumulate” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-economical": {
+      "file": "word.json",
+      "prompt": "“economical” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-furnish": {
+      "file": "word.json",
+      "prompt": "“furnish” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-brim": {
+      "file": "word.json",
+      "prompt": "“brim” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-systematic": {
+      "file": "word.json",
+      "prompt": "“systematic” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-simplify": {
+      "file": "word.json",
+      "prompt": "“simplify” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-utilize": {
+      "file": "word.json",
+      "prompt": "“utilize” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-approximate": {
+      "file": "word.json",
+      "prompt": "“approximate” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-thickness": {
+      "file": "word.json",
+      "prompt": "“thickness” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-illustrate": {
+      "file": "word.json",
+      "prompt": "“illustrate” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-rouse": {
+      "file": "word.json",
+      "prompt": "“rouse” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-yearly": {
+      "file": "word.json",
+      "prompt": "“yearly” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-clasp": {
+      "file": "word.json",
+      "prompt": "“clasp” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-appliance": {
+      "file": "word.json",
+      "prompt": "“appliance” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-gymnasium": {
+      "file": "word.json",
+      "prompt": "“gymnasium” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-enlarge": {
+      "file": "word.json",
+      "prompt": "“enlarge” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-conjunction": {
+      "file": "word.json",
+      "prompt": "“conjunction” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-implication": {
+      "file": "word.json",
+      "prompt": "“implication” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-inhabit": {
+      "file": "word.json",
+      "prompt": "“inhabit” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-imprison": {
+      "file": "word.json",
+      "prompt": "“imprison” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-hasten": {
+      "file": "word.json",
+      "prompt": "“hasten” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-cordial": {
+      "file": "word.json",
+      "prompt": "“cordial” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-statistical": {
+      "file": "word.json",
+      "prompt": "“statistical” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-comprehension": {
+      "file": "word.json",
+      "prompt": "“comprehension” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-skillful": {
+      "file": "word.json",
+      "prompt": "“skillful” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-usage": {
+      "file": "word.json",
+      "prompt": "“usage” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-specify": {
+      "file": "word.json",
+      "prompt": "“specify” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-fibre": {
+      "file": "word.json",
+      "prompt": "“fibre” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-fruitful": {
+      "file": "word.json",
+      "prompt": "“fruitful” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-skim": {
+      "file": "word.json",
+      "prompt": "“skim” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-pessimistic": {
+      "file": "word.json",
+      "prompt": "“pessimistic” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-attribute": {
+      "file": "word.json",
+      "prompt": "“attribute” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-correspond": {
+      "file": "word.json",
+      "prompt": "“correspond” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-repetition": {
+      "file": "word.json",
+      "prompt": "“repetition” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-bitterly": {
+      "file": "word.json",
+      "prompt": "“bitterly” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-transformer": {
+      "file": "word.json",
+      "prompt": "“transformer” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-optional": {
+      "file": "word.json",
+      "prompt": "“optional” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-exceedingly": {
+      "file": "word.json",
+      "prompt": "“exceedingly” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-oar": {
+      "file": "word.json",
+      "prompt": "“oar” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-devise": {
+      "file": "word.json",
+      "prompt": "“devise” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-noticeable": {
+      "file": "word.json",
+      "prompt": "“noticeable” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-analyse": {
+      "file": "word.json",
+      "prompt": "“analyse” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-regulate": {
+      "file": "word.json",
+      "prompt": "“regulate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-insure": {
+      "file": "word.json",
+      "prompt": "“insure” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-widen": {
+      "file": "word.json",
+      "prompt": "“widen” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-provision": {
+      "file": "word.json",
+      "prompt": "“provision” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-corresponding": {
+      "file": "word.json",
+      "prompt": "“corresponding” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-arbitrary": {
+      "file": "word.json",
+      "prompt": "“arbitrary” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-blackboard": {
+      "file": "word.json",
+      "prompt": "“blackboard” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-humid": {
+      "file": "word.json",
+      "prompt": "“humid” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-circulate": {
+      "file": "word.json",
+      "prompt": "“circulate” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-textile": {
+      "file": "word.json",
+      "prompt": "“textile” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-respective": {
+      "file": "word.json",
+      "prompt": "“respective” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-framework": {
+      "file": "word.json",
+      "prompt": "“framework” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-shriek": {
+      "file": "word.json",
+      "prompt": "“shriek” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-alloy": {
+      "file": "word.json",
+      "prompt": "“alloy” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-humorous": {
+      "file": "word.json",
+      "prompt": "“humorous” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-graph": {
+      "file": "word.json",
+      "prompt": "“graph” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-revise": {
+      "file": "word.json",
+      "prompt": "“revise” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-mislead": {
+      "file": "word.json",
+      "prompt": "“mislead” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-injure": {
+      "file": "word.json",
+      "prompt": "“injure” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-vibrate": {
+      "file": "word.json",
+      "prompt": "“vibrate” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-exert": {
+      "file": "word.json",
+      "prompt": "“exert” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-diligent": {
+      "file": "word.json",
+      "prompt": "“diligent” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-overcoat": {
+      "file": "word.json",
+      "prompt": "“overcoat” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-locomotive": {
+      "file": "word.json",
+      "prompt": "“locomotive” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-vigorous": {
+      "file": "word.json",
+      "prompt": "“vigorous” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-variable": {
+      "file": "word.json",
+      "prompt": "“variable” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-Fahrenheit": {
+      "file": "word.json",
+      "prompt": "“Fahrenheit” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-waterproof": {
+      "file": "word.json",
+      "prompt": "“waterproof” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-emphasize": {
+      "file": "word.json",
+      "prompt": "“emphasize” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-consequently": {
+      "file": "word.json",
+      "prompt": "“consequently” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-steamer": {
+      "file": "word.json",
+      "prompt": "“steamer” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-supplement": {
+      "file": "word.json",
+      "prompt": "“supplement” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-compute": {
+      "file": "word.json",
+      "prompt": "“compute” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-stripe": {
+      "file": "word.json",
+      "prompt": "“stripe” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-excursion": {
+      "file": "word.json",
+      "prompt": "“excursion” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-germ": {
+      "file": "word.json",
+      "prompt": "“germ” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-grocer": {
+      "file": "word.json",
+      "prompt": "“grocer” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-confine": {
+      "file": "word.json",
+      "prompt": "“confine” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-petroleum": {
+      "file": "word.json",
+      "prompt": "“petroleum” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-plural": {
+      "file": "word.json",
+      "prompt": "“plural” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-weld": {
+      "file": "word.json",
+      "prompt": "“weld” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-coarse": {
+      "file": "word.json",
+      "prompt": "“coarse” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-brittle": {
+      "file": "word.json",
+      "prompt": "“brittle” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-interval": {
+      "file": "word.json",
+      "prompt": "“interval” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-arithmetic": {
+      "file": "word.json",
+      "prompt": "“arithmetic” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-hillside": {
+      "file": "word.json",
+      "prompt": "“hillside” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-yawn": {
+      "file": "word.json",
+      "prompt": "“yawn” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-loudspeaker": {
+      "file": "word.json",
+      "prompt": "“loudspeaker” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-motivate": {
+      "file": "word.json",
+      "prompt": "“motivate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-measurement": {
+      "file": "word.json",
+      "prompt": "“measurement” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-reinforce": {
+      "file": "word.json",
+      "prompt": "“reinforce” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-nylon": {
+      "file": "word.json",
+      "prompt": "“nylon” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-nationality": {
+      "file": "word.json",
+      "prompt": "“nationality” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-discard": {
+      "file": "word.json",
+      "prompt": "“discard” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-calculator": {
+      "file": "word.json",
+      "prompt": "“calculator” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-occurrence": {
+      "file": "word.json",
+      "prompt": "“occurrence” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-discourage": {
+      "file": "word.json",
+      "prompt": "“discourage” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-prompt": {
+      "file": "word.json",
+      "prompt": "“prompt” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-subsequent": {
+      "file": "word.json",
+      "prompt": "“subsequent” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-width": {
+      "file": "word.json",
+      "prompt": "“width” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-elastic": {
+      "file": "word.json",
+      "prompt": "“elastic” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-molecule": {
+      "file": "word.json",
+      "prompt": "“molecule” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-liner": {
+      "file": "word.json",
+      "prompt": "“liner” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-vary": {
+      "file": "word.json",
+      "prompt": "“vary” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-overtake": {
+      "file": "word.json",
+      "prompt": "“overtake” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-lavatory": {
+      "file": "word.json",
+      "prompt": "“lavatory” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-brood": {
+      "file": "word.json",
+      "prompt": "“brood” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-Arabian": {
+      "file": "word.json",
+      "prompt": "“Arabian” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-relativity": {
+      "file": "word.json",
+      "prompt": "“relativity” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-exceed": {
+      "file": "word.json",
+      "prompt": "“exceed” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-plough": {
+      "file": "word.json",
+      "prompt": "“plough” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-modify": {
+      "file": "word.json",
+      "prompt": "“modify” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-metre": {
+      "file": "word.json",
+      "prompt": "“metre” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-liter": {
+      "file": "word.json",
+      "prompt": "“liter” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-cultivate": {
+      "file": "word.json",
+      "prompt": "“cultivate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-abundant": {
+      "file": "word.json",
+      "prompt": "“abundant” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-decrease": {
+      "file": "word.json",
+      "prompt": "“decrease” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-arouse": {
+      "file": "word.json",
+      "prompt": "“arouse” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-glare": {
+      "file": "word.json",
+      "prompt": "“glare” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-ornament": {
+      "file": "word.json",
+      "prompt": "“ornament” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-indispensable": {
+      "file": "word.json",
+      "prompt": "“indispensable” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-slender": {
+      "file": "word.json",
+      "prompt": "“slender” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-sulfur": {
+      "file": "word.json",
+      "prompt": "“sulfur” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-similarly": {
+      "file": "word.json",
+      "prompt": "“similarly” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-fluent": {
+      "file": "word.json",
+      "prompt": "“fluent” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-outward": {
+      "file": "word.json",
+      "prompt": "“outward” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-cubic": {
+      "file": "word.json",
+      "prompt": "“cubic” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-mould": {
+      "file": "word.json",
+      "prompt": "“mould” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-diagram": {
+      "file": "word.json",
+      "prompt": "“diagram” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-specialize": {
+      "file": "word.json",
+      "prompt": "“specialize” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-wholly": {
+      "file": "word.json",
+      "prompt": "“wholly” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-compel": {
+      "file": "word.json",
+      "prompt": "“compel” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-lag": {
+      "file": "word.json",
+      "prompt": "“lag” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-optical": {
+      "file": "word.json",
+      "prompt": "“optical” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-brighten": {
+      "file": "word.json",
+      "prompt": "“brighten” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-erect": {
+      "file": "word.json",
+      "prompt": "“erect” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-persist": {
+      "file": "word.json",
+      "prompt": "“persist” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-exclude": {
+      "file": "word.json",
+      "prompt": "“exclude” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-attain": {
+      "file": "word.json",
+      "prompt": "“attain” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-undertake": {
+      "file": "word.json",
+      "prompt": "“undertake” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-variation": {
+      "file": "word.json",
+      "prompt": "“variation” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-acceleration": {
+      "file": "word.json",
+      "prompt": "“acceleration” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-contradiction": {
+      "file": "word.json",
+      "prompt": "“contradiction” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-calculation": {
+      "file": "word.json",
+      "prompt": "“calculation” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-electron": {
+      "file": "word.json",
+      "prompt": "“electron” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-attentive": {
+      "file": "word.json",
+      "prompt": "“attentive” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-downward": {
+      "file": "word.json",
+      "prompt": "“downward” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-sightseeing": {
+      "file": "word.json",
+      "prompt": "“sightseeing” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-outlook": {
+      "file": "word.json",
+      "prompt": "“outlook” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-conservation": {
+      "file": "word.json",
+      "prompt": "“conservation” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-aeroplane": {
+      "file": "word.json",
+      "prompt": "“aeroplane” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-comprehensive": {
+      "file": "word.json",
+      "prompt": "“comprehensive” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-resistant": {
+      "file": "word.json",
+      "prompt": "“resistant” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-dormitory": {
+      "file": "word.json",
+      "prompt": "“dormitory” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-glide": {
+      "file": "word.json",
+      "prompt": "“glide” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-spur": {
+      "file": "word.json",
+      "prompt": "“spur” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-upward": {
+      "file": "word.json",
+      "prompt": "“upward” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-nucleus": {
+      "file": "word.json",
+      "prompt": "“nucleus” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-stimulate": {
+      "file": "word.json",
+      "prompt": "“stimulate” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-insufficient": {
+      "file": "word.json",
+      "prompt": "“insufficient” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-excite": {
+      "file": "word.json",
+      "prompt": "“excite” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-thermometer": {
+      "file": "word.json",
+      "prompt": "“thermometer” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-singular": {
+      "file": "word.json",
+      "prompt": "“singular” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-acre": {
+      "file": "word.json",
+      "prompt": "“acre” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-dwelling": {
+      "file": "word.json",
+      "prompt": "“dwelling” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-shiver": {
+      "file": "word.json",
+      "prompt": "“shiver” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-sympathize": {
+      "file": "word.json",
+      "prompt": "“sympathize” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-thereby": {
+      "file": "word.json",
+      "prompt": "“thereby” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-characteristic": {
+      "file": "word.json",
+      "prompt": "“characteristic” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-namely": {
+      "file": "word.json",
+      "prompt": "“namely” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-moderate": {
+      "file": "word.json",
+      "prompt": "“moderate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-emphasis": {
+      "file": "word.json",
+      "prompt": "“emphasis” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-disadvantage": {
+      "file": "word.json",
+      "prompt": "“disadvantage” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-mouthful": {
+      "file": "word.json",
+      "prompt": "“mouthful” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-diverse": {
+      "file": "word.json",
+      "prompt": "“diverse” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-aviation": {
+      "file": "word.json",
+      "prompt": "“aviation” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-requirement": {
+      "file": "word.json",
+      "prompt": "“requirement” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-weaken": {
+      "file": "word.json",
+      "prompt": "“weaken” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-earnest": {
+      "file": "word.json",
+      "prompt": "“earnest” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-infect": {
+      "file": "word.json",
+      "prompt": "“infect” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-punctual": {
+      "file": "word.json",
+      "prompt": "“punctual” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-voltage": {
+      "file": "word.json",
+      "prompt": "“voltage” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-complicate": {
+      "file": "word.json",
+      "prompt": "“complicate” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-amaze": {
+      "file": "word.json",
+      "prompt": "“amaze” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-intentional": {
+      "file": "word.json",
+      "prompt": "“intentional” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-compose": {
+      "file": "word.json",
+      "prompt": "“compose” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-coil": {
+      "file": "word.json",
+      "prompt": "“coil” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-accelerate": {
+      "file": "word.json",
+      "prompt": "“accelerate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-liberate": {
+      "file": "word.json",
+      "prompt": "“liberate” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-diameter": {
+      "file": "word.json",
+      "prompt": "“diameter” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-evaluate": {
+      "file": "word.json",
+      "prompt": "“evaluate” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-elect": {
+      "file": "word.json",
+      "prompt": "“elect” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-beginner": {
+      "file": "word.json",
+      "prompt": "“beginner” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-beneficial": {
+      "file": "word.json",
+      "prompt": "“beneficial” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-refusal": {
+      "file": "word.json",
+      "prompt": "“refusal” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-undergo": {
+      "file": "word.json",
+      "prompt": "“undergo” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-atmospheric": {
+      "file": "word.json",
+      "prompt": "“atmospheric” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-structural": {
+      "file": "word.json",
+      "prompt": "“structural” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-succession": {
+      "file": "word.json",
+      "prompt": "“succession” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-accordance": {
+      "file": "word.json",
+      "prompt": "“accordance” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-mutton": {
+      "file": "word.json",
+      "prompt": "“mutton” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-accommodation": {
+      "file": "word.json",
+      "prompt": "“accommodation” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-gallon": {
+      "file": "word.json",
+      "prompt": "“gallon” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-scarcely": {
+      "file": "word.json",
+      "prompt": "“scarcely” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-auxiliary": {
+      "file": "word.json",
+      "prompt": "“auxiliary” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-installation": {
+      "file": "word.json",
+      "prompt": "“installation” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-prescribe": {
+      "file": "word.json",
+      "prompt": "“prescribe” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-utility": {
+      "file": "word.json",
+      "prompt": "“utility” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-boast": {
+      "file": "word.json",
+      "prompt": "“boast” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-outline": {
+      "file": "word.json",
+      "prompt": "“outline” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-feeble": {
+      "file": "word.json",
+      "prompt": "“feeble” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-evident": {
+      "file": "word.json",
+      "prompt": "“evident” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-fertilizer": {
+      "file": "word.json",
+      "prompt": "“fertilizer” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-horizontal": {
+      "file": "word.json",
+      "prompt": "“horizontal” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-geometry": {
+      "file": "word.json",
+      "prompt": "“geometry” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-reproduce": {
+      "file": "word.json",
+      "prompt": "“reproduce” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-doubtful": {
+      "file": "word.json",
+      "prompt": "“doubtful” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-disable": {
+      "file": "word.json",
+      "prompt": "“disable” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-simplicity": {
+      "file": "word.json",
+      "prompt": "“simplicity” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-imitate": {
+      "file": "word.json",
+      "prompt": "“imitate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-costly": {
+      "file": "word.json",
+      "prompt": "“costly” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-density": {
+      "file": "word.json",
+      "prompt": "“density” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-instruct": {
+      "file": "word.json",
+      "prompt": "“instruct” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-moisture": {
+      "file": "word.json",
+      "prompt": "“moisture” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-publication": {
+      "file": "word.json",
+      "prompt": "“publication” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-prosperous": {
+      "file": "word.json",
+      "prompt": "“prosperous” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-apparatus": {
+      "file": "word.json",
+      "prompt": "“apparatus” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-frown": {
+      "file": "word.json",
+      "prompt": "“frown” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-rotate": {
+      "file": "word.json",
+      "prompt": "“rotate” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-knit": {
+      "file": "word.json",
+      "prompt": "“knit” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-fulfil": {
+      "file": "word.json",
+      "prompt": "“fulfil” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-interruption": {
+      "file": "word.json",
+      "prompt": "“interruption” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-correspondent": {
+      "file": "word.json",
+      "prompt": "“correspondent” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-friction": {
+      "file": "word.json",
+      "prompt": "“friction” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-preference": {
+      "file": "word.json",
+      "prompt": "“preference” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-listener": {
+      "file": "word.json",
+      "prompt": "“listener” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-inquire": {
+      "file": "word.json",
+      "prompt": "“inquire” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-latter": {
+      "file": "word.json",
+      "prompt": "“latter” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-desirable": {
+      "file": "word.json",
+      "prompt": "“desirable” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-conversion": {
+      "file": "word.json",
+      "prompt": "“conversion” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-catalog": {
+      "file": "word.json",
+      "prompt": "“catalog” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-imply": {
+      "file": "word.json",
+      "prompt": "“imply” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-enforce": {
+      "file": "word.json",
+      "prompt": "“enforce” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-detection": {
+      "file": "word.json",
+      "prompt": "“detection” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-reduction": {
+      "file": "word.json",
+      "prompt": "“reduction” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-hateful": {
+      "file": "word.json",
+      "prompt": "“hateful” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-rigid": {
+      "file": "word.json",
+      "prompt": "“rigid” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-passive": {
+      "file": "word.json",
+      "prompt": "“passive” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-theoretical": {
+      "file": "word.json",
+      "prompt": "“theoretical” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-deceit": {
+      "file": "word.json",
+      "prompt": "“deceit” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-expectation": {
+      "file": "word.json",
+      "prompt": "“expectation” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-afterward": {
+      "file": "word.json",
+      "prompt": "“afterward” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-enable": {
+      "file": "word.json",
+      "prompt": "“enable” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-export": {
+      "file": "word.json",
+      "prompt": "“export” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-tedious": {
+      "file": "word.json",
+      "prompt": "“tedious” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-brow": {
+      "file": "word.json",
+      "prompt": "“brow” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-commonly": {
+      "file": "word.json",
+      "prompt": "“commonly” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-faulty": {
+      "file": "word.json",
+      "prompt": "“faulty” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-needless": {
+      "file": "word.json",
+      "prompt": "“needless” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-lumber": {
+      "file": "word.json",
+      "prompt": "“lumber” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-govern": {
+      "file": "word.json",
+      "prompt": "“govern” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-restraint": {
+      "file": "word.json",
+      "prompt": "“restraint” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-interaction": {
+      "file": "word.json",
+      "prompt": "“interaction” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-miner": {
+      "file": "word.json",
+      "prompt": "“miner” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-midday": {
+      "file": "word.json",
+      "prompt": "“midday” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-fortnight": {
+      "file": "word.json",
+      "prompt": "“fortnight” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-refresh": {
+      "file": "word.json",
+      "prompt": "“refresh” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-stocking": {
+      "file": "word.json",
+      "prompt": "“stocking” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-reservoir": {
+      "file": "word.json",
+      "prompt": "“reservoir” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-axis": {
+      "file": "word.json",
+      "prompt": "“axis” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-brook": {
+      "file": "word.json",
+      "prompt": "“brook” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-accord": {
+      "file": "word.json",
+      "prompt": "“accord” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-voluntary": {
+      "file": "word.json",
+      "prompt": "“voluntary” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-restrain": {
+      "file": "word.json",
+      "prompt": "“restrain” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-delegation": {
+      "file": "word.json",
+      "prompt": "“delegation” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-oblige": {
+      "file": "word.json",
+      "prompt": "“oblige” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-stoop": {
+      "file": "word.json",
+      "prompt": "“stoop” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-dissolve": {
+      "file": "word.json",
+      "prompt": "“dissolve” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-exterior": {
+      "file": "word.json",
+      "prompt": "“exterior” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-harmful": {
+      "file": "word.json",
+      "prompt": "“harmful” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-manufacturer": {
+      "file": "word.json",
+      "prompt": "“manufacturer” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-curl": {
+      "file": "word.json",
+      "prompt": "“curl” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-ore": {
+      "file": "word.json",
+      "prompt": "“ore” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-multiply": {
+      "file": "word.json",
+      "prompt": "“multiply” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-manufacture": {
+      "file": "word.json",
+      "prompt": "“manufacture” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-circular": {
+      "file": "word.json",
+      "prompt": "“circular” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-accuracy": {
+      "file": "word.json",
+      "prompt": "“accuracy” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-perceive": {
+      "file": "word.json",
+      "prompt": "“perceive” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-flourish": {
+      "file": "word.json",
+      "prompt": "“flourish” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-distinguish": {
+      "file": "word.json",
+      "prompt": "“distinguish” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-grammar": {
+      "file": "word.json",
+      "prompt": "“grammar” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-renew": {
+      "file": "word.json",
+      "prompt": "“renew” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-accommodate": {
+      "file": "word.json",
+      "prompt": "“accommodate” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-flavour": {
+      "file": "word.json",
+      "prompt": "“flavour” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-cassette": {
+      "file": "word.json",
+      "prompt": "“cassette” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-basin": {
+      "file": "word.json",
+      "prompt": "“basin” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-graceful": {
+      "file": "word.json",
+      "prompt": "“graceful” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-pear": {
+      "file": "word.json",
+      "prompt": "“pear” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-disclose": {
+      "file": "word.json",
+      "prompt": "“disclose” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-incorrect": {
+      "file": "word.json",
+      "prompt": "“incorrect” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-dialect": {
+      "file": "word.json",
+      "prompt": "“dialect” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-oriental": {
+      "file": "word.json",
+      "prompt": "“oriental” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-horsepower": {
+      "file": "word.json",
+      "prompt": "“horsepower” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-cloudy": {
+      "file": "word.json",
+      "prompt": "“cloudy” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-aloud": {
+      "file": "word.json",
+      "prompt": "“aloud” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-indifferent": {
+      "file": "word.json",
+      "prompt": "“indifferent” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-physicist": {
+      "file": "word.json",
+      "prompt": "“physicist” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-fatigue": {
+      "file": "word.json",
+      "prompt": "“fatigue” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-lest": {
+      "file": "word.json",
+      "prompt": "“lest” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-nitrogen": {
+      "file": "word.json",
+      "prompt": "“nitrogen” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-outlet": {
+      "file": "word.json",
+      "prompt": "“outlet” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-primarily": {
+      "file": "word.json",
+      "prompt": "“primarily” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-render": {
+      "file": "word.json",
+      "prompt": "“render” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-abstract": {
+      "file": "word.json",
+      "prompt": "“abstract” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-gauge": {
+      "file": "word.json",
+      "prompt": "“gauge” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-tyre": {
+      "file": "word.json",
+      "prompt": "“tyre” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-component": {
+      "file": "word.json",
+      "prompt": "“component” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-moist": {
+      "file": "word.json",
+      "prompt": "“moist” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-ninety": {
+      "file": "word.json",
+      "prompt": "“ninety” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-irregular": {
+      "file": "word.json",
+      "prompt": "“irregular” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-immigrant": {
+      "file": "word.json",
+      "prompt": "“immigrant” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-cushion": {
+      "file": "word.json",
+      "prompt": "“cushion” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-overlook": {
+      "file": "word.json",
+      "prompt": "“overlook” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-adequate": {
+      "file": "word.json",
+      "prompt": "“adequate” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-inventor": {
+      "file": "word.json",
+      "prompt": "“inventor” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-cucumber": {
+      "file": "word.json",
+      "prompt": "“cucumber” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-devote": {
+      "file": "word.json",
+      "prompt": "“devote” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-fashionable": {
+      "file": "word.json",
+      "prompt": "“fashionable” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-hardship": {
+      "file": "word.json",
+      "prompt": "“hardship” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-microscope": {
+      "file": "word.json",
+      "prompt": "“microscope” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-canoe": {
+      "file": "word.json",
+      "prompt": "“canoe” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-greenhouse": {
+      "file": "word.json",
+      "prompt": "“greenhouse” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-foremost": {
+      "file": "word.json",
+      "prompt": "“foremost” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-advertisement": {
+      "file": "word.json",
+      "prompt": "“advertisement” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-coordinate": {
+      "file": "word.json",
+      "prompt": "“coordinate” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-construct": {
+      "file": "word.json",
+      "prompt": "“construct” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-satisfactory": {
+      "file": "word.json",
+      "prompt": "“satisfactory” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-regulation": {
+      "file": "word.json",
+      "prompt": "“regulation” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-stale": {
+      "file": "word.json",
+      "prompt": "“stale” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-joyful": {
+      "file": "word.json",
+      "prompt": "“joyful” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-output": {
+      "file": "word.json",
+      "prompt": "“output” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-observer": {
+      "file": "word.json",
+      "prompt": "“observer” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-fasten": {
+      "file": "word.json",
+      "prompt": "“fasten” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-anticipate": {
+      "file": "word.json",
+      "prompt": "“anticipate” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-import": {
+      "file": "word.json",
+      "prompt": "“import” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-accordingly": {
+      "file": "word.json",
+      "prompt": "“accordingly” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-alphabet": {
+      "file": "word.json",
+      "prompt": "“alphabet” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-thrive": {
+      "file": "word.json",
+      "prompt": "“thrive” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-pioneer": {
+      "file": "word.json",
+      "prompt": "“pioneer” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-interpreter": {
+      "file": "word.json",
+      "prompt": "“interpreter” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-organism": {
+      "file": "word.json",
+      "prompt": "“organism” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-dictate": {
+      "file": "word.json",
+      "prompt": "“dictate” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-plunge": {
+      "file": "word.json",
+      "prompt": "“plunge” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-forecast": {
+      "file": "word.json",
+      "prompt": "“forecast” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-differ": {
+      "file": "word.json",
+      "prompt": "“differ” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-eyesight": {
+      "file": "word.json",
+      "prompt": "“eyesight” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-librarian": {
+      "file": "word.json",
+      "prompt": "“librarian” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-assess": {
+      "file": "word.json",
+      "prompt": "“assess” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-fragment": {
+      "file": "word.json",
+      "prompt": "“fragment” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-suspend": {
+      "file": "word.json",
+      "prompt": "“suspend” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-glitter": {
+      "file": "word.json",
+      "prompt": "“glitter” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-outdoors": {
+      "file": "word.json",
+      "prompt": "“outdoors” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-presently": {
+      "file": "word.json",
+      "prompt": "“presently” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-resemble": {
+      "file": "word.json",
+      "prompt": "“resemble” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-hedge": {
+      "file": "word.json",
+      "prompt": "“hedge” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-exclusively": {
+      "file": "word.json",
+      "prompt": "“exclusively” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-prevail": {
+      "file": "word.json",
+      "prompt": "“prevail” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-largely": {
+      "file": "word.json",
+      "prompt": "“largely” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-troublesome": {
+      "file": "word.json",
+      "prompt": "“troublesome” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-ratio": {
+      "file": "word.json",
+      "prompt": "“ratio” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-saucer": {
+      "file": "word.json",
+      "prompt": "“saucer” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-spade": {
+      "file": "word.json",
+      "prompt": "“spade” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-fearful": {
+      "file": "word.json",
+      "prompt": "“fearful” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-pillar": {
+      "file": "word.json",
+      "prompt": "“pillar” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-progressive": {
+      "file": "word.json",
+      "prompt": "“progressive” 的意思是？",
+      "correctText": 3
+    },
+    "word:cet4-exhaust": {
+      "file": "word.json",
+      "prompt": "“exhaust” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-famine": {
+      "file": "word.json",
+      "prompt": "“famine” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-transparent": {
+      "file": "word.json",
+      "prompt": "“transparent” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-indoors": {
+      "file": "word.json",
+      "prompt": "“indoors” 的意思是？",
+      "correctText": 0
+    },
+    "word:cet4-dusk": {
+      "file": "word.json",
+      "prompt": "“dusk” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-landlady": {
+      "file": "word.json",
+      "prompt": "“landlady” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-fraction": {
+      "file": "word.json",
+      "prompt": "“fraction” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-weave": {
+      "file": "word.json",
+      "prompt": "“weave” 的意思是？",
+      "correctText": 2
+    },
+    "word:cet4-quantity": {
+      "file": "word.json",
+      "prompt": "“quantity” 的意思是？",
+      "correctText": 1
+    },
+    "word:cet4-proportion": {
+      "file": "word.json",
+      "prompt": "“proportion” 的意思是？",
+      "correctText": 2
+    }
+  }
+}

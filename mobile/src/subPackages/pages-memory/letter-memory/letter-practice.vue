@@ -238,7 +238,7 @@ function goBack() {
 }
 
 .option-item.wrong {
-  border-color: var(--sr-danger, #f56c6c);
+  border-color: var(--sr-danger);
 }
 
 .option-item.dim {
@@ -307,7 +307,7 @@ function goBack() {
 
 .judge-btn.known {
   background: var(--sr-primary);
-  color: #fff;
+  color: var(--sr-on-primary);
 }
 
 .next-btn {
@@ -353,7 +353,7 @@ function goBack() {
 }
 
 .summary-stat.forgotten .summary-num {
-  color: var(--sr-danger, #f56c6c);
+  color: var(--sr-danger);
 }
 
 .summary-label {
@@ -372,7 +372,7 @@ function goBack() {
 
 .summary-btn.primary {
   background: var(--sr-primary);
-  color: #fff;
+  color: var(--sr-on-primary);
 }
 
 .summary-btn.secondary {

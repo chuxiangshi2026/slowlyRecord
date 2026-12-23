@@ -1,804 +1,415 @@
 <template>
-  <view class="home-container" :class="themeClass">
+  <view class="home-page sr-page" :class="themeClass">
     <AppBackground />
-    <view class="header">
-      <text class="title">慢记</text>
-      <text class="subtitle">按遗忘曲线安排今天的复习</text>
+    <view class="home-topbar">
+      <text class="today-title">今天</text>
+      <button v-if="assistantEnabled" class="assistant-link" hover-class="press" :hover-stay-time="120" @click="openAssistant">学习助手 ›</button>
     </view>
 
-    <!-- 今日任务区：打开即见"今天该学什么"，一步直达 -->
-    <view class="today-task">
-      <!-- 主任务卡：每日目标进度环（词库为空时保持"开始记忆之旅"引导分支） -->
-      <view class="task-main" :class="{ done: goalAchieved }" @click="goToMainTask">
-        <view class="task-main-info">
-          <text class="task-main-title">{{ mainTitle }}</text>
-          <text class="task-main-num">{{ mainNum }}</text>
-          <text class="task-main-hint">{{ mainHint }}</text>
-          <text v-if="!isLibraryEmpty" class="task-main-due">待复习 {{ reviewCount }} 词</text>
-        </view>
-        <!-- 目标进度环：CSS 双层半圆旋转方案，兼容各小程序基础库（不用 canvas / conic-gradient） -->
-        <view v-if="!isLibraryEmpty" class="goal-ring">
-          <view class="ring-half ring-half-right">
-            <view class="ring-fill" :style="rightFillStyle"></view>
-          </view>
-          <view class="ring-half ring-half-left">
-            <view class="ring-fill" :style="leftFillStyle"></view>
-          </view>
-          <view class="ring-hole">
-            <text class="ring-num">{{ todayReviewed }}/{{ dailyGoal }}</text>
-          </view>
-        </view>
-        <view v-if="isLibraryEmpty" class="task-main-action">去选词库</view>
+    <view class="today-hero">
+      <image class="memory-path" src="/static/ui/memory-path.png" mode="aspectFit" />
+      <text class="hero-kicker">{{ summary.headline }}</text>
+      <view v-if="summary.total > 0" class="hero-count-row">
+        <text class="hero-count">{{ summary.displayTotal }}</text>
+        <text class="hero-unit">个任务</text>
       </view>
-      <!-- 次级任务：文本记忆 / 错题 / 连续打卡 -->
-      <view class="task-sub-list">
-        <view class="task-sub" @click="goToTextMemory">
-          <text class="task-sub-num">{{ textDueCount }}</text>
-          <text class="task-sub-label">待背文本</text>
-        </view>
-        <view class="task-sub" @click="goToWrongWords">
-          <text class="task-sub-num">{{ wrongWordsCount }}</text>
-          <text class="task-sub-label">错题</text>
-        </view>
-        <view class="task-sub" @click="goToSignin">
-          <text class="task-sub-num">{{ streakDays }}</text>
-          <text class="task-sub-label">连续打卡</text>
-        </view>
-      </view>
-    </view>
-
-    <!-- 场景任务入口：实验与闯关开关同时开启时展示 -->
-    <view v-if="showLabMission" class="lab-mission-card" :class="{ done: labMissionCompleted }" @click="goLabMission">
-      <view class="lab-mission-icon">⚡</view>
-      <view class="lab-mission-info">
-        <text class="lab-mission-title">3 分钟电路挑战</text>
-        <text class="lab-mission-sub">{{ labMissionCompleted ? '电路挑战已完成 · 去复习' : '闭合电路，再用欧姆定律完成两次读数挑战' }}</text>
-      </view>
-      <text class="lab-mission-action">{{ labMissionCompleted ? '去复习' : (labMissionStarted ? '继续挑战' : '开始挑战') }}</text>
-    </view>
-
-    <view class="stats-grid">
-      <view class="stat-card" @click="goToWords">
-        <text class="stat-num">{{ wordCount }}</text>
-        <text class="stat-label">单词总数</text>
-      </view>
-      <view class="stat-card" @click="goToReview">
-        <text class="stat-num">{{ reviewCount }}</text>
-        <text class="stat-label">待复习</text>
-      </view>
-      <view class="stat-card" @click="goToWords">
-        <text class="stat-num">{{ masteredCount }}</text>
-        <text class="stat-label">已掌握</text>
-      </view>
-      <view class="stat-card" @click="goToWords">
-        <text class="stat-num">{{ todayLearned }}</text>
-        <text class="stat-label">今日学习</text>
-      </view>
-      <view class="stat-card bank-card" @click="goToWordbank">
-        <text class="stat-num bank-name">{{ currentBankName }}</text>
-        <text class="stat-label">词库管理 ›</text>
-      </view>
-    </view>
-
-    <!-- #ifdef MP-WEIXIN || MP-TOUTIAO -->
-    <view class="share-entry" @click="handleShare">
-      <text class="share-entry-icon">📤</text>
-      <text class="share-entry-text">分享今日进度</text>
-    </view>
-    <!-- #endif -->
-
-    <view class="quick-actions">
-      <view class="action-title-row">
-        <view class="action-title">快速入口</view>
-        <view class="action-edit" @click="editingEntries = !editingEntries">{{ editingEntries ? '完成' : '编辑' }}</view>
-      </view>
-      <!-- 编辑面板：点选要在宫格显示的功能，立即生效并记住选择 -->
-      <view v-if="editingEntries" class="entry-edit-panel">
+      <view v-if="summary.breakdown.length > 0" class="due-chips">
         <view
-          v-for="entry in QUICK_ENTRIES"
-          :key="entry.id"
-          class="entry-edit-chip"
-          :class="{ on: selectedEntryIds.includes(entry.id) }"
-          @click="toggleEntry(entry.id)"
+          v-for="item in summary.breakdown"
+          :key="item.type"
+          class="due-chip"
+          :class="{ active: item.type === activeTag }"
+          hover-class="press"
+          :hover-stay-time="100"
+          :data-type="item.type"
+          @click="openTaskType(item.type)"
+          @longpress="openTaskTagSettings"
         >
-          <text>{{ entry.icon }} {{ entry.text }}</text>
+          <text>{{ item.label }}{{ item.count > 0 ? ' ' + item.displayCount : '' }}</text>
         </view>
-        <view class="entry-edit-hint">点选要显示的功能，顺序与上方列表一致</view>
       </view>
-      <view class="action-list">
-        <!-- 宫格与今日任务区去重：开始复习（主任务卡）与每日打卡（次级条）不再出现在宫格 -->
-        <view v-for="entry in quickEntries" :key="entry.id" class="action-item" @click="goToEntry(entry)">
-          <view class="action-icon" :class="entry.cls">{{ entry.icon }}</view>
-          <text class="action-text">{{ entry.text }}</text>
-        </view>
-        <view class="action-item" @click="goToAllFeatures">
-          <view class="action-icon all">⋯</view>
-          <text class="action-text">全部功能</text>
-        </view>
+      <text v-else class="hero-breakdown">未选择展示标签，可管理复习标签或直接使用下方按钮</text>
+      <view class="tag-manage-row">
+        <text v-if="summary.breakdown.length > 0" class="due-chips-hint">点击标签切换主按钮，长按也可管理</text>
+        <text class="manage-tags-link" hover-class="press" :hover-stay-time="100" @click="openTaskTagSettings">管理复习标签</text>
+      </view>
+      <text v-if="summary.showCompletionNote && streakDays > 0" class="completion-note">已连续学习 {{ streakDays }} 天</text>
+      <button class="hero-primary" hover-class="hero-primary-hover" :hover-stay-time="120" @click="startPrimary">{{ summary.primaryText }}</button>
+    </view>
+
+    <view class="quick-strip">
+      <view class="quick-action" hover-class="press" :hover-stay-time="120" @click="openAddContent">
+        <image class="quick-icon" src="/static/ui/add.png" mode="aspectFit" />
+        <text>添加内容</text>
+      </view>
+      <view class="quick-action" hover-class="press" :hover-stay-time="120" @click="openFocus">
+        <image class="quick-icon" src="/static/ui/focus.png" mode="aspectFit" />
+        <text>专注模式</text>
       </view>
     </view>
 
-    <!-- #ifdef MP-WEIXIN || MP-TOUTIAO -->
-    <canvas
-      type="2d"
-      id="homeShareCanvas"
-      class="share-canvas"
-      :style="{ width: REVIEW_CARD_WIDTH + 'px', height: REVIEW_CARD_HEIGHT + 'px' }"
-    />
-    <SharePreview v-model="sharePreviewVisible" :image="shareImage" />
-    <!-- #endif -->
+    <view class="space-heading">
+      <text class="sr-section-title">学习空间</text>
+    </view>
+    <view class="sr-surface space-card">
+      <view
+        v-for="space in spaces"
+        :key="space.id"
+        class="space-row"
+        :data-id="space.id"
+        hover-class="sr-row-hover"
+        :hover-stay-time="120"
+        @click="space.action"
+      >
+        <view class="space-icon-wrap">
+          <image class="space-icon" :src="space.icon" mode="aspectFit" />
+        </view>
+        <view class="space-copy">
+          <text class="space-title">{{ space.title }}</text>
+          <text class="space-sub">{{ space.subtitle }}</text>
+        </view>
+        <text class="space-arrow">›</text>
+      </view>
+    </view>
   </view>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, watch, getCurrentInstance } from 'vue'
-import { onShow, onLoad, onShareAppMessage } from '@dcloudio/uni-app'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { onLoad, onShow, onHide, onUnload, onShareAppMessage } from '@dcloudio/uni-app'
 import { useMobileWords } from '@/stores/useMobileWords'
 import { useTextMemory } from '@/stores/useTextMemory'
 import { useSignin } from '@/stores/useSignin'
-import { loadDailyGoal, countReviewedToday, getGoalProgress } from '@/utils/daily-goal'
+import { useNumberMemory } from '@/stores/useNumberMemory'
+import { useLetterMemory } from '@/stores/useLetterMemory'
+import { useMemoryPalace } from '@/stores/useMemoryPalace'
+import { useWordBook } from '@/stores/useWordBook'
+import { useSentences } from '@/stores/useSentences'
 import { loadOnboarded } from '@/utils/onboarding'
-import { QUICK_ENTRIES, loadQuickEntryIds, saveQuickEntryIds, type QuickEntry } from '@/utils/home-quick-entries'
-import { getEncourageText } from '@/utils/encourage'
-import SharePreview from '@/components/SharePreview.vue'
-import { renderCanvasCard } from '@/utils/share-card-canvas'
+import { openPage, openAddContentMenu } from '@/utils/navigation'
+import { isModuleEnabled } from '../../utils/module-visibility'
+import { isPracticeDue } from '../../utils/practice-srs'
+import { isPageDue } from '../../utils/word-book'
+import { LETTER_LIST } from '../../utils/letter-preset'
 import {
-  buildReviewShareInfo,
-  drawReviewCard,
-  REVIEW_CARD_WIDTH,
-  REVIEW_CARD_HEIGHT,
-} from '@/utils/review-share-card'
-import { PHYSICS_LAB_ENABLED, QUIZ_ENABLED } from '@/utils/feature-flags'
-import { isLabMissionStarted, loadLabMission } from '@/utils/lab-mission-storage'
+  buildTodayTaskSummary,
+  isMemoryTaskType,
+  loadTaskTagTypes,
+  LAST_MEMORY_TYPE_KEY,
+  type TaskTagType,
+  type TaskCounts,
+} from '../../utils/today-tasks'
 
-const showLabMission = computed(() => PHYSICS_LAB_ENABLED && QUIZ_ENABLED)
-const labMissionCompleted = ref(false)
-const labMissionStarted = ref(false)
-
-const goLabMission = () => {
-  const url = labMissionCompleted.value
-    ? '/subPackages/pages-knowledge/knowledge-practice?packId=physics-electricity&itemIds=physics-electricity-1,physics-electricity-7,physics-electricity-12&missionId=circuit-basic'
-    : '/subPackages/pages-knowledge/physics-lab?missionId=circuit-basic'
-  uni.navigateTo({ url })
-}
-
-const instance = getCurrentInstance()
 const wordsStore = useMobileWords()
 const textStore = useTextMemory()
 const signinStore = useSignin()
+const numberStore = useNumberMemory()
+const letterStore = useLetterMemory()
+const palaceStore = useMemoryPalace()
+const wordBookStore = useWordBook()
+const sentencesStore = useSentences()
 
-const shareImage = ref('')
-const sharePreviewVisible = ref(false)
-const sharing = ref(false)
-
-const wordCount = computed(() => wordsStore.wordCount)
-const reviewCount = computed(() => wordsStore.reviewWords.length)
-
-// 快速入口：用户可配置的宫格子集（uni storage 持久化），顺序固定为注册表顺序
-const selectedEntryIds = ref<string[]>(loadQuickEntryIds())
-const editingEntries = ref(false)
-const quickEntries = computed(() => QUICK_ENTRIES.filter((e) => selectedEntryIds.value.includes(e.id)))
-function toggleEntry(id: string) {
-  const idx = selectedEntryIds.value.indexOf(id)
-  if (idx >= 0) selectedEntryIds.value.splice(idx, 1)
-  else selectedEntryIds.value.push(id)
-  saveQuickEntryIds([...selectedEntryIds.value])
-}
-const goToEntry = (entry: QuickEntry) => {
-  uni.navigateTo({ url: entry.url })
+function readLastMemoryType(): string | null {
+  try {
+    const saved = uni.getStorageSync(LAST_MEMORY_TYPE_KEY)
+    return typeof saved === 'string' ? saved : null
+  } catch {
+    return null
+  }
 }
 
-// 每日目标：默认 20 词，「我的」页可改；onShow 时重新读取（设置页返回后生效）
-const dailyGoal = ref(loadDailyGoal())
+const nowTs = ref(Date.now())
+const moduleTick = ref(0)
+const tagTypes = ref<TaskTagType[]>(loadTaskTagTypes())
+const initialLastType = readLastMemoryType()
+const lastMemoryType = ref<string | null>(initialLastType)
+const activeTag = ref<TaskTagType | null>(
+  isMemoryTaskType(initialLastType) && tagTypes.value.includes(initialLastType)
+    ? initialLastType
+    : (tagTypes.value[0] ?? null),
+)
+let dayTimer: ReturnType<typeof setTimeout> | null = null
 
-// 连续打卡天数来自打卡 store
-const streakDays = computed(() => signinStore.streakDays)
+function clearDayTimer() {
+  if (dayTimer !== null) {
+    clearTimeout(dayTimer)
+    dayTimer = null
+  }
+}
 
-// 词库是否为空：新用户（0 词）与"今日已学完"是两种完全不同的状态，文案必须区分
-const isLibraryEmpty = computed(() => wordsStore.wordCount === 0)
+function scheduleDayTimer() {
+  clearDayTimer()
+  const now = Date.now()
+  const nextMidnight = new Date(now)
+  nextMidnight.setHours(24, 0, 0, 0)
+  const delay = Math.max(1000, nextMidnight.getTime() - now + 50)
+  dayTimer = setTimeout(() => {
+    dayTimer = null
+    nowTs.value = Date.now()
+    scheduleDayTimer()
+  }, delay)
+}
 
-// 今日已复习数：与首页其他统计一致，仅统计当前词库
-const todayStart = ref(new Date().setHours(0, 0, 0, 0))
-const todayReviewed = computed(() => countReviewedToday(wordsStore.words, todayStart.value))
-
-// 目标进度环状态与填充角度（0-360°）
-const goalProgress = computed(() => getGoalProgress(todayReviewed.value, dailyGoal.value))
-const goalAchieved = computed(() => goalProgress.value.achieved)
-const ringAngle = computed(() => goalProgress.value.percent * 3.6)
-// 右半环负责 0-180°：角度从 -180°（空）转到 0°（满）
-const rightFillStyle = computed(() => ({
-  transform: `rotate(${ringAngle.value <= 180 ? ringAngle.value - 180 : 0}deg)`
-}))
-// 左半环负责 180-360°：未过半时隐藏，过半后从 -180° 转到 0°
-const leftFillStyle = computed(() => ({
-  opacity: ringAngle.value > 180 ? 1 : 0,
-  transform: `rotate(${ringAngle.value > 180 ? ringAngle.value - 360 : -180}deg)`
-}))
-
-// 达成时的鼓励语：达成瞬间随机取一句，之后保持稳定（不随 computed 重算而滚动）
-const encourageText = ref('')
-watch(goalAchieved, (achieved) => {
-  if (achieved) encourageText.value = getEncourageText()
-})
-
-const mainTitle = computed(() => {
-  if (isLibraryEmpty.value) return '开始你的记忆之旅'
-  return goalAchieved.value ? '🎉 今日目标达成' : '今日目标'
-})
-
-const mainNum = computed(() => {
-  if (isLibraryEmpty.value) return '词库还是空的'
-  return goalAchieved.value ? `已复习 ${todayReviewed.value} 词` : `${todayReviewed.value} / ${dailyGoal.value}`
-})
-
-const mainHint = computed(() => {
-  if (isLibraryEmpty.value) return '先导入一个内置词库，马上开始'
-  if (goalAchieved.value) return encourageText.value || '太棒了，继续保持！'
-  return reviewCount.value > 0 ? '点击继续复习 →' : '今天还没开始，点击复习 →'
-})
-
-// 文本记忆待背篇数（已接入遮挡回忆 SRS；无到期篇目时显示总篇数，保持入口可发现）
-const textDueCount = computed(() => textStore.dueArticleCount || textStore.totalArticles)
-
-// 错题数：低等级且复习过（与错题本页口径一致）
-const wrongWordsCount = computed(() => {
-  return wordsStore.words.filter(w => (w.level || 1) <= 2 && (w.reviewCount || 0) > 0).length
-})
-// 已掌握 = level ≥ 12（与桌面端 remember 口径一致），统计卡用，避免与上方次级任务的连续打卡重复
-const masteredCount = computed(() => wordsStore.words.filter(w => (w.level || 0) >= 12).length)
-
-// 今日学习 = 当前词库当天新增数 + 当天复习数
-const todayLearned = computed(() => {
-  const added = wordsStore.words.filter(w => w.addTime >= todayStart.value).length
-  return added + todayReviewed.value
-})
-
-const currentBankName = computed(() => {
-  const bank = wordsStore.getBankById(wordsStore.currentBankId)
-  return bank?.name || '默认词库'
+onLoad(() => {
+  if (!loadOnboarded()) uni.redirectTo({ url: '/pages/onboarding/onboarding' })
 })
 
 onMounted(() => {
-  // 不 await，避免阻塞首屏渲染；数据加载后通过 watch 自动更新 UI
-  wordsStore.loadWords()
+  void wordsStore.loadWords()
+  if (isModuleEnabled('text')) textStore.load()
+  if (isModuleEnabled('number')) numberStore.load()
+  if (isModuleEnabled('palace')) palaceStore.load()
+  if (isModuleEnabled('wordbook')) wordBookStore.load()
+  if (isModuleEnabled('sentences')) sentencesStore.load()
+  void letterStore.ensureLoaded().catch(() => {})
   signinStore.refreshToday()
-  textStore.load()
+  scheduleDayTimer()
 })
 
-// 首次启动守卫：未写过引导标记则重定向到引导页；已引导用户读到标记即放行，无感
-onLoad(() => {
-  if (!loadOnboarded()) {
-    uni.redirectTo({ url: '/pages/onboarding/onboarding' })
-  }
-})
-
-// tab 页切回时刷新目标值（「我的」页修改后返回即生效）；复习进度本身由 store 响应式驱动
 onShow(() => {
+  nowTs.value = Date.now()
+  scheduleDayTimer()
+  moduleTick.value++
+  tagTypes.value = loadTaskTagTypes()
   signinStore.refreshToday()
-  todayStart.value = new Date().setHours(0, 0, 0, 0)
-  dailyGoal.value = loadDailyGoal()
-  shareImage.value = ''
-  sharePreviewVisible.value = false
-  if (showLabMission.value) {
-    labMissionCompleted.value = Boolean(loadLabMission('circuit-basic'))
-    labMissionStarted.value = isLabMissionStarted('circuit-basic')
+  if (isModuleEnabled('wordbook')) wordBookStore.load(true)
+  const savedLast = readLastMemoryType()
+  lastMemoryType.value = savedLast
+  if (isMemoryTaskType(savedLast) && tagTypes.value.includes(savedLast)) {
+    activeTag.value = savedLast
+  } else if (!activeTag.value || !tagTypes.value.includes(activeTag.value)) {
+    activeTag.value = tagTypes.value[0] ?? null
   }
 })
 
-/** 首页分享：生成今日复习卡并预览 */
-async function handleShare() {
-  if (isLibraryEmpty.value || todayReviewed.value <= 0) {
-    uni.showToast({ title: '先复习几个词再分享吧', icon: 'none' })
+onHide(() => {
+  clearDayTimer()
+})
+
+onUnload(() => {
+  clearDayTimer()
+})
+
+onUnmounted(() => {
+  clearDayTimer()
+})
+
+const wordCount = computed(() => wordsStore.wordCount)
+const wordsDue = computed(() => wordsStore.getDueWords(nowTs.value).length)
+const dueTextArticles = computed(() => {
+  const now = nowTs.value
+  return textStore.articles
+    .filter((article) => isPracticeDue(article.nextReview, now))
+    .sort((a, b) => (a.nextReview || 0) - (b.nextReview || 0))
+})
+const textDue = computed(() => dueTextArticles.value.length)
+const numberDue = computed(() => {
+  const now = nowTs.value
+  return numberStore.entries.filter((entry) => isPracticeDue(entry.nextReview, now)).length
+})
+const letterDue = computed(() => {
+  const now = nowTs.value
+  return LETTER_LIST.filter((letter) => {
+    const entry = letterStore.getEntry(letter)
+    return Boolean(entry) && isPracticeDue(entry?.nextReview, now)
+  }).length
+})
+
+const palaceDueList = computed(() => {
+  const now = nowTs.value
+  return palaceStore.palaces
+    .map((palace) => ({ id: palace._id, due: palaceStore.dueCount(palace._id, now) }))
+    .filter((item) => item.due > 0)
+    .sort((a, b) => b.due - a.due)
+})
+const palaceDue = computed(() => palaceDueList.value.reduce((sum, item) => sum + item.due, 0))
+const dueWordbookPages = computed(() => {
+  const now = nowTs.value
+  return wordBookStore.pages
+    .filter((page) => isPageDue(page, now))
+    .sort((a, b) => a.nextReviewAt - b.nextReviewAt)
+})
+const wordbookDue = computed(() => dueWordbookPages.value.length)
+const assistantEnabled = computed(() => {
+  void moduleTick.value
+  return isModuleEnabled('assistant')
+})
+
+const hasAnyContent = computed(() => {
+  void moduleTick.value
+  const core = wordsStore.wordCount > 0 || letterStore.hasAnyProgress || (isModuleEnabled('wordbook') && wordBookStore.pages.length > 0)
+  return core
+    || (isModuleEnabled('text') && textStore.totalArticles > 0)
+    || (isModuleEnabled('number') && numberStore.totalEntries > 0)
+    || (isModuleEnabled('palace') && palaceStore.palaces.length > 0)
+})
+
+const taskInput = computed(() => {
+  void moduleTick.value
+  return {
+    counts: {
+      words: wordsDue.value,
+      wordbook: wordbookDue.value,
+      text: textDue.value,
+      number: numberDue.value,
+      letter: letterDue.value,
+      palace: palaceDue.value,
+    } satisfies TaskCounts,
+    hasAnyContent: hasAnyContent.value,
+    lastType: activeTag.value,
+    articleId: dueTextArticles.value[0]?._id,
+    palaceId: palaceDueList.value[0]?.id,
+    wordbookPageId: dueWordbookPages.value[0]?._id,
+    selectedTags: tagTypes.value,
+  }
+})
+
+const summary = computed(() => buildTodayTaskSummary(taskInput.value))
+
+const currentBankName = computed(() => wordsStore.getBankById(wordsStore.currentBankId)?.name || '默认词库')
+const streakDays = computed(() => signinStore.streakDays)
+
+const spaces = computed(() => {
+  void moduleTick.value
+  let wordsSubtitle = `${currentBankName.value} · ${wordsDue.value > 0 ? `${wordsDue.value} 待复习` : `${wordCount.value} 词`}`
+  if (isModuleEnabled('wordbook')) {
+    if (wordbookDue.value > 0) wordsSubtitle += ` · 词集 ${wordbookDue.value} 页待复习`
+    else if (wordBookStore.pages.length > 0) wordsSubtitle += ` · ${wordBookStore.pages.length} 个学习页`
+  }
+  const list = [
+    {
+      id: 'words',
+      title: '单词学习',
+      subtitle: wordsSubtitle,
+      icon: '/static/ui/word.png',
+      action: () => { void openPage('/pages/words-hub/words-hub') },
+    },
+  ]
+  if (isModuleEnabled('text')) {
+    list.push({
+      id: 'text',
+      title: '诗词与文章',
+      subtitle: `${textStore.totalArticles} 篇${textDue.value > 0 ? ` · ${textDue.value} 待背` : ''} · 遮挡/填空/闯关/默写`,
+      icon: '/static/ui/text.png',
+      action: () => { void openPage('/subPackages/pages-memory/text-memory/text-memory') },
+    })
+  }
+  if (isModuleEnabled('number')) {
+    list.push({
+      id: 'number',
+      title: '数字记忆',
+      subtitle: `${numberStore.totalEntries} 个条目${numberDue.value > 0 ? ` · ${numberDue.value} 待练` : ''}`,
+      icon: '/static/ui/number.png',
+      action: () => { void openPage('/subPackages/pages-memory/number-memory/number-memory') },
+    })
+  }
+  if (isModuleEnabled('palace')) {
+    list.push({
+      id: 'palace',
+      title: '记忆宫殿',
+      subtitle: `${palaceStore.palaces.length} 座${palaceDue.value > 0 ? ` · ${palaceDue.value} 个桩待巡视` : ''}`,
+      icon: '/static/ui/palace.png',
+      action: () => { void openPage('/subPackages/pages-memory/memory-palace/list') },
+    })
+  }
+  if (isModuleEnabled('sentences')) {
+    list.push({
+      id: 'sentences',
+      title: '句子收藏',
+      subtitle: `${sentencesStore.sentences.length} 句收藏 · 随时回顾`,
+      icon: '/static/ui/sentence.png',
+      action: () => { void openPage('/subPackages/pages-memory/sentences/sentences') },
+    })
+  }
+  return list
+})
+
+function rememberType(type: TaskTagType) {
+  lastMemoryType.value = type
+  try { uni.setStorageSync(LAST_MEMORY_TYPE_KEY, type) } catch { /* 不影响后续操作 */ }
+}
+
+function startPrimary() {
+  if (tagTypes.value.length === 0) {
+    openTaskTagSettings()
     return
   }
-  if (sharing.value) return
-  sharing.value = true
-  uni.showLoading({ title: '生成中' })
-  try {
-    shareImage.value = await renderCanvasCard(
-      instance,
-      'homeShareCanvas',
-      REVIEW_CARD_WIDTH,
-      REVIEW_CARD_HEIGHT,
-      ctx => drawReviewCard(
-        ctx,
-        buildReviewShareInfo(
-          new Date(),
-          todayReviewed.value,
-          streakDays.value,
-          dailyGoal.value,
-          wordsStore.wordCount
-        )
-      )
-    )
-    sharePreviewVisible.value = true
-  } catch (e) {
-    console.error('分享卡生成失败:', e)
-    uni.showToast({ title: '分享图生成失败', icon: 'none' })
-  } finally {
-    uni.hideLoading()
-    sharing.value = false
+  const type = summary.value.primaryType
+  const url = summary.value.primaryUrl
+  if (!type || !url) {
+    openAddContent()
+    return
   }
+  activeTag.value = type
+  rememberType(type)
+  if (type === 'words') wordsStore.setCustomReviewWords(null)
+  void openPage(url)
+}
+
+function openTaskType(type: TaskTagType) {
+  if (!tagTypes.value.includes(type)) return
+  activeTag.value = type
+  rememberType(type)
+}
+
+function openTaskTagSettings() {
+  void openPage('/pages/settings/task-tags')
+}
+
+function openAddContent() {
+  openAddContentMenu()
+}
+
+function openFocus() {
+  void openPage('/subPackages/pages-tools/focus/focus')
+}
+
+function openAssistant() {
+  if (!isModuleEnabled('assistant')) return
+  void openPage('/subPackages/pages-tools/ai-assistant/ai-assistant')
 }
 
 onShareAppMessage(() => ({
-  title: `我今天在慢记复习了 ${todayReviewed.value} 词，连续打卡 ${streakDays.value} 天`,
+  title: streakDays.value > 0 ? `坚持记忆，连续学习 ${streakDays.value} 天` : '把想记住的内容，慢慢记住',
   path: '/pages/index/index',
-  imageUrl: shareImage.value || '',
 }))
-
-const goToWords = () => {
-  uni.switchTab({ url: '/pages/words/words' })
-}
-
-const goToReview = () => {
-  uni.switchTab({ url: '/pages/review/review' })
-}
-
-// 主任务卡点击：空词库时引导去选词库，否则进入复习
-const goToMainTask = () => {
-  if (isLibraryEmpty.value) {
-    goToWordbank()
-  } else {
-    goToReview()
-  }
-}
-
-const goToSignin = () => {
-  uni.navigateTo({ url: '/subPackages/pages-data/signin/signin' })
-}
-
-const goToWordbank = () => {
-  uni.navigateTo({ url: '/subPackages/pages-data/wordbank/wordbank' })
-}
-
-const goToTextMemory = () => {
-  uni.navigateTo({ url: '/subPackages/pages-memory/text-memory/text-memory' })
-}
-
-const goToWrongWords = () => {
-  uni.navigateTo({ url: '/subPackages/pages-data/wrong-words/wrong-words' })
-}
-
-const goToAllFeatures = () => {
-  uni.navigateTo({ url: '/pages/features/features' })
-}
 </script>
 
 <style scoped>
-.home-container {
-  padding: 20rpx;
-  min-height: 100vh;
-}
-
-.header {
-  text-align: center;
-  padding: 40rpx 0;
-}
-
-.title {
-  font-size: 48rpx;
-  font-weight: bold;
-  color: var(--sr-primary);
-  display: block;
-}
-
-.subtitle {
-  font-size: 28rpx;
-  color: var(--sr-text-2);
-  margin-top: 10rpx;
-  display: block;
-}
-
-/* ===== 今日任务区 ===== */
-.today-task {
-  margin-bottom: 30rpx;
-}
-
-.task-main {
-  /* 毛玻璃卡片：透出背景图，支持 backdrop-filter 的平台呈磨砂质感 */
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  border-radius: 24rpx;
-  padding: 40rpx;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20rpx;
-  box-shadow: var(--sr-shadow);
-}
-
-/* 目标达成态：护眼绿底 */
-.task-main.done {
-  background: var(--sr-primary-bg);
-}
-
-.task-main-title {
-  font-size: 28rpx;
-  color: var(--sr-text-3);
-  display: block;
-}
-
-.task-main-num {
-  font-size: 56rpx;
-  font-weight: bold;
-  color: var(--sr-primary);
-  margin-top: 10rpx;
-  display: block;
-}
-
-.task-main-hint {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-  margin-top: 16rpx;
-  display: block;
-}
-
-/* 待复习数：主卡小字，保持可见但不抢进度环的视觉重心 */
-.task-main-due {
-  font-size: 22rpx;
-  color: var(--sr-text-3);
-  margin-top: 12rpx;
-  display: block;
-}
-
-/* ===== 目标进度环：双层半圆旋转方案 =====
-   外圈为轨道（--sr-primary-bg），左右两个半环各藏一个整圆色块（--sr-primary），
-   按进度角度旋转拼出圆环，兼容所有小程序基础库 */
-.goal-ring {
-  position: relative;
-  width: 160rpx;
-  height: 160rpx;
-  border-radius: 50%;
-  background: var(--sr-primary-bg);
-  flex-shrink: 0;
-}
-
-.ring-half {
-  position: absolute;
-  top: 0;
-  width: 50%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.ring-half-right {
-  left: 50%;
-}
-
-.ring-half-left {
-  left: 0;
-}
-
-.ring-fill {
-  width: 200%;
-  height: 100%;
-  border-radius: 50%;
-  background: var(--sr-primary);
-}
-
-.ring-half-right .ring-fill {
-  transform-origin: left center;
-}
-
-.ring-half-left .ring-fill {
-  margin-left: -100%;
-  transform-origin: right center;
-}
-
-/* 中心遮罩圆：颜色跟随主卡底色（达成态同步变绿） */
-.ring-hole {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: auto;
-  width: 116rpx;
-  height: 116rpx;
-  border-radius: 50%;
-  background: var(--sr-card);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.task-main.done .ring-hole {
-  background: var(--sr-primary-bg);
-}
-
-.ring-num {
-  font-size: 24rpx;
-  font-weight: bold;
-  color: var(--sr-primary);
-}
-
-.task-main-action {
-  background: var(--sr-primary);
-  color: var(--sr-on-primary);
-  font-size: 28rpx;
-  font-weight: bold;
-  padding: 20rpx 36rpx;
-  border-radius: 50rpx;
-  flex-shrink: 0;
-}
-
-.task-sub-list {
-  display: flex;
-  gap: 20rpx;
-  margin-top: 20rpx;
-}
-
-.task-sub {
-  flex: 1;
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  border-radius: 16rpx;
-  padding: 24rpx 0;
-  text-align: center;
-  box-shadow: var(--sr-shadow);
-}
-
-.task-sub-num {
-  font-size: 40rpx;
-  font-weight: bold;
-  color: var(--sr-primary);
-  display: block;
-}
-
-.task-sub-label {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-  margin-top: 8rpx;
-  display: block;
-}
-
-/* 场景任务卡 */
-.lab-mission-card {
-  display: flex;
-  align-items: center;
-  gap: 20rpx;
-  margin-top: 20rpx;
-  padding: 26rpx 28rpx;
-  border-radius: 20rpx;
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  box-shadow: var(--sr-shadow);
-  border: 1rpx solid var(--sr-border);
-}
-
-.lab-mission-card.done {
-  background: var(--sr-primary-bg);
-  border-color: var(--sr-primary);
-}
-
-.lab-mission-icon {
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 18rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 36rpx;
-  background: var(--sr-primary-bg);
-  flex-shrink: 0;
-}
-
-.lab-mission-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.lab-mission-title {
-  display: block;
-  font-size: 29rpx;
-  font-weight: bold;
-  color: var(--sr-text-strong);
-}
-
-.lab-mission-sub {
-  display: block;
-  margin-top: 8rpx;
-  font-size: 23rpx;
-  line-height: 1.45;
-  color: var(--sr-text-2);
-}
-
-.lab-mission-action {
-  flex-shrink: 0;
-  padding: 12rpx 22rpx;
-  border-radius: 30rpx;
-  font-size: 24rpx;
-  font-weight: bold;
-  color: var(--sr-on-primary);
-  background: var(--sr-primary);
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20rpx;
-  margin: 30rpx 0;
-}
-
-.bank-card {
-  grid-column: span 2;
-}
-
-.bank-name {
-  font-size: 36rpx !important;
-  color: var(--sr-primary) !important;
-}
-
-.stat-card {
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  border-radius: 16rpx;
-  padding: 30rpx;
-  text-align: center;
-  box-shadow: var(--sr-shadow);
-}
-
-.stat-num {
-  font-size: 48rpx;
-  font-weight: bold;
-  color: var(--sr-primary);
-  display: block;
-}
-
-.stat-label {
-  font-size: 24rpx;
-  color: var(--sr-text-2);
-  margin-top: 10rpx;
-  display: block;
-}
-
-.quick-actions {
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  border-radius: 16rpx;
-  padding: 30rpx;
-  margin-top: 20rpx;
-  box-shadow: var(--sr-shadow);
-}
-
-.action-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20rpx;
-}
-
-.action-title {
-  font-size: 32rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-}
-
-.action-edit {
-  font-size: 24rpx;
-  color: var(--sr-primary);
-  padding: 6rpx 20rpx;
-  border-radius: 24rpx;
-  background: var(--sr-primary-bg);
-}
-
-/* 快速入口编辑面板 */
-.entry-edit-panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12rpx;
-  padding: 16rpx;
-  margin-bottom: 20rpx;
-  background: var(--sr-card-2);
-  border-radius: 16rpx;
-}
-
-.entry-edit-chip {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-  padding: 10rpx 20rpx;
-  border-radius: 28rpx;
-  background: var(--sr-card);
-  border: 1rpx solid var(--sr-border);
-}
-
-.entry-edit-chip.on {
-  color: var(--sr-primary);
-  background: var(--sr-primary-bg);
-  border-color: var(--sr-primary);
-  font-weight: bold;
-}
-
-.entry-edit-hint {
-  width: 100%;
-  font-size: 20rpx;
-  color: var(--sr-text-3);
-}
-
-.action-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16rpx;
-}
-
-.action-item {
-  text-align: center;
-  padding: 20rpx 0;
-}
-
-.action-icon {
-  width: 80rpx;
-  height: 80rpx;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
-  font-size: 32rpx;
-  color: #fff;
-  font-weight: bold;
-}
-
-/* 主色 #52796f 系列的低饱和同族色（分类配色，暗色下保留） */
-.action-icon.dictation { background: #3d5a52; }
-.action-icon.translate { background: var(--sr-primary-2); }
-.action-icon.text { background: #6f9a8d; }
-.action-icon.memory { background: #5c7a6b; }
-.action-icon.addword { background: var(--sr-primary-2); }
-.action-icon.all { background: #97b1a6; }
-.action-icon.phonetic { background: #6f9a8d; }
-.action-icon.phonics { background: #74937d; }
-.action-icon.letter { background: #83a89a; }
-.action-icon.speak { background: #5f8577; }
-.action-icon.focus { background: #3d5a52; }
-.action-icon.sentences { background: #8ba89c; }
-.action-icon.palace { background: #4a6b62; }
-.action-icon.knowledge { background: #83a89a; }
-.action-icon.memorytest { background: #5c7a6b; }
-.action-icon.grapher { background: #6b8f7f; }
-.action-icon.wordbook { background: #74937d; }
-
-.action-text {
-  font-size: 24rpx;
-  color: var(--sr-text-2);
-  margin-top: 10rpx;
-  display: block;
-}
-
-/* 分享入口：弱化于主任务卡，只作为传播动作 */
-.share-entry {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10rpx;
-  margin-top: 24rpx;
-  padding: 20rpx;
-  border-radius: 20rpx;
-  background: var(--sr-card-glass);
-  backdrop-filter: blur(16rpx);
-  -webkit-backdrop-filter: blur(16rpx);
-  border: 1rpx solid var(--sr-border);
-}
-
-.share-entry-icon {
-  font-size: 28rpx;
-}
-
-.share-entry-text {
-  font-size: 26rpx;
-  color: var(--sr-primary);
-}
-
-/* 离屏画布：只用于生成分享图，不占布局 */
-.share-canvas {
-  position: fixed;
-  left: -9999px;
-  top: -9999px;
-}
+.home-page { padding-top: 16rpx; }
+.home-topbar { min-height: 88rpx; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12rpx; }
+.today-title { font-size: 38rpx; font-weight: 600; color: var(--sr-text); letter-spacing: 1rpx; }
+.assistant-link { margin: 0; height: 80rpx; line-height: 80rpx; padding: 0 4rpx 0 24rpx; background: transparent; color: var(--sr-primary); font-size: 26rpx; }
+.assistant-link::after, .hero-primary::after { border: none; }
+.press { opacity: .72; }
+.today-hero { position: relative; overflow: hidden; border-radius: 28rpx; padding: 34rpx 32rpx 30rpx; background: var(--sr-primary-deep); color: #f7fbf8; box-shadow: 0 18rpx 38rpx rgba(42, 78, 62, .14); }
+.memory-path { position: absolute; right: -16rpx; top: -2rpx; width: 300rpx; height: 150rpx; opacity: .18; pointer-events: none; }
+.hero-kicker, .hero-count-row, .hero-breakdown, .completion-note, .hero-primary { position: relative; z-index: 1; }
+.hero-kicker { display: block; font-size: 26rpx; color: rgba(247,251,248,.86); }
+.hero-count-row { display: flex; align-items: baseline; gap: 14rpx; margin-top: 14rpx; }
+.hero-count { font-size: 64rpx; font-weight: 600; line-height: 1.12; font-variant-numeric: tabular-nums; letter-spacing: -1rpx; }
+.hero-unit { font-size: 24rpx; color: rgba(247,251,248,.82); }
+.hero-breakdown { display: block; min-height: 38rpx; margin-top: 16rpx; font-size: 24rpx; line-height: 1.55; color: rgba(247,251,248,.82); }
+.due-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 14rpx; margin-top: 16rpx; }
+.tag-manage-row { position: relative; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 16rpx; margin-top: 10rpx; }
+.due-chips-hint { font-size: 22rpx; color: rgba(247, 251, 248, .68); }
+.manage-tags-link { font-size: 23rpx; color: #f7fbf8; text-decoration: underline; padding: 8rpx 0; }
+.due-chip { display: flex; align-items: center; min-height: 56rpx; box-sizing: border-box; padding: 8rpx 22rpx; border-radius: 28rpx; border: 2rpx solid rgba(255, 255, 255, .24); background: rgba(255, 255, 255, .12); color: rgba(247, 251, 248, .88); font-size: 24rpx; line-height: 1.4; }
+.due-chip.active { background: #f7fbf8; border-color: #f7fbf8; color: var(--sr-primary-deep); font-weight: 600; box-shadow: 0 4rpx 14rpx rgba(0, 0, 0, .14); }
+.completion-note { display: block; margin-top: 10rpx; font-size: 24rpx; color: #cde6d8; }
+.hero-primary { margin: 28rpx 0 0; width: 100%; height: 92rpx; line-height: 92rpx; border-radius: 20rpx; background: var(--sr-card); color: var(--sr-primary); font-size: 29rpx; font-weight: 600; transition: transform .12s ease, opacity .12s ease; }
+.hero-primary-hover { opacity: .92; transform: scale(.99); }
+.quick-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 20rpx; margin-top: 22rpx; }
+.quick-action { min-height: 88rpx; display: flex; align-items: center; justify-content: center; gap: 14rpx; border-radius: 20rpx; background: var(--sr-card-2); color: var(--sr-text); font-size: 27rpx; font-weight: 500; }
+.quick-icon { width: 38rpx; height: 38rpx; }
+.space-heading { margin: 36rpx 4rpx 18rpx; }
+.space-card { padding: 0 24rpx; }
+.space-row { min-height: 116rpx; display: flex; align-items: center; padding: 22rpx 0; border-bottom: 1rpx solid var(--sr-border); border-radius: 14rpx; }
+.space-row:last-child { border-bottom: 0; }
+.space-icon-wrap { width: 64rpx; height: 64rpx; flex-shrink: 0; border-radius: 16rpx; background: var(--sr-primary-bg); display: flex; align-items: center; justify-content: center; margin-right: 22rpx; }
+.space-icon { width: 38rpx; height: 38rpx; }
+.space-copy { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8rpx; }
+.space-title { font-size: 29rpx; font-weight: 500; color: var(--sr-text); }
+.space-sub { font-size: 24rpx; color: var(--sr-text-2); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.space-arrow { margin-left: 14rpx; color: var(--sr-text-3); font-size: 34rpx; font-weight: 300; }
 </style>

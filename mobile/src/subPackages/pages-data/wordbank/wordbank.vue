@@ -1,10 +1,6 @@
 <template>
   <view class="wordbank-container" :class="themeClass">
     <AppBackground />
-    <view class="header">
-      <text class="title">我的词库</text>
-      <text class="subtitle">管理你的词库，高效备考</text>
-    </view>
 
     <!-- 当前词库切换 -->
 <!--    <view class="current-bank-section">
@@ -92,6 +88,7 @@
           <text class="remote-desc">{{ getProfile(bank.language).nameZh }} · {{ bank.wordCount }} 词 · {{ bank.sizeKB }}KB</text>
         </view>
         <view class="remote-status">
+          <text v-if="bank.onlineOnDemand" class="online-tag">在线按需</text>
           <text v-if="EXAMPLES_VARIANT_BANK_IDS.has(bank.id)" class="examples-btn" @click.stop="onExamplesBankTap(bank)">带例句</text>
           <text v-if="downloadingId === bank.id" class="downloading">{{ downloadProgress }}%</text>
           <text v-else-if="cachedIds.includes(bank.id)" class="cached">已下载</text>
@@ -143,6 +140,7 @@ import { useMobileWords, type WordBankMeta } from '@/stores/useMobileWords'
 import { fetchRemoteIndex, getBundledIndex, getWordBank, getCachedBankIds, removeCachedWordBank, categoryIdOf, buildCategoryTabs, hasSpeechAudio, EXAMPLES_VARIANT_BANK_IDS, type RemoteWordBankInfo } from '@/utils/remote-wordbank'
 import { askImportTargetBank } from '@/utils/wordbank-import-target'
 import { getProfile, listLanguages } from '@/utils/language'
+import { DANGER_CONFIRM_COLOR } from '@/utils/ui-colors'
 import { inferMobileItemType } from '@/stores/useUtils/text'
 
 const wordsStore = useMobileWords()
@@ -396,7 +394,7 @@ function onDeleteBank(bank: WordBankMeta) {
   uni.showModal({
     title: '确认删除',
     content: `确定删除词库"${bank.name}"及其 ${count} 个单词吗？此操作不可恢复。`,
-    confirmColor: '#e53935',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: async (res) => {
       if (res.confirm) {
         try {
@@ -417,9 +415,6 @@ const goTo = (url: string) => {
 
 <style scoped>
 .wordbank-container { min-height: 100vh;  padding-bottom: 40rpx; }
-.header { background: var(--sr-header-grad); padding: 60rpx 40rpx; text-align: center; }
-.title { font-size: 40rpx; font-weight: bold; color: #fff; display: block; }
-.subtitle { font-size: 26rpx; color: rgba(255,255,255,0.8); margin-top: 10rpx; display: block; }
 
 .current-bank-section { margin: 20rpx; background: var(--sr-card); border-radius: 16rpx; padding: 30rpx; }
 .section-label { font-size: 26rpx; color: var(--sr-text-3); margin-bottom: 16rpx; display: block; }
@@ -514,6 +509,13 @@ const goTo = (url: string) => {
   padding: 6rpx 16rpx;
   font-size: 24rpx;
 }
+.remote-status .online-tag {
+  color: var(--sr-primary);
+  background: var(--sr-primary-bg);
+  border-radius: 20rpx;
+  padding: 4rpx 14rpx;
+  font-size: 22rpx;
+}
 
 .builtin-section { padding: 0 20rpx; }
 .section-item { background: var(--sr-card); border-radius: 16rpx; padding: 36rpx 30rpx; margin-bottom: 16rpx; display: flex; justify-content: space-between; align-items: center; }
@@ -524,7 +526,7 @@ const goTo = (url: string) => {
 
 .dialog-mask { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--sr-mask); display: flex; align-items: center; justify-content: center; z-index: 999; }
 .dialog { background: var(--sr-card); border-radius: 24rpx; padding: 40rpx; width: 80%; }
-.dialog-title { font-size: 34rpx; font-weight: bold; text-align: center; display: block; margin-bottom: 30rpx; }
+.dialog-title { font-size: 34rpx; font-weight: bold; color: var(--sr-text); text-align: center; display: block; margin-bottom: 30rpx; }
 .dialog-input { border: 2rpx solid var(--sr-border); border-radius: 12rpx; padding: 20rpx; font-size: 30rpx; width: 100%; box-sizing: border-box; height: 80rpx; line-height: 40rpx; color: var(--sr-text); }
 .dialog-language { margin-top: 20rpx; padding: 20rpx; border: 2rpx solid var(--sr-border); border-radius: 12rpx; color: var(--sr-text); font-size: 28rpx; }
 .import-picker { margin-top: 20rpx; }
@@ -538,4 +540,19 @@ const goTo = (url: string) => {
 .dialog-btn { flex: 1; text-align: center; padding: 20rpx; border-radius: 12rpx; font-size: 30rpx; }
 .dialog-btn.cancel { background: var(--sr-card-2); color: var(--sr-text-2); }
 .dialog-btn.confirm { background: var(--sr-primary); color: var(--sr-on-primary); }
+
+
+.wordbank-container { min-height: 100vh; background: var(--sr-bg); padding: 20rpx 28rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.section-header { margin: 24rpx 4rpx 16rpx; }
+.section-title { font-size: 29rpx; font-weight: 600; color: var(--sr-text); }
+.section-add { color: var(--sr-primary); font-size: 26rpx; padding: 12rpx 0 12rpx 24rpx; }
+.bank-item, .mapping-item, .remote-section, .remote-tools { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 22rpx; box-shadow: var(--sr-shadow); backdrop-filter: none; }
+.bank-item { border-left: 6rpx solid transparent; padding: 24rpx; margin-bottom: 14rpx; min-height: 104rpx; box-sizing: border-box; }
+.bank-item.active { border-left-color: var(--sr-primary); background: var(--sr-card); }
+.bank-name { font-size: 29rpx; color: var(--sr-text); }
+.bank-count { font-size: 24rpx; color: var(--sr-text-2); }
+.current-badge, .language-badge { border-radius: 10rpx; font-size: 21rpx; }
+.action-text { padding: 18rpx 0 18rpx 20rpx; font-size: 24rpx; }
+.remote-search { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 16rpx; height: 84rpx; }
+
 </style>

@@ -1,7 +1,8 @@
     <template>
 
+  <div v-if="!listViewReady" class="word-list-loading" data-testid="word-list-loading" role="status">正在加载单词…</div>
   <!-- 空白态 / 今日复习完成态 -->
-  <div v-if="showWords" class="empty-state">
+  <div v-else-if="showWords" class="empty-state">
     <!-- 词库为空：引导式空白态（三条主收集路径卡片化） -->
     <template v-if="wordsStore.count === 0">
       <p class="empty-tip">还没有单词，从下面任意一种方式开始收集 👇</p>
@@ -181,6 +182,18 @@
 
   <AiAssistantDialog v-model="wordAiDialogVisible" :word="activeAiWord" @open-settings="openAiModelSettings" />
 
+  <AiWordListDialog
+      v-if="aiWordDialogVisible"
+      v-model="aiWordDialogVisible"
+      :mode="aiWordMode"
+      :bank-name="aiWordBankName || wordsStore.currentWordBank?.name"
+      :language-name="aiWordLanguageName"
+      :existing-words="aiWordExistingWords"
+      :scope-words="aiWordScopeWords"
+      :scope-label="aiWordScopeLabel"
+      @apply="onAiWordListApply"
+  />
+
   <WordBookCreateDialog
       v-model="wordBookCreateVisible"
       :words="showFilteredWords"
@@ -296,6 +309,20 @@
           下载带例句版（体积较大，需联网；例句为自编原创/公有领域）
         </el-checkbox>
       </div>
+      <div v-if="aiAssistantEnabled" class="import-ai-tools" data-testid="word-import-ai-tools">
+        <div class="import-ai-copy">
+          <strong>AI 辅助词库</strong>
+          <span>不用内置词表也能按描述生成；也可修正当前导入目标词库中的问题词条。</span>
+        </div>
+        <div class="import-ai-actions">
+          <el-button size="small" plain type="primary" data-testid="word-import-ai-generate" @click="openWordAiForBank(importTargetBankId || wordsStore.currentWordBankId, 'generate')">
+            AI 生成词表
+          </el-button>
+          <el-button size="small" plain type="primary" data-testid="word-import-ai-fix" @click="openWordAiForBank(importTargetBankId || wordsStore.currentWordBankId, 'fix')">
+            AI 检查修正目标词库
+          </el-button>
+        </div>
+      </div>
     </div>
     <template #footer>
       <div class="dialog-footer">
@@ -328,6 +355,10 @@
           </div>
           <div class="wordbank-actions">
             <el-button type="primary" link size="small" @click.stop="openImportFromWordBank(bank.id)">导入</el-button>
+            <template v-if="aiAssistantEnabled">
+              <el-button type="primary" link size="small" @click.stop="openWordAiForBank(bank.id, 'generate')">AI 生成</el-button>
+              <el-button type="primary" link size="small" @click.stop="openWordAiForBank(bank.id, 'fix')">AI 修改</el-button>
+            </template>
             <el-button
                 v-if="!bank.isDefault"
                 type="danger"
@@ -455,8 +486,8 @@
     </div>
     <div>
 
-      <!-- 快速添加：任意列表状态下都能直接输入单词/句子 -->
-      <el-popover placement="top" :width="360" trigger="click" popper-class="quick-add-popper">
+      <!-- 快速添加：任意列表状态下都能直接输入单词/句子；AI 生成为二级选项 -->
+      <el-popover v-model:visible="quickAddVisible" placement="top" :width="360" trigger="click" popper-class="quick-add-popper">
         <template #reference>
           <el-icon class="footer-icon" :size="18" title="快速添加单词"><Plus /></el-icon>
         </template>
@@ -469,6 +500,17 @@
           />
           <el-button type="primary" size="small" @click="handleEmptyAdd">加入单词列表</el-button>
           <el-button size="small" @click="collectEmptySentence">收藏句子</el-button>
+        </div>
+        <div v-if="aiAssistantEnabled" class="quick-add-ai">
+          <span class="quick-add-ai-label">AI 工具</span>
+          <el-button link type="primary" size="small" data-testid="word-quick-ai-generate" @click="openWordAiFromQuickAdd('generate')">
+            <el-icon><MagicStick /></el-icon>
+            生成 / 扩展词库
+          </el-button>
+          <el-button link type="primary" size="small" data-testid="word-quick-ai-fix" @click="openWordAiFromQuickAdd('fix')">
+            <el-icon><MagicStick /></el-icon>
+            检查缺失与错误
+          </el-button>
         </div>
       </el-popover>
 
@@ -540,7 +582,11 @@ import {log} from "@/utils/logger.ts";
 import {analyzeWord} from "@/utils/word-analysis.ts";
 import {isPhrase, getWordCount} from "@/utils/text-utils";
 import {DynamicScroller, DynamicScrollerItem} from 'vue-virtual-scroller'
-import {addWord, batchAddWords, batchTranslateAndAddWords} from "@/utils/str-util.ts";
+import {addWord, batchAddWords, batchTranslateAndAddWords, getInitWord} from "@/utils/str-util.ts";
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled';
+import { escapePrintHtml, printHtmlDocument } from '@/utils/print-export';
+import type { PrintWatermarkMode } from '@/utils/print-export';
+import AiWordListDialog, { type AiWordListApplyPayload, type AiWordListMode } from '@/views/Word/components/AiWordListDialog.vue';
 import {resolveCurrentWordId} from '@/utils/current-word';
 import {getShortcutActionName, hasVisibleBlockingOverlay, matchAction} from '@/utils/shortcuts';
 import {applyForget, applyRemember, applyRemembered, playWordPronunciation} from '@/views/Word/components/word-item-actions';
@@ -560,6 +606,7 @@ import {
   View,
   EditPen,
   Close,
+  MagicStick,
 } from '@element-plus/icons-vue';
 import FilterListIcon from '@/components/icons/FilterListIcon.vue';
 import PipIcon from '@/components/icons/PipIcon.vue';
@@ -582,6 +629,7 @@ import {
 import {isSpeechAudioBank} from '@/utils/speech-audio';
 import {
   getAllWordBanks,
+  getWordBank,
   createWordBank as createNewWordBank,
   deleteWordBank as removeWordBank,
   type WordBank,
@@ -2501,6 +2549,7 @@ const showWords = computed(() => {
   log.i('列表状态', listMode.value == 0);
   return wordsStore.forgetCount <= 0 && listMode.value == 0
 })
+const listViewReady = ref(wordsStore.words.length > 0)
 
 // 空白态手动加词相关状态
 const emptyAddVisible = ref(false)
@@ -3285,6 +3334,10 @@ const confirmImportFromBank = async () => {
  * 处理导出命令
  */
 const handleExportCommand = (command: string) => {
+  if (command.startsWith('exportPdf:')) {
+    exportWordPdf(command.slice('exportPdf:'.length) as PrintWatermarkMode);
+    return;
+  }
   switch (command) {
     case 'exportJson':
       exportWords();
@@ -3295,6 +3348,41 @@ const handleExportCommand = (command: string) => {
     case 'exportAnki':
       exportAnkiWords();
       break;
+  }
+};
+
+const exportWordPdf = async (mode: PrintWatermarkMode = 'none') => {
+  if (wordsStore.count === 0) {
+    ElMessage.warning('没有单词可导出');
+    return;
+  }
+  const list = showFilteredWords.value;
+  if (!list.length) {
+    ElMessage.warning('当前筛选结果没有单词');
+    return;
+  }
+  const rows = list.map(word => `
+    <tr>
+      <td>${escapePrintHtml(word.text)}</td>
+      <td>${escapePrintHtml(word.phonetic || '')}</td>
+      <td>${escapePrintHtml(word.explains || '')}</td>
+    </tr>`).join('');
+  const bodyHtml = `
+    <h1>${escapePrintHtml(wordsStore.currentWordBank?.name || '单词列表')}</h1>
+    <p class="sr-meta">共 ${list.length} 词 · 慢记</p>
+    <table class="sr-table">
+      <thead><tr><th>单词</th><th>音标</th><th>释义</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+  try {
+    await printHtmlDocument({
+      title: `${wordsStore.currentWordBank?.name || '单词列表'} - 慢记`,
+      bodyHtml,
+      watermark: mode,
+      watermarkText: '慢记 SlowRecap',
+    });
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || '导出 PDF 失败');
   }
 };
 
@@ -3788,6 +3876,140 @@ function goToDictation() {
 
 const wordAiDialogVisible = ref(false)
 const activeAiWord = ref<Word>()
+const aiAssistantEnabled = useAiAssistantEnabled()
+const quickAddVisible = ref(false)
+const aiWordDialogVisible = ref(false)
+const aiWordMode = ref<AiWordListMode>('generate')
+const aiWordExistingWords = ref<string[]>([])
+const aiWordScopeWords = ref<Word[]>([])
+const aiWordScopeLabel = ref('')
+const aiWordExplicitBankId = ref('')
+const aiWordBankName = ref('')
+const aiWordLanguageName = ref('英语')
+
+function languageNameOf(code?: string): string {
+  return languageOptions.find(lang => lang.code === (code || 'en'))?.nameZh || '英语'
+}
+
+function openWordAiFromQuickAdd(mode: AiWordListMode) {
+  quickAddVisible.value = false
+  aiWordExplicitBankId.value = ''
+  aiWordBankName.value = wordsStore.currentWordBank?.name || ''
+  aiWordLanguageName.value = languageNameOf(wordsStore.currentLanguage)
+  openWordAiDialog(mode)
+}
+
+async function openWordAiForBank(bankId: string, mode: AiWordListMode) {
+  const targetId = bankId || wordsStore.currentWordBankId
+  const storedBank = await getWordBank(targetId)
+  const bank = storedBank || (targetId === wordsStore.currentWordBankId && wordsStore.currentWordBank
+    ? wordsStore.currentWordBank
+    : null)
+  if (!bank) {
+    ElMessage.error('目标词库不存在，请先选择词库')
+    return
+  }
+  aiWordExplicitBankId.value = targetId
+  aiWordBankName.value = bank.name
+  aiWordLanguageName.value = languageNameOf(bank.language)
+  aiWordMode.value = mode
+  aiWordExistingWords.value = bank.words.slice(0, 200).map(word => word.text)
+  aiWordScopeWords.value = mode === 'fix' ? bank.words : []
+  aiWordScopeLabel.value = `目标词库「${bank.name}」${bank.words.length} 词`
+  wordBankSelectVisible.value = false
+  wordBankManagerVisible.value = false
+  aiWordDialogVisible.value = true
+}
+
+function openWordAiDialog(mode: AiWordListMode) {
+  aiWordMode.value = mode
+  if (mode === 'generate') {
+    aiWordExistingWords.value = wordsStore.words.slice(0, 200).map(word => word.text)
+    aiWordScopeWords.value = []
+    aiWordScopeLabel.value = ''
+  } else {
+    const selected = wordsStore.words.filter(word => selectedWordIds.value.has(word._id))
+    const scope = selected.length ? selected : showFilteredWords.value
+    aiWordScopeWords.value = scope
+    aiWordScopeLabel.value = selected.length
+      ? `已选 ${selected.length} 词`
+      : `当前筛选/列表 ${scope.length} 词`
+  }
+  aiWordDialogVisible.value = true
+}
+
+async function onAiWordListApply(payload: AiWordListApplyPayload) {
+  const explicitBankId = aiWordExplicitBankId.value
+  if (payload.mode === 'generate' && payload.entries?.length) {
+    const newWords: Word[] = []
+    let skipped = 0
+    const targetBank = explicitBankId ? await getWordBank(explicitBankId) : null
+    const targetTexts = new Set((targetBank?.words || []).map(word => word.text.trim().toLowerCase()))
+    for (const entry of payload.entries) {
+      const key = entry.text.trim().toLowerCase()
+      const duplicate = explicitBankId ? targetTexts.has(key) : Boolean(wordsStore.findWord(entry.text))
+      if (duplicate) {
+        skipped++
+        continue
+      }
+      targetTexts.add(key)
+      newWords.push(getInitWord(entry.text, entry.explains, '', '', entry.phonetic || '', entry.examples))
+    }
+    if (!newWords.length) {
+      ElMessage.info(skipped ? '生成的单词都已在目标词库中' : '没有可添加的单词')
+      return
+    }
+    const saved = explicitBankId
+      ? await wordsStore.addAndUpdateWordsToBank(explicitBankId, newWords)
+      : await wordsStore.addAndUpdateWords(newWords)
+    if (!saved) {
+      ElMessage.error('保存失败，请重试')
+      return
+    }
+    if (!explicitBankId) wordsStore.setLastAddedWordText(newWords[newWords.length - 1].text)
+    const addedBankName = targetBank?.name || aiWordBankName.value
+    aiWordExplicitBankId.value = ''
+    if (explicitBankId) void loadCustomWordBanks()
+    ElMessage.success(explicitBankId
+      ? `已添加 ${newWords.length} 个词条到「${addedBankName}」${skipped ? `，跳过 ${skipped} 个已存在` : ''}`
+      : `已添加 ${newWords.length} 个 AI 单词${skipped ? `，跳过 ${skipped} 个已存在` : ''}`)
+    return
+  }
+  if (payload.mode === 'fix' && payload.fixed?.length) {
+    const byId = new Map(aiWordScopeWords.value.map(word => [word._id, word]))
+    const updated: Word[] = []
+    for (const entry of payload.fixed) {
+      const original = entry._id ? byId.get(entry._id) : undefined
+      if (!original) continue
+      const next: Word = {
+        ...original,
+        text: entry.text || original.text,
+        explains: entry.explains || original.explains,
+        phonetic: entry.phonetic ?? original.phonetic,
+        ...(entry.examples?.length ? { examples: entry.examples } : {}),
+      }
+      const changed = next.text !== original.text
+        || next.explains !== original.explains
+        || String(next.phonetic || '') !== String(original.phonetic || '')
+        || JSON.stringify(next.examples || []) !== JSON.stringify(original.examples || [])
+      if (changed) updated.push(next)
+    }
+    if (!updated.length) {
+      ElMessage.info('没有需要修正的词条')
+      return
+    }
+    const saved = explicitBankId
+      ? await wordsStore.addAndUpdateWordsToBank(explicitBankId, updated)
+      : await wordsStore.addAndUpdateWords(updated)
+    if (!saved) {
+      ElMessage.error('保存失败，请重试')
+      return
+    }
+    aiWordExplicitBankId.value = ''
+    if (explicitBankId) void loadCustomWordBanks()
+    ElMessage.success(`已修正 ${updated.length} 个词条`)
+  }
+}
 
 function openAiTutor(wordId: string) {
   const target = wordsStore.words.find(item => item._id === wordId)
@@ -3840,6 +4062,13 @@ onMounted(async () => {
     }
   }
 
+  // 首屏 listWords 完成前不把初始 count/forgetCount=0 当成空词库或复习完成
+  try {
+    if (wordsStore.words.length === 0) await wordsStore.listWords()
+  } finally {
+    listViewReady.value = true
+  }
+
   // 静态词库页深链：直接展示导入预览并预选词库，不显示首启引导
   if (applyBuiltinDeepLink()) return
 
@@ -3850,10 +4079,6 @@ onMounted(async () => {
   } catch { /* ignore */ }
 
   if (!onboarded) {
-    // 单词可能已被入口流程（App 的 updateReview）加载过，避免重复 listWords
-    if (wordsStore.count === 0) {
-      await wordsStore.listWords()
-    }
     if (wordsStore.count === 0) {
       showOnboarding.value = true
       return
@@ -3879,6 +4104,14 @@ function onOnboardingFinish(payload?: { imported?: boolean }) {
 </script>
 
 <style lang="scss">
+.word-list-loading {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--utools-text-secondary);
+  font-size: 14px;
+}
 // 词库导入下拉菜单高度限制 - 全局样式
 .wordbank-import-dropdown {
   max-height: 140px !important;
@@ -3896,6 +4129,22 @@ function onOnboardingFinish(payload?: { imported?: boolean }) {
 .quick-add-body {
   display: flex;
   gap: 8px;
+}
+
+.quick-add-ai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--utools-border-divider);
+}
+
+.quick-add-ai-label {
+  font-size: 11px;
+  color: var(--utools-text-tertiary);
+  margin-right: 2px;
 }
 </style>
 
@@ -4289,6 +4538,22 @@ function onOnboardingFinish(payload?: { imported?: boolean }) {
 }
 
 // 词库选择对话框样式
+.import-ai-tools {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--utools-border-primary);
+  border-radius: 8px;
+  background: var(--utools-bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.import-ai-copy { display: flex; flex-direction: column; gap: 4px; }
+.import-ai-copy strong { color: var(--utools-text-primary); font-size: 13px; }
+.import-ai-copy span { color: var(--utools-text-secondary); font-size: 12px; line-height: 1.5; }
+.import-ai-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.import-ai-actions .el-button + .el-button { margin-left: 0; }
+
 .wordbank-select-content {
   padding: 10px 0;
 

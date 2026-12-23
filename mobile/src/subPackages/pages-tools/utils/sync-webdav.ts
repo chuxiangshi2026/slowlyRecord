@@ -103,8 +103,15 @@ function encodeWebDavPath(url: string): string {
 }
 
 /** 展示用地址：抹掉可能被写进 URL 的账号密码 */
-function maskUrl(url: string): string {
-  return url.replace(/\/\/[^/@]+@/, '//***@')
+export function maskUrl(url: string): string {
+  return url.replace(/\/\/[^/?#\s]*@/, '//***@')
+}
+
+/** 诊断/报错文本脱敏：内嵌 URL 中的 userinfo 一律遮蔽，防止服务端正文或 errMsg 回显凭据 */
+function maskDiagnosticText(text: string): string {
+  return text
+    .replace(/https?:\/\/[^\s（）()"']+/gi, url => maskUrl(url))
+    .replace(/\/\/[^/?#\s]*@/g, '//***@')
 }
 
 function fileUrl(cfg: WebDavConfig): string {
@@ -166,11 +173,11 @@ function requestOnce(cfg: WebDavConfig, url: string, method: string, data?: stri
         : { Authorization: authHeader(cfg) },
       data,
       success: (res) => {
-        // 错误响应的正文往往写明原因（如坚果云的权限/配额提示）
-        const raw = res.statusCode >= 400 ? String(res.data ?? '').replace(/\s+/g, ' ').slice(0, 200) : ''
+        // 错误响应的正文往往写明原因（如坚果云的权限/配额提示），先脱敏再进诊断
+        const raw = res.statusCode >= 400 ? maskDiagnosticText(String(res.data ?? '')).replace(/\s+/g, ' ').slice(0, 200) : ''
         resolve({ step: '', status: res.statusCode, detail: raw ? `响应正文：${raw}` : undefined })
       },
-      fail: (err) => resolve({ step: '', status: null, detail: err.errMsg || '网络错误' }),
+      fail: (err) => resolve({ step: '', status: null, detail: maskDiagnosticText(err.errMsg || '网络错误') }),
     })
   })
 }
@@ -233,15 +240,15 @@ export async function diagnoseWebDav(cfg: WebDavConfig): Promise<{ checks: WebDa
   }
 
   const { verdict, level } = buildWebDavVerdict(checks)
-  const text = [
+  const text = maskDiagnosticText([
     '【WebDAV 诊断】',
     `诊断版本：${DIAG_VERSION}`,
-    `目录：${dir}`,
-    `文件：${file}`,
+    `目录：${maskUrl(dir)}`,
+    `文件：${maskUrl(file)}`,
     ...checks.map(c => `${c.step}：${c.status === null ? '请求失败' : `HTTP ${c.status}`}${c.detail ? `（${c.detail}）` : ''}`),
     `结论：${verdict}`,
     `分级：${level === 'ok' ? '正常（绿）' : '异常（红）'}`,
-  ].join('\n')
+  ].join('\n'))
   return { checks, verdict, level, text }
 }
 
@@ -257,7 +264,7 @@ export function testWebDavConnection(cfg: WebDavConfig): Promise<{ ok: boolean; 
         else if (res.statusCode === 404) resolve({ ok: true, message: '连接成功（网盘上暂无数据，首次使用请先备份）' })
         else resolve({ ok: false, message: explainStatus(res.statusCode) })
       },
-      fail: (err) => resolve({ ok: false, message: `连接失败：${err.errMsg || '网络错误'}（小程序端需先配置 request 合法域名）` }),
+      fail: (err) => resolve({ ok: false, message: `连接失败：${maskDiagnosticText(err.errMsg || '网络错误')}（小程序端需先配置 request 合法域名）` }),
     })
   })
 }
@@ -293,13 +300,13 @@ export async function pushToWebDav(cfg: WebDavConfig, payload: PushPayload): Pro
             }
             resolve({ success: false, error: explainPushStatus(res.statusCode, url) })
           },
-          fail: (err) => resolve({ success: false, error: `上传失败：${err.errMsg || '网络错误'}` }),
+          fail: (err) => resolve({ success: false, error: `上传失败：${maskDiagnosticText(err.errMsg || '网络错误')}` }),
         })
       }
       request(fileUrl(cfg), false)
     })
   } catch (e) {
-    return { success: false, error: String(e) }
+    return { success: false, error: maskDiagnosticText(String(e)) }
   }
 }
 
@@ -376,7 +383,7 @@ export function pullFromWebDav(cfg: WebDavConfig): Promise<RestoreResult> {
           resolve({ success: false, error: '解密失败：应用密码与备份时不一致，或文件已损坏' })
         }
       },
-      fail: (err) => resolve({ success: false, error: `下载失败：${err.errMsg || '网络错误'}` }),
+      fail: (err) => resolve({ success: false, error: `下载失败：${maskDiagnosticText(err.errMsg || '网络错误')}` }),
       })
     }
     request(fileUrl(cfg), false)

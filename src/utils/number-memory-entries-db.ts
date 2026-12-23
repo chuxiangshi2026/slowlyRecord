@@ -10,6 +10,49 @@ const DB_KEY_PREFIX = DB_KEY_NUMBER_MEMORY + 'entry_';
 const NOTE_KEY_PREFIX = DB_KEY_NUMBER_MEMORY + 'note_';
 const PROMPT_KEY_PREFIX = DB_KEY_NUMBER_MEMORY + 'prompt_';
 
+function isConflict(result: DbReturn | undefined | null): boolean {
+  if (!result || result.ok) return false;
+  const msg = `${result.name || ''} ${result.message || ''}`;
+  return msg.toLowerCase().includes('conflict');
+}
+
+function wrongTypeResult(id: string): DbReturn {
+  return { ok: false, id, error: true, name: 'invalid_id', message: `目标 ID 已被其他类型文档占用: ${id}` } as DbReturn;
+}
+
+/**
+ * 通用保存：防止跨类型覆盖、自动补齐/刷新本地 _rev、conflict 时重读 _rev 重试一次
+ */
+async function putDocSafe<T extends { _id: string; type: string }>(
+  doc: T,
+  expectedType: string,
+): Promise<DbReturn> {
+  const db = getDbAdapter();
+  const cleanedData = cloneDeep(doc) as any;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const existing = db.get(cleanedData._id) as any;
+      if (existing && existing.type && existing.type !== expectedType) {
+        return wrongTypeResult(cleanedData._id);
+      }
+      if (!cleanedData._rev && existing?._rev) {
+        cleanedData._rev = existing._rev;
+      }
+      const result = await db.promises.put(cleanedData);
+      if (result?.ok) return result;
+      if (!isConflict(result) || attempt === 1) {
+        return result || ({ ok: false, id: cleanedData._id, error: true, message: '保存失败' } as DbReturn);
+      }
+      const fresh = db.get(cleanedData._id) as any;
+      if (!fresh?._rev) return result;
+      cleanedData._rev = fresh._rev;
+    } catch (error: any) {
+      return { ok: false, id: cleanedData._id, error: true, message: String(error?.message || error) } as DbReturn;
+    }
+  }
+  return { ok: false, id: cleanedData._id, error: true, message: '保存冲突' };
+}
+
 /**
  * 获取所有数字记忆条目
  */
@@ -17,7 +60,7 @@ export function getAllEntries(): NumberMemoryEntry[] {
   const db = getDbAdapter();
   const allDocs = db.allDocs(DB_KEY_PREFIX);
   return allDocs
-    .filter((doc: any) => doc.type === 'number_memory_entry')
+    .filter((doc: any) => doc.type === 'number_memory_entry' && !doc._deleted)
     .sort((a: any, b: any) => b.createdAt - a.createdAt) as NumberMemoryEntry[];
 }
 
@@ -26,8 +69,9 @@ export function getAllEntries(): NumberMemoryEntry[] {
  */
 export function getEntryById(id: string): NumberMemoryEntry | null {
   const db = getDbAdapter();
-  const doc = db.get(id);
-  return doc as NumberMemoryEntry || null;
+  const doc = db.get(id) as any;
+  if (!doc || doc._deleted || doc.type !== 'number_memory_entry') return null;
+  return doc as NumberMemoryEntry;
 }
 
 /**
@@ -35,17 +79,12 @@ export function getEntryById(id: string): NumberMemoryEntry | null {
  */
 export async function saveEntry(entry: NumberMemoryEntry): Promise<DbReturn> {
   log.i('保存数字记忆条目', entry);
-  
-  const cleanedData = cloneDeep(entry);
-  const db = getDbAdapter();
-  const result = await db.promises.put(cleanedData);
-  
+  const result = await putDocSafe({ ...entry, type: 'number_memory_entry' as const }, 'number_memory_entry');
   if (result.ok) {
     log.d('保存数字记忆条目成功');
   } else if (result.error) {
     log.e('保存数字记忆条目失败', result.message);
   }
-  
   return result;
 }
 
@@ -62,12 +101,13 @@ export async function createEntry(
 ): Promise<DbReturn & { doc?: NumberMemoryEntry }> {
   const now = Date.now();
   const entry: NumberMemoryEntry = {
-    _id: DB_KEY_PREFIX + now,
+    // nextIdTimestamp 单调递增，避免同毫秒连续创建/导入时 _id 相同互相覆盖
+    _id: DB_KEY_PREFIX + nextIdTimestamp(),
     type: 'number_memory_entry',
-    title: title.trim(),
-    numbers: numbers.trim(),
+    title: String(title || '').trim(),
+    numbers: String(numbers || '').trim(),
     kind,
-    tags,
+    tags: Array.isArray(tags) ? tags.filter(Boolean) : [],
     description: description?.trim(),
     mnemonic: mnemonic?.trim(),
     createdAt: now,
@@ -94,26 +134,28 @@ export async function updateEntry(entry: NumberMemoryEntry): Promise<DbReturn> {
 export async function deleteEntry(id: string): Promise<DbReturn> {
   log.i('删除数字记忆条目', id);
   
-  // 删除条目
   const db = getDbAdapter();
-  const entry = db.get(id);
-  if (entry) {
-    await db.promises.remove(entry);
+  let allOk = true;
+  const removeOne = async (doc: any) => {
+    const result = await db.promises.remove(doc);
+    if (!result?.ok) allOk = false;
+  };
+
+  const entry = db.get(id) as any;
+  if (entry && entry.type === 'number_memory_entry' && !entry._deleted) {
+    await removeOne(entry);
   }
-  
-  // 删除关联的笔记
-  const notes = getNotesByEntryId(id);
-  for (const note of notes) {
-    await db.promises.remove(note);
+
+  for (const note of getNotesByEntryId(id)) {
+    await removeOne(note);
   }
-  
-  // 删除关联的提示词
-  const prompts = getPromptsByEntryId(id);
-  for (const prompt of prompts) {
-    await db.promises.remove(prompt);
+  for (const prompt of getPromptsByEntryId(id)) {
+    await removeOne(prompt);
   }
-  
-  return { ok: true, id, rev: '' };
+
+  return allOk
+    ? { ok: true, id, rev: '' }
+    : ({ ok: false, id, error: true, message: '部分关联数据删除失败' } as DbReturn);
 }
 
 /**
@@ -123,7 +165,7 @@ export function getNotesByEntryId(entryId: string): NumberMemoryNote[] {
   const db = getDbAdapter();
   const allDocs = db.allDocs(NOTE_KEY_PREFIX);
   return allDocs
-    .filter((doc: any) => doc.type === 'number_memory_note' && doc.entryId === entryId)
+    .filter((doc: any) => doc.type === 'number_memory_note' && doc.entryId === entryId && !doc._deleted)
     .sort((a: any, b: any) => b.createdAt - a.createdAt) as NumberMemoryNote[];
 }
 
@@ -133,9 +175,7 @@ export function getNotesByEntryId(entryId: string): NumberMemoryNote[] {
 export async function saveNote(note: NumberMemoryNote): Promise<DbReturn> {
   log.i('保存数字记忆笔记', note);
   
-  const cleanedData = cloneDeep(note);
-  const db = getDbAdapter();
-  const result = await db.promises.put(cleanedData);
+  const result = await putDocSafe({ ...note, type: 'number_memory_note' as const }, 'number_memory_note');
   
   if (result.ok) {
     log.d('保存数字记忆笔记成功');
@@ -191,7 +231,7 @@ export function getPromptsByEntryId(entryId: string): NumberMemoryPrompt[] {
   const db = getDbAdapter();
   const allDocs = db.allDocs(PROMPT_KEY_PREFIX);
   return allDocs
-    .filter((doc: any) => doc.type === 'number_memory_prompt' && doc.entryId === entryId)
+    .filter((doc: any) => doc.type === 'number_memory_prompt' && doc.entryId === entryId && !doc._deleted)
     .sort((a: any, b: any) => a.order - b.order) as NumberMemoryPrompt[];
 }
 
@@ -201,9 +241,7 @@ export function getPromptsByEntryId(entryId: string): NumberMemoryPrompt[] {
 export async function savePrompt(prompt: NumberMemoryPrompt): Promise<DbReturn> {
   log.i('保存数字记忆提示词', prompt);
   
-  const cleanedData = cloneDeep(prompt);
-  const db = getDbAdapter();
-  const result = await db.promises.put(cleanedData);
+  const result = await putDocSafe({ ...prompt, type: 'number_memory_prompt' as const }, 'number_memory_prompt');
   
   if (result.ok) {
     log.d('保存数字记忆提示词成功');
@@ -244,7 +282,7 @@ export async function createPrompt(
  * 更新提示词
  */
 export async function updatePrompt(prompt: NumberMemoryPrompt): Promise<DbReturn> {
-  return await savePrompt(prompt);
+  return await savePrompt({ ...prompt, updatedAt: Date.now() });
 }
 
 /**
@@ -266,8 +304,10 @@ export async function deletePrompt(id: string): Promise<DbReturn> {
 export async function reorderPrompts(prompts: NumberMemoryPrompt[]): Promise<boolean> {
   try {
     for (let i = 0; i < prompts.length; i++) {
+      const next = { ...prompts[i], order: i };
+      const result = await savePrompt(next);
+      if (!result.ok) return false;
       prompts[i].order = i;
-      await savePrompt(prompts[i]);
     }
     return true;
   } catch (error) {

@@ -1,0 +1,5069 @@
+[
+  {
+    "word": "curriculum",
+    "phonetic": "/kəˈrɪkjʊləm/",
+    "explains": "【教育】n. 全部课程；课程体系",
+    "freq": 19770
+  },
+  {
+    "word": "compulsory",
+    "phonetic": "/kəmˈpʌls(ə)rɪ/",
+    "explains": "【教育】adj. 强制的；必修的",
+    "freq": 20891
+  },
+  {
+    "word": "tertiary",
+    "phonetic": "/'tɜːʃ(ə)rɪ/",
+    "explains": "【教育】adj. 高等的（教育）"
+  },
+  {
+    "word": "tuition",
+    "phonetic": "/tjuːˈɪʃ(ə)n/",
+    "explains": "【教育】n. 学费；教学",
+    "freq": 9949
+  },
+  {
+    "word": "scholarship",
+    "phonetic": "/ˈskɒləʃɪp/",
+    "explains": "【教育】n. 奖学金；学识",
+    "freq": 6037
+  },
+  {
+    "word": "semester",
+    "phonetic": "/sɪˈmestə/",
+    "explains": "【教育】n. 学期",
+    "freq": 7628
+  },
+  {
+    "word": "plagiarism",
+    "phonetic": "/'pleɪdʒərɪz(ə)m/",
+    "explains": "【教育】n. 抄袭；剽窃",
+    "freq": 33733
+  },
+  {
+    "word": "literacy",
+    "phonetic": "/'lɪt(ə)rəsɪ/",
+    "explains": "【教育】n. 读写能力；文化素养",
+    "freq": 32447
+  },
+  {
+    "word": "pedagogy",
+    "phonetic": "/'pedəgɒdʒɪ; -gɒgɪ/",
+    "explains": "【教育】n. 教学法；教育学"
+  },
+  {
+    "word": "dissertation",
+    "phonetic": "/,dɪsə'teɪʃ(ə)n/",
+    "explains": "【教育】n. 学位论文",
+    "freq": 23760
+  },
+  {
+    "word": "seminar",
+    "phonetic": "/ˈsemɪnɑː/",
+    "explains": "【教育】n. 研讨课；研讨会",
+    "freq": 9989
+  },
+  {
+    "word": "sophomore",
+    "phonetic": "/'sɒfəmɔː/",
+    "explains": "【教育】n. 大学二年级学生",
+    "freq": 13771
+  },
+  {
+    "word": "enrollment",
+    "phonetic": "/ɪn'rəʊlmənt/",
+    "explains": "【教育】n. 入学登记；注册人数",
+    "freq": 38289
+  },
+  {
+    "word": "evaluation",
+    "phonetic": "/ɪˌvæljuˈeɪʃn/",
+    "explains": "【教育】n. 评估；评价",
+    "freq": 10003
+  },
+  {
+    "word": "vocational",
+    "phonetic": "/vəu'keiʃənəl/",
+    "explains": "【教育】adj. 职业教育的",
+    "freq": 36126
+  },
+  {
+    "word": "extracurricular",
+    "phonetic": "/ekstrəkə'rɪkjʊlə/",
+    "explains": "【教育】adj. 课外的",
+    "freq": 26583
+  },
+  {
+    "word": "mentor",
+    "phonetic": "/'mentɔː/",
+    "explains": "【教育】n. 导师；指导者",
+    "freq": 7639
+  },
+  {
+    "word": "internship",
+    "phonetic": "/'ɪntɜːnʃɪp/",
+    "explains": "【教育】n. 实习（期）",
+    "freq": 12670
+  },
+  {
+    "word": "transcript",
+    "phonetic": "/'trænskrɪpt; 'trɑːn-/",
+    "explains": "【教育】n. 成绩单；誊本",
+    "freq": 10929
+  },
+  {
+    "word": "accreditation",
+    "phonetic": "/əˌkredɪ'teɪʃn/",
+    "explains": "【教育】n. （学校）认证；鉴定"
+  },
+  {
+    "word": "undergraduate",
+    "phonetic": "/ʌndə'grædjʊət/",
+    "explains": "【教育】n. 本科生",
+    "freq": 35188
+  },
+  {
+    "word": "freshman",
+    "phonetic": "/ˈfreʃmən/",
+    "explains": "【教育】n. 大学新生",
+    "freq": 8644
+  },
+  {
+    "word": "disciplinary",
+    "phonetic": "/'dɪsɪplɪn(ə)rɪ; ,dɪsɪ'plɪn-/",
+    "explains": "【教育】adj. 纪律的；惩戒的",
+    "freq": 14148
+  },
+  {
+    "word": "absenteeism",
+    "phonetic": "/ˌæbsən'tiːizəm/",
+    "explains": "【教育】n. 旷课；旷工"
+  },
+  {
+    "word": "cramming",
+    "phonetic": "/'kræmɪŋ/",
+    "explains": "【教育】n. 死记硬背；考前突击",
+    "freq": 33325
+  },
+  {
+    "word": "kindergarten",
+    "phonetic": "/'kɪndə,gɑːt(ə)n/",
+    "explains": "【教育】n. 幼儿园",
+    "freq": 9034
+  },
+  {
+    "word": "prestige",
+    "phonetic": "/pre'stiː(d)ʒ/",
+    "explains": "【教育】n. 声望；威望",
+    "freq": 13208
+  },
+  {
+    "word": "tutorial",
+    "phonetic": "/tjuː'tɔːrɪəl/",
+    "explains": "【教育】n. 辅导课；个别指导",
+    "freq": 29447
+  },
+  {
+    "word": "graduation",
+    "phonetic": "/ˌɡrædʒuˈeɪʃn/",
+    "explains": "【教育】n. 毕业",
+    "freq": 6127
+  },
+  {
+    "word": "academy",
+    "phonetic": "/əˈkædəmi/",
+    "explains": "【教育】n. 学院；研究院",
+    "freq": 3630
+  },
+  {
+    "word": "innovation",
+    "phonetic": "/ˌɪnəˈveɪʃn/",
+    "explains": "【科技】n. 创新；革新",
+    "freq": 14554
+  },
+  {
+    "word": "automation",
+    "phonetic": "/ɔːtə'meɪʃ(ə)n/",
+    "explains": "【科技】n. 自动化",
+    "freq": 39658
+  },
+  {
+    "word": "algorithm",
+    "phonetic": "/'ælɡərɪðəm/",
+    "explains": "【科技】n. 算法",
+    "freq": 11440
+  },
+  {
+    "word": "encryption",
+    "phonetic": "/in'kripʃən/",
+    "explains": "【科技】n. 加密（技术）",
+    "freq": 16259
+  },
+  {
+    "word": "broadband",
+    "phonetic": "/'brɔːdbænd/",
+    "explains": "【科技】n. 宽带",
+    "freq": 39340
+  },
+  {
+    "word": "virtual",
+    "phonetic": "/ˈvɜːtʃʊəl/",
+    "explains": "【科技】adj. 虚拟的",
+    "freq": 9795
+  },
+  {
+    "word": "wearable",
+    "phonetic": "/'weərəbl/",
+    "explains": "【科技】adj. 可穿戴的（设备）",
+    "freq": 45864
+  },
+  {
+    "word": "wireless",
+    "phonetic": "/'waiəlis/",
+    "explains": "【科技】adj. 无线的",
+    "freq": 10590
+  },
+  {
+    "word": "satellite",
+    "phonetic": "/ˈsætəlaɪt/",
+    "explains": "【科技】n. 卫星",
+    "freq": 4083
+  },
+  {
+    "word": "interface",
+    "phonetic": "/ˈɪntəfeɪs/",
+    "explains": "【科技】n. 界面；接口",
+    "freq": 15088
+  },
+  {
+    "word": "robotic",
+    "phonetic": "/rəʊ'bɒtɪk/",
+    "explains": "【科技】adj. 机器人的；自动的",
+    "freq": 16624
+  },
+  {
+    "word": "drone",
+    "phonetic": "/drəʊn/",
+    "explains": "【科技】n. 无人机",
+    "freq": 7896
+  },
+  {
+    "word": "biotechnology",
+    "phonetic": "/,baɪə(ʊ)tek'nɒlədʒɪ/",
+    "explains": "【科技】n. 生物技术"
+  },
+  {
+    "word": "nanotechnology",
+    "phonetic": "/ˌnænəʊtek'nɒlədʒi/",
+    "explains": "【科技】n. 纳米技术",
+    "freq": 38255
+  },
+  {
+    "word": "cybersecurity",
+    "phonetic": "/ˌsaɪbəsɪ'kjʊərəti/",
+    "explains": "【科技】n. 网络安全"
+  },
+  {
+    "word": "blockchain",
+    "phonetic": "/'blɒktʃeɪn/",
+    "explains": "【科技】n. 区块链"
+  },
+  {
+    "word": "streaming",
+    "phonetic": "/'striːmɪŋ/",
+    "explains": "【科技】n. 流媒体；流式传输",
+    "freq": 15739
+  },
+  {
+    "word": "pixel",
+    "phonetic": "/'pɪksl/",
+    "explains": "【科技】n. 像素",
+    "freq": 39911
+  },
+  {
+    "word": "gadget",
+    "phonetic": "/'gædʒit/",
+    "explains": "【科技】n. 小玩意；电子设备",
+    "freq": 9893
+  },
+  {
+    "word": "database",
+    "phonetic": "/ˈdeɪtəbeɪs/",
+    "explains": "【科技】n. 数据库",
+    "freq": 6263
+  },
+  {
+    "word": "digital",
+    "phonetic": "/ˈdɪdʒɪtl/",
+    "explains": "【科技】adj. 数字的",
+    "freq": 6322
+  },
+  {
+    "word": "artificial",
+    "phonetic": "/ˌɑːtɪˈfɪʃl/",
+    "explains": "【科技】adj. 人工的；人造的",
+    "freq": 6793
+  },
+  {
+    "word": "software",
+    "phonetic": "/ˈsɒf(t)weə/",
+    "explains": "【科技】n. 软件",
+    "freq": 6138
+  },
+  {
+    "word": "hardware",
+    "phonetic": "/ˈhɑːdweə/",
+    "explains": "【科技】n. 硬件",
+    "freq": 7644
+  },
+  {
+    "word": "telecommuting",
+    "phonetic": "/'telɪkə,mjuːtɪŋ/",
+    "explains": "【科技】n. 远程办公"
+  },
+  {
+    "word": "cloud",
+    "phonetic": "/klaʊd/",
+    "explains": "【科技】n. 云（计算）",
+    "freq": 3479
+  },
+  {
+    "word": "tablet",
+    "phonetic": "/'tæblɪt/",
+    "explains": "【科技】n. 平板电脑",
+    "freq": 9942
+  },
+  {
+    "word": "semiconductor",
+    "phonetic": "/,semɪkən'dʌktə/",
+    "explains": "【科技】n. 半导体"
+  },
+  {
+    "word": "smartphone",
+    "phonetic": "/'smɑːtfəʊn/",
+    "explains": "【科技】n. 智能手机",
+    "freq": 32283
+  },
+  {
+    "word": "coding",
+    "phonetic": "/'kəʊdɪŋ/",
+    "explains": "【科技】n. 编程",
+    "freq": 22298
+  },
+  {
+    "word": "pollution",
+    "phonetic": "/pəˈluːʃ(ə)n/",
+    "explains": "【环境】n. 污染",
+    "freq": 11628
+  },
+  {
+    "word": "emission",
+    "phonetic": "/ɪ'mɪʃ(ə)n/",
+    "explains": "【环境】n. 排放；排放物",
+    "freq": 31213
+  },
+  {
+    "word": "deforestation",
+    "phonetic": "/ˌdiːfɒrɪ'steɪʃn/",
+    "explains": "【环境】n. 森林砍伐"
+  },
+  {
+    "word": "biodiversity",
+    "phonetic": "/,baɪə(ʊ)daɪ'vɜːsɪtɪ/",
+    "explains": "【环境】n. 生物多样性",
+    "freq": 44585
+  },
+  {
+    "word": "ecosystem",
+    "phonetic": "/'iːkəʊsɪstəm/",
+    "explains": "【环境】n. 生态系统",
+    "freq": 19444
+  },
+  {
+    "word": "sustainable",
+    "phonetic": "/sə'steinəbl/",
+    "explains": "【环境】adj. 可持续的",
+    "freq": 20060
+  },
+  {
+    "word": "renewable",
+    "phonetic": "/rɪ'njuːəbəl/",
+    "explains": "【环境】adj. 可再生的",
+    "freq": 33814
+  },
+  {
+    "word": "recycling",
+    "phonetic": "/ˌriː'saɪklɪŋ/",
+    "explains": "【环境】n. 回收利用",
+    "freq": 13587
+  },
+  {
+    "word": "conservation",
+    "phonetic": "/ˌkɒnsəˈveɪʃ(ə)n/",
+    "explains": "【环境】n. 保护；节约",
+    "freq": 17264
+  },
+  {
+    "word": "pesticide",
+    "phonetic": "/'pestɪsaɪd/",
+    "explains": "【环境】n. 农药",
+    "freq": 25088
+  },
+  {
+    "word": "greenhouse",
+    "phonetic": "/'griːnhaʊs/",
+    "explains": "【环境】n. 温室",
+    "freq": 12807
+  },
+  {
+    "word": "glacier",
+    "phonetic": "/'glæsɪə; 'gleɪsɪə/",
+    "explains": "【环境】n. 冰川",
+    "freq": 14606
+  },
+  {
+    "word": "drought",
+    "phonetic": "/draʊt/",
+    "explains": "【环境】n. 干旱",
+    "freq": 11948
+  },
+  {
+    "word": "erosion",
+    "phonetic": "/ɪ'rəʊʒ(ə)n/",
+    "explains": "【环境】n. 侵蚀；水土流失",
+    "freq": 23870
+  },
+  {
+    "word": "habitat",
+    "phonetic": "/'hæbɪtæt/",
+    "explains": "【环境】n. 栖息地",
+    "freq": 12447
+  },
+  {
+    "word": "endangered",
+    "phonetic": "/ɪn'deɪndʒəd/",
+    "explains": "【环境】adj. 濒危的",
+    "freq": 11674
+  },
+  {
+    "word": "extinction",
+    "phonetic": "/ɪk'stɪŋ(k)ʃ(ə)n; ek-/",
+    "explains": "【环境】n. 灭绝",
+    "freq": 11187
+  },
+  {
+    "word": "landfill",
+    "phonetic": "/'læn(d)fɪl/",
+    "explains": "【环境】n. 垃圾填埋场",
+    "freq": 22410
+  },
+  {
+    "word": "sewage",
+    "phonetic": "/'suːɪdʒ/",
+    "explains": "【环境】n. 污水",
+    "freq": 16665
+  },
+  {
+    "word": "smog",
+    "phonetic": "/smɒg/",
+    "explains": "【环境】n. 烟雾；霾",
+    "freq": 23039
+  },
+  {
+    "word": "ozone",
+    "phonetic": "/'əʊzəʊn/",
+    "explains": "【环境】n. 臭氧",
+    "freq": 19574
+  },
+  {
+    "word": "carbon",
+    "phonetic": "/ˈkɑːbən/",
+    "explains": "【环境】n. 碳",
+    "freq": 5836
+  },
+  {
+    "word": "wetland",
+    "phonetic": "/'wetlənd/",
+    "explains": "【环境】n. 湿地"
+  },
+  {
+    "word": "afforestation",
+    "phonetic": "/əˌfɒrɪ'steɪʃn/",
+    "explains": "【环境】n. 植树造林"
+  },
+  {
+    "word": "desertification",
+    "phonetic": "/dɪˌzɜ:tɪfɪˈkeɪʃn/",
+    "explains": "【环境】n. 荒漠化"
+  },
+  {
+    "word": "ecological",
+    "phonetic": "/iːkə'lɒdʒɪk(ə)l; ek-/",
+    "explains": "【环境】adj. 生态的",
+    "freq": 24383
+  },
+  {
+    "word": "fertilizer",
+    "phonetic": "/'fɜːtɪlaɪzə/",
+    "explains": "【环境】n. 化肥",
+    "freq": 14993
+  },
+  {
+    "word": "acid",
+    "phonetic": "/ˈæsɪd/",
+    "explains": "【环境】n. 酸",
+    "freq": 4684
+  },
+  {
+    "word": "climate",
+    "phonetic": "/ˈklaɪmɪt/",
+    "explains": "【环境】n. 气候",
+    "freq": 5590
+  },
+  {
+    "word": "contamination",
+    "phonetic": "/kən,tæmɪ'neɪʃən/",
+    "explains": "【环境】n. 污染（物）",
+    "freq": 16111
+  },
+  {
+    "word": "urbanization",
+    "phonetic": "/,ɜːbənaɪ'zeɪʃən/",
+    "explains": "【城市】n. 城市化"
+  },
+  {
+    "word": "infrastructure",
+    "phonetic": "/'ɪnfrəstrʌktʃə/",
+    "explains": "【城市】n. 基础设施",
+    "freq": 14560
+  },
+  {
+    "word": "congestion",
+    "phonetic": "/kən'dʒestʃ(ə)n/",
+    "explains": "【城市】n. 拥堵；充血",
+    "freq": 30568
+  },
+  {
+    "word": "skyscraper",
+    "phonetic": "/ˈskaɪskreɪpə/",
+    "explains": "【城市】n. 摩天大楼",
+    "freq": 25054
+  },
+  {
+    "word": "suburban",
+    "phonetic": "/sə'bɜːb(ə)n/",
+    "explains": "【城市】adj. 郊区的",
+    "freq": 14529
+  },
+  {
+    "word": "metropolitan",
+    "phonetic": "/metrə'pɒlɪt(ə)n/",
+    "explains": "【城市】adj. 大都市的",
+    "freq": 13142
+  },
+  {
+    "word": "municipality",
+    "phonetic": "/mjʊ,nɪsɪ'pælɪtɪ/",
+    "explains": "【城市】n. 市政当局；自治市",
+    "freq": 23716
+  },
+  {
+    "word": "sanitation",
+    "phonetic": "/sænɪ'teɪʃ(ə)n/",
+    "explains": "【城市】n. 环境卫生",
+    "freq": 19035
+  },
+  {
+    "word": "housing",
+    "phonetic": "/haʊzɪŋ/",
+    "explains": "【城市】n. 住房",
+    "freq": 6493
+  },
+  {
+    "word": "gentrification",
+    "phonetic": "/ˌdʒentrɪfɪ'keɪʃn/",
+    "explains": "【城市】n. （旧区）士绅化改造"
+  },
+  {
+    "word": "commute",
+    "phonetic": "/kə'mjuːt/",
+    "explains": "【城市】n. 通勤",
+    "freq": 17973
+  },
+  {
+    "word": "pedestrian",
+    "phonetic": "/pɪˈdestrɪən/",
+    "explains": "【城市】n. 行人",
+    "freq": 18679
+  },
+  {
+    "word": "skyline",
+    "phonetic": "/'skaɪlaɪn/",
+    "explains": "【城市】n. 天际线",
+    "freq": 25972
+  },
+  {
+    "word": "slum",
+    "phonetic": "/slʌm/",
+    "explains": "【城市】n. 贫民窟",
+    "freq": 16236
+  },
+  {
+    "word": "sprawl",
+    "phonetic": "/sprɔːl/",
+    "explains": "【城市】n. 城市蔓延",
+    "freq": 42442
+  },
+  {
+    "word": "amenity",
+    "phonetic": "/ə'miːnəti; ə'menəti/",
+    "explains": "【城市】n. 便利设施"
+  },
+  {
+    "word": "density",
+    "phonetic": "/ˈdensəti/",
+    "explains": "【城市】n. 密度",
+    "freq": 14894
+  },
+  {
+    "word": "landmark",
+    "phonetic": "/'lændmɑːk/",
+    "explains": "【城市】n. 地标",
+    "freq": 16653
+  },
+  {
+    "word": "borough",
+    "phonetic": "/'bʌrə/",
+    "explains": "【城市】n. （英）自治市镇；区",
+    "freq": 21194
+  },
+  {
+    "word": "transit",
+    "phonetic": "/'trænzit/",
+    "explains": "【城市】n. 公共交通",
+    "freq": 11756
+  },
+  {
+    "word": "walkability",
+    "phonetic": "/ˌwɔːkə'bɪləti/",
+    "explains": "【城市】n. 步行便利性"
+  },
+  {
+    "word": "precinct",
+    "phonetic": "/'priːsɪŋ(k)t/",
+    "explains": "【城市】n. 街区；辖区",
+    "freq": 6590
+  },
+  {
+    "word": "downtown",
+    "phonetic": "/ˌdaʊnˈtaʊn/",
+    "explains": "【城市】n. 市中心",
+    "freq": 3362
+  },
+  {
+    "word": "residential",
+    "phonetic": "/rezɪ'denʃ(ə)l/",
+    "explains": "【城市】adj. 住宅的",
+    "freq": 15051
+  },
+  {
+    "word": "commercial",
+    "phonetic": "/kəˈmɜːʃ(ə)l/",
+    "explains": "【城市】adj. 商业的",
+    "freq": 3619
+  },
+  {
+    "word": "industrial",
+    "phonetic": "/ɪnˈdʌstrɪəl/",
+    "explains": "【城市】adj. 工业的",
+    "freq": 6005
+  },
+  {
+    "word": "zoning",
+    "phonetic": "/'zəʊnɪŋ/",
+    "explains": "【城市】n. （城市）分区规划",
+    "freq": 24766
+  },
+  {
+    "word": "metropolis",
+    "phonetic": "/mɪ'trɒp(ə)lɪs/",
+    "explains": "【城市】n. 大都市",
+    "freq": 11652
+  },
+  {
+    "word": "urbanite",
+    "phonetic": "/'ɜːbənaɪt/",
+    "explains": "【城市】n. 城市居民"
+  },
+  {
+    "word": "municipal",
+    "phonetic": "/mjʊ'nɪsɪp(ə)l/",
+    "explains": "【城市】adj. 市政的",
+    "freq": 14542
+  },
+  {
+    "word": "nutrition",
+    "phonetic": "/njuːˈtrɪʃ(ə)n/",
+    "explains": "【健康】n. 营养",
+    "freq": 17063
+  },
+  {
+    "word": "obesity",
+    "phonetic": "/ə(ʊ)'biːsɪtɪ/",
+    "explains": "【健康】n. 肥胖（症）",
+    "freq": 21452
+  },
+  {
+    "word": "epidemic",
+    "phonetic": "/epɪ'demɪk/",
+    "explains": "【健康】n. 流行病",
+    "freq": 10273
+  },
+  {
+    "word": "vaccine",
+    "phonetic": "/'væksiːn; -ɪn/",
+    "explains": "【健康】n. 疫苗",
+    "freq": 9523
+  },
+  {
+    "word": "chronic",
+    "phonetic": "/ˈkrɒnɪk/",
+    "explains": "【健康】adj. 慢性的",
+    "freq": 10570
+  },
+  {
+    "word": "hygiene",
+    "phonetic": "/'haɪdʒiːn/",
+    "explains": "【健康】n. 卫生",
+    "freq": 12980
+  },
+  {
+    "word": "diagnosis",
+    "phonetic": "/ˌdaɪəgˈnəʊsɪs/",
+    "explains": "【健康】n. 诊断",
+    "freq": 7918
+  },
+  {
+    "word": "therapy",
+    "phonetic": "/ˈθerəpɪ/",
+    "explains": "【健康】n. 治疗；疗法",
+    "freq": 3032
+  },
+  {
+    "word": "medication",
+    "phonetic": "/medɪ'keɪʃ(ə)n/",
+    "explains": "【健康】n. 药物；用药",
+    "freq": 4189
+  },
+  {
+    "word": "surgeon",
+    "phonetic": "/ˈsɜːdʒ(ə)n/",
+    "explains": "【健康】n. 外科医生",
+    "freq": 3692
+  },
+  {
+    "word": "physician",
+    "phonetic": "/fɪˈzɪʃ(ə)n/",
+    "explains": "【健康】n. 内科医生",
+    "freq": 7165
+  },
+  {
+    "word": "pediatric",
+    "phonetic": "/ˌpiːdi'ætrɪk/",
+    "explains": "【健康】adj. 儿科的",
+    "freq": 24898
+  },
+  {
+    "word": "wellness",
+    "phonetic": "/'welnəs/",
+    "explains": "【健康】n. 健康（状态）",
+    "freq": 30974
+  },
+  {
+    "word": "fitness",
+    "phonetic": "/ˈfɪtnɪs/",
+    "explains": "【健康】n. 健身；健康",
+    "freq": 12397
+  },
+  {
+    "word": "organic",
+    "phonetic": "/ɔːˈgænɪk/",
+    "explains": "【健康】adj. 有机的",
+    "freq": 6293
+  },
+  {
+    "word": "vegetarian",
+    "phonetic": "/vɛdʒɪˈtɛːrɪən/",
+    "explains": "【健康】n. 素食主义者",
+    "freq": 8092
+  },
+  {
+    "word": "calorie",
+    "phonetic": "/ˈkælərɪ/",
+    "explains": "【健康】n. 卡路里；热量",
+    "freq": 32484
+  },
+  {
+    "word": "protein",
+    "phonetic": "/'prəʊtiːn/",
+    "explains": "【健康】n. 蛋白质",
+    "freq": 7786
+  },
+  {
+    "word": "vitamin",
+    "phonetic": "/ˈvɪtəmɪn; ˈvaɪ-/",
+    "explains": "【健康】n. 维生素",
+    "freq": 11285
+  },
+  {
+    "word": "carbohydrate",
+    "phonetic": "/kɑːbə'haɪdreɪt/",
+    "explains": "【健康】n. 碳水化合物"
+  },
+  {
+    "word": "cholesterol",
+    "phonetic": "/kə'lestərɒl/",
+    "explains": "【健康】n. 胆固醇",
+    "freq": 14052
+  },
+  {
+    "word": "diabetes",
+    "phonetic": "/,daɪə'biːtiːz/",
+    "explains": "【健康】n. 糖尿病",
+    "freq": 10020
+  },
+  {
+    "word": "insomnia",
+    "phonetic": "/ɪn'sɒmnɪə/",
+    "explains": "【健康】n. 失眠",
+    "freq": 15575
+  },
+  {
+    "word": "addiction",
+    "phonetic": "/ə'dɪkʃ(ə)n/",
+    "explains": "【健康】n. 成瘾",
+    "freq": 7894
+  },
+  {
+    "word": "rehabilitation",
+    "phonetic": "/'riːhə,bɪlɪ'teɪʃən/",
+    "explains": "【健康】n. 康复",
+    "freq": 14603
+  },
+  {
+    "word": "immunization",
+    "phonetic": "/ˌɪmjunaɪ'zeɪʃn/",
+    "explains": "【健康】n. 免疫接种"
+  },
+  {
+    "word": "clinic",
+    "phonetic": "/ˈklɪnɪk/",
+    "explains": "【健康】n. 诊所",
+    "freq": 3154
+  },
+  {
+    "word": "pharmacy",
+    "phonetic": "/'fɑːməsɪ/",
+    "explains": "【健康】n. 药房",
+    "freq": 8679
+  },
+  {
+    "word": "epidemiology",
+    "phonetic": "/ˌepɪˌdiːmi'ɒlədʒi/",
+    "explains": "【健康】n. 流行病学"
+  },
+  {
+    "word": "cardiovascular",
+    "phonetic": "/,kɑːdɪəʊ'væskjʊlə/",
+    "explains": "【健康】adj. 心血管的",
+    "freq": 33394
+  },
+  {
+    "word": "inflation",
+    "phonetic": "/ɪn'fleɪʃ(ə)n/",
+    "explains": "【经济】n. 通货膨胀",
+    "freq": 14466
+  },
+  {
+    "word": "recession",
+    "phonetic": "/ri'seʃən/",
+    "explains": "【经济】n. 经济衰退",
+    "freq": 15624
+  },
+  {
+    "word": "deficit",
+    "phonetic": "/ˈdefɪsɪt/",
+    "explains": "【经济】n. 赤字；逆差",
+    "freq": 18487
+  },
+  {
+    "word": "surplus",
+    "phonetic": "/ˈsɜːpləs/",
+    "explains": "【经济】n. 盈余；顺差",
+    "freq": 16637
+  },
+  {
+    "word": "tariff",
+    "phonetic": "/'tærɪf/",
+    "explains": "【经济】n. 关税",
+    "freq": 44732
+  },
+  {
+    "word": "subsidy",
+    "phonetic": "/'sʌbsɪdɪ/",
+    "explains": "【经济】n. 补贴",
+    "freq": 35219
+  },
+  {
+    "word": "monopoly",
+    "phonetic": "/mə'nɒp(ə)lɪ/",
+    "explains": "【经济】n. 垄断",
+    "freq": 12961
+  },
+  {
+    "word": "merger",
+    "phonetic": "/'məːdʒə/",
+    "explains": "【经济】n. 合并；兼并",
+    "freq": 12330
+  },
+  {
+    "word": "bankruptcy",
+    "phonetic": "/'bæŋkrʌptsi/",
+    "explains": "【经济】n. 破产",
+    "freq": 11796
+  },
+  {
+    "word": "dividend",
+    "phonetic": "/'dɪvɪdend/",
+    "explains": "【经济】n. 红利；股息",
+    "freq": 39687
+  },
+  {
+    "word": "portfolio",
+    "phonetic": "/ˌpɔːt'fəuliəu/",
+    "explains": "【经济】n. 投资组合",
+    "freq": 13623
+  },
+  {
+    "word": "mortgage",
+    "phonetic": "/ˈmɔːgɪdʒ/",
+    "explains": "【经济】n. 抵押贷款",
+    "freq": 6748
+  },
+  {
+    "word": "currency",
+    "phonetic": "/ˈkʌrənsɪ/",
+    "explains": "【经济】n. 货币",
+    "freq": 8343
+  },
+  {
+    "word": "taxation",
+    "phonetic": "/tæk'seiʃən/",
+    "explains": "【经济】n. 征税；税制",
+    "freq": 31009
+  },
+  {
+    "word": "welfare",
+    "phonetic": "/ˈwelfeə/",
+    "explains": "【经济】n. 福利",
+    "freq": 5954
+  },
+  {
+    "word": "pension",
+    "phonetic": "/ˈpenʃ(ə)n/",
+    "explains": "【经济】n. 养老金",
+    "freq": 6382
+  },
+  {
+    "word": "unemployment",
+    "phonetic": "/ʌnɪm'plɒɪm(ə)nt; -em-/",
+    "explains": "【经济】n. 失业",
+    "freq": 10318
+  },
+  {
+    "word": "productivity",
+    "phonetic": "/prɒdʌk'tɪvɪtɪ/",
+    "explains": "【经济】n. 生产率",
+    "freq": 22052
+  },
+  {
+    "word": "commodity",
+    "phonetic": "/kəˈmɒdɪtɪ/",
+    "explains": "【经济】n. 商品；大宗商品",
+    "freq": 16100
+  },
+  {
+    "word": "entrepreneurship",
+    "phonetic": "/ˌɔntrəprə'nəːʃip/",
+    "explains": "【经济】n. 创业精神；企业家能力"
+  },
+  {
+    "word": "franchise",
+    "phonetic": "/ˈfræn(t)ʃaɪz/",
+    "explains": "【经济】n. 特许经营（权）",
+    "freq": 12977
+  },
+  {
+    "word": "retail",
+    "phonetic": "/ˈriːteɪl/",
+    "explains": "【经济】n. 零售",
+    "freq": 12591
+  },
+  {
+    "word": "wholesale",
+    "phonetic": "/'həulseil/",
+    "explains": "【经济】n. 批发",
+    "freq": 17728
+  },
+  {
+    "word": "logistics",
+    "phonetic": "/lə'dʒistiks/",
+    "explains": "【经济】n. 物流",
+    "freq": 20484
+  },
+  {
+    "word": "outsourcing",
+    "phonetic": "/'aʊtsɔːsɪŋ/",
+    "explains": "【经济】n. 外包",
+    "freq": 45569
+  },
+  {
+    "word": "globalization",
+    "phonetic": "/ˌgləubəlai'zeiʃən/",
+    "explains": "【经济】n. 全球化",
+    "freq": 35251
+  },
+  {
+    "word": "austerity",
+    "phonetic": "/ɒ'sterɪtɪ; ɔː-/",
+    "explains": "【经济】n. 紧缩政策",
+    "freq": 32993
+  },
+  {
+    "word": "stimulus",
+    "phonetic": "/'stɪmjʊləs/",
+    "explains": "【经济】n. 刺激（政策）",
+    "freq": 25159
+  },
+  {
+    "word": "venture",
+    "phonetic": "/ˈventʃə/",
+    "explains": "【经济】n. 风险投资；冒险",
+    "freq": 7041
+  },
+  {
+    "word": "deflation",
+    "phonetic": "/di'fleiʃən/",
+    "explains": "【经济】n. 通货紧缩"
+  },
+  {
+    "word": "heritage",
+    "phonetic": "/ˈherɪtɪdʒ/",
+    "explains": "【文化】n. 遗产；传统",
+    "freq": 8504
+  },
+  {
+    "word": "ritual",
+    "phonetic": "/ˈrɪtʃʊəl/",
+    "explains": "【文化】n. 仪式；习俗",
+    "freq": 5001
+  },
+  {
+    "word": "cuisine",
+    "phonetic": "/kwɪˈziːn/",
+    "explains": "【文化】n. 菜肴；烹饪",
+    "freq": 11868
+  },
+  {
+    "word": "dialect",
+    "phonetic": "/ˈdaɪəlekt/",
+    "explains": "【文化】n. 方言",
+    "freq": 13290
+  },
+  {
+    "word": "folklore",
+    "phonetic": "/'fəʊklɔː/",
+    "explains": "【文化】n. 民间传说",
+    "freq": 20507
+  },
+  {
+    "word": "craftsmanship",
+    "phonetic": "/'krɑːf(t)smənʃɪp/",
+    "explains": "【文化】n. 工艺；手艺",
+    "freq": 23799
+  },
+  {
+    "word": "antique",
+    "phonetic": "/æn'tiːk/",
+    "explains": "【文化】n. 古董",
+    "freq": 7510
+  },
+  {
+    "word": "calligraphy",
+    "phonetic": "/kə'lɪgrəfɪ/",
+    "explains": "【文化】n. 书法",
+    "freq": 23336
+  },
+  {
+    "word": "porcelain",
+    "phonetic": "/'pɔːs(ə)lɪn/",
+    "explains": "【文化】n. 瓷器",
+    "freq": 15141
+  },
+  {
+    "word": "etiquette",
+    "phonetic": "/'etɪket; etɪ'ket/",
+    "explains": "【文化】n. 礼仪",
+    "freq": 15048
+  },
+  {
+    "word": "legend",
+    "phonetic": "/'ledʒ(ə)nd/",
+    "explains": "【文化】n. 传说",
+    "freq": 3009
+  },
+  {
+    "word": "mythology",
+    "phonetic": "/mɪ'θɒlədʒɪ/",
+    "explains": "【文化】n. 神话",
+    "freq": 13070
+  },
+  {
+    "word": "mural",
+    "phonetic": "/'mjʊər(ə)l/",
+    "explains": "【文化】n. 壁画",
+    "freq": 20319
+  },
+  {
+    "word": "instrument",
+    "phonetic": "/ˈɪnstrʊmənt/",
+    "explains": "【文化】n. 乐器；器械",
+    "freq": 5617
+  },
+  {
+    "word": "festival",
+    "phonetic": "/ˈfestɪvl/",
+    "explains": "【文化】n. 节日",
+    "freq": 3315
+  },
+  {
+    "word": "carnival",
+    "phonetic": "/'kɑːnɪv(ə)l/",
+    "explains": "【文化】n. 狂欢节",
+    "freq": 6876
+  },
+  {
+    "word": "opera",
+    "phonetic": "/ˈɒp(ə)rə/",
+    "explains": "【文化】n. 歌剧",
+    "freq": 3784
+  },
+  {
+    "word": "museum",
+    "phonetic": "/mjuˈziːəm/",
+    "explains": "【文化】n. 博物馆",
+    "freq": 2858
+  },
+  {
+    "word": "minority",
+    "phonetic": "/maɪˈnɒrɪtɪ; mɪ-/",
+    "explains": "【文化】n. 少数民族；少数群体",
+    "freq": 11483
+  },
+  {
+    "word": "costume",
+    "phonetic": "/ˈkɒstjuːm/",
+    "explains": "【文化】n. 服装；戏服",
+    "freq": 3232
+  },
+  {
+    "word": "banquet",
+    "phonetic": "/'bæŋkwɪt/",
+    "explains": "【文化】n. 宴会",
+    "freq": 8646
+  },
+  {
+    "word": "philosophy",
+    "phonetic": "/fɪˈlɒsəfɪ/",
+    "explains": "【文化】n. 哲学",
+    "freq": 5197
+  },
+  {
+    "word": "religion",
+    "phonetic": "/rɪˈlɪdʒ(ə)n/",
+    "explains": "【文化】n. 宗教",
+    "freq": 3075
+  },
+  {
+    "word": "silk",
+    "phonetic": "/sɪlk/",
+    "explains": "【文化】n. 丝绸",
+    "freq": 4726
+  },
+  {
+    "word": "tea",
+    "phonetic": "/tiː/",
+    "explains": "【文化】n. 茶",
+    "freq": 928
+  },
+  {
+    "word": "martial",
+    "phonetic": "/'mɑːʃ(ə)l/",
+    "explains": "【文化】adj. 武术的；军事的",
+    "freq": 4933
+  },
+  {
+    "word": "tradition",
+    "phonetic": "/trəˈdɪʃ(ə)n/",
+    "explains": "【文化】n. 传统",
+    "freq": 3316
+  },
+  {
+    "word": "antiquity",
+    "phonetic": "/æn'tɪkwɪtɪ/",
+    "explains": "【文化】n. 古代；古物",
+    "freq": 25117
+  },
+  {
+    "word": "handicraft",
+    "phonetic": "/'hændɪkrɑːft/",
+    "explains": "【文化】n. 手工艺品"
+  },
+  {
+    "word": "epic",
+    "phonetic": "/'epɪk/",
+    "explains": "【文化】n. 史诗",
+    "freq": 6847
+  },
+  {
+    "word": "journalism",
+    "phonetic": "/'dʒɜːn(ə)lɪz(ə)m/",
+    "explains": "【媒体】n. 新闻业；新闻学",
+    "freq": 11638
+  },
+  {
+    "word": "censorship",
+    "phonetic": "/'sensəʃɪp/",
+    "explains": "【媒体】n. 审查制度",
+    "freq": 19380
+  },
+  {
+    "word": "propaganda",
+    "phonetic": "/prɒpə'gændə/",
+    "explains": "【媒体】n. 宣传",
+    "freq": 8880
+  },
+  {
+    "word": "circulation",
+    "phonetic": "/sɜːkjʊ'leɪʃ(ə)n/",
+    "explains": "【媒体】n. 发行量；流通",
+    "freq": 10199
+  },
+  {
+    "word": "editorial",
+    "phonetic": "/edɪ'tɔːrɪəl/",
+    "explains": "【媒体】n. 社论",
+    "freq": 14226
+  },
+  {
+    "word": "headline",
+    "phonetic": "/'hedlaɪn/",
+    "explains": "【媒体】n. 头条；标题",
+    "freq": 9940
+  },
+  {
+    "word": "columnist",
+    "phonetic": "/'kɒləm(n)ɪst/",
+    "explains": "【媒体】n. 专栏作家",
+    "freq": 27315
+  },
+  {
+    "word": "anchor",
+    "phonetic": "/'æŋkə/",
+    "explains": "【媒体】n. （新闻）主播",
+    "freq": 6643
+  },
+  {
+    "word": "documentary",
+    "phonetic": "/dɒkjʊ'ment(ə)rɪ/",
+    "explains": "【媒体】n. 纪录片",
+    "freq": 6746
+  },
+  {
+    "word": "broadcast",
+    "phonetic": "/ˈbrɔːdkɑːst/",
+    "explains": "【媒体】n. 广播；播出",
+    "freq": 5146
+  },
+  {
+    "word": "podcast",
+    "phonetic": "/'pɒdkɑːst/",
+    "explains": "【媒体】n. 播客",
+    "freq": 23696
+  },
+  {
+    "word": "vlog",
+    "phonetic": "/vlɒɡ/",
+    "explains": "【媒体】n. 视频日志",
+    "freq": 47518
+  },
+  {
+    "word": "influencer",
+    "phonetic": "/'ɪnfluənsə/",
+    "explains": "【媒体】n. 网红；意见领袖"
+  },
+  {
+    "word": "subscriber",
+    "phonetic": "/səb'skraɪbə/",
+    "explains": "【媒体】n. 订阅者",
+    "freq": 33590
+  },
+  {
+    "word": "clickbait",
+    "phonetic": "/'klɪkbeɪt/",
+    "explains": "【媒体】n. 标题党内容"
+  },
+  {
+    "word": "misinformation",
+    "phonetic": "/ˌmɪsɪnfə'meɪʃn/",
+    "explains": "【媒体】n. 虚假信息",
+    "freq": 38657
+  },
+  {
+    "word": "sensationalism",
+    "phonetic": "/sen'seɪʃ(ə)n(ə)lɪz(ə)m/",
+    "explains": "【媒体】n. 耸人听闻的报道手法"
+  },
+  {
+    "word": "paparazzi",
+    "phonetic": "/ˌpæpə'rætsi/",
+    "explains": "【媒体】n. 狗仔队",
+    "freq": 14827
+  },
+  {
+    "word": "syndication",
+    "phonetic": "/ˌsɪndɪ'keɪʃn/",
+    "explains": "【媒体】n. （稿件）联合供稿"
+  },
+  {
+    "word": "primetime",
+    "phonetic": "/'praɪmtaɪm/",
+    "explains": "【媒体】n. 黄金时段"
+  },
+  {
+    "word": "rerun",
+    "phonetic": "/'riːrʌn/",
+    "explains": "【媒体】n. 重播",
+    "freq": 29730
+  },
+  {
+    "word": "trailer",
+    "phonetic": "/'treɪlə/",
+    "explains": "【媒体】n. 预告片",
+    "freq": 4866
+  },
+  {
+    "word": "spoiler",
+    "phonetic": "/'spɔɪlə/",
+    "explains": "【媒体】n. 剧透",
+    "freq": 23206
+  },
+  {
+    "word": "meme",
+    "phonetic": "/miːm/",
+    "explains": "【媒体】n. 网络梗图；模因",
+    "freq": 31849
+  },
+  {
+    "word": "viral",
+    "phonetic": "/'vaɪr(ə)l/",
+    "explains": "【媒体】adj. 病毒式传播的",
+    "freq": 10728
+  },
+  {
+    "word": "hashtag",
+    "phonetic": "/'hæʃtæɡ/",
+    "explains": "【媒体】n. 话题标签",
+    "freq": 20251
+  },
+  {
+    "word": "freelance",
+    "phonetic": "/'friːlɑːns/",
+    "explains": "【媒体】n. 自由职业",
+    "freq": 14259
+  },
+  {
+    "word": "trending",
+    "phonetic": "/'trendɪŋ/",
+    "explains": "【媒体】adj. 趋势热榜上的",
+    "freq": 27846
+  },
+  {
+    "word": "airtime",
+    "phonetic": "/'eətaɪm/",
+    "explains": "【媒体】n. 播出时段",
+    "freq": 48171
+  },
+  {
+    "word": "readership",
+    "phonetic": "/'riːdəʃɪp/",
+    "explains": "【媒体】n. 读者群"
+  },
+  {
+    "word": "itinerary",
+    "phonetic": "/ai'tinərəri/",
+    "explains": "【旅游】n. 行程；旅行计划",
+    "freq": 16548
+  },
+  {
+    "word": "accommodation",
+    "phonetic": "/əˌkɒməˈdeɪʃ(ə)n/",
+    "explains": "【旅游】n. 住宿",
+    "freq": 15235
+  },
+  {
+    "word": "hostel",
+    "phonetic": "/'hɔstl/",
+    "explains": "【旅游】n. 青年旅舍",
+    "freq": 11572
+  },
+  {
+    "word": "resort",
+    "phonetic": "/rɪ'zɔːt/",
+    "explains": "【旅游】n. 度假村",
+    "freq": 5603
+  },
+  {
+    "word": "cruise",
+    "phonetic": "/kruːz/",
+    "explains": "【旅游】n. 游轮（旅行）",
+    "freq": 4851
+  },
+  {
+    "word": "safari",
+    "phonetic": "/sə'fɑːrɪ/",
+    "explains": "【旅游】n. （非洲）野游",
+    "freq": 15060
+  },
+  {
+    "word": "backpacker",
+    "phonetic": "/'bækpækə/",
+    "explains": "【旅游】n. 背包客"
+  },
+  {
+    "word": "visa",
+    "phonetic": "/'viːzə/",
+    "explains": "【旅游】n. 签证",
+    "freq": 7759
+  },
+  {
+    "word": "passport",
+    "phonetic": "/ˈpɑːspɔːt; ˈpæspɔːt/",
+    "explains": "【旅游】n. 护照",
+    "freq": 3506
+  },
+  {
+    "word": "customs",
+    "phonetic": "/'kʌstəmz/",
+    "explains": "【旅游】n. 海关",
+    "freq": 5664
+  },
+  {
+    "word": "luggage",
+    "phonetic": "/ˈlʌgɪdʒ/",
+    "explains": "【旅游】n. 行李",
+    "freq": 4518
+  },
+  {
+    "word": "boarding",
+    "phonetic": "/'bɔːdɪŋ/",
+    "explains": "【旅游】n. 登机；寄宿",
+    "freq": 4908
+  },
+  {
+    "word": "jetlag",
+    "phonetic": "/'dʒetlæɡ/",
+    "explains": "【旅游】n. 时差反应"
+  },
+  {
+    "word": "excursion",
+    "phonetic": "/ɪk'skɜːʃ(ə)n; ek-/",
+    "explains": "【旅游】n. 短途旅行；远足",
+    "freq": 19959
+  },
+  {
+    "word": "souvenir",
+    "phonetic": "/ˈsuːvənɪ/",
+    "explains": "【旅游】n. 纪念品",
+    "freq": 8361
+  },
+  {
+    "word": "guidebook",
+    "phonetic": "/'ɡaɪdbʊk/",
+    "explains": "【旅游】n. 旅行指南",
+    "freq": 32197
+  },
+  {
+    "word": "sightseeing",
+    "phonetic": "/'saɪtsiːɪŋ/",
+    "explains": "【旅游】n. 观光",
+    "freq": 17279
+  },
+  {
+    "word": "departure",
+    "phonetic": "/dɪˈpɑːtʃə/",
+    "explains": "【旅游】n. 出发；离港",
+    "freq": 6969
+  },
+  {
+    "word": "arrival",
+    "phonetic": "/əˈraɪvl/",
+    "explains": "【旅游】n. 到达；抵达",
+    "freq": 4551
+  },
+  {
+    "word": "gateway",
+    "phonetic": "/'geɪtweɪ/",
+    "explains": "【旅游】n. 门户；入口",
+    "freq": 12525
+  },
+  {
+    "word": "layover",
+    "phonetic": "/'leɪəʊvə/",
+    "explains": "【旅游】n. （旅途）中转停留",
+    "freq": 36136
+  },
+  {
+    "word": "terminal",
+    "phonetic": "/ˈtɜːmɪn(ə)l/",
+    "explains": "【旅游】n. 航站楼；终点站",
+    "freq": 7123
+  },
+  {
+    "word": "carousel",
+    "phonetic": "/ˌkærə'sel/",
+    "explains": "【旅游】n. 行李传送带",
+    "freq": 17975
+  },
+  {
+    "word": "check-in",
+    "phonetic": "/'tʃek ɪn/",
+    "explains": "【旅游】n. 办理登机/入住",
+    "freq": 410
+  },
+  {
+    "word": "overbooked",
+    "phonetic": "/ˌəʊvə'bʊkt/",
+    "explains": "【旅游】adj. 超额预订的",
+    "freq": 49411
+  },
+  {
+    "word": "all-inclusive",
+    "phonetic": "/ˌɔːl ɪn'kluːsɪv/",
+    "explains": "【旅游】adj. 全包的（旅行）",
+    "freq": 32833
+  },
+  {
+    "word": "ecotourism",
+    "phonetic": "/'iːkəʊtʊərɪzəm/",
+    "explains": "【旅游】n. 生态旅游"
+  },
+  {
+    "word": "voucher",
+    "phonetic": "/'vautʃə/",
+    "explains": "【旅游】n. 代金券；凭证",
+    "freq": 24781
+  },
+  {
+    "word": "budget",
+    "phonetic": "/ˈbʌdʒɪt/",
+    "explains": "【旅游】n. 预算",
+    "freq": 4095
+  },
+  {
+    "word": "stopover",
+    "phonetic": "/'stɒpəʊvə/",
+    "explains": "【旅游】n. 中途停留",
+    "freq": 40429
+  },
+  {
+    "word": "demographic",
+    "phonetic": "/,demə'græfɪk/",
+    "explains": "【社会】adj. 人口统计的",
+    "freq": 25170
+  },
+  {
+    "word": "census",
+    "phonetic": "/ˈsensəs/",
+    "explains": "【社会】n. 人口普查",
+    "freq": 21184
+  },
+  {
+    "word": "inequality",
+    "phonetic": "/ɪnɪ'kwɒlɪtɪ/",
+    "explains": "【社会】n. 不平等",
+    "freq": 29450
+  },
+  {
+    "word": "discrimination",
+    "phonetic": "/dɪˌskrɪmɪˈneɪʃn/",
+    "explains": "【社会】n. 歧视",
+    "freq": 14831
+  },
+  {
+    "word": "prejudice",
+    "phonetic": "/ˈpredʒʊdɪs/",
+    "explains": "【社会】n. 偏见",
+    "freq": 10517
+  },
+  {
+    "word": "stereotype",
+    "phonetic": "/'sterɪə(ʊ)taɪp; 'stɪərɪə(ʊ)-/",
+    "explains": "【社会】n. 刻板印象",
+    "freq": 20056
+  },
+  {
+    "word": "diversity",
+    "phonetic": "/daɪˈvɜːsəti/",
+    "explains": "【社会】n. 多样性",
+    "freq": 13894
+  },
+  {
+    "word": "integration",
+    "phonetic": "/ˌinti'greiʃən/",
+    "explains": "【社会】n. 融合；一体化",
+    "freq": 20592
+  },
+  {
+    "word": "migration",
+    "phonetic": "/maɪ'greɪʃ(ə)n/",
+    "explains": "【社会】n. 迁移；移民",
+    "freq": 16892
+  },
+  {
+    "word": "refugee",
+    "phonetic": "/ˌrefjʊˈdʒiː/",
+    "explains": "【社会】n. 难民",
+    "freq": 10829
+  },
+  {
+    "word": "asylum",
+    "phonetic": "/ə'saɪləm/",
+    "explains": "【社会】n. （政治）庇护",
+    "freq": 6870
+  },
+  {
+    "word": "homelessness",
+    "phonetic": "/'həʊmləsnəs/",
+    "explains": "【社会】n. 无家可归",
+    "freq": 43739
+  },
+  {
+    "word": "poverty",
+    "phonetic": "/ˈpɒvətɪ/",
+    "explains": "【社会】n. 贫困",
+    "freq": 5792
+  },
+  {
+    "word": "charity",
+    "phonetic": "/ˈtʃærɪtɪ/",
+    "explains": "【社会】n. 慈善（机构）",
+    "freq": 2914
+  },
+  {
+    "word": "volunteer",
+    "phonetic": "/ˌvɒlənˈtɪə/",
+    "explains": "【社会】n. 志愿者",
+    "freq": 4951
+  },
+  {
+    "word": "community",
+    "phonetic": "/kəˈmjuːnɪtɪ/",
+    "explains": "【社会】n. 社区",
+    "freq": 1781
+  },
+  {
+    "word": "cohesion",
+    "phonetic": "/kə(ʊ)'hiːʒ(ə)n/",
+    "explains": "【社会】n. 凝聚力",
+    "freq": 41804
+  },
+  {
+    "word": "judicial",
+    "phonetic": "/dʒuː'dɪʃ(ə)l/",
+    "explains": "【社会】adj. 司法的",
+    "freq": 14882
+  },
+  {
+    "word": "legislation",
+    "phonetic": "/ledʒɪs'leɪʃ(ə)n/",
+    "explains": "【社会】n. 立法；法规",
+    "freq": 14735
+  },
+  {
+    "word": "petition",
+    "phonetic": "/pɪ'tɪʃ(ə)n/",
+    "explains": "【社会】n. 请愿（书）",
+    "freq": 7957
+  },
+  {
+    "word": "activism",
+    "phonetic": "/'æktɪvɪz(ə)m/",
+    "explains": "【社会】n. 行动主义；倡导活动",
+    "freq": 39114
+  },
+  {
+    "word": "advocacy",
+    "phonetic": "/'ædvəkəsɪ/",
+    "explains": "【社会】n. 倡导；辩护",
+    "freq": 41128
+  },
+  {
+    "word": "ballot",
+    "phonetic": "/'bælət/",
+    "explains": "【社会】n. 选票",
+    "freq": 14709
+  },
+  {
+    "word": "turnout",
+    "phonetic": "/'tɜːnaʊt/",
+    "explains": "【社会】n. 投票率；出席人数",
+    "freq": 16541
+  },
+  {
+    "word": "lobby",
+    "phonetic": "/ˈlɒbɪ/",
+    "explains": "【社会】n. 游说（团体）",
+    "freq": 5275
+  },
+  {
+    "word": "corruption",
+    "phonetic": "/kəˈrʌpʃ(ə)n/",
+    "explains": "【社会】n. 腐败",
+    "freq": 6481
+  },
+  {
+    "word": "transparency",
+    "phonetic": "/træn'spær(ə)nsɪ; trɑːn-; -'speə-/",
+    "explains": "【社会】n. 透明度",
+    "freq": 25158
+  },
+  {
+    "word": "accountability",
+    "phonetic": "/əˌkauntə'biləti/",
+    "explains": "【社会】n. 问责制",
+    "freq": 27403
+  },
+  {
+    "word": "philanthropy",
+    "phonetic": "/fɪ'lænθrəpɪ/",
+    "explains": "【社会】n. 慈善事业",
+    "freq": 39052
+  },
+  {
+    "word": "segregation",
+    "phonetic": "/,segrɪ'geɪʃ(ə)n/",
+    "explains": "【社会】n. （种族）隔离",
+    "freq": 22892
+  },
+  {
+    "word": "academic performance",
+    "phonetic": "/ˌækəˈdemɪk pəˈfɔːməns/",
+    "explains": "【教育】n. 学业成绩；学业表现",
+    "examples": [
+      {
+        "english": "Regular feedback from teachers can improve students' academic performance over time.",
+        "chinese": "教师定期的反馈可以逐步提升学生的学业成绩。"
+      }
+    ]
+  },
+  {
+    "word": "critical thinking",
+    "phonetic": "/ˌkrɪtɪkl ˈθɪŋkɪŋ/",
+    "explains": "【教育】n. 批判性思维；审辨式思维",
+    "examples": [
+      {
+        "english": "Universities should teach critical thinking rather than asking students to memorize facts.",
+        "chinese": "大学应该教授批判性思维，而不是要求学生死记事实。"
+      }
+    ]
+  },
+  {
+    "word": "lifelong learning",
+    "phonetic": "/ˌlaɪflɒŋ ˈlɜːnɪŋ/",
+    "explains": "【教育】n. 终身学习",
+    "examples": [
+      {
+        "english": "Rapid technological change has made lifelong learning essential for every worker.",
+        "chinese": "快速的技术变革使终身学习成为每位劳动者的必需。"
+      }
+    ]
+  },
+  {
+    "word": "distance learning",
+    "phonetic": "/ˈdɪstəns ˈlɜːnɪŋ/",
+    "explains": "【教育】n. 远程学习；远程教育",
+    "examples": [
+      {
+        "english": "Distance learning allows people in remote villages to attend university courses.",
+        "chinese": "远程学习让偏远村庄的人们也能修读大学课程。"
+      }
+    ]
+  },
+  {
+    "word": "higher education",
+    "phonetic": "/ˌhaɪər edʒuˈkeɪʃn/",
+    "explains": "【教育】n. 高等教育",
+    "examples": [
+      {
+        "english": "Access to higher education should not depend entirely on a family's income.",
+        "chinese": "接受高等教育的机会不应完全取决于家庭收入。"
+      }
+    ]
+  },
+  {
+    "word": "state school",
+    "phonetic": "/ˈsteɪt skuːl/",
+    "explains": "【教育】n. 公立学校（政府资助）",
+    "examples": [
+      {
+        "english": "Her parents chose a local state school instead of a fee-paying private one.",
+        "chinese": "她的父母为她选择了当地一所公立学校，而不是收费私立学校。"
+      }
+    ]
+  },
+  {
+    "word": "independent school",
+    "phonetic": "/ˌɪndɪˈpendənt skuːl/",
+    "explains": "【教育】n. 私立学校；独立学校",
+    "examples": [
+      {
+        "english": "Fees at an independent school often place a heavy burden on ordinary families.",
+        "chinese": "私立学校的学费往往给普通家庭带来沉重负担。"
+      }
+    ]
+  },
+  {
+    "word": "dropout rate",
+    "phonetic": "/ˈdrɒpaʊt reɪt/",
+    "explains": "【教育】n. 辍学率",
+    "examples": [
+      {
+        "english": "The government introduced financial support to reduce the dropout rate in poor regions.",
+        "chinese": "政府推出经济资助以降低贫困地区的辍学率。"
+      }
+    ]
+  },
+  {
+    "word": "graduate student",
+    "phonetic": "/ˈɡrædʒuət ˈstjuːdnt/",
+    "explains": "【教育】n. 研究生",
+    "examples": [
+      {
+        "english": "Every graduate student in our department must complete an original thesis.",
+        "chinese": "我们系每位研究生都必须完成一篇原创学位论文。"
+      }
+    ]
+  },
+  {
+    "word": "peer review",
+    "phonetic": "/ˌpɪə rɪˈvjuː/",
+    "explains": "【教育】n. 同行评审；同业审查",
+    "examples": [
+      {
+        "english": "Scientific papers usually undergo peer review before they are published.",
+        "chinese": "科学论文在发表前通常要经过同行评审。"
+      }
+    ]
+  },
+  {
+    "word": "learning motivation",
+    "phonetic": "/ˈlɜːnɪŋ ˌməʊtɪˈveɪʃn/",
+    "explains": "【教育】n. 学习动机",
+    "examples": [
+      {
+        "english": "Excessive exam pressure can weaken a child's natural learning motivation.",
+        "chinese": "过度的考试压力会削弱孩子天生的学习动机。"
+      }
+    ]
+  },
+  {
+    "word": "rote learning",
+    "phonetic": "/ˌrəʊt ˈlɜːnɪŋ/",
+    "explains": "【教育】n. 死记硬背；机械记忆",
+    "examples": [
+      {
+        "english": "Rote learning may help in a short test but rarely builds deep understanding.",
+        "chinese": "死记硬背或许有助于应付短期测验，但很少能建立深刻理解。"
+      }
+    ]
+  },
+  {
+    "word": "hands-on experience",
+    "phonetic": "/ˌhændz ˈɒn ɪkˈspɪəriəns/",
+    "explains": "【教育】n. 实践经验；实际操作经验",
+    "examples": [
+      {
+        "english": "Engineering students benefit greatly from hands-on experience in real workshops.",
+        "chinese": "工科学生在真实车间获得的实践经验让他们受益匪浅。"
+      }
+    ]
+  },
+  {
+    "word": "transferable skills",
+    "phonetic": "/trænsˈfɜːrəbl skɪlz/",
+    "explains": "【教育】n. 可迁移技能（适用于多种岗位的技能）",
+    "examples": [
+      {
+        "english": "Team projects help students develop transferable skills such as communication and cooperation.",
+        "chinese": "团队项目帮助学生培养沟通与合作等可迁移技能。"
+      }
+    ]
+  },
+  {
+    "word": "time management",
+    "phonetic": "/ˈtaɪm ˌmænɪdʒmənt/",
+    "explains": "【教育】n. 时间管理",
+    "examples": [
+      {
+        "english": "Good time management enables students to balance study with part-time work.",
+        "chinese": "良好的时间管理能让学生兼顾学习与兼职工作。"
+      }
+    ]
+  },
+  {
+    "word": "study abroad",
+    "phonetic": "/ˌstʌdi əˈbrɔːd/",
+    "explains": "【教育】v. 出国留学",
+    "examples": [
+      {
+        "english": "Many young people study abroad to experience a different academic culture.",
+        "chinese": "许多年轻人出国留学以体验不同的学术文化。"
+      }
+    ]
+  },
+  {
+    "word": "student loan",
+    "phonetic": "/ˈstjuːdənt ləʊn/",
+    "explains": "【教育】n. 学生贷款；助学贷款",
+    "examples": [
+      {
+        "english": "Repaying a large student loan can take graduates more than a decade.",
+        "chinese": "偿还大额学生贷款可能需要毕业生十多年时间。"
+      }
+    ]
+  },
+  {
+    "word": "university campus",
+    "phonetic": "/ˌjuːnɪˈvɜːsəti ˈkæmpəs/",
+    "explains": "【教育】n. 大学校园",
+    "examples": [
+      {
+        "english": "The university campus is surrounded by parks and cycling paths.",
+        "chinese": "大学校园四周环绕着公园和自行车道。"
+      }
+    ]
+  },
+  {
+    "word": "lecture hall",
+    "phonetic": "/ˈlektʃə hɔːl/",
+    "explains": "【教育】n. 阶梯教室；大讲堂",
+    "examples": [
+      {
+        "english": "The main lecture hall can seat five hundred students at one time.",
+        "chinese": "主阶梯教室一次可容纳五百名学生。"
+      }
+    ]
+  },
+  {
+    "word": "research paper",
+    "phonetic": "/rɪˈsɜːtʃ ˈpeɪpə/",
+    "explains": "【教育】n. 研究论文；学术论文",
+    "examples": [
+      {
+        "english": "She spent six months collecting data for her research paper on urban birds.",
+        "chinese": "她为撰写关于城市鸟类的研究论文花了六个月收集数据。"
+      }
+    ]
+  },
+  {
+    "word": "fieldwork",
+    "phonetic": "/ˈfiːldwɜːk/",
+    "explains": "【教育】n. 实地调查；野外考察",
+    "examples": [
+      {
+        "english": "Geography students conducted fieldwork along the river to measure water quality.",
+        "chinese": "地理专业学生沿河流开展实地调查以测量水质。"
+      }
+    ]
+  },
+  {
+    "word": "coursework",
+    "phonetic": "/ˈkɔːswɜːk/",
+    "explains": "【教育】n. 课程作业；平时作业成绩",
+    "examples": [
+      {
+        "english": "Coursework accounts for forty percent of the final grade in this module.",
+        "chinese": "在这门课程中，平时作业占总成绩的百分之四十。"
+      }
+    ]
+  },
+  {
+    "word": "open-minded",
+    "phonetic": "/ˌəʊpən ˈmaɪndɪd/",
+    "explains": "【教育】adj. 思想开放的；乐于接受新观念的",
+    "examples": [
+      {
+        "english": "Living with host families encourages exchange students to become more open-minded.",
+        "chinese": "与寄宿家庭生活能促使交换生变得更加思想开放。"
+      }
+    ]
+  },
+  {
+    "word": "well-rounded",
+    "phonetic": "/ˌwel ˈraʊndɪd/",
+    "explains": "【教育】adj. 全面发展的；多才多艺的",
+    "examples": [
+      {
+        "english": "Employers often look for well-rounded graduates with both knowledge and practical skills.",
+        "chinese": "雇主通常青睐兼具知识与实用技能的全面发展型毕业生。"
+      }
+    ]
+  },
+  {
+    "word": "self-discipline",
+    "phonetic": "/ˌself ˈdɪsəplɪn/",
+    "explains": "【教育】n. 自律；自我约束",
+    "examples": [
+      {
+        "english": "Online courses require a high level of self-discipline from learners.",
+        "chinese": "在线课程要求学习者具备高度的自律。"
+      }
+    ]
+  },
+  {
+    "word": "artificial intelligence",
+    "phonetic": "/ˌɑːtɪˈfɪʃl ɪnˈtelɪdʒəns/",
+    "explains": "【科技】n. 人工智能",
+    "examples": [
+      {
+        "english": "Artificial intelligence is transforming how doctors detect diseases at an early stage.",
+        "chinese": "人工智能正在改变医生早期发现疾病的方式。"
+      }
+    ]
+  },
+  {
+    "word": "machine learning",
+    "phonetic": "/məˈʃiːn ˈlɜːnɪŋ/",
+    "explains": "【科技】n. 机器学习",
+    "examples": [
+      {
+        "english": "Machine learning models can predict traffic flow using historical data.",
+        "chinese": "机器学习模型可以利用历史数据预测交通流量。"
+      }
+    ]
+  },
+  {
+    "word": "social media",
+    "phonetic": "/ˌsəʊʃl ˈmiːdiə/",
+    "explains": "【科技】n. 社交媒体",
+    "examples": [
+      {
+        "english": "Teenagers spend several hours a day communicating on social media platforms.",
+        "chinese": "青少年每天在社交媒体平台上花费数小时进行交流。"
+      }
+    ]
+  },
+  {
+    "word": "personal privacy",
+    "phonetic": "/ˌpɜːsənl ˈprɪvəsi/",
+    "explains": "【科技】n. 个人隐私",
+    "examples": [
+      {
+        "english": "Mobile apps should ask permission before collecting users' personal privacy data.",
+        "chinese": "手机应用收集用户个人隐私数据前应征得许可。"
+      }
+    ]
+  },
+  {
+    "word": "data breach",
+    "phonetic": "/ˈdeɪtə briːtʃ/",
+    "explains": "【科技】n. 数据泄露；数据外泄",
+    "examples": [
+      {
+        "english": "A serious data breach exposed the bank details of thousands of customers.",
+        "chinese": "一起严重的数据泄露事件曝光了数千名客户的银行信息。"
+      }
+    ]
+  },
+  {
+    "word": "cyberbullying",
+    "phonetic": "/ˈsaɪbəbʊliɪŋ/",
+    "explains": "【科技】n. 网络欺凌；网络霸凌",
+    "examples": [
+      {
+        "english": "Schools must take cyberbullying seriously and support students who experience it.",
+        "chinese": "学校必须认真对待网络欺凌并支持遭受欺凌的学生。"
+      }
+    ]
+  },
+  {
+    "word": "digital divide",
+    "phonetic": "/ˌdɪdʒɪtl dɪˈvaɪd/",
+    "explains": "【科技】n. 数字鸿沟",
+    "examples": [
+      {
+        "english": "Cheap internet access can help narrow the digital divide between rich and poor areas.",
+        "chinese": "廉价的网络接入有助于缩小贫富地区之间的数字鸿沟。"
+      }
+    ]
+  },
+  {
+    "word": "remote work",
+    "phonetic": "/rɪˈməʊt wɜːk/",
+    "explains": "【科技】n. 远程办公；居家办公",
+    "examples": [
+      {
+        "english": "Remote work reduces commuting time but can make some employees feel isolated.",
+        "chinese": "远程办公减少了通勤时间，但也可能让部分员工感到孤立。"
+      }
+    ]
+  },
+  {
+    "word": "video conference",
+    "phonetic": "/ˈvɪdiəʊ ˌkɒnfərəns/",
+    "explains": "【科技】n. 视频会议",
+    "examples": [
+      {
+        "english": "Our team holds a video conference every Monday morning to plan the week's tasks.",
+        "chinese": "我们团队每周一上午开视频会议安排本周任务。"
+      }
+    ]
+  },
+  {
+    "word": "touchscreen",
+    "phonetic": "/ˈtʌtʃskriːn/",
+    "explains": "【科技】n. 触摸屏；触控屏",
+    "examples": [
+      {
+        "english": "The museum installed a large touchscreen so visitors can explore ancient maps.",
+        "chinese": "博物馆安装了一块大型触摸屏，方便参观者浏览古代地图。"
+      }
+    ]
+  },
+  {
+    "word": "user-friendly",
+    "phonetic": "/ˌjuːzə ˈfrendli/",
+    "explains": "【科技】adj. 易于使用的；方便用户的",
+    "examples": [
+      {
+        "english": "A user-friendly website allows elderly people to book appointments without help.",
+        "chinese": "易于使用的网站能让老年人无需帮助即可预约挂号。"
+      }
+    ]
+  },
+  {
+    "word": "state-of-the-art",
+    "phonetic": "/ˌsteɪt əv ði ˈɑːt/",
+    "explains": "【科技】adj. 最先进的；最尖端的",
+    "examples": [
+      {
+        "english": "The new hospital is equipped with state-of-the-art medical imaging machines.",
+        "chinese": "这家新医院配备了最先进的医学影像设备。"
+      }
+    ]
+  },
+  {
+    "word": "cutting-edge",
+    "phonetic": "/ˌkʌtɪŋ ˈedʒ/",
+    "explains": "【科技】adj. 前沿的；尖端的",
+    "examples": [
+      {
+        "english": "The laboratory focuses on cutting-edge research in clean battery technology.",
+        "chinese": "该实验室专注于清洁电池技术的前沿研究。"
+      }
+    ]
+  },
+  {
+    "word": "technological advancement",
+    "phonetic": "/ˌteknəˈlɒdʒɪkl ədˈvɑːnsmənt/",
+    "explains": "【科技】n. 技术进步；科技发展",
+    "examples": [
+      {
+        "english": "Technological advancement has doubled crop yields on some dry farmland.",
+        "chinese": "技术进步使部分干旱农田的作物产量翻了一番。"
+      }
+    ]
+  },
+  {
+    "word": "information overload",
+    "phonetic": "/ˌɪnfəˈmeɪʃn ˈəʊvələʊd/",
+    "explains": "【科技】n. 信息过载；信息超负荷",
+    "examples": [
+      {
+        "english": "Constant notifications contribute to information overload and reduce concentration.",
+        "chinese": "源源不断的消息通知会造成信息过载并降低注意力。"
+      }
+    ]
+  },
+  {
+    "word": "screen time",
+    "phonetic": "/ˈskriːn taɪm/",
+    "explains": "【科技】n. 屏幕使用时间",
+    "examples": [
+      {
+        "english": "Doctors advise parents to limit young children's daily screen time.",
+        "chinese": "医生建议家长限制幼儿每天的屏幕使用时间。"
+      }
+    ]
+  },
+  {
+    "word": "instant messaging",
+    "phonetic": "/ˌɪnstənt ˈmesɪdʒɪŋ/",
+    "explains": "【科技】n. 即时通讯",
+    "examples": [
+      {
+        "english": "Instant messaging makes it easy to stay in touch with friends overseas.",
+        "chinese": "即时通讯让人们能轻松与海外朋友保持联系。"
+      }
+    ]
+  },
+  {
+    "word": "e-commerce",
+    "phonetic": "/ˈiː ˌkɒmɜːs/",
+    "explains": "【科技】n. 电子商务",
+    "examples": [
+      {
+        "english": "E-commerce has created new opportunities for small businesses in rural towns.",
+        "chinese": "电子商务为乡镇小企业创造了新的发展机遇。"
+      }
+    ]
+  },
+  {
+    "word": "digital footprint",
+    "phonetic": "/ˌdɪdʒɪtl ˈfʊtprɪnt/",
+    "explains": "【科技】n. 数字足迹",
+    "examples": [
+      {
+        "english": "Users should understand that every online post leaves a digital footprint.",
+        "chinese": "用户应当明白，每一条网络发言都会留下数字足迹。"
+      }
+    ]
+  },
+  {
+    "word": "virtual reality",
+    "phonetic": "/ˌvɜːtʃuəl riˈæləti/",
+    "explains": "【科技】n. 虚拟现实",
+    "examples": [
+      {
+        "english": "Virtual reality allows trainee pilots to practise emergency landings safely.",
+        "chinese": "虚拟现实技术让实习飞行员能够安全地练习紧急迫降。"
+      }
+    ]
+  },
+  {
+    "word": "augmented reality",
+    "phonetic": "/ɔːɡˈmentɪd riˈæləti/",
+    "explains": "【科技】n. 增强现实",
+    "examples": [
+      {
+        "english": "Augmented reality apps can display historical buildings on modern city streets.",
+        "chinese": "增强现实应用可以在现代城市街道上叠加显示历史建筑。"
+      }
+    ]
+  },
+  {
+    "word": "cloud computing",
+    "phonetic": "/ˌklaʊd kəmˈpjuːtɪŋ/",
+    "explains": "【科技】n. 云计算",
+    "examples": [
+      {
+        "english": "Cloud computing enables small firms to store data without buying expensive servers.",
+        "chinese": "云计算让小企业无需购买昂贵服务器就能存储数据。"
+      }
+    ]
+  },
+  {
+    "word": "tech-savvy",
+    "phonetic": "/ˈtek ˌsævi/",
+    "explains": "【科技】adj. 精通科技的；熟悉数码产品的",
+    "examples": [
+      {
+        "english": "Tech-savvy teenagers often teach their grandparents how to use mobile payment apps.",
+        "chinese": "精通科技的青少年经常教祖辈如何使用手机支付应用。"
+      }
+    ]
+  },
+  {
+    "word": "digital literacy",
+    "phonetic": "/ˌdɪdʒɪtl ˈlɪtərəsi/",
+    "explains": "【科技】n. 数字素养；数字读写能力",
+    "examples": [
+      {
+        "english": "Digital literacy classes teach older adults how to spot online scams.",
+        "chinese": "数字素养课程教老年人如何识别网络诈骗。"
+      }
+    ]
+  },
+  {
+    "word": "surveillance camera",
+    "phonetic": "/səˈveɪləns ˈkæmərə/",
+    "explains": "【科技】n. 监控摄像头",
+    "examples": [
+      {
+        "english": "A surveillance camera outside the entrance recorded the delivery truck arriving.",
+        "chinese": "入口外的监控摄像头拍下了送货卡车到达的画面。"
+      }
+    ]
+  },
+  {
+    "word": "climate change",
+    "phonetic": "/ˈklaɪmət tʃeɪndʒ/",
+    "explains": "【环境】n. 气候变化",
+    "examples": [
+      {
+        "english": "International cooperation is essential to slow down climate change.",
+        "chinese": "要减缓气候变化，国际合作至关重要。"
+      }
+    ]
+  },
+  {
+    "word": "global warming",
+    "phonetic": "/ˌɡləʊbl ˈwɔːmɪŋ/",
+    "explains": "【环境】n. 全球变暖",
+    "examples": [
+      {
+        "english": "Melting polar ice is one of the clearest signs of global warming.",
+        "chinese": "极地冰层融化是全球变暖最清晰的迹象之一。"
+      }
+    ]
+  },
+  {
+    "word": "carbon footprint",
+    "phonetic": "/ˈkɑːbən ˈfʊtprɪnt/",
+    "explains": "【环境】n. 碳足迹",
+    "examples": [
+      {
+        "english": "Eating less meat can reduce a person's carbon footprint significantly.",
+        "chinese": "少吃肉类能显著降低个人的碳足迹。"
+      }
+    ]
+  },
+  {
+    "word": "carbon dioxide",
+    "phonetic": "/ˌkɑːbən daɪˈɒksaɪd/",
+    "explains": "【环境】n. 二氧化碳",
+    "examples": [
+      {
+        "english": "Burning coal releases large amounts of carbon dioxide into the atmosphere.",
+        "chinese": "燃烧煤炭会向大气中释放大量二氧化碳。"
+      }
+    ]
+  },
+  {
+    "word": "renewable energy",
+    "phonetic": "/rɪˈnjuːəbl ˈenədʒi/",
+    "explains": "【环境】n. 可再生能源",
+    "examples": [
+      {
+        "english": "Investment in renewable energy creates jobs while cutting pollution.",
+        "chinese": "投资可再生能源在减少污染的同时创造了就业机会。"
+      }
+    ]
+  },
+  {
+    "word": "solar power",
+    "phonetic": "/ˈsəʊlə ˈpaʊə/",
+    "explains": "【环境】n. 太阳能（发电）",
+    "examples": [
+      {
+        "english": "Rooftop panels allow households to generate solar power for their own use.",
+        "chinese": "屋顶太阳能板让家庭能够发电自用。"
+      }
+    ]
+  },
+  {
+    "word": "wind power",
+    "phonetic": "/ˈwɪnd ˈpaʊə/",
+    "explains": "【环境】n. 风能；风力发电",
+    "examples": [
+      {
+        "english": "Coastal provinces have built offshore farms to harness wind power.",
+        "chinese": "沿海省份建立了海上风电场来利用风能。"
+      }
+    ]
+  },
+  {
+    "word": "fossil fuels",
+    "phonetic": "/ˈfɒsl fjuːəlz/",
+    "explains": "【环境】n. 化石燃料",
+    "examples": [
+      {
+        "english": "Many countries plan to phase out fossil fuels over the next thirty years.",
+        "chinese": "许多国家计划在未来三十年逐步淘汰化石燃料。"
+      }
+    ]
+  },
+  {
+    "word": "natural resources",
+    "phonetic": "/ˈnætʃrəl rɪˈsɔːsɪz/",
+    "explains": "【环境】n. 自然资源",
+    "examples": [
+      {
+        "english": "Fresh water and forests are valuable natural resources that need protection.",
+        "chinese": "淡水和森林是需要保护的宝贵自然资源。"
+      }
+    ]
+  },
+  {
+    "word": "environmental protection",
+    "phonetic": "/ɪnˌvaɪrənˈmentl prəˈtekʃn/",
+    "explains": "【环境】n. 环境保护",
+    "examples": [
+      {
+        "english": "Strict laws on environmental protection deter factories from dumping waste.",
+        "chinese": "严格的环境保护法律能遏制工厂倾倒废弃物。"
+      }
+    ]
+  },
+  {
+    "word": "environmental awareness",
+    "phonetic": "/ɪnˌvaɪrənˈmentl əˈweənəs/",
+    "explains": "【环境】n. 环保意识；环境意识",
+    "examples": [
+      {
+        "english": "School campaigns raise environmental awareness among young children.",
+        "chinese": "校园宣传活动能提高幼儿的环保意识。"
+      }
+    ]
+  },
+  {
+    "word": "air quality",
+    "phonetic": "/ˈeə ˌkwɒləti/",
+    "explains": "【环境】n. 空气质量",
+    "examples": [
+      {
+        "english": "Improved air quality has led to fewer respiratory problems in the city.",
+        "chinese": "空气质量的改善使该市呼吸系统疾病患者减少。"
+      }
+    ]
+  },
+  {
+    "word": "water scarcity",
+    "phonetic": "/ˈwɔːtə ˈskeəsəti/",
+    "explains": "【环境】n. 水资源短缺",
+    "examples": [
+      {
+        "english": "Farmers in dry regions face severe water scarcity during summer months.",
+        "chinese": "干旱地区的农民在夏季面临严重的水资源短缺。"
+      }
+    ]
+  },
+  {
+    "word": "plastic waste",
+    "phonetic": "/ˈplæstɪk weɪst/",
+    "explains": "【环境】n. 塑料垃圾；塑料废弃物",
+    "examples": [
+      {
+        "english": "Plastic waste in the ocean harms seabirds and marine animals.",
+        "chinese": "海洋中的塑料垃圾会伤害海鸟和海洋动物。"
+      }
+    ]
+  },
+  {
+    "word": "household waste",
+    "phonetic": "/ˈhaʊshəʊld weɪst/",
+    "explains": "【环境】n. 生活垃圾；家庭废弃物",
+    "examples": [
+      {
+        "english": "Composting kitchen scraps can cut household waste by nearly a third.",
+        "chinese": "将厨余堆肥可减少近三分之一的生活垃圾。"
+      }
+    ]
+  },
+  {
+    "word": "waste sorting",
+    "phonetic": "/ˈweɪst ˌsɔːtɪŋ/",
+    "explains": "【环境】n. 垃圾分类",
+    "examples": [
+      {
+        "english": "Residents are learning proper waste sorting to support local recycling.",
+        "chinese": "居民正在学习正确的垃圾分类以配合本地回收工作。"
+      }
+    ]
+  },
+  {
+    "word": "single-use plastic",
+    "phonetic": "/ˌsɪŋɡl juːs ˈplæstɪk/",
+    "explains": "【环境】n. 一次性塑料",
+    "examples": [
+      {
+        "english": "Many cafes now offer discounts to customers who avoid single-use plastic cups.",
+        "chinese": "许多咖啡馆现在为不用一次性塑料杯的顾客提供折扣。"
+      }
+    ]
+  },
+  {
+    "word": "public transport",
+    "phonetic": "/ˈpʌblɪk ˈtrænspɔːt/",
+    "explains": "【环境】n. 公共交通",
+    "examples": [
+      {
+        "english": "Reliable public transport encourages commuters to leave their cars at home.",
+        "chinese": "可靠的公共交通能鼓励通勤者把车留在家中。"
+      }
+    ]
+  },
+  {
+    "word": "electric vehicle",
+    "phonetic": "/ɪˈlektrɪk ˈviːəkl/",
+    "explains": "【环境】n. 电动汽车；电动车",
+    "examples": [
+      {
+        "english": "Every electric vehicle on the road reduces tailpipe emissions in cities.",
+        "chinese": "路上每多一辆电动汽车，就能减少城市的尾气排放。"
+      }
+    ]
+  },
+  {
+    "word": "ecological balance",
+    "phonetic": "/ˌiːkəˈlɒdʒɪkl ˈbæləns/",
+    "explains": "【环境】n. 生态平衡",
+    "examples": [
+      {
+        "english": "Removing too many trees from a hillside upsets the local ecological balance.",
+        "chinese": "在山坡上过度砍伐树木会破坏当地的生态平衡。"
+      }
+    ]
+  },
+  {
+    "word": "natural disaster",
+    "phonetic": "/ˈnætʃrəl dɪˈzɑːstə/",
+    "explains": "【环境】n. 自然灾害",
+    "examples": [
+      {
+        "english": "Communities located near coasts often prepare evacuation plans for a natural disaster.",
+        "chinese": "沿海地区的社区常为应对自然灾害制定疏散预案。"
+      }
+    ]
+  },
+  {
+    "word": "rising sea levels",
+    "phonetic": "/ˌraɪzɪŋ ˈsiː ˌlevlz/",
+    "explains": "【环境】n. 海平面上升",
+    "examples": [
+      {
+        "english": "Rising sea levels threaten low-lying farmland and coastal villages.",
+        "chinese": "海平面上升威胁着低洼农田和沿海村庄。"
+      }
+    ]
+  },
+  {
+    "word": "extreme weather",
+    "phonetic": "/ɪkˈstriːm ˈweðə/",
+    "explains": "【环境】n. 极端天气",
+    "examples": [
+      {
+        "english": "Extreme weather events such as heatwaves have become more frequent in recent years.",
+        "chinese": "热浪等极端天气事件近年来变得更加频繁。"
+      }
+    ]
+  },
+  {
+    "word": "wildlife conservation",
+    "phonetic": "/ˈwaɪldlaɪf ˌkɒnsəˈveɪʃn/",
+    "explains": "【环境】n. 野生动物保护",
+    "examples": [
+      {
+        "english": "Donations to wildlife conservation help protect habitats for endangered animals.",
+        "chinese": "对野生动物保护的捐款有助于保护濒危动物的栖息地。"
+      }
+    ]
+  },
+  {
+    "word": "energy efficiency",
+    "phonetic": "/ˈenədʒi ɪˈfɪʃnsi/",
+    "explains": "【环境】n. 能源效率；能效",
+    "examples": [
+      {
+        "english": "Better insulation improves the energy efficiency of older apartment buildings.",
+        "chinese": "更好的隔热层能提高老旧公寓楼的能源效率。"
+      }
+    ]
+  },
+  {
+    "word": "mental health",
+    "phonetic": "/ˈmentl helθ/",
+    "explains": "【健康】n. 心理健康；精神健康",
+    "examples": [
+      {
+        "english": "Employers are paying more attention to the mental health of their staff.",
+        "chinese": "雇主们越来越关注员工的心理健康。"
+      }
+    ]
+  },
+  {
+    "word": "physical exercise",
+    "phonetic": "/ˈfɪzɪkl ˈeksəsaɪz/",
+    "explains": "【健康】n. 体育锻炼；身体运动",
+    "examples": [
+      {
+        "english": "Daily physical exercise helps office workers relieve tension and stay energetic.",
+        "chinese": "日常体育锻炼有助于上班族缓解紧张情绪并保持精力。"
+      }
+    ]
+  },
+  {
+    "word": "balanced diet",
+    "phonetic": "/ˈbælənst ˈdaɪət/",
+    "explains": "【健康】n. 均衡饮食",
+    "examples": [
+      {
+        "english": "A balanced diet should include vegetables, whole grains and enough protein.",
+        "chinese": "均衡饮食应包含蔬菜、全谷物和充足的蛋白质。"
+      }
+    ]
+  },
+  {
+    "word": "fast food",
+    "phonetic": "/ˈfɑːst fuːd/",
+    "explains": "【健康】n. 快餐",
+    "examples": [
+      {
+        "english": "Busy workers sometimes rely on fast food because they have little time to cook.",
+        "chinese": "忙碌的上班族有时依赖快餐，因为他们几乎没有时间做饭。"
+      }
+    ]
+  },
+  {
+    "word": "junk food",
+    "phonetic": "/ˈdʒʌŋk fuːd/",
+    "explains": "【健康】n. 垃圾食品（高热量低营养食品）",
+    "examples": [
+      {
+        "english": "Advertisements for junk food aimed at children are restricted in many countries.",
+        "chinese": "许多国家对面向儿童的垃圾食品广告加以限制。"
+      }
+    ]
+  },
+  {
+    "word": "sedentary lifestyle",
+    "phonetic": "/ˈsedntri ˈlaɪfstaɪl/",
+    "explains": "【健康】n. 久坐不动的生活方式",
+    "examples": [
+      {
+        "english": "A sedentary lifestyle increases the risk of heart disease and obesity.",
+        "chinese": "久坐不动的生活方式会增加患心脏病和肥胖症的风险。"
+      }
+    ]
+  },
+  {
+    "word": "healthy lifestyle",
+    "phonetic": "/ˈhelθi ˈlaɪfstaɪl/",
+    "explains": "【健康】n. 健康的生活方式",
+    "examples": [
+      {
+        "english": "Regular sleep and outdoor activity are part of a healthy lifestyle.",
+        "chinese": "规律睡眠和户外活动是健康生活方式的一部分。"
+      }
+    ]
+  },
+  {
+    "word": "stress management",
+    "phonetic": "/ˈstres ˌmænɪdʒmənt/",
+    "explains": "【健康】n. 压力管理；压力调节",
+    "examples": [
+      {
+        "english": "Meditation and deep breathing are simple techniques for stress management.",
+        "chinese": "冥想和深呼吸是简单的压力管理方法。"
+      }
+    ]
+  },
+  {
+    "word": "burnout",
+    "phonetic": "/ˈbɜːnaʊt/",
+    "explains": "【健康】n. 身心疲惫；职业倦怠",
+    "examples": [
+      {
+        "english": "Taking regular breaks can prevent burnout among medical staff.",
+        "chinese": "定期休息能防止医护人员出现职业倦怠。"
+      }
+    ]
+  },
+  {
+    "word": "public health",
+    "phonetic": "/ˌpʌblɪk ˈhelθ/",
+    "explains": "【健康】n. 公共卫生",
+    "examples": [
+      {
+        "english": "Clean drinking water is one of the foundations of public health.",
+        "chinese": "清洁饮用水是公共卫生的基础之一。"
+      }
+    ]
+  },
+  {
+    "word": "healthcare system",
+    "phonetic": "/ˈhelθkeə ˌsɪstəm/",
+    "explains": "【健康】n. 医疗保健体系；医疗系统",
+    "examples": [
+      {
+        "english": "An efficient healthcare system ensures that rural patients receive timely treatment.",
+        "chinese": "高效的医疗保健体系能确保农村患者得到及时治疗。"
+      }
+    ]
+  },
+  {
+    "word": "medical treatment",
+    "phonetic": "/ˈmedɪkl ˈtriːtmənt/",
+    "explains": "【健康】n. 医疗；治疗手段",
+    "examples": [
+      {
+        "english": "Early medical treatment greatly improves recovery rates for this illness.",
+        "chinese": "及时的医疗干预能大幅提高这种疾病的康复率。"
+      }
+    ]
+  },
+  {
+    "word": "health insurance",
+    "phonetic": "/ˈhelθ ɪnˌʃʊərəns/",
+    "explains": "【健康】n. 健康保险；医疗保险",
+    "examples": [
+      {
+        "english": "Comprehensive health insurance protects families from huge hospital bills.",
+        "chinese": "全面的健康保险能保护家庭免于支付巨额住院费用。"
+      }
+    ]
+  },
+  {
+    "word": "preventive care",
+    "phonetic": "/prɪˈventɪv keə/",
+    "explains": "【健康】n. 预防保健；预防医疗",
+    "examples": [
+      {
+        "english": "Investing in preventive care is cheaper than treating advanced diseases.",
+        "chinese": "投资预防保健比治疗晚期疾病成本更低。"
+      }
+    ]
+  },
+  {
+    "word": "side effect",
+    "phonetic": "/ˈsaɪd ɪˌfekt/",
+    "explains": "【健康】n. 副作用",
+    "examples": [
+      {
+        "english": "Patients should report any serious side effect to their doctor immediately.",
+        "chinese": "患者一旦出现任何严重的副作用应立即告知医生。"
+      }
+    ]
+  },
+  {
+    "word": "infectious disease",
+    "phonetic": "/ɪnˈfekʃəs dɪˈziːz/",
+    "explains": "【健康】n. 传染病；感染性疾病",
+    "examples": [
+      {
+        "english": "Washing hands regularly helps stop the spread of an infectious disease.",
+        "chinese": "勤洗手有助于阻止传染病传播。"
+      }
+    ]
+  },
+  {
+    "word": "immune system",
+    "phonetic": "/ɪˈmjuːn ˌsɪstəm/",
+    "explains": "【健康】n. 免疫系统",
+    "examples": [
+      {
+        "english": "Adequate sleep supports a strong immune system in both children and adults.",
+        "chinese": "充足的睡眠有助于儿童和成人维持强健的免疫系统。"
+      }
+    ]
+  },
+  {
+    "word": "food safety",
+    "phonetic": "/ˈfuːd ˈseɪfti/",
+    "explains": "【健康】n. 食品安全",
+    "examples": [
+      {
+        "english": "Strict inspections of restaurants are vital for maintaining food safety.",
+        "chinese": "对餐馆的严格检查对维护食品安全至关重要。"
+      }
+    ]
+  },
+  {
+    "word": "processed food",
+    "phonetic": "/ˈprəʊsest fuːd/",
+    "explains": "【健康】n. 加工食品",
+    "examples": [
+      {
+        "english": "Some types of processed food contain high levels of salt and sugar.",
+        "chinese": "某些种类的加工食品含有高盐和高糖。"
+      }
+    ]
+  },
+  {
+    "word": "eating habits",
+    "phonetic": "/ˈiːtɪŋ ˈhæbɪts/",
+    "explains": "【健康】n. 饮食习惯",
+    "examples": [
+      {
+        "english": "Changing long-standing eating habits requires patience and consistent effort.",
+        "chinese": "改变长期形成的饮食习惯需要耐心和持之以恒的努力。"
+      }
+    ]
+  },
+  {
+    "word": "regular check-up",
+    "phonetic": "/ˌreɡjʊlə ˈtʃek ʌp/",
+    "explains": "【健康】n. 定期体检",
+    "examples": [
+      {
+        "english": "A regular check-up can detect high blood pressure before symptoms appear.",
+        "chinese": "定期体检能在症状出现前发现高血压。"
+      }
+    ]
+  },
+  {
+    "word": "psychological well-being",
+    "phonetic": "/ˌsaɪkəˈlɒdʒɪkl ˈwel biːɪŋ/",
+    "explains": "【健康】n. 心理福祉；心理健康状态",
+    "examples": [
+      {
+        "english": "Strong friendships contribute greatly to a person's psychological well-being.",
+        "chinese": "牢固的友谊对个人心理福祉贡献巨大。"
+      }
+    ]
+  },
+  {
+    "word": "substance abuse",
+    "phonetic": "/ˈsʌbstəns əˌbjuːs/",
+    "explains": "【健康】n. 药物滥用；物质滥用",
+    "examples": [
+      {
+        "english": "Specialized clinics offer counselling and treatment for substance abuse.",
+        "chinese": "专业诊所为药物滥用者提供咨询和治疗。"
+      }
+    ]
+  },
+  {
+    "word": "passive smoking",
+    "phonetic": "/ˌpæsɪv ˈsməʊkɪŋ/",
+    "explains": "【健康】n. 被动吸烟；吸二手烟",
+    "examples": [
+      {
+        "english": "Bans on smoking indoors protect workers from passive smoking.",
+        "chinese": "室内禁烟令保护劳动者免受二手烟危害。"
+      }
+    ]
+  },
+  {
+    "word": "life expectancy",
+    "phonetic": "/laɪf ɪkˈspektənsi/",
+    "explains": "【健康】n. 预期寿命；平均寿命",
+    "examples": [
+      {
+        "english": "Better nutrition and sanitation have raised life expectancy worldwide.",
+        "chinese": "更好的营养和卫生条件提高了全球人口的预期寿命。"
+      }
+    ]
+  },
+  {
+    "word": "traffic congestion",
+    "phonetic": "/ˈtræfɪk kənˈdʒestʃən/",
+    "explains": "【城市】n. 交通拥堵",
+    "examples": [
+      {
+        "english": "Building more ring roads alone cannot solve severe traffic congestion.",
+        "chinese": "仅靠修建更多环城道路无法解决严重的交通拥堵。"
+      }
+    ]
+  },
+  {
+    "word": "rush hour",
+    "phonetic": "/ˈrʌʃ aʊə/",
+    "explains": "【城市】n. 交通高峰期；上下班高峰",
+    "examples": [
+      {
+        "english": "Subway carriages are extremely crowded during the morning rush hour.",
+        "chinese": "早高峰期间地铁车厢异常拥挤。"
+      }
+    ]
+  },
+  {
+    "word": "urban planning",
+    "phonetic": "/ˈɜːbən ˈplænɪŋ/",
+    "explains": "【城市】n. 城市规划",
+    "examples": [
+      {
+        "english": "Careful urban planning creates compact neighbourhoods where shops are within walking distance.",
+        "chinese": "周密的城市规划能打造商店步行可达的紧凑社区。"
+      }
+    ]
+  },
+  {
+    "word": "high-rise building",
+    "phonetic": "/ˌhaɪ raɪz ˈbɪldɪŋ/",
+    "explains": "【城市】n. 高层建筑物",
+    "examples": [
+      {
+        "english": "A new high-rise building was constructed beside the railway station.",
+        "chinese": "火车站旁新建了一栋高层建筑物。"
+      }
+    ]
+  },
+  {
+    "word": "affordable housing",
+    "phonetic": "/əˈfɔːdəbl ˈhaʊzɪŋ/",
+    "explains": "【城市】n. 可负担住房；经济适用房",
+    "examples": [
+      {
+        "english": "Local councils must provide more affordable housing for young families.",
+        "chinese": "地方议会必须为年轻家庭提供更多可负担住房。"
+      }
+    ]
+  },
+  {
+    "word": "housing shortage",
+    "phonetic": "/ˈhaʊzɪŋ ˌʃɔːtɪdʒ/",
+    "explains": "【城市】n. 住房短缺",
+    "examples": [
+      {
+        "english": "The housing shortage in big cities has pushed rents sharply higher.",
+        "chinese": "大城市的住房短缺推高了租金，使其大幅上涨。"
+      }
+    ]
+  },
+  {
+    "word": "cost of living",
+    "phonetic": "/ˈkɒst əv ˈlɪvɪŋ/",
+    "explains": "【城市】n. 生活成本",
+    "examples": [
+      {
+        "english": "Rising energy bills have increased the cost of living for pensioners.",
+        "chinese": "上涨的能源账单增加了退休老人的生活成本。"
+      }
+    ]
+  },
+  {
+    "word": "quality of life",
+    "phonetic": "/ˈkwɒləti əv laɪf/",
+    "explains": "【城市】n. 生活质量",
+    "examples": [
+      {
+        "english": "Clean air and safe parks directly improve residents' quality of life.",
+        "chinese": "清洁的空气和安全的公园直接改善居民的生活质量。"
+      }
+    ]
+  },
+  {
+    "word": "living standards",
+    "phonetic": "/ˈlɪvɪŋ ˈstændədz/",
+    "explains": "【城市】n. 生活水平",
+    "examples": [
+      {
+        "english": "Higher wages have gradually raised living standards in the region.",
+        "chinese": "更高的工资逐步提高了该地区的生活水平。"
+      }
+    ]
+  },
+  {
+    "word": "public facilities",
+    "phonetic": "/ˈpʌblɪk fəˈsɪlətiz/",
+    "explains": "【城市】n. 公共设施",
+    "examples": [
+      {
+        "english": "Libraries and sports centres are important public facilities in any town.",
+        "chinese": "图书馆和体育中心是任何城镇重要的公共设施。"
+      }
+    ]
+  },
+  {
+    "word": "green space",
+    "phonetic": "/ˈɡriːn speɪs/",
+    "explains": "【城市】n. 绿地；城市绿化空间",
+    "examples": [
+      {
+        "english": "Access to green space helps city dwellers relax after a busy working day.",
+        "chinese": "能够使用绿地有助于城市居民在忙碌的工作日后放松身心。"
+      }
+    ]
+  },
+  {
+    "word": "bike lane",
+    "phonetic": "/ˈbaɪk leɪn/",
+    "explains": "【城市】n. 自行车道",
+    "examples": [
+      {
+        "english": "A protected bike lane was added along the main avenue to improve safety.",
+        "chinese": "主干道旁增设了一条有隔离保护的自行车道以提升安全性。"
+      }
+    ]
+  },
+  {
+    "word": "car ownership",
+    "phonetic": "/ˈkɑːr əʊnəʃɪp/",
+    "explains": "【城市】n. 汽车拥有量；私家车保有率",
+    "examples": [
+      {
+        "english": "Rapid growth in car ownership has put pressure on narrow city streets.",
+        "chinese": "汽车拥有量的快速增长给狭窄的城市街道带来了压力。"
+      }
+    ]
+  },
+  {
+    "word": "traffic jam",
+    "phonetic": "/ˈtræfɪk dʒæm/",
+    "explains": "【城市】n. 交通堵塞；堵车",
+    "examples": [
+      {
+        "english": "She arrived late for the interview because she was stuck in a traffic jam.",
+        "chinese": "她面试迟到了，因为遇上了交通堵塞。"
+      }
+    ]
+  },
+  {
+    "word": "rural area",
+    "phonetic": "/ˈrʊərəl ˈeəriə/",
+    "explains": "【城市】n. 农村地区；乡村地区",
+    "examples": [
+      {
+        "english": "Young doctors are offered bonuses to work in a remote rural area.",
+        "chinese": "年轻医生被提供补贴以鼓励其到偏远的农村地区工作。"
+      }
+    ]
+  },
+  {
+    "word": "urban area",
+    "phonetic": "/ˈɜːbən ˈeəriə/",
+    "explains": "【城市】n. 城市地区；城区",
+    "examples": [
+      {
+        "english": "More than half of the world's population now lives in an urban area.",
+        "chinese": "目前全球超过一半的人口生活在城市地区。"
+      }
+    ]
+  },
+  {
+    "word": "rural-urban migration",
+    "phonetic": "/ˌrʊərəl ˈɜːbən maɪˈɡreɪʃn/",
+    "explains": "【城市】n. 城乡迁移；农村人口向城市流动",
+    "examples": [
+      {
+        "english": "Rural-urban migration has changed the age structure of many farming villages.",
+        "chinese": "城乡迁移改变了许多农业村庄的人口年龄结构。"
+      }
+    ]
+  },
+  {
+    "word": "city council",
+    "phonetic": "/ˈsɪti ˈkaʊnsl/",
+    "explains": "【城市】n. 市议会；市政委员会",
+    "examples": [
+      {
+        "english": "The city council voted to build a new tram line through the eastern suburbs.",
+        "chinese": "市议会投票决定修建一条穿过东部郊区的新有轨电车线路。"
+      }
+    ]
+  },
+  {
+    "word": "local government",
+    "phonetic": "/ˈləʊkl ˈɡʌvənmənt/",
+    "explains": "【城市】n. 地方政府",
+    "examples": [
+      {
+        "english": "Local government funds are being used to repair old bridges and roads.",
+        "chinese": "地方政府资金正被用于修缮旧桥和道路。"
+      }
+    ]
+  },
+  {
+    "word": "civic engagement",
+    "phonetic": "/ˌsɪvɪk ɪnˈɡeɪdʒmənt/",
+    "explains": "【城市】n. 公民参与；社区公共事务参与",
+    "examples": [
+      {
+        "english": "Neighbourhood meetings encourage civic engagement among local residents.",
+        "chinese": "社区会议能促进当地居民参与公共事务。"
+      }
+    ]
+  },
+  {
+    "word": "housing estate",
+    "phonetic": "/ˈhaʊzɪŋ ɪˈsteɪt/",
+    "explains": "【城市】n. 住宅楼盘；大型住宅区",
+    "examples": [
+      {
+        "english": "A new housing estate with two thousand homes is planned near the river.",
+        "chinese": "河边计划建设一个拥有两千套住宅的新住宅楼盘。"
+      }
+    ]
+  },
+  {
+    "word": "historic preservation",
+    "phonetic": "/hɪˈstɒrɪk ˌprezəˈveɪʃn/",
+    "explains": "【城市】n. 历史建筑保护；古迹保存",
+    "examples": [
+      {
+        "english": "Balancing historic preservation with new development is a common urban challenge.",
+        "chinese": "在历史建筑保护与新开发之间取得平衡是城市面临的常见难题。"
+      }
+    ]
+  },
+  {
+    "word": "smart city",
+    "phonetic": "/ˈsmɑːt ˈsɪti/",
+    "explains": "【城市】n. 智慧城市",
+    "examples": [
+      {
+        "english": "A smart city uses sensor data to manage energy use and street lighting.",
+        "chinese": "智慧城市利用传感器数据来管理能源消耗和路灯照明。"
+      }
+    ]
+  },
+  {
+    "word": "noise pollution",
+    "phonetic": "/ˈnɔɪz pəˈluːʃn/",
+    "explains": "【城市】n. 噪音污染",
+    "examples": [
+      {
+        "english": "Double-glazed windows protect apartment residents from street noise pollution.",
+        "chinese": "双层玻璃窗能保护公寓居民免受街道噪音污染。"
+      }
+    ]
+  },
+  {
+    "word": "overpopulation",
+    "phonetic": "/ˌəʊvəˌpɒpjuˈleɪʃn/",
+    "explains": "【城市】n. 人口过多；人口过剩",
+    "examples": [
+      {
+        "english": "Overpopulation in certain megacities strains water supplies and public services.",
+        "chinese": "某些特大城市的过多人口给供水和公共服务带来沉重压力。"
+      }
+    ]
+  },
+  {
+    "word": "mass media",
+    "phonetic": "/ˌmæs ˈmiːdiə/",
+    "explains": "【媒体】n. 大众媒体；大众传媒",
+    "examples": [
+      {
+        "english": "Mass media play a powerful role in shaping public attitudes to health.",
+        "chinese": "大众媒体在塑造公众健康观念方面发挥着强大的作用。"
+      }
+    ]
+  },
+  {
+    "word": "news outlet",
+    "phonetic": "/ˈnjuːz ˌaʊtlet/",
+    "explains": "【媒体】n. 新闻机构；新闻媒体机构",
+    "examples": [
+      {
+        "english": "Readers should compare reports from more than one news outlet.",
+        "chinese": "读者应该对比多家新闻机构的报道。"
+      }
+    ]
+  },
+  {
+    "word": "fake news",
+    "phonetic": "/ˌfeɪk ˈnjuːz/",
+    "explains": "【媒体】n. 虚假新闻；假消息",
+    "examples": [
+      {
+        "english": "Fake news can spread quickly online before fact-checkers have time to respond.",
+        "chinese": "虚假新闻在事实核查人员作出反应前就能在网上迅速传播。"
+      }
+    ]
+  },
+  {
+    "word": "press freedom",
+    "phonetic": "/ˈpres ˌfriːdəm/",
+    "explains": "【媒体】n. 新闻自由；报刊自由",
+    "examples": [
+      {
+        "english": "Press freedom allows journalists to investigate wrongdoing without fear.",
+        "chinese": "新闻自由使记者能够无所畏惧地调查不当行为。"
+      }
+    ]
+  },
+  {
+    "word": "freedom of speech",
+    "phonetic": "/ˈfriːdəm əv spiːtʃ/",
+    "explains": "【媒体】n. 言论自由",
+    "examples": [
+      {
+        "english": "Freedom of speech does not mean that insults or threats are acceptable.",
+        "chinese": "言论自由并不意味着辱骂或威胁是可以接受的。"
+      }
+    ]
+  },
+  {
+    "word": "media coverage",
+    "phonetic": "/ˈmiːdiə ˌkʌvərɪdʒ/",
+    "explains": "【媒体】n. 媒体报道；新闻报导范围",
+    "examples": [
+      {
+        "english": "Extensive media coverage brought attention to the drought in eastern Africa.",
+        "chinese": "广泛的媒体报道让东非旱情受到了公众关注。"
+      }
+    ]
+  },
+  {
+    "word": "media literacy",
+    "phonetic": "/ˈmiːdiə ˈlɪtərəsi/",
+    "explains": "【媒体】n. 媒体素养",
+    "examples": [
+      {
+        "english": "Media literacy helps young people judge whether an online source is reliable.",
+        "chinese": "媒体素养有助于年轻人判断网络信息来源是否可靠。"
+      }
+    ]
+  },
+  {
+    "word": "advertising campaign",
+    "phonetic": "/ˈædvətaɪzɪŋ kæmˈpeɪn/",
+    "explains": "【媒体】n. 广告宣传活动",
+    "examples": [
+      {
+        "english": "The company launched an advertising campaign to promote its electric bicycles.",
+        "chinese": "该公司发起了一场广告宣传活动以推广其电动自行车。"
+      }
+    ]
+  },
+  {
+    "word": "targeted advertising",
+    "phonetic": "/ˈtɑːɡɪtɪd ˈædvətaɪzɪŋ/",
+    "explains": "【媒体】n. 定向广告；精准投放广告",
+    "examples": [
+      {
+        "english": "Targeted advertising shows users products based on their browsing history.",
+        "chinese": "定向广告根据用户的浏览历史向其展示商品。"
+      }
+    ]
+  },
+  {
+    "word": "celebrity endorsement",
+    "phonetic": "/səˈlebrəti ɪnˈdɔːsmənt/",
+    "explains": "【媒体】n. 名人代言；明星背书",
+    "examples": [
+      {
+        "english": "A celebrity endorsement can boost sales, but it may also mislead consumers.",
+        "chinese": "名人代言可以提升销量，但也可能误导消费者。"
+      }
+    ]
+  },
+  {
+    "word": "consumerism",
+    "phonetic": "/kənˈsjuːmərɪzəm/",
+    "explains": "【媒体】n. 消费主义；消费至上观念",
+    "examples": [
+      {
+        "english": "Some critics argue that modern festivals have been overtaken by consumerism.",
+        "chinese": "一些批评者认为现代节庆已被消费主义占据。"
+      }
+    ]
+  },
+  {
+    "word": "brand loyalty",
+    "phonetic": "/ˈbrænd ˈlɔɪəlti/",
+    "explains": "【媒体】n. 品牌忠诚度",
+    "examples": [
+      {
+        "english": "Consistently good service helps a business build strong brand loyalty.",
+        "chinese": "始终如一的良好服务有助于企业建立高度的品牌忠诚度。"
+      }
+    ]
+  },
+  {
+    "word": "public opinion",
+    "phonetic": "/ˌpʌblɪk əˈpɪnjən/",
+    "explains": "【媒体】n. 公众舆论；民意",
+    "examples": [
+      {
+        "english": "Public opinion shifted in favour of stricter environmental regulations.",
+        "chinese": "公众舆论转向支持更严格的环境法规。"
+      }
+    ]
+  },
+  {
+    "word": "online anonymity",
+    "phonetic": "/ˌɒnlaɪn ˌænəˈnɪməti/",
+    "explains": "【媒体】n. 网络匿名性",
+    "examples": [
+      {
+        "english": "Online anonymity encourages honest discussion but can also enable rude behaviour.",
+        "chinese": "网络匿名性能促进坦诚讨论，但也可能助长无礼言行。"
+      }
+    ]
+  },
+  {
+    "word": "cybercrime",
+    "phonetic": "/ˈsaɪbəkraɪm/",
+    "explains": "【媒体】n. 网络犯罪",
+    "examples": [
+      {
+        "english": "International police agencies work together to combat cross-border cybercrime.",
+        "chinese": "国际警察机构携手合作打击跨境网络犯罪。"
+      }
+    ]
+  },
+  {
+    "word": "live streaming",
+    "phonetic": "/ˈlaɪv ˈstriːmɪŋ/",
+    "explains": "【媒体】n. 直播；实时流媒体播放",
+    "examples": [
+      {
+        "english": "Musicians use live streaming to perform for fans in different countries.",
+        "chinese": "音乐人利用直播为不同国家的歌迷表演。"
+      }
+    ]
+  },
+  {
+    "word": "social networking site",
+    "phonetic": "/ˌsəʊʃl ˈnetwɜːkɪŋ saɪt/",
+    "explains": "【媒体】n. 社交网站；社交网络站点",
+    "examples": [
+      {
+        "english": "She reconnected with her former classmates through a social networking site.",
+        "chinese": "她通过一个社交网站重新联系上了以前的同学。"
+      }
+    ]
+  },
+  {
+    "word": "smartphone addiction",
+    "phonetic": "/ˈsmɑːtfəʊn əˈdɪkʃn/",
+    "explains": "【媒体】n. 智能手机成瘾",
+    "examples": [
+      {
+        "english": "Smartphone addiction can interfere with teenagers' sleep and concentration.",
+        "chinese": "智能手机成瘾会干扰青少年的睡眠和注意力。"
+      }
+    ]
+  },
+  {
+    "word": "reality TV",
+    "phonetic": "/riˈæləti ˌtiːˈviː/",
+    "explains": "【媒体】n. 真人秀电视节目",
+    "examples": [
+      {
+        "english": "Reality TV programmes often attract huge audiences in the evening.",
+        "chinese": "真人秀电视节目在晚上经常吸引庞大的观众群。"
+      }
+    ]
+  },
+  {
+    "word": "box office",
+    "phonetic": "/ˈbɒks ˌɒfɪs/",
+    "explains": "【媒体】n. 票房；售票处",
+    "examples": [
+      {
+        "english": "The historical drama was a surprise success at the box office.",
+        "chinese": "这部历史剧在票房上取得了出人意料的成功。"
+      }
+    ]
+  },
+  {
+    "word": "film industry",
+    "phonetic": "/ˈfɪlm ˈɪndəstri/",
+    "explains": "【媒体】n. 电影产业",
+    "examples": [
+      {
+        "english": "Tax incentives help local towns attract productions from the film industry.",
+        "chinese": "税收优惠有助于地方城镇吸引电影产业剧组前来拍摄。"
+      }
+    ]
+  },
+  {
+    "word": "citizen journalism",
+    "phonetic": "/ˌsɪtɪzn ˈdʒɜːnəlɪzəm/",
+    "explains": "【媒体】n. 公民新闻",
+    "examples": [
+      {
+        "english": "Citizen journalism allows ordinary people to report events from their neighbourhoods.",
+        "chinese": "公民新闻让普通民众能够报道所在社区发生的事件。"
+      }
+    ]
+  },
+  {
+    "word": "media bias",
+    "phonetic": "/ˈmiːdiə ˌbaɪəs/",
+    "explains": "【媒体】n. 媒体偏见；报道倾向性",
+    "examples": [
+      {
+        "english": "Critical readers learn to recognize media bias in political reporting.",
+        "chinese": "善于思考的读者能学会识别政治报道中的媒体偏见。"
+      }
+    ]
+  },
+  {
+    "word": "copyright infringement",
+    "phonetic": "/ˈkɒpiraɪt ɪnˈfrɪndʒmənt/",
+    "explains": "【媒体】n. 版权侵权；侵犯著作权",
+    "examples": [
+      {
+        "english": "Uploading entire paid films without permission is a form of copyright infringement.",
+        "chinese": "未经许可上传整部付费电影属于版权侵权。"
+      }
+    ]
+  },
+  {
+    "word": "intellectual property",
+    "phonetic": "/ˌɪntəˈlektʃuəl ˈprɒpəti/",
+    "explains": "【媒体】n. 知识产权",
+    "examples": [
+      {
+        "english": "Strong protection of intellectual property encourages companies to invest in research.",
+        "chinese": "有力的知识产权保护能鼓励企业投资研发。"
+      }
+    ]
+  },
+  {
+    "word": "cultural diversity",
+    "phonetic": "/ˌkʌltʃərəl daɪˈvɜːsəti/",
+    "explains": "【文化】n. 文化多样性",
+    "examples": [
+      {
+        "english": "Cultural diversity enriches a city with different cuisines, music and art forms.",
+        "chinese": "文化多样性以不同的美食、音乐和艺术形式丰富了一座城市。"
+      }
+    ]
+  },
+  {
+    "word": "cultural identity",
+    "phonetic": "/ˈkʌltʃərəl aɪˈdentəti/",
+    "explains": "【文化】n. 文化认同；文化身份",
+    "examples": [
+      {
+        "english": "Festivals and traditional stories help young people maintain a strong cultural identity.",
+        "chinese": "节庆与传统故事有助于年轻人保持强烈的文化认同。"
+      }
+    ]
+  },
+  {
+    "word": "cultural exchange",
+    "phonetic": "/ˈkʌltʃərəl ɪksˈtʃeɪndʒ/",
+    "explains": "【文化】n. 文化交流",
+    "examples": [
+      {
+        "english": "Student exchange programmes promote cultural exchange between the two nations.",
+        "chinese": "学生交流项目促进了两国之间的文化交流。"
+      }
+    ]
+  },
+  {
+    "word": "cultural heritage",
+    "phonetic": "/ˈkʌltʃərəl ˈherɪtɪdʒ/",
+    "explains": "【文化】n. 文化遗产",
+    "examples": [
+      {
+        "english": "Ancient temples and traditional crafts are part of our shared cultural heritage.",
+        "chinese": "古代寺庙与传统手工艺是我们共同文化遗产的一部分。"
+      }
+    ]
+  },
+  {
+    "word": "cultural assimilation",
+    "phonetic": "/ˈkʌltʃərəl əˌsɪməˈleɪʃn/",
+    "explains": "【文化】n. 文化同化",
+    "examples": [
+      {
+        "english": "Pressure for rapid cultural assimilation may cause minority groups to lose traditions.",
+        "chinese": "要求快速文化同化的压力可能导致少数群体失去传统。"
+      }
+    ]
+  },
+  {
+    "word": "traditional values",
+    "phonetic": "/trəˈdɪʃənl ˈvæljuːz/",
+    "explains": "【文化】n. 传统价值观",
+    "examples": [
+      {
+        "english": "Respect for elders is one of the traditional values emphasized in many families.",
+        "chinese": "尊老是许多家庭强调的传统价值观之一。"
+      }
+    ]
+  },
+  {
+    "word": "folk art",
+    "phonetic": "/ˈfəʊk ɑːt/",
+    "explains": "【文化】n. 民间艺术",
+    "examples": [
+      {
+        "english": "Local artists are teaching young people folk art such as paper cutting.",
+        "chinese": "当地艺术家正在向年轻人传授剪纸等民间艺术。"
+      }
+    ]
+  },
+  {
+    "word": "performing arts",
+    "phonetic": "/pəˈfɔːmɪŋ ɑːts/",
+    "explains": "【文化】n. 表演艺术（音乐、舞蹈、戏剧等）",
+    "examples": [
+      {
+        "english": "Government grants support theatres and dance companies in the performing arts.",
+        "chinese": "政府拨款资助表演艺术领域的剧院和舞蹈团。"
+      }
+    ]
+  },
+  {
+    "word": "fine arts",
+    "phonetic": "/ˌfaɪn ˈɑːts/",
+    "explains": "【文化】n. 美术；纯艺术（绘画、雕塑等）",
+    "examples": [
+      {
+        "english": "The city's museum holds an impressive collection of European fine arts.",
+        "chinese": "该市博物馆收藏了一批令人印象深刻的欧洲美术作品。"
+      }
+    ]
+  },
+  {
+    "word": "contemporary art",
+    "phonetic": "/kənˈtemprərɪ ˈɑːt/",
+    "explains": "【文化】n. 当代艺术",
+    "examples": [
+      {
+        "english": "Contemporary art often challenges viewers to question familiar ideas.",
+        "chinese": "当代艺术常常促使观者质疑习以为常的观念。"
+      }
+    ]
+  },
+  {
+    "word": "native language",
+    "phonetic": "/ˈneɪtɪv ˈlæŋɡwɪdʒ/",
+    "explains": "【文化】n. 母语；本族语",
+    "examples": [
+      {
+        "english": "Children usually learn grammar most easily when it relates to their native language.",
+        "chinese": "当语法与其母语相关联时，儿童通常学得最容易。"
+      }
+    ]
+  },
+  {
+    "word": "language acquisition",
+    "phonetic": "/ˈlæŋɡwɪdʒ ˌækwɪˈzɪʃn/",
+    "explains": "【文化】n. 语言习得",
+    "examples": [
+      {
+        "english": "Regular conversation with native speakers speeds up second language acquisition.",
+        "chinese": "与母语者定期交流能加快第二语言的习得。"
+      }
+    ]
+  },
+  {
+    "word": "bilingual education",
+    "phonetic": "/ˌbaɪˈlɪŋɡwəl edʒuˈkeɪʃn/",
+    "explains": "【文化】n. 双语教育",
+    "examples": [
+      {
+        "english": "Bilingual education allows students to develop fluency in both languages.",
+        "chinese": "双语教育能让学生同时流利掌握两种语言。"
+      }
+    ]
+  },
+  {
+    "word": "endangered language",
+    "phonetic": "/ɪnˈdeɪndʒəd ˈlæŋɡwɪdʒ/",
+    "explains": "【文化】n. 濒危语言",
+    "examples": [
+      {
+        "english": "Linguists record spoken stories to preserve every endangered language they can find.",
+        "chinese": "语言学家记录口述故事以保存他们能够找到的每一种濒危语言。"
+      }
+    ]
+  },
+  {
+    "word": "linguistic diversity",
+    "phonetic": "/lɪŋˈɡwɪstɪk daɪˈvɜːsəti/",
+    "explains": "【文化】n. 语言多样性",
+    "examples": [
+      {
+        "english": "Mountain regions often show remarkable linguistic diversity within short distances.",
+        "chinese": "山区往往在很短的距离内就展现出惊人的语言多样性。"
+      }
+    ]
+  },
+  {
+    "word": "cross-cultural communication",
+    "phonetic": "/ˌkrɒs ˈkʌltʃərəl kəˌmjuːnɪˈkeɪʃn/",
+    "explains": "【文化】n. 跨文化交流；跨文化交际",
+    "examples": [
+      {
+        "english": "Training in cross-cultural communication helps managers avoid misunderstandings abroad.",
+        "chinese": "跨文化交流培训能帮助管理者避免在海外产生误解。"
+      }
+    ]
+  },
+  {
+    "word": "intangible cultural heritage",
+    "phonetic": "/ɪnˈtændʒəbl ˈkʌltʃərəl ˈherɪtɪdʒ/",
+    "explains": "【文化】n. 非物质文化遗产",
+    "examples": [
+      {
+        "english": "Traditional festivals and oral epics are listed as intangible cultural heritage.",
+        "chinese": "传统节庆和口头史诗被列为非物质文化遗产。"
+      }
+    ]
+  },
+  {
+    "word": "historical monument",
+    "phonetic": "/hɪˈstɒrɪkl ˈmɒnjumənt/",
+    "explains": "【文化】n. 历史纪念碑；古迹",
+    "examples": [
+      {
+        "english": "Visitors must not climb on the stone carvings around the historical monument.",
+        "chinese": "游客不得攀爬历史纪念碑周围的石雕。"
+      }
+    ]
+  },
+  {
+    "word": "world heritage site",
+    "phonetic": "/ˈwɜːld ˈherɪtɪdʒ saɪt/",
+    "explains": "【文化】n. 世界遗产地",
+    "examples": [
+      {
+        "english": "Being listed as a world heritage site attracts both funding and tourists.",
+        "chinese": "被列为世界遗产地既能吸引资金，也能吸引游客。"
+      }
+    ]
+  },
+  {
+    "word": "museum exhibition",
+    "phonetic": "/mjuˈziːəm ˌeksɪˈbɪʃn/",
+    "explains": "【文化】n. 博物馆展览",
+    "examples": [
+      {
+        "english": "The museum exhibition displays pottery dating back three thousand years.",
+        "chinese": "这场博物馆展览展出了距今三千年前的陶器。"
+      }
+    ]
+  },
+  {
+    "word": "art gallery",
+    "phonetic": "/ˈɑːt ˌɡæləri/",
+    "explains": "【文化】n. 美术馆；画廊",
+    "examples": [
+      {
+        "english": "A contemporary art gallery opened inside a converted railway warehouse.",
+        "chinese": "一家当代艺术画廊在一座改造后的铁路仓库里开业了。"
+      }
+    ]
+  },
+  {
+    "word": "classical music",
+    "phonetic": "/ˈklæsɪkl ˈmjuːzɪk/",
+    "explains": "【文化】n. 古典音乐",
+    "examples": [
+      {
+        "english": "Free concerts in the park introduce classical music to new audiences.",
+        "chinese": "公园里的免费音乐会向新观众介绍古典音乐。"
+      }
+    ]
+  },
+  {
+    "word": "street art",
+    "phonetic": "/ˈstriːt ɑːt/",
+    "explains": "【文化】n. 街头艺术",
+    "examples": [
+      {
+        "english": "Colourful street art has transformed dull concrete walls into a tourist attraction.",
+        "chinese": "色彩鲜艳的街头艺术把沉闷的水泥墙变成了旅游景点。"
+      }
+    ]
+  },
+  {
+    "word": "ancient civilization",
+    "phonetic": "/ˈeɪnʃənt ˌsɪvəlaɪˈzeɪʃn/",
+    "explains": "【文化】n. 古代文明",
+    "examples": [
+      {
+        "english": "Archaeologists discovered irrigation channels built by an ancient civilization.",
+        "chinese": "考古学家发现了一个古代文明修建的灌溉水渠。"
+      }
+    ]
+  },
+  {
+    "word": "oral tradition",
+    "phonetic": "/ˌɔːrəl trəˈdɪʃn/",
+    "explains": "【文化】n. 口头传统；口述传统",
+    "examples": [
+      {
+        "english": "Before writing was common, history was preserved through an oral tradition of storytelling.",
+        "chinese": "在文字普及之前，历史通过讲故事的口述传统得以保存。"
+      }
+    ]
+  },
+  {
+    "word": "economic growth",
+    "phonetic": "/ˌiːkəˈnɒmɪk ɡrəʊθ/",
+    "explains": "【经济】n. 经济增长",
+    "examples": [
+      {
+        "english": "Sustained economic growth depends on innovation, education and stable institutions.",
+        "chinese": "持续的经济增长取决于创新、教育和稳定的制度。"
+      }
+    ]
+  },
+  {
+    "word": "economic development",
+    "phonetic": "/ˌiːkəˈnɒmɪk dɪˈveləpmənt/",
+    "explains": "【经济】n. 经济发展",
+    "examples": [
+      {
+        "english": "Better rural roads support economic development by linking farms to markets.",
+        "chinese": "更好的乡村道路把农场与市场连接起来，从而促进经济发展。"
+      }
+    ]
+  },
+  {
+    "word": "economic crisis",
+    "phonetic": "/ˌiːkəˈnɒmɪk ˈkraɪsɪs/",
+    "explains": "【经济】n. 经济危机",
+    "examples": [
+      {
+        "english": "During an economic crisis, governments often increase spending to create jobs.",
+        "chinese": "在经济危机期间，政府常常增加支出以创造就业。"
+      }
+    ]
+  },
+  {
+    "word": "financial literacy",
+    "phonetic": "/faɪˈnænʃl ˈlɪtərəsi/",
+    "explains": "【经济】n. 金融素养；理财知识",
+    "examples": [
+      {
+        "english": "Financial literacy courses teach students how to budget and avoid high-interest debt.",
+        "chinese": "金融素养课程教学生如何制定预算并避免高息债务。"
+      }
+    ]
+  },
+  {
+    "word": "supply and demand",
+    "phonetic": "/səˌplaɪ ənd dɪˈmɑːnd/",
+    "explains": "【经济】n. 供求关系；供给与需求",
+    "examples": [
+      {
+        "english": "Prices for fresh fruit vary with seasonal changes in supply and demand.",
+        "chinese": "鲜果价格随季节性的供求变化而波动。"
+      }
+    ]
+  },
+  {
+    "word": "free trade",
+    "phonetic": "/ˈfriː ˈtreɪd/",
+    "explains": "【经济】n. 自由贸易",
+    "examples": [
+      {
+        "english": "Supporters of free trade argue that lower tariffs benefit consumers.",
+        "chinese": "自由贸易的支持者认为降低关税有利于消费者。"
+      }
+    ]
+  },
+  {
+    "word": "trade barrier",
+    "phonetic": "/ˈtreɪd ˌbæriə/",
+    "explains": "【经济】n. 贸易壁垒",
+    "examples": [
+      {
+        "english": "Removing a trade barrier can make imported goods cheaper in local shops.",
+        "chinese": "消除贸易壁垒能使进口商品在本地商店里更便宜。"
+      }
+    ]
+  },
+  {
+    "word": "international trade",
+    "phonetic": "/ˌɪntəˈnæʃnəl ˈtreɪd/",
+    "explains": "【经济】n. 国际贸易",
+    "examples": [
+      {
+        "english": "Ports play a central role in facilitating international trade between continents.",
+        "chinese": "港口在促进各大洲之间的国际贸易中发挥着核心作用。"
+      }
+    ]
+  },
+  {
+    "word": "foreign investment",
+    "phonetic": "/ˈfɒrən ɪnˈvestmənt/",
+    "explains": "【经济】n. 外国投资；外资",
+    "examples": [
+      {
+        "english": "Stable regulations attract foreign investment into renewable energy projects.",
+        "chinese": "稳定的法规能吸引外国投资进入可再生能源项目。"
+      }
+    ]
+  },
+  {
+    "word": "foreign exchange",
+    "phonetic": "/ˈfɒrən ɪksˈtʃeɪndʒ/",
+    "explains": "【经济】n. 外汇；国际汇兑",
+    "examples": [
+      {
+        "english": "Tourism brings foreign exchange into countries with few industrial exports.",
+        "chinese": "旅游业为工业出口较少的国家带来外汇收入。"
+      }
+    ]
+  },
+  {
+    "word": "exchange rate",
+    "phonetic": "/ɪksˈtʃeɪndʒ reɪt/",
+    "explains": "【经济】n. 汇率；兑换率",
+    "examples": [
+      {
+        "english": "A favourable exchange rate makes overseas holidays cheaper for travellers.",
+        "chinese": "有利的汇率让旅行者的海外度假变得更便宜。"
+      }
+    ]
+  },
+  {
+    "word": "interest rate",
+    "phonetic": "/ˈɪntrəst reɪt/",
+    "explains": "【经济】n. 利率",
+    "examples": [
+      {
+        "english": "When the central bank raises the interest rate, borrowing becomes more expensive.",
+        "chinese": "当中央银行提高利率时，借贷成本就会上升。"
+      }
+    ]
+  },
+  {
+    "word": "central bank",
+    "phonetic": "/ˈsentrəl ˈbæŋk/",
+    "explains": "【经济】n. 中央银行",
+    "examples": [
+      {
+        "english": "The central bank is responsible for issuing currency and controlling inflation.",
+        "chinese": "中央银行负责发行货币和控制通货膨胀。"
+      }
+    ]
+  },
+  {
+    "word": "small business",
+    "phonetic": "/ˈsmɔːl ˈbɪznəs/",
+    "explains": "【经济】n. 小型企业；小生意",
+    "examples": [
+      {
+        "english": "A small business often needs a loan to buy its first delivery van.",
+        "chinese": "小型企业通常需要贷款来购买第一辆送货面包车。"
+      }
+    ]
+  },
+  {
+    "word": "start-up",
+    "phonetic": "/ˈstɑːt ʌp/",
+    "explains": "【经济】n. 初创企业；新创办的公司",
+    "examples": [
+      {
+        "english": "The young founders worked day and night to keep their technology start-up alive.",
+        "chinese": "年轻的创始人们日夜工作以维持他们的科技初创企业运转。"
+      }
+    ]
+  },
+  {
+    "word": "market share",
+    "phonetic": "/ˈmɑːkɪt ʃeə/",
+    "explains": "【经济】n. 市场份额",
+    "examples": [
+      {
+        "english": "The new smartphone brand quickly gained market share among young buyers.",
+        "chinese": "这个新的智能手机品牌在年轻买家中迅速赢得了市场份额。"
+      }
+    ]
+  },
+  {
+    "word": "consumer behaviour",
+    "phonetic": "/kənˈsjuːmə bɪˈheɪvjə/",
+    "explains": "【经济】n. 消费者行为",
+    "examples": [
+      {
+        "english": "Online reviews strongly influence consumer behaviour when choosing restaurants.",
+        "chinese": "选择餐馆时，网络点评对消费行为有很大影响。"
+      }
+    ]
+  },
+  {
+    "word": "online marketing",
+    "phonetic": "/ˌɒnlaɪn ˈmɑːkɪtɪŋ/",
+    "explains": "【经济】n. 网络营销；线上推广",
+    "examples": [
+      {
+        "english": "Effective online marketing helps small shops reach customers nationwide.",
+        "chinese": "有效的网络营销能帮助小商店触达全国顾客。"
+      }
+    ]
+  },
+  {
+    "word": "job market",
+    "phonetic": "/ˈdʒɒb ˈmɑːkɪt/",
+    "explains": "【经济】n. 就业市场；劳动力市场",
+    "examples": [
+      {
+        "english": "Graduates with digital skills have a clear advantage in the job market.",
+        "chinese": "掌握数字技能的毕业生在就业市场中具有明显的优势。"
+      }
+    ]
+  },
+  {
+    "word": "labor force",
+    "phonetic": "/ˈleɪbə fɔːs/",
+    "explains": "【经济】n. 劳动力；劳动人口",
+    "examples": [
+      {
+        "english": "An ageing society faces a shrinking labor force and fewer young taxpayers.",
+        "chinese": "老龄化社会面临劳动力缩减以及年轻纳税人减少的问题。"
+      }
+    ]
+  },
+  {
+    "word": "minimum wage",
+    "phonetic": "/ˌmɪnɪməm ˈweɪdʒ/",
+    "explains": "【经济】n. 最低工资",
+    "examples": [
+      {
+        "english": "Raising the minimum wage aims to improve living conditions for low-paid workers.",
+        "chinese": "提高最低工资旨在改善低薪劳动者的生活条件。"
+      }
+    ]
+  },
+  {
+    "word": "income inequality",
+    "phonetic": "/ˈɪnkʌm ˌɪnɪˈkwɒləti/",
+    "explains": "【经济】n. 收入不平等；收入差距",
+    "examples": [
+      {
+        "english": "Progressive taxation is often proposed as a way to reduce income inequality.",
+        "chinese": "累进税制常被提议作为缩小收入不平等的途径。"
+      }
+    ]
+  },
+  {
+    "word": "poverty line",
+    "phonetic": "/ˈpɒvəti laɪn/",
+    "explains": "【经济】n. 贫困线；贫穷线",
+    "examples": [
+      {
+        "english": "Millions of households still live just above the official poverty line.",
+        "chinese": "数以百万计的家庭仍生活在略高于官方贫困线的水平。"
+      }
+    ]
+  },
+  {
+    "word": "economic sanctions",
+    "phonetic": "/ˌiːkəˈnɒmɪk ˈsæŋkʃnz/",
+    "explains": "【经济】n. 经济制裁",
+    "examples": [
+      {
+        "english": "Economic sanctions can restrict trade and limit access to foreign banking systems.",
+        "chinese": "经济制裁能限制贸易并阻断获取外国银行体系的渠道。"
+      }
+    ]
+  },
+  {
+    "word": "gross domestic product",
+    "phonetic": "/ˌɡrəʊs dəˈmestɪk ˈprɒdʌkt/",
+    "explains": "【经济】n. 国内生产总值（GDP）",
+    "examples": [
+      {
+        "english": "Gross domestic product measures the total value of goods and services produced domestically.",
+        "chinese": "国内生产总值衡量一国国内生产的商品和服务的总价值。"
+      }
+    ]
+  },
+  {
+    "word": "crime rate",
+    "phonetic": "/ˈkraɪm reɪt/",
+    "explains": "【法律】n. 犯罪率",
+    "examples": [
+      {
+        "english": "Better street lighting and youth programmes helped lower the local crime rate.",
+        "chinese": "更好的街道照明和青少年项目帮助降低了当地犯罪率。"
+      }
+    ]
+  },
+  {
+    "word": "juvenile delinquency",
+    "phonetic": "/ˌdʒuːvənaɪl dɪˈlɪŋkwənsi/",
+    "explains": "【法律】n. 青少年犯罪；少年违法行为",
+    "examples": [
+      {
+        "english": "Family support and school counselling are vital in preventing juvenile delinquency.",
+        "chinese": "家庭支持和学校心理辅导对预防青少年犯罪至关重要。"
+      }
+    ]
+  },
+  {
+    "word": "violent crime",
+    "phonetic": "/ˈvaɪələnt kraɪm/",
+    "explains": "【法律】n. 暴力犯罪",
+    "examples": [
+      {
+        "english": "The new police strategy focuses on reducing violent crime in city centres.",
+        "chinese": "新的警务策略侧重于减少市中心的暴力犯罪。"
+      }
+    ]
+  },
+  {
+    "word": "petty crime",
+    "phonetic": "/ˈpeti kraɪm/",
+    "explains": "【法律】n. 轻微犯罪；小偷小摸行为",
+    "examples": [
+      {
+        "english": "Pickpocketing and shoplifting are common forms of petty crime in crowded markets.",
+        "chinese": "扒窃和商店盗窃是拥挤市场中常见的轻微犯罪。"
+      }
+    ]
+  },
+  {
+    "word": "organized crime",
+    "phonetic": "/ˈɔːɡənaɪzd kraɪm/",
+    "explains": "【法律】n. 有组织犯罪；团伙犯罪",
+    "examples": [
+      {
+        "english": "Cross-border police cooperation is essential to dismantle organized crime networks.",
+        "chinese": "跨境警务合作对于摧毁有组织犯罪网络至关重要。"
+      }
+    ]
+  },
+  {
+    "word": "white-collar crime",
+    "phonetic": "/ˌwaɪt ˈkɒlə kraɪm/",
+    "explains": "【法律】n. 白领犯罪（金融、职务类犯罪）",
+    "examples": [
+      {
+        "english": "Embezzlement and fraud are serious forms of white-collar crime.",
+        "chinese": "挪用公款和诈骗都是严重的白领犯罪形式。"
+      }
+    ]
+  },
+  {
+    "word": "street crime",
+    "phonetic": "/ˈstriːt kraɪm/",
+    "explains": "【法律】n. 街头犯罪",
+    "examples": [
+      {
+        "english": "Regular foot patrols can reassure residents worried about street crime.",
+        "chinese": "定期徒步巡逻能让担心街头犯罪的居民安心。"
+      }
+    ]
+  },
+  {
+    "word": "capital punishment",
+    "phonetic": "/ˌkæpɪtl ˈpʌnɪʃmənt/",
+    "explains": "【法律】n. 死刑；极刑",
+    "examples": [
+      {
+        "english": "Many countries have abolished capital punishment due to concerns about wrongful convictions.",
+        "chinese": "出于对冤假错案的担忧，许多国家已废除死刑。"
+      }
+    ]
+  },
+  {
+    "word": "life imprisonment",
+    "phonetic": "/ˈlaɪf ɪmˈprɪznmənt/",
+    "explains": "【法律】n. 终身监禁；无期徒刑",
+    "examples": [
+      {
+        "english": "The judge sentenced the offender to life imprisonment without parole.",
+        "chinese": "法官判处该罪犯终身监禁且不得假释。"
+      }
+    ]
+  },
+  {
+    "word": "prison sentence",
+    "phonetic": "/ˈprɪzn ˈsentəns/",
+    "explains": "【法律】n. 监禁刑期；徒刑判决",
+    "examples": [
+      {
+        "english": "He received a five-year prison sentence for his involvement in the robbery.",
+        "chinese": "他因参与这起抢劫案被判处五年监禁刑期。"
+      }
+    ]
+  },
+  {
+    "word": "community service",
+    "phonetic": "/kəˈmjuːnəti ˈsɜːvɪs/",
+    "explains": "【法律】n. 社区服务（刑罚或公益活动）",
+    "examples": [
+      {
+        "english": "For minor offences, courts sometimes order unpaid community service instead of jail.",
+        "chinese": "对于轻微违法，法院有时会判处无偿社区服务以代替监禁。"
+      }
+    ]
+  },
+  {
+    "word": "criminal record",
+    "phonetic": "/ˈkrɪmɪnl ˈrekɔːd/",
+    "explains": "【法律】n. 犯罪记录；前科",
+    "examples": [
+      {
+        "english": "A criminal record can make it difficult for someone to find employment.",
+        "chinese": "有犯罪记录会让一个人很难找到工作。"
+      }
+    ]
+  },
+  {
+    "word": "reoffend",
+    "phonetic": "/ˌriːəˈfend/",
+    "explains": "【法律】v. 再犯；再次犯罪",
+    "examples": [
+      {
+        "english": "Ex-prisoners with stable jobs and housing are less likely to reoffend.",
+        "chinese": "拥有稳定工作和住所的刑满释放人员再次犯罪的可能性更低。"
+      }
+    ]
+  },
+  {
+    "word": "prison reform",
+    "phonetic": "/ˈprɪzn rɪˈfɔːm/",
+    "explains": "【法律】n. 监狱改革",
+    "examples": [
+      {
+        "english": "Prison reform advocates argue that education reduces the cycle of reoffending.",
+        "chinese": "监狱改革倡导者认为教育能减少再犯罪的循环。"
+      }
+    ]
+  },
+  {
+    "word": "law enforcement",
+    "phonetic": "/ˈlɔː ɪnˈfɔːsmənt/",
+    "explains": "【法律】n. 执法；执法机构",
+    "examples": [
+      {
+        "english": "Modern technology provides law enforcement with new tools to track financial fraud.",
+        "chinese": "现代科技为执法机构提供了追踪金融诈骗的新工具。"
+      }
+    ]
+  },
+  {
+    "word": "police officer",
+    "phonetic": "/pəˈliːs ˈɒfɪsə/",
+    "explains": "【法律】n. 警察；警员",
+    "examples": [
+      {
+        "english": "A police officer directed traffic while the ambulance drove through the intersection.",
+        "chinese": "救护车驶过十字路口时，一名警察在指挥交通。"
+      }
+    ]
+  },
+  {
+    "word": "rule of law",
+    "phonetic": "/ˌruːl əv ˈlɔː/",
+    "explains": "【法律】n. 法治；法律至上原则",
+    "examples": [
+      {
+        "english": "Under the rule of law, nobody is above the courts or the constitution.",
+        "chinese": "在法治原则下，任何人都不凌驾于法院或宪法之上。"
+      }
+    ]
+  },
+  {
+    "word": "human rights",
+    "phonetic": "/ˌhjuːmən ˈraɪts/",
+    "explains": "【法律】n. 人权",
+    "examples": [
+      {
+        "english": "International treaties protect basic human rights regardless of nationality.",
+        "chinese": "国际条约不分国籍地保护基本人权。"
+      }
+    ]
+  },
+  {
+    "word": "civil rights",
+    "phonetic": "/ˌsɪvl ˈraɪts/",
+    "explains": "【法律】n. 公民权利",
+    "examples": [
+      {
+        "english": "Campaigners marched peacefully to demand equal civil rights for all citizens.",
+        "chinese": "活动人士举行和平游行，要求全体公民享有平等的公民权利。"
+      }
+    ]
+  },
+  {
+    "word": "legal aid",
+    "phonetic": "/ˈliːɡl eɪd/",
+    "explains": "【法律】n. 法律援助",
+    "examples": [
+      {
+        "english": "Legal aid ensures that low-income defendants can afford a qualified lawyer.",
+        "chinese": "法律援助确保低收入被告能够聘请到有资质的律师。"
+      }
+    ]
+  },
+  {
+    "word": "fair trial",
+    "phonetic": "/ˈfeə ˈtraɪəl/",
+    "explains": "【法律】n. 公正审判；公平审讯",
+    "examples": [
+      {
+        "english": "Every accused person has the right to a fair trial with independent judges.",
+        "chinese": "每一位被告人都享有由独立法官进行公正审判的权利。"
+      }
+    ]
+  },
+  {
+    "word": "jury duty",
+    "phonetic": "/ˈdʒʊəri ˌdjuːti/",
+    "explains": "【法律】n. 陪审团义务；陪审职责",
+    "examples": [
+      {
+        "english": "Citizens selected for jury duty are usually given time off from work.",
+        "chinese": "被抽选履行陪审义务的市民通常会获准休假离开工作岗位。"
+      }
+    ]
+  },
+  {
+    "word": "plead guilty",
+    "phonetic": "/pliːd ˈɡɪlti/",
+    "explains": "【法律】v. 认罪；承认有罪",
+    "examples": [
+      {
+        "english": "The defendant decided to plead guilty and accept the court's sentence.",
+        "chinese": "被告决定认罪并接受法院的判决。"
+      }
+    ]
+  },
+  {
+    "word": "presumption of innocence",
+    "phonetic": "/prɪˈzʌmpʃn əv ˈɪnəsns/",
+    "explains": "【法律】n. 无罪推定",
+    "examples": [
+      {
+        "english": "The presumption of innocence means that the prosecution must prove its case.",
+        "chinese": "无罪推定意味着控方必须证明自己的指控成立。"
+      }
+    ]
+  },
+  {
+    "word": "gun control",
+    "phonetic": "/ˈɡʌn kənˈtrəʊl/",
+    "explains": "【法律】n. 枪支管制；枪械管控",
+    "examples": [
+      {
+        "english": "Supporters of strict gun control believe it reduces firearm accidents and violence.",
+        "chinese": "严格枪支管制的支持者认为这能减少枪支事故和暴力。"
+      }
+    ]
+  },
+  {
+    "word": "multinational corporation",
+    "phonetic": "/ˌmʌltiˈnæʃnəl ˌkɔːpəˈreɪʃn/",
+    "explains": "【全球化】n. 跨国公司",
+    "examples": [
+      {
+        "english": "A multinational corporation may operate factories in several different countries.",
+        "chinese": "一家跨国公司可能在多个不同国家经营工厂。"
+      }
+    ]
+  },
+  {
+    "word": "international cooperation",
+    "phonetic": "/ˌɪntəˈnæʃnəl kəʊˌɒpəˈreɪʃn/",
+    "explains": "【全球化】n. 国际合作",
+    "examples": [
+      {
+        "english": "Diseases that cross borders require rapid international cooperation between scientists.",
+        "chinese": "跨境传播的疾病需要各国科学家之间迅速开展国际合作。"
+      }
+    ]
+  },
+  {
+    "word": "global governance",
+    "phonetic": "/ˈɡləʊbl ˈɡʌvənəns/",
+    "explains": "【全球化】n. 全球治理",
+    "examples": [
+      {
+        "english": "Effective global governance is needed to manage shared oceans and outer space.",
+        "chinese": "管理共享的海洋和外层空间需要有效的全球治理。"
+      }
+    ]
+  },
+  {
+    "word": "cultural homogenization",
+    "phonetic": "/ˌkʌltʃərəl həˌmɒdʒənaɪˈzeɪʃn/",
+    "explains": "【全球化】n. 文化同质化",
+    "examples": [
+      {
+        "english": "Some sociologists worry that global brands contribute to cultural homogenization.",
+        "chinese": "一些社会学家担心全球品牌会助长文化同质化。"
+      }
+    ]
+  },
+  {
+    "word": "global village",
+    "phonetic": "/ˌɡləʊbl ˈvɪlɪdʒ/",
+    "explains": "【全球化】n. 地球村",
+    "examples": [
+      {
+        "english": "The internet has turned the world into a closely connected global village.",
+        "chinese": "互联网把世界变成了一个紧密相连的地球村。"
+      }
+    ]
+  },
+  {
+    "word": "brain drain",
+    "phonetic": "/ˈbreɪn dreɪn/",
+    "explains": "【全球化】n. 人才流失；智力外流",
+    "examples": [
+      {
+        "english": "Brain drain occurs when highly trained doctors leave poorer countries for better pay abroad.",
+        "chinese": "当训练有素的医生为了更好的薪酬出国而离开较贫穷国家时，就会出现人才流失。"
+      }
+    ]
+  },
+  {
+    "word": "skilled migration",
+    "phonetic": "/skɪld maɪˈɡreɪʃn/",
+    "explains": "【全球化】n. 技术移民；技术劳工迁移",
+    "examples": [
+      {
+        "english": "Australia uses a points-based system to attract skilled migration in engineering.",
+        "chinese": "澳大利亚采用积分制来吸引工程领域的技术移民。"
+      }
+    ]
+  },
+  {
+    "word": "illegal immigration",
+    "phonetic": "/ɪˌliːɡl ɪmɪˈɡreɪʃn/",
+    "explains": "【全球化】n. 非法移民；非法入境定居",
+    "examples": [
+      {
+        "english": "Governments often debate how to reduce illegal immigration while protecting vulnerable people.",
+        "chinese": "各国政府常常讨论如何在保护弱势群体的同时减少非法移民。"
+      }
+    ]
+  },
+  {
+    "word": "social integration",
+    "phonetic": "/ˈsəʊʃl ˌɪntɪˈɡreɪʃn/",
+    "explains": "【全球化】n. 社会融合；社会融入",
+    "examples": [
+      {
+        "english": "Language classes play a key role in the social integration of newcomers.",
+        "chinese": "语言课程在新来者的社会融入中发挥关键作用。"
+      }
+    ]
+  },
+  {
+    "word": "racial discrimination",
+    "phonetic": "/ˈreɪʃl dɪˌskrɪmɪˈneɪʃn/",
+    "explains": "【全球化】n. 种族歧视",
+    "examples": [
+      {
+        "english": "Employers must have clear policies to prevent racial discrimination at work.",
+        "chinese": "雇主必须制定明确政策，防止职场种族歧视。"
+      }
+    ]
+  },
+  {
+    "word": "gender equality",
+    "phonetic": "/ˈdʒendər iˈkwɒləti/",
+    "explains": "【全球化】n. 性别平等",
+    "examples": [
+      {
+        "english": "Achieving gender equality in pay remains a major goal for many workplaces.",
+        "chinese": "实现薪酬上的性别平等仍是许多职场的重要目标。"
+      }
+    ]
+  },
+  {
+    "word": "gender stereotype",
+    "phonetic": "/ˈdʒendə ˈsteriətaɪp/",
+    "explains": "【全球化】n. 性别刻板印象",
+    "examples": [
+      {
+        "english": "Toy advertisements should avoid reinforcing an outdated gender stereotype.",
+        "chinese": "玩具广告应避免强化过时的性别刻板印象。"
+      }
+    ]
+  },
+  {
+    "word": "aging population",
+    "phonetic": "/ˈeɪdʒɪŋ ˌpɒpjuˈleɪʃn/",
+    "explains": "【全球化】n. 老龄化人口；人口老龄化现象",
+    "examples": [
+      {
+        "english": "An aging population increases demand for healthcare and social care services.",
+        "chinese": "人口老龄化增加了对医疗和社会照护服务的需求。"
+      }
+    ]
+  },
+  {
+    "word": "birth rate",
+    "phonetic": "/ˈbɜːθ reɪt/",
+    "explains": "【全球化】n. 出生率",
+    "examples": [
+      {
+        "english": "Some countries offer childcare subsidies to reverse a falling birth rate.",
+        "chinese": "一些国家提供育儿补贴以扭转出生率下降的趋势。"
+      }
+    ]
+  },
+  {
+    "word": "population growth",
+    "phonetic": "/ˌpɒpjuˈleɪʃn ˈɡrəʊθ/",
+    "explains": "【全球化】n. 人口增长",
+    "examples": [
+      {
+        "english": "Rapid population growth puts pressure on housing, schools and transport networks.",
+        "chinese": "快速的人口增长给住房、学校和交通网络带来压力。"
+      }
+    ]
+  },
+  {
+    "word": "social mobility",
+    "phonetic": "/ˈsəʊʃl məʊˈbɪləti/",
+    "explains": "【全球化】n. 社会流动（地位阶层的流动）",
+    "examples": [
+      {
+        "english": "Affordable university education is widely seen as a driver of upward social mobility.",
+        "chinese": "负担得起的大学教育被广泛视为推动向上社会流动的动力。"
+      }
+    ]
+  },
+  {
+    "word": "generation gap",
+    "phonetic": "/ˈdʒenəˈreɪʃn ɡæp/",
+    "explains": "【全球化】n. 代沟；世代隔阂",
+    "examples": [
+      {
+        "english": "Shared hobbies and open conversation can bridge the generation gap within a family.",
+        "chinese": "共同的爱好和坦诚的交流能弥合家庭内部的代沟。"
+      }
+    ]
+  },
+  {
+    "word": "social welfare",
+    "phonetic": "/ˈsəʊʃl ˈwelfeə/",
+    "explains": "【全球化】n. 社会福利；社会保障",
+    "examples": [
+      {
+        "english": "A strong social welfare system supports people who lose their jobs or become ill.",
+        "chinese": "健全的社会福利体系能支持失业或患病的人。"
+      }
+    ]
+  },
+  {
+    "word": "charitable donation",
+    "phonetic": "/ˈtʃærətəbl dəʊˈneɪʃn/",
+    "explains": "【全球化】n. 慈善捐赠；公益捐款",
+    "examples": [
+      {
+        "english": "A generous charitable donation paid for new books for the village library.",
+        "chinese": "一笔慷慨的慈善捐款为乡村图书馆购置了新书。"
+      }
+    ]
+  },
+  {
+    "word": "non-profit organization",
+    "phonetic": "/ˌnɒn ˈprɒfɪt ˌɔːɡənaɪˈzeɪʃn/",
+    "explains": "【全球化】n. 非营利组织",
+    "examples": [
+      {
+        "english": "The non-profit organization provides clean water wells in drought-prone regions.",
+        "chinese": "这家非营利组织在干旱多发地区修建饮用水井。"
+      }
+    ]
+  },
+  {
+    "word": "humanitarian aid",
+    "phonetic": "/hjuːˌmænɪˈteəriən eɪd/",
+    "explains": "【全球化】n. 人道主义援助；人道救援",
+    "examples": [
+      {
+        "english": "Relief agencies delivered emergency food and tents as humanitarian aid after the earthquake.",
+        "chinese": "地震后，救援机构运送了紧急食品和帐篷作为人道主义援助。"
+      }
+    ]
+  },
+  {
+    "word": "child labor",
+    "phonetic": "/ˈtʃaɪld ˌleɪbə/",
+    "explains": "【全球化】n. 童工；雇用童工现象",
+    "examples": [
+      {
+        "english": "International trade agreements increasingly include clauses banning child labor.",
+        "chinese": "国际贸易协定越来越多地包含禁止童工的条款。"
+      }
+    ]
+  },
+  {
+    "word": "human trafficking",
+    "phonetic": "/ˈhjuːmən ˈtræfɪkɪŋ/",
+    "explains": "【全球化】n. 人口贩卖；人口走私",
+    "examples": [
+      {
+        "english": "Governments and charities work together to combat human trafficking and support victims.",
+        "chinese": "政府与慈善机构携手打击人口贩卖并支援受害者。"
+      }
+    ]
+  },
+  {
+    "word": "food security",
+    "phonetic": "/ˈfuːd sɪˈkjʊərəti/",
+    "explains": "【全球化】n. 粮食安全",
+    "examples": [
+      {
+        "english": "Food security depends on stable harvests, fair distribution and accessible markets.",
+        "chinese": "粮食安全取决于稳定的收成、公平的分配和畅通的市场渠道。"
+      }
+    ]
+  },
+  {
+    "word": "compulsory education",
+    "phonetic": "/kəmˈpʌlsəri edʒuˈkeɪʃn/",
+    "explains": "【全球化】n. 义务教育",
+    "examples": [
+      {
+        "english": "Compulsory education laws require children to attend school up to a certain age.",
+        "chinese": "义务教育法律规定儿童必须上学至一定年龄。"
+      }
+    ]
+  },
+  {
+    "word": "sustainable tourism",
+    "phonetic": "/səˈsteɪnəbl ˈtʊərɪzəm/",
+    "explains": "【旅游】n. 可持续旅游",
+    "examples": [
+      {
+        "english": "Sustainable tourism aims to protect local environments while benefiting host communities.",
+        "chinese": "可持续旅游旨在保护当地环境，同时让接待社区受益。"
+      }
+    ]
+  },
+  {
+    "word": "mass tourism",
+    "phonetic": "/ˈmæs ˈtʊərɪzəm/",
+    "explains": "【旅游】n. 大众旅游；大规模旅游业",
+    "examples": [
+      {
+        "english": "Mass tourism can provide jobs but also overwhelm small island ecosystems.",
+        "chinese": "大众旅游能提供就业岗位，但也可能压垮小型岛屿的生态系统。"
+      }
+    ]
+  },
+  {
+    "word": "overtourism",
+    "phonetic": "/ˌəʊvəˈtʊərɪzəm/",
+    "explains": "【旅游】n. 过度旅游；游客过载",
+    "examples": [
+      {
+        "english": "Some historic cities charge entry fees to control overtourism in their old quarters.",
+        "chinese": "一些历史名城收取入城费，以控制老城区的过度旅游。"
+      }
+    ]
+  },
+  {
+    "word": "cultural tourism",
+    "phonetic": "/ˈkʌltʃərəl ˈtʊərɪzəm/",
+    "explains": "【旅游】n. 文化旅游",
+    "examples": [
+      {
+        "english": "Museums and traditional festivals are major draws for cultural tourism.",
+        "chinese": "博物馆和传统节庆是文化旅游的重要吸引力。"
+      }
+    ]
+  },
+  {
+    "word": "adventure tourism",
+    "phonetic": "/ədˈventʃə ˈtʊərɪzəm/",
+    "explains": "【旅游】n. 探险旅游；冒险旅游",
+    "examples": [
+      {
+        "english": "Activities such as rafting and mountain climbing drive the adventure tourism sector.",
+        "chinese": "漂流和登山等活动推动了探险旅游行业的发展。"
+      }
+    ]
+  },
+  {
+    "word": "package tour",
+    "phonetic": "/ˈpækɪdʒ ˌtʊə/",
+    "explains": "【旅游】n. 跟团游；包价旅游",
+    "examples": [
+      {
+        "english": "Elderly travellers often prefer a package tour because transport and hotels are arranged in advance.",
+        "chinese": "年长旅客往往更喜欢跟团游，因为交通和酒店都已提前安排妥当。"
+      }
+    ]
+  },
+  {
+    "word": "independent travel",
+    "phonetic": "/ˌɪndɪˈpendənt ˈtrævl/",
+    "explains": "【旅游】n. 自助游；自由行",
+    "examples": [
+      {
+        "english": "Independent travel gives visitors the freedom to change their schedule at any time.",
+        "chinese": "自助游让游客拥有随时调整行程的自由。"
+      }
+    ]
+  },
+  {
+    "word": "tourist attraction",
+    "phonetic": "/ˈtʊərɪst əˈtrækʃn/",
+    "explains": "【旅游】n. 旅游景点；旅游胜地",
+    "examples": [
+      {
+        "english": "The ancient fortress is the most visited tourist attraction on the island.",
+        "chinese": "这座古堡是岛上游客最多的旅游景点。"
+      }
+    ]
+  },
+  {
+    "word": "tourist destination",
+    "phonetic": "/ˈtʊərɪst ˌdestɪˈneɪʃn/",
+    "explains": "【旅游】n. 旅游目的地",
+    "examples": [
+      {
+        "english": "Thailand remains a popular tourist destination for beach holidays and food.",
+        "chinese": "泰国依然是海滨度假与美食之旅的热门旅游目的地。"
+      }
+    ]
+  },
+  {
+    "word": "peak season",
+    "phonetic": "/ˈpiːk ˈsiːzn/",
+    "explains": "【旅游】n. 旺季；旅游高峰期",
+    "examples": [
+      {
+        "english": "Hotel prices almost double during the summer peak season.",
+        "chinese": "在夏季旅游旺季，酒店价格几乎翻倍。"
+      }
+    ]
+  },
+  {
+    "word": "off-season",
+    "phonetic": "/ˈɒf ˈsiːzn/",
+    "explains": "【旅游】n. 淡季；非旺季",
+    "examples": [
+      {
+        "english": "Travelling in the off-season saves money and avoids large crowds.",
+        "chinese": "淡季出游既省钱又能避开拥挤的人群。"
+      }
+    ]
+  },
+  {
+    "word": "travel agency",
+    "phonetic": "/ˈtrævl ˈeɪdʒənsi/",
+    "explains": "【旅游】n. 旅行社",
+    "examples": [
+      {
+        "english": "The local travel agency arranged our flights, visas and hotel bookings.",
+        "chinese": "当地旅行社帮我们安排了机票、签证和酒店预订。"
+      }
+    ]
+  },
+  {
+    "word": "tour guide",
+    "phonetic": "/ˈtʊə ɡaɪd/",
+    "explains": "【旅游】n. 导游；讲解员",
+    "examples": [
+      {
+        "english": "Our knowledgeable tour guide explained the temple's carvings in great detail.",
+        "chinese": "我们知识渊博的导游非常详细地讲解了寺庙里的雕刻。"
+      }
+    ]
+  },
+  {
+    "word": "culture shock",
+    "phonetic": "/ˈkʌltʃə ʃɒk/",
+    "explains": "【旅游】n. 文化冲击；文化不适应",
+    "examples": [
+      {
+        "english": "Travellers visiting a very different society may experience culture shock at first.",
+        "chinese": "前往截然不同社会的旅行者最初可能会经历文化冲击。"
+      }
+    ]
+  },
+  {
+    "word": "local specialty",
+    "phonetic": "/ˈləʊkl ˈspeʃəlti/",
+    "explains": "【旅游】n. 当地特产；地方特色菜",
+    "examples": [
+      {
+        "english": "We tried the local specialty made from fresh seafood and rice noodles.",
+        "chinese": "我们品尝了当地用新鲜海鲜和米粉制作的特色菜。"
+      }
+    ]
+  },
+  {
+    "word": "homestay",
+    "phonetic": "/ˈhəʊmsteɪ/",
+    "explains": "【旅游】n. 民宿；住在当地居民家的住宿方式",
+    "examples": [
+      {
+        "english": "Staying in a homestay gives visitors a chance to experience daily rural life.",
+        "chinese": "住在民宿里让游客有机会体验日常的乡村生活。"
+      }
+    ]
+  },
+  {
+    "word": "self-catering",
+    "phonetic": "/ˌself ˈkeɪtərɪŋ/",
+    "explains": "【旅游】adj. 自炊式的；不提供餐饮的（住宿）",
+    "examples": [
+      {
+        "english": "They rented a self-catering cottage with a kitchen overlooking the harbour.",
+        "chinese": "他们租了一间带厨房的自炊式小屋，可以俯瞰港口。"
+      }
+    ]
+  },
+  {
+    "word": "responsible tourism",
+    "phonetic": "/rɪˈspɒnsəbl ˈtʊərɪzəm/",
+    "explains": "【旅游】n. 负责任旅游；可持续责任旅游",
+    "examples": [
+      {
+        "english": "Responsible tourism encourages visitors to respect local customs and wildlife.",
+        "chinese": "负责任旅游鼓励游客尊重当地习俗和野生动物。"
+      }
+    ]
+  },
+  {
+    "word": "campsite",
+    "phonetic": "/ˈkæmpsaɪt/",
+    "explains": "【旅游】n. 露营地；野营地",
+    "examples": [
+      {
+        "english": "The riverside campsite offers hot showers and space for fifty tents.",
+        "chinese": "河边的露营地提供热水淋浴，并可容纳五十顶帐篷。"
+      }
+    ]
+  },
+  {
+    "word": "scenic spot",
+    "phonetic": "/ˈsiːnɪk spɒt/",
+    "explains": "【旅游】n. 风景名胜；风景优美之地",
+    "examples": [
+      {
+        "english": "Tourists stopped at a scenic spot on the cliff to take photographs of the bay.",
+        "chinese": "游客们在悬崖边的一处风景名胜停车拍照，欣赏海湾景色。"
+      }
+    ]
+  },
+  {
+    "word": "natural landscape",
+    "phonetic": "/ˈnætʃrəl ˈlændskeɪp/",
+    "explains": "【旅游】n. 自然景观；自然风光",
+    "examples": [
+      {
+        "english": "National parks protect dramatic natural landscapes from commercial development.",
+        "chinese": "国家公园保护壮丽的自然景观免受商业开发的破坏。"
+      }
+    ]
+  },
+  {
+    "word": "protected area",
+    "phonetic": "/prəˈtektɪd ˈeəriə/",
+    "explains": "【旅游】n. 受保护地区；自然保护区",
+    "examples": [
+      {
+        "english": "Fishing and logging are strictly limited inside this protected area.",
+        "chinese": "在这片受保护地区内，捕鱼和伐木受到严格限制。"
+      }
+    ]
+  },
+  {
+    "word": "travel insurance",
+    "phonetic": "/ˈtrævl ɪnˌʃʊərəns/",
+    "explains": "【旅游】n. 旅行保险；旅游保险",
+    "examples": [
+      {
+        "english": "Buying travel insurance protects you against medical costs and cancelled flights.",
+        "chinese": "购买旅行保险能保障你免于承担医疗费和航班取消带来的损失。"
+      }
+    ]
+  },
+  {
+    "word": "duty-free shopping",
+    "phonetic": "/ˌdjuːti ˈfriː ˈʃɒpɪŋ/",
+    "explains": "【旅游】n. 免税购物",
+    "examples": [
+      {
+        "english": "Passengers often enjoy duty-free shopping at the airport while waiting to board.",
+        "chinese": "候机时，旅客们常常喜欢享受机场免税购物。"
+      }
+    ]
+  },
+  {
+    "word": "broaden horizons",
+    "phonetic": "/ˈbrɔːdn həˈraɪznz/",
+    "explains": "【旅游】v. 开阔眼界；拓宽视野",
+    "examples": [
+      {
+        "english": "Visiting unfamiliar places helps travellers broaden horizons and question assumptions.",
+        "chinese": "游览陌生的地方有助于旅行者开阔眼界并反思固有观念。"
+      }
+    ]
+  },
+  {
+    "word": "work-life balance",
+    "phonetic": "/ˈwɜːk laɪf ˈbæləns/",
+    "explains": "【工作家庭】n. 工作与生活的平衡",
+    "examples": [
+      {
+        "english": "Flexible schedules help employees maintain a healthy work-life balance.",
+        "chinese": "弹性工作制有助于员工保持工作与生活的健康平衡。"
+      }
+    ]
+  },
+  {
+    "word": "flexible working hours",
+    "phonetic": "/ˈfleksəbl ˈwɜːkɪŋ ˈaʊəz/",
+    "explains": "【工作家庭】n. 弹性工作时间",
+    "examples": [
+      {
+        "english": "Flexible working hours allow parents to drop their children at school in the morning.",
+        "chinese": "弹性工作时间让父母能在早上送孩子到校后再上班。"
+      }
+    ]
+  },
+  {
+    "word": "job satisfaction",
+    "phonetic": "/ˈdʒɒb ˌsætɪsˈfækʃn/",
+    "explains": "【工作家庭】n. 工作满意度；工作成就感",
+    "examples": [
+      {
+        "english": "Supportive colleagues and meaningful tasks are key to high job satisfaction.",
+        "chinese": "乐于支持的同事和有意义的工作内容是获得高工作满意度的关键。"
+      }
+    ]
+  },
+  {
+    "word": "job security",
+    "phonetic": "/ˈdʒɒb sɪˈkjʊərəti/",
+    "explains": "【工作家庭】n. 工作保障；职位稳定性",
+    "examples": [
+      {
+        "english": "Some people prefer job security in public service to higher pay in business.",
+        "chinese": "有些人宁愿选择公共部门的工作保障，也不要商业领域的高薪。"
+      }
+    ]
+  },
+  {
+    "word": "career development",
+    "phonetic": "/kəˈrɪə dɪˈveləpmənt/",
+    "explains": "【工作家庭】n. 职业发展；职业生涯规划",
+    "examples": [
+      {
+        "english": "Companies that fund training programmes see stronger career development among staff.",
+        "chinese": "资助培训项目的公司，其员工的职业发展势头更强劲。"
+      }
+    ]
+  },
+  {
+    "word": "career prospects",
+    "phonetic": "/kəˈrɪə ˈprɒspekts/",
+    "explains": "【工作家庭】n. 职业前景；晋升前程",
+    "examples": [
+      {
+        "english": "Internships give students a clearer understanding of their future career prospects.",
+        "chinese": "实习能让学生更清楚地了解自己未来的职业前景。"
+      }
+    ]
+  },
+  {
+    "word": "promotion opportunity",
+    "phonetic": "/prəˈməʊʃn ˌɒpəˈtjuːnəti/",
+    "explains": "【工作家庭】n. 晋升机会",
+    "examples": [
+      {
+        "english": "Clear performance criteria give every worker a fair promotion opportunity.",
+        "chinese": "明确的绩效标准能给每位员工公平的晋升机会。"
+      }
+    ]
+  },
+  {
+    "word": "working conditions",
+    "phonetic": "/ˈwɜːkɪŋ kənˈdɪʃnz/",
+    "explains": "【工作家庭】n. 工作条件；工作环境",
+    "examples": [
+      {
+        "english": "Trade unions campaign for safer working conditions in factories and mines.",
+        "chinese": "工会开展活动，争取改善工厂和矿井的安全工作条件。"
+      }
+    ]
+  },
+  {
+    "word": "heavy workload",
+    "phonetic": "/ˌhevi ˈwɜːkləʊd/",
+    "explains": "【工作家庭】n. 沉重的工作负荷；繁重的工作量",
+    "examples": [
+      {
+        "english": "Nurses often face a heavy workload during winter flu outbreaks.",
+        "chinese": "冬季流感暴发期间，护士们常常面临沉重的工作负荷。"
+      }
+    ]
+  },
+  {
+    "word": "overtime pay",
+    "phonetic": "/ˈəʊvətaɪm peɪ/",
+    "explains": "【工作家庭】n. 加班费",
+    "examples": [
+      {
+        "english": "Employees should receive fair overtime pay when working on public holidays.",
+        "chinese": "员工在法定节假日加班时应获得合理的加班费。"
+      }
+    ]
+  },
+  {
+    "word": "paid leave",
+    "phonetic": "/ˈpeɪd ˈliːv/",
+    "explains": "【工作家庭】n. 带薪休假",
+    "examples": [
+      {
+        "english": "Annual paid leave gives workers a chance to rest and spend time with family.",
+        "chinese": "年度带薪休假让劳动者有机会休息并陪伴家人。"
+      }
+    ]
+  },
+  {
+    "word": "maternity leave",
+    "phonetic": "/məˈtɜːnəti ˈliːv/",
+    "explains": "【工作家庭】n. 产假",
+    "examples": [
+      {
+        "english": "Paid maternity leave helps mothers recover physically after giving birth.",
+        "chinese": "带薪产假有助于母亲产后身体恢复。"
+      }
+    ]
+  },
+  {
+    "word": "paternity leave",
+    "phonetic": "/pəˈtɜːnəti ˈliːv/",
+    "explains": "【工作家庭】n. 陪产假；父亲产假",
+    "examples": [
+      {
+        "english": "Longer paternity leave encourages fathers to share early childcare duties.",
+        "chinese": "更长的陪产假能鼓励父亲分担早期的育儿职责。"
+      }
+    ]
+  },
+  {
+    "word": "parental responsibility",
+    "phonetic": "/pəˈrentl rɪˌspɒnsəˈbɪləti/",
+    "explains": "【工作家庭】n. 父母责任；养育责任",
+    "examples": [
+      {
+        "english": "Parents share parental responsibility for guiding their children's moral development.",
+        "chinese": "父母共同承担引导孩子道德成长的养育责任。"
+      }
+    ]
+  },
+  {
+    "word": "child-rearing",
+    "phonetic": "/ˈtʃaɪld ˌrɪərɪŋ/",
+    "explains": "【工作家庭】n. 育儿；抚养孩子",
+    "examples": [
+      {
+        "english": "Modern child-rearing methods emphasize encouragement over harsh punishment.",
+        "chinese": "现代育儿方法强调鼓励胜于严厉惩罚。"
+      }
+    ]
+  },
+  {
+    "word": "nuclear family",
+    "phonetic": "/ˈnjuːkliə ˈfæməli/",
+    "explains": "【工作家庭】n. 核心家庭（父母与未婚子女组成）",
+    "examples": [
+      {
+        "english": "In many industrialized countries, the nuclear family is the most common household unit.",
+        "chinese": "在许多工业化国家，核心家庭是最常见的家庭单位。"
+      }
+    ]
+  },
+  {
+    "word": "extended family",
+    "phonetic": "/ɪkˈstendɪd ˈfæməli/",
+    "explains": "【工作家庭】n. 大家庭；扩展家庭（含祖辈等亲属）",
+    "examples": [
+      {
+        "english": "Grandparents living in an extended family often help look after young children.",
+        "chinese": "住在大家庭里的祖辈常常帮忙照看小孩。"
+      }
+    ]
+  },
+  {
+    "word": "single-parent family",
+    "phonetic": "/ˌsɪŋɡl ˈpeərənt ˈfæməli/",
+    "explains": "【工作家庭】n. 单亲家庭",
+    "examples": [
+      {
+        "english": "Flexible childcare services are especially helpful for a single-parent family.",
+        "chinese": "灵活的托儿服务对单亲家庭尤其有帮助。"
+      }
+    ]
+  },
+  {
+    "word": "dual-income family",
+    "phonetic": "/ˌdjuːəl ˈɪnkʌm ˈfæməli/",
+    "explains": "【工作家庭】n. 双职工家庭；双收入家庭",
+    "examples": [
+      {
+        "english": "Sharing housework is essential in a dual-income family where both adults work full time.",
+        "chinese": "在双方都全职工作的双职工家庭中，分担家务至关重要。"
+      }
+    ]
+  },
+  {
+    "word": "stay-at-home parent",
+    "phonetic": "/ˈsteɪ ət həʊm ˈpeərənt/",
+    "explains": "【工作家庭】n. 全职在家照顾家庭的家长",
+    "examples": [
+      {
+        "english": "A stay-at-home parent contributes valuable unpaid work to the household.",
+        "chinese": "全职照顾家庭的家长为家庭贡献了宝贵的无偿劳动。"
+      }
+    ]
+  },
+  {
+    "word": "intergenerational conflict",
+    "phonetic": "/ˌɪntəˌdʒenəˈreɪʃənl ˈkɒnflɪkt/",
+    "explains": "【工作家庭】n. 代际冲突；不同世代间的矛盾",
+    "examples": [
+      {
+        "english": "Different attitudes toward technology can trigger intergenerational conflict at dinner tables.",
+        "chinese": "对科技的不同态度可能引发餐桌上的代际冲突。"
+      }
+    ]
+  },
+  {
+    "word": "filial piety",
+    "phonetic": "/ˌfɪliəl ˈpaɪəti/",
+    "explains": "【工作家庭】n. 孝道；孝顺",
+    "examples": [
+      {
+        "english": "Filial piety traditionally encourages adult children to care for elderly parents.",
+        "chinese": "孝道传统上鼓励成年子女赡养年迈的父母。"
+      }
+    ]
+  },
+  {
+    "word": "childcare facility",
+    "phonetic": "/ˈtʃaɪldkeə fəˈsɪləti/",
+    "explains": "【工作家庭】n. 儿童保育设施；托儿机构",
+    "examples": [
+      {
+        "english": "Employers are opening an on-site childcare facility to support working mothers.",
+        "chinese": "雇主正在开设园内托儿设施，以支持在职母亲。"
+      }
+    ]
+  },
+  {
+    "word": "employee turnover",
+    "phonetic": "/ˌemplɔɪˈiː ˈtɜːnəʊvə/",
+    "explains": "【工作家庭】n. 员工流动率；人员更替率",
+    "examples": [
+      {
+        "english": "Poor management and low morale often lead to high employee turnover.",
+        "chinese": "糟糕的管理和低落的士气往往会导致员工流动率居高不下。"
+      }
+    ]
+  },
+  {
+    "word": "professional development",
+    "phonetic": "/prəˈfeʃənl dɪˈveləpmənt/",
+    "explains": "【工作家庭】n. 专业发展；职业进修",
+    "examples": [
+      {
+        "english": "Teachers attend workshops each term for their continuing professional development.",
+        "chinese": "教师每学期参加工作坊，以进行持续的职后专业进修。"
+      }
+    ]
+  }
+]

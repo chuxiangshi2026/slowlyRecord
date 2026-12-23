@@ -1,203 +1,159 @@
 <template>
   <el-dialog
     v-model="visible"
-    title="🚀 快速开始"
-    width="600px"
+    title="用 3 分钟学会数字记忆"
+    width="680px"
     class="quick-start-dialog"
     :close-on-click-modal="true"
     :show-close="true"
     @close="handleClose"
   >
-    <el-steps :active="currentStep" finish-status="success" simple>
-      <el-step title="选择数字" />
-      <el-step title="关联图片" />
-      <el-step title="开始训练" />
-    </el-steps>
+    <div class="guide-progress" aria-label="引导进度">
+      <span v-for="(label, index) in stepLabels" :key="label" :class="{ active: currentStep === index, done: currentStep > index }">
+        {{ index + 1 }}. {{ label }}
+      </span>
+    </div>
 
     <div class="guide-content">
-      <div v-if="currentStep === 0" class="step-content">
-        <div class="step-icon">🔢</div>
-        <h3>第一步：选择数字</h3>
-        <p>点击下方数字按钮（0-9），选择你要记忆的数字。</p>
-        <p>建议从 0-5 开始，循序渐进。</p>
-        <div class="demo-numbers">
-          <el-button v-for="n in 6" :key="n" size="large" circle disabled>{{ n - 1 }}</el-button>
-        </div>
-      </div>
+      <template v-if="currentStep === 0">
+        <h3>把长数字切成两位一组</h3>
+        <p>奇数位号码的第一段只取一位，例如 {{ demoExample.numbers }} 会切成：</p>
+        <div class="demo-split">{{ splitPreview }}</div>
+        <p class="muted">每一小段对应一个容易想出画面的「数字桩」。下面先用推荐桩演示，之后都可以换成你自己的桩。</p>
+        <NumberPegChain :chain="demoChain" />
+      </template>
 
-      <div v-if="currentStep === 1" class="step-content">
-        <div class="step-icon">🖼️</div>
-        <h3>第二步：关联图片</h3>
-        <p>为每个数字选择一个容易记忆的图片：</p>
-        <ul>
-          <li>🎯 <strong>推荐图片</strong>：系统根据数字谐音/外形推荐</li>
-          <li>📤 <strong>自定义上传</strong>：上传你自己的图片</li>
-        </ul>
-        <div class="demo-images">
-          <div class="demo-item">🔔<span>0像铃铛</span></div>
-          <div class="demo-item">🌲<span>1像树</span></div>
-          <div class="demo-item">🦢<span>2像鹅</span></div>
+      <template v-else-if="currentStep === 1">
+        <h3>把图像串成一条有情节的故事</h3>
+        <p>按顺序把图像放进同一个场景，夸张、动作和碰撞越多越好记。下面这句可以直接修改：</p>
+        <label class="story-edit-label" for="guide-story">你的联想故事</label>
+        <el-input id="guide-story" v-model="demoStory" type="textarea" :rows="3" maxlength="200" />
+        <div class="story-order" aria-label="图像对应顺序">
+          <span v-for="(item, index) in demoChain" :key="index">{{ item.number }} · {{ item.label }}</span>
         </div>
-      </div>
+      </template>
 
-      <div v-if="currentStep === 2" class="step-content">
-        <div class="step-icon">🎯</div>
-        <h3>第三步：开始训练</h3>
-        <p>保存至少4个数字后，即可开始训练：</p>
-        <ul>
-          <li>🔢➡️🖼️ <strong>数字→图片</strong>：看到数字选图片</li>
-          <li>🖼️➡️🔢 <strong>图片→数字</strong>：看到图片选数字</li>
-        </ul>
-        <p class="tip">💡 提示：双向训练可以加深记忆效果！</p>
-      </div>
+      <template v-else>
+        <h3>现在隐藏数字，试着回忆一次</h3>
+        <p>回忆「{{ demoExample.title }}」。凭刚才的图像顺序输入完整数字：</p>
+        <form class="practice-box" @submit.prevent="checkDemo">
+          <label for="guide-answer">试着输入刚才的数字</label>
+          <el-input id="guide-answer" v-model="demoAnswer" size="large" placeholder="输入 11 位示例数字" />
+          <div class="practice-buttons">
+            <el-button @click="resetPractice">重置</el-button>
+            <el-button type="primary" native-type="submit" :disabled="!demoAnswer.trim()">核对一下</el-button>
+          </div>
+        </form>
+        <div v-if="checked" class="demo-feedback" :class="{ correct: demoCorrect }" role="status">
+          <strong>{{ demoCorrect ? '完全正确，你已经会用了！' : '没关系，对照图像链再试一次。' }}</strong>
+          <p>正确数字：{{ demoExample.numbers }}</p>
+          <NumberPegChain :chain="demoChain" />
+        </div>
+      </template>
     </div>
 
     <template #footer>
       <el-button v-if="currentStep > 0" @click="currentStep--">上一步</el-button>
+      <el-button text @click="closeWithoutExample">先自己看看</el-button>
       <el-button v-if="currentStep < 2" type="primary" @click="currentStep++">下一步</el-button>
-      <el-button v-else type="success" @click="finish">开始体验</el-button>
+      <el-button v-else type="primary" @click="useDemo">用这个示例开始</el-button>
     </template>
   </el-dialog>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from "vue";
+import { ref, watch } from 'vue'
+import NumberPegChain from './NumberPegChain.vue'
+import { NUMBER_MEMORY_EXAMPLES, buildNumberPegChain, pegStoryText } from '@/utils/number-memory-peg'
+import { isRecallAnswerCorrect } from '@/utils/number-memory-peg'
 
-const props = defineProps<{
-  modelValue: boolean;
-}>();
-
+const props = defineProps<{ modelValue: boolean }>()
 const emit = defineEmits<{
-  (e: "update:modelValue", value: boolean): void;
-  (e: "finish"): void;
-}>();
+  (e: 'update:modelValue', value: boolean): void
+  (e: 'finish'): void
+  (e: 'useExample', example: typeof NUMBER_MEMORY_EXAMPLES[number]): void
+}>()
 
-const visible = ref(props.modelValue);
-const currentStep = ref(0);
+const stepLabels = ['拆分数字', '串成故事', '主动回忆']
+const currentStep = ref(0)
+const visible = ref(props.modelValue)
+const demoExample = { ...NUMBER_MEMORY_EXAMPLES[1], numbers: '13912345678' }
+const demoChain = buildNumberPegChain(demoExample.numbers, [])
+const demoStory = ref(pegStoryText(demoChain))
+const demoAnswer = ref('')
+const checked = ref(false)
+const demoCorrect = ref(false)
+const splitPreview = demoChain.map(item => item.number).join('  |  ')
 
-watch(() => props.modelValue, (val) => {
-  visible.value = val;
-  if (val) {
-    currentStep.value = 0;
+watch(() => props.modelValue, (value) => {
+  visible.value = value
+  if (value) {
+    currentStep.value = 0
+    demoAnswer.value = ''
+    checked.value = false
   }
-});
+})
+watch(visible, value => emit('update:modelValue', value))
 
-watch(visible, (val) => {
-  emit("update:modelValue", val);
-});
+function rememberShown() {
+  try { localStorage.setItem('numberMemoryGuideShown', 'true') } catch { /* 忽略本地存储异常 */ }
+}
 
-function finish() {
-  visible.value = false;
-  emit("finish");
-  localStorage.setItem("numberMemoryGuideShown", "true");
+function checkDemo() {
+  demoCorrect.value = isRecallAnswerCorrect(demoExample.numbers, demoAnswer.value, 'phone')
+  checked.value = true
+}
+
+function resetPractice() {
+  demoAnswer.value = ''
+  checked.value = false
+}
+
+function closeWithoutExample() {
+  rememberShown()
+  visible.value = false
+  emit('finish')
+}
+
+function useDemo() {
+  rememberShown()
+  visible.value = false
+  emit('useExample', demoExample)
+  emit('finish')
 }
 
 function handleClose() {
-  visible.value = false;
-  localStorage.setItem("numberMemoryGuideShown", "true");
+  rememberShown()
+  emit('finish')
 }
 </script>
 
 <style scoped lang="scss">
-/* B6 修复：窗口高度不足时对话框内容区内部滚动，底部按钮不被裁切 */
-.quick-start-dialog {
-  :deep(.el-dialog__body) {
-    max-height: calc(100vh - 240px);
-    overflow-y: auto;
+.guide-progress {
+  display: flex; gap: 10px; margin-bottom: 20px;
+  span {
+    flex: 1; padding: 8px 10px; border-radius: 8px; text-align: center;
+    background: var(--utools-bg-secondary); color: var(--utools-text-secondary); font-size: 13px;
+    &.active { background: var(--utools-primary-light); color: var(--utools-primary); font-weight: 600; }
+    &.done { color: var(--utools-primary); }
   }
 }
-
 .guide-content {
-  padding: 30px 20px;
-  min-height: 250px;
-  max-width: 100%;
-  box-sizing: border-box;
-  overflow-x: hidden;
+  h3 { margin: 0 0 10px; color: var(--utools-text-primary); font-size: 19px; }
+  p { color: var(--utools-text-secondary); line-height: 1.65; }
+  .muted { font-size: 13px; }
+}
+.demo-split {
+  padding: 16px; border-radius: 10px; background: var(--utools-bg-secondary);
+  color: var(--utools-primary); font-size: 24px; font-weight: 700; letter-spacing: 0.06em; text-align: center;
+  font-variant-numeric: tabular-nums; word-break: break-word;
+}
+.story-edit-label, .practice-box label { display: block; margin: 14px 0 8px; font-weight: 600; font-size: 14px; }
+.story-order { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; span { font-size: 12px; color: var(--utools-text-secondary); background: var(--utools-bg-secondary); padding: 4px 8px; border-radius: 6px; } }
+.practice-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.demo-feedback { margin-top: 16px; padding: 14px 16px; border-radius: 10px; background: var(--utools-bg-secondary); border-left: 4px solid var(--utools-warning); &.correct { border-left-color: var(--utools-primary); } p { margin: 8px 0 0; color: var(--utools-text-primary); font-weight: 600; } }
 
-  .step-content {
-    text-align: center;
-
-    .step-icon {
-      font-size: 64px;
-      margin-bottom: 20px;
-    }
-
-    h3 {
-      color: var(--utools-primary);
-      margin-bottom: 15px;
-    }
-
-    p {
-      color: var(--utools-text-secondary);
-      margin-bottom: 10px;
-      line-height: 1.6;
-    }
-
-    ul {
-      text-align: left;
-      display: inline-block;
-      margin: 15px 0;
-      padding-left: 20px;
-
-      li {
-        margin-bottom: 10px;
-        color: var(--utools-text-secondary);
-      }
-    }
-
-    .tip {
-      background-color: var(--utools-primary-light);
-      padding: 10px 15px;
-      border-radius: 8px;
-      color: var(--utools-success);
-      margin-top: 20px;
-    }
-
-    .demo-numbers {
-      margin-top: 20px;
-
-      .el-button {
-        margin: 0 5px;
-        width: 50px;
-        height: 50px;
-        font-size: 18px;
-      }
-
-      // 窄屏：6 个 50px 按钮一行放不下时会溢出弹窗，改为换行居中
-      @media (max-width: 640px) {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px;
-
-        .el-button {
-          margin: 0;
-          width: 44px;
-          height: 44px;
-          font-size: 16px;
-        }
-      }
-    }
-
-    .demo-images {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      margin-top: 20px;
-
-      .demo-item {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        font-size: 40px;
-
-        span {
-          font-size: 14px;
-          color: var(--utools-text-tertiary);
-          margin-top: 5px;
-        }
-      }
-    }
-  }
+@media (max-width: 640px) {
+  .guide-progress { gap: 4px; span { padding: 6px 4px; font-size: 12px; } }
 }
 </style>

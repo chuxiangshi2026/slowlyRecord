@@ -74,6 +74,9 @@ import tenMarshals10 from './knowledgebanks/ten-marshals-10'
 import tenYama10 from './knowledgebanks/ten-yama-10'
 import elevenLuminaries11 from './knowledgebanks/eleven-luminaries-11'
 import footballXi11 from './knowledgebanks/football-xi-11'
+import officeRoute12 from './knowledgebanks/office-route-12'
+import campusRoute12 from './knowledgebanks/campus-route-12'
+import jobRoles16 from './knowledgebanks/job-roles-16'
 
 /** 桩库 id → 条目数据（全部为 usableAsPeg 包，与 listPegPacks() 一一对应） */
 const PEG_PACK_DATA: Record<string, KnowledgePack> = {
@@ -140,6 +143,9 @@ const PEG_PACK_DATA: Record<string, KnowledgePack> = {
   'ten-yama-10': tenYama10,
   'eleven-luminaries-11': elevenLuminaries11,
   'football-xi-11': footballXi11,
+  'office-route-12': officeRoute12,
+  'campus-route-12': campusRoute12,
+  'job-roles-16': jobRoles16,
 }
 
 /** 列出移动端可用的桩库元数据（usableAsPeg 的内置知识包） */

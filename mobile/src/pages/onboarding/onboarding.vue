@@ -2,18 +2,16 @@
   <view class="onboarding-container" :class="themeClass">
     <AppBackground />
     <!-- 前 two 屏右上角的跳过入口 -->
-    <text v-if="current < TOTAL - 1" class="skip-link" @click="skip">跳过</text>
+    <text v-if="current < TOTAL - 1" class="skip-link" :style="{ top: skipTop + 'px' }" hover-class="press" @click="skip">跳过</text>
 
     <swiper class="swiper" :current="current" @change="onSwiperChange">
       <!-- 第一屏：欢迎 -->
       <swiper-item>
         <view class="screen">
-          <view class="hero">
-            <text class="hero-emoji">🧠</text>
-          </view>
+          <view class="brand-mark"><image src="/static/ui/memory-path.png" mode="aspectFit" /></view>
           <text class="app-name">慢记</text>
-          <text class="slogan">基于艾宾浩斯遗忘曲线的记忆训练</text>
-          <text class="slogan-sub">在快要忘记的时候提醒你复习，记得更牢</text>
+          <text class="slogan">把想记住的内容，慢慢记牢</text>
+          <text class="slogan-sub">单词、文章、数字与知识点，按遗忘节奏温习</text>
           <text class="next-hint">左滑了解能做什么 →</text>
         </view>
       </swiper-item>
@@ -21,10 +19,10 @@
       <!-- 第二屏：核心能力 -->
       <swiper-item>
         <view class="screen">
-          <text class="screen-title">打开就能用</text>
+          <text class="screen-title">多种内容，一种节奏</text>
           <view class="feature-list">
             <view v-for="f in FEATURES" :key="f.name" class="feature-item">
-              <text class="feature-emoji">{{ f.emoji }}</text>
+              <view class="feature-icon-wrap"><image class="feature-icon" :src="f.icon" mode="aspectFit" /></view>
               <view class="feature-info">
                 <text class="feature-name">{{ f.name }}</text>
                 <text class="feature-desc">{{ f.desc }}</text>
@@ -43,7 +41,7 @@
           <scroll-view scroll-y class="start-scroll">
             <!-- 词表区 -->
             <view class="start-section">
-              <text class="section-label">📖 词表记忆</text>
+              <text class="section-label">词表记忆</text>
               <view
                 v-for="bank in recommendedBanks"
                 :key="bank.sourceId"
@@ -51,7 +49,7 @@
                 :class="{ disabled: importing !== '' }"
                 @click="importBank(bank)"
               >
-                <text class="start-emoji">{{ bank.emoji }}</text>
+                <view class="start-dot"></view>
                 <view class="start-info">
                   <text class="start-name">{{ bank.name }}</text>
                   <text class="start-desc">{{ bank.desc }} · 前 {{ STARTER_WORD_COUNT }} 词</text>
@@ -61,9 +59,9 @@
             </view>
             <!-- 文本背诵区 -->
             <view class="start-section">
-              <text class="section-label">📜 背课文/诗词</text>
+              <text class="section-label">文本背诵</text>
               <view class="start-card" @click="goTextMemory">
-                <text class="start-emoji">📜</text>
+                <view class="start-dot"></view>
                 <view class="start-info">
                   <text class="start-name">文本背诵</text>
                   <text class="start-desc">遮挡分段背，先逛逛内置诗词库</text>
@@ -73,9 +71,9 @@
             </view>
             <!-- 公式/知识库区 -->
             <view class="start-section">
-              <text class="section-label">📐 记公式/知识点</text>
+              <text class="section-label">知识与公式</text>
               <view class="start-card" @click="goKnowledge">
-                <text class="start-emoji">📐</text>
+                <view class="start-dot"></view>
                 <view class="start-info">
                   <text class="start-name">知识库</text>
                   <text class="start-desc">数学公式、元素周期表等 93 个知识包</text>
@@ -108,15 +106,27 @@ import { askImportTargetBank } from '@/utils/wordbank-import-target'
 const TOTAL = 3
 const current = ref(0)
 const importing = ref('')
+const skipTop = ref(measureSkipTop())
+
+function measureSkipTop(): number {
+  try {
+    const statusBar = Number(uni.getSystemInfoSync?.().statusBarHeight || 20)
+    const rect = (uni as any).getMenuButtonBoundingClientRect?.()
+    const capsuleBottom = rect?.bottom ? Number(rect.bottom) : statusBar + 36
+    return Math.max(statusBar + 8, capsuleBottom + 8)
+  } catch {
+    return 92
+  }
+}
 
 const wordsStore = useMobileWords()
 
 // 核心能力列表：口语化一句话描述，第一次出现即解释
 const FEATURES = [
-  { emoji: '📅', name: '复习', desc: '到点提醒，卡片过一遍就能记住' },
-  { emoji: '✏️', name: '拼写', desc: '看释义默写单词，专治拼不对' },
-  { emoji: '📜', name: '文本背诵', desc: '课文、诗词分段遮挡，逐段背下来' },
-  { emoji: '📚', name: '知识库', desc: '元素表、公式等知识包，边练边记' },
+  { icon: '/static/ui/word.png', name: '单词与拼写', desc: '按遗忘曲线复习，听读与拼写巩固' },
+  { icon: '/static/ui/text.png', name: '文章与诗词', desc: '分段遮挡回忆，逐段背下来' },
+  { icon: '/static/ui/number.png', name: '数字与公式', desc: '数字桩、公式和知识点都能记' },
+  { icon: '/static/ui/palace.png', name: '记忆宫殿', desc: '熟悉的位置，串联抽象内容' },
 ]
 
 // 推荐词库：与词库管理页同一份元数据，展示总词数；起步只导入前 STARTER_WORD_COUNT 词
@@ -244,4 +254,33 @@ async function importBank(bank: RecommendedBank & { wordCount: number }) {
 .dot { width: 16rpx; height: 16rpx; border-radius: 50%; background: #c8d6d0; }
 .theme-dark .dot { background: #3d4a44; }
 .dot.active { background: var(--sr-primary); width: 36rpx; border-radius: 8rpx; }
+
+.onboarding-container { background: var(--sr-bg); }
+.press { opacity: .65; }
+.skip-link { position: absolute; right: 28rpx; z-index: 20; min-width: 96rpx; min-height: 72rpx; line-height: 72rpx; text-align: center; font-size: 26rpx; color: var(--sr-primary); padding: 0 16rpx; background: var(--sr-card); border-radius: 36rpx; border: 1rpx solid var(--sr-border); box-sizing: border-box; }
+.swiper { height: 100vh; }
+.screen { padding: 150rpx 44rpx calc(120rpx + env(safe-area-inset-bottom)); }
+.brand-mark { width: 190rpx; height: 190rpx; border-radius: 48rpx; background: var(--sr-primary-deep); display: flex; align-items: center; justify-content: center; box-shadow: 0 18rpx 40rpx rgba(42,78,62,.16); overflow: hidden; }
+.brand-mark image { width: 170rpx; height: 90rpx; opacity: .85; }
+.app-name { font-size: 58rpx; font-weight: 600; color: var(--sr-text); margin-top: 42rpx; letter-spacing: 4rpx; }
+.slogan { font-size: 32rpx; font-weight: 500; margin-top: 22rpx; color: var(--sr-text); }
+.slogan-sub { font-size: 25rpx; color: var(--sr-text-2); margin-top: 16rpx; text-align: center; line-height: 1.55; }
+.next-hint { font-size: 24rpx; color: var(--sr-text-3); margin-top: 72rpx; }
+.screen-title { font-size: 38rpx; font-weight: 600; margin-bottom: 14rpx; }
+.feature-list { margin-top: 22rpx; }
+.feature-item { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 24rpx; padding: 24rpx; margin-bottom: 18rpx; box-shadow: var(--sr-shadow); }
+.feature-icon-wrap { width: 72rpx; height: 72rpx; border-radius: 18rpx; background: var(--sr-primary-bg); display: flex; align-items: center; justify-content: center; margin-right: 22rpx; }
+.feature-icon { width: 42rpx; height: 42rpx; }
+.feature-name { font-size: 29rpx; font-weight: 600; }
+.feature-desc { font-size: 24rpx; color: var(--sr-text-2); }
+.screen-subtitle { font-size: 25rpx; color: var(--sr-text-2); margin-bottom: 24rpx; }
+.start-section { margin-bottom: 22rpx; }
+.section-label { font-size: 25rpx; color: var(--sr-text-2); font-weight: 600; margin-bottom: 12rpx; }
+.start-card { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 22rpx; padding: 22rpx 24rpx; margin-bottom: 14rpx; box-shadow: var(--sr-shadow); min-height: 108rpx; box-sizing: border-box; }
+.start-dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: var(--sr-primary); margin-right: 22rpx; flex-shrink: 0; }
+.start-name { font-size: 28rpx; font-weight: 500; }
+.start-desc { font-size: 23rpx; color: var(--sr-text-2); line-height: 1.4; }
+.start-action { font-size: 24rpx; padding: 12rpx 22rpx; }
+.skip-btn { min-height: 88rpx; line-height: 88rpx; margin-top: 16rpx; padding: 0 32rpx; font-size: 25rpx; color: var(--sr-text-2); }
+.dots { bottom: calc(32rpx + env(safe-area-inset-bottom)); }
 </style>

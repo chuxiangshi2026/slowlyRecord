@@ -80,6 +80,14 @@ export function snapshotReviewState(word: MobileWord): WordReviewState {
   }
 }
 
+/** 与 reviewWords 完全一致的到期过滤规则，不读取自定义筛选列表 */
+export function filterDueMobileWords(list: MobileWord[], now: number = Date.now()): MobileWord[] {
+  return list.filter(w => {
+    if (w.remembered) return false
+    return (w.nextReviewTime === undefined || w.nextReviewTime <= now) || w.needsReview === true
+  })
+}
+
 // 默认词库ID
 const DEFAULT_BANK_ID = 'default'
 
@@ -193,14 +201,17 @@ export const useMobileWords = defineStore('mobileWords', () => {
   // 自定义复习列表（从搜索单词页筛选后"去复习"时设置）
   const customReviewWords = shallowRef<MobileWord[] | null>(null)
 
-  // 当前词库的待复习单词
+  // 不受自定义筛选影响的真实到期列表
+  const dueWords = computed(() => filterDueMobileWords(words.value))
+
+  function getDueWords(now: number = Date.now()): MobileWord[] {
+    return filterDueMobileWords(words.value, now)
+  }
+
+  // 当前词库的待复习单词（复习会话内可能使用自定义筛选列表）
   const reviewWords = computed(() => {
     if (customReviewWords.value !== null) return customReviewWords.value
-    const now = Date.now()
-    return words.value.filter(w => {
-      if (w.remembered) return false
-      return (w.nextReviewTime === undefined || w.nextReviewTime <= now) || w.needsReview === true
-    })
+    return dueWords.value
   })
 
   const wordCount = computed(() => words.value.length)
@@ -895,6 +906,8 @@ export const useMobileWords = defineStore('mobileWords', () => {
     allWords,
     isLoading,
     reviewWords,
+    dueWords,
+    getDueWords,
     customReviewWords,
     wordCount,
     totalCount,

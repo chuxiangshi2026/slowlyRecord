@@ -1,0 +1,21 @@
+{
+  "id": "idiom:idioms-expansion",
+  "kind": "idiom",
+  "files": [
+    "public/datafile/idioms/idioms.json"
+  ],
+  "origin": "project-authored",
+  "author": "SlowRecap 原创",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "成语为公共文化资产，古代典籍出处（如《史记》《论语》《左传》《孟子》《战国策》《庄子》《韩非子》《汉书》《后汉书》《晋书》《新唐书》及唐诗宋词等）仅作事实信息写入各条 source 字段；新增 140 条成语的释义、典故概述与现代例句均为项目组自写，未抄录古文原文长段或百科词条原文；原有 160 条成语内容与顺序保持不变，version 由 2 递增为 3，updatedAt 更新为 2026-12-24。"
+}

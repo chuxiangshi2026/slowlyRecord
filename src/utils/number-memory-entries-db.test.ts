@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { setDbAdapter, resetDbAdapter, type DbAdapter } from '@/adapters/db'
+import type { NumberMemoryEntry, NumberMemoryPrompt } from '@/types/number-memory'
 import 'fake-indexeddb/auto'
 
 // Mock logger
@@ -323,7 +324,7 @@ describe('number-memory-entries-db', () => {
       }
     })
 
-    it('保存失败时应返回 false', async () => {
+    it('任意一条保存失败时应返回 false', async () => {
       const { createEntry, createPrompt, reorderPrompts } = await loadModule()
       const { doc: entry } = await createEntry('条目', '123')
       const { doc: p1 } = await createPrompt(entry!._id, '一', 'A', 0)
@@ -333,6 +334,159 @@ describe('number-memory-entries-db', () => {
 
       const result = await reorderPrompts([p1!])
       expect(result).toBe(false)
+    })
+  })
+
+  describe('数据安全边界（防覆盖/防冲突/防部分失败假成功）', () => {
+    afterEach(() => {
+      vi.useRealTimers()
+    })
+
+    it('同一固定毫秒连续创建多条目不撞 _id、不互相覆盖', async () => {
+      vi.useFakeTimers()
+      vi.setSystemTime(1700000000000)
+      const { createEntry, getAllEntries } = await loadModule()
+
+      const results = await Promise.all([
+        createEntry('第一条', '111'),
+        createEntry('第二条', '222'),
+        createEntry('第三条', '333'),
+        createEntry('第四条', '444'),
+      ])
+      const ids = results.map(r => r.doc!._id)
+      expect(new Set(ids).size).toBe(4)
+      expect(getAllEntries()).toHaveLength(4)
+    })
+
+    it('getEntryById 对非条目类型或已标记删除的文档返回 null', async () => {
+      const { getEntryById } = await loadModule()
+      mockDb.put({ _id: 'number_memory_entry_fake', type: 'number_memory_note', content: '笔记' })
+      mockDb.put({ _id: 'number_memory_entry_del', type: 'number_memory_entry', title: 'x', _deleted: true })
+
+      expect(getEntryById('number_memory_entry_fake')).toBeNull()
+      expect(getEntryById('number_memory_entry_del')).toBeNull()
+    })
+
+    it('saveEntry 拒绝覆盖同 ID 的其他类型文档，原数据保持不变', async () => {
+      const { saveEntry } = await loadModule()
+      const noteDoc = { _id: 'number_memory_entry_clash', type: 'number_memory_note', content: '用户笔记' }
+      mockDb.put(noteDoc)
+
+      const result = await saveEntry({
+        _id: 'number_memory_entry_clash',
+        type: 'number_memory_entry',
+        title: '撞ID条目',
+        numbers: '123',
+        tags: [],
+        createdAt: 1,
+        updatedAt: 1,
+        reviewCount: 0,
+      })
+
+      expect(result.ok).toBe(false)
+      expect(mockDb.get('number_memory_entry_clash')).toMatchObject({ type: 'number_memory_note', content: '用户笔记' })
+    })
+
+    it('saveEntry 更新已有文档未带 _rev 时自动补齐本地 _rev（兼容严格 _rev 检查）', async () => {
+      const { createEntry, saveEntry } = await loadModule()
+      const { doc } = await createEntry('旧标题', '123')
+      const basePut = mockDb.promises.put.getMockImplementation()!
+      const revStore = new Map<string, string>([[doc!._id, (mockDb.get(doc!._id) as any)._rev]])
+
+      ;(mockDb.promises.put as any).mockImplementation(async (d: any) => {
+        const curRev = revStore.get(d._id)
+        if (curRev && !d._rev) {
+          return { ok: false, id: d._id, error: true, name: 'conflict', message: 'Document update conflict.' }
+        }
+        const rev = 'rev-' + Math.random().toString(36).slice(2)
+        revStore.set(d._id, rev)
+        return basePut({ ...d, _rev: rev })
+      })
+      // mockDb.get 也同步最新 rev
+      const baseGet = mockDb.get.getMockImplementation()!
+      ;(mockDb.get as any).mockImplementation((id: string) => {
+        const d: any = baseGet(id)
+        if (d && revStore.has(id)) return { ...d, _rev: revStore.get(id) }
+        return d
+      })
+
+      const result = await saveEntry({ ...doc!, title: '严格rev更新', _rev: undefined } as NumberMemoryEntry)
+      expect(result.ok).toBe(true)
+      expect(mockDb.get(doc!._id)!.title).toBe('严格rev更新')
+    })
+
+    it('saveEntry 遇到一次并发 conflict 时重读最新 _rev 重试成功', async () => {
+      const { createEntry, saveEntry } = await loadModule()
+      const { doc } = await createEntry('初始', '123')
+      const basePut = mockDb.promises.put.getMockImplementation()!
+      const baseGet = mockDb.get.getMockImplementation()!
+      let first = true
+
+      ;(mockDb.promises.put as any).mockImplementation(async (d: any) => {
+        if (first) {
+          first = false
+          // 模拟并发写入者先把文档改成另一版本
+          await basePut({ ...d, title: '并发写入', _rev: '99-concurrent' })
+          return { ok: false, id: d._id, error: true, name: 'conflict', message: 'Document update conflict.' }
+        }
+        return basePut(d)
+      })
+
+      const result = await saveEntry({ ...doc!, title: '本次编辑', _rev: (baseGet(doc!._id) as any)._rev })
+      expect(result.ok).toBe(true)
+      expect(baseGet(doc!._id)!.title).toBe('本次编辑')
+    })
+
+    it('saveEntry 底层 put reject 时返回 ok:false 而不抛出未捕获异常', async () => {
+      const { createEntry, saveEntry } = await loadModule()
+      const { doc } = await createEntry('条目', '123')
+      ;(mockDb.promises.put as any).mockRejectedValueOnce(new Error('disk full'))
+
+      const result = await saveEntry({ ...doc!, title: '改' })
+      expect(result.ok).toBe(false)
+      expect(result.error).toBe(true)
+    })
+
+    it('updatePrompt 写入 updatedAt 供同步时间合并', async () => {
+      const { createPrompt, updatePrompt } = await loadModule()
+      const { doc } = await createPrompt('e1', '标题', '内容', 0)
+      const before = Date.now()
+      const result = await updatePrompt({ ...doc!, content: '改后' } as NumberMemoryPrompt)
+      expect(result.ok).toBe(true)
+      const saved = (mockDb.get(doc!._id) as any)
+      expect(saved.content).toBe('改后')
+      expect(saved.updatedAt).toBeGreaterThanOrEqual(before)
+    })
+
+    it('reorderPrompts 中途失败返回 false 且不继续保存后面的项', async () => {
+      const { createPrompt, reorderPrompts } = await loadModule()
+      const { doc: p1 } = await createPrompt('e1', '一', 'A', 0)
+      const { doc: p2 } = await createPrompt('e1', '二', 'B', 1)
+      ;(mockDb.promises.put as any).mockRejectedValueOnce(new Error('fail'))
+      ;(mockDb.promises.put as any).mockClear()
+
+      const result = await reorderPrompts([p1!, p2!])
+      expect(result).toBe(false)
+      expect(mockDb.promises.put).toHaveBeenCalledTimes(1)
+    })
+
+    it('deleteEntry 条目本体删除失败时返回 ok:false 不谎报成功', async () => {
+      const { createEntry, deleteEntry } = await loadModule()
+      const { doc } = await createEntry('要删', '123')
+      ;(mockDb.promises.remove as any).mockResolvedValueOnce({ ok: false, id: doc!._id, error: true, message: 'denied' })
+
+      const result = await deleteEntry(doc!._id)
+      expect(result.ok).toBe(false)
+      expect(mockDb.get(doc!._id)).toBeTruthy()
+    })
+
+    it('getAllEntries 对缺失 tags 的旧数据兼容并排除非条目文档', async () => {
+      const { getAllEntries } = await loadModule()
+      mockDb.put({ _id: 'number_memory_entry_legacy', type: 'number_memory_entry', title: '旧', numbers: '1', createdAt: 1, updatedAt: 1 })
+      mockDb.put({ _id: 'number_memory_entry_other', type: 'number_memory_training', createdAt: 2 })
+      const all = getAllEntries()
+      expect(all).toHaveLength(1)
+      expect(all[0]._id).toBe('number_memory_entry_legacy')
     })
   })
 })

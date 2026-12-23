@@ -64,6 +64,7 @@
 </template>
 
 <script setup lang="ts">
+import { goReview as openReviewPage } from '@/utils/navigation'
 import { ref, computed, reactive, onMounted, watch } from 'vue'
 import { useMobileWords, type MobileWord } from '@/stores/useMobileWords'
 import { speakWord, stopSpeaking } from '@/utils/word-audio'
@@ -186,7 +187,7 @@ const handleMastered = () => {
 }
 
 const goReview = () => {
-  uni.switchTab({ url: '/pages/review/review' })
+  void openReviewPage()
 }
 
 const goHome = () => {
@@ -405,7 +406,8 @@ const goHome = () => {
 
 /* 与 review 页同名按钮同口径：danger 语义红实底 */
 .btn-forget {
-  background: #c0564f;
+  background: var(--sr-focus-danger);
+  color: var(--sr-on-primary);
 }
 
 .btn-remember {

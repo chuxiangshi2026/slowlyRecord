@@ -19,9 +19,24 @@
  */
 const fs = require('node:fs')
 const path = require('node:path')
+const {
+    ROOT,
+    WORD_BANK_EXAMPLE_ALLOWED,
+    TESSERACT_REMOVED_RE,
+    buildStoreForbidden,
+    walk,
+} = require('./store-forbidden-lib.cjs')
 
 const distDir = path.resolve(__dirname, '..', 'dist')
 const preloadFile = path.join(distDir, 'preload', 'services.js')
+
+/** 商店本地词库白名单来自单一配置 src/constants/wordbank-delivery.json（roots 为代码合成，无独立 JSON） */
+const delivery = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'constants', 'wordbank-delivery.json'), 'utf8'))
+const STORE_BANK_IDS = new Set(
+    Object.entries(delivery.wordbanks)
+        .filter(([, cfg]) => cfg.storeBundled === true)
+        .map(([id]) => id)
+)
 
 // ---- 1. 标记剥离 ----
 function stripMarkedSections(file) {
@@ -202,15 +217,6 @@ function curateEnglishCorpus() {
     )
 }
 
-/** 商店版词库白名单：只保留考试词汇、多语言分级与核心短语；影视/口语/程序等扩展库与预生成音频不进包 */
-const STORE_BANK_IDS = new Set([
-    'zhongkao', 'gaokao', 'cet4', 'cet6', 'bec', 'gmat', 'gre', 'ielts', 'kaogong',
-    'kaoyan', 'level4', 'level8', 'sat', 'toefl', 'ielts-topics', 'toefl-academic', 'zsb',
-    'roots', 'phrasal-verbs', 'collocations', 'idioms', 'common-phrases', 'sentence-patterns',
-    'jlpt-n5', 'jlpt-n4', 'jlpt-n3',
-    'ru-a1', 'ru-a2', 'es-a1', 'es-a2', 'fr-a1', 'fr-a2',
-])
-
 function pruneStoreWordbanksAndAudio() {
     const dir = path.join(distDir, 'wordbanks')
     if (!fs.existsSync(dir)) {
@@ -226,9 +232,8 @@ function pruneStoreWordbanksAndAudio() {
             removed++
         }
     }
-    if (removed === 0) {
-        console.error('[strip] 词库白名单未剔除任何文件，疑似目录结构已变更'); process.exit(1)
-    }
+    // 不再要求「本次亲手删了几个」：Vite 构建裁剪插件可能已先删过一遍；
+    // 终态断言统一由闸门扫描 dist/wordbanks/*.json 是否全在 storeBundled 集合内完成。
 
     // 预生成口语音频由 edge-tts 调用微软 Edge 在线 TTS 生成，服务条款未确认允许再分发，商店包不下发
     const audioDir = path.join(distDir, 'speech-audio')
@@ -345,80 +350,8 @@ function rewriteNotice() {
 }
 
 // ---- 2. 产物闸门 ----
-// 内置密钥不在本文件硬编码（否则仓库自身成为泄露源，且会触发 GitHub push protection），
-// 构建时从 src/config.ts 动态提取；只挑「像密钥」的值（较长且不含 URL/模型名特征字符）
-function builtinSecrets() {
-    const cfg = fs.readFileSync(path.join(__dirname, '..', 'src', 'config.ts'), 'utf8')
-    const found = new Set()
-    for (const m of cfg.matchAll(/(?:appkey|key)\s*:\s*(?:__STORE_BUILD__\s*\?\s*''\s*:\s*)?['"]([^'"]+)['"]/g)) {
-        const v = m[1]
-        if (v.length >= 16 && /^[A-Za-z0-9._]+$/.test(v)) found.add(v)
-    }
-    return [...found]
-}
-
-const FORBIDDEN = [
-    // 内置密钥明文（来自 src/config.ts，商店构建必须被 __STORE_BUILD__ 置空并被 DCE 消除）
-    ...builtinSecrets(),
-    // 教育/培训属性表述（按工具类目送审，产物中不得回潮）
-    '课标',
-    '人教版',
-    '小学必背',
-    '初中必背',
-    '高中必背',
-    '初中生物',
-    '初中化学',
-    '初中物理',
-    '初中地理',
-    '高中物理',
-    '刷题',
-    // 仍在版权保护期的外语篇目（1.3.13 商店审核退回条目，防复发）
-    'Sisyphe',
-    'Camus',
-    '权威词库',
-    '背单词',
-    'Anki 式',
-    // Bing 网页版翻译特征（审核第 1 条：未授权抓取网页内部接口）
-    'ttranslatev3',
-    'params_AbusePreventionHelper',
-    'cn.bing.com/translator',
-    // 内置诗词英译（授权不明，商店包必须剥净）
-    'chinese-poems.com',
-    '"translationSource"',
-    // 仍在著作权保护期的文本特征（商店包必须剥净；海子《面朝大海，春暖花开》、小王子中英/法文条目）
-    '面朝大海',
-    'invisible to the eye',
-    'Le Petit Prince',
-    // 英文语料保护期篇目（审核点名，商店包必须剥净）
-    'I Have a Dream',
-    'Do Not Go Gentle',
-    'Once More to the Lake',
-    'What I Have Lived For',
-    'Stay Hungry, Stay Foolish',
-    'We Shall Fight on the Beaches',
-    // 影视台词（词库/语料/分类引用均不应出现在商店包）
-    '人生就像一盒巧克力',
-    'movie-scripts.json',
-    // 远程词库兜底地址（商店包只允许本地词库，不得出现任何 CDN 词库下载能力）
-    'chuxiangshi2026/slowlyRecord@211ee3f',
-]
-
-// 统计端点迁移自检：STATS_ENDPOINT 一旦不再是旧统计函数域名，旧裸地址就不许残留在商店包里。
-// 只匹配统计函数那台主机名（同步用的是另一台 tencentscf 函数，不能一并拦）。
-// 迁移前（域名尚未接通，端点仍指向旧函数）不启用该断言，避免把外部阻塞误判成构建失败。
-const OLD_STATS_HOST = '1258475269-324jnlw5kv.ap-guangzhou.tencentscf.com'
-const statsConfig = fs.readFileSync(path.join(__dirname, '..', 'src', 'config.ts'), 'utf8')
-if (!statsConfig.includes(`STATS_ENDPOINT = 'https://${OLD_STATS_HOST}'`)) {
-    FORBIDDEN.push(OLD_STATS_HOST)
-}
-
-function* walk(dir) {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const full = path.join(dir, entry.name)
-        if (entry.isDirectory()) yield* walk(full)
-        else yield full
-    }
-}
+// 禁用清单统一来自 store-forbidden-lib.cjs（与内容版权审计共用一份）
+const FORBIDDEN = buildStoreForbidden()
 
 /**
  * 移除 dist/plugin.json 的 development 字段。
@@ -445,12 +378,16 @@ stripUnusedAndWebAssets()
 rewriteNotice()
 stripDevelopmentField()
 
-// 词库例句含日常短语（如「面朝大海」）属正常词汇例句，不算保护期诗词内容混入
-const WORD_BANK_EXAMPLE_ALLOWED = new Set(['面朝大海'])
-
+// 终态断言：dist/wordbanks/*.json 必须全部落在 storeBundled 集合内
+// （即便 Vite 构建裁剪插件已先删过一遍也依然成立）
 const hits = []
-// 已剔除 tesseract 文件的残留引用（.wasm 需排除 .wasm.js 这个合法引用）
-const TESSERACT_REMOVED_RE = /tesseract-core-simd-lstm\.js|tesseract-core-simd-lstm\.wasm(?!\.js)/
+const wordbankDir = path.join(distDir, 'wordbanks')
+for (const f of fs.readdirSync(wordbankDir)) {
+    if (!f.endsWith('.json')) continue
+    const id = f.replace(/\.json$/, '')
+    if (!STORE_BANK_IDS.has(id)) hits.push(`wordbanks/${f} -> 不在 storeBundled 白名单内`)
+}
+
 for (const file of walk(distDir)) {
     const rel = path.relative(distDir, file).split(path.sep).join('/')
     const content = fs.readFileSync(file) // Buffer.includes 对二进制同样安全

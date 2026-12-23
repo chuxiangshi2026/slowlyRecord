@@ -124,6 +124,9 @@ export const useLetterMemory = defineStore('letterMemory', () => {
   const dueCount = computed(
     () => LETTER_LIST.filter((l) => isPracticeDue(doc.value.letters[l]?.nextReview)).length,
   )
+  const dueStartedCount = computed(
+    () => LETTER_LIST.filter((l) => Boolean(doc.value.letters[l]) && isPracticeDue(doc.value.letters[l]?.nextReview)).length,
+  )
 
   /** 是否已有任意练习/自定义记录（首次引导用） */
   const hasAnyProgress = computed(() => Object.keys(doc.value.letters).length > 0)
@@ -136,6 +139,7 @@ export const useLetterMemory = defineStore('letterMemory', () => {
     markLetter,
     masteredCount,
     dueCount,
+    dueStartedCount,
     hasAnyProgress,
     totalLetters: LETTER_LIST.length,
     MASTERED_LEVEL: PRACTICE_MASTERED_LEVEL,

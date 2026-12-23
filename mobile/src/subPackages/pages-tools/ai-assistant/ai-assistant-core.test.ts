@@ -62,8 +62,10 @@ describe('移动端 AI 记忆助手核心', () => {
     expect(requestModel).not.toHaveBeenCalled()
   })
 
-  it('只认用户显式配置，不把缺少 appkey 的条目当可用', () => {
+  it('只认用户显式配置，缺少 appkey 或模型名称都不当可用', () => {
     expect(resolveMobileAiConfig({ openai: { appkey: '', key: 'gpt-4o-mini' } })).toBeNull()
+    expect(resolveMobileAiConfig({ openai: { appkey: 'sk-user', key: '' } })).toBeNull()
+    expect(resolveMobileAiConfig({ deepseek: { appkey: 'sk-user', key: '' } })).toBeNull()
     const config = resolveMobileAiConfig({
       openai: { appkey: 'sk-user', key: 'gpt-4o-mini', baseUrl: 'https://example.com/v1' },
     })
@@ -77,6 +79,7 @@ describe('移动端 AI 记忆助手核心', () => {
 
   it('ollama 用 appkey 作为服务地址，非法地址不生效', () => {
     expect(resolveMobileAiConfig({ ollama: { appkey: 'not-a-url', key: 'qwen' } })).toBeNull()
+    expect(resolveMobileAiConfig({ ollama: { appkey: 'http://127.0.0.1:11434', key: '' } })).toBeNull()
     expect(resolveMobileAiConfig({ ollama: { appkey: 'http://127.0.0.1:11434', key: 'qwen2.5' } }))
       .toMatchObject({ provider: 'ollama', endpoint: 'http://127.0.0.1:11434/api/chat', model: 'qwen2.5' })
   })

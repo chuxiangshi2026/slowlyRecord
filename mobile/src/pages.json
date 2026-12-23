@@ -33,7 +33,31 @@
     {
       "path": "pages/features/features",
       "style": {
-        "navigationBarTitleText": "全部功能"
+        "navigationBarTitleText": "功能"
+      }
+    },
+    {
+      "path": "pages/settings/translation",
+      "style": {
+        "navigationBarTitleText": "翻译与模型"
+      }
+    },
+    {
+      "path": "pages/words-hub/words-hub",
+      "style": {
+        "navigationBarTitleText": "单词学习"
+      }
+    },
+    {
+      "path": "pages/settings/modules",
+      "style": {
+        "navigationBarTitleText": "功能管理"
+      }
+    },
+    {
+      "path": "pages/settings/task-tags",
+      "style": {
+        "navigationBarTitleText": "复习标签"
       }
     }
   ],
@@ -69,8 +93,8 @@
           "path": "focus/focus",
           "style": {
             "navigationStyle": "custom",
-            "navigationBarTextStyle": "white",
-            "backgroundColor": "#10241e"
+            "navigationBarTextStyle": "black",
+            "backgroundColor": "#D5E8DA"
           }
         },
         {
@@ -88,7 +112,7 @@
         {
           "path": "ai-assistant/ai-assistant",
           "style": {
-            "navigationBarTitleText": "AI 记忆助手"
+            "navigationBarTitleText": "学习助手"
           }
         }
       ]
@@ -123,7 +147,7 @@
         {
           "path": "text-memory/text-memory",
           "style": {
-            "navigationBarTitleText": "文本记忆"
+            "navigationBarTitleText": "诗词与文章"
           }
         },
         {
@@ -154,6 +178,12 @@
           "path": "text-memory/write-dictation",
           "style": {
             "navigationBarTitleText": "默写对比"
+          }
+        },
+        {
+          "path": "text-memory/poetry-challenge",
+          "style": {
+            "navigationBarTitleText": "诗词闯关"
           }
         },
         {
@@ -284,7 +314,7 @@
         {
           "path": "wordbank/wordbank",
           "style": {
-            "navigationBarTitleText": "默认词库"
+            "navigationBarTitleText": "词库管理"
           }
         },
         {
@@ -326,7 +356,7 @@
         {
           "path": "physics-lab",
           "style": {
-            "navigationBarTitleText": "物理实验室"
+            "navigationBarTitleText": "科学大冒险"
           }
         }
       ]
@@ -378,21 +408,15 @@
     "list": [
       {
         "pagePath": "pages/index/index",
-        "text": "首页",
+        "text": "学习",
         "iconPath": "static/tabbar/home.png",
         "selectedIconPath": "static/tabbar/home-active.png"
       },
       {
-        "pagePath": "pages/words/words",
-        "text": "单词",
-        "iconPath": "static/tabbar/words.png",
-        "selectedIconPath": "static/tabbar/words-active.png"
-      },
-      {
-        "pagePath": "pages/review/review",
-        "text": "复习",
-        "iconPath": "static/tabbar/review.png",
-        "selectedIconPath": "static/tabbar/review-active.png"
+        "pagePath": "pages/features/features",
+        "text": "功能",
+        "iconPath": "static/tabbar/grid.png",
+        "selectedIconPath": "static/tabbar/grid-active.png"
       },
       {
         "pagePath": "pages/profile/profile",

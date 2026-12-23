@@ -25,7 +25,12 @@
                 "explains": "v. 行动；表演；n. 行为",
                 "phonetic": "/ækt/",
                 "note": "词根本身也可独立成词。",
-                "examples": [{ "english": "Act now and make a difference.", "chinese": "现在行动，带来改变。" }],
+                "examples": [
+                  {
+                    "english": "Act now and make a difference.",
+                    "chinese": "现在行动，带来改变。"
+                  }
+                ],
                 "memoryTip": "act = 做、行动"
               },
               {
@@ -63,7 +68,12 @@
                 "explains": "v./n. 进口；输入",
                 "phonetic": "/ɪmˈpɔːrt/",
                 "note": "im-（向内）+ port（携带）。",
-                "examples": [{ "english": "This country imports coffee.", "chinese": "这个国家进口咖啡。" }]
+                "examples": [
+                  {
+                    "english": "This country imports coffee.",
+                    "chinese": "这个国家进口咖啡。"
+                  }
+                ]
               },
               {
                 "text": "export",
@@ -106,7 +116,12 @@
                 "explains": "v./n. 预览；预演",
                 "phonetic": "/ˈpriːvjuː/",
                 "note": "pre-（预先）+ view（看）。",
-                "examples": [{ "english": "Preview the lesson before class.", "chinese": "课前预习这节课。" }]
+                "examples": [
+                  {
+                    "english": "Preview the lesson before class.",
+                    "chinese": "课前预习这节课。"
+                  }
+                ]
               },
               {
                 "text": "predict",
@@ -143,7 +158,12 @@
                 "explains": "adj. 便携的；手提的",
                 "phonetic": "/ˈpɔːrtəbəl/",
                 "note": "port（携带）+ -able（可以……的）。",
-                "examples": [{ "english": "This is a portable speaker.", "chinese": "这是一个便携式音箱。" }]
+                "examples": [
+                  {
+                    "english": "This is a portable speaker.",
+                    "chinese": "这是一个便携式音箱。"
+                  }
+                ]
               },
               {
                 "text": "readable",

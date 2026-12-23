@@ -37,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { goWords } from '@/utils/navigation'
 import { computed, ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useWordBook } from '@/stores/useWordBook'
@@ -80,7 +81,7 @@ function openChapter(chapterId: string) {
 function addPage(chapterId: string) {
   store.setPendingTarget({ bookId: bookId.value, chapterId })
   uni.setStorageSync('sr_wb_open_word_filter', '1')
-  uni.switchTab({ url: '/pages/words/words' })
+  void goWords({ openFilter: 1 })
 }
 
 function createChapter() {
@@ -287,12 +288,12 @@ function removeChapter(chapter: WordBookChapter) {
   line-height: 64rpx;
   border-radius: 32rpx;
   background: var(--sr-primary);
-  color: #fff;
+  color: var(--sr-on-primary);
   font-size: 26rpx;
 
   &.small {
-    height: 56rpx;
-    line-height: 56rpx;
+    height: 88rpx;
+    line-height: 88rpx;
     font-size: 24rpx;
   }
 }

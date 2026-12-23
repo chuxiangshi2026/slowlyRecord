@@ -1,0 +1,21 @@
+{
+  "id": "knowledge-pack:biology-experiments",
+  "kind": "knowledge-pack",
+  "files": [
+    "public/knowledgebanks/biology-experiments.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "项目自写知识条目；在原包末尾追加新条目，原条目逐字段保持不变。"
+}

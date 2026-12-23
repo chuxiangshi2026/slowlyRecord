@@ -8,6 +8,7 @@
  */
 import { COMBO_LIST, getDefaultSuggestion, type LetterSuggestion } from '@/utils/letter-preset'
 import { getPegSuggestion } from '@/utils/number-memory-preset'
+import { AI_DATA_ACCESS_KEY, AI_PREFERRED_PROVIDER_KEY, isModelProvider } from '../../../utils/ai-connection'
 
 export const MOBILE_AI_STORAGE_KEY = 'slowlyrecord_ai_assistant_enabled'
 export const MOBILE_AI_CACHE_KEY = 'slowlyrecord_ai_assistant_cache_v1'
@@ -134,34 +135,34 @@ function resolveOllamaEndpoint(rawUrl: unknown): string | null {
   return /\/api\/chat$/i.test(trimmed) ? trimmed : `${trimmed}/api/chat`
 }
 
-const PROVIDER_DEFAULTS: Record<Exclude<MobileAiProvider, 'ollama'>, { endpoint: string; model: string }> = {
-  openai: { endpoint: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
-  deepseek: { endpoint: 'https://api.deepseek.com/v1/chat/completions', model: 'deepseek-chat' },
-  qwen: { endpoint: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', model: 'qwen-max' },
-  kimi: { endpoint: 'https://api.moonshot.cn/v1/chat/completions', model: 'kimi-k2.6' },
-  glm: { endpoint: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', model: 'glm-4.7-flash' },
+const PROVIDER_ENDPOINTS: Record<Exclude<MobileAiProvider, 'ollama'>, string> = {
+  openai: 'https://api.openai.com/v1/chat/completions',
+  deepseek: 'https://api.deepseek.com/v1/chat/completions',
+  qwen: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
+  kimi: 'https://api.moonshot.cn/v1/chat/completions',
+  glm: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
 }
 const PROVIDER_SCAN_ORDER: MobileAiProvider[] = ['openai', 'deepseek', 'qwen', 'kimi', 'glm', 'ollama']
 
-/** 只读取用户显式填写的配置；ollama 的 appkey 视为服务地址 */
+/** 只读取用户显式填写的密钥/地址与模型名称；ollama 的 appkey 视为服务地址，模型必须显式填写 */
 export function resolveMobileProviderConfig(provider: string, entry: any): MobileAiConfig | null {
   if (!PROVIDER_SCAN_ORDER.includes(provider as MobileAiProvider) || !entry || typeof entry !== 'object') return null
   const appkey = String(entry.appkey || '').trim()
   if (!appkey) return null
+  const model = String(entry.key || '').trim()
+  if (!model) return null
   if (provider === 'ollama') {
     const endpoint = resolveOllamaEndpoint(appkey)
     if (!endpoint) return null
     return {
       provider: 'ollama',
       apiKey: '',
-      model: String(entry.key || '').trim() || 'qwen2.5:0.5b',
+      model,
       endpoint,
     }
   }
-  const defaults = PROVIDER_DEFAULTS[provider as Exclude<MobileAiProvider, 'ollama'>]
-  const endpoint = resolveOpenAiEndpoint(entry.baseUrl, defaults.endpoint)
+  const endpoint = resolveOpenAiEndpoint(entry.baseUrl, PROVIDER_ENDPOINTS[provider as Exclude<MobileAiProvider, 'ollama'>])
   if (!endpoint) return null
-  const model = String(entry.key || '').trim() || defaults.model
   return { provider: provider as MobileAiProvider, apiKey: appkey, model, endpoint }
 }
 
@@ -219,7 +220,27 @@ export function readMobileUserAiKeys(): Record<string, any> {
 }
 
 export function readMobilePreferredProvider(): string {
-  return String(readRawStorage(MOBILE_AI_TRANSLATION_PLATFORM_KEY) || '')
+  const preferred = readRawStorage(AI_PREFERRED_PROVIDER_KEY)
+  if (isModelProvider(preferred)) return preferred
+  const legacy = readRawStorage(MOBILE_AI_TRANSLATION_PLATFORM_KEY)
+  return isModelProvider(legacy) ? legacy : ''
+}
+
+export function writeMobilePreferredProvider(provider: string, storage: MobileAiStorage = uniStorage()): void {
+  if (isModelProvider(provider)) storage.set(AI_PREFERRED_PROVIDER_KEY, provider)
+}
+
+export function readMobileAiDataAccess(storage: MobileAiStorage = uniStorage()): boolean {
+  try {
+    const value = storage.get(AI_DATA_ACCESS_KEY)
+    return value === true || value === 1 || value === '1' || value === 'true'
+  } catch {
+    return false
+  }
+}
+
+export function writeMobileAiDataAccess(enabled: boolean, storage: MobileAiStorage = uniStorage()): void {
+  try { storage.set(AI_DATA_ACCESS_KEY, enabled ? '1' : '0') } catch { /* ignore */ }
 }
 
 export function getMobileAiAccessStatus(deps?: { storage?: MobileAiStorage; userKeys?: Record<string, any>; preferredProvider?: string }): MobileAiAccessStatus {
@@ -379,6 +400,14 @@ function buildLocalMnemonic(text: string, deps: MobileAiDeps): MobileAiResult<Mo
   }
 
   return errorResult('INVALID_PARAMS', '本地规则仅支持字母串或数字串；生成其他内容的个性助记请先配置自配 AI')
+}
+
+export function buildLocalMnemonicResult(
+  text: string,
+  lookupLetter: MobileAiDeps['lookupLetter'] = (letters) => getDefaultSuggestion(letters),
+  lookupNumber: MobileAiDeps['lookupNumber'] = (num) => getPegSuggestion(num) || undefined,
+): MobileAiResult<MobileMnemonicPayload> {
+  return buildLocalMnemonic(text, { lookupLetter, lookupNumber } as MobileAiDeps)
 }
 
 function readCache(storage: MobileAiStorage): Record<string, CacheEntry> {

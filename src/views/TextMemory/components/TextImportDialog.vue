@@ -1022,6 +1022,15 @@
 
         <!-- 知识库：当前宿主分类（text）的内置知识包导入列表，按「可否作桩库」分组 -->
         <div v-else-if="libTab === 'knowledge'">
+          <div v-if="aiAssistantEnabled" class="import-ai-block">
+            <div class="import-ai-head">
+              <span>AI 生成知识库</span>
+              <el-button size="small" plain data-testid="text-knowledge-ai-toggle" @click="showKnowledgeAi = !showKnowledgeAi">
+                {{ showKnowledgeAi ? '收起' : '展开' }}
+              </el-button>
+            </div>
+            <AiKnowledgePackPanel v-if="showKnowledgeAi" @saved="handleAiKnowledgeSaved"/>
+          </div>
           <el-input
               v-model="knowledgeKeyword"
               class="lib-search"
@@ -1109,6 +1118,10 @@
         <p class="import-copyright-note">
           内置库素材仅供个人学习与背诵使用，作品版权归原作者及相关权利人所有。若有侵权，请联系我们删除。
         </p>
+      </el-tab-pane>
+
+      <el-tab-pane v-if="aiAssistantEnabled" label="AI 生成" name="ai">
+        <AiTextGeneratePanel @saved="handleAiGenerated" />
       </el-tab-pane>
     </el-tabs>
 
@@ -1282,6 +1295,9 @@ import { detectTextLanguage, isSupportedArticleLanguage } from '@/utils/text-mem
 import type { KnowledgePackInfo } from '@/types/knowledge-memory';
 import { getClipboardAdapter } from '@/adapters/clipboard';
 import TextEditForm from './TextEditForm.vue';
+import AiTextGeneratePanel from './AiTextGeneratePanel.vue';
+import AiKnowledgePackPanel from '@/components/AiKnowledgePackPanel.vue';
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled';
 
 interface Props {
   modelValue: boolean;
@@ -1299,6 +1315,15 @@ const emit = defineEmits<{
   (e: 'openWordSettings'): void;
 }>();
 
+function handleAiGenerated() {
+  emit('update:modelValue', false);
+}
+
+function handleAiKnowledgeSaved() {
+  emit('update:modelValue', false);
+}
+
+const aiAssistantEnabled = useAiAssistantEnabled();
 const textStore = useTextMemoryStore();
 const knowledgeStore = useKnowledgeMemoryStore();
 const palaceStore = useMemoryPalaceStore();
@@ -1553,6 +1578,7 @@ async function saveManualPeg() {
 // ==================== 知识库（text 分类内置包） ====================
 const knowledgePacks = computed(() => knowledgeStore.packList.filter(p => p.category === 'text'));
 const knowledgeImportingId = ref('');
+const showKnowledgeAi = ref(false);
 // 知识库搜索关键词
 const knowledgeKeyword = ref('');
 // 包配图缩略预览（packId → emoji 串），切到 tab 时按需加载
@@ -3295,5 +3321,20 @@ watch(manualType, (type) => {
   line-height: 1.6;
   color: var(--utools-text-tertiary);
   text-align: center;
+}
+
+.import-ai-block {
+  margin-bottom: 10px;
+}
+
+.import-ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--utools-text-secondary);
+  font-weight: 600;
 }
 </style>

@@ -17,11 +17,11 @@
         <view class="toolbar-switches">
           <view class="switch-row">
             <text class="switch-label">遮住释义</text>
-            <switch :checked="hideMeaning" color="#52796f" @change="onHideChange"/>
+            <switch :checked="hideMeaning" :color="theme.primaryColor" @change="onHideChange"/>
           </view>
           <view v-if="hideMeaning" class="switch-row">
             <text class="switch-label">直接显示释义</text>
-            <switch :checked="directMeaning" color="#52796f" @change="onDirectMeaningChange"/>
+            <switch :checked="directMeaning" :color="theme.primaryColor" @change="onDirectMeaningChange"/>
           </view>
         </view>
         <text class="link" @click="directoryVisible = !directoryVisible">章节目录</text>
@@ -156,9 +156,11 @@
 import { computed, ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useWordBook } from '@/stores/useWordBook'
+import { useTheme } from '@/stores/useTheme'
 import { buildWordBookChapterDirectory, formatDueLabel } from '@/utils/word-book'
 import type { WordBookWord } from '@/types/word-book'
 
+const theme = useTheme()
 const store = useWordBook()
 const pageId = ref('')
 const hideMeaning = ref(false)
@@ -625,9 +627,9 @@ function goBack() {
   gap: 16rpx;
   padding: 16rpx 20rpx;
   margin-bottom: 16rpx;
-  color: var(--sr-danger, #d9534f);
+  color: var(--sr-danger);
   background: var(--sr-card);
-  border: 1rpx solid var(--sr-danger, #d9534f);
+  border: 1rpx solid var(--sr-danger);
   border-radius: 16rpx;
 }
 
@@ -660,7 +662,7 @@ function goBack() {
   }
 
   &.wrong {
-    border-color: var(--sr-danger, #d9534f);
+    border-color: var(--sr-danger);
   }
 }
 
@@ -672,7 +674,7 @@ function goBack() {
 }
 
 .root-match {
-  color: var(--sr-danger, #d9534f);
+  color: var(--sr-danger);
   font-weight: 700;
 }
 
@@ -816,7 +818,7 @@ function goBack() {
   line-height: 76rpx;
   border-radius: 38rpx;
   background: var(--sr-primary);
-  color: #fff;
+  color: var(--sr-on-primary);
   font-size: 28rpx;
   margin-bottom: 16rpx;
 }
@@ -893,7 +895,7 @@ function goBack() {
 }
 
 .organize-check-mark {
-  color: #fff;
+  color: var(--sr-on-primary);
   font-size: 24rpx;
   line-height: 1;
 }

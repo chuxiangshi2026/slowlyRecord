@@ -7,6 +7,8 @@
       <text v-if="article?.author" class="article-author">{{ article.author }}</text>
     </view>
 
+    <TextPracticeNav v-if="article" :article-id="article._id" current="recall" />
+
     <!-- 操作条：行1 揭示控制，行2 练习与辅助 -->
     <view class="toolbar">
       <view class="toolbar-btn" @click="revealAll">
@@ -43,12 +45,6 @@
       </view>
       <view class="chip" @click="cycleSpeechRate">
         <text>语速×{{ speechRate }}</text>
-      </view>
-      <view class="chip nav" @click="goFillBlanks">
-        <text>填空练习 ›</text>
-      </view>
-      <view class="chip nav" @click="goWriteDictation">
-        <text>默写对比 ›</text>
       </view>
     </view>
 
@@ -109,7 +105,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onBeforeUnmount } from 'vue'
 import { onLoad, onUnload } from '@dcloudio/uni-app'
 import { useTextMemory } from '@/stores/useTextMemory'
 import type { MobileTextArticle } from '@/stores/useUtils/types'
@@ -120,6 +116,7 @@ import { cdnUrlVariants } from '@/utils/cdn-mirror'
 import { quickTranslateToEnglish } from '@/utils/quick-translate'
 import { getTtsAdapter } from '@/adapters/index'
 import { speakChineseLongText, stopSpeaking } from '@/utils/word-audio'
+import TextPracticeNav from './components/TextPracticeNav.vue'
 
 const store = useTextMemory()
 
@@ -200,11 +197,22 @@ onLoad((opt: any) => {
   loaded.value = true
 })
 
+let backTimer: ReturnType<typeof setTimeout> | null = null
+
+function clearBackTimer() {
+  if (backTimer) {
+    clearTimeout(backTimer)
+    backTimer = null
+  }
+}
+
 // 离开页面停止朗读：stopSpeaking 同时作废连播代次，避免后台继续播放
 onUnload(() => {
   pageExited = true
+  clearBackTimer()
   stopSpeaking()
 })
+onBeforeUnmount(clearBackTimer)
 
 function toggleBlock(idx: number) {
   revealed.value[idx] = !revealed.value[idx]
@@ -286,24 +294,15 @@ function onRate(remembered: boolean) {
   if (!article.value) return
   store.rateArticle(article.value._id, remembered)
   uni.showToast({ title: remembered ? '太棒了，已记录' : '没关系，下次再来', icon: 'none' })
-  setTimeout(() => uni.navigateBack(), 600)
-}
-
-function goFillBlanks() {
-  if (!article.value) return
-  uni.navigateTo({
-    url: `/subPackages/pages-memory/text-memory/fill-blanks?id=${encodeURIComponent(article.value._id)}`,
-  })
-}
-
-function goWriteDictation() {
-  if (!article.value) return
-  uni.navigateTo({
-    url: `/subPackages/pages-memory/text-memory/write-dictation?id=${encodeURIComponent(article.value._id)}`,
-  })
+  clearBackTimer()
+  backTimer = setTimeout(() => {
+    backTimer = null
+    uni.navigateBack()
+  }, 600)
 }
 
 function goBack() {
+  clearBackTimer()
   uni.navigateBack()
 }
 </script>
@@ -319,18 +318,18 @@ function goBack() {
 }
 
 .article-head {
-  background: var(--sr-header-grad);
+  background: var(--sr-primary);
   padding: 50rpx 40rpx 32rpx;
 }
 .article-title {
   font-size: 36rpx;
   font-weight: bold;
-  color: #fff;
+  color: var(--sr-on-primary);
   display: block;
 }
 .article-author {
   font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--sr-on-primary);
   margin-top: 8rpx;
   display: block;
 }
@@ -465,8 +464,8 @@ function goBack() {
 .block-mask {
   min-height: 88rpx;
   border-radius: 12rpx;
-  background: rgba(82, 121, 111, 0.18);
-  border: 1rpx dashed rgba(82, 121, 111, 0.35);
+  background: var(--sr-primary-bg);
+  border: 1rpx dashed var(--sr-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -474,8 +473,8 @@ function goBack() {
   padding: 12rpx 0;
 }
 .theme-dark .block-mask {
-  background: rgba(131, 197, 168, 0.15);
-  border-color: rgba(131, 197, 168, 0.35);
+  background: var(--sr-primary-bg);
+  border-color: var(--sr-primary);
 }
 .mask-first-char {
   font-size: 40rpx;
@@ -484,10 +483,10 @@ function goBack() {
 }
 .block-mask-hint {
   font-size: 24rpx;
-  color: rgba(82, 121, 111, 0.6);
+  color: var(--sr-primary);
 }
 .theme-dark .block-mask-hint {
-  color: rgba(131, 197, 168, 0.7);
+  color: var(--sr-primary);
 }
 .bottom-placeholder {
   height: 160rpx;

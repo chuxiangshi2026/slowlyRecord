@@ -359,7 +359,7 @@ describe('AI 大模型引擎', () => {
   it('DeepSeek：从围栏 JSON 中解析释义/音标/例句/同反义词', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = () =>
       aiContent(
         '```json\n{"meaning":"深邃的","phonetic":"diːp","examples":[{"english":"a deep well","chinese":"一口深井"}],"synonyms":["profound"],"antonyms":["shallow"],"memoryTip":"深"}\n```'
@@ -387,7 +387,7 @@ describe('AI 大模型引擎', () => {
   it('DeepSeek：无 JSON 时把整段内容当作译文', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = () => aiContent('纯文本译文')
     const res = await mod.translateText('anything', 'en', 'zh')
     expect(res).toMatchObject({ success: true, translatedText: '纯文本译文' })
@@ -397,7 +397,7 @@ describe('AI 大模型引擎', () => {
   it('DeepSeek：网络失败返回可见错误', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = () => 'fail'
     const res = await mod.translateText('anything', 'en', 'zh')
     expect(res.success).toBe(false)
@@ -407,7 +407,7 @@ describe('AI 大模型引擎', () => {
   it('DeepSeek：返回非法 JSON 时不崩溃，转为错误结果', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = () => aiContent('{"meaning": }')
     const res = await mod.translateText('anything', 'en', 'zh')
     expect(res.success).toBe(false)
@@ -418,10 +418,10 @@ describe('AI 大模型引擎', () => {
     ['qwen', 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', 'qwen-turbo'],
     ['kimi', 'https://api.moonshot.cn/v1/chat/completions', 'moonshot-v1-8k'],
     ['glm', 'https://open.bigmodel.cn/api/paas/v4/chat/completions', 'glm-4-flash'],
-  ])('%s：默认模型、鉴权头与 JSON 解析', async (platform, url, model) => {
+  ])('%s：使用显式模型、鉴权头与 JSON 解析', async (platform, url, model) => {
     const mod = await loadModule()
     h.forcePlatform = platform
-    h.keys[platform] = { appkey: 'sk-' + platform, key: '' }
+    h.keys[platform] = { appkey: 'sk-' + platform, key: model }
     handler = () => aiContent('{"meaning":"译文"}')
     const res = await mod.translateText('word', 'en', 'zh')
     expect(res).toMatchObject({ success: true, translatedText: '译文', platform })
@@ -451,16 +451,22 @@ describe('AI 大模型引擎', () => {
     expect(requests[1].data.model).toBe('gpt-4.1-mini')
   })
 
-  it('OpenAI：未配置 API Key 时给出明确提示', async () => {
+  it('OpenAI：未配置 API Key 时回落到 mymemory，缺模型名称时报错且不发请求', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'openai'
     h.keys.openai = { appkey: '', key: 'gpt-4o-mini' }
     const res = await mod.translateText('hello', 'en', 'zh')
-    // 无可用 Key 时 resolveEffectiveTranslationPlatform 会回落到 mymemory；直接调分词翻译入口不可达，
-    // 这里验证配置 Key 后恢复正常
-    expect(res.success === true ? res.platform === 'mymemory' : res.platform === 'mymemory').toBe(true)
-    h.keys.openai = { appkey: 'sk-openai', key: '' }
+    expect(res.platform).toBe('mymemory')
+
+    h.keys = { openai: { appkey: 'sk-openai', key: '' } }
+    requests.length = 0
     handler = () => aiContent('{"meaning":"你好"}')
+    const missing = await mod.translateText('hello', 'en', 'zh')
+    expect(missing.success).toBe(false)
+    expect(missing.errorMsg).toContain('模型名称')
+    expect(requests).toHaveLength(0)
+
+    h.keys.openai = { appkey: 'sk-openai', key: 'gpt-4o-mini' }
     const ok = await mod.translateText('hello', 'en', 'zh')
     expect(ok).toMatchObject({ success: true, platform: 'openai', translatedText: '你好' })
   })
@@ -742,7 +748,7 @@ describe('batchTranslate', () => {
   it('AI 平台：一次批量请求解析 JSON 数组并按顺序回填', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = (req) => {
       if (!isBatchRequest(req)) return aiContent('{"meaning":"单"}')
       const words = extractBatchWords(req)
@@ -764,7 +770,7 @@ describe('batchTranslate', () => {
   it('AI 平台：超过 20 个词时按 20 个一批拆分', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = (req) => {
       if (!isBatchRequest(req)) return aiContent('{"meaning":"单"}')
       const words = extractBatchWords(req)
@@ -783,7 +789,7 @@ describe('batchTranslate', () => {
   it('AI 批量响应非法 JSON 时逐词回退，不丢结果', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = (req) => {
       if (isBatchRequest(req)) return aiContent('这不是 JSON')
       const text = String(req.data?.messages?.[1]?.content ?? '')
@@ -797,7 +803,7 @@ describe('batchTranslate', () => {
   it('AI 批量缺项时仅对缺失词回退逐词翻译', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = (req) => {
       if (isBatchRequest(req)) {
         return aiContent(JSON.stringify([
@@ -816,7 +822,7 @@ describe('batchTranslate', () => {
   it('已缓存的词不进入 AI 批量请求', async () => {
     const mod = await loadModule()
     h.forcePlatform = 'deepseek'
-    h.keys.deepseek = { appkey: 'sk-test', key: '' }
+    h.keys.deepseek = { appkey: 'sk-test', key: 'deepseek-chat' }
     handler = (req) => {
       if (!isBatchRequest(req)) return aiContent('{"meaning":"缓存值"}')
       const words = extractBatchWords(req)

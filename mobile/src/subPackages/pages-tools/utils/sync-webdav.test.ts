@@ -139,6 +139,51 @@ describe('diagnoseWebDav：能读不能写的诊断', () => {
       { step: 'PUT 探针（64KB）', status: 201 },
     ]).level).toBe('ok')
   })
+
+  it('URL 内嵌假凭据时诊断报告全脱敏，但实际请求仍带原地址与认证头', async () => {
+    const credCfg = {
+      url: 'https://fakeuser:fakepass999@dav.example.com:8443/dav/my%20dir/',
+      username: 'fakeuser',
+      password: 'fakepass999',
+    }
+    env.requestMock.mockImplementation((opts: any) => {
+      if (opts.method === 'GET') opts.success({ statusCode: 404, data: '' })
+      else opts.success({ statusCode: 409, data: `<Error>Cannot write https://fakeuser:fakepass999@dav.example.com:8443/dav/my%20dir/slowlyRecord-sync.enc</Error>` })
+    })
+    const report = await diagnoseWebDav(credCfg)
+    const clipboardInput: string[] = []
+    // 模拟 sync.vue「测试连接」自动复制 report.text 的剪贴板输入
+    clipboardInput.push(report.text)
+    expect(clipboardInput[0]).not.toContain('fakeuser')
+    expect(clipboardInput[0]).not.toContain('fakepass999')
+    expect(report.text).toContain('//***@dav.example.com:8443')
+    expect(report.verdict).not.toContain('fakepass999')
+    for (const c of report.checks) {
+      expect(c.detail || '').not.toContain('fakepass999')
+      expect(c.detail || '').not.toContain('fakeuser')
+    }
+    expect(env.requestMock.mock.calls[0][0].url).toContain('https://fakeuser:fakepass999@dav.example.com:8443/')
+    expect(String(env.requestMock.mock.calls[0][0].header.Authorization)).toMatch(/^Basic /)
+  })
+
+  it('fail errMsg 回显带凭据 URL、push 404 兜底重试报错也不泄漏 user:password@', async () => {
+    const credCfg = {
+      url: 'https://fakeuser:fakepass999@dav.example.com/dav/',
+      username: 'fakeuser',
+      password: 'fakepass999',
+    }
+    env.requestMock.mockImplementation((opts: any) => opts.fail({ errMsg: `request:fail url ${opts.url} unreachable` }))
+    const report = await diagnoseWebDav(credCfg)
+    expect(report.text).not.toContain('fakeuser')
+    expect(report.text).not.toContain('fakepass999')
+    expect(report.text).not.toContain('fakeuser:fakepass999@')
+
+    env.requestMock.mockImplementation((opts: any) => opts.success({ statusCode: 404, data: '' }))
+    const pushed = await pushToWebDav(credCfg, { banks: [] })
+    expect(pushed.success).toBe(false)
+    expect(pushed.error || '').not.toContain('fakeuser')
+    expect(pushed.error || '').not.toContain('fakepass999')
+  })
 })
 
 describe('testWebDavConnection', () => {

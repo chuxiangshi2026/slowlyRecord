@@ -14,6 +14,16 @@
         </el-form-item>
       </el-form>
 
+      <div v-if="aiAssistantEnabled" class="loci-ai-row">
+        <el-input v-model="aiLociPrompt" size="small" placeholder="描述宫殿主题或路线，AI 生成地点桩" @keyup.enter="generateLociWithAi" />
+        <AiInlineAction
+          label="生成地点桩"
+          :loading="generatingLoci"
+          data-testid="palace-ai-generate"
+          @click="generateLociWithAi"
+        />
+      </div>
+
       <!-- 宫殿总图（可选）：整体一张大图，如户型图/路线图 -->
       <div class="overview-section">
         <div class="overview-header">
@@ -117,6 +127,10 @@ import {useMemoryPalaceStore} from '@/stores/memoryPalace';
 import {compressImage, compressImageFromDataURL} from '@/utils/image-compress';
 import type {DbReturn} from '@/adapters/db';
 import type {PalaceLocus} from '@/types/memory-palace';
+import {useAiAssistantEnabled} from '@/utils/use-ai-assistant-enabled';
+import {generatePalaceLociDraft} from '@/utils/ai-content-gen';
+import {emojiToSvgDataUrl} from '@/utils/memory-palace-util';
+import AiInlineAction from '@/components/AiInlineAction.vue';
 
 const route = useRoute();
 const router = useRouter();
@@ -130,6 +144,36 @@ const formName = ref('');
 const loci = ref<PalaceLocus[]>([]);
 const overviewImage = ref('');
 const saving = ref(false);
+const aiAssistantEnabled = useAiAssistantEnabled();
+const aiLociPrompt = ref('');
+const generatingLoci = ref(false);
+
+async function generateLociWithAi() {
+  if (generatingLoci.value) return;
+  generatingLoci.value = true;
+  try {
+    const draft = await generatePalaceLociDraft({prompt: aiLociPrompt.value, count: 8});
+    if (!draft.length) {
+      ElMessage.warning('未生成可用的地点桩');
+      return;
+    }
+    if (!formName.value.trim() && draft[0]?.name) {
+      formName.value = aiLociPrompt.value.trim().slice(0, 30);
+    }
+    const base = loci.value.length;
+    loci.value.push(...draft.map((item, idx) => ({
+      order: base + idx + 1,
+      name: item.name,
+      description: item.description || '',
+      imageUrl: item.emoji ? emojiToSvgDataUrl(item.emoji) : undefined,
+    })));
+    ElMessage.success(`已生成 ${draft.length} 个地点桩`);
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || 'AI 生成地点桩失败');
+  } finally {
+    generatingLoci.value = false;
+  }
+}
 
 // 图片上传
 const imageInput = ref<HTMLInputElement | null>(null);
@@ -447,5 +491,12 @@ function goBack() {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 16px;
+}
+
+.loci-ai-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 </style>

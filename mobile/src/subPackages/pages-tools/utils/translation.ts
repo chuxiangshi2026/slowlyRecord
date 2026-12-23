@@ -494,11 +494,12 @@ function buildAiSystemPrompt(from: string, to: string): string {
 async function translateWithDeepseek(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
   const { appkey, key } = getTranslationApiKey('deepseek')
   if (!appkey) return { success: false, explains: text, translatedText: text, errorMsg: 'DeepSeek：请先配置API密钥', platform: 'deepseek' }
+  if (!key) return { success: false, explains: text, translatedText: text, errorMsg: 'DeepSeek：请先配置模型名称', platform: 'deepseek' }
   try {
     const res: any = await new Promise((resolve) => {
       uni.request({ url: 'https://api.deepseek.com/chat/completions', method: 'POST',
         header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appkey}` },
-        data: { model: key || 'deepseek-chat', messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3, max_tokens: 1024 },
+        data: { model: key, messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3, max_tokens: 1024 },
         success: (r) => resolve(r), fail: (e) => resolve(e)
       })
     })
@@ -514,11 +515,12 @@ async function translateWithDeepseek(text: string, from: string = 'auto', to: st
 async function translateWithQwen(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
   const { appkey, key } = getTranslationApiKey('qwen')
   if (!appkey) return { success: false, explains: text, translatedText: text, errorMsg: '千问：请先配置API密钥', platform: 'qwen' }
+  if (!key) return { success: false, explains: text, translatedText: text, errorMsg: '千问：请先配置模型名称', platform: 'qwen' }
   try {
     const res: any = await new Promise((resolve) => {
       uni.request({ url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', method: 'POST',
         header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appkey}` },
-        data: { model: key || 'qwen-turbo', messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3 },
+        data: { model: key, messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3 },
         success: (r) => resolve(r), fail: (e) => resolve(e)
       })
     })
@@ -534,11 +536,12 @@ async function translateWithQwen(text: string, from: string = 'auto', to: string
 async function translateWithKimi(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
   const { appkey, key } = getTranslationApiKey('kimi')
   if (!appkey) return { success: false, explains: text, translatedText: text, errorMsg: 'Kimi：请先配置API密钥', platform: 'kimi' }
+  if (!key) return { success: false, explains: text, translatedText: text, errorMsg: 'Kimi：请先配置模型名称', platform: 'kimi' }
   try {
     const res: any = await new Promise((resolve) => {
       uni.request({ url: 'https://api.moonshot.cn/v1/chat/completions', method: 'POST',
         header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appkey}` },
-        data: { model: key || 'moonshot-v1-8k', messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3 },
+        data: { model: key, messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3 },
         success: (r) => resolve(r), fail: (e) => resolve(e)
       })
     })
@@ -554,11 +557,12 @@ async function translateWithKimi(text: string, from: string = 'auto', to: string
 async function translateWithGlm(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
   const { appkey, key } = getTranslationApiKey('glm')
   if (!appkey) return { success: false, explains: text, translatedText: text, errorMsg: '智谱GLM：请先配置API密钥', platform: 'glm' }
+  if (!key) return { success: false, explains: text, translatedText: text, errorMsg: '智谱GLM：请先配置模型名称', platform: 'glm' }
   try {
     const res: any = await new Promise((resolve) => {
       uni.request({ url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', method: 'POST',
         header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appkey}` },
-        data: { model: key || 'glm-4-flash', messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3 },
+        data: { model: key, messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3 },
         success: (r) => resolve(r), fail: (e) => resolve(e)
       })
     })
@@ -575,6 +579,7 @@ async function translateWithGlm(text: string, from: string = 'auto', to: string 
 async function translateWithOpenAi(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
   const { appkey, key, baseUrl } = getTranslationApiKey('openai')
   if (!appkey) return { success: false, explains: text, translatedText: text, errorMsg: 'OpenAI：请先配置API密钥', platform: 'openai' }
+  if (!key) return { success: false, explains: text, translatedText: text, errorMsg: 'OpenAI：请先配置模型名称', platform: 'openai' }
   let endpoint = 'https://api.openai.com/v1/chat/completions'
   try {
     endpoint = resolveOpenAiEndpoint(baseUrl)
@@ -585,7 +590,7 @@ async function translateWithOpenAi(text: string, from: string = 'auto', to: stri
     const res: any = await new Promise((resolve) => {
       uni.request({ url: endpoint, method: 'POST',
         header: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appkey}` },
-        data: { model: key || 'gpt-4o-mini', messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3, max_tokens: 1024 },
+        data: { model: key, messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], temperature: 0.3, max_tokens: 1024 },
         success: (r) => resolve(r), fail: (e) => resolve(e)
       })
     })
@@ -636,11 +641,12 @@ async function translateWithBilibili(text: string, from: string = 'auto', to: st
 async function translateWithOllama(text: string, from: string = 'auto', to: string = 'zh'): Promise<TranslationResult> {
   const { appkey: host, key: model } = getTranslationApiKey('ollama')
   if (!host) return { success: false, explains: text, translatedText: text, errorMsg: 'Ollama：请先配置服务地址', platform: 'ollama' }
+  if (!model) return { success: false, explains: text, translatedText: text, errorMsg: 'Ollama：请先配置模型名称', platform: 'ollama' }
   try {
     const res: any = await new Promise((resolve) => {
       uni.request({ url: `${host}/api/chat`, method: 'POST',
         header: { 'Content-Type': 'application/json' },
-        data: { model: model || 'qwen2.5:3b', messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], stream: false },
+        data: { model, messages: [{ role: 'system', content: buildAiSystemPrompt(from, to) }, { role: 'user', content: text }], stream: false },
         success: (r) => resolve(r), fail: (e) => resolve(e)
       })
     })
@@ -768,13 +774,15 @@ function requestOpenAiCompatibleBatch(url: string, apiKey: string, model: string
 
 function requestOllamaBatch(words: string[], from: string, to: string): Promise<TranslationResult[]> {
   const { appkey: host, key: model } = getTranslationApiKey('ollama')
+  if (!host) return Promise.reject(new Error('Ollama：请先配置服务地址'))
+  if (!model) return Promise.reject(new Error('Ollama：请先配置模型名称'))
   return new Promise((resolve, reject) => {
     uni.request({
-      url: `${host || 'http://localhost:11434'}/api/chat`,
+      url: `${host}/api/chat`,
       method: 'POST',
       header: { 'Content-Type': 'application/json' },
       data: {
-        model: model || 'qwen2.5:3b',
+        model,
         messages: [
           { role: 'system', content: '你是专业翻译助手，必须只返回有效 JSON 数组。' },
           { role: 'user', content: buildBatchAiPrompt(words, from, to) },
@@ -796,14 +804,15 @@ async function translateBatchWithAi(words: string[], from: string, to: string, p
   if (platform === 'ollama') return requestOllamaBatch(words, from, to)
   const { appkey, key } = getTranslationApiKey(platform)
   if (!appkey) throw new Error(`请先配置${platform} API Key`)
+  if (!key) throw new Error(`请先配置${platform} 模型名称`)
   if (platform === 'openai') {
     const { baseUrl } = getTranslationApiKey('openai')
-    return requestOpenAiCompatibleBatch(resolveOpenAiEndpoint(baseUrl), appkey, key || 'gpt-4o-mini', words, 'openai', from, to)
+    return requestOpenAiCompatibleBatch(resolveOpenAiEndpoint(baseUrl), appkey, key, words, 'openai', from, to)
   }
-  if (platform === 'glm') return requestOpenAiCompatibleBatch('https://open.bigmodel.cn/api/paas/v4/chat/completions', appkey, key || 'glm-4-flash', words, 'glm', from, to)
-  if (platform === 'deepseek') return requestOpenAiCompatibleBatch('https://api.deepseek.com/v1/chat/completions', appkey, key || 'deepseek-chat', words, 'deepseek', from, to)
-  if (platform === 'qwen') return requestOpenAiCompatibleBatch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', appkey, key || 'qwen-max', words, 'qwen', from, to)
-  if (platform === 'kimi') return requestOpenAiCompatibleBatch('https://api.moonshot.cn/v1/chat/completions', appkey, key || 'kimi-k2-turbo-preview', words, 'kimi', from, to)
+  if (platform === 'glm') return requestOpenAiCompatibleBatch('https://open.bigmodel.cn/api/paas/v4/chat/completions', appkey, key, words, 'glm', from, to)
+  if (platform === 'deepseek') return requestOpenAiCompatibleBatch('https://api.deepseek.com/v1/chat/completions', appkey, key, words, 'deepseek', from, to)
+  if (platform === 'qwen') return requestOpenAiCompatibleBatch('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', appkey, key, words, 'qwen', from, to)
+  if (platform === 'kimi') return requestOpenAiCompatibleBatch('https://api.moonshot.cn/v1/chat/completions', appkey, key, words, 'kimi', from, to)
   throw new Error(`Unsupported AI batch platform: ${platform}`)
 }
 

@@ -1,0 +1,21 @@
+{
+  "id": "wordbank:remote-multi-fr-common-phrases",
+  "kind": "wordbank",
+  "files": [
+    "content-remote/wordbanks/fr-common-phrases.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": false,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "前 213 条沿用底本，后 47 条为项目自写扩充，仅 L1 远程按需发布。"
+}

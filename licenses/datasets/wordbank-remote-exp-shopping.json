@@ -1,0 +1,21 @@
+{
+  "id": "wordbank:remote-exp-shopping",
+  "kind": "wordbank",
+  "files": [
+    "content-remote/wordbanks/shopping.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": false,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "购物场景英语短句完整扩充版：前 N 条沿用 public/wordbanks/shopping.json 项目既有词库原条目（内容与顺序未变），追加部分为项目自写英语词组、短句与原创例句及中文释义，AI 辅助起草后人工审校，仅作 L1 远程按需发布、尚未申请商店放行。"
+}

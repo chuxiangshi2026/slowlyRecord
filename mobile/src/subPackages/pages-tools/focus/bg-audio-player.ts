@@ -4,9 +4,11 @@
  * 1. 锁屏/退后台仍可播放（需在 app.json 声明 requiredBackgroundModes: ["audio"]）；
  * 2. 锁屏界面与耳机媒体按键（播放/暂停/上一首/下一首）会派发事件，由页面映射为复习操作；
  * 3. 事件监听全局只能注册（无 off 方法），全部事件在构造时注册一次，经 pending 派发给当前播放。
- * 4. 锁屏封面为静态图手机内资源 /static/focus-cover.jpg（scripts/render-focus-cover.cjs 生成），元数据由 setNowPlaying 按词更新。
+ * 4. 锁屏封面使用当前主题配色的纯色品牌图（/static/focus-covers/<palette>.png），元数据由 setNowPlaying 按词更新。
  * 实现 ListenPlayer 的 WordAudioPlayer 接口，可与 TtsAdapter 互换。
  */
+
+import { getFocusCoverPath, normalizePaletteId, type ThemePaletteId } from '../../../utils/theme-palettes'
 
 export interface BgRemoteCallbacks {
   /** 锁屏/耳机「下一首」：页面映射为「切到下一词」 */
@@ -25,8 +27,31 @@ export interface BgNowPlaying {
   epname?: string
 }
 
-/** 无进展看门狗：加载/卡顿时长上限（与 InnerAudioContext 播放器同策略） */
-const BG_PLAY_TIMEOUT = 15000
+/**
+ * 起播超时：从设置 src 到真正开始播放（onPlay/onTimeUpdate）的上限。
+ * 注意：微信官方 BackgroundAudioManager.onTimeUpdate 只在前台回调，退后台后不会再有进度事件，
+ * 因此一旦确认起播就撤掉硬超时（靠 onEnded/onError/onStop 推进），不能按「无进度回调」杀正在播的音频。
+ */
+const BG_START_TIMEOUT = 12000
+/** 卡顿超时：起播后收到 onWaiting（缓冲不足）且持续无进展的上限；重复 waiting 不续命 */
+const BG_WAITING_TIMEOUT = 15000
+/** 播完兜底余量：后台无 onTimeUpdate，若系统丢了 onEnded，按音频总时长 + 余量判超时重试 */
+const BG_COMPLETION_GRACE = 8000
+/** 时长未知（后台拿不到 duration）时的播完兜底上限：只防 onEnded 彻底丢失导致连播断链 */
+const BG_UNKNOWN_DURATION_TIMEOUT = 180000
+
+/** 最新创建的播放器：BackgroundAudioManager 事件全局无法注销，旧页面实例收到事件时忽略 */
+let activeBgPlayer: BackgroundWordPlayer | null = null
+
+function readStoredPalette(): ThemePaletteId {
+  try {
+    const raw = uni.getStorageSync('slowlyrecord-theme-mode')
+    const data = typeof raw === 'string' ? JSON.parse(raw || '{}') : raw
+    return normalizePaletteId(data?.palette)
+  } catch {
+    return 'jade'
+  }
+}
 
 export class BackgroundWordPlayer {
   private bg: any = null
@@ -40,9 +65,21 @@ export class BackgroundWordPlayer {
   private paused = false
   /** 当前 src 是否已自然播完：播完后不能再 play() 续播（部分机型无效），必须重设 src */
   private ended = false
+  /** 当前 src 是否已真正可播（canplay/进度回调）：仅此时暂停后才允许用 play() 原位续播 */
+  private resumable = false
+  /** 当前是否处于 waiting 卡顿阶段：重复 waiting 事件不再反复重置看门狗 */
+  private waiting = false
+  /** 当前源是否已确认起播（onPlay/onTimeUpdate）：起播后撤掉硬看门狗，后台没有 onTimeUpdate 也不会误杀长音频 */
+  private started = false
+  /** 本次在线播放的原始地址：播完后再后台补缓存，避免起播时并行下载抢占弱网带宽 */
+  private lastOnlineUrl = ''
+  /** 当前词锁屏元数据：缓存/stop 后重设 src 前需重新写入，避免系统清空后只剩兜底标题 */
+  private nowPlaying: BgNowPlaying | null = null
   /** 程序化 pause()/stop() 的时间戳：异步回声事件不重复通知页面（页面已自行更新状态），避免快速暂停/恢复时旧事件把新播放掐断 */
   private programmaticPauseAt = 0
   private programmaticStopAt = 0
+  /** 最近一次在 playAudio 中重设 bg.src 的时间：窗口内的可疑暂停事件用原生 paused 复核是否为回声 */
+  private srcSwitchAt = 0
 
   static isSupported(): boolean {
     try {
@@ -63,48 +100,84 @@ export class BackgroundWordPlayer {
       this.bg = null
       return
     }
+    activeBgPlayer = this
     const bg = this.bg
-    // 固定封面（iOS 会缓存封面图，整个会话不变；换图需改文件名）
-    try { bg.coverImgUrl = '/static/focus-cover.jpg' } catch { /* 低版本基础库不支持本地封面，静默 */ }
+    this.applyCover()
     bg.onEnded(() => {
+      if (activeBgPlayer !== this) return
       this.paused = false
       this.ended = true
+      this.resumable = false
+      this.waiting = false
+      this.started = false
+      // 正常播完再补缓存：重播/暂停恢复/重进听词命中本地文件，不再重复下载
+      const onlineUrl = this.lastOnlineUrl
+      this.lastOnlineUrl = ''
+      if (onlineUrl) this.prefetchAudio(onlineUrl)
       this.settleOk()
     })
-    bg.onError((err: any) => this.settleErr(err instanceof Error ? err : new Error(err?.errMsg || 'bg audio error')))
-    bg.onCanplay(() => {
-      this.applyRate()
-      this.rearmWatchdog()
+    bg.onError((err: any) => {
+      if (activeBgPlayer !== this) return
+      this.resumable = false
+      this.waiting = false
+      this.started = false
+      this.lastOnlineUrl = ''
+      this.currentUrl = ''
+      this.settleErr(err instanceof Error ? err : new Error(err?.errMsg || 'bg audio error'))
     })
-    bg.onTimeUpdate(() => this.rearmWatchdog())
-    bg.onWaiting(() => this.rearmWatchdog())
+    bg.onCanplay(() => {
+      if (activeBgPlayer !== this) return
+      this.resumable = true
+      this.waiting = false
+      this.applyRate()
+      // canplay 只代表缓冲到可播，不保证已起播：未收到 onPlay 前保留起播超时
+      if (!this.started) this.rearmWatchdog(BG_START_TIMEOUT)
+      else this.armCompletionWatchdog()
+    })
+    bg.onTimeUpdate(() => {
+      if (activeBgPlayer !== this) return
+      this.resumable = true
+      this.waiting = false
+      this.started = true
+      this.armCompletionWatchdog()
+    })
+    bg.onWaiting(() => {
+      if (activeBgPlayer !== this) return
+      // 一个卡顿阶段只计一次（从开始 waiting 起重新计时），避免持续 waiting 无限续命
+      if (!this.waiting) {
+        this.waiting = true
+        this.rearmWatchdog(BG_WAITING_TIMEOUT)
+      }
+    })
     bg.onPlay(() => {
+      if (activeBgPlayer !== this) return
+      this.started = true
+      // 起播后撤掉起播硬超时；时长已知则按时长兜底（后台无进度回调，丢了 onEnded 也能重试）
+      this.armCompletionWatchdog()
       // 先通知页面再清 paused：锁屏/耳机恢复时页面会调 ListenPlayer.resume()，
       // 此时 playAudio 仍能识别「暂停后恢复同一词」而直接 play()，不重设 src
       this.remote.onPlay?.()
       this.paused = false
+      this.waiting = false
     })
     bg.onPause(() => {
-      // 自己 pause() 触发的异步 onPause 回声直接丢弃：pause() 已处理旧 Promise 与状态；
-      // 若用户快速恢复，迟到的回声不能再把新播放 reject / 置暂停
-      if (Date.now() - this.programmaticPauseAt < 1000) return
-      // 暂停后当前播放永远不会有 onEnded：立即作废旧 Promise（听词链按代次丢弃），不等看门狗
-      this.settleErr(new Error('bg audio paused'))
-      this.paused = true
-      this.remote.onPause?.()
+      if (activeBgPlayer !== this) return
+      // 已处于内部暂停：本次事件是 pause()/failStalled 自己的异步回声或重复事件
+      if (this.paused) return
+      this.handleExternalStopSignal('pause')
     })
     bg.onStop(() => {
-      // 程序化 stop() 的回声同上，不得干扰随后立刻开始的新连播链
-      if (Date.now() - this.programmaticStopAt < 1000) return
-      // 系统侧停止（来电/锁屏停掉）作废旧播放，避免悬挂 Promise；之后必须重新设置 src 才能再播
-      this.settleErr(new Error('bg audio stopped'))
-      this.paused = false
-      this.ended = false
-      this.currentUrl = ''
-      this.remote.onStop?.()
+      if (activeBgPlayer !== this) return
+      this.handleExternalStopSignal('stop')
     })
-    bg.onNext(() => this.remote.onNext?.())
-    bg.onPrev(() => this.remote.onPrev?.())
+    bg.onNext(() => {
+      if (activeBgPlayer !== this) return
+      this.remote.onNext?.()
+    })
+    bg.onPrev(() => {
+      if (activeBgPlayer !== this) return
+      this.remote.onPrev?.()
+    })
   }
 
   get available(): boolean {
@@ -119,13 +192,131 @@ export class BackgroundWordPlayer {
     } catch { /* 低版本基础库不支持，按原速播放 */ }
   }
 
-  private rearmWatchdog(): void {
+  private clearPendingTimer(): void {
     const p = this.pending
     if (!p) return
     clearTimeout(p.timer)
-    p.timer = setTimeout(() => {
-      this.settleErr(new Error('bg audio stall timeout'))
-    }, BG_PLAY_TIMEOUT)
+    p.timer = null as unknown as ReturnType<typeof setTimeout>
+  }
+
+  private rearmWatchdog(ms: number): void {
+    const p = this.pending
+    if (!p) return
+    clearTimeout(p.timer)
+    p.timer = setTimeout(() => this.failStalled(p), ms)
+  }
+
+  /**
+   * 起播后按音频时长兜底：后台没有 onTimeUpdate，若原生丢了 onEnded，
+   * pending 会永远悬挂导致连播链断掉（停几分钟后不再继续）。拿不到时长时长兜底防彻底断链。
+   */
+  private armCompletionWatchdog(): void {
+    const p = this.pending
+    if (!p) return
+    let duration = 0
+    try {
+      duration = Number(this.bg?.duration) || 0
+      if (duration > 0) {
+        const current = Number(this.bg?.currentTime) || 0
+        duration = Math.max(0.5, duration - current)
+      }
+    } catch { duration = 0 }
+    this.rearmWatchdog(duration > 0 ? duration * 1000 + BG_COMPLETION_GRACE : BG_UNKNOWN_DURATION_TIMEOUT)
+  }
+
+  /**
+   * 起播/卡顿超时：作废当前源并复位状态，下一次重试必须重设 src（不能对死源调 play()）。
+   * 用 pause 而非 stop：stop 会拆掉系统后台音频会话，退后台后 native 播放器可能不再允许重新起播。
+   */
+  private failStalled(p: { gen: number; timer: ReturnType<typeof setTimeout> }): void {
+    if (this.pending !== p) return
+    this.resumable = false
+    this.waiting = false
+    this.started = false
+    this.ended = false
+    this.currentUrl = ''
+    this.lastOnlineUrl = ''
+    this.paused = true
+    this.programmaticPauseAt = Date.now()
+    try { this.bg?.pause?.() } catch { /* 静默 */ }
+    this.settleErr(new Error('bg audio stall timeout'))
+  }
+
+  /** 原生 paused 字段不可用时返回 null，交由时间窗兜底 */
+  private nativePausedState(): boolean | null {
+    try {
+      if (this.bg && typeof this.bg.paused === 'boolean') return this.bg.paused
+    } catch { /* 读取异常按不可用处理 */ }
+    return null
+  }
+
+  /**
+   * 处理外部暂停/停止信号：以原生 paused 区分回声与真实锁屏操作，不能单靠时间窗吞掉锁屏暂停。
+   * 换源/程序动作窗口内原生已暂停的，短暂延时复核，确认仍处于暂停且代次未变才落定。
+   */
+  private handleExternalStopSignal(kind: 'pause' | 'stop'): void {
+    const sinceProgrammatic = kind === 'pause'
+      ? Date.now() - this.programmaticPauseAt
+      : Date.now() - this.programmaticStopAt
+    const sinceSwitch = Date.now() - this.srcSwitchAt
+    const native = this.nativePausedState()
+
+    if (native === false) return // 原生仍在播新音源，属旧音源/旧动作的迟到回声
+
+    if (native === null) {
+      if (sinceProgrammatic < 1000 || sinceSwitch < 600) return
+      this.commitExternalStop(kind)
+      return
+    }
+
+    if (sinceProgrammatic < 1000 || sinceSwitch < 600) {
+      if (kind === 'stop' && sinceProgrammatic < 1000 && !this.pending) return // 自己 stop() 的回声
+      const gen = this.generation
+      setTimeout(() => {
+        if (gen !== this.generation || this.paused) return
+        if (kind === 'stop' && !this.pending) return
+        if (this.nativePausedState() === false) return
+        this.commitExternalStop(kind)
+      }, 250)
+      return
+    }
+    this.commitExternalStop(kind)
+  }
+
+  private commitExternalStop(kind: 'pause' | 'stop'): void {
+    if (kind === 'pause') {
+      // 暂停后当前播放永远不会有 onEnded：立即作废旧 Promise（听词链按代次丢弃），不等看门狗
+      this.settleErr(new Error('bg audio paused'))
+      this.paused = true
+      this.waiting = false
+      this.started = false
+      this.remote.onPause?.()
+      return
+    }
+    // 系统侧停止（来电/锁屏停掉）作废旧播放，避免悬挂 Promise；之后必须重新设置 src 才能再播
+    this.settleErr(new Error('bg audio stopped'))
+    this.paused = false
+    this.ended = false
+    this.resumable = false
+    this.waiting = false
+    this.started = false
+    this.currentUrl = ''
+    this.lastOnlineUrl = ''
+    this.remote.onStop?.()
+  }
+
+  /** 原生后台播放器当前是否处于暂停/停止（供页面回前台时与连播状态对账自愈） */
+  get isNativePaused(): boolean {
+    try {
+      return this.bg ? !!this.bg.paused : true
+    } catch {
+      return true
+    }
+  }
+
+  /** 当前是否还有未落定的播放 Promise（false 说明连播链不在等任何音频结束） */
+  get isBusy(): boolean {
+    return !!this.pending
   }
 
   /** 当前播放正常结束：落定 Promise（代次不符的事件直接丢弃） */
@@ -152,52 +343,82 @@ export class BackgroundWordPlayer {
     } catch { /* 预取失败静默 */ }
   }
 
-  /** 更新锁屏/控制中心元数据：只在切词时调用（每条音频都改写 title 会让锁屏标题闪烁） */
+  /** 更新锁屏/控制中心元数据：只在切词时改变内容，字段写入重复使用同值不会导致换词闪烁 */
+  private applyCover(): void {
+    if (!this.bg) return
+    try { this.bg.coverImgUrl = getFocusCoverPath(readStoredPalette()) } catch { /* 低版本基础库忽略 */ }
+  }
+
   setNowPlaying(meta: BgNowPlaying): void {
+    this.applyCover()
+    this.nowPlaying = { ...meta }
+    this.applyNowPlaying()
+  }
+
+  /** 将当前词元数据写入后台播放器；每次重设 src 前调用，抵消系统 stop/换源清空字段 */
+  private applyNowPlaying(): void {
     const bg = this.bg
     if (!bg) return
-    try {
-      if (meta.title) bg.title = meta.title
-      if (meta.singer) bg.singer = meta.singer
-      if (meta.epname) bg.epname = meta.epname
-    } catch { /* 低版本基础库字段只读时静默 */ }
+    const meta = this.nowPlaying
+    const write = (key: 'title' | 'singer' | 'epname', value?: string) => {
+      if (!value) return
+      try { bg[key] = value } catch { /* 低版本基础库字段只读时静默 */ }
+    }
+    write('title', meta?.title || '慢记专注')
+    write('singer', meta?.singer)
+    write('epname', meta?.epname)
   }
 
   playAudio(url: string, options?: { rate?: number }): Promise<void> {
     const bg = this.bg
     if (!bg) return Promise.reject(new Error('background audio unavailable'))
+    if (typeof url !== 'string' || !url) return Promise.reject(new Error('empty audio url'))
     // 被取代的旧播放以失败落定：上游代次校验会丢弃该失败，Promise 不悬挂
     this.settleErr(new Error('bg audio superseded'))
     const gen = ++this.generation
     this.rate = typeof options?.rate === 'number' ? Math.min(2, Math.max(0.5, options.rate)) : 1
     return new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => {
-        this.settleErr(new Error('bg audio stall timeout'))
-      }, BG_PLAY_TIMEOUT)
-      this.pending = { gen, resolve, reject, timer }
+      const p = { gen, resolve, reject, timer: null as unknown as ReturnType<typeof setTimeout> }
+      this.pending = p
+      p.timer = setTimeout(() => this.failStalled(p), BG_START_TIMEOUT)
+      this.started = false
       try {
-        // title 为必填，缺失会直接报错不发声；正常由 setNowPlaying 在切词时写入，这里兜底首次起播
-        if (!bg.title) bg.title = '慢记专注'
+        // 先把当前词元数据（title 英文单词）写好再换源；不读 bg.title 判断，避免系统清空后被兜底标题覆盖
+        this.applyNowPlaying()
         // 命中本地缓存就播本地文件，弱网切词也能即时发音；只有在线地址才走网络加载
         let cachedPath = ''
         try { cachedPath = this.getCachedPathFn?.(url) || '' } catch { cachedPath = '' }
         const targetUrl = cachedPath || url
-        const resumingSame = this.paused && !this.ended && this.currentUrl === targetUrl && typeof bg.play === 'function'
+        // 仅当当前音频已真正可播且确为暂停状态时才能原位 play() 续播；
+        // 弱网加载中暂停/卡顿超时后的源不可续播，必须重设 src（否则会一直无声挂到看门狗超时）
+        const resumingSame = this.paused && this.resumable && !this.ended && this.currentUrl === targetUrl && typeof bg.play === 'function'
         if (resumingSame) {
           // 暂停后恢复同一词：继续当前进度，不重设 src（部分基础库重复赋同一 src 不会自动起播）
           try { bg.play() } catch {
             this.currentUrl = ''
+            this.resumable = false
+            this.applyNowPlaying()
             bg.src = targetUrl
           }
         } else {
           this.currentUrl = targetUrl
           this.ended = false
+          this.resumable = false
+          this.waiting = false
+          // 换 src 会让原生旧音源异步补发 onPause/onStop：用短窗口过滤回声，避免把新连播链误暂停
+          this.srcSwitchAt = Date.now()
+          this.applyNowPlaying()
           bg.src = targetUrl
         }
         this.paused = false
-        // 在线播放也后台落一份缓存：重播/暂停恢复/重进听词时命中本地文件，不再重复下载
-        if (!cachedPath) this.prefetchAudio(url)
+        this.waiting = false
+        // 在线播放不在起播时并行下载同一地址（弱网会与流式播放抢带宽导致卡住），
+        // 记下在线地址，正常播完后在 onEnded 再补缓存
+        this.lastOnlineUrl = cachedPath ? '' : url
       } catch (e) {
+        this.currentUrl = ''
+        this.resumable = false
+        this.lastOnlineUrl = ''
         this.settleErr(e)
       }
     })
@@ -208,6 +429,10 @@ export class BackgroundWordPlayer {
     this.currentUrl = ''
     this.paused = false
     this.ended = false
+    this.resumable = false
+    this.waiting = false
+    this.started = false
+    this.lastOnlineUrl = ''
     this.programmaticStopAt = Date.now()
     this.settleErr(new Error('bg audio stopped'))
     try {
@@ -219,6 +444,8 @@ export class BackgroundWordPlayer {
   pause(): void {
     this.generation++
     this.paused = true
+    this.waiting = false
+    this.started = false
     this.programmaticPauseAt = Date.now()
     this.settleErr(new Error('bg audio paused'))
     try {

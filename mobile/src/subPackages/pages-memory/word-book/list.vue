@@ -46,8 +46,8 @@
 <script setup lang="ts">
 import { onShow } from '@dcloudio/uni-app'
 import { useWordBook } from '@/stores/useWordBook'
-import { addWordBookSample, seedWordBookSamples } from '@/utils/wordbook-seed'
-import { WORDBOOK_SAMPLES } from '@/utils/wordbook-samples'
+import { addWordBookSample, seedWordBookSamples } from '@/subPackages/pages-memory/utils/wordbook-seed'
+import { WORDBOOK_SAMPLES } from '@/subPackages/pages-memory/utils/wordbook-samples'
 import type { WordBookBook } from '@/types/word-book'
 
 const store = useWordBook()
@@ -235,6 +235,10 @@ function removeBook(book: WordBookBook) {
   text-align: center;
 }
 
+.empty-tip {
+  color: var(--sr-text-2);
+}
+
 .empty-title {
   display: block;
   font-size: 30rpx;
@@ -325,12 +329,12 @@ function removeBook(book: WordBookBook) {
   line-height: 64rpx;
   border-radius: 32rpx;
   background: var(--sr-primary);
-  color: #fff;
+  color: var(--sr-on-primary);
   font-size: 26rpx;
 
   &.small {
-    height: 56rpx;
-    line-height: 56rpx;
+    height: 88rpx;
+    line-height: 88rpx;
     font-size: 24rpx;
   }
 }

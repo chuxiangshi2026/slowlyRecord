@@ -3,9 +3,9 @@
     "category": "french",
     "name": "法文名篇",
     "description": "法国经典散文、诗歌与文学开篇节选",
-    "count": 3,
+    "count": 7,
     "version": "1.0",
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-24"
   },
   "items": [
     {
@@ -52,6 +52,66 @@
       "year": 1857,
       "language": "fr",
       "location": "巴黎"
+    },
+    {
+      "id": "fr_orig_01",
+      "title": "Le matin sur le quai（河岸上的清晨）",
+      "author": "SlowRecap 原创",
+      "content": "Chaque matin, avant le travail, je marche le long du quai. L'air est encore froid, et l'eau du fleuve brille doucement sous le ciel gris. Les boulangers ouvrent leurs volets, et l'odeur du pain chaud se mêle à celle de la pluie.\n\nIl y a peu de monde à cette heure-là. Une vieille dame promène son chien près du pont, un homme lit son journal sur un banc. Je m'arrête parfois pour regarder les bateaux immobiles le long de la rive. Leur lumière clignote presque en silence.\n\nCe moment ne dure que dix minutes, mais il change toute ma journée. Lorsque j'arrive au bureau, ma tête est plus calme et mes idées sont plus claires.\n\nMa grand-mère disait souvent : « Le matin, le monde n'a pas encore décidé s'il sera triste ou joyeux. » Je ne sais pas si elle avait raison, mais j'aime cette idée. Sur le quai, avant le bruit du travail, j'ai toujours l'impression que la journée m'appartient encore un peu.",
+      "tags": [
+        "prose",
+        "matin",
+        "ville"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "fr",
+      "location": "巴黎"
+    },
+    {
+      "id": "fr_orig_02",
+      "title": "La petite librairie de la rue（街角的小书店）",
+      "author": "SlowRecap 原创",
+      "content": "Dans ma rue, il y a une librairie que l'on remarque à peine. La vitrine est petite, la peinture est vieille, et l'enseigne grince un peu quand le vent se lève. Pourtant, dès qu'on pousse la porte, on entre dans un autre monde.\n\nLe libraire s'appelle Monsieur Bernard. Il connaît ses livres comme des amis. « Celui-ci est triste, mais il est magnifique », dit-il en posant un roman sur le comptoir. Il ne cherche jamais à vendre n'importe quoi. Si un livre ne lui plaît pas, il nous conseille de ne pas l'acheter.\n\nLe mercredi après-midi, quelques enfants viennent s'asseoir sur un tapis au fond de la boutique. Monsieur Bernard leur lit une histoire, et les parents attendent dans le silence, un peu gênés et heureux à la fois.\n\nJe ne sais pas combien de temps cette librairie existera encore. Les loyers augmentent, et les gens lisent beaucoup sur leurs écrans. Mais tant qu'elle sera là, j'y entrerai souvent, pour respirer le papier et écouter le conseil d'un homme qui aime les livres.",
+      "tags": [
+        "prose",
+        "livre",
+        "quartier"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "fr",
+      "location": "里昂"
+    },
+    {
+      "id": "fr_orig_03",
+      "title": "Un été à la mer（海边的一个夏天）",
+      "author": "SlowRecap 原创",
+      "content": "Nous passions tous les étés dans une petite maison blanche près de la mer. Le matin, mon père ouvrait les fenêtres, et le bruit des vagues entrait dans les chambres. Ma sœur et moi, nous courions pieds nus jusqu'à la plage avant le petit déjeuner.\n\nLa mer n'était jamais la même. Un jour elle était calme et transparente, le lendemain elle devenait grise et forte. Ma mère nous interdisait de nager quand le drapeau était rouge, et nous restions sur le sable à construire des châteaux. Mon père disait alors que la mer est belle même quand on la regarde seulement.\n\nLe soir, nous mangions du poisson grillé sur la terrasse. Les mouettes criaient au-dessus des toits, et la lumière baissait lentement sur les rochers. Ma sœur racontait des histoires pour nous faire rire, et nos parents restaient silencieux, l'air heureux.\n\nAujourd'hui, je vis loin de la mer. Mais quand j'entends des vagues dans un film, je sens tout à coup l'odeur du sel et du bois mouillé. Un été à la mer ne s'oublie jamais.",
+      "tags": [
+        "prose",
+        "mer",
+        "été"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "fr",
+      "location": "马赛"
+    },
+    {
+      "id": "fr_orig_04",
+      "title": "La lettre oubliée（被遗忘的信）",
+      "author": "SlowRecap 原创",
+      "content": "En rangeant un tiroir, j'ai trouvé une lettre que ma mère avait écrite il y a vingt ans. L'enveloppe était jaunie, et mon nom était écrit d'une main encore jeune. Je n'osais pas l'ouvrir tout de suite. Je l'ai posée sur la table, puis je suis revenu la prendre.\n\nLa lettre parlait de l'école, d'un chat disparu, et d'une robe que je voulais pour mon anniversaire. Ma mère disait aussi : « Tu apprendras que la vie ne se passe jamais comme on l'imagine. Mais les jours simples sont les plus précieux. »\n\nJ'ai relu cette phrase plusieurs fois. À l'époque, elle écrivait cela pour une enfant qui ne pouvait pas encore comprendre. Aujourd'hui, je suis adulte, et je comprends mieux ce qu'elle voulait dire.\n\nJe n'ai pas gardé la lettre dans le tiroir. Je l'ai mise sur mon bureau, près de ma lampe. Quand mes journées sont trop remplies, je la regarde et je respire. Les mots de ma mère sont toujours là, calmes, justes, comme une main sur mon épaule.",
+      "tags": [
+        "prose",
+        "famille",
+        "lettre"
+      ],
+      "source": "项目自写背诵短文",
+      "year": 2026,
+      "language": "fr",
+      "location": "斯特拉斯堡"
     }
   ]
 }

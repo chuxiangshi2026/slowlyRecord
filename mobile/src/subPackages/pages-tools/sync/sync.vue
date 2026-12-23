@@ -590,6 +590,7 @@ const copySyncCode = () => {
 .section-title {
   font-size: 36rpx;
   font-weight: bold;
+  color: var(--sr-text);
   text-align: center;
   margin-bottom: 30rpx;
 }

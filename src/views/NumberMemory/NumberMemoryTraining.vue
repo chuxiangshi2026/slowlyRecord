@@ -129,8 +129,17 @@
           <!-- 随机序列模式 -->
           <template v-else-if="currentMode === 'randomSequence'">
             <div class="random-sequence-area">
-              <div v-if="randomSequenceShow" class="random-sequence-display">
-                {{ randomSequenceQuestion }}
+              <div v-if="randomSequenceShow" class="random-sequence-study">
+                <div class="random-sequence-display">{{ randomSequenceQuestion }}</div>
+                <p class="random-study-tip">按你的节奏记忆，准备好后再隐藏数字。</p>
+                <label class="peg-toggle-label">
+                  <input v-model="showRandomChain" type="checkbox" aria-label="显示数字桩提示" />
+                  显示数字桩提示
+                </label>
+                <NumberPegChain v-if="showRandomChain" :chain="randomChain" :show-numbers="true" />
+                <div class="random-study-actions">
+                  <button type="button" class="random-recall-btn" @click="startRandomRecall">开始回忆</button>
+                </div>
               </div>
               <div v-else-if="!isFinished" class="random-sequence-input-area">
                 <div class="random-sequence-label">
@@ -269,6 +278,8 @@ import {
   clearTrainingProgress
 } from "@/utils/number-memory-db";
 import type { TrainingProgress } from "@/types/number-memory";
+import { buildNumberPegChain } from "@/utils/number-memory-peg";
+import NumberPegChain from "./components/NumberPegChain.vue";
 
 /**
  * 判断是否为base64格式的图片
@@ -300,6 +311,8 @@ const randomSequenceMax = 100;
 const randomSequenceQuestion = ref("");
 const randomSequenceInput = ref("");
 const randomSequenceShow = ref(false);
+const showRandomChain = ref(false);
+const randomChain = computed(() => buildNumberPegChain(randomSequenceQuestion.value, store.associations || []));
 const randomSequenceScore = ref(0);
 const randomSequenceRound = ref(1);
 // 按轮沉淀的结果（训练历史用）：每轮一条
@@ -449,6 +462,7 @@ function resetRandomSequenceState() {
   randomSequenceRound.value = 1;
   randomSequenceInput.value = "";
   randomSequenceQuestion.value = "";
+  showRandomChain.value = false;
   randomSequenceResults.value = [];
   isFinished.value = false;
   elapsedTime.value = 0;
@@ -473,13 +487,13 @@ function startRandomSequenceRound() {
   hasAnswered.value = false;
   randomSequenceRoundStart = Date.now();
 
-  // 限时显示：每 5 位 1 秒，最低 2 秒
-  const displaySeconds = Math.max(2, Math.ceil(randomSequenceLength.value / 5));
-
   stopRandomSequenceTimer();
-  randomSequenceTimer = window.setTimeout(() => {
-    randomSequenceShow.value = false;
-  }, displaySeconds * 1000);
+}
+
+function startRandomRecall() {
+  stopRandomSequenceTimer();
+  randomSequenceShow.value = false;
+  hasAnswered.value = false;
 }
 
 // 随机序列模式：停止显示计时器
@@ -665,10 +679,9 @@ async function restoreProgress() {
 // Lifecycle
 onMounted(async () => {
   store.loadAssociations();
-  // 记录最后访问的页面
   wordsStore.setLastVisitedPage('/number-memory/training');
 
-  // 检查是否有未完成的训练进度（随机序列模式不恢复）
+  let restored = false;
   const progress = getTrainingProgress();
   if (progress && (progress.mode as string) !== 'randomSequence' && progress.questions.length > 0) {
     try {
@@ -681,11 +694,16 @@ onMounted(async () => {
           type: 'info'
         }
       );
-      await restoreProgress();
+      restored = await restoreProgress();
     } catch {
-      // 用户选择重新开始，清除进度
       clearTrainingProgress();
     }
+  }
+
+  const rawMode = route.query.mode;
+  const requestedMode = Array.isArray(rawMode) ? rawMode[0] : rawMode;
+  if (!restored && (requestedMode === 'numberToImage' || requestedMode === 'imageToNumber' || requestedMode === 'randomSequence')) {
+    startTraining(requestedMode);
   }
 });
 
@@ -783,7 +801,21 @@ onUnmounted(() => {
       }
     }
 
-    .timer {
+    .random-study { text-align: center; }
+  .random-study-tip { color: var(--utools-text-secondary); font-size: 14px; }
+  .peg-toggle-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    cursor: pointer; color: var(--utools-text-secondary); font-size: 14px;
+  }
+  .random-study-actions { margin-top: 18px; }
+  .random-recall-btn {
+    min-width: 160px; height: 44px; padding: 0 24px; border: 0; border-radius: 8px;
+    background: var(--utools-primary); color: var(--utools-text-inverse);
+    font-size: 16px; cursor: pointer;
+    &:focus-visible { outline: 2px solid var(--utools-primary-hover); outline-offset: 3px; }
+  }
+
+  .timer {
       text-align: center;
       margin-bottom: 20px;
       font-size: 18px;

@@ -25,6 +25,7 @@ import { getAllBooks, getAllChapters, getAllPages, removeBook, removeChapter, re
 import type { SyncWordBook } from '@/types/sync'
 import { collectMemoryPalaceSync, restoreMemoryPalaceSync } from '@/utils/memory-palace-db'
 import { externalizeMappingImages, resolveMappingImages } from '@/utils/mapping-image-store'
+import { getAllAssociations } from './number-memory-db'
 import cloneDeep from 'lodash.clonedeep'
 import { SENTENCES_DOC_ID } from '@/utils/sentence-db'
 import { filterByTombstones, getTombstones, mergeTombstones, pruneTombstones, TOMBSTONE_MAX_AGE_MS } from '@/utils/sync-tombstone'
@@ -246,9 +247,6 @@ async function collectNumberMemory(): Promise<SyncNumberMemory | null> {
     const db = getDbAdapter()
     const prefix = DB_KEY_NUMBER_MEMORY
 
-    // 训练文档（包含 associations）
-    const trainingDoc = db.allDocs(prefix).find((d: any) => d.type === 'number_memory_training') as any
-
     // 条目
     const entries = db.allDocs(prefix + 'entry_')
       .filter((d: any) => d.type === 'number_memory_entry')
@@ -265,13 +263,16 @@ async function collectNumberMemory(): Promise<SyncNumberMemory | null> {
     const trainingResults = db.allDocs(prefix + 'result_')
       .filter((d: any) => d.type === 'number_memory_result')
 
-    if (!trainingDoc && entries.length === 0) return null
+    // 合并所有训练文档中的关联（已还原 bulk 引用），避免遗漏非首份文档里的桩
+    const mergedAssocs = getAllAssociations()
+
+    if (mergedAssocs.length === 0 && entries.length === 0) return null
 
     return {
       entries: (entries || []) as NumberMemoryEntry[],
       notes: (notes || []) as NumberMemoryNote[],
       prompts: (prompts || []) as NumberMemoryPrompt[],
-      associations: resolveMappingImages(cloneDeep(trainingDoc?.associations || [])) as NumberImageAssociation[],
+      associations: cloneDeep(mergedAssocs) as NumberImageAssociation[],
       trainingResults: (trainingResults || []) as TrainingResult[],
     }
   } catch {
@@ -1066,6 +1067,7 @@ async function restoreNumberMemoryData(data: SyncNumberMemory, tombstones: Recor
     db, prefix + 'result_', tombstones, (d: any) => d.type === 'number_memory_result', '数字训练结果',
   )
   const existingTraining = db.allDocs(prefix).find((d: any) => d.type === 'number_memory_training') as any
+  const allLocalTrainingDocs = db.allDocs(prefix).filter((d: any) => d.type === 'number_memory_training' && !d._deleted) as any[]
 
   // 按条目时间合并：远端较新才覆盖本地，覆盖时保留本地 _rev。
   // 只返回需要写入的文档（远端新增 + 远端较新的覆盖），本地未变文档不回写
@@ -1106,27 +1108,52 @@ async function restoreNumberMemoryData(data: SyncNumberMemory, tombstones: Recor
   // entries/notes 远端先过墓碑过滤，再按条目时间合并（仅写回变更文档）
   const entriesToWrite = mergeByTime(localEntries, filterByTombstones(data.entries || [], 'remote', tombstones), numberItemTime)
   const notesToWrite = mergeByTime(localNotes, filterByTombstones(data.notes || [], 'remote', tombstones), numberItemTime)
-  const promptsToWrite = mergeLocalFirst(localPrompts, filterByTombstones(data.prompts || [], 'remote', tombstones))
+  // 提示词有 updatedAt 时按更新时间合并（旧数据无 updatedAt 时 timeOf 为 0，保持本地优先）
+  const promptsToWrite = mergeByTime(localPrompts, filterByTombstones(data.prompts || [], 'remote', tombstones), (item) => item?.updatedAt || 0)
   const resultsToWrite = mergeLocalFirst(localResults, data.trainingResults || [])
 
-  // associations 远端先过墓碑过滤（墓碑键为 number），按 number 键合并
-  const remoteAssocs = (data.associations || []).filter((a: any) => {
-    const deletedAt = a?.number !== undefined ? tombstones[a.number] : undefined
-    return !(deletedAt !== undefined && deletedAt >= 0)
-  })
-  const localAssocs: any[] = (existingTraining?.associations || [])
-    .filter((a: any) => a?.number === undefined || tombstones[a.number] === undefined)
+  // associations 墓碑过滤：仅当「删除时间 >= 关联最后修改时间」才剔除；
+  // 删除后又重新设置/修改过的桩（updatedAt 更晚）不会被旧墓碑误删。
+  const isAssocTombstoned = (a: any) => {
+    if (a?.number === undefined || a?.number === null || a?.number === '') return true
+    const deletedAt = tombstones[a.number]
+    return deletedAt !== undefined && deletedAt >= 0 && deletedAt >= (a.updatedAt || 0)
+  }
+  const remoteAssocs = (data.associations || []).filter((a: any) => !isAssocTombstoned(a))
+
+  // 合并本地所有训练文档的关联（按 number 去重），避免只读首份文档丢桩
+  const localRawAssocs: any[] = []
+  const seenLocalNumbers = new Set<string>()
+  for (const doc of (allLocalTrainingDocs.length ? allLocalTrainingDocs : (existingTraining ? [existingTraining] : []))) {
+    for (const a of doc?.associations || []) {
+      if (!a || a.number === undefined || seenLocalNumbers.has(String(a.number))) continue
+      seenLocalNumbers.add(String(a.number))
+      localRawAssocs.push(a)
+    }
+  }
+  const localAssocs: any[] = localRawAssocs.filter((a: any) => !isAssocTombstoned(a))
   const localAssocMap = new Map(localAssocs.map((a: any) => [a.number, a]))
   const remoteIsNewer = !existingTraining || (remoteExportedAt || 0) >= (existingTraining.updatedAt || 0)
   const mergedAssocs = [...localAssocs]
   for (const remote of remoteAssocs) {
-    if (!remote?.number) continue
+    if (remote?.number === undefined || remote?.number === null || remote?.number === '') continue
     if (!localAssocMap.has(remote.number)) {
       mergedAssocs.push(remote)
       localAssocMap.set(remote.number, remote)
-    } else if (remoteIsNewer) {
-      const index = mergedAssocs.findIndex((a: any) => a.number === remote.number)
-      mergedAssocs[index] = remote
+    } else {
+      // 任一侧带单桩 updatedAt 时按单桩时间仲裁（避免本地改晚的单个桩被远端旧桩覆盖）；
+      // 双方都无单桩时间字段的旧数据回退到原有「远端导出时间 vs 文档 updatedAt」规则
+      const localAssoc = localAssocMap.get(remote.number)
+      const localAssocTime = localAssoc?.updatedAt || 0
+      const remoteAssocTime = remote.updatedAt || 0
+      const shouldOverwrite = (localAssocTime > 0 || remoteAssocTime > 0)
+        ? remoteAssocTime > localAssocTime
+        : remoteIsNewer
+      if (shouldOverwrite) {
+        const index = mergedAssocs.findIndex((a: any) => a.number === remote.number)
+        mergedAssocs[index] = remote
+        localAssocMap.set(remote.number, remote)
+      }
     }
   }
 

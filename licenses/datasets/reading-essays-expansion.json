@@ -1,0 +1,24 @@
+{
+  "id": "reading:essays-expansion",
+  "kind": "reading",
+  "files": [
+    "public/datafile/english/essays.json",
+    "public/datafile/english/japanese.json",
+    "public/datafile/english/russian.json",
+    "public/datafile/english/french.json"
+  ],
+  "origin": "project-authored",
+  "author": "SlowRecap 原创",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "英文 12 篇（6 篇 A1/A2 日常题材、6 篇 B1 叙事说明与观点题材）、日文/俄文/法文各 4 篇自写背诵短文，全部为项目原创文字，author 为 SlowRecap 原创，source 为项目自写背诵短文，未添加 translation 字段；原公版名篇条目内容与顺序保持不变，仅更新 metadata.count 与 lastUpdated。"
+}

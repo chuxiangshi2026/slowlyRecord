@@ -273,8 +273,7 @@ onUnmounted(() => {
 <style scoped>
 .memory-test-container {
   min-height: 100vh;
-  /* 游戏页整体深色沉浸设计（白字/白描边按钮），保留渐变底不随页面背景透出 */
-  background: var(--sr-header-grad);
+  background: var(--sr-bg);
   padding: 40rpx;
 }
 
@@ -286,13 +285,13 @@ onUnmounted(() => {
 .title {
   font-size: 40rpx;
   font-weight: bold;
-  color: #fff;
+  color: var(--sr-text);
   display: block;
 }
 
 .subtitle {
   font-size: 26rpx;
-  color: rgba(255,255,255,0.8);
+  color: var(--sr-text-2);
   margin-top: 10rpx;
   display: block;
 }
@@ -309,6 +308,7 @@ onUnmounted(() => {
 
 .option-card {
   background: var(--sr-card);
+  border: 1rpx solid var(--sr-border);
   border-radius: 20rpx;
   padding: 40rpx 20rpx;
   text-align: center;
@@ -357,7 +357,7 @@ onUnmounted(() => {
 
 .test-title {
   font-size: 32rpx;
-  color: #fff;
+  color: var(--sr-text);
   margin-bottom: 30rpx;
 }
 
@@ -409,24 +409,24 @@ onUnmounted(() => {
 .timer {
   font-size: 48rpx;
   font-weight: bold;
-  color: #fff;
+  color: var(--sr-text);
   margin-bottom: 20rpx;
 }
 
 .level-info {
   font-size: 28rpx;
-  color: rgba(255,255,255,0.9);
+  color: var(--sr-text);
   margin-bottom: 20rpx;
 }
 
 .back-btn {
   width: 200rpx;
   height: 70rpx;
-  background: rgba(255,255,255,0.3);
-  color: #fff;
+  background: var(--sr-primary);
+  color: var(--sr-on-primary);
   border-radius: 35rpx;
   font-size: 28rpx;
-  border: 2rpx solid #fff;
+  border: none;
 }
 
 /* 本轮结果区 */
@@ -436,6 +436,7 @@ onUnmounted(() => {
   align-items: center;
   padding: 60rpx 40rpx;
   background: var(--sr-card);
+  border: 1rpx solid var(--sr-border);
   border-radius: 24rpx;
   margin-top: 40rpx;
 }

@@ -1,0 +1,21 @@
+{
+  "id": "shortcut-pack:index",
+  "kind": "shortcut-pack",
+  "files": [
+    "public/shortcuts/index.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "快捷键库索引清单；本次仅追加 WPS、飞书、Notion、Figma、Premiere Pro、剪映专业版 6 个新库条目，原有条目未改动"
+}

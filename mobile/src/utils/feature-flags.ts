@@ -10,5 +10,5 @@ export const WORD_BOOK_ENABLED = true
 /** 知识闯关入口开关 */
 export const QUIZ_ENABLED = true
 
-/** 物理实验室入口开关 */
+/** 电路闯关入口开关（沿用原实验室开关键） */
 export const PHYSICS_LAB_ENABLED = true

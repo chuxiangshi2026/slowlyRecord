@@ -107,6 +107,15 @@ import tenMarshals10 from './knowledgebanks/ten-marshals-10'
 import tenYama10 from './knowledgebanks/ten-yama-10'
 import elevenLuminaries11 from './knowledgebanks/eleven-luminaries-11'
 import footballXi11 from './knowledgebanks/football-xi-11'
+import chemistryEquationsCore from './knowledgebanks/chemistry-equations-core'
+import chemistryLabSafety from './knowledgebanks/chemistry-lab-safety'
+import physicsUnitsConditions from './knowledgebanks/physics-units-conditions'
+import biologyCellsSystems from './knowledgebanks/biology-cells-systems'
+import historyKeyEvents from './knowledgebanks/history-key-events'
+import geographyCompareTerms from './knowledgebanks/geography-compare-terms'
+import officeRoute12 from './knowledgebanks/office-route-12'
+import campusRoute12 from './knowledgebanks/campus-route-12'
+import jobRoles16 from './knowledgebanks/job-roles-16'
 
 const packDataLoaders: Record<string, () => KnowledgePack> = {
     'multiplication-9x9': () => multiplication9x9,
@@ -206,6 +215,15 @@ const packDataLoaders: Record<string, () => KnowledgePack> = {
     'ten-yama-10': () => tenYama10,
     'eleven-luminaries-11': () => elevenLuminaries11,
     'football-xi-11': () => footballXi11,
+    'chemistry-equations-core': () => chemistryEquationsCore,
+    'chemistry-lab-safety': () => chemistryLabSafety,
+    'physics-units-conditions': () => physicsUnitsConditions,
+    'biology-cells-systems': () => biologyCellsSystems,
+    'history-key-events': () => historyKeyEvents,
+    'geography-compare-terms': () => geographyCompareTerms,
+    'office-route-12': () => officeRoute12,
+    'campus-route-12': () => campusRoute12,
+    'job-roles-16': () => jobRoles16,
 }
 
 registerKnowledgePackData(packDataLoaders)

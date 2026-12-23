@@ -424,7 +424,7 @@ function formatNumberDisplay(num: string): string {
   return num;
 }
 
-// 批量导入预设
+// 批量导入预设：只填充未设置桩的空位，绝不覆盖用户已设置的桩（含自定义上传图片）
 async function batchImportPresets() {
   const rangeMap = {
     'single': { numbers: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], text: '0-9' },
@@ -440,36 +440,53 @@ async function batchImportPresets() {
     }
   };
   const { numbers, text } = rangeMap[numberRange.value];
+  const pendingNumbers = numbers.filter(num => !store.hasAssociation(num));
+  const skippedCount = numbers.length - pendingNumbers.length;
+
+  if (pendingNumbers.length === 0) {
+    ElMessage.info(`当前范围（${text}）的桩都已设置，已保留你现有的桩图`);
+    return;
+  }
 
   try {
     await ElMessageBox.confirm(
-      `这将导入${text}所有数字的预设图片（每个数字第一个推荐），是否继续？`,
-      "批量导入预设",
-      { type: "info" }
+      `将为 ${text} 中未设置的 ${pendingNumbers.length} 个数字填入预设桩；已设置的 ${skippedCount} 个桩（含自定义图片）保持不变。是否继续？`,
+      "填充预设桩",
+      { type: "info", confirmButtonText: "填充空位" }
     );
+  } catch {
+    return; // 用户取消
+  }
 
-    const loading = ElMessage({
-      message: "正在导入预设...",
-      type: "info",
-      duration: 0
-    });
+  const loading = ElMessage({
+    message: "正在填充预设桩...",
+    type: "info",
+    duration: 0
+  });
 
-    let importedCount = 0;
-    for (const num of numbers) {
+  let importedCount = 0;
+  let failCount = 0;
+  try {
+    for (const num of pendingNumbers) {
       const recommendations = store.getRecommendations(num);
-      if (recommendations.length > 0) {
-        const first = recommendations[0];
+      if (recommendations.length === 0) continue;
+      const first = recommendations[0];
+      try {
         const result = await store.addAssociation(num, first.url, "preset", first.description);
-        if (result.ok) {
-          importedCount++;
-        }
+        if (result.ok) importedCount++;
+        else failCount++;
+      } catch {
+        failCount++;
       }
     }
-
+  } finally {
     loading.close();
-    ElMessage.success(`成功导入 ${importedCount} 个数字的预设图片`);
-  } catch {
-    // 用户取消
+  }
+
+  if (failCount > 0) {
+    ElMessage.warning(`已填充 ${importedCount} 个空位，${failCount} 个写入失败（可重试），已设置桩未改动`);
+  } else {
+    ElMessage.success(`已填充 ${importedCount} 个空位，跳过已设置 ${skippedCount} 个`);
   }
 }
 </script>

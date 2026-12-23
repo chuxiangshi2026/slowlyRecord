@@ -9,16 +9,10 @@
     />
 
     <!-- 进度统计 -->
-    <view class="progress-row">
-      <view class="progress-stat">
-        <text class="stat-num">{{ store.masteredCount }}<text class="stat-total">/{{ store.totalLetters }}</text></text>
-        <text class="stat-label">已掌握字母</text>
-      </view>
-      <view class="progress-stat">
-        <text class="stat-num" :class="{ active: store.dueCount > 0 }">{{ store.dueCount }}</text>
-        <text class="stat-label">待复习</text>
-      </view>
-    </view>
+    <StatRow :items="[
+      { value: store.masteredCount, total: store.totalLetters, label: '已掌握字母' },
+      { value: store.dueCount, label: '待复习', active: store.dueCount > 0 },
+    ]" />
 
     <!-- 练习入口 -->
     <view class="practice-cards">
@@ -154,6 +148,7 @@ import {
 import { letterChainOf, chainToStory, wordTextForEncoding } from './letter-chain'
 import { useLetterMemory } from '@/stores/useLetterMemory'
 import { useMobileWords } from '@/stores/useMobileWords'
+import StatRow from '../../../components/StatRow.vue'
 
 const store = useLetterMemory()
 const wordsStore = useMobileWords()
@@ -237,43 +232,6 @@ function goPractice(mode: 'recognize' | 'recall') {
 .letter-page {
   min-height: 100vh;
   padding: 20rpx 24rpx 60rpx;
-}
-
-.progress-row {
-  display: flex;
-  gap: 16rpx;
-  margin-bottom: 20rpx;
-}
-
-.progress-stat {
-  flex: 1;
-  background: var(--sr-card);
-  border-radius: 16rpx;
-  padding: 24rpx 28rpx;
-  display: flex;
-  align-items: baseline;
-  gap: 14rpx;
-}
-
-.stat-num {
-  font-size: 44rpx;
-  font-weight: bold;
-  color: var(--sr-text);
-}
-
-.stat-num.active {
-  color: var(--sr-primary);
-}
-
-.stat-total {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
-  font-weight: 400;
-}
-
-.stat-label {
-  font-size: 24rpx;
-  color: var(--sr-text-3);
 }
 
 .practice-cards {
@@ -425,7 +383,7 @@ function goPractice(mode: 'recognize' | 'recall') {
 }
 
 .letter-card.learning {
-  border-color: var(--sr-warning, #e6a23c);
+  border-color: var(--sr-warning);
 }
 
 .letter-char {
@@ -559,7 +517,7 @@ function goPractice(mode: 'recognize' | 'recall') {
 
 .btn-save {
   background: var(--sr-primary);
-  color: #fff;
+  color: var(--sr-on-primary);
   border-radius: 12rpx;
   font-size: 26rpx;
   padding: 0 28rpx;

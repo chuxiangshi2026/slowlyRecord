@@ -1,0 +1,27 @@
+{
+  "id": "shortcut-pack:notion",
+  "kind": "shortcut-pack",
+  "files": [
+    "public/shortcuts/notion.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [
+    {
+      "title": "Notion Help Center - Keyboard shortcuts",
+      "url": "https://www.notion.com/help/keyboard-shortcuts",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    }
+  ],
+  "notes": "Notion 桌面端 Windows 默认快捷键；键位事实对照 Notion 官方帮助文章核对，中文功能名与用途说明为项目自写"
+}

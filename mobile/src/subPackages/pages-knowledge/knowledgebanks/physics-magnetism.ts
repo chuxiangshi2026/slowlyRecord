@@ -6,7 +6,7 @@ import type { KnowledgePack } from '@/stores/useUtils/types'
 const pack: KnowledgePack = {
   "id": "physics-magnetism",
   "name": "磁场与电磁铁实验",
-  "description": "磁极、磁感线、通电螺线管与电磁铁 8 条",
+  "description": "磁极、磁感线、通电螺线管、电磁铁与电磁感应 20 条",
   "ordered": false,
   "usableAsPeg": false,
   "items": [
@@ -62,6 +62,66 @@ const pack: KnowledgePack = {
       "extras": {
         "能量转化": "机械能转化为电能"
       }
+    },
+    {
+      "id": "physics-magnetism-9",
+      "question": "地磁场与指南针",
+      "answer": "地球周围存在地磁场，小磁针静止时 N 极大致指向地理北方（地磁南极附近），指南针利用地磁场指示方向。"
+    },
+    {
+      "id": "physics-magnetism-10",
+      "question": "磁化与去磁",
+      "answer": "使原来没有磁性的物体获得磁性的过程叫磁化；高温、剧烈敲击或反向磁场可使磁性减弱或消失。"
+    },
+    {
+      "id": "physics-magnetism-11",
+      "question": "硬磁材料与软磁材料",
+      "answer": "硬磁材料磁化后不易退磁，常用于制造永磁体；软磁材料容易磁化和退磁，常用于制造电磁铁铁芯和变压器铁芯。"
+    },
+    {
+      "id": "physics-magnetism-12",
+      "question": "电流的磁效应（奥斯特实验）",
+      "answer": "通电导线周围存在磁场，电流的磁场方向与电流方向有关；该现象由奥斯特首先发现。"
+    },
+    {
+      "id": "physics-magnetism-13",
+      "question": "直线电流的安培定则",
+      "answer": "用右手握住导线，大拇指指向电流方向，四指弯曲的方向就是磁感线环绕的方向。"
+    },
+    {
+      "id": "physics-magnetism-14",
+      "question": "磁场对通电导线的作用",
+      "answer": "通电导线在磁场中受到力的作用，力的方向与电流方向和磁场方向有关，可用左手定则判断。"
+    },
+    {
+      "id": "physics-magnetism-15",
+      "question": "电动机的工作原理",
+      "answer": "电动机利用通电线圈在磁场中受力转动的原理工作，把电能转化为机械能；换向器使线圈能持续转动。"
+    },
+    {
+      "id": "physics-magnetism-16",
+      "question": "发电机的工作原理",
+      "answer": "发电机利用电磁感应原理工作，把机械能转化为电能；线圈在磁场中转动产生感应电流。"
+    },
+    {
+      "id": "physics-magnetism-17",
+      "question": "影响电磁铁磁性强弱的因素",
+      "answer": "电磁铁磁性强弱与电流大小、线圈匝数以及有无铁芯有关；电流越大、匝数越多、插入铁芯，磁性越强。"
+    },
+    {
+      "id": "physics-magnetism-18",
+      "question": "电磁继电器的作用",
+      "answer": "电磁继电器利用低电压、弱电流控制高电压、强电流电路，可实现远程控制和自动控制，起保护和开关作用。"
+    },
+    {
+      "id": "physics-magnetism-19",
+      "question": "产生感应电流的条件",
+      "answer": "闭合电路的一部分导体在磁场中做切割磁感线运动，或穿过闭合回路的磁通量发生变化时，电路中产生感应电流。"
+    },
+    {
+      "id": "physics-magnetism-20",
+      "question": "话筒与扬声器的工作原理",
+      "answer": "话筒把声信号转化为电信号，利用电磁感应；扬声器把电信号转化为声信号，利用通电导体在磁场中受力振动。"
     }
   ]
 }

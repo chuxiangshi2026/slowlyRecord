@@ -18,6 +18,9 @@ vi.mock('@dcloudio/uni-app', () => ({
   onLoad: (callback: (options: any) => void) => callback({ pageId: 'p1' }),
   onShow: (callback: () => void) => callback(),
 }))
+vi.mock('@/stores/useTheme', () => ({
+  useTheme: () => ({ primaryColor: '#3B705F' }),
+}))
 vi.mock('@/stores/useWordBook', () => ({
   useWordBook: () => ({
     getPage: () => page,
@@ -29,7 +32,7 @@ vi.mock('@/stores/useWordBook', () => ({
 }))
 
 function mountPage() {
-  return mount(WordBookPage, { global: { mixins: [{ computed: { themeClass: () => '' } }] } })
+  return mount(WordBookPage, { global: { mixins: [{ computed: { themeClass: () => '' } }], stubs: { AppBackground: true } } })
 }
 
 describe('移动端词集复习页', () => {

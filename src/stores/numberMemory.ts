@@ -25,6 +25,7 @@ import {
 import { log } from "@/utils/logger";
 import {
   getAllEntries,
+  getEntryById,
   createEntry,
   updateEntry,
   deleteEntry,
@@ -75,7 +76,9 @@ export const useNumberMemoryStore = defineStore("numberMemory", () => {
   const allTags = computed(() => {
     const tagSet = new Set<string>();
     entries.value.forEach(entry => {
-      entry.tags.forEach(tag => tagSet.add(tag));
+      (entry.tags || []).forEach(tag => {
+        if (typeof tag === 'string' && tag) tagSet.add(tag);
+      });
     });
     return Array.from(tagSet).sort();
   });
@@ -282,7 +285,9 @@ export const useNumberMemoryStore = defineStore("numberMemory", () => {
   ) {
     const result = await createEntry(title, numbers, tags, description, kind, mnemonic);
     if (result.ok && result.doc) {
-      entries.value.unshift(result.doc);
+      if (!entries.value.some(e => e._id === result.doc!._id)) {
+        entries.value.unshift(result.doc);
+      }
     }
     return result;
   }
@@ -305,14 +310,21 @@ export const useNumberMemoryStore = defineStore("numberMemory", () => {
    * 删除条目
    */
   async function deleteEntryItem(id: string) {
+    // 先取子项 ID：删除成功后连同条目一起记墓碑，避免级联删除的笔记/提示词在另一端复活
+    const childIds = [
+      ...getNotesByEntryId(id).map(n => n._id),
+      ...getPromptsByEntryId(id).map(p => p._id),
+    ];
     const result = await deleteEntry(id);
     if (result.ok) {
-      // 同步墓碑：防止被删条目在另一台设备「删除复活」
       recordTombstone(id);
+      childIds.forEach(childId => recordTombstone(childId));
       entries.value = entries.value.filter(e => e._id !== id);
       if (currentEntry.value?._id === id) {
         currentEntry.value = null;
       }
+      currentNotes.value = currentNotes.value.filter(n => n.entryId !== id);
+      currentPrompts.value = currentPrompts.value.filter(p => p.entryId !== id);
     }
     return result;
   }
@@ -325,51 +337,76 @@ export const useNumberMemoryStore = defineStore("numberMemory", () => {
   }
   
   /**
+   * 优先从 store 列表找条目，找不到回退 DB（防止页面未加载列表或直接深链进入时复习丢失）
+   */
+  function findEntryById(entryId: string): NumberMemoryEntry | undefined {
+    return entries.value.find(e => e._id === entryId) || getEntryById(entryId) || undefined;
+  }
+
+  function applyUpdatedEntry(entryId: string, updated: NumberMemoryEntry) {
+    const index = entries.value.findIndex(e => e._id === entryId);
+    if (index >= 0) entries.value[index] = updated;
+    else entries.value.push(updated);
+    if (currentEntry.value?._id === entryId) currentEntry.value = updated;
+  }
+
+  /**
    * 更新复习次数
    */
   async function updateReviewCount(entryId: string) {
-    const entry = entries.value.find(e => e._id === entryId);
-    if (entry) {
-      entry.reviewCount++;
-      entry.lastReviewTime = Date.now();
-      return await updateEntry(entry);
-    }
-    return { ok: false };
+    const entry = findEntryById(entryId);
+    if (!entry) return { ok: false };
+    const next = { ...entry, reviewCount: (entry.reviewCount || 0) + 1, lastReviewTime: Date.now() };
+    const result = await updateEntry(next);
+    if (result.ok) applyUpdatedEntry(entryId, next);
+    return result;
   }
   
   /**
    * 标记条目答对（到期升级；未到期只刷新 learnDate 并写库）
    */
   async function markEntryCorrect(entryId: string) {
-    const entry = entries.value.find(e => e._id === entryId);
+    const entry = findEntryById(entryId);
     if (!entry) return {ok: false};
     const wordsStore = useWordsStore();
     const firmness = wordsStore.memoryFirmness ?? '正常';
-    const updated = markCorrect(entry, Date.now(), firmness);
+    const updated = markCorrect({ ...entry }, Date.now(), firmness);
     const result = await updateEntry(updated);
-    if (result.ok) {
-      const index = entries.value.findIndex(e => e._id === entryId);
-      if (index >= 0) {
-        entries.value[index] = updated;
-      }
-    }
+    if (result.ok) applyUpdatedEntry(entryId, updated);
     return {...result, entry: updated};
+  }
+
+  async function reviewEntryOnce(
+    entryId: string,
+    remembered: boolean,
+    hinted: boolean = false
+  ) {
+    const now = Date.now()
+    const entry = findEntryById(entryId)
+    if (!entry) return { ok: false }
+    const wordsStore = useWordsStore()
+    const base = remembered && !hinted
+      ? markCorrect({ ...entry }, now, wordsStore.memoryFirmness ?? '正常')
+      : markWrong({ ...entry }, now)
+    const updated: NumberMemoryEntry = {
+      ...base,
+      reviewCount: (entry.reviewCount || 0) + 1,
+      lastReviewTime: now
+    }
+    const result = await updateEntry(updated)
+    if (result.ok) applyUpdatedEntry(entryId, updated)
+    return { ...result, entry: updated }
   }
 
   /**
    * 标记条目答错（降级）
    */
   async function markEntryWrong(entryId: string) {
-    const entry = entries.value.find(e => e._id === entryId);
+    const entry = findEntryById(entryId);
     if (!entry) return {ok: false};
-    const updated = markWrong(entry);
+    const updated = markWrong({ ...entry }, Date.now());
     const result = await updateEntry(updated);
-    if (result.ok) {
-      const index = entries.value.findIndex(e => e._id === entryId);
-      if (index >= 0) {
-        entries.value[index] = updated;
-      }
-    }
+    if (result.ok) applyUpdatedEntry(entryId, updated);
     return {...result, entry: updated};
   }
 
@@ -524,6 +561,7 @@ export const useNumberMemoryStore = defineStore("numberMemory", () => {
     deleteEntryItem,
     setCurrentEntry,
     updateReviewCount,
+    reviewEntryOnce,
     markEntryCorrect,
     markEntryWrong,
     getEntryLevelById,

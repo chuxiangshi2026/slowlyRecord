@@ -4,6 +4,7 @@ import { nextTick } from 'vue'
 import { flushPromises, mount } from '@vue/test-utils'
 import ElementPlus from 'element-plus'
 import AiAssistantDialog from './AiAssistantDialog.vue'
+import AiModelSwitcher from './AiModelSwitcher.vue'
 import { AI_ASSISTANT_STORAGE_KEY } from '@/utils/ai-assistant-flag'
 import { generateMnemonic } from '@/utils/ai-mnemonic'
 
@@ -20,6 +21,7 @@ const mocks = vi.hoisted(() => ({
     userApiKeys: {} as Record<string, any>,
     aiAssistantProvider: '',
     aiAssistantModel: '',
+    setAiAssistantModel: vi.fn(),
   },
 }))
 
@@ -88,6 +90,10 @@ describe('AiAssistantDialog', () => {
     mocks.store.userApiKeys = {}
     mocks.store.aiAssistantProvider = ''
     mocks.store.aiAssistantModel = ''
+    mocks.store.setAiAssistantModel = vi.fn((provider: any, model = '') => {
+      mocks.store.aiAssistantProvider = provider || ''
+      mocks.store.aiAssistantModel = provider ? model : ''
+    })
     aiMock = vi.fn(async () => ({ content: '已找到 apple 相关单词，可在单词页查看。' }))
     ;(window as any).utools = { getPath: vi.fn(() => '/test'), ai: aiMock }
     document.body.innerHTML = ''
@@ -144,6 +150,89 @@ describe('AiAssistantDialog', () => {
     expect(summary.textContent).toContain('deepseek-reasoner')
     expect(document.body.textContent).not.toContain('需显式选择 uTools AI')
     expect(document.body.querySelector('[data-testid="ai-custom-tools-notice"]')).toBeNull()
+    wrapper.unmount()
+  })
+
+  it('支持传入页面场景、上下文标签与示例，并把上下文随请求发送', async () => {
+    localStorage.setItem(AI_ASSISTANT_STORAGE_KEY, '1')
+    selectModel('deepseek', 'deepseek-flash', {
+      deepseek: { appkey: 'sk-test-secret', key: '' },
+    })
+    const fetchMock = vi.fn(async () => jsonResponse({
+      choices: [{ message: { content: '已结合本页讲解' } }],
+    }))
+    vi.stubGlobal('fetch', fetchMock)
+    const wrapper = mount(AiAssistantDialog, {
+      props: {
+        modelValue: true,
+        contextLabel: '词集',
+        context: '当前词集学习页「短语页」，本页单词：take care、look after',
+        examples: [
+          { label: '讲解本页词根', prompt: '讲解本页单词' },
+          { label: '编联想故事', prompt: '编一个联想故事' },
+        ],
+      },
+      attachTo: document.body,
+      global: { plugins: [ElementPlus] },
+    })
+    await waitForSelector('.ai-assistant-dialog')
+    const dialogText = document.body.textContent || ''
+    expect(dialogText).toContain('AI 助手 · 词集')
+    expect(dialogText).toContain('讲解本页词根')
+    expect(dialogText).toContain('编联想故事')
+
+    await setTextareaValue('讲解')
+    await clickSend()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    const body = JSON.parse((fetchMock.mock.calls[0] as any)[1].body)
+    expect(body.messages[0].role).toBe('system')
+    expect(body.messages[0].content).toContain('当前页面上下文')
+    expect(body.messages[0].content).toContain('take care、look after')
+    expect(document.body.textContent).toContain('已结合本页讲解')
+    wrapper.unmount()
+  })
+
+  it('厂商下拉只显示已配置的厂商，可直接切换厂商', async () => {
+    localStorage.setItem(AI_ASSISTANT_STORAGE_KEY, '1')
+    selectModel('deepseek', 'deepseek-flash', {
+      deepseek: { appkey: 'sk-d', key: '' },
+      qwen: { appkey: 'sk-q', key: '' },
+      openai: { appkey: '', key: '' },
+      kimi: { appkey: '   ', key: '' },
+    })
+    const wrapper = mountDialog(true)
+    await waitForSelector('.ai-model-summary')
+    const switcher = wrapper.findComponent(AiModelSwitcher)
+    const values = (switcher.props('providers') as any[]).map(item => item.value)
+    expect(values).toEqual(['utoolsai', 'deepseek', 'qwen'])
+    expect(values).not.toContain('openai')
+    expect(values).not.toContain('kimi')
+    expect(values).not.toContain('ollama')
+
+    switcher.vm.$emit('update:provider', 'qwen')
+    await nextTick()
+    expect(mocks.store.setAiAssistantModel).toHaveBeenLastCalledWith('qwen', '')
+    expect(wrapper.findComponent(AiModelSwitcher).props('provider')).toBe('qwen')
+    wrapper.unmount()
+  })
+
+  it('当前模型区展示可直接切换模型的下拉，切换后写回 AI 助手模型', async () => {
+    localStorage.setItem(AI_ASSISTANT_STORAGE_KEY, '1')
+    selectModel('deepseek', 'deepseek-flash', {
+      deepseek: { appkey: 'sk-test-secret', key: '' },
+    })
+    const wrapper = mountDialog(true)
+    await waitForSelector('.ai-model-summary')
+    const switcher = wrapper.findComponent(AiModelSwitcher)
+    expect(switcher.exists()).toBe(true)
+    expect(switcher.props('provider')).toBe('deepseek')
+    expect(switcher.props('model')).toBe('deepseek-flash')
+    expect(switcher.props('credential')).toMatchObject({ appkey: 'sk-test-secret' })
+
+    switcher.vm.$emit('update:modelValue', 'deepseek-v4-pro')
+    await nextTick()
+    expect(mocks.store.setAiAssistantModel).toHaveBeenCalledWith('deepseek', 'deepseek-v4-pro')
+    expect(wrapper.findComponent(AiModelSwitcher).props('model')).toBe('deepseek-v4-pro')
     wrapper.unmount()
   })
 

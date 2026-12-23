@@ -52,17 +52,25 @@ describe('AI 记忆工具声明契约', () => {
     }
   })
 
-  it('小程序 mcp.json apis 与 Schema 源一致', () => {
+  it('小程序 mcp.json 包含 5 个共享工具与移动端扩展，桌面 plugin.json 不含扩展', () => {
     const source = loadSchemaSource()
+    const mobileSchema = require(resolve(root, 'scripts/ai-memory-mobile-schema.cjs'))
     const mcp = JSON.parse(readFileSync(resolve(root, 'mobile/ai-skill/poetry/skill/mcp.json'), 'utf8'))
-    expect(mcp.apis.map((api: any) => api.name)).toEqual(source.tools.map((tool: any) => tool.name))
+    const plugin = JSON.parse(readFileSync(resolve(root, 'public/plugin.json'), 'utf8'))
+    expect(mcp.apis.map((api: any) => api.name)).toEqual([
+      ...source.tools.map((tool: any) => tool.name),
+      'get_today_study_summary',
+    ])
     for (const tool of source.tools) {
       const api = mcp.apis.find((item: any) => item.name === tool.name)
       expect(api).toMatchObject({
-        description: tool.description,
+        description: mobileSchema.mobileDescriptionOverrides[tool.name] || tool.description,
         inputSchema: tool.inputSchema,
-        outputSchema: tool.outputSchema,
+        outputSchema: mobileSchema.mobileOutputSchemas[tool.name],
       })
+      expect(api._meta.ui.pagePath).toBeTruthy()
     }
+    expect(plugin.tools.get_today_study_summary).toBeUndefined()
+    expect(mcp.apis.find((item: any) => item.name === 'get_today_study_summary')._meta.ui.pagePath).toBeTruthy()
   })
 })

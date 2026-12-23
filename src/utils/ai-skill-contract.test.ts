@@ -4,6 +4,7 @@ import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pegPackToLoci } from '../../mobile/src/utils/memory-palace'
+import { buildTodayTaskSummary } from '../../mobile/src/utils/today-tasks'
 
 const require = createRequire(import.meta.url)
 const SKILL_ROOT = path.resolve(process.cwd(), 'mobile/ai-skill/poetry/skill')
@@ -65,15 +66,17 @@ describe('微信原生 AI Skill 契约', () => {
     vi.restoreAllMocks()
   })
 
-  it('能力探测并注册五个原子接口，非宿主环境静默返回 null', () => {
+  it('能力探测并注册六个原子接口（含移动端今日概览），非宿主环境静默返回 null', () => {
     const fake = createFakeWx()
     globalThis.wx = fake.wx
     const skill = loadSkill()
     expect(skill).toBeTruthy()
+    expect(fake.wx.modelContext.createSkill).toHaveBeenCalledWith('subPackages/ai-poetry/skill')
     expect(Object.keys(fake.registered).sort()).toEqual([
       'build_memory_mnemonic',
       'create_palace_from_knowledge',
       'get_ai_access_status',
+      'get_today_study_summary',
       'mount_article_to_palace',
       'search_memory_content',
     ])
@@ -92,6 +95,7 @@ describe('微信原生 AI Skill 契约', () => {
       ['mount_article_to_palace', { palaceId: 'p1', articleId: 'a1' }],
       ['build_memory_mnemonic', { text: 'shop' }],
       ['get_ai_access_status', {}],
+      ['get_today_study_summary', {}],
     ]
     for (const [name, params] of disabledCases) {
       const result = await fake.registered[name](params)
@@ -208,6 +212,14 @@ describe('微信原生 AI Skill 契约', () => {
     expect(mounted.structuredContent.pagePath).toContain('palaceId=p1')
     expect(mounted.structuredContent.pagePath).toContain('articleId=a1')
 
+    const mountedByName = await fake.registered.mount_article_to_palace({ palaceName: '我的空宫殿', articleId: 'a1' })
+    expect(mountedByName.isError).toBeFalsy()
+    expect(mountedByName.structuredContent.palaceId).toBe('p1')
+    expect(mountedByName.structuredContent.pagePath).toContain('palaceId=p1')
+
+    const missingName = await fake.registered.mount_article_to_palace({ palaceName: '不存在的宫殿', articleId: 'a1' })
+    expect(missingName.code).toBe('NOT_FOUND')
+
     const missing = await fake.registered.mount_article_to_palace({ palaceId: 'p1', articleId: 'missing' })
     expect(missing.code).toBe('NOT_FOUND')
     expect(fake.writes).not.toHaveBeenCalled()
@@ -299,6 +311,7 @@ describe('微信原生 AI Skill 契约', () => {
       'build_memory_mnemonic',
       'create_palace_from_knowledge',
       'get_ai_access_status',
+      'get_today_study_summary',
       'mount_article_to_palace',
       'search_memory_content',
     ])

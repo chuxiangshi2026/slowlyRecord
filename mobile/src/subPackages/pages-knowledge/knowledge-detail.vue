@@ -31,7 +31,7 @@
             🧩 拼答案
             <text class="btn-practice-sub">点碎片把答案拼出来</text>
           </button>
-          <button class="btn-practice palace" @click="createPalace">
+          <button class="btn-practice palace" @click="createPalace()">
             🏛️ 用记忆宫殿
             <text class="btn-practice-sub">把本包条目作为桩位，继续挂载和复习</text>
           </button>
@@ -149,10 +149,10 @@
               class="plot-canvas"
             />
             <button
-              v-if="PHYSICS_LAB_ENABLED && isSimulationId(item.simulationId)"
+              v-if="PHYSICS_LAB_ENABLED && buildScienceAdventureUrl(item.simulationId)"
               class="btn-simulation"
-              @click="goSimulation(item.simulationId)"
-            >⚗️ 做实验</button>
+              @click="goCircuitQuiz(item.simulationId)"
+            >⚡ 练一练</button>
           </view>
         </view>
       </view>
@@ -190,7 +190,7 @@ import {
 } from './utils/periodic-layout'
 import type { KnowledgeItem } from '@/stores/useUtils/types'
 import { PHYSICS_LAB_ENABLED } from '@/utils/feature-flags'
-import { isSimulationId } from './utils/physics/simulation-registry'
+import { buildScienceAdventureUrl } from './utils/science-adventure-core'
 
 const store = useKnowledgeMemory()
 const palaceStore = useMemoryPalace()
@@ -401,25 +401,30 @@ function goPractice(mode: 'flip' | 'choice' | 'spell') {
   })
 }
 
-function createPalace() {
+function openPalaceReview(id: string, replace: boolean) {
+  const url = `/subPackages/pages-memory/memory-palace/review?palaceId=${id}`
+  if (replace) uni.redirectTo({ url })
+  else uni.navigateTo({ url })
+}
+
+function createPalace(replaceCurrent = false) {
   if (!pack.value) return
   palaceStore.load()
   const existing = palaceStore.palaces.find(item => item.sourcePackId === pack.value!.id)
   if (existing) {
     uni.showToast({ title: '已复用该知识包的宫殿', icon: 'none' })
-    uni.navigateTo({ url: `/subPackages/pages-memory/memory-palace/review?palaceId=${existing._id}` })
+    openPalaceReview(existing._id, replaceCurrent)
     return
   }
   const palace = palaceStore.createPalaceFromPack(pack.value)
   uni.showToast({ title: '宫殿已创建', icon: 'success' })
-  uni.navigateTo({ url: `/subPackages/pages-memory/memory-palace/review?palaceId=${palace._id}` })
+  openPalaceReview(palace._id, replaceCurrent)
 }
 
-function goSimulation(simulationId: unknown) {
-  if (!PHYSICS_LAB_ENABLED || !isSimulationId(simulationId)) return
-  uni.navigateTo({
-    url: `/subPackages/pages-knowledge/physics-lab?presetId=${simulationId}`,
-  })
+function goCircuitQuiz(simulationId: unknown) {
+  const url = PHYSICS_LAB_ENABLED ? buildScienceAdventureUrl(simulationId) : null
+  if (!url) return
+  uni.navigateTo({ url })
 }
 
 function goTable() {
@@ -440,6 +445,9 @@ onLoad(async (opt: any) => {
     try {
       if (!store.isPackLoaded(packId.value)) {
         await store.loadPack(packId.value)
+      }
+      if (String(opt?.assistantConfirmed || '') === '1' && pack.value) {
+        createPalace(true)
       }
     } catch (e) {
       console.error('加载知识包失败:', e)

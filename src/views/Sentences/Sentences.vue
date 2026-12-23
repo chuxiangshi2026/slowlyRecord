@@ -71,6 +71,15 @@
 
     <!-- 添加对话框 -->
     <el-dialog v-model="showAddDialog" title="添加句子" width="560px">
+      <div v-if="aiAssistantEnabled" class="add-ai-row">
+        <el-input v-model="addAiPrompt" size="small" placeholder="描述想要的句子（主题 / 风格 / 长短）" @keyup.enter="generateAddSentence" />
+        <AiInlineAction
+          label="生成句子"
+          :loading="generatingAddSentence"
+          data-testid="sentence-ai-generate"
+          @click="generateAddSentence"
+        />
+      </div>
       <el-form label-width="60px">
         <el-form-item label="句子" required>
           <el-input v-model="addForm.text" type="textarea" :rows="3" placeholder="看到的唯美句子、喜欢的心得……" />
@@ -111,6 +120,13 @@
         </el-form-item>
         <el-form-item label="心得">
           <el-input v-model="editForm.note" type="textarea" :rows="2" />
+          <AiInlineAction
+            v-if="aiAssistantEnabled"
+            label="生成助记"
+            :loading="generatingEditMnemonic"
+            data-testid="sentence-ai-mnemonic"
+            @click="generateEditMnemonic"
+          />
         </el-form-item>
       </el-form>
       <template #footer>
@@ -128,12 +144,61 @@ import { useRouter } from 'vue-router';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { Search, Plus, Star, StarFilled, Edit, Delete, Close } from '@element-plus/icons-vue';
 import { useSentencesStore } from '@/stores/sentences';
+import type { Sentence } from '@/types/sentences';
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled';
+import { generateMnemonicText } from '@/utils/ai-assist';
+import { generateSentenceDraft } from '@/utils/ai-content-gen';
+import AiInlineAction from '@/components/AiInlineAction.vue';
 import { useWordsStore } from '@/stores/words';
 import { getDbStorage } from '@/adapters/db';
-import type { Sentence } from '@/types/sentences';
 
 const router = useRouter();
 const sentencesStore = useSentencesStore();
+const aiAssistantEnabled = useAiAssistantEnabled();
+const generatingEditMnemonic = ref(false);
+const addAiPrompt = ref('');
+const generatingAddSentence = ref(false);
+
+async function generateAddSentence() {
+  if (generatingAddSentence.value) return;
+  generatingAddSentence.value = true;
+  try {
+    const draft = await generateSentenceDraft({ prompt: addAiPrompt.value });
+    addForm.value.text = draft.text;
+    if (draft.translation) addForm.value.translation = draft.translation;
+    if (draft.tags?.length) addForm.value.tagsText = draft.tags.join(', ');
+    if (draft.source) addForm.value.source = draft.source;
+    if (draft.note) addForm.value.note = draft.note;
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || 'AI 生成句子失败');
+  } finally {
+    generatingAddSentence.value = false;
+  }
+}
+
+async function generateEditMnemonic() {
+  const text = editForm.value.text.trim();
+  if (!text) {
+    ElMessage.warning('请先填写句子');
+    return;
+  }
+  if (generatingEditMnemonic.value) return;
+  generatingEditMnemonic.value = true;
+  try {
+    const tip = await generateMnemonicText(text);
+    const existing = editForm.value.note.trim();
+    const cleaned = existing
+      .split('\n')
+      .filter(line => !line.trim().startsWith('助记：'))
+      .join('\n')
+      .trim();
+    editForm.value.note = cleaned ? `${cleaned}\n助记：${tip}` : `助记：${tip}`;
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || 'AI 助记生成失败');
+  } finally {
+    generatingEditMnemonic.value = false;
+  }
+}
 const wordsStore = useWordsStore();
 
 // 跨功能引导：句子 → 文本记忆（可关闭，关闭后不再提示）
@@ -409,5 +474,12 @@ onMounted(() => {
       color: var(--utools-primary);
     }
   }
+}
+
+.add-ai-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 </style>

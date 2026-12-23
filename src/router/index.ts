@@ -16,6 +16,7 @@ const Sign = () => import('@/views/Sign/Sign.vue');
 const Word = () => import('@/views/Word/Word.vue');
 const NumberMemory = () => import('@/views/NumberMemory/NumberMemory.vue');
 const NumberMemoryTraining = () => import('@/views/NumberMemory/NumberMemoryTraining.vue');
+const NumberRecall = () => import('@/views/NumberMemory/NumberRecall.vue');
 const NumberMemoryEntries = () => import('@/views/NumberMemory/NumberMemoryEntries.vue');
 const NumberMemoryMapping = () => import('@/views/NumberMemory/NumberMemoryMapping.vue');
 const MemoryTest = () => import('@/views/MemoryTest/MemoryTest.vue');
@@ -111,6 +112,15 @@ const routes: Array<RouteRecordRaw> = [
         meta: {
           menu: false,
           title: '记忆训练',
+        },
+      },
+      {
+        path: 'number-memory/recall',
+        name: 'numberMemoryRecall',
+        component: NumberRecall,
+        meta: {
+          menu: false,
+          title: '整串回忆',
         },
       },
       {
@@ -261,7 +271,7 @@ const routes: Array<RouteRecordRaw> = [
         component: PhysicsLab,
         meta: {
           menu: false,
-          title: '物理实验室',
+          title: '科学实验室',
         },
       },
       {

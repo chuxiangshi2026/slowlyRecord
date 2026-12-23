@@ -26,13 +26,13 @@ defineProps<{
 }
 
 .level-up-text {
-  background: linear-gradient(135deg, #52796f, #83c5a8);
-  color: #fff;
+  background: var(--sr-primary, #3b705f);
+  color: var(--sr-on-primary, #ffffff);
   font-size: 24rpx;
   font-weight: bold;
   padding: 8rpx 20rpx;
   border-radius: 24rpx;
-  box-shadow: 0 6rpx 20rpx rgba(82, 121, 111, 0.35);
+  box-shadow: 0 6rpx 20rpx rgba(42, 73, 59, 0.24);
 }
 
 /* 淡入 → 停留 → 上移淡出，整体约 1s 与父级移除时机一致 */

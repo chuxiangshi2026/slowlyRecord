@@ -1,0 +1,19 @@
+{
+  "id": "wordbook-pack:confusable-words",
+  "kind": "wordbook-pack",
+  "files": ["public/wordbook-packs/confusable-words.json"],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "易混词辨析学习页（5 章 25 页 100 组）的辨析说明、中文释义与搭配片段均为项目组自写，AI 辅助起草后由人工审校改写；未复制任何词典、教材或考试资料原文，JSON 内不含外部来源 URL。"
+}

@@ -29,9 +29,11 @@ export interface PalaceSummary {
 }
 
 export interface MountArticleInput {
-  palaceId: string
+  palaceId?: string
+  palaceName?: string
   articleId: string
   mode: 'sentence' | 'paragraph'
+  createIfMissing?: boolean
 }
 
 export interface MountArticlePayload {
@@ -39,6 +41,9 @@ export interface MountArticlePayload {
   totalChunks: number
   skipped: number
   pagePath: string
+  palaceId?: string
+  palaceName?: string
+  palaceCreated?: boolean
 }
 
 export interface AIMemoryToolDeps {
@@ -182,17 +187,31 @@ export function createAIMemoryToolHandlers(deps: AIMemoryToolDeps): AIMemoryTool
       const blocked = requireEnabled(deps)
       if (blocked) return blocked
       const palaceId = typeof params.palaceId === 'string' ? params.palaceId.trim() : ''
+      const palaceName = typeof params.palaceName === 'string' ? params.palaceName.trim() : ''
       const articleId = typeof params.articleId === 'string' ? params.articleId.trim() : ''
-      if (!palaceId || !articleId) return invalid('palaceId 与 articleId 必填')
+      if (!articleId || (!palaceId && !palaceName)) {
+        return invalid('articleId 必填，且 palaceId 与 palaceName 至少填写一个')
+      }
+      if (palaceName.length > 80) return invalid('palaceName 长度不能超过 80 字')
       const mode = params.mode === 'paragraph' ? 'paragraph' : 'sentence'
+      const input: MountArticleInput = { articleId, mode }
+      if (palaceId) input.palaceId = palaceId
+      if (palaceName) {
+        input.palaceName = palaceName
+        input.createIfMissing = params.createIfMissing !== false
+      }
       try {
-        const mounted = await deps.mountArticle({ palaceId, articleId, mode })
-        return okResult({
+        const mounted = await deps.mountArticle(input)
+        const result = {
           execution: 'completed',
-          palaceId,
+          palaceId: mounted.palaceId || palaceId,
           articleId,
           ...mounted,
-        }, `已挂载 ${mounted.mounted} 块，共 ${mounted.totalChunks} 块`)
+        }
+        if (mounted.palaceCreated) {
+          return okResult(result, `已新建宫殿「${mounted.palaceName || palaceName}」并挂载 ${mounted.mounted} 块，共 ${mounted.totalChunks} 块`)
+        }
+        return okResult(result, `已挂载 ${mounted.mounted} 块，共 ${mounted.totalChunks} 块`)
       } catch (error) {
         return domainError(error, 'STORAGE_WRITE_FAILED')
       }
@@ -402,19 +421,48 @@ export function createDesktopAIMemoryToolDeps(): AIMemoryToolDeps {
       }
     },
 
-    async mountArticle({ palaceId, articleId, mode }) {
+    async mountArticle({ palaceId, palaceName, articleId, mode, createIfMissing = true }) {
       await getDbAdapterAsync()
       const palaceStore = useMemoryPalaceStore()
       const textStore = useTextMemoryStore()
       await palaceStore.loadPalaces()
-      await palaceStore.loadPegs(palaceId)
       await textStore.loadArticles()
-      const palace = palaceStore.palaces.find(item => item._id === palaceId)
-      if (!palace) throw new AIToolFailure('NOT_FOUND', '记忆宫殿不存在')
       const article = textStore.articles.find(item => item._id === articleId)
       if (!article) throw new AIToolFailure('NOT_FOUND', '文本文章不存在')
       const chunks = chunkArticleContent(article.content, mode)
       if (chunks.length === 0) throw new AIToolFailure('EMPTY_CONTENT', '文章内容为空')
+
+      const normalizeName = (value: string) => value.trim().replace(/\s+/g, '').replace(/^我的/, '')
+      let palace = palaceId ? palaceStore.palaces.find(item => item._id === palaceId) : undefined
+      let palaceCreated = false
+      if (!palace && palaceName) {
+        const targetName = normalizeName(palaceName)
+        if (!targetName) throw new AIToolFailure('INVALID_PARAMS', '宫殿名称不能为空')
+        const exactMatch = palaceStore.palaces.find(item => normalizeName(item.name) === targetName)
+        const fuzzyMatch = palaceStore.palaces.find(item => {
+          const current = normalizeName(item.name)
+          if (!current) return false
+          return (targetName.length >= 2 && current.includes(targetName))
+            || (current.length >= 2 && targetName.includes(current))
+        })
+        palace = exactMatch || fuzzyMatch
+        if (!palace) {
+          if (!createIfMissing) throw new AIToolFailure('NOT_FOUND', `未找到宫殿「${palaceName}」`)
+          const unit = mode === 'paragraph' ? '段' : '句'
+          const loci = chunks.map((chunk, index) => ({
+            order: index + 1,
+            name: `第 ${index + 1} ${unit}`,
+            description: truncate(chunk, 30),
+          }))
+          const { result, palace: created } = await palaceStore.createPalace(palaceName.trim(), loci)
+          if (!result.ok || !created) throw new AIToolFailure('STORAGE_WRITE_FAILED', '新建宫殿失败')
+          palace = created
+          palaceCreated = true
+        }
+      }
+      if (!palace) throw new AIToolFailure('NOT_FOUND', '记忆宫殿不存在')
+      const targetPalaceId = palace._id
+      await palaceStore.loadPegs(targetPalaceId)
       const occupied = new Set(palaceStore.pegs.map(peg => peg.locusOrder))
       const freeCount = palace.loci.filter(locus => !occupied.has(locus.order)).length
       if (freeCount === 0) throw new AIToolFailure('NO_FREE_LOCUS', '宫殿没有空桩，请先解除一个挂载')
@@ -425,7 +473,10 @@ export function createDesktopAIMemoryToolDeps(): AIMemoryToolDeps {
         mounted,
         totalChunks: total,
         skipped: Math.max(0, total - mounted),
-        pagePath: `/memory-palace/${palaceId}`,
+        pagePath: `/memory-palace/${targetPalaceId}`,
+        palaceId: targetPalaceId,
+        palaceName: palace.name,
+        ...(palaceCreated ? { palaceCreated: true } : {}),
       }
     },
 

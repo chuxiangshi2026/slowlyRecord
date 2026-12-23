@@ -20,12 +20,12 @@ import { md5Hex } from '@/utils/md5'
 export type QuickTranslateResult = { ok: true; text: string } | { ok: false; error: string }
 
 /** 与翻译设置页一致的 OpenAI 兼容引擎端点（ollama/阿里/腾讯不在主包轻量版内） */
-const AI_ENGINES: Partial<Record<TranslationPlatform, { url: string; defaultModel: string }>> = {
-  openai: { url: 'https://api.openai.com/v1/chat/completions', defaultModel: 'gpt-4o-mini' },
-  glm: { url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions', defaultModel: 'glm-4-flash' },
-  deepseek: { url: 'https://api.deepseek.com/chat/completions', defaultModel: 'deepseek-chat' },
-  qwen: { url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions', defaultModel: 'qwen-turbo' },
-  kimi: { url: 'https://api.moonshot.cn/v1/chat/completions', defaultModel: 'moonshot-v1-8k' },
+const AI_ENGINES: Partial<Record<TranslationPlatform, { url: string }>> = {
+  openai: { url: 'https://api.openai.com/v1/chat/completions' },
+  glm: { url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions' },
+  deepseek: { url: 'https://api.deepseek.com/chat/completions' },
+  qwen: { url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' },
+  kimi: { url: 'https://api.moonshot.cn/v1/chat/completions' },
 }
 
 export type QuickTranslateChannel = 'ai' | 'youdao' | 'baidu' | 'bilibili' | null
@@ -60,6 +60,7 @@ async function chatWithAi(platform: TranslationPlatform, systemPrompt: string, u
   const engine = AI_ENGINES[platform]!
   const { appkey, key, baseUrl } = getTranslationApiKey(platform)
   if (!appkey) return { ok: false, error: '请先在「设置 → 翻译」配置当前引擎的 API 密钥' }
+  if (!key) return { ok: false, error: '请先在「设置 → 翻译」填写当前引擎的模型名称' }
   let url = engine.url
   if (platform === 'openai') {
     try {
@@ -73,7 +74,7 @@ async function chatWithAi(platform: TranslationPlatform, systemPrompt: string, u
     method: 'POST',
     header: { 'Content-Type': 'application/json', Authorization: `Bearer ${appkey}` },
     data: {
-      model: key || engine.defaultModel,
+      model: key,
       messages: [
         { role: 'system', content: systemPrompt },
         { role: 'user', content: userText },

@@ -92,6 +92,15 @@
       width="560px"
       append-to-body
     >
+      <div v-if="aiAssistantEnabled" class="import-ai-block">
+        <div class="import-ai-head">
+          <span>AI 生成知识库</span>
+          <el-button size="small" plain data-testid="knowledge-ai-toggle" @click="showAiPanel = !showAiPanel">
+            {{ showAiPanel ? '收起' : '展开' }}
+          </el-button>
+        </div>
+        <AiKnowledgePackPanel v-if="showAiPanel" @saved="onAiKnowledgeSaved"/>
+      </div>
       <el-input
         v-model="dialogKeyword"
         class="import-search"
@@ -138,6 +147,8 @@ import {useRoute, useRouter} from 'vue-router';
 import {ElMessage, ElMessageBox} from 'element-plus';
 import {useKnowledgeMemoryStore} from '@/stores/knowledgeMemory';
 import {Search} from '@element-plus/icons-vue';
+import AiKnowledgePackPanel from '@/components/AiKnowledgePackPanel.vue';
+import { useAiAssistantEnabled } from '@/utils/use-ai-assistant-enabled';
 import {loadPackPreviews, packPreviewEmojis} from '@/utils/knowledge-pack-preview';
 import type {KnowledgePackCategory, KnowledgePackInfo} from '@/types/knowledge-memory';
 
@@ -157,8 +168,10 @@ const emit = defineEmits<{
 const route = useRoute();
 const router = useRouter();
 const store = useKnowledgeMemoryStore();
+const aiAssistantEnabled = useAiAssistantEnabled();
 
 const showImportDialog = ref(false);
+const showAiPanel = ref(false);
 // 卡片搜索关键词
 const keyword = ref('');
 // 导入对话框搜索关键词
@@ -220,6 +233,11 @@ const importGroups = computed<Array<{label: string; count: number; packs: Knowle
     return {label: g.label, count: g.packs.length, packs: g.packs};
   });
 });
+
+async function onAiKnowledgeSaved(name: string) {
+  ElMessage.success(`已生成自建知识集「${name}」`)
+  showAiPanel.value = false
+}
 
 function isImported(packId: string): boolean {
   return store.importedIds.includes(packId);
@@ -543,5 +561,20 @@ onMounted(async () => {
   text-align: center;
   font-size: 13px;
   color: var(--utools-text-secondary);
+}
+
+.import-ai-block {
+  margin-bottom: 10px;
+}
+
+.import-ai-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--utools-text-secondary);
+  font-weight: 600;
 }
 </style>

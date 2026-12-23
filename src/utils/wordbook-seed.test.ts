@@ -123,7 +123,7 @@ describe('示例词集播种', () => {
     storage.set('sr_wordbook_samples_v3', '1')
     state.books = [{ _id: 'old_sample', name: '示例词集', isSample: true }]
     await seedWordBookSamples()
-    expect(state.books.map(book => book.name)).toEqual(['词根册', '词缀册', '拼写组合册', '场景名词', '固定句式'])
+    expect(state.books.map(book => book.name)).toEqual(['词根册', '词缀册', '拼写组合册', '场景名词', '固定句式', '场景词汇扩展册', '高频场景句式扩展册', '高频动词册', '易混词与形近词册', '词形变化与不规则变化册'])
     expect(state.books.some(book => book._id === 'old_sample')).toBe(false)
   })
 
@@ -133,7 +133,7 @@ describe('示例词集播种', () => {
     state.books = [{ _id: 'renamed_sample', name: '我改过名的旧示例', isSample: true, sampleVersion: 3 }]
     await seedWordBookSamples()
     expect(state.books.some(book => book._id === 'renamed_sample')).toBe(false)
-    expect(state.books.map(book => book.name)).toEqual(['词根册', '词缀册', '拼写组合册', '场景名词', '固定句式'])
+    expect(state.books.map(book => book.name)).toEqual(['词根册', '词缀册', '拼写组合册', '场景名词', '固定句式', '场景词汇扩展册', '高频场景句式扩展册', '高频动词册', '易混词与形近词册', '词形变化与不规则变化册'])
   })
 
   it('同名旧版本示例会被新版本替换，而不是被当成新书删掉', async () => {
@@ -152,7 +152,7 @@ describe('示例词集播种', () => {
     storage.set('sr_wordbook_samples_v2', '1')
     state.books = [{ _id: 'old_sample', name: '示例词集', isSample: true }]
     await seedWordBookSamples()
-    expect(state.books.map(book => book.name)).toEqual(['词根册', '词缀册', '拼写组合册', '场景名词', '固定句式'])
+    expect(state.books.map(book => book.name)).toEqual(['词根册', '词缀册', '拼写组合册', '场景名词', '固定句式', '场景词汇扩展册', '高频场景句式扩展册', '高频动词册', '易混词与形近词册', '词形变化与不规则变化册'])
     expect(state.books.some(book => book._id === 'old_sample')).toBe(false)
     expect(storage.get('sr_wordbook_samples_v7')).toBe('1')
   })
@@ -245,6 +245,29 @@ describe('示例词集播种', () => {
     expect(state.books.map(book => book.name)).toEqual(['词根册', '词缀册'])
     expect(state.calls.book).toBe(2)
     expect(state.books.every(book => book.sampleVersion === 7)).toBe(true)
+  })
+
+  it('老标记已设且旧示例被删后，新示例不会随启动自动建书', async () => {
+    const storage = (globalThis as any).__seedStorage as Map<string, string>
+    storage.set('sr_wordbook_samples_v7', '1')
+    await seedWordBookSamples()
+    expect(state.calls.book).toBe(0)
+    expect(state.books).toHaveLength(0)
+    expect(state.pages).toHaveLength(0)
+  })
+
+  it('新增示例手动导入两次只建一本，且页面语言固定为 en', async () => {
+    const sample = WORDBOOK_SAMPLES.find(item => item.name === '场景词汇扩展册')!
+    expect(sample).toBeTruthy()
+    const first = await addWordBookSample(sample)
+    const second = await addWordBookSample(sample)
+    expect(first.ok).toBe(true)
+    expect(second.item._id).toBe(first.item._id)
+    expect(state.calls.book).toBe(1)
+    expect(state.books.filter(book => book.name === sample.name)).toHaveLength(1)
+    expect(state.pages.length).toBeGreaterThan(0)
+    expect(state.pages.every(page => page.source?.language === 'en')).toBe(true)
+    expect(state.pages.every(page => page.source?.filter?.sample === true)).toBe(true)
   })
 
   it('旧示例清理失败时保留新内容，下次复用新版并续跑', async () => {

@@ -1,0 +1,21 @@
+{
+  "id": "plugin-manifest:ai-tools",
+  "kind": "plugin-manifest",
+  "files": [
+    "public/plugin.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "uTools 插件清单；2026-12-24 仅同步更新 AI 记忆工具（search_memory_content、create_palace_from_knowledge、mount_article_to_palace 等）的 description 与入参说明（补充只读/写入语义、幂等与典型失败 code、palaceName 参数），由 scripts/sync-ai-memory-tools.cjs 从 scripts/ai-memory-tool-schema.cjs 生成，不含第三方内容。"
+}

@@ -125,13 +125,15 @@ describe('AI 助手独立设置', () => {
     wrapper.unmount()
   })
 
-  it('选择 DeepSeek 后明确提示纯对话能力，不宣称调用 uTools 工具', async () => {
+  it('选择 DeepSeek 后说明支持工具调用的模型可执行慢记工具，不再限定 uTools AI', async () => {
     const { wrapper, wordsStore } = mountSection(AiSection)
     wordsStore.aiAssistantProvider = 'deepseek'
     await nextTick()
 
-    expect(wrapper.find('.ai-quick-card').text()).toContain('纯对话')
-    expect(wrapper.find('.ai-quick-card').text()).not.toContain('调用慢记工具完成操作')
+    const quick = wrapper.find('.ai-quick-card').text()
+    expect(quick).toContain('支持工具调用的模型')
+    expect(quick).not.toContain('需显式选择 uTools AI')
+    expect(wrapper.find('.ai-usage-note').text()).toContain('直接执行慢记工具')
     wrapper.unmount()
   })
 
@@ -213,34 +215,37 @@ describe('模型与密钥（模型中心）', () => {
     document.body.innerHTML = ''
   })
 
-  it('三张用途卡独立选择 provider 与模型覆盖，AI 默认未选择', async () => {
+  it('三张用途卡独立选择 provider 与模型，AI 默认未选择，模型来自统一目录组件', async () => {
     const { wrapper, wordsStore } = mountSection(ApiKeySection)
     expect(wrapper.find('[data-testid="purpose-translation"]').exists()).toBe(true)
     expect(wrapper.find('[data-testid="purpose-ocr"]').exists()).toBe(true)
     expect(wrapper.find('[data-testid="purpose-ai"]').exists()).toBe(true)
     expect(wrapper.find('[data-testid="purpose-ai"]').text()).toContain('未选择（不调用模型）')
+    expect(wrapper.find('[data-testid="ai-model-catalog"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="ai-model-fixed"]').text()).toContain('请先选择 AI 模型服务')
 
     const aiSelect = wrapper.findComponent('[data-testid="ai-provider-select"]')
     aiSelect.vm.$emit('update:modelValue', 'deepseek')
     await nextTick()
     expect(wordsStore.aiAssistantProvider).toBe('deepseek')
     expect(wordsStore.currentTranslationPlatform).toBe('bilibili')
+    expect(wrapper.find('[data-testid="ai-model-catalog"]').exists()).toBe(true)
 
-    const aiModel = wrapper.findComponent('[data-testid="ai-model-input"]')
-    aiModel.vm.$emit('update:modelValue', 'deepseek-reasoner')
+    const aiCatalog = wrapper.findComponent('[data-testid="ai-model-catalog"]')
+    aiCatalog.vm.$emit('update:modelValue', 'deepseek-reasoner')
     await nextTick()
     expect(wordsStore.aiAssistantModel).toBe('deepseek-reasoner')
     wordsStore.aiAssistantModel = ''
     wrapper.unmount()
   })
 
-  it('翻译与 OCR 模型覆盖写到各自独立字段，传统引擎不提供模型覆盖', async () => {
+  it('翻译与 OCR 模型选择写到各自独立字段，传统引擎显示固定说明', async () => {
     const { wrapper, wordsStore } = mountSection(ApiKeySection)
     const translationSelect = wrapper.findComponent('[data-testid="translation-provider-select"]')
     translationSelect.vm.$emit('update:modelValue', 'deepseek')
     await nextTick()
-    const translationModel = wrapper.findComponent('[data-testid="translation-model-input"]')
-    translationModel.vm.$emit('update:modelValue', 'deepseek-reasoner')
+    expect(wrapper.findComponent('[data-testid="translation-model-catalog"]').exists()).toBe(true)
+    wrapper.findComponent('[data-testid="translation-model-catalog"]').vm.$emit('update:modelValue', 'deepseek-reasoner')
     await nextTick()
     expect(wordsStore.translationModel).toBe('deepseek-reasoner')
     expect(wrapper.find('[data-testid="purpose-translation"] .purpose-status').text()).toContain('deepseek-reasoner')
@@ -248,33 +253,37 @@ describe('模型与密钥（模型中心）', () => {
     const ocrSelect = wrapper.findComponent('[data-testid="ocr-provider-select"]')
     ocrSelect.vm.$emit('update:modelValue', 'siliconflow')
     await nextTick()
-    const ocrModel = wrapper.findComponent('[data-testid="ocr-model-input"]')
-    ocrModel.vm.$emit('update:modelValue', 'deepseek-ai/DeepSeek-OCR-v2')
+    expect(wrapper.findComponent('[data-testid="ocr-model-catalog"]').exists()).toBe(true)
+    wrapper.findComponent('[data-testid="ocr-model-catalog"]').vm.$emit('update:modelValue', 'deepseek-ai/DeepSeek-OCR-v2')
     await nextTick()
     expect(wordsStore.ocrModel).toBe('deepseek-ai/DeepSeek-OCR-v2')
     expect(wrapper.find('[data-testid="purpose-ocr"] .purpose-status').text()).toContain('deepseek-ai/DeepSeek-OCR-v2')
 
     ocrSelect.vm.$emit('update:modelValue', 'youdao')
     await nextTick()
-    expect(wrapper.findComponent('[data-testid="ocr-model-input"]').props('disabled')).toBe(true)
+    expect(wrapper.findComponent('[data-testid="ocr-model-catalog"]').exists()).toBe(false)
+    expect(wrapper.find('[data-testid="ocr-model-fixed"]').text()).toContain('传统 OCR 使用 SecretKey')
     wrapper.unmount()
   })
 
-  it('三用途选择与模型覆盖输入都关联可访问标签', async () => {
+  it('三用途选择与模型目录都关联可访问标签', async () => {
     const { wrapper } = mountSection(ApiKeySection)
     await nextTick()
     for (const id of ['translation-provider-select', 'ocr-provider-select', 'ai-provider-select']) {
       expect(wrapper.find(`#${id}-label`).exists(), id).toBe(true)
       expect(wrapper.find(`[aria-labelledby="${id}-label"]`).exists(), id).toBe(true)
     }
-    for (const id of ['translation-model-override', 'ocr-model-override', 'ai-model-override']) {
-      expect(wrapper.find(`label[for="${id}"]`).exists(), id).toBe(true)
+    for (const id of ['translation-model-label', 'ocr-model-label', 'ai-model-label']) {
       expect(wrapper.find(`#${id}`).exists(), id).toBe(true)
     }
+    const translationSelect = wrapper.findComponent('[data-testid="translation-provider-select"]')
+    translationSelect.vm.$emit('update:modelValue', 'deepseek')
+    await nextTick()
+    expect(wrapper.find('[aria-labelledby="translation-model-label"]').exists()).toBe(true)
     wrapper.unmount()
   })
 
-  it('下方只保留一份共用凭据列表，同 provider 不重复展示', () => {
+  it('下方只保留一份共用凭据列表，同一 provider 只维护凭据不重复填写模型', () => {
     const { wrapper } = mountSection(ApiKeySection)
     const list = wrapper.find('[data-testid="shared-credential-list"]')
     expect(list.exists()).toBe(true)
@@ -283,10 +292,11 @@ describe('模型与密钥（模型中心）', () => {
     expect(names.filter(name => name === 'siliconflow')).toHaveLength(1)
     expect(names.filter(name => name === 'youdao')).toHaveLength(1)
     expect(wrapper.text()).not.toContain('OCR 图片识别密钥')
+    expect(list.text()).toContain('模型不在这里填写')
     wrapper.unmount()
   })
 
-  it('内置共享 Key 禁止覆盖模型时输入禁用并说明原因，状态显示实际请求模型', async () => {
+  it('内置共享 Key 时模型固定并说明原因，不展示模型目录', async () => {
     const originalGlm = AppInfo.glm.appkey
     AppInfo.glm.appkey = 'builtin-glm-shared-key'
     try {
@@ -296,8 +306,8 @@ describe('模型与密钥（模型中心）', () => {
       await nextTick()
       wordsStore.setTranslationModel('glm-5.2-paid')
       await nextTick()
-      expect(wrapper.findComponent('[data-testid="translation-model-input"]').props('disabled')).toBe(true)
-      expect(wrapper.find('[data-testid="translation-model-hint"]').text()).toContain('内置共享 Key')
+      expect(wrapper.findComponent('[data-testid="translation-model-catalog"]').exists()).toBe(false)
+      expect(wrapper.find('[data-testid="translation-model-fixed"]').text()).toContain('内置共享 Key')
       const translationStatus = wrapper.find('[data-testid="purpose-translation"] .purpose-status').text()
       expect(translationStatus).toContain('glm-4.7-flash')
       expect(translationStatus).not.toContain('glm-5.2-paid')
@@ -307,8 +317,8 @@ describe('模型与密钥（模型中心）', () => {
       await nextTick()
       wordsStore.setOcrModel('glm-5.2-vision-paid')
       await nextTick()
-      expect(wrapper.findComponent('[data-testid="ocr-model-input"]').props('disabled')).toBe(true)
-      expect(wrapper.find('[data-testid="ocr-model-hint"]').text()).toContain('内置共享 Key')
+      expect(wrapper.findComponent('[data-testid="ocr-model-catalog"]').exists()).toBe(false)
+      expect(wrapper.find('[data-testid="ocr-model-fixed"]').text()).toContain('内置共享 Key')
       const ocrStatus = wrapper.find('[data-testid="purpose-ocr"] .purpose-status').text()
       expect(ocrStatus).toContain('glm-4.7-flash')
       expect(ocrStatus).not.toContain('glm-5.2-vision-paid')
@@ -318,7 +328,7 @@ describe('模型与密钥（模型中心）', () => {
     }
   })
 
-  it('传统引擎状态不展示 SecretKey，模型输入保持禁用', async () => {
+  it('传统引擎状态不展示 SecretKey，显示无需选择模型说明', async () => {
     const originalTranslationKey = AppInfo.youdao.key
     const originalOcrKey = OcrKeyInfo.youdao.key
     AppInfo.youdao.key = 'SECRET_BUILTIN_YOUDAO'
@@ -338,8 +348,10 @@ describe('模型与密钥（模型中心）', () => {
       expect(ocrStatus).toContain('有道 OCR')
       expect(ocrStatus).not.toContain('SECRET_BUILTIN_YOUDAO_OCR')
       expect(ocrStatus).not.toContain('SECRET_USER_YOUDAO')
-      expect(wrapper.findComponent('[data-testid="translation-model-input"]').props('disabled')).toBe(true)
-      expect(wrapper.findComponent('[data-testid="ocr-model-input"]').props('disabled')).toBe(true)
+      expect(wrapper.findComponent('[data-testid="translation-model-catalog"]').exists()).toBe(false)
+      expect(wrapper.findComponent('[data-testid="ocr-model-catalog"]').exists()).toBe(false)
+      expect(wrapper.find('[data-testid="translation-model-fixed"]').text()).toContain('无需选择模型')
+      expect(wrapper.find('[data-testid="ocr-model-fixed"]').text()).toContain('无需选择模型')
       wrapper.unmount()
     } finally {
       AppInfo.youdao.key = originalTranslationKey

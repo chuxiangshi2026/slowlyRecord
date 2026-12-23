@@ -7,8 +7,8 @@
         @click="openPhysicsLab"
     >
       <span class="lab-entry-copy">
-        <strong>物理实验室</strong>
-        <small>电学 / 光学 / 电磁交互演示</small>
+        <strong>科学实验室</strong>
+        <small>自由实验 / 电路闯关 · 电学、光学与电磁</small>
       </span>
       <span class="lab-entry-action">进入实验</span>
     </button>

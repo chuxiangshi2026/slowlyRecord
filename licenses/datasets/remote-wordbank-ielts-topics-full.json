@@ -1,0 +1,21 @@
+{
+  "id": "wordbank:remote-ielts-topics-full",
+  "kind": "wordbank",
+  "files": [
+    "content-remote/wordbanks/ielts-topics.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": false,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "雅思话题词库 L1 远程扩充完整版：前 300 条原样沿用 public/wordbanks/ielts-topics.json 项目既有话题词库（内容与顺序未变）；后 300 条为项目新编的教育、科技、环境、健康、城市、媒体、文化、经济、法律、全球化、旅游、工作与家庭等常考话题词条，配标准音标、中文释义与项目自写英文例句及中文翻译（非官方指定词表），AI 辅助起草后人工审校，仅供 L1 远程按需发布、尚未申请商店放行。"
+}

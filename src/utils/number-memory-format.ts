@@ -116,12 +116,115 @@ export function buildEntriesExportJson(entries: NumberMemoryEntry[]): string {
     const items: EntryExportItem[] = entries.map(entry => ({
         title: entry.title,
         numbers: entry.numbers,
-        tags: [...entry.tags],
+        tags: Array.isArray(entry.tags) ? [...entry.tags] : [],
         kind: getEntryKind(entry),
         ...(entry.description ? {description: entry.description} : {}),
         ...(entry.mnemonic ? {mnemonic: entry.mnemonic} : {}),
     }));
     return JSON.stringify(items, null, 2);
+}
+
+export interface EntryImportCandidate {
+    title: string;
+    numbers: string;
+    tags: string[];
+    kind: NumberMemoryKind;
+    description?: string;
+    mnemonic?: string;
+}
+
+export interface EntriesImportParseResult {
+    items: EntryImportCandidate[];
+    duplicateCount: number;
+    invalidCount: number;
+    totalCount: number;
+}
+
+function normalizeImportKey(title: string, numbers: string): string {
+    return `${title.trim()}\n${numbers.replace(/\s+/g, '')}`;
+}
+
+/**
+ * 解析并清洗条目 JSON 导入文件（纯函数）：
+ * - 根节点非数组或非法 JSON 抛错；
+ * - 单项非对象、缺标题/数字、数字串无数字字符记入 invalidCount 跳过，不中断整批；
+ * - 按「标题 + 数字串（忽略空白）」与已有条目及本文件内前面项去重，记入 duplicateCount，绝不覆盖已有条目；
+ * - kind 非法值兜底为 custom。
+ */
+export function parseEntriesImportJson(
+    text: string,
+    existing: Array<{title?: string; numbers?: string}>,
+): EntriesImportParseResult {
+    let data: any;
+    try {
+        data = JSON.parse(text);
+    } catch {
+        throw new Error('文件不是有效的 JSON');
+    }
+    if (!Array.isArray(data)) {
+        throw new Error('文件格式错误：根节点必须是数组');
+    }
+
+    const seen = new Set<string>();
+    for (const item of existing || []) {
+        if (item && typeof item.title === 'string' && typeof item.numbers === 'string') {
+            seen.add(normalizeImportKey(item.title, item.numbers));
+        }
+    }
+
+    const items: EntryImportCandidate[] = [];
+    let duplicateCount = 0;
+    let invalidCount = 0;
+    const validKinds = new Set<string>(Object.keys(KIND_LABELS));
+
+    for (const raw of data) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+            invalidCount++;
+            continue;
+        }
+        if (
+            (typeof raw.title !== 'string' && typeof raw.title !== 'number') ||
+            (typeof raw.numbers !== 'string' && typeof raw.numbers !== 'number')
+        ) {
+            invalidCount++;
+            continue;
+        }
+        const title = String(raw.title).trim();
+        const numbers = String(raw.numbers).trim();
+        if (!title || !numbers || !/\d/.test(numbers)) {
+            invalidCount++;
+            continue;
+        }
+        const key = normalizeImportKey(title, numbers);
+        if (seen.has(key)) {
+            duplicateCount++;
+            continue;
+        }
+        seen.add(key);
+
+        const tags = Array.isArray(raw.tags)
+            ? raw.tags
+                .filter((t: unknown) => typeof t === 'string' || typeof t === 'number')
+                .map((t: string | number) => String(t).trim())
+                .filter(Boolean)
+            : [];
+        const kind: NumberMemoryKind = validKinds.has(raw.kind) ? raw.kind as NumberMemoryKind : DEFAULT_KIND;
+
+        items.push({
+            title,
+            numbers,
+            tags,
+            kind,
+            ...(raw.description !== undefined && raw.description !== null && String(raw.description).trim()
+                ? {description: String(raw.description).trim()}
+                : {}),
+            ...(raw.mnemonic !== undefined && raw.mnemonic !== null && String(raw.mnemonic).trim()
+                ? {mnemonic: String(raw.mnemonic).trim()}
+                : {}),
+        });
+    }
+
+    return {items, duplicateCount, invalidCount, totalCount: data.length};
 }
 
 export interface ValidateResult {

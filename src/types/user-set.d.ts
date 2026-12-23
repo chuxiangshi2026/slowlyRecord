@@ -91,11 +91,11 @@ export type UserSetType = DbDoc<{
     ocrPlatform: OcrPlatform;
     /** AI 助手独立选择的对话 provider；空串表示未选择（不调用模型） */
     aiProvider?: TranslationPlatform | '';
-    /** AI 助手独立模型覆盖；留空使用共用凭据默认模型 */
+    /** AI 助手独立选择的模型 ID；必选，空串表示未选择、不调用模型 */
     aiModel?: string;
-    /** 翻译用途的模型 ID 覆盖（仅对 LLM 引擎生效，传统引擎 SecretKey 不受影响） */
+    /** 翻译用途选择的模型 ID（仅对 LLM 引擎生效，必选；传统引擎 SecretKey 不受影响） */
     translationModel?: string;
-    /** OCR 用途的模型 ID 覆盖（仅对视觉大模型生效，传统 OCR SecretKey 不受影响） */
+    /** OCR 用途选择的模型 ID（仅对视觉大模型生效，必选；传统 OCR SecretKey 不受影响） */
     ocrModel?: string;
     memoryFirmness: MemoryFirmnessType;
     keys: KeyType;

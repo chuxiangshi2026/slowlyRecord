@@ -139,13 +139,13 @@ async function normalizeDocSecretsForStorage(doc: Record<string, any>): Promise<
  * 应用备份（覆盖式 upsert，不删除本端多出的文档）。
  * 返回恢复的文档数与本机大体积条目数；调用方负责提示用户刷新页面。
  */
-export async function applyLocalBackup(backup: LocalBackupFile): Promise<{ docs: number; bulk: number }> {
+export async function applyLocalBackup(backup: LocalBackupFile): Promise<{ docs: number; bulk: number; failedDocs: number; failedBulk: number }> {
   const db = getDbAdapter()
   const bulk = backup.bulk && typeof backup.bulk === 'object' ? backup.bulk : {}
   const hasBulk = Object.keys(bulk).length > 0
   const toNonStore = !isStoreLocalOnly()
 
-  const docs = cloneDeep(backup.docs).filter(d => d && typeof d === 'object' && d._id)
+  const docs = cloneDeep(backup.docs).filter(d => d && typeof d === 'object' && typeof d._id === 'string' && d._id)
 
   // 商店版备份 → 非商店端：还原 bulk 数据到文档形态
   if (toNonStore && hasBulk) {
@@ -191,25 +191,34 @@ export async function applyLocalBackup(backup: LocalBackupFile): Promise<{ docs:
 
   // 覆盖式写回：丢弃备份里的 _rev，存在同 _id 文档时沿用其 _rev 覆盖
   let written = 0
+  let failedDocs = 0
   for (const doc of docs) {
     try {
       const { _rev, ...rest } = doc as Record<string, any>
       const existing = db.get(rest._id as string) as Record<string, any> | null
       const toPut = existing?._rev ? { ...rest, _rev: existing._rev } : rest
-      if (db.put(toPut as any).ok) written++
+      const res = db.put(toPut as any)
+      if (res?.ok) written++
+      else {
+        failedDocs++
+        console.warn('[本地备份] 文档写入失败:', (doc as any)._id, res?.message)
+      }
     } catch (e) {
+      failedDocs++
       console.warn('[本地备份] 文档写入失败:', (doc as any)._id, e)
     }
   }
 
-  // 商店端：本机大体积存储逐条恢复
+  // 商店端：本机大体积存储逐条恢复（文档先行时图片失败会导致 bulk: 引用悬空，单独计数供界面告警）
   let bulkWritten = 0
+  let failedBulk = 0
   if (isStoreLocalOnly() && hasBulk) {
     for (const [key, value] of Object.entries(bulk)) {
       if (await localBulkSet(key, value)) bulkWritten++
+      else failedBulk++
     }
   }
 
   await db.whenIdle?.()
-  return { docs: written, bulk: bulkWritten }
+  return { docs: written, bulk: bulkWritten, failedDocs, failedBulk }
 }

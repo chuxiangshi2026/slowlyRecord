@@ -1,0 +1,32 @@
+{
+  "id": "shortcut-pack:jianying",
+  "kind": "shortcut-pack",
+  "files": [
+    "public/shortcuts/jianying.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [
+    {
+      "title": "剪映官方网站",
+      "url": "https://www.capcut.cn/",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    },
+    {
+      "title": "剪映学习中心",
+      "url": "https://www.capcut.cn/learning",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    }
+  ],
+  "notes": "剪映专业版 Windows 默认快捷键；键位事实对照官方站点与公开教程交叉核对，中文功能名与用途说明为项目自写"
+}

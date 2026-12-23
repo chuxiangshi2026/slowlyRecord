@@ -1,0 +1,27 @@
+{
+  "id": "shortcut-pack:figma",
+  "kind": "shortcut-pack",
+  "files": [
+    "public/shortcuts/figma.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [
+    {
+      "title": "Figma Help Center - Use Figma products with a keyboard",
+      "url": "https://help.figma.com/hc/en-us/articles/360040328653-Use-Figma-products-with-a-keyboard",
+      "license": "官方公开文档（仅核对键位事实，文案自写）"
+    }
+  ],
+  "notes": "Figma 设计与 Figma Design 的 Windows 默认快捷键；键位事实对照 Figma 官方帮助文章核对，中文功能名与用途说明为项目自写"
+}

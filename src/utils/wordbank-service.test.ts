@@ -51,7 +51,8 @@ describe('wordbank-service', () => {
         'ja-common-phrases', 'ja-collocations', 'ja-sentences',
         'ru-common-phrases', 'ru-collocations', 'ru-sentences',
         'es-common-phrases', 'es-collocations', 'es-sentences',
-        'fr-common-phrases', 'fr-collocations', 'fr-sentences']
+        'fr-common-phrases', 'fr-collocations', 'fr-sentences',
+        'travel-scenarios', 'medical-scenarios', 'workplace-communication', 'emergency-help']
       
       expect(WORDBANK_LIST).toHaveLength(expectedTypes.length)
       
@@ -69,6 +70,37 @@ describe('wordbank-service', () => {
         expect(typeof wordbank.name).toBe('string')
         expect(typeof wordbank.description).toBe('string')
       }
+    })
+
+    it('本地场景库元数据 wordCount 与 public JSON 实际条数一致', () => {
+      const expected: Record<string, number> = {
+        'travel-scenarios': 125,
+        'medical-scenarios': 117,
+        'workplace-communication': 118,
+        'emergency-help': 98,
+      }
+      for (const [id, count] of Object.entries(expected)) {
+        expect(getWordBankInfo(id as WordBankType)?.wordCount, id).toBe(count)
+      }
+    })
+
+    it('未发布 L1 不出现在展示目录，也不回退假兜底词', async () => {
+      expect(WORDBANK_LIST.some(wb => wb.id === 'rental-daily')).toBe(false)
+      expect(WORDBANK_LIST.some(wb => wb.id === 'campus-study')).toBe(false)
+      await expect(fetchWordBank('rental-daily' as WordBankType))
+        .rejects.toMatchObject({ name: 'RemoteWordbankUnavailableError', code: 'REMOTE_WORDBANK_UNAVAILABLE' })
+      expect(fetchMock).not.toHaveBeenCalled()
+    })
+
+    it('本地场景库可以走本地 JSON 加载', async () => {
+      const sceneWords = [{ word: 'Where is the check-in counter?', explains: '值机柜台在哪里？' }]
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve(sceneWords)
+      })
+      const result = await fetchWordBank('travel-scenarios', { useCache: false })
+      expect(result).toHaveLength(1)
+      expect(result[0].text).toBe('Where is the check-in counter?')
     })
 
     it('默认策略应该正确配置', () => {
@@ -269,7 +301,7 @@ describe('wordbank-service', () => {
         json: () => Promise.resolve({ words: mockWords })
       })
 
-      const result = await fetchWordBank('gre')
+      const result = await fetchWordBank('kaoyan')
 
       expect(result.length).toBe(1)
       expect(result[0].text).toBe('valid')
@@ -298,9 +330,9 @@ describe('wordbank-service', () => {
         json: () => Promise.resolve({ words: mockWords })
       })
 
-      await fetchWordBank('toefl', { useCache: false })
+      await fetchWordBank('kaoyan', { useCache: false })
 
-      const cacheKey = 'wordbank_cache_v3_toefl'
+      const cacheKey = 'wordbank_cache_v3_kaoyan'
       const cached = localStorage.getItem(cacheKey)
       expect(cached).toBeNull()
     })
@@ -405,18 +437,18 @@ describe('wordbank-service', () => {
         json: () => Promise.resolve({ words: exWords })
       })
 
-      const result = await fetchWordBank('gre', { variant: 'examples' })
+      const result = await fetchWordBank('kaoyan', { variant: 'examples' })
 
       expect(result.length).toBe(30)
       expect(result[0].examples?.[0]?.english).toBe('Example 0')
       // CDN URL 应指向 -examples.json
       expect(fetchMock).toHaveBeenCalledWith(
-        expect.stringContaining('/gre-examples.json'),
+        expect.stringContaining('/kaoyan-examples.json'),
         expect.anything()
       )
       // 变体缓存独立 key，标准版缓存不应被污染
-      expect(localStorage.getItem('wordbank_cache_v3_gre_examples')).not.toBeNull()
-      expect(localStorage.getItem('wordbank_cache_v3_gre')).toBeNull()
+      expect(localStorage.getItem('wordbank_cache_v3_kaoyan_examples')).not.toBeNull()
+      expect(localStorage.getItem('wordbank_cache_v3_kaoyan')).toBeNull()
     })
   })
 

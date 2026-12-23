@@ -2,10 +2,6 @@
   <view class="text-memory-page" :class="themeClass">
     <AppBackground variant="landscape" />
     <!-- 头部 -->
-    <view class="header">
-      <text class="title">📜 文本记忆</text>
-      <text class="subtitle">收藏诗词、成语与文章，慢慢记忆</text>
-    </view>
 
     <!-- 工具栏 -->
     <view class="toolbar">
@@ -124,6 +120,7 @@
     <view v-if="detailArticle" class="detail-mask" @click="detailArticle = null">
       <view class="detail-card" @click.stop>
         <image class="detail-ink" :src="detailInkSrc" mode="aspectFill" />
+        <text class="detail-close" @click="detailArticle = null">✕</text>
         <text class="detail-title">{{ detailArticle.title }}</text>
         <view class="detail-meta">
           <text v-if="detailArticle.category === 'idiom'" class="meta-tag idiom">成语</text>
@@ -135,11 +132,28 @@
           <text class="detail-content" selectable>{{ detailArticle.content }}</text>
         </scroll-view>
         <text v-if="detailArticle.source" class="detail-source">出处：{{ detailArticle.source }}</text>
+        <text class="mode-label">选择练习方式</text>
+        <view class="mode-grid">
+          <view class="mode-card" @click="openDetailPractice('recall')">
+            <text class="mode-name">遮挡背诵</text>
+            <text class="mode-desc">首字提示 · 拼音</text>
+          </view>
+          <view class="mode-card" @click="openDetailPractice('fill-blanks')">
+            <text class="mode-name">随机填空</text>
+            <text class="mode-desc">挖空比例可调</text>
+          </view>
+          <view class="mode-card" @click="openDetailPractice('poetry-challenge')">
+            <text class="mode-name">诗词闯关</text>
+            <text class="mode-desc">选诗句 · 点字成句</text>
+          </view>
+          <view class="mode-card" @click="openDetailPractice('write-dictation')">
+            <text class="mode-name">默写对比</text>
+            <text class="mode-desc">打字默写判分</text>
+          </view>
+        </view>
         <view class="detail-actions">
           <button class="detail-btn secondary" @click="onPalaceFromDetail">记忆宫殿</button>
-          <button class="detail-btn secondary" @click="detailArticle = null">关闭</button>
           <button class="detail-btn secondary" @click="onEditFromDetail">编辑</button>
-          <button class="detail-btn primary" @click="onRecallFromDetail">开始背诵</button>
         </view>
       </view>
     </view>
@@ -152,6 +166,7 @@ import { onShow } from '@dcloudio/uni-app'
 import { useTextMemory } from '@/stores/useTextMemory'
 import { useTheme } from '@/stores/useTheme'
 import type { MobileTextArticle } from '@/stores/useUtils/types'
+import { DANGER_CONFIRM_COLOR } from '@/utils/ui-colors'
 
 const theme = useTheme()
 /** 详情弹窗内的淡墨背景图（跟随明暗主题） */
@@ -234,7 +249,7 @@ function batchDeleteArticles() {
   uni.showModal({
     title: '批量删除',
     content: `确定删除所选的 ${ids.length} 篇文章？关联笔记与提示词一并删除，不可恢复。`,
-    confirmColor: '#ff5252',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: (res) => {
       if (!res.confirm) return
       for (const id of ids) store.deleteArticle(id)
@@ -247,10 +262,12 @@ function batchDeleteArticles() {
 
 function onMoreClick(article: MobileTextArticle) {
   uni.showActionSheet({
-    itemList: ['编辑', '删除'],
+    itemList: ['编辑', '学习助手', '删除'],
     success: (res) => {
       if (res.tapIndex === 0) goEdit(article)
-      else if (res.tapIndex === 1) confirmDelete(article)
+      else if (res.tapIndex === 1) {
+        uni.navigateTo({ url: `/subPackages/pages-tools/ai-assistant/ai-assistant?articleId=${encodeURIComponent(article._id)}` })
+      } else if (res.tapIndex === 2) confirmDelete(article)
     },
   })
 }
@@ -271,13 +288,12 @@ function onPalaceFromDetail() {
   })
 }
 
-// 进入遮挡回忆页（零键盘背诵：点击揭示 + 自评）
-function onRecallFromDetail() {
+function openDetailPractice(mode: 'recall' | 'fill-blanks' | 'poetry-challenge' | 'write-dictation') {
   if (!detailArticle.value) return
   const a = detailArticle.value
   detailArticle.value = null
   uni.navigateTo({
-    url: `/subPackages/pages-memory/text-memory/recall?id=${encodeURIComponent(a._id)}`,
+    url: `/subPackages/pages-memory/text-memory/${mode}?id=${encodeURIComponent(a._id)}`,
   })
 }
 
@@ -300,7 +316,7 @@ function confirmDelete(article: MobileTextArticle) {
     title: '删除文章',
     content: `确定删除「${article.title}」吗？`,
     confirmText: '删除',
-    confirmColor: '#e64340',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: (res) => {
       if (res.confirm) {
         store.deleteArticle(article._id)
@@ -329,19 +345,19 @@ function confirmDelete(article: MobileTextArticle) {
 }
 
 .header {
-  background: var(--sr-header-grad);
+  background: var(--sr-primary);
   padding: 60rpx 40rpx 40rpx;
   text-align: center;
 }
 .title {
   font-size: 40rpx;
   font-weight: bold;
-  color: #fff;
+  color: var(--sr-on-primary);
   display: block;
 }
 .subtitle {
   font-size: 24rpx;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--sr-on-primary);
   margin-top: 8rpx;
   display: block;
 }
@@ -627,9 +643,55 @@ function confirmDelete(article: MobileTextArticle) {
   gap: 8rpx;
   margin-bottom: 20rpx;
 }
+.detail-close {
+  position: absolute !important;
+  top: 18rpx;
+  right: 24rpx;
+  z-index: 3;
+  font-size: 30rpx;
+  color: var(--sr-text-3);
+  padding: 8rpx 14rpx;
+}
+.detail-title {
+  padding-right: 56rpx;
+}
 .detail-content-wrap {
-  max-height: 50vh;
-  margin-bottom: 16rpx;
+  max-height: 24vh;
+  margin-bottom: 12rpx;
+}
+.mode-label {
+  font-size: 24rpx;
+  color: var(--sr-text-2);
+  margin: 6rpx 0 14rpx;
+  display: block;
+}
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+}
+.mode-card {
+  padding: 22rpx 20rpx;
+  border-radius: 18rpx;
+  background: var(--sr-card);
+  border: 2rpx solid var(--sr-border);
+  box-sizing: border-box;
+}
+.mode-card:active {
+  background: var(--sr-primary-bg);
+  border-color: var(--sr-primary);
+}
+.mode-name {
+  display: block;
+  font-size: 29rpx;
+  font-weight: 600;
+  color: var(--sr-primary);
+}
+.mode-desc {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: var(--sr-text-2);
 }
 .detail-content {
   font-size: 28rpx;
@@ -647,6 +709,7 @@ function confirmDelete(article: MobileTextArticle) {
 .detail-actions {
   display: flex;
   gap: 16rpx;
+  margin-top: 20rpx;
 }
 .detail-btn {
   flex: 1;
@@ -689,7 +752,7 @@ function confirmDelete(article: MobileTextArticle) {
 }
 
 .batch-check-mark {
-  color: #fff;
+  color: var(--sr-on-primary);
   font-size: 24rpx;
   line-height: 1;
 }
@@ -736,4 +799,17 @@ function confirmDelete(article: MobileTextArticle) {
     opacity: 0.4;
   }
 }
+
+
+.text-memory-page { min-height: 100vh; background: var(--sr-bg); padding: 20rpx 28rpx calc(40rpx + env(safe-area-inset-bottom)); }
+.toolbar { background: transparent; padding: 0; border-radius: 0; box-shadow: none; }
+.search-box { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 18rpx; }
+.search-input { font-size: 27rpx; color: var(--sr-text); }
+.btn-add, .btn-import { border-radius: 16rpx; font-size: 25rpx; min-height: 76rpx; background: var(--sr-card-2); color: var(--sr-text-2); }
+.btn-add { background: var(--sr-primary); color: var(--sr-on-primary); }
+.stats-bar { padding: 8rpx 4rpx 18rpx; color: var(--sr-text-2); }
+.article-card { background: var(--sr-card); border: 1rpx solid var(--sr-border); border-radius: 22rpx; box-shadow: var(--sr-shadow); backdrop-filter: none; }
+.tag-chip { background: var(--sr-card); border: 1rpx solid var(--sr-border); color: var(--sr-text-2); }
+.tag-chip.active { background: var(--sr-primary-bg); border-color: var(--sr-primary); color: var(--sr-primary); }
+
 </style>

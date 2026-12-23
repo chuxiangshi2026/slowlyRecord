@@ -8,7 +8,8 @@ const SESSION_TTL = 7 * 24 * 3600 * 1000
 
 export interface FocusSessionSnapshot {
   bankId: string
-  wordIds: string[]
+  /** 词 id：正常为字符串，兼容旧导出/导入数据里的数字 id */
+  wordIds: Array<string | number>
   currentIndex: number
   rememberCount: number
   forgetCount: number
@@ -31,7 +32,9 @@ export function loadSession(): FocusSessionSnapshot | null {
     if (typeof raw.bankId !== 'string' || !raw.bankId) return null
     if (!Array.isArray(raw.wordIds) || raw.wordIds.length === 0) return null
     if (typeof raw.savedAt !== 'number' || Date.now() - raw.savedAt > SESSION_TTL) return null
-    const wordIds = raw.wordIds.filter((id: unknown) => typeof id === 'string' && id) as string[]
+    const wordIds = raw.wordIds.filter(
+      (id: unknown) => (typeof id === 'string' && id) || (typeof id === 'number' && Number.isFinite(id))
+    ) as Array<string | number>
     if (wordIds.length === 0) return null
     return {
       bankId: raw.bankId,

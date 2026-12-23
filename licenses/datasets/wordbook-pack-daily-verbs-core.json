@@ -1,0 +1,21 @@
+{
+  "id": "wordbook-pack:daily-verbs-core",
+  "kind": "wordbook-pack",
+  "files": [
+    "public/wordbook-packs/daily-verbs-core.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "日常高频动词短语与自写中文释义/搭配说明，项目自写并经过版权指纹与格式门禁检查"
+}

@@ -55,8 +55,8 @@ describe('knowledge-pack-service', () => {
   })
 
   describe('常量与元数据', () => {
-    it('应包含 96 个内置知识包', () => {
-      expect(KNOWLEDGE_PACK_LIST).toHaveLength(96)
+    it('应包含 105 个内置知识包', () => {
+      expect(KNOWLEDGE_PACK_LIST).toHaveLength(105)
       expect(KNOWLEDGE_PACK_LIST.some(p => p.id === 'multiplication-9x9')).toBe(true)
       expect(KNOWLEDGE_PACK_LIST.some(p => p.id === 'solar-terms-24')).toBe(true)
       expect(KNOWLEDGE_PACK_LIST.some(p => p.id === 'physics-formulas')).toBe(true)
@@ -95,11 +95,14 @@ describe('knowledge-pack-service', () => {
 
     it('listKnowledgePacks 按 category 过滤', () => {
       const math = listKnowledgePacks('math')
-      expect(math).toHaveLength(22)
+      expect(math).toHaveLength(26)
       expect(math.map(p => p.id).sort()).toEqual([
         'biology-basics',
+        'biology-cells-systems',
         'biology-experiments',
+        'chemistry-equations-core',
         'chemistry-formulas',
+        'chemistry-lab-safety',
         'chemistry-valences',
         'common-units',
         'elements',
@@ -117,11 +120,12 @@ describe('knowledge-pack-service', () => {
         'physics-laws',
         'physics-magnetism',
         'physics-optics',
+        'physics-units-conditions',
         'primes-under-100',
         'squares-cubes-powers',
       ])
       const text = listKnowledgePacks('text')
-      expect(text).toHaveLength(69)
+      expect(text).toHaveLength(73)
       expect(text.every(p => p.category === 'text')).toBe(true)
       expect(text.map(p => p.id).sort()).toEqual([
         'alphabet-pegs-26',
@@ -129,6 +133,7 @@ describe('knowledge-pack-service', () => {
         'bagua-8',
         'big-dipper-7',
         'body-pegs-12',
+        'campus-route-12',
         'chinese-classical-words',
         'colors-12',
         'constellations-12',
@@ -155,9 +160,11 @@ describe('knowledge-pack-service', () => {
         'four-seasons-4',
         'four-symbols-4',
         'heavenly-stems-10',
+        'history-key-events',
         'history-mnemonics',
         'home-route-12',
         'jianpu-7',
+        'job-roles-16',
         'left-right-2',
         'liu-he-6',
         'liu-lv-6',
@@ -170,6 +177,7 @@ describe('knowledge-pack-service', () => {
         'nine-stars-9',
         'nine-zhou-9',
         'number-pegs-12',
+        'office-route-12',
         'poker-pegs-52',
         'qi-yao-7',
         'rainbow-7',
@@ -196,10 +204,11 @@ describe('knowledge-pack-service', () => {
       ])
       // 2026-09-30 起地理类独立为 geo：4 个既有地理包从 text 迁入 + 新增中国地理常识
       const geo = listKnowledgePacks('geo')
-      expect(geo).toHaveLength(5)
+      expect(geo).toHaveLength(6)
       expect(geo.every(p => p.category === 'geo')).toBe(true)
       expect(geo.map(p => p.id).sort()).toEqual([
         'geography-china',
+        'geography-compare-terms',
         'geography-concepts',
         'provinces-capitals',
         'world-capitals-40',
@@ -220,8 +229,10 @@ describe('knowledge-pack-service', () => {
         expect(info).toBeDefined()
         // 分类归属：物理公式/定律/实验与生物实验归数理化（math），地理核心概念归地理（geo）
         expect(info!.category).toBe(id === 'geography-concepts' ? 'geo' : 'math')
-        // 物理定律/实验与生物实验此前因归入数理化升到 2；地理概念因扩充到 41 条升到 2；本轮去学段措辞 → 3
-        expect(info!.version ?? 1).toBe(3)
+        // 物理定律/实验与生物实验本轮扩容升到 4；物理公式与地理概念保持 3
+        expect(info!.version ?? 1).toBe(
+          ['physics-laws', 'physics-experiments', 'biology-experiments'].includes(id) ? 4 : 3,
+        )
         // 相对本文件定位 public/knowledgebanks（src/utils → 项目根目录 → public/knowledgebanks）
         const raw = readFileSync(
           fileURLToPath(new URL('../../public/knowledgebanks/' + id + '.json', import.meta.url)),
@@ -443,6 +454,58 @@ describe('knowledge-pack-service', () => {
         expect(pack.ordered).toBe(false)
         expect(pack.usableAsPeg).toBe(false)
         // 条目 id 与文件内顺序一一对应
+        pack.items.forEach((item, i) => expect(item.id).toBe(`${id}-${i + 1}`))
+      })
+    })
+
+    it('2026-12-24 新增 9 个知识包与 6 个扩容包数据合法且条数与元数据一致', () => {
+      const newPacks: Array<[string, number, boolean, boolean, 'math' | 'text' | 'geo']> = [
+        ['chemistry-equations-core', 40, false, false, 'math'],
+        ['chemistry-lab-safety', 25, false, false, 'math'],
+        ['physics-units-conditions', 30, false, false, 'math'],
+        ['biology-cells-systems', 35, false, false, 'math'],
+        ['history-key-events', 40, false, false, 'text'],
+        ['geography-compare-terms', 30, false, false, 'geo'],
+        ['office-route-12', 12, true, true, 'text'],
+        ['campus-route-12', 12, true, true, 'text'],
+        ['job-roles-16', 16, true, true, 'text'],
+      ]
+      newPacks.forEach(([id, count, ordered, usableAsPeg, category]) => {
+        const info = getKnowledgePackInfo(id)
+        expect(info).toBeDefined()
+        expect(info!.category).toBe(category)
+        expect(info!.ordered).toBe(ordered)
+        expect(info!.usableAsPeg).toBe(usableAsPeg)
+        expect(info!.version).toBe(1)
+        const pack = readPackFile(id)
+        expect(validateKnowledgePack(pack).valid).toBe(true)
+        expect(pack.items).toHaveLength(count)
+        pack.items.forEach((item, i) => expect(item.id).toBe(`${id}-${i + 1}`))
+        if (ordered) {
+          expect(pack.items.map(i => i.order)).toEqual(pack.items.map((_, i) => i + 1))
+        }
+        if (usableAsPeg) {
+          const urls = pack.items.map(i => i.imageUrl)
+          expect(urls.every(u => typeof u === 'string' && u.length > 0)).toBe(true)
+          expect(urls).toHaveLength(new Set(urls).size)
+        }
+      })
+      const expanded: Array<[string, number, number]> = [
+        ['physics-optics', 20, 2],
+        ['physics-magnetism', 20, 2],
+        ['physics-laws', 25, 4],
+        ['physics-experiments', 25, 4],
+        ['biology-experiments', 25, 4],
+        ['chemistry-formulas', 30, 4],
+      ]
+      expanded.forEach(([id, count, version]) => {
+        const info = getKnowledgePackInfo(id)
+        expect(info).toBeDefined()
+        expect(info!.itemCount).toBe(count)
+        expect(info!.version).toBe(version)
+        const pack = readPackFile(id)
+        expect(validateKnowledgePack(pack).valid).toBe(true)
+        expect(pack.items).toHaveLength(count)
         pack.items.forEach((item, i) => expect(item.id).toBe(`${id}-${i + 1}`))
       })
     })

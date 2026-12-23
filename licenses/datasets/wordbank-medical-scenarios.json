@@ -1,0 +1,19 @@
+{
+  "id": "wordbank:medical-scenarios",
+  "kind": "wordbank",
+  "files": ["public/wordbanks/medical-scenarios.json"],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-24",
+  "externalSources": [],
+  "notes": "日常就医场景英文表达与中文译文（117 句）均为项目自写，AI 辅助起草后人工审校；内容仅为语言表达参考，不构成医疗建议，未复制词典或既有语料原文。"
+}

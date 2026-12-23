@@ -15,6 +15,7 @@ import Word from './Word.vue'
 import { useWordsStore } from '@/stores/words'
 import { useUiStore } from '@/stores/ui'
 import AiAssistantDialog from '@/components/AiAssistantDialog.vue'
+import AiWordListDialog from '@/views/Word/components/AiWordListDialog.vue'
 import type { Word as WordType } from '@/types/words'
 
 const mocks = vi.hoisted(() => ({ trackEvent: vi.fn(), routerPush: vi.fn(), showMainWindow: vi.fn() }))
@@ -50,7 +51,7 @@ vi.mock('@/utils/wordbank-manager', () => ({
 }))
 vi.mock('@/adapters/platform', () => ({ isUtools: () => false, isElectron: () => true, isWeb: () => false }))
 
-import { importFromBuiltinWordBank } from '@/utils/wordbank-manager'
+import { importFromBuiltinWordBank, getWordBank, getAllWordBanks } from '@/utils/wordbank-manager'
 const importFromBuiltinWordBankMock = vi.mocked(importFromBuiltinWordBank)
 
 // 虚拟滚动桩：按 items 渲染默认插槽并回传 slot props
@@ -61,8 +62,9 @@ const scrollerStub = {
   },
 }
 
-function mountWord(words: WordType[] = [], stubs: Record<string, any> = {}) {
+function mountWord(words: WordType[] = [], stubs: Record<string, any> = {}, configurePinia?: (pinia: ReturnType<typeof createTestingPinia>) => void) {
   const pinia = createTestingPinia({ initialState: { words: { words, currentWordBankId: 'default' } } })
+  configurePinia?.(pinia)
   const wrapper = mount(Word, {
     global: {
       plugins: [pinia, ElementPlus],
@@ -105,8 +107,9 @@ describe('Word.vue 空态体验卡', () => {
     document.body.innerHTML = ''
   })
 
-  it('桌面端空态只渲染一张体验卡（Web/桌面共享同一张）', () => {
+  it('桌面端空态只渲染一张体验卡（Web/桌面共享同一张）', async () => {
     const { wrapper } = mountWord()
+    await flushPromises()
     const starterCards = wrapper.findAll('.guide-card').filter(c => c.text().includes('50 词轻量体验'))
     expect(starterCards).toHaveLength(1)
     expect(wrapper.findAll('.guide-card-primary')).toHaveLength(1)
@@ -120,6 +123,7 @@ describe('Word.vue 空态体验卡', () => {
   it('体验卡是原生 button（type=button，键盘原生可达），激活路径有效', async () => {
     importFromBuiltinWordBankMock.mockResolvedValue({ success: true, count: 50 })
     const { wrapper } = mountWord()
+    await flushPromises()
     const card = wrapper.find('.guide-card-primary')
 
     // 原生 button 语义：Tab 可达，浏览器对 button 的 Enter/Space 原生激活（jsdom 不合成键盘点击，用 click() 验证激活路径）
@@ -137,6 +141,7 @@ describe('Word.vue 空态体验卡', () => {
       () => new Promise((resolve) => { resolveImport = resolve })
     )
     const { wrapper } = mountWord()
+    await flushPromises()
 
     const card = wrapper.find('.guide-card-primary')
     await card.trigger('click')
@@ -159,6 +164,7 @@ describe('Word.vue 空态体验卡', () => {
     importFromBuiltinWordBankMock.mockResolvedValue({ success: true, count: 50 })
     const successSpy = vi.spyOn(ElMessage, 'success').mockImplementation(() => ({}) as any)
     const { wrapper } = mountWord()
+    await flushPromises()
 
     await wrapper.find('.guide-card-primary').trigger('click')
     await flushPromises()
@@ -177,6 +183,7 @@ describe('Word.vue 空态体验卡', () => {
       () => new Promise((resolve) => { resolveImport = resolve })
     )
     const { wrapper } = mountWord()
+    await flushPromises()
 
     await wrapper.find('.guide-card-primary').trigger('click')
     await flushPromises()
@@ -197,6 +204,7 @@ describe('Word.vue 空态体验卡', () => {
     importFromBuiltinWordBankMock.mockResolvedValue({ success: false, count: 0, error: '词库加载失败' })
     const errorSpy = vi.spyOn(ElMessage, 'error').mockImplementation(() => ({}) as any)
     const { wrapper } = mountWord()
+    await flushPromises()
 
     await wrapper.find('.guide-card-primary').trigger('click')
     await flushPromises()
@@ -236,6 +244,97 @@ describe('Word.vue 当前单词 AI 入口', () => {
     await nextTick()
     expect(openSettings).toHaveBeenCalledWith('apikey')
     expect(dialog.props('modelValue')).toBe(false)
+    wrapper.unmount()
+  })
+})
+
+describe('Word.vue AI 词库入口收进快速添加', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    localStorage.setItem('slowlyrecord-onboarded', '1')
+    localStorage.setItem('slowlyrecord_ai_assistant_enabled', '1')
+  })
+
+  it('底部不再有独立 AI 按钮，快速添加浮层提供生成与检查修正选项', async () => {
+    const word = makeWord('shop')
+    const { wrapper } = mountWord([word], {
+      AiWordListDialog: { name: 'AiWordListDialog', props: ['modelValue', 'mode'], template: '<div />' },
+    })
+    await nextTick()
+    expect(wrapper.find('[data-testid="word-ai-menu"]').exists()).toBe(false)
+    await wrapper.find('[title="快速添加单词"]').trigger('click')
+    await nextTick()
+    await flushPromises()
+    const generate = document.body.querySelector('[data-testid="word-quick-ai-generate"]') as HTMLElement | null
+    const fix = document.body.querySelector('[data-testid="word-quick-ai-fix"]') as HTMLElement | null
+    expect(generate).toBeTruthy()
+    expect(fix).toBeTruthy()
+    generate!.click()
+    await nextTick()
+    await flushPromises()
+    const dialog = wrapper.findComponent(AiWordListDialog)
+    expect(dialog.exists()).toBe(true)
+    expect(dialog.props('modelValue')).toBe(true)
+    expect(dialog.props('mode')).toBe('generate')
+    wrapper.unmount()
+  })
+})
+
+describe('Word.vue 导入路径 AI 词库入口', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    localStorage.setItem('slowlyrecord-onboarded', '1')
+    localStorage.setItem('slowlyrecord_ai_assistant_enabled', '1')
+  })
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('导入对话框与词库管理提供生成/修改入口，生成结果写入明确目标库', async () => {
+    const existing = makeWord('hola', { level: 7 })
+    const targetBank = { id: 'bank-es', name: '西语商务', language: 'es', words: [existing], createdAt: 1, updatedAt: 1 }
+    vi.mocked(getAllWordBanks).mockResolvedValue([targetBank])
+    vi.mocked(getWordBank).mockResolvedValue(targetBank)
+    const { wrapper, pinia } = mountWord([], {
+      AiWordListDialog: { name: 'AiWordListDialog', props: ['modelValue', 'mode', 'scopeWords', 'bankName', 'languageName', 'existingWords'], template: '<div />' },
+    })
+    await flushPromises()
+    const wordsStore = useWordsStore(pinia)
+    wordsStore.currentWordBankId = 'bank-es'
+    const importCard = wrapper.findAll('.guide-card').find(c => c.text().includes('导入内置词库'))!
+    await importCard.trigger('click')
+    await nextTick()
+    await flushPromises()
+    const generate = wrapper.find('[data-testid="word-import-ai-generate"]')
+    const fix = wrapper.find('[data-testid="word-import-ai-fix"]')
+    expect(generate.exists()).toBe(true)
+    expect(fix.exists()).toBe(true)
+    await generate.trigger('click')
+    await nextTick()
+    await flushPromises()
+
+    const dialog = wrapper.findComponent(AiWordListDialog)
+    expect(dialog.props('modelValue')).toBe(true)
+    expect(dialog.props('mode')).toBe('generate')
+    expect(dialog.props('bankName')).toBe('西语商务')
+    expect(dialog.props('languageName')).toBe('西班牙语')
+    expect(dialog.props('existingWords')).toContain('hola')
+
+    const applySpy = vi.spyOn(wordsStore, 'addAndUpdateWordsToBank').mockResolvedValue(true)
+    dialog.vm.$emit('apply', { mode: 'generate', entries: [{ text: 'plazo', explains: '期限' }, { text: 'hola', explains: '你好' }] })
+    await flushPromises()
+    expect(applySpy).toHaveBeenCalledWith('bank-es', [expect.objectContaining({ text: 'plazo' })])
+    wrapper.unmount()
+  })
+
+  it('AI 总开关关闭时导入对话框不显示模块内 AI 按钮', async () => {
+    localStorage.setItem('slowlyrecord_ai_assistant_enabled', '0')
+    const { wrapper } = mountWord([])
+    await flushPromises()
+    const importCard = wrapper.findAll('.guide-card').find(c => c.text().includes('导入内置词库'))!
+    await importCard.trigger('click')
+    await nextTick()
+    expect(document.body.querySelector('[data-testid="word-import-ai-tools"]')).toBeNull()
     wrapper.unmount()
   })
 })
@@ -299,6 +398,29 @@ describe('Word.vue 首启引导标记', () => {
 
     expect(onboardingVisible(wrapper)).toBe(false)
     expect(localStorage.getItem('slowlyrecord-onboarded')).toBe('1')
+    wrapper.unmount()
+  })
+
+  it('首次加载未完成前只显示加载占位，不闪空态引导；加载出待复习词后直接进列表', async () => {
+    localStorage.setItem('slowlyrecord-onboarded', '1')
+    let releaseLoad!: () => void
+    const { wrapper } = mountWord([], {}, (pinia) => {
+      const store = useWordsStore(pinia)
+      vi.spyOn(store, 'listWords').mockImplementation(() => new Promise(resolve => {
+        releaseLoad = () => {
+          store.words = [makeWord('loaded-word')]
+          resolve(store.words)
+        }
+      }))
+    })
+
+    expect(wrapper.find('[data-testid="word-list-loading"]').exists()).toBe(true)
+    expect(wrapper.find('.guide-cards').exists()).toBe(false)
+    releaseLoad()
+    await flushPromises()
+    expect(wrapper.find('[data-testid="word-list-loading"]').exists()).toBe(false)
+    expect(wrapper.find('.words-page').exists()).toBe(true)
+    expect(wrapper.find('.guide-cards').exists()).toBe(false)
     wrapper.unmount()
   })
 

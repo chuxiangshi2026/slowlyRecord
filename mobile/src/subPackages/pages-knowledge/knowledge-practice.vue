@@ -125,10 +125,10 @@
       </template>
 
       <button
-        v-if="PHYSICS_LAB_ENABLED && isSimulationId(currentItem?.simulationId)"
+        v-if="PHYSICS_LAB_ENABLED && buildScienceAdventureUrl(currentItem?.simulationId)"
         class="btn-lab"
-        @click="goSimulation(currentItem?.simulationId)"
-      >⚗️ 做实验</button>
+        @click="goCircuitQuiz(currentItem?.simulationId)"
+      >⚡ 练一练</button>
     </view>
 
     <!-- 完成页 -->
@@ -183,6 +183,7 @@
 </template>
 
 <script setup lang="ts">
+import { goReview as openReviewPage } from '@/utils/navigation'
 import { ref, computed, getCurrentInstance } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useKnowledgeMemory, normalizeAnswer } from './useKnowledgeMemory'
@@ -196,7 +197,7 @@ import { getProgressDoc } from '@/utils/knowledge-memory-db'
 import { isRemembered } from '@/utils/knowledge-memory-srs'
 import type { KnowledgeItem, KnowledgePackInfo } from '@/stores/useUtils/types'
 import { PHYSICS_LAB_ENABLED } from '@/utils/feature-flags'
-import { isSimulationId } from './utils/physics/simulation-registry'
+import { buildScienceAdventureUrl } from './utils/science-adventure-core'
 import { CIRCUIT_BASIC_STEPS } from './utils/physics/circuit-missions'
 import SharePreview from '@/components/SharePreview.vue'
 import { renderCanvasCard } from '@/utils/share-card-canvas'
@@ -429,7 +430,7 @@ function goNextPack() {
 
 // 完成页引导：无同类可学包时去主复习页
 function goReview() {
-  uni.switchTab({ url: '/pages/review/review' })
+  void openReviewPage()
 }
 
 function restart() {
@@ -479,11 +480,10 @@ async function handleMissionShare() {
   }
 }
 
-function goSimulation(simulationId: unknown) {
-  if (!PHYSICS_LAB_ENABLED || !isSimulationId(simulationId)) return
-  uni.navigateTo({
-    url: `/subPackages/pages-knowledge/physics-lab?presetId=${simulationId}`,
-  })
+function goCircuitQuiz(simulationId: unknown) {
+  const url = PHYSICS_LAB_ENABLED ? buildScienceAdventureUrl(simulationId) : null
+  if (!url) return
+  uni.navigateTo({ url })
 }
 
 onLoad((opt: any) => {

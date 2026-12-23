@@ -169,6 +169,63 @@ describe('AI 记忆工具 handlers', () => {
     })
   })
 
+  it('只给 palaceName 时按名称挂载并支持自动新建宫殿', async () => {
+    const mountArticle = vi.fn(async () => ({
+      mounted: 3,
+      totalChunks: 3,
+      skipped: 0,
+      pagePath: '/memory-palace/p-new',
+      palaceId: 'p-new',
+      palaceName: '诗词宫殿',
+      palaceCreated: true,
+    }))
+    const deps = makeDeps({ mountArticle })
+    const handlers = createAIMemoryToolHandlers(deps)
+    const result = await handlers.mount_article_to_palace({
+      palaceName: '我的诗词宫殿',
+      articleId: 'a1',
+      mode: 'sentence',
+    })
+    expect(mountArticle).toHaveBeenCalledWith({
+      articleId: 'a1',
+      mode: 'sentence',
+      palaceName: '我的诗词宫殿',
+      createIfMissing: true,
+    })
+    expect(result.isError).toBeUndefined()
+    expect(result.structuredContent).toMatchObject({
+      execution: 'completed',
+      palaceId: 'p-new',
+      palaceName: '诗词宫殿',
+      palaceCreated: true,
+      articleId: 'a1',
+      mounted: 3,
+      totalChunks: 3,
+    })
+    expect(result.content[0].text).toContain('已新建宫殿「诗词宫殿」')
+
+    await handlers.mount_article_to_palace({
+      palaceName: '诗词宫殿',
+      articleId: 'a1',
+      createIfMissing: false,
+    })
+    expect(mountArticle).toHaveBeenLastCalledWith({
+      articleId: 'a1',
+      mode: 'sentence',
+      palaceName: '诗词宫殿',
+      createIfMissing: false,
+    })
+  })
+
+  it('挂载缺少 articleId 或既没 palaceId 也没 palaceName 时返回 INVALID_PARAMS', async () => {
+    const deps = makeDeps()
+    const handlers = createAIMemoryToolHandlers(deps)
+    expect(await handlers.mount_article_to_palace({ palaceId: 'p1' })).toMatchObject({ isError: true, code: 'INVALID_PARAMS' })
+    expect(await handlers.mount_article_to_palace({ articleId: 'a1' })).toMatchObject({ isError: true, code: 'INVALID_PARAMS' })
+    expect(await handlers.mount_article_to_palace({ palaceName: '   ', articleId: 'a1' })).toMatchObject({ isError: true, code: 'INVALID_PARAMS' })
+    expect(deps.mountArticle).not.toHaveBeenCalled()
+  })
+
   it('挂载领域错误透传稳定 code，参数缺失返回 INVALID_PARAMS', async () => {
     const deps = makeDeps({
       mountArticle: vi.fn(async () => { throw new AIToolFailure('NO_FREE_LOCUS', '无空桩') }),

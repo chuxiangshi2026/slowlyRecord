@@ -16,12 +16,12 @@ vi.mock('@/views/TextMemory/components/KnowledgePackPanel.vue', () => ({
   default: { template: '<div class="pack-panel-stub" />' },
 }))
 
-describe('知识库物理实验室入口', () => {
-  it('在知识库首页可见，并直接进入物理实验室', async () => {
+describe('知识库科学实验室入口', () => {
+  it('在知识库首页可见，并直接进入科学实验室', async () => {
     const wrapper = mount(KnowledgeMemory)
     const entry = wrapper.find('[data-testid="physics-lab-entry"]')
     expect(entry.exists()).toBe(true)
-    expect(entry.text()).toContain('物理实验室')
+    expect(entry.text()).toContain('科学实验室')
     await entry.trigger('click')
     expect(push).toHaveBeenCalledWith('/physics-lab')
     wrapper.unmount()

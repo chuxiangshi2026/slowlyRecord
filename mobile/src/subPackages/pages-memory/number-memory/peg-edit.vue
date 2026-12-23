@@ -76,6 +76,7 @@ import { ref, computed, getCurrentInstance, nextTick } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
 import { useNumberMemory } from '@/stores/useNumberMemory'
 import { getCaptureAdapter } from '@/utils/capture'
+import { DANGER_CONFIRM_COLOR } from '@/utils/ui-colors'
 
 const store = useNumberMemory()
 
@@ -224,6 +225,10 @@ function onSave() {
     imageUrl: imageDataUrl.value,
     imageSource: imageDataUrl.value ? 'base64' : undefined,
   })
+  if (store.persistError) {
+    uni.showToast({ title: '保存失败，请检查存储空间后重试', icon: 'none' })
+    return
+  }
   uni.showToast({ title: '已保存', icon: 'success' })
   setTimeout(() => uni.navigateBack(), 300)
 }
@@ -233,7 +238,7 @@ function onDelete() {
     title: '删除桩位',
     content: `确定删除数字 ${pegNumber.value} 的文字桩？`,
     confirmText: '删除',
-    confirmColor: '#e64340',
+    confirmColor: DANGER_CONFIRM_COLOR,
     success: (res) => {
       if (res.confirm) {
         store.deleteAssociation(pegNumber.value)

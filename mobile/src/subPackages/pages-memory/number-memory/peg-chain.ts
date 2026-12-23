@@ -43,3 +43,38 @@ export function pegNounOf(description: string): string {
 export function chainToStory(chain: PegLink[]): string {
   return chain.map((link) => (link.description ? pegNounOf(link.description) : link.number)).join(' → ')
 }
+
+export const NUMBER_MEMORY_EXAMPLES = [
+  { key: 'pi', title: '圆周率前 10 位', numbers: '3.1415926535', tags: ['数学'], description: '奇数位从「3」开始，后续两位一组' },
+  { key: 'phone', title: '示例手机号（虚构）', numbers: '13912345678', tags: ['示例'], description: '虚构号码，演示「1 + 5×2」拆分' },
+  { key: 'date', title: '纪念日（示例日期）', numbers: '20260902', tags: ['日期'], description: '先练示例日期结构，再换成自己的纪念日' },
+] as const
+
+export function resolveMobilePegDescription(
+  num: string,
+  lookupCustom: (key: string) => string | undefined,
+  lookupPreset: (key: string) => string | undefined,
+): string | undefined {
+  const candidates = num.length === 1
+    ? [num, num.padStart(2, '0')]
+    : [num, num.replace(/^0/, '')]
+  for (const key of candidates) {
+    const custom = lookupCustom(key)
+    if (custom) return custom
+  }
+  for (const key of candidates) {
+    const preset = lookupPreset(key)
+    if (preset) return preset
+  }
+  return undefined
+}
+
+export function isMobileRecallCorrect(expected: string, answer: string): boolean {
+  const isPi = expected.trim().startsWith('3.')
+  const clean = (value: string) => {
+    const base = String(value || '').normalize('NFKC').trim().toLowerCase().replace(/[\s\-—·,，]/g, '')
+    return isPi ? base.replace(/^3\./, '') : base
+  }
+  const normalizedAnswer = clean(answer)
+  return normalizedAnswer.length > 0 && normalizedAnswer === clean(expected)
+}

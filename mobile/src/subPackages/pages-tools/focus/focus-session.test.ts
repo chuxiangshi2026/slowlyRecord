@@ -68,13 +68,13 @@ describe('focus-session', () => {
     expect(loadSession()).toBeNull()
   })
 
-  it('wordIds 过滤掉非字符串项，过滤后为空则判无效', () => {
+  it('wordIds 过滤掉非法项，保留字符串与数字 id；过滤后为空则判无效', () => {
     storage.setStorageSync(SESSION_KEY, {
       bankId: 'b',
-      wordIds: ['w1', null, 2, 'w2'],
+      wordIds: ['w1', null, 2, 'w2', NaN, ''],
       savedAt: Date.now()
     })
-    expect(loadSession()!.wordIds).toEqual(['w1', 'w2'])
+    expect(loadSession()!.wordIds).toEqual(['w1', 2, 'w2'])
     storage.setStorageSync(SESSION_KEY, { bankId: 'b', wordIds: [null], savedAt: Date.now() })
     expect(loadSession()).toBeNull()
   })

@@ -1,7 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { setActivePinia, createPinia } from 'pinia'
 import { useNumberMemoryStore } from './numberMemory'
+import { recordTombstone } from '@/utils/sync-tombstone'
+import { getNotesByEntryId, getPromptsByEntryId, getEntryById } from '@/utils/number-memory-entries-db'
 import type { NumberImageAssociation, NumberMemoryEntry, NumberMemoryNote, NumberMemoryPrompt } from '@/types/number-memory'
+
+vi.mock('@/utils/sync-tombstone', () => ({ recordTombstone: vi.fn() }))
 
 vi.mock('@/stores/words', () => ({
   useWordsStore: vi.fn(() => ({ memoryFirmness: '正常' }))
@@ -39,6 +43,7 @@ vi.mock('@/utils/number-memory-preset', () => ({
 // Mock number-memory-entries-db
 vi.mock('@/utils/number-memory-entries-db', () => ({
   getAllEntries: vi.fn(() => []),
+  getEntryById: vi.fn(() => null),
   createEntry: vi.fn((title: string, numbers: string, tags: string[] = [], description?: string, kind?: string, mnemonic?: string) => Promise.resolve({ ok: true, id: 'entry_new', doc: { _id: 'entry_new', type: 'number_memory_entry' as const, title, numbers, kind, tags, description, mnemonic, createdAt: 3000, updatedAt: 3000, reviewCount: 0, level: 1 } })),
   updateEntry: vi.fn(() => Promise.resolve({ ok: true, id: 'entry_1' })),
   deleteEntry: vi.fn(() => Promise.resolve({ ok: true, id: 'entry_1' })),
@@ -538,6 +543,32 @@ describe('useNumberMemoryStore', () => {
         expect(store.entries[0].learnDate).toBeGreaterThan(0)
       })
 
+      it('reviewEntryOnce 一次写库同时更新等级、复习时间与复习次数，支持提示不升级', async () => {
+        const base = Date.now() - 24 * 60 * 60 * 1000
+        const entry: NumberMemoryEntry = {
+          _id: 'entry_1', type: 'number_memory_entry', title: 't', numbers: '123',
+          level: 1, learnDate: base, tags: [], createdAt: 1, updatedAt: 1, reviewCount: 2,
+        }
+        vi.mocked(getAllEntries).mockReturnValue([entry])
+        vi.mocked(updateEntry).mockClear()
+        const store = useNumberMemoryStore()
+        store.loadEntries()
+
+        const result = await store.reviewEntryOnce('entry_1', true)
+
+        expect(result.ok).toBe(true)
+        expect(updateEntry).toHaveBeenCalledTimes(1)
+        expect(store.entries[0].level).toBeGreaterThan(1)
+        expect(store.entries[0].reviewCount).toBe(3)
+        expect(store.entries[0].lastReviewTime).toBeGreaterThan(base)
+
+        vi.mocked(updateEntry).mockClear()
+        await store.reviewEntryOnce('entry_1', true, true)
+        expect(updateEntry).toHaveBeenCalledTimes(1)
+        expect(store.entries[0].level).toBe(1) // 用提示记为未独立掌握，降级下限 1
+        expect(store.entries[0].reviewCount).toBe(4)
+      })
+
       it('markEntryWrong 条目降级', async () => {
         const entry: NumberMemoryEntry = { _id: 'entry_1', type: 'number_memory_entry', title: 't', numbers: '123', level: 9, tags: [], createdAt: 1, updatedAt: 1, reviewCount: 0 }
         vi.mocked(getAllEntries).mockReturnValue([entry])
@@ -797,5 +828,56 @@ describe('useNumberMemoryStore', () => {
         duration: 10,
       }))
     })
+  })
+})
+
+describe('numberMemory store 数据安全补充', () => {
+  beforeEach(() => {
+    setActivePinia(createPinia())
+    vi.clearAllMocks()
+    vi.mocked(getAllAssociations).mockReturnValue([])
+    vi.mocked(getEntryById).mockReturnValue(null)
+  })
+
+  it('reviewEntryOnce 在列表未加载该条目时回退 getEntryById 读取并结算一次复习', async () => {
+    const dbEntry: NumberMemoryEntry = {
+      _id: 'entry_deep_link', type: 'number_memory_entry', title: '深链', numbers: '123',
+      tags: [], createdAt: 1, updatedAt: 1, reviewCount: 3, level: 5,
+    }
+    vi.mocked(getEntryById).mockReturnValue(dbEntry)
+    vi.mocked(updateEntry).mockResolvedValueOnce({ ok: true, id: dbEntry._id } as any)
+
+    const store = useNumberMemoryStore()
+    // 不调用 loadEntries，store.entries 为空
+    const result = await store.reviewEntryOnce(dbEntry._id, true, false)
+
+    expect(result.ok).toBe(true)
+    expect(updateEntry).toHaveBeenCalledTimes(1)
+    expect(result.entry.reviewCount).toBe(4)
+    expect(store.entries.find(e => e._id === dbEntry._id)?.reviewCount).toBe(4)
+  })
+
+  it('deleteEntryItem 删除失败时不写墓碑不移除列表；成功时级联记录笔记/提示词墓碑', async () => {
+    const entry: NumberMemoryEntry = { _id: 'e1', type: 'number_memory_entry', title: 't', numbers: '12', tags: [], createdAt: 1, updatedAt: 1, reviewCount: 0 }
+    vi.mocked(getNotesByEntryId).mockReturnValue([{ _id: 'n1', entryId: 'e1' } as any])
+    vi.mocked(getPromptsByEntryId).mockReturnValue([{ _id: 'p1', entryId: 'e1' } as any])
+    const mockedDeleteEntry = vi.mocked((await import('@/utils/number-memory-entries-db')).deleteEntry)
+
+    const store = useNumberMemoryStore()
+    store.entries = [entry]
+    vi.mocked(recordTombstone).mockClear()
+
+    mockedDeleteEntry.mockResolvedValueOnce({ ok: false, id: 'e1', error: true } as any)
+    const failRes = await store.deleteEntryItem('e1')
+    expect(failRes.ok).toBe(false)
+    expect(recordTombstone).not.toHaveBeenCalled()
+    expect(store.entries).toHaveLength(1)
+
+    mockedDeleteEntry.mockResolvedValueOnce({ ok: true, id: 'e1' } as any)
+    const okRes = await store.deleteEntryItem('e1')
+    expect(okRes.ok).toBe(true)
+    const tombIds = vi.mocked(recordTombstone).mock.calls.map(c => c[0])
+    expect(tombIds).toEqual(expect.arrayContaining(['e1', 'n1', 'p1']))
+    expect(store.entries).toHaveLength(0)
   })
 })

@@ -54,6 +54,7 @@
                   <template #dropdown>
                     <el-dropdown-menu>
                       <el-dropdown-item command="export">导出词集</el-dropdown-item>
+                      <el-dropdown-item command="exportPdf" data-testid="book-export-pdf">导出 PDF</el-dropdown-item>
                       <el-dropdown-item command="rename">重命名</el-dropdown-item>
                       <el-dropdown-item command="delete" divided>删除</el-dropdown-item>
                     </el-dropdown-menu>
@@ -82,6 +83,7 @@
                       <el-dropdown-item command="rename">重命名</el-dropdown-item>
                       <el-dropdown-item command="copy">复制词集</el-dropdown-item>
                       <el-dropdown-item command="export">导出词集</el-dropdown-item>
+                      <el-dropdown-item command="exportPdf" data-testid="book-export-pdf">导出 PDF</el-dropdown-item>
                       <el-dropdown-item command="delete" divided>删除</el-dropdown-item>
                     </el-dropdown-menu>
                   </template>
@@ -124,6 +126,9 @@ import { WORDBOOK_SAMPLES } from '@/utils/wordbook-samples'
 import { isPageDue } from '@/utils/word-book'
 import { buildWordBookShareFile, wordBookShareFileName } from '@/utils/word-book-share'
 import { getFileAdapter } from '@/adapters/file'
+import { printHtmlDocument } from '@/utils/print-export'
+import { buildWordBookBodyHtml, wordBookRequiresForcedWatermark, WORD_BOOK_PRINT_CSS } from '@/utils/word-book-pdf'
+import { readPdfWatermarkEnabled } from '@/utils/pdf-export-preference'
 import { trackEvent } from '@/utils/stats'
 import WordBookLibraryDialog from './WordBookLibraryDialog.vue'
 import WordBookContentPackDialog from './WordBookContentPackDialog.vue'
@@ -256,6 +261,28 @@ async function copyBook(book: WordBookBook) {
   }
 }
 
+async function exportBookPdf(book: WordBookBook) {
+  const chapters = store.chaptersOf(book._id)
+  const pages = pagesOfBook(book._id)
+  if (!pages.length) {
+    ElMessage.warning('该词集还没有学习页')
+    return
+  }
+  const forced = wordBookRequiresForcedWatermark(book, pages)
+  const mode = forced ? 'full' : (readPdfWatermarkEnabled() ? 'footer' : 'none')
+  try {
+    await printHtmlDocument({
+      title: `${book.name} - 慢记词集`,
+      bodyHtml: buildWordBookBodyHtml(book, chapters, pages),
+      watermark: mode,
+      watermarkText: '慢记 SlowRecap',
+      extraCss: WORD_BOOK_PRINT_CSS,
+    })
+  } catch (error) {
+    ElMessage.error((error as Error)?.message || '导出 PDF 失败')
+  }
+}
+
 async function exportBook(book: WordBookBook) {
   try {
     const file = buildWordBookShareFile(book, store.chaptersOf(book._id), pagesOfBook(book._id))
@@ -275,6 +302,10 @@ async function onBookCommand(command: string, book: WordBookBook) {
   }
   if (command === 'export') {
     await exportBook(book)
+    return
+  }
+  if (command === 'exportPdf') {
+    await exportBookPdf(book)
     return
   }
   if (command === 'rename') {

@@ -1,5 +1,6 @@
 import type {TranslationPlatform, TranslationResult, YdParams} from "@/types/words";
 import http from "@/utils/http.ts";
+import {splitTranslationText} from "@/utils/translation-chunk";
 import type {AxiosResponse} from 'axios';
 import CryptoJS from "crypto-js";
 import {FROM, TO, USAGE_LIMITS, FREE_TRANSLATE_NOTICE_KEY} from "@/constants";
@@ -1006,18 +1007,22 @@ function stripBilibiliThink(content: string): string {
 /** B 站 Index-Translate 免费公网接口（OpenAI 兼容，无需密钥）。
  *  单词级翻译走与 DeepSeek/Kimi/GLM 相同的结构化 prompt（返回例句/近反义词/记忆提示），
  *  保证免费默认引擎与自配密钥引擎的词卡信息一致；返回非 JSON 时按纯文本译文降级。 */
-async function callBilibili(query: string, from: string, to: string): Promise<TranslationResult> {
+async function callBilibili(query: string, from: string, to: string, plainLongText = false): Promise<TranslationResult> {
     const {key: configuredModel} = getTranslationApiKey('bilibili');
+    const isLongText = plainLongText && query.trim().length > 120;
+    const systemPrompt = isLongText
+        ? `你是专业翻译助手。将用户输入的${from === 'auto' ? '原文' : from}准确、完整翻译成目标语言 ${to}，只输出译文纯文本，不要 JSON、音标、例句、解释或记忆提示。`
+        : buildWordAiSystemPrompt(from, to);
     const response = await fetch(BILIBILI_TRANSLATE_API, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'User-Agent': 'Index-Translate-Client/1.0',
+            'Accept': 'application/json',
         },
         body: JSON.stringify({
             model: configuredModel || 'Index-Translate-35B-A3B',
             messages: [
-                {role: 'system', content: buildWordAiSystemPrompt(from, to)},
+                {role: 'system', content: systemPrompt},
                 {role: 'user', content: query.trim()},
             ],
             temperature: 0,
@@ -1240,7 +1245,7 @@ async function callAzure(query: string, from: string, to: string): Promise<Trans
 /**
  * Google 免费网页接口（client=gtx）：无需密钥。Web 端实测返回 ACAO，可直连
  */
-async function callGoogleFree(query: string, from: string, to: string): Promise<TranslationResult> {
+async function callGoogleFreeSingle(query: string, from: string, to: string): Promise<TranslationResult> {
     const params = new URLSearchParams({
         client: 'gtx',
         sl: from === 'auto' ? 'auto' : (GOOGLE_LANG_MAP[from] || from),
@@ -1263,11 +1268,26 @@ async function callGoogleFree(query: string, from: string, to: string): Promise<
     return { success: true, explains: text, phonetic: '', pronunciation: getPronunciationUrlSync(query) };
 }
 
+async function callGoogleFree(query: string, from: string, to: string, splitLong = false): Promise<TranslationResult> {
+    if (!splitLong) return callGoogleFreeSingle(query, from, to);
+    const chunks = splitTranslationText(query, 450);
+    if (chunks.length <= 1) return callGoogleFreeSingle(query, from, to);
+    const translated: string[] = [];
+    for (let i = 0; i < chunks.length; i++) {
+        const result = await callGoogleFreeSingle(chunks[i], from, to);
+        if (!result.success) {
+            return { ...result, errorMsg: `Google 第 ${i + 1}/${chunks.length} 段翻译失败：${result.errorMsg || '未知错误'}` };
+        }
+        translated.push(result.explains || '');
+    }
+    return { success: true, explains: translated.join(query.includes('\n') ? '\n' : ' '), phonetic: '' };
+}
+
 // MyMemory 免费公开 API（mymemory.translated.net）：官方公开接口、无需 key、匿名有每日额度；
 // 国内可直连且返回 ACAO:*，作为免费降级链的国内外通用兜底
 const MYMEMORY_LANG_MAP: Record<string, string> = { zh: 'zh-CN', en: 'en-US', ja: 'ja-JP', ru: 'ru-RU', es: 'es-ES', fr: 'fr-FR' };
 
-async function callMyMemory(query: string, from: string, to: string): Promise<TranslationResult> {
+async function callMyMemorySingle(query: string, from: string, to: string): Promise<TranslationResult> {
     // MyMemory 不支持源语言 auto：含日韩/汉字按中文处理，否则按英文（兜底引擎只服务常见路径）
     const guessed = /[぀-ヿ㐀-䶿一-鿿]/.test(query) ? 'zh' : 'en';
     const source = MYMEMORY_LANG_MAP[from === 'auto' ? guessed : from] || 'en-US';
@@ -1293,6 +1313,22 @@ async function callMyMemory(query: string, from: string, to: string): Promise<Tr
         return { success: false, errorMsg: 'MyMemory 未返回译文' };
     }
     return { success: true, explains: text, phonetic: '', pronunciation: getPronunciationUrlSync(query) };
+}
+
+async function callMyMemory(query: string, from: string, to: string, splitLong = false): Promise<TranslationResult> {
+    // MyMemory 官方 q 参数硬上限 500 字符，仅内置免费兜底调用按 450 自然分段后合并。
+    if (!splitLong) return callMyMemorySingle(query, from, to);
+    const chunks = splitTranslationText(query, 450);
+    if (chunks.length <= 1) return callMyMemorySingle(query, from, to);
+    const translated: string[] = [];
+    for (let i = 0; i < chunks.length; i++) {
+        const result = await callMyMemorySingle(chunks[i], from, to);
+        if (!result.success) {
+            return { ...result, errorMsg: `MyMemory 第 ${i + 1}/${chunks.length} 段翻译失败：${result.errorMsg || '未知错误'}` };
+        }
+        translated.push(result.explains || '');
+    }
+    return { success: true, explains: translated.join(query.includes('\n') ? '\n' : ' '), phonetic: '' };
 }
 
 // 微软网页免费接口（Edge 通道）的令牌缓存：JWT 有效期约 10 分钟，提前 1 分钟刷新
@@ -1683,6 +1719,7 @@ async function translateWithPlatformOnce(
         success: false,
         errorMsg: '所有可用翻译引擎均失败'
     };
+    const attemptErrors: string[] = [];
 
     for (const currentPlatform of chain) {
         if (getTranslationEngine(currentPlatform)?.kind === 'llm' && !getTranslationApiKey(currentPlatform).key.trim()) {
@@ -1716,6 +1753,10 @@ async function translateWithPlatformOnce(
                 }
             }
         }
+
+        const isBuiltinFreeCall = usingBuiltinKey
+            && isFreeTranslationPlatform(currentPlatform)
+            && !useWordsStore().getApiKey(currentPlatform)?.appkey?.trim();
 
         // 实际发起翻译请求（封装为内部函数，便于统一在成功后计数）
         const doTranslate = async (): Promise<TranslationResult> => {
@@ -1849,14 +1890,14 @@ async function translateWithPlatformOnce(
                 case 'google':
                     console.log('调用Google免费接口')
                     {
-                        const r = await callGoogleFree(query, from, to);
+                        const r = await callGoogleFree(query, from, to, isBuiltinFreeCall);
                         setCachedTranslation(query, currentPlatform, from, to, r);
                         return r;
                     }
                 case 'mymemory':
                     console.log('调用MyMemory免费接口')
                     {
-                        const r = await callMyMemory(query, from, to);
+                        const r = await callMyMemory(query, from, to, isBuiltinFreeCall);
                         setCachedTranslation(query, currentPlatform, from, to, r);
                         return r;
                     }
@@ -1870,7 +1911,7 @@ async function translateWithPlatformOnce(
                 case 'bilibili':
                     console.log('调用B站Index-Translate')
                     {
-                        const r = await callBilibili(query, from, to);
+                        const r = await callBilibili(query, from, to, isBuiltinFreeCall);
                         setCachedTranslation(query, currentPlatform, from, to, r);
                         return r;
                     }
@@ -1949,7 +1990,8 @@ async function translateWithPlatformOnce(
         try {
             // 单引擎超时：悬挂请求不能卡死整条降级链（catch 里会被转成「翻译超时」并继续降级）；
             // LLM 引擎要生成结构化 JSON，放宽到 30s
-            const engineTimeoutMs = LLM_TRANSLATE_PLATFORMS.has(currentPlatform) ? 30000 : 12000;
+            const isLongBilibili = currentPlatform === 'bilibili' && isBuiltinFreeCall && query.trim().length > 120;
+            const engineTimeoutMs = isLongBilibili ? 45000 : LLM_TRANSLATE_PLATFORMS.has(currentPlatform) ? 30000 : 12000;
             const result = await withTranslateTimeout(doTranslate(), engineTimeoutMs, `${currentPlatform} 翻译超时`);
             lastResult = result;
 
@@ -1967,6 +2009,7 @@ async function translateWithPlatformOnce(
                 markBuiltinQuotaExhausted(currentPlatform);
             }
 
+            attemptErrors.push(`${currentPlatform}: ${(result.errorMsg || '未知错误').slice(0, 90)}`);
             if (options.connectionTest || !shouldFallback(result)) {
                 // 配置测试及非可降级错误都直接返回当前引擎结果
                 return result;
@@ -1992,12 +2035,14 @@ async function translateWithPlatformOnce(
                 success: false,
                 errorMsg: friendlyMsg
             };
+            attemptErrors.push(`${currentPlatform}: ${friendlyMsg.slice(0, 90)}`);
         }
     }
 
     // 链式降级全部失败，返回最后结果（多引擎尝试时附带链信息）
     if (!lastResult.success && chain.length > 1 && !lastResult.errorMsg?.includes('自动降级')) {
-        lastResult.errorMsg = `[${chain.join(' → ')} 自动降级均失败] ${lastResult.errorMsg}`;
+        const details = attemptErrors.length ? attemptErrors.join('；') : lastResult.errorMsg;
+        lastResult.errorMsg = `[${chain.join(' → ')} 自动降级均失败] ${details}`.slice(0, 900);
     }
     return lastResult;
 }
