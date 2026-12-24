@@ -550,6 +550,61 @@ describe('MiniProgramTtsAdapter 代际作废与提示降噪', () => {
     expect(manifest[hashAudioCacheKey('hello')]?.filePath).toBe('saved://tmp://audio.mp3')
   })
 
+  it('同词重播等待在途缓存下载：落盘后播本地文件，不重新在线流媒体', async () => {
+    let pendingSuccess: ((res: any) => void) | null = null
+    uniMock.downloadFile = vi.fn(({ success }: any) => { pendingSuccess = success })
+    const url = 'https://dict.youdao.com/dictvoice?audio=repeatword&type=2'
+    const first = getTtsAdapter().playAudio(url)
+    await vi.advanceTimersByTimeAsync(0)
+    audioInstances[0].trigger('ended')
+    await first
+    await vi.advanceTimersByTimeAsync(0) // 播完后排队补缓存（挂起中）
+    expect(uniMock.downloadFile).toHaveBeenCalledTimes(1)
+
+    const second = getTtsAdapter().playAudio(url, { waitCache: true })
+    await vi.advanceTimersByTimeAsync(0)
+    // 等缓存落盘期间不新建在线播放实例，弱网不与下载抢带宽
+    expect(audioInstances).toHaveLength(1)
+
+    pendingSuccess!({ statusCode: 200, tempFilePath: 'tmp://repeat.mp3' })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(audioInstances).toHaveLength(2)
+    expect(audioInstances[1].src).toBe('saved://tmp://repeat.mp3')
+    expect(uniMock.downloadFile).toHaveBeenCalledTimes(1)
+    audioInstances[1].trigger('ended')
+    await expect(second).resolves.toBeUndefined()
+  })
+
+  it('waitCache 无在途缓存任务时立即走在线播放，不阻塞', async () => {
+    const url = 'https://dict.youdao.com/dictvoice?audio=nowait&type=2'
+    const p = getTtsAdapter().playAudio(url, { waitCache: true })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(audioInstances).toHaveLength(1)
+    expect(audioInstances[0].src).toBe(url)
+    audioInstances[0].trigger('ended')
+    await expect(p).resolves.toBeUndefined()
+  })
+
+  it('downloadFile 弱网挂起超时：abort 并放行队列，不卡住后续预取', async () => {
+    const abort = vi.fn()
+    const urls: string[] = []
+    uniMock.downloadFile = vi.fn(({ url }: any) => { urls.push(url); return { abort } })
+    const urlA = 'https://dict.youdao.com/dictvoice?audio=stuck&type=2'
+    const urlB = 'https://dict.youdao.com/dictvoice?audio=nextword&type=2'
+    getTtsAdapter().prefetchAudio?.(urlA)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(urls).toHaveLength(1)
+
+    await vi.advanceTimersByTimeAsync(8000) // 下载超时 abort
+    expect(abort).toHaveBeenCalledTimes(1)
+    expect(storage.get('slowlyrecord_audio_cache_manifest') ?? {}).toEqual({})
+
+    getTtsAdapter().prefetchAudio?.(urlB)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(urls).toHaveLength(2)
+    expect(urls[1]).toContain('nextword')
+  })
+
   it('预取单飞：多个不同词同时预取时最多 1 个下载进行中，完成后再放行新的预取', async () => {
     const pendingDownloads: Array<(res: any) => void> = []
     uniMock.downloadFile = vi.fn(({ success }: any) => { pendingDownloads.push(success) })

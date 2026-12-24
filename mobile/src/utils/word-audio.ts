@@ -29,6 +29,8 @@ export interface SpeakWordOptions {
   speechBankId?: string
   /** 播放语速（0.5–2.0），专注模式语速设置经此透传到底层播放器 */
   rate?: number
+  /** 同词重播等待缓存：本词缓存正在下载时等它落盘后播本地文件，避免弱网下再次在线流媒体卡顿 */
+  waitCache?: boolean
 }
 
 /** 发言代次：每次 speakWord/stopSpeaking 自增 */
@@ -171,7 +173,10 @@ export function speakWord(word: string, options: SpeakWordOptions = {}): void {
     // 代际丢弃：加载/回退完成前已切词（新的 speakWord 或 stopSpeaking）则不再播
     if (seq !== speakSeq) return
     // 回退全程静默：中途单个音源失败不弹提示，全链失败才由末尾统一节流提示
-    tts.playAudio(urls[urlIndex], { silent: true, rate: options.rate }).then(
+    const playOptions = options.waitCache
+      ? { silent: true, rate: options.rate, waitCache: true }
+      : { silent: true, rate: options.rate }
+    tts.playAudio(urls[urlIndex], playOptions).then(
       () => {
         if (seq !== speakSeq) return
         // 记录本次成功的引擎，让后续发音沿用同一嗓音（见 orderUrlsByEnginePref）

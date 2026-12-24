@@ -347,6 +347,43 @@ describe('ListenPlayer', () => {
     expect(onFinished).toHaveBeenCalledTimes(1)
   })
 
+  it('发音遍数 >1 时首遍不预取下一词，末遍才预取且重播带 waitCache', async () => {
+    const waits: Array<boolean | undefined> = []
+    const prefetched: string[] = []
+    const resolvers: Array<() => void> = []
+    const player: WordAudioPlayer = {
+      playAudio: (_url, options) => {
+        waits.push(options?.waitCache)
+        return new Promise<void>(resolve => { resolvers.push(resolve) })
+      },
+      prefetchAudio: (url) => { prefetched.push(url) },
+    }
+    const onFinished = vi.fn()
+    const p = new ListenPlayer(['apple', 'banana'], player, () => 1000, { onFinished }, 'en', () => 1, () => 2)
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(waits).toEqual([undefined])
+    expect(prefetched).toHaveLength(0) // 首遍不预取，弱网带宽留给当前词
+
+    resolvers.shift()!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(waits).toEqual([undefined, true]) // 重播等本词缓存落盘后播本地文件
+    expect(prefetched).toHaveLength(1)
+    expect(prefetched[0]).toContain('banana')
+
+    resolvers.shift()!()
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(waits).toEqual([undefined, true, undefined]) // banana 首遍
+    resolvers.shift()!()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(waits).toEqual([undefined, true, undefined, true]) // banana 末遍同样等缓存
+    expect(prefetched).toHaveLength(1) // 已到末词，无下一词可预取
+    resolvers.shift()!()
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(onFinished).toHaveBeenCalledTimes(1)
+  })
+
   it('语速通过 playAudio options 透传到底层播放器', async () => {
     const rates: (number | undefined)[] = []
     const player: WordAudioPlayer = {

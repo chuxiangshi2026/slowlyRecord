@@ -435,6 +435,8 @@ export interface PlayAudioOptions {
   silent?: boolean
   /** 播放语速（0.5–2.0，超出范围自动钳制；低版本基础库不支持 playbackRate 时静默忽略） */
   rate?: number
+  /** 同词重播等待缓存：同音源正在后台缓存下载时等它落盘后播本地文件，避免弱网下再次在线流媒体卡顿 */
+  waitCache?: boolean
 }
 
 export interface TtsAdapter {
@@ -445,6 +447,8 @@ export interface TtsAdapter {
   prefetchAudio?(url: string): void
   /** 查询某音源地址是否已有本地缓存（可选实现）：命中时调用方可优先播缓存，离线/弱网即时发音 */
   getCachedPath?(url: string): string | null
+  /** 等待某音源正在进行的缓存下载完成（可选实现）：无在途下载时立即返回 null，不阻塞正常切词 */
+  waitForCachedPath?(url: string): Promise<string | null>
 }
 
 // ---------- 音频本地缓存（纯函数部分，便于单测）----------
@@ -555,6 +559,22 @@ const AUDIO_PLAY_TIMEOUT = 15000
 const AUDIO_MAX_RETRY = 2
 /** 重试基础间隔（毫秒），第 N 次重试等待 N 倍间隔 */
 const AUDIO_RETRY_BASE_DELAY = 400
+/** 单次缓存下载超时：弱网挂起的下载必须及时放弃并 abort，否则会卡住整条缓存队列 */
+const AUDIO_DOWNLOAD_TIMEOUT = 8000
+/** 预取队列上限：连续切词堆积时丢弃新的预取，避免弱网下积压过期下载 */
+const AUDIO_PREFETCH_QUEUE_MAX = 8
+/** 重播等待缓存的上限：超时先走在线兜底，不把播放卡死 */
+const AUDIO_WAIT_CACHE_TIMEOUT = 9000
+
+/** 待执行的缓存下载（全局串行，同一时间只跑一个） */
+interface CacheDownloadItem {
+  url: string
+  key: string
+  front: boolean
+  task: Promise<string | null>
+  resolve: (path: string | null) => void
+}
+
 /** 播放失败 toast 的最小间隔，避免连续弹窗 */
 const AUDIO_FAIL_TOAST_INTERVAL = 3000
 
@@ -571,10 +591,11 @@ class MiniProgramTtsAdapter implements TtsAdapter {
   private lastQuotaToastAt = 0
   /** 播放代次：每次 playAudio/stop 自增，旧代次的待重试与回调一律作废，防止过期音频抢跑 */
   private generation = 0
-  /** 进行中的缓存下载（按 key 去重）：播放补缓存与预取撞车时只下载一次 */
-  private inflightDownloads = new Set<string>()
-  /** 预取单飞锁：同一时间最多 1 个预取下载，避免弱网下多个预取与当前流媒体播放抢带宽 */
-  private prefetchInFlight = false
+  /** 正在下载/排队中的缓存任务（按 key 去重，含排队）：播放补缓存、预取与重播等待共享同一任务 */
+  private cacheTasks = new Map<string, Promise<string | null>>()
+  /** 缓存下载队列：全局串行，同一时间最多 1 个下载，避免弱网下多个下载与流媒体播放抢带宽 */
+  private downloadQueue: CacheDownloadItem[] = []
+  private downloadRunning = false
   /** 清单上次持久化时间：缓存命中刷新 lastUsed 是高频操作，同步写存储会卡 UI 线程，做节流 */
   private lastManifestPersistAt = 0
 
@@ -597,7 +618,17 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     // 命中本地缓存则直接播本地路径，弱网也能即时发音
     const cacheWord = parseAudioCacheWord(url)
     const cacheKey = cacheWord ? hashAudioCacheKey(cacheWord) : null
-    const cachedPath = cacheKey ? this.readCachePath(cacheKey) : null
+    let cachedPath = cacheKey ? this.readCachePath(cacheKey) : null
+    // 同词重播：若本词缓存正在后台下载，先停旧音并等它落盘后播本地文件（不再并发在线流媒体抢带宽）
+    if (!cachedPath && cacheKey && options?.waitCache) {
+      if (this.innerAudio) {
+        try { this.innerAudio.stop() } catch { /* ignore */ }
+        try { this.innerAudio.destroy?.() } catch { /* ignore */ }
+        this.innerAudio = null
+      }
+      cachedPath = await this.waitForCachedPath(url)
+      if (generation !== this.generation) throw new Error('stale audio play aborted')
+    }
     const targetUrl = cachedPath || url
 
     let lastErr: any = null
@@ -608,9 +639,9 @@ class MiniProgramTtsAdapter implements TtsAdapter {
       if (generation !== this.generation) throw lastErr ?? new Error('stale audio play aborted')
       try {
         await this.playOnce(targetUrl, options?.rate, resumeAt)
-        // 播放成功后后台补齐本地缓存（仅在线地址命中且本地无缓存时）
+        // 播放成功后排队补齐本地缓存（仅在线地址命中且本地无缓存时；插队优先，重播等待它落盘）
         if (!cachedPath && cacheKey) {
-          this.downloadAndCache(url, cacheKey).catch(() => { /* 缓存失败静默 */ })
+          this.enqueueCacheDownload(url, cacheKey, true)
         }
         return
       } catch (e: any) {
@@ -633,7 +664,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     throw lastErr
   }
 
-  /** 预取音频：本地缓存缺失时后台下载落盘，下次 playAudio 命中缓存即可即时发音；预取全局单飞，不堆积过期任务 */
+  /** 预取音频：本地缓存缺失时排队后台下载落盘，下次/重播 playAudio 命中缓存即可即时发音；全局串行不并发抢带宽 */
   prefetchAudio(url: string): void {
     const word = parseAudioCacheWord(url)
     if (!word) return
@@ -643,11 +674,9 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     } catch {
       return
     }
-    if (this.prefetchInFlight) return
-    this.prefetchInFlight = true
-    this.downloadAndCache(url, key)
-      .catch(() => { /* 预取失败静默，播放时仍走在线地址 */ })
-      .finally(() => { this.prefetchInFlight = false })
+    if (this.cacheTasks.has(key)) return
+    if (this.downloadQueue.length >= AUDIO_PREFETCH_QUEUE_MAX) return
+    this.enqueueCacheDownload(url, key, false)
   }
 
   /** 查询音源地址的本地缓存路径（命中即离线可播）；任何异常返回 null */
@@ -659,6 +688,40 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     } catch {
       return null
     }
+  }
+
+  /**
+   * 等待某音源正在进行的缓存下载完成并返回本地路径；无在途任务时立即返回 null（不阻塞正常切词）。
+   * 最多等 AUDIO_WAIT_CACHE_TIMEOUT，超时返回 null 由调用方走在线兜底。
+   */
+  waitForCachedPath(url: string): Promise<string | null> {
+    let key = ''
+    try {
+      const word = parseAudioCacheWord(url)
+      if (!word) return Promise.resolve(null)
+      key = hashAudioCacheKey(word)
+      const hit = this.readCachePath(key)
+      if (hit) return Promise.resolve(hit)
+    } catch {
+      return Promise.resolve(null)
+    }
+    const task = this.cacheTasks.get(key)
+    if (!task) return Promise.resolve(null)
+    return new Promise<string | null>((resolve) => {
+      let settled = false
+      const timer = setTimeout(() => {
+        if (settled) return
+        settled = true
+        try { resolve(this.readCachePath(key)) } catch { resolve(null) }
+      }, AUDIO_WAIT_CACHE_TIMEOUT)
+      const done = (path: string | null) => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        try { resolve(path || this.readCachePath(key)) } catch { resolve(path) }
+      }
+      task.then(done, () => done(null))
+    })
   }
 
   /** 单次播放：出错或「长时间无进展」视为失败，由上层决定是否重试（可带断点续播） */
@@ -765,27 +828,42 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     }
   }
 
-  /** 下载在线音频并保存为本地持久文件，全部容错：失败静默返回，不影响发音；同 key 并发去重 */
-  private async downloadAndCache(url: string, key: string): Promise<void> {
-    if (this.inflightDownloads.has(key)) return
-    this.inflightDownloads.add(key)
-    try {
-      const tempFilePath = await new Promise<string>((resolve, reject) => {
-        uni.downloadFile({
-          url,
-          success: (res: any) => {
-            if (res && res.statusCode >= 200 && res.statusCode < 300 && res.tempFilePath) {
-              resolve(res.tempFilePath)
-            } else {
-              reject(new Error(`downloadFile status ${res?.statusCode}`))
-            }
-          },
-          fail: reject,
-        })
+  /** 排队缓存下载：按 key 去重共享同一任务；front=true 插队（播放补缓存优先于后续预取） */
+  private enqueueCacheDownload(url: string, key: string, front: boolean): Promise<string | null> {
+    const existing = this.cacheTasks.get(key)
+    if (existing) return existing
+    let resolveTask!: (path: string | null) => void
+    const task = new Promise<string | null>((resolve) => { resolveTask = resolve })
+    this.cacheTasks.set(key, task)
+    const item: CacheDownloadItem = { url, key, front, task, resolve: resolveTask }
+    if (front) this.downloadQueue.unshift(item)
+    else this.downloadQueue.push(item)
+    this.pumpDownloadQueue()
+    return task
+  }
+
+  /** 串行泵：同一时间只跑 1 个缓存下载，完成后再放行下一个（弱网不与流媒体抢带宽） */
+  private pumpDownloadQueue(): void {
+    if (this.downloadRunning) return
+    const item = this.downloadQueue.shift()
+    if (!item) return
+    this.downloadRunning = true
+    this.downloadAndCache(item.url, item.key)
+      .then(path => item.resolve(path), () => item.resolve(null))
+      .finally(() => {
+        if (this.cacheTasks.get(item.key) === item.task) this.cacheTasks.delete(item.key)
+        this.downloadRunning = false
+        this.pumpDownloadQueue()
       })
+  }
+
+  /** 下载在线音频并保存为本地持久文件，全部容错：失败静默返回 null，不影响发音；返回本地路径供重播等待 */
+  private async downloadAndCache(url: string, key: string): Promise<string | null> {
+    try {
+      const tempFilePath = await this.downloadFileWithTimeout(url)
 
       const savedFilePath = await this.saveFileLocal(tempFilePath)
-      if (!savedFilePath) return
+      if (!savedFilePath) return null
 
       this.toastQuotaIfHigh()
       const fileSize = await this.localFileSize(savedFilePath)
@@ -803,11 +881,45 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         this.removeSavedFile(item.filePath)
       }
       this.persistManifest()
+      return savedFilePath
     } catch {
       // 缓存失败静默，下次播放仍走在线地址
-    } finally {
-      this.inflightDownloads.delete(key)
+      return null
     }
+  }
+
+  /** 下载临时文件（带超时与 abort）：弱网悬挂不得卡住整条缓存队列 */
+  private downloadFileWithTimeout(url: string): Promise<string> {
+    return new Promise<string>((resolve, reject) => {
+      let settled = false
+      let task: any = null
+      const finish = (err: any, path?: string) => {
+        if (settled) return
+        settled = true
+        clearTimeout(timer)
+        if (err) reject(err)
+        else resolve(path as string)
+      }
+      const timer = setTimeout(() => {
+        try { task?.abort?.() } catch { /* ignore */ }
+        finish(new Error('audio download timeout'))
+      }, AUDIO_DOWNLOAD_TIMEOUT)
+      try {
+        task = uni.downloadFile({
+          url,
+          success: (res: any) => {
+            if (res && res.statusCode >= 200 && res.statusCode < 300 && res.tempFilePath) {
+              finish(null, res.tempFilePath)
+            } else {
+              finish(new Error(`downloadFile status ${res?.statusCode}`))
+            }
+          },
+          fail: (err: any) => finish(err instanceof Error ? err : new Error(err?.errMsg || 'downloadFile fail')),
+        })
+      } catch (e) {
+        finish(e)
+      }
+    })
   }
 
   /** 保存临时文件为持久文件：优先 FileSystemManager.saveFile，缺失时回退 uni.saveFile（兼容抖音/微信差异），均失败返回 null */

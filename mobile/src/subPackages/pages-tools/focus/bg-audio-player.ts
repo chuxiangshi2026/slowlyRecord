@@ -93,6 +93,7 @@ export class BackgroundWordPlayer {
     private readonly remote: BgRemoteCallbacks = {},
     private readonly prefetchFn?: (url: string) => void,
     private readonly getCachedPathFn?: (url: string) => string | null,
+    private readonly waitCachedPathFn?: (url: string) => Promise<string | null>,
   ) {
     try {
       this.bg = (uni as any).getBackgroundAudioManager()
@@ -369,7 +370,7 @@ export class BackgroundWordPlayer {
     write('epname', meta?.epname)
   }
 
-  playAudio(url: string, options?: { rate?: number }): Promise<void> {
+  playAudio(url: string, options?: { rate?: number; waitCache?: boolean }): Promise<void> {
     const bg = this.bg
     if (!bg) return Promise.reject(new Error('background audio unavailable'))
     if (typeof url !== 'string' || !url) return Promise.reject(new Error('empty audio url'))
@@ -382,46 +383,65 @@ export class BackgroundWordPlayer {
       this.pending = p
       p.timer = setTimeout(() => this.failStalled(p), BG_START_TIMEOUT)
       this.started = false
-      try {
-        // 先把当前词元数据（title 英文单词）写好再换源；不读 bg.title 判断，避免系统清空后被兜底标题覆盖
-        this.applyNowPlaying()
-        // 命中本地缓存就播本地文件，弱网切词也能即时发音；只有在线地址才走网络加载
-        let cachedPath = ''
-        try { cachedPath = this.getCachedPathFn?.(url) || '' } catch { cachedPath = '' }
-        const targetUrl = cachedPath || url
-        // 仅当当前音频已真正可播且确为暂停状态时才能原位 play() 续播；
-        // 弱网加载中暂停/卡顿超时后的源不可续播，必须重设 src（否则会一直无声挂到看门狗超时）
-        const resumingSame = this.paused && this.resumable && !this.ended && this.currentUrl === targetUrl && typeof bg.play === 'function'
-        if (resumingSame) {
-          // 暂停后恢复同一词：继续当前进度，不重设 src（部分基础库重复赋同一 src 不会自动起播）
-          try { bg.play() } catch {
-            this.currentUrl = ''
-            this.resumable = false
-            this.applyNowPlaying()
-            bg.src = targetUrl
-          }
-        } else {
-          this.currentUrl = targetUrl
-          this.ended = false
+      let cachedPath = ''
+      try { cachedPath = this.getCachedPathFn?.(url) || '' } catch { cachedPath = '' }
+      if (cachedPath || !options?.waitCache || !this.waitCachedPathFn) {
+        this.beginPlay(url, cachedPath, p)
+        return
+      }
+      // 同词重播：缓存下载还在途时先等它落盘，再播本地文件，避免弱网下再次在线流媒体卡顿
+      let wait: Promise<string | null>
+      try { wait = this.waitCachedPathFn(url) } catch { wait = Promise.resolve(null) }
+      const settle = (path: string | null) => this.beginPlay(url, path || '', p)
+      wait.then(settle, () => settle(null))
+    })
+  }
+
+  /** 真正换源起播；等待缓存期间已被新播放/停止取代（pending 不再是本次）则直接放弃 */
+  private beginPlay(url: string, cachedPath: string, p: { gen: number; timer: ReturnType<typeof setTimeout> }): void {
+    if (this.pending !== p) return
+    const bg = this.bg
+    if (!bg) {
+      this.settleErr(new Error('background audio unavailable'))
+      return
+    }
+    try {
+      // 先把当前词元数据（title 英文单词）写好再换源；不读 bg.title 判断，避免系统清空后被兜底标题覆盖
+      this.applyNowPlaying()
+      // 命中本地缓存就播本地文件，弱网切词也能即时发音；只有在线地址才走网络加载
+      const targetUrl = cachedPath || url
+      // 仅当当前音频已真正可播且确为暂停状态时才能原位 play() 续播；
+      // 弱网加载中暂停/卡顿超时后的源不可续播，必须重设 src（否则会一直无声挂到看门狗超时）
+      const resumingSame = this.paused && this.resumable && !this.ended && this.currentUrl === targetUrl && typeof bg.play === 'function'
+      if (resumingSame) {
+        // 暂停后恢复同一词：继续当前进度，不重设 src（部分基础库重复赋同一 src 不会自动起播）
+        try { bg.play() } catch {
+          this.currentUrl = ''
           this.resumable = false
-          this.waiting = false
-          // 换 src 会让原生旧音源异步补发 onPause/onStop：用短窗口过滤回声，避免把新连播链误暂停
-          this.srcSwitchAt = Date.now()
           this.applyNowPlaying()
           bg.src = targetUrl
         }
-        this.paused = false
-        this.waiting = false
-        // 在线播放不在起播时并行下载同一地址（弱网会与流式播放抢带宽导致卡住），
-        // 记下在线地址，正常播完后在 onEnded 再补缓存
-        this.lastOnlineUrl = cachedPath ? '' : url
-      } catch (e) {
-        this.currentUrl = ''
+      } else {
+        this.currentUrl = targetUrl
+        this.ended = false
         this.resumable = false
-        this.lastOnlineUrl = ''
-        this.settleErr(e)
+        this.waiting = false
+        // 换 src 会让原生旧音源异步补发 onPause/onStop：用短窗口过滤回声，避免把新连播链误暂停
+        this.srcSwitchAt = Date.now()
+        this.applyNowPlaying()
+        bg.src = targetUrl
       }
-    })
+      this.paused = false
+      this.waiting = false
+      // 在线播放不在起播时并行下载同一地址（弱网会与流式播放抢带宽导致卡住），
+      // 记下在线地址，正常播完后在 onEnded 再补缓存
+      this.lastOnlineUrl = cachedPath ? '' : url
+    } catch (e) {
+      this.currentUrl = ''
+      this.resumable = false
+      this.lastOnlineUrl = ''
+      this.settleErr(e)
+    }
   }
 
   stop(): void {

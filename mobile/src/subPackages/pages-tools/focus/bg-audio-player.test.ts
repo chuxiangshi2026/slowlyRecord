@@ -397,6 +397,56 @@ describe('BackgroundWordPlayer 本地缓存', () => {
     expect(prefetch).toHaveBeenCalledWith('https://a/online.mp3')
   })
 
+  it('同词重播等待在途缓存下载：落盘后播本地文件', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))
+    const { bg, state, emit } = createBgMock()
+    vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
+    let resolveWait!: (path: string | null) => void
+    const wait = vi.fn(() => new Promise<string | null>(r => { resolveWait = r }))
+    const player = new BackgroundWordPlayer({}, undefined, () => null, wait)
+
+    const p = player.playAudio('https://a/apple.mp3', { waitCache: true })
+    p.catch(() => {})
+    expect(wait).toHaveBeenCalledWith('https://a/apple.mp3')
+    expect(state.srcSets).toBe(0) // 等待缓存期间不换源起播
+
+    resolveWait('/data/tts/apple.mp3')
+    await vi.advanceTimersByTimeAsync(0)
+    expect(state.srcSets).toBe(1)
+    expect(state.src).toBe('/data/tts/apple.mp3')
+    emit('ended')
+    await expect(p).resolves.toBeUndefined()
+  })
+
+  it('等待缓存期间被新播放取代：旧 Promise 落定为失败，不悬挂', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))
+    const { bg, state, emit } = createBgMock()
+    vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
+    let resolveWait!: (path: string | null) => void
+    const player = new BackgroundWordPlayer(
+      {},
+      undefined,
+      () => null,
+      () => new Promise<string | null>(r => { resolveWait = r }),
+    )
+
+    const p1 = player.playAudio('https://a/apple.mp3', { waitCache: true })
+    const assertion = expect(p1).rejects.toThrow('superseded')
+    const p2 = player.playAudio('https://a/banana.mp3')
+    p2.catch(() => {})
+    expect(state.src).toBe('https://a/banana.mp3')
+
+    resolveWait('/data/tts/apple.mp3')
+    await vi.advanceTimersByTimeAsync(0)
+    await assertion
+    // 迟到的缓存结果不得覆盖新播放
+    expect(state.src).toBe('https://a/banana.mp3')
+    emit('ended')
+    await expect(p2).resolves.toBeUndefined()
+  })
+
   it('缓存命中后暂停再恢复同一词，直接 play() 且不重设 src', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))

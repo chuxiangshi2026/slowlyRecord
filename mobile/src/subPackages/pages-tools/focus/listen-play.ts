@@ -9,7 +9,7 @@ import { getActiveLanguage, type LanguageCode } from '@/utils/language'
 export { buildWordAudioUrls }
 
 export interface WordAudioPlayer {
-  playAudio(url: string, options?: { rate?: number }): Promise<void>
+  playAudio(url: string, options?: { rate?: number; waitCache?: boolean }): Promise<void>
   prefetchAudio?(url: string): void
 }
 
@@ -53,6 +53,8 @@ export class ListenPlayer {
   private consecutiveWordErrors = 0
   /** 后台连续失败后进入「原地重试」：只重播当前词，不再跳词把队列刷空 */
   private bgRetrying = false
+  /** 发音遍数 >1 时延后到末遍才预取的下一词首选音源 */
+  private nextPrefetchUrl = ''
 
   constructor(
     private readonly words: string[],
@@ -184,25 +186,36 @@ export class ListenPlayer {
     // 预取下一个词的首选音源（弱网只提前 1 词，避免并发下载抢占正在播放的音频带宽）
     const nextIndex = this.index + 1
     const nextWord = this.words[nextIndex]
-    if (nextWord) {
-      const nextUrl = buildPlayUrls(nextWord, this.language, this.speechBankIds[nextIndex])[0]
-      if (nextUrl) this.player.prefetchAudio?.(nextUrl)
+    if (!nextWord) return
+    const nextUrl = buildPlayUrls(nextWord, this.language, this.speechBankIds[nextIndex])[0]
+    if (!nextUrl) return
+    if (this.repeatLeft > 1) {
+      // 还要重播：首遍期间不预取，把弱网带宽留给当前词，末遍开始前再预取下一词
+      this.nextPrefetchUrl = nextUrl
+      return
     }
+    this.player.prefetchAudio?.(nextUrl)
   }
 
-  private playWithFallback(urls: string[], urlIndex: number, session: number): void {
+  private playWithFallback(urls: string[], urlIndex: number, session: number, waitCache = false): void {
     if (session !== this.session || !this.playing) return
-    this.player.playAudio(urls[urlIndex], { rate: this.getRate() }).then(
+    const options = waitCache ? { rate: this.getRate(), waitCache: true } : { rate: this.getRate() }
+    this.player.playAudio(urls[urlIndex], options).then(
       () => {
         if (session !== this.session || !this.playing) return
         if (this.stage === 'word') {
           this.consecutiveWordErrors = 0
           this.bgRetrying = false
         }
-        // 遍数未完：同词重播一遍（音频已命中本地缓存，重播无网络开销）
+        // 遍数未完：同词重播一遍（末遍前预取下一词；重播等本词缓存落盘后播本地文件，弱网不重新在线流媒体）
         if (this.stage === 'word' && this.repeatLeft > 1) {
           this.repeatLeft--
-          this.playWithFallback(urls, 0, session)
+          if (this.repeatLeft <= 1 && this.nextPrefetchUrl) {
+            const nextUrl = this.nextPrefetchUrl
+            this.nextPrefetchUrl = ''
+            this.player.prefetchAudio?.(nextUrl)
+          }
+          this.playWithFallback(urls, 0, session, true)
           return
         }
         // 单词读完轮到释义：逐段连读中文翻译，全部读完再进入词间停顿

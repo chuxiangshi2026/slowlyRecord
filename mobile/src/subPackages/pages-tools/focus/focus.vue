@@ -590,7 +590,7 @@ function markAutoRemember() {
 }
 
 // ========== 发音（全局统一入口：播前停旧音、代际防抢跑、预取下一词） ==========
-function playCurrent(userInitiated = false, repeatLeft = settings.value.repeatCount) {
+function playCurrent(userInitiated = false, repeatLeft = settings.value.repeatCount, waitCache = userInitiated) {
   const word = currentWord.value
   if (!word?.word) return
   played.value = true
@@ -598,6 +598,8 @@ function playCurrent(userInitiated = false, repeatLeft = settings.value.repeatCo
   speakWord(word.word, {
     userInitiated,
     rate: settings.value.speechRate,
+    // 重播/手动重发同一词时等待本词缓存落盘播本地文件，弱网下不再并发在线流媒体导致卡顿
+    waitCache,
     // 口语句库词条优先播放预合成连读录音（含连读/弱读），失败回退在线 TTS
     speechBankId: word.speechBankId,
     // 还有重播遍数时不预取下一词（重播直接命中本次音频缓存）
@@ -606,15 +608,15 @@ function playCurrent(userInitiated = false, repeatLeft = settings.value.repeatCo
     onEnded: () => {
       if (!isLastRepeat) {
         // 遍数未完：同词重播（切词/停止会作废旧代次，此回调不再触发）
-        playCurrent(false, repeatLeft - 1)
+        playCurrent(false, repeatLeft - 1, true)
       } else if (settings.value.autoPlay) {
         // 自动发音开启时，发音自然播完即切下一个并继续发音（自动连播）
         advanceByAudio()
       }
     }
   })
-  // 再往后两个词也提前缓存（适配器按本地缓存去重），弱网连播不卡发音
-  prefetchWords(wordList.value.slice(currentIndex.value + 2, currentIndex.value + 4))
+  // 再往后两个词也提前缓存（适配器按本地缓存去重），弱网连播不卡发音；重播遍数未完时先让出带宽
+  if (isLastRepeat) prefetchWords(wordList.value.slice(currentIndex.value + 2, currentIndex.value + 4))
 }
 
 /** 发音播完自动推进：仅标准/听写模式生效，与「自动翻页」定时器相互独立，先到者生效 */
@@ -699,7 +701,16 @@ function getOrCreateBgPlayer(): BackgroundWordPlayer | null {
     // 预取与 InnerAudioContext 播放器共用同一份本地缓存清单
     (url) => { try { getTtsAdapter().prefetchAudio?.(url) } catch { /* 静默 */ } },
     // 命中缓存就播本地文件，弱网切词也能即时发音
-    (url) => { try { return getTtsAdapter().getCachedPath?.(url) || null } catch { return null } }
+    (url) => { try { return getTtsAdapter().getCachedPath?.(url) || null } catch { return null } },
+    // 同词重播：等待在途的缓存下载落盘后再播本地文件
+    (url) => {
+      try {
+        const tts = getTtsAdapter()
+        return typeof tts.waitForCachedPath === 'function' ? tts.waitForCachedPath(url) : Promise.resolve(null)
+      } catch {
+        return Promise.resolve(null)
+      }
+    }
   )
   if (!player.available) return null
   bgPlayer = player
