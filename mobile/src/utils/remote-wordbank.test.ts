@@ -5,6 +5,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
+import vm from 'node:vm'
 import { resolve } from 'node:path'
 
 // 内存 Map 兜底 uni storage
@@ -52,6 +53,7 @@ import {
   PUBLIC_HOSTED_BANKS,
   catalogBanksAsInfo,
   listRemoteCatalogBanks,
+  toRemoteBytes,
   type RemoteWordBankInfo,
 } from '@/utils/remote-wordbank'
 
@@ -566,6 +568,40 @@ describe('getWordBank 目录条目走 SHA 校验通道', () => {
     expect(downloadFile).toHaveBeenCalled()
     expect(loadCachedWordBank('bec')).toEqual(words)
     expect(getCachedBankIds()).toContain('bec')
+  })
+
+  it('toRemoteBytes 兼容跨 realm ArrayBuffer（instanceof 为 false）、视图与普通数组', () => {
+    const foreignBuf = vm.runInNewContext('new Uint8Array([1, 2, 3, 250]).buffer')
+    expect(foreignBuf instanceof ArrayBuffer).toBe(false)
+    const bytes = toRemoteBytes(foreignBuf)
+    expect(bytes).not.toBeNull()
+    expect(Array.from(bytes!)).toEqual([1, 2, 3, 250])
+    // TypedArray 子视图带 offset 时只取视图内字节
+    expect(Array.from(toRemoteBytes(new Uint8Array(foreignBuf, 1, 2))!)).toEqual([2, 3])
+    expect(Array.from(toRemoteBytes([7, 8])!)).toEqual([7, 8])
+    expect(toRemoteBytes('not-bytes')).toBeNull()
+    expect(toRemoteBytes(null)).toBeNull()
+  })
+
+  it('readFile 返回跨 realm ArrayBuffer 时目录下载仍能正常读取与 SHA 校验', async () => {
+    const uniObj = (globalThis as any).uni
+    const origGetFs = uniObj.getFileSystemManager
+    const rawBytes = new Uint8Array(readFileSync(BEC_PATH))
+    // 用 vm 在独立 realm 构造 ArrayBuffer，模拟微信原生桥接跨上下文返回对象
+    const crossRealmAB = vm.runInNewContext('new Uint8Array(len).buffer', { len: rawBytes.byteLength })
+    new Uint8Array(crossRealmAB).set(rawBytes)
+    expect(crossRealmAB instanceof ArrayBuffer).toBe(false)
+    uniObj.getFileSystemManager = () => ({
+      readFile: ({ success }: any) => success({ data: crossRealmAB }),
+    })
+    try {
+      store.clear()
+      downloadFile.mockClear()
+      const words = await getWordBank('bec')
+      expect(words).toHaveLength(BEC_ITEM.wordCount)
+    } finally {
+      uniObj.getFileSystemManager = origGetFs
+    }
   })
 
   it('SHA-256 不符时中止且不写缓存', async () => {

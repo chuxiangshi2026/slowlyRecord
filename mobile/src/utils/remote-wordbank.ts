@@ -548,6 +548,24 @@ function catalogUrlVariants(item: RemoteCatalogBank): string[] {
   return [primary, ...CATALOG_MIRRORS.map((h) => h + primary.slice(CATALOG_JSDELIVR_PREFIX.length))]
 }
 
+/**
+ * 原生桥接返回的字节转 Uint8Array：兼容跨 realm ArrayBuffer（微信原生返回对象 instanceof ArrayBuffer 可能为 false）、
+ * TypedArray/DataView 视图与普通数组。不能用 data instanceof ArrayBuffer 作为唯一判据。
+ */
+export function toRemoteBytes(data: unknown): Uint8Array | null {
+  if (!data) return null
+  try {
+    if (ArrayBuffer.isView(data)) {
+      return new Uint8Array(data.buffer, data.byteOffset, data.byteLength)
+    }
+    if (Object.prototype.toString.call(data) === '[object ArrayBuffer]') {
+      return new Uint8Array(data as ArrayBuffer)
+    }
+    if (Array.isArray(data)) return new Uint8Array(data)
+  } catch { /* 转换失败落 null */ }
+  return null
+}
+
 /** 单次下载原始字节（不指定 encoding 取 ArrayBuffer，保证 SHA 针对原始字节） */
 function downloadCatalogOnce(url: string): Promise<Uint8Array> {
   return new Promise((resolve, reject) => {
@@ -565,10 +583,9 @@ function downloadCatalogOnce(url: string): Promise<Uint8Array> {
             (uni as any).getFileSystemManager().readFile({
               filePath: res.tempFilePath,
               success: (readRes: any) => {
-                const data = readRes.data
-                if (data instanceof ArrayBuffer) resolve(new Uint8Array(data))
-                else if (Array.isArray(data)) resolve(new Uint8Array(data))
-                else fail(false, '读取下载文件字节失败')
+                const bytes = toRemoteBytes(readRes?.data)
+                if (bytes) resolve(bytes)
+                else fail(true, '读取下载文件字节失败')
               },
               fail: () => fail(true, '读取下载文件失败'),
             })
@@ -585,10 +602,9 @@ function downloadCatalogOnce(url: string): Promise<Uint8Array> {
       responseType: 'arraybuffer',
       success: (res: any) => {
         if (res.statusCode !== 200) return fail(true, `下载失败（${res.statusCode}）`)
-        const data = res.data
-        if (data instanceof ArrayBuffer) resolve(new Uint8Array(data))
-        else if (Array.isArray(data)) resolve(new Uint8Array(data))
-        else fail(false, '响应不是字节数组')
+        const bytes = toRemoteBytes(res.data)
+        if (bytes) resolve(bytes)
+        else fail(true, '响应不是字节数组')
       },
       fail: () => fail(true, '下载失败'),
     })
