@@ -61,6 +61,11 @@ function isSentenceLike(text: string): boolean {
   return t.includes(' ') && (t.length > 20 || t.split(/\s+/).length >= 4)
 }
 
+/** 谷歌网页 TTS 音源：境内网络不可达（连播自动回退会整段跳过它，预取也绝不下载它） */
+export function isGoogleTtsUrl(url: string): boolean {
+  return /^https?:\/\/translate\.google\.com\/translate_tts(?:[?#]|$)/i.test(url || '')
+}
+
 /** 语言 profile → 百度 gettts 语种代码（ja→jp、es→spa、fr→fra 为百度接口口径） */
 const BAIDU_TTS_LAN: Record<LanguageCode, BaiduTtsLan> = {
   en: 'uk', ja: 'jp', ru: 'ru', es: 'spa', fr: 'fra',
@@ -68,7 +73,7 @@ const BAIDU_TTS_LAN: Record<LanguageCode, BaiduTtsLan> = {
 
 /**
  * 英语：单词走 dictvoice 首发（快、音质好），句子走百度 uk 首发（dictvoice 长句易失败、谷歌境内被阻断）；
- * 其他语种走有道 dictvoice（type=2）首发（不受微信 Referer 防盗链影响、可本地缓存），百度网页 TTS 流式兜底，谷歌兜底。
+ * 其他语种走有道 dictvoice（type=2）首发（不受微信 Referer 防盗链影响、可本地缓存），百度网页 TTS 流式兜底，谷歌最后兜底。
  * 全链失败由 speakWord 末尾统一提示（bug-list-2026-11-25 D22）。
  */
 export function buildWordAudioUrls(word: string, language: LanguageCode = getActiveLanguage()): string[] {
@@ -78,7 +83,7 @@ export function buildWordAudioUrls(word: string, language: LanguageCode = getAct
     const baiduLan = BAIDU_TTS_LAN[profile.code]
     const google = buildGoogleAudioUrl(word, profile.ttsLang.split('-')[0])
     const youdao = buildYoudaoDictVoiceUrl(word)
-    return profile.code === 'ja' ? [youdao, buildBaiduTtsUrl(word, baiduLan), google] : [youdao, google]
+    return [youdao, buildBaiduTtsUrl(word, baiduLan), google]
   }
   const youdao = getPronunciationUrl(word, 'us')
   const baidu = buildBaiduTtsUrl(word, 'uk')
@@ -160,7 +165,7 @@ export function speakWord(word: string, options: SpeakWordOptions = {}): void {
   if (options.prefetchNext) {
     try {
       const nextUrls = buildPlayUrls(options.prefetchNext, language, options.prefetchNextSpeechBankId)
-      const target = nextUrls.find(u => !isBaiduWebTtsUrl(u)) || nextUrls[0]
+      const target = nextUrls.find(u => !isBaiduWebTtsUrl(u) && !isGoogleTtsUrl(u))
       if (target) tts.prefetchAudio?.(target)
     } catch {
       // 预取能力缺失时忽略，播放时仍走在线地址
@@ -231,7 +236,7 @@ export function prefetchWords(
       if (!text || typeof text !== 'string' || !text.trim()) continue
       try {
         const urls = buildPlayUrls(text, language, item?.speechBankId)
-        const target = urls.find(u => !isBaiduWebTtsUrl(u)) || urls[0]
+        const target = urls.find(u => !isBaiduWebTtsUrl(u) && !isGoogleTtsUrl(u))
         if (target) tts.prefetchAudio(target)
       } catch { /* 该词构造音源失败，跳过 */ }
     }
@@ -266,10 +271,11 @@ export async function speakChineseLongText(
   for (let i = 0; i < segments.length; i++) {
     if (seq !== speakSeq) return false
     const urls = buildChineseAudioUrls(segments[i])
-    // 边播边预取下一段首选音源，段间无需等网络加载
+    // 边播边预取下一段可落盘的国内音源（跳过百度防盗链与谷歌黑洞），段间无需等网络加载
     if (i + 1 < segments.length) {
       try {
-        tts.prefetchAudio?.(buildChineseAudioUrls(segments[i + 1])[0])
+        const nextTarget = buildChineseAudioUrls(segments[i + 1]).find(u => !isBaiduWebTtsUrl(u) && !isGoogleTtsUrl(u))
+        if (nextTarget) tts.prefetchAudio?.(nextTarget)
       } catch { /* 预取能力缺失时忽略 */ }
     }
     let ok = false

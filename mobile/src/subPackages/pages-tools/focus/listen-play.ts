@@ -3,14 +3,14 @@
  * 流程：播放单词发音 → 停顿 → 自动推进下一个；发音失败按音源回退，全部失败则跳过该词。
  */
 
-import { buildWordAudioUrls, buildPlayUrls } from '@/utils/word-audio'
+import { buildWordAudioUrls, buildPlayUrls, isGoogleTtsUrl } from '@/utils/word-audio'
 import { isBaiduWebTtsUrl } from '@/adapters/index'
 import { getActiveLanguage, type LanguageCode } from '@/utils/language'
 
 export { buildWordAudioUrls }
 
 export interface WordAudioPlayer {
-  playAudio(url: string, options?: { rate?: number; waitCache?: boolean }): Promise<void>
+  playAudio(url: string, options?: { rate?: number; waitCache?: boolean; silent?: boolean }): Promise<void>
   prefetchAudio?(url: string): void
 }
 
@@ -33,8 +33,8 @@ export interface ListenPlayCallbacks {
 const MAX_CONSECUTIVE_WORD_ERRORS = 5
 /** 弱网暂停后的自动重试间隔：网络恢复或定时到点都重播当前词，不依赖用户手动点 ▶（锁屏时看不到提示） */
 const STALL_RETRY_MS = 15000
-/** 后台断网重试间隔：后台无音频在播时定时器可能被系统挂起，间隔要短，尽量在挂起前再次起播保持会话 */
-const BG_STALL_RETRY_MS = 3000
+/** 后台断网重试的最小间隔：仅瞬时失败时限速；正常网络失败由原生 onError/超时事件驱动，立即重设 src 起播 */
+const BG_MIN_RETRY_INTERVAL_MS = 1000
 
 export class ListenPlayer {
   private index = 0
@@ -54,6 +54,8 @@ export class ListenPlayer {
   private consecutiveWordErrors = 0
   /** 后台连续失败后进入「原地重试」：只重播当前词，不再跳词把队列刷空 */
   private bgRetrying = false
+  /** 上一次后台原地重试的计划触发时间戳：用于瞬时失败限速（正常原生失败间隔远超 1s，delay=0 立即接力） */
+  private lastBgRetryAt = 0
 
   constructor(
     private readonly words: string[],
@@ -175,25 +177,29 @@ export class ListenPlayer {
     }
     this.repeatLeft = Math.max(1, Math.floor(this.getRepeatCount()))
     this.stage = 'word'
-    this.meaningQueue = this.getMeaningUnits?.(this.index) ?? []
-    const urls = (buildPlayUrls(word, this.language, this.speechBankIds[this.index]) || []).filter(u => typeof u === 'string' && !!u)
+    // 连播（含锁屏后台）剔除谷歌 TTS：境内蜂窝网络不可达，作为尾链每段会白等 12~15s 超时才跳过，造成像卡死的无声空档
+    this.meaningQueue = (this.getMeaningUnits?.(this.index) ?? [])
+      .map(unit => unit.filter(u => !isGoogleTtsUrl(u)))
+      .filter(unit => unit.length > 0)
+    const urls = (buildPlayUrls(word, this.language, this.speechBankIds[this.index]) || []).filter(u => typeof u === 'string' && !!u && !isGoogleTtsUrl(u))
     if (urls.length === 0) {
       this.handleWordError()
       return
     }
     this.playWithFallback(urls, 0, session)
-    // 预取下一个词可缓存的首选音源（跳过百度 gettts；适配器串行队列保证不并发抢带宽，下一词尽量命中本地缓存）
+    // 预取下一个词可缓存的首选音源（跳过百度 gettts 空防盗链与谷歌黑洞；适配器按在线流媒体互斥调度，弱网不与当前播放抢带宽）
     const nextIndex = this.index + 1
     const nextWord = this.words[nextIndex]
     if (!nextWord) return
     const nextUrls = (buildPlayUrls(nextWord, this.language, this.speechBankIds[nextIndex]) || []).filter(u => typeof u === 'string' && !!u)
-    const nextUrl = nextUrls.find(u => !isBaiduWebTtsUrl(u)) || nextUrls[0]
+    const nextUrl = nextUrls.find(u => !isBaiduWebTtsUrl(u) && !isGoogleTtsUrl(u))
     if (nextUrl) this.player.prefetchAudio?.(nextUrl)
   }
 
   private playWithFallback(urls: string[], urlIndex: number, session: number, waitCache = false): void {
     if (session !== this.session || !this.playing) return
-    const options = waitCache ? { rate: this.getRate(), waitCache: true } : { rate: this.getRate() }
+    // silent 必传：连播自动播放失败必须静默并立即换下一源，不能走 InnerAudio 原地 3×15s 重试或弹节流失败 toast
+    const options = waitCache ? { rate: this.getRate(), silent: true, waitCache: true } : { rate: this.getRate(), silent: true }
     this.player.playAudio(urls[urlIndex], options).then(
       () => {
         if (session !== this.session || !this.playing) return
@@ -265,15 +271,21 @@ export class ListenPlayer {
     this.advance()
   }
 
-  /** 后台断网重试：只重播当前词，间隔小于系统挂起阈值，保持后台音频会话 */
+  /**
+   * 后台断网重试：只重播当前词。原生加载失败间隔通常 >1s，此时 delay=0 立即重设 src，
+   * 让原生网络请求接管后台音频会话（后续靠原生 onError/onPlay 事件唤醒 JS），不靠无音频期的长 setTimeout
+   * （后者在后台被系统挂起后会永久断链）；仅瞬时失败（<1s）才排短定时器限速，避免空转。
+   */
   private scheduleBgRetry(): void {
-    this.consecutiveWordErrors = 0
     this.clearStallTimer()
+    const now = Date.now()
+    const delayMs = Math.max(0, BG_MIN_RETRY_INTERVAL_MS - (now - this.lastBgRetryAt))
+    this.lastBgRetryAt = now + delayMs
     this.stallTimer = setTimeout(() => {
       this.stallTimer = null
       if (this.finished || !this.playing) return
       this.playCurrent()
-    }, BG_STALL_RETRY_MS)
+    }, delayMs)
   }
 
   /** 弱网暂停后定时重试当前词：网络恢复或到点都自动续播，不依赖用户手动点 ▶（锁屏时看不到提示） */

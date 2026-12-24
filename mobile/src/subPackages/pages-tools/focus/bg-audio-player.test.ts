@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { BackgroundWordPlayer } from './bg-audio-player'
 import { ListenPlayer } from './listen-play'
+import { isOnlineStreaming, resetAudioNetworkCoordinator } from '../../../utils/audio-network-coordinator'
 
 afterEach(() => {
+  resetAudioNetworkCoordinator()
   vi.unstubAllGlobals()
   vi.useRealTimers()
 })
@@ -619,5 +621,37 @@ describe('BackgroundWordPlayer 锁屏暂停与回声区分', () => {
     emit('pause') // bg.pause() 引发的回声
     await assertion
     expect(onPause).not.toHaveBeenCalled()
+  })
+})
+
+describe('BackgroundWordPlayer 在线流与缓存下载互斥登记', () => {
+  it('在线 bg.src 起播登记在线流，ended/pause/stop 释放；本地缓存播放不占在线流名额', () => {
+    vi.useFakeTimers()
+    const { bg, emit } = createBgMock()
+    vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
+    const player = new BackgroundWordPlayer({}, undefined, (url) => url.includes('cached') ? 'http://store/a.mp3' : null)
+
+    const p1 = player.playAudio('https://a/online1.mp3')
+    p1.catch(() => {})
+    expect(isOnlineStreaming()).toBe(true)
+    emit('ended')
+    expect(isOnlineStreaming()).toBe(false)
+
+    const p2 = player.playAudio('https://a/online2.mp3')
+    p2.catch(() => {})
+    expect(isOnlineStreaming()).toBe(true)
+    player.pause()
+    expect(isOnlineStreaming()).toBe(false)
+
+    const p3 = player.playAudio('https://a/online3.mp3')
+    p3.catch(() => {})
+    expect(isOnlineStreaming()).toBe(true)
+    player.stop()
+    expect(isOnlineStreaming()).toBe(false)
+
+    const p4 = player.playAudio('https://a/cached.mp3')
+    p4.catch(() => {})
+    expect(isOnlineStreaming()).toBe(false)
+    emit('ended')
   })
 })

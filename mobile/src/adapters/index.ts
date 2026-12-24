@@ -4,6 +4,13 @@
  */
 
 import { getUrlQueryParam } from '../utils/query-string'
+import {
+  beginOnlineStream,
+  endOnlineStream,
+  isOnlineStreaming,
+  registerAudioDownloadGate,
+  resetAudioNetworkCoordinator,
+} from '../utils/audio-network-coordinator'
 
 // ==================== 类型定义 ====================
 
@@ -571,8 +578,8 @@ const AUDIO_RETRY_BASE_DELAY = 400
 const AUDIO_DOWNLOAD_TIMEOUT = 8000
 /** 预取队列上限：连续切词堆积时丢弃新的预取，避免弱网下积压过期下载 */
 const AUDIO_PREFETCH_QUEUE_MAX = 8
-/** 重播等待缓存的上限：超时先走在线兜底，不把播放卡死 */
-const AUDIO_WAIT_CACHE_TIMEOUT = 9000
+/** 重播等待在途下载的上限：只短等正在跑的下载，超时/被流媒体抢占立即走在线兜底 */
+const AUDIO_WAIT_CACHE_TIMEOUT = 1500
 
 /** 待执行的缓存下载（全局串行，同一时间只跑一个） */
 interface CacheDownloadItem {
@@ -604,6 +611,18 @@ class MiniProgramTtsAdapter implements TtsAdapter {
   /** 缓存下载队列：全局串行，同一时间最多 1 个下载，避免弱网下多个下载与流媒体播放抢带宽 */
   private downloadQueue: CacheDownloadItem[] = []
   private downloadRunning = false
+  /** 正在执行的下载 key（排队未执行的 key 不算在途，waitCache 不为排队任务空等） */
+  private runningDownloadKey: string | null = null
+  /** 在线流结束后延迟到 0ms 宏任务再放行队列：让同步接力下一词的 microtask 先占位，避免刚起下载就被中止 */
+  private downloadIdleTimer: ReturnType<typeof setTimeout> | null = null
+  /** 中止当前在途 downloadFile（同时主动 finish 释放 Promise，兼容 abort 不回调的环境） */
+  private abortActiveDownload: (() => void) | null = null
+  /** 当前 InnerAudioContext 在线流在协调器中的注销函数 */
+  private innerStreamCleanup: (() => void) | null = null
+
+  constructor() {
+    registerAudioDownloadGate((streaming) => this.handleOnlineStreamingChange(streaming))
+  }
   /** 清单上次持久化时间：缓存命中刷新 lastUsed 是高频操作，同步写存储会卡 UI 线程，做节流 */
   private lastManifestPersistAt = 0
 
@@ -614,6 +633,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
   stop(): void {
     // 自增代次：进行中的播放与待重试的旧请求随之作废（拒绝时静默，不弹提示）
     this.generation++
+    this.innerStreamCleanup?.()
     if (this.innerAudio) {
       try { this.innerAudio.stop() } catch { /* ignore */ }
       try { this.innerAudio.destroy?.() } catch { /* ignore */ }
@@ -652,7 +672,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         // 代际校验：已被更新的播放取代（切词/手动停止）时，旧请求直接作废，不再重试
         if (generation !== this.generation) throw lastErr ?? new Error('stale audio play aborted')
         try {
-          await this.playOnce(targetUrl, options?.rate, resumeAt)
+          await this.playOnce(targetUrl, options?.rate, resumeAt, !(cachedPath && ti === 0))
           // 播的是在线地址且该音源可下载缓存时，排队补齐本地缓存（百度 gettts 下载必得空 HTML，跳过）
           if (targetUrl === url && cacheKey && !isBaiduWebTtsUrl(url)) {
             this.enqueueCacheDownload(url, cacheKey, true)
@@ -711,8 +731,8 @@ class MiniProgramTtsAdapter implements TtsAdapter {
   }
 
   /**
-   * 等待某音源正在进行的缓存下载完成并返回本地路径；无在途任务时立即返回 null（不阻塞正常切词）。
-   * 最多等 AUDIO_WAIT_CACHE_TIMEOUT，超时返回 null 由调用方走在线兜底。
+   * 等待某音源正在执行的缓存下载完成并返回本地路径；仅排队未执行/无任务时立即返回 null（不为排队任务空等）。
+   * 最多等 AUDIO_WAIT_CACHE_TIMEOUT，超时或下载被在线流媒体中止返回 null，由调用方走在线兜底。
    */
   waitForCachedPath(url: string): Promise<string | null> {
     let key = ''
@@ -726,7 +746,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
       return Promise.resolve(null)
     }
     const task = this.cacheTasks.get(key)
-    if (!task) return Promise.resolve(null)
+    if (!task || this.runningDownloadKey !== key) return Promise.resolve(null)
     return new Promise<string | null>((resolve) => {
       let settled = false
       const timer = setTimeout(() => {
@@ -745,8 +765,9 @@ class MiniProgramTtsAdapter implements TtsAdapter {
   }
 
   /** 单次播放：出错或「长时间无进展」视为失败，由上层决定是否重试（可带断点续播） */
-  private playOnce(url: string, rate = 1, startTime = 0): Promise<void> {
+  private playOnce(url: string, rate = 1, startTime = 0, isOnline = true): Promise<void> {
     return new Promise((resolve, reject) => {
+      this.innerStreamCleanup?.()
       // 先停止并销毁旧实例，避免旧实例的 onEnded 把新引用清掉导致 stop() 失效
       if (this.innerAudio) {
         try { this.innerAudio.stop() } catch { /* ignore */ }
@@ -768,6 +789,18 @@ class MiniProgramTtsAdapter implements TtsAdapter {
       let settled = false
       let lastTime = 0
       let timer: ReturnType<typeof setTimeout> | null = null
+      const token = isOnline ? {} : null
+      let streamEnded = false
+      const endOnline = () => {
+        if (streamEnded) return
+        streamEnded = true
+        if (this.innerStreamCleanup === endOnline) this.innerStreamCleanup = null
+        if (token) endOnlineStream(token)
+      }
+      if (token) {
+        beginOnlineStream(token)
+        this.innerStreamCleanup = endOnline
+      }
       const clearWatchdog = () => {
         if (timer) { clearTimeout(timer); timer = null }
       }
@@ -777,6 +810,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         timer = setTimeout(() => {
           if (settled) return
           settled = true
+          endOnline()
           try { audio.stop() } catch { /* ignore */ }
           try { audio.destroy?.() } catch { /* ignore */ }
           if (this.innerAudio === audio) this.innerAudio = null
@@ -811,6 +845,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         if (settled) return
         settled = true
         clearWatchdog()
+        endOnline()
         try { audio.destroy?.() } catch { /* ignore */ }
         if (this.innerAudio === audio) this.innerAudio = null
         resolve()
@@ -819,18 +854,26 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         if (settled) return
         settled = true
         clearWatchdog()
+        endOnline()
         try { audio.destroy?.() } catch { /* ignore */ }
         if (this.innerAudio === audio) this.innerAudio = null
         const e: any = err instanceof Error ? err : new Error(err?.errMsg || 'audio play error')
         e.lastTime = lastTime
         reject(e)
       })
-      // 断点续播：InnerAudioContext 的 startTime 从指定秒数开始加载播放
-      if (startTime > 0) {
-        try { audio.startTime = startTime } catch { /* 低版本基础库不支持，退回从头播放 */ }
+      try {
+        // 断点续播：InnerAudioContext 的 startTime 从指定秒数开始加载播放
+        if (startTime > 0) {
+          try { audio.startTime = startTime } catch { /* 低版本基础库不支持，退回从头播放 */ }
+        }
+        audio.src = url
+        audio.play()
+      } catch (e) {
+        settled = true
+        clearWatchdog()
+        endOnline()
+        reject(e)
       }
-      audio.src = url
-      audio.play()
     })
   }
 
@@ -890,21 +933,45 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     const item: CacheDownloadItem = { url, key, front, task, resolve: resolveTask }
     if (front) this.downloadQueue.unshift(item)
     else this.downloadQueue.push(item)
-    this.pumpDownloadQueue()
+    this.scheduleIdlePump()
     return task
   }
 
-  /** 串行泵：同一时间只跑 1 个缓存下载，完成后再放行下一个（弱网不与流媒体抢带宽） */
+  private scheduleIdlePump(): void {
+    if (this.downloadIdleTimer) return
+    this.downloadIdleTimer = setTimeout(() => {
+      this.downloadIdleTimer = null
+      this.pumpDownloadQueue()
+    }, 0)
+  }
+
+  /** 在线流媒体与缓存下载互斥：有在线流时停掉在途下载并暂停队列；流全部结束后趁空闲间隙补缓存 */
+  private handleOnlineStreamingChange(streaming: boolean): void {
+    if (streaming) {
+      if (this.downloadIdleTimer) {
+        clearTimeout(this.downloadIdleTimer)
+        this.downloadIdleTimer = null
+      }
+      try { this.abortActiveDownload?.() } catch { /* ignore */ }
+      return
+    }
+    this.scheduleIdlePump()
+  }
+
+  /** 串行泵：同一时间只跑 1 个缓存下载且在线流媒体期间不启动，弱网不与流媒体抢带宽 */
   private pumpDownloadQueue(): void {
     if (this.downloadRunning) return
+    if (isOnlineStreaming()) return
     const item = this.downloadQueue.shift()
     if (!item) return
     this.downloadRunning = true
+    this.runningDownloadKey = item.key
     this.downloadAndCache(item.url, item.key)
       .then(path => item.resolve(path), () => item.resolve(null))
       .finally(() => {
         if (this.cacheTasks.get(item.key) === item.task) this.cacheTasks.delete(item.key)
         this.downloadRunning = false
+        this.runningDownloadKey = null
         this.pumpDownloadQueue()
       })
   }
@@ -955,9 +1022,15 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         if (settled) return
         settled = true
         clearTimeout(timer)
+        if (this.abortActiveDownload === abortDownload) this.abortActiveDownload = null
         if (err) reject(err)
         else resolve(path as string)
       }
+      const abortDownload = () => {
+        try { task?.abort?.() } catch { /* ignore */ }
+        finish(new Error('audio download aborted for online stream'))
+      }
+      this.abortActiveDownload = abortDownload
       const timer = setTimeout(() => {
         try { task?.abort?.() } catch { /* ignore */ }
         finish(new Error('audio download timeout'))
@@ -1124,6 +1197,7 @@ export function getTtsAdapter(): TtsAdapter {
 }
 
 export function setTtsAdapter(adapter: TtsAdapter): void {
+  resetAudioNetworkCoordinator()
   _ttsAdapter = adapter
 }
 

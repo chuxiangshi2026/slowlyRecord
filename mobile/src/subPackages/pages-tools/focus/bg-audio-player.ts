@@ -9,6 +9,7 @@
  */
 
 import { getFocusCoverPath, normalizePaletteId, type ThemePaletteId } from '../../../utils/theme-palettes'
+import { beginOnlineStream, endOnlineStream } from '../../../utils/audio-network-coordinator'
 
 export interface BgRemoteCallbacks {
   /** 锁屏/耳机「下一首」：页面映射为「切到下一词」 */
@@ -84,6 +85,8 @@ export class BackgroundWordPlayer {
   private programmaticStopAt = 0
   /** 最近一次在 playAudio 中重设 bg.src 的时间：窗口内的可疑暂停事件用原生 paused 复核是否为回声 */
   private srcSwitchAt = 0
+  /** 当前在线流媒体在缓存下载协调器中的 token（本地缓存播放不占网络、不登记） */
+  private onlineStreamToken: object | null = null
 
   static isSupported(): boolean {
     try {
@@ -104,6 +107,7 @@ export class BackgroundWordPlayer {
       this.bg = null
       return
     }
+    if (activeBgPlayer && activeBgPlayer !== this) activeBgPlayer.endOnlineToken()
     activeBgPlayer = this
     const bg = this.bg
     // 不发送 servicewechat Referer（百度等免费 TTS 对微信 Referer 防盗链返回空响应）
@@ -111,6 +115,7 @@ export class BackgroundWordPlayer {
     this.applyCover()
     bg.onEnded(() => {
       if (activeBgPlayer !== this) return
+      this.endOnlineToken()
       this.paused = false
       this.ended = true
       this.endedAt = Date.now()
@@ -125,6 +130,7 @@ export class BackgroundWordPlayer {
     })
     bg.onError((err: any) => {
       if (activeBgPlayer !== this) return
+      this.endOnlineToken()
       // 本地缓存文件播不了：不判该音源失败，直接回退它的在线地址重试一次
       if (this.tryOnlineFallback(this.pending)) return
       this.resumable = false
@@ -212,6 +218,20 @@ export class BackgroundWordPlayer {
     p.timer = null as unknown as ReturnType<typeof setTimeout>
   }
 
+  private endOnlineToken(): void {
+    if (!this.onlineStreamToken) return
+    endOnlineStream(this.onlineStreamToken)
+    this.onlineStreamToken = null
+  }
+
+  private syncOnlineToken(isOnline: boolean): void {
+    this.endOnlineToken()
+    if (!isOnline) return
+    const token = {}
+    this.onlineStreamToken = token
+    beginOnlineStream(token)
+  }
+
   private rearmWatchdog(ms: number): void {
     const p = this.pending
     if (!p) return
@@ -244,6 +264,7 @@ export class BackgroundWordPlayer {
   private failStalled(p: { gen: number; timer: ReturnType<typeof setTimeout> } | null): void {
     if (!p || this.pending !== p) return
     if (this.tryOnlineFallback(p)) return
+    this.endOnlineToken()
     this.resumable = false
     this.waiting = false
     this.started = false
@@ -315,6 +336,7 @@ export class BackgroundWordPlayer {
   }
 
   private commitExternalStop(kind: 'pause' | 'stop'): void {
+    this.endOnlineToken()
     if (kind === 'pause') {
       // 暂停后当前播放永远不会有 onEnded：立即作废旧 Promise（听词链按代次丢弃），不等看门狗
       this.settleErr(new Error('bg audio paused'))
@@ -402,7 +424,7 @@ export class BackgroundWordPlayer {
     write('epname', meta?.epname)
   }
 
-  playAudio(url: string, options?: { rate?: number; waitCache?: boolean }): Promise<void> {
+  playAudio(url: string, options?: { rate?: number; waitCache?: boolean; silent?: boolean }): Promise<void> {
     const bg = this.bg
     if (!bg) return Promise.reject(new Error('background audio unavailable'))
     if (typeof url !== 'string' || !url) return Promise.reject(new Error('empty audio url'))
@@ -463,7 +485,9 @@ export class BackgroundWordPlayer {
       // 在线播放不在起播时并行下载同一地址（弱网会与流式播放抢带宽导致卡住），
       // 记下在线地址，正常播完后在 onEnded 再补缓存
       this.lastOnlineUrl = cachedPath ? '' : url
+      this.syncOnlineToken(!cachedPath)
     } catch (e) {
+      this.endOnlineToken()
       this.currentUrl = ''
       this.resumable = false
       this.lastOnlineUrl = ''
@@ -472,6 +496,7 @@ export class BackgroundWordPlayer {
   }
 
   stop(): void {
+    this.endOnlineToken()
     this.generation++
     this.currentUrl = ''
     this.paused = false
@@ -489,6 +514,7 @@ export class BackgroundWordPlayer {
 
   /** 暂停（保留锁屏控制条与当前进度）：作废旧播放 Promise，恢复时由调用方重新起播 */
   pause(): void {
+    this.endOnlineToken()
     this.generation++
     this.paused = true
     this.waiting = false

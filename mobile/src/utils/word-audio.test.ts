@@ -94,17 +94,18 @@ describe('buildWordAudioUrls', () => {
   })
 
   it.each([
-    ['ja', '学生', 'dict.youdao.com/dictvoice', 'type=2', 'ja', 3],
-    ['ru', 'привет', 'dict.youdao.com/dictvoice', 'type=2', 'ru', 2],
-    ['es', 'hola', 'dict.youdao.com/dictvoice', 'type=2', 'es', 2],
-    ['fr', 'bonjour', 'dict.youdao.com/dictvoice', 'type=2', 'fr', 2],
-  ] as const)('%s 使用不受 Referer 拦截的有道 type=2 首发、谷歌兜底', (language, word, firstHost, marker, ttsLang, count) => {
+    ['ja', '学生', 'dict.youdao.com/dictvoice', 'type=2', 'ja', 3, 'jp'],
+    ['ru', 'привет', 'dict.youdao.com/dictvoice', 'type=2', 'ru', 3, 'ru'],
+    ['es', 'hola', 'dict.youdao.com/dictvoice', 'type=2', 'es', 3, 'spa'],
+    ['fr', 'bonjour', 'dict.youdao.com/dictvoice', 'type=2', 'fr', 3, 'fra'],
+  ] as const)('%s 使用不受 Referer 拦截的有道 type=2 首发、百度流式次席与谷歌兜底', (language, word, firstHost, marker, ttsLang, count, baiduLan) => {
     const urls = buildWordAudioUrls(word, language)
     expect(urls).toHaveLength(count)
     expect(urls[0]).toContain(firstHost)
     if (marker) expect(urls[0]).toContain(marker)
     expect(urls[0]).toContain(encodeURIComponent(word))
-    if (language === 'ja') expect(urls[1]).toContain('lan=jp') // 百度日语只作流式兜底
+    expect(urls[1]).toContain('fanyi.baidu.com/gettts')
+    expect(urls[1]).toContain(`lan=${baiduLan}`)
     expect(urls.at(-1)).toContain(`tl=${ttsLang}`)
     expect(urls.at(-1)).toContain(encodeURIComponent(word))
   })

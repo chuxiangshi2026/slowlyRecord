@@ -327,6 +327,25 @@ const showAbout = () => {
   })
 }
 
+const showPrivacyContract = () => {
+  // #ifdef MP-WEIXIN
+  try {
+    uni.openPrivacyContract({
+      fail: () => { uni.showToast({ title: '隐私协议加载失败，请稍后重试', icon: 'none' }) },
+    })
+  } catch {
+    uni.showToast({ title: '当前微信版本不支持打开隐私协议', icon: 'none' })
+  }
+  // #endif
+  // #ifndef MP-WEIXIN
+  uni.showModal({
+    title: '隐私说明',
+    content: '慢记学习数据默认保存在本机；同步、翻译与 OCR 仅在你主动使用时传输对应内容，不收集通讯录、精确位置等信息。',
+    showCancel: false,
+  })
+  // #endif
+}
+
 interface MenuItem { key: string; label: string; value?: string; action?: () => void; share?: boolean; feedback?: boolean }
 
 const menuSections = computed<Array<{ title: string; items: MenuItem[] }>>(() => {
@@ -344,6 +363,7 @@ const menuSections = computed<Array<{ title: string; items: MenuItem[] }>>(() =>
     { key: 'achievement', label: '我的成就', value: achievementText.value, action: goAchievements },
     { key: 'share', label: '分享小程序', share: true },
     { key: 'about', label: '关于', action: showAbout },
+    { key: 'privacy', label: '隐私政策', action: showPrivacyContract },
   ]
   // #ifdef MP-WEIXIN
   dataItems.splice(5, 0, { key: 'feedback', label: '意见反馈', feedback: true })

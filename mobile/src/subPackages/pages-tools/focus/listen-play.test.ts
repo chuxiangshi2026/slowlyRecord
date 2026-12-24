@@ -717,3 +717,79 @@ describe('ListenPlayer', () => {
     expect(vi.getTimerCount()).toBe(0)
   })
 })
+
+describe('ListenPlayer 弱网与音源链守卫', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('连播单词与释义链剔除谷歌 TTS，且 playAudio 一律传 silent（不弹节流错误、不原地 3 次重试）', async () => {
+    const calls: { url: string; options?: { silent?: boolean } }[] = []
+    const onError = vi.fn()
+    const player: WordAudioPlayer = {
+      playAudio: (url, options) => { calls.push({ url, options }); return Promise.reject(new Error('offline')) },
+    }
+    const meaningUnits = [[
+      'https://fanyi.baidu.com/gettts?lan=zh&text=hello',
+      'https://translate.google.com/translate_tts?tl=zh-CN&q=hello',
+    ]]
+    const p = new ListenPlayer(['hello'], player, () => 1000, { onError }, 'en', () => 1, () => 1, [], () => meaningUnits)
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(50)
+
+    expect(calls.length).toBeGreaterThan(0)
+    expect(calls.every(c => !c.url.includes('translate.google.com'))).toBe(true)
+    expect(calls.every(c => c.options?.silent === true)).toBe(true)
+    expect(calls.some(c => c.url.includes('dict.youdao.com'))).toBe(true)
+    expect(calls.some(c => c.url.includes('fanyi.baidu.com'))).toBe(true)
+    expect(onError).toHaveBeenCalledTimes(1)
+    p.destroy()
+  })
+
+  it('非英语 ru/es/fr 连播剔除谷歌后仍保留有道与百度两个国内音源', async () => {
+    const tried: string[] = []
+    const player: WordAudioPlayer = {
+      playAudio: (url) => { tried.push(url); return Promise.reject(new Error('offline')) },
+    }
+    const p = new ListenPlayer(['привет'], player, () => 1000, {}, 'ru')
+
+    p.start()
+    await vi.advanceTimersByTimeAsync(50)
+
+    expect(tried).toHaveLength(2)
+    expect(tried[0]).toContain('dict.youdao.com/dictvoice')
+    expect(tried[1]).toContain('fanyi.baidu.com/gettts')
+    expect(tried[1]).toContain('lan=ru')
+    p.destroy()
+  })
+
+  it('后台原地重试在失败后立即以 0ms 宏任务重设 src 起播，不等 3s 无音频长定时器', async () => {
+    const pending: { url: string; reject: (e: Error) => void }[] = []
+    const player: WordAudioPlayer = {
+      playAudio: (url) => new Promise<void>((_resolve, reject) => { pending.push({ url, reject }) }),
+    }
+    const words = ['word0', 'word1', 'word2', 'word3', 'word4', 'word5']
+    const p = new ListenPlayer(words, player, () => 1000, {}, 'en', () => 1, () => 1, [], undefined, 0, () => true)
+
+    p.start()
+    // 手动逐个拒绝每个词的国内音源（有道/百度），使 5 个词连续全部失败进入后台原地重试
+    for (let i = 0; i < 10; i++) {
+      const item = pending[pending.length - 1]
+      expect(item).toBeDefined()
+      item.reject(new Error('offline'))
+      await vi.advanceTimersByTimeAsync(0)
+    }
+
+    // 第 10 次失败后的同一个 0ms tick 内已立即触发后台原地重试（起播第 11 次）；旧 3s 定时器此处仍停在 10
+    expect(pending.length).toBe(11)
+    expect(p.isPlaying).toBe(true)
+    expect(p.currentIndex).toBe(4)
+    expect(pending[pending.length - 1].url).toContain('word4')
+    p.destroy()
+  })
+})

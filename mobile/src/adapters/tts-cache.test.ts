@@ -12,6 +12,7 @@ import {
   setTtsAdapter,
   type AudioCacheEntry,
 } from '@/adapters/index'
+import { isOnlineStreaming } from '../utils/audio-network-coordinator'
 
 describe('音频缓存纯函数', () => {
   describe('hashAudioCacheKey', () => {
@@ -729,5 +730,127 @@ describe('MiniProgramTtsAdapter 代际作废与提示降噪', () => {
     await expect(p).resolves.toBeUndefined()
     await vi.advanceTimersByTimeAsync(0)
     expect(storage.get('slowlyrecord_audio_cache_manifest')[key]?.filePath).toBe('saved://tmp://audio.mp3')
+  })
+})
+
+describe('MiniProgramTtsAdapter 流媒体与下载带宽互斥', () => {
+  let storage: Map<string, any>
+  let audioInstances: any[]
+  let uniMock: any
+
+  function createAudioMock() {
+    const handlers: Record<string, Function[]> = {}
+    return {
+      src: '',
+      play: vi.fn(),
+      stop: vi.fn(),
+      destroy: vi.fn(),
+      onEnded: (fn: Function) => { (handlers['ended'] ||= []).push(fn) },
+      onError: (fn: Function) => { (handlers['error'] ||= []).push(fn) },
+      onTimeUpdate: (fn: Function) => { (handlers['timeupdate'] ||= []).push(fn) },
+      onCanplay: (fn: Function) => { (handlers['canplay'] ||= []).push(fn) },
+      trigger: (event: string, arg?: any) => { (handlers[event] || []).forEach(fn => fn(arg)) },
+    }
+  }
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+    storage = new Map()
+    audioInstances = []
+    uniMock = {
+      getStorageSync: vi.fn((key: string) => storage.get(key) ?? null),
+      setStorageSync: vi.fn((key: string, data: any) => { storage.set(key, data) }),
+      removeStorageSync: vi.fn((key: string) => { storage.delete(key) }),
+      createInnerAudioContext: vi.fn(() => {
+        const audio = createAudioMock()
+        audioInstances.push(audio)
+        return audio
+      }),
+      downloadFile: vi.fn(({ success }: any) => {
+        success({ statusCode: 200, tempFilePath: 'tmp://audio.mp3', dataLength: 1024 })
+      }),
+      saveFile: vi.fn(({ tempFilePath, success }: any) => {
+        success({ savedFilePath: `saved://${tempFilePath}` })
+      }),
+      removeSavedFile: vi.fn(),
+      showToast: vi.fn(),
+    }
+    ;(global as any).uni = uniMock
+    setTtsAdapter(null as any)
+  })
+
+  afterEach(() => {
+    setTtsAdapter(null as any)
+    vi.useRealTimers()
+  })
+
+  it('在线流媒体播放期间预取不发起 downloadFile，流结束且空闲后才补缓存', async () => {
+    const urlA = 'https://dict.youdao.com/dictvoice?audio=streama&type=2'
+    const urlB = 'https://dict.youdao.com/dictvoice?audio=streamb&type=2'
+    const downloadUrls: string[] = []
+    uniMock.downloadFile = vi.fn(({ url, success }: any) => {
+      downloadUrls.push(url)
+      success({ statusCode: 200, tempFilePath: 'tmp://audio.mp3', dataLength: 1024 })
+    })
+
+    const pA = getTtsAdapter().playAudio(urlA, { silent: true })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(audioInstances).toHaveLength(1)
+    expect(isOnlineStreaming()).toBe(true)
+
+    getTtsAdapter().prefetchAudio?.(urlB)
+    await vi.advanceTimersByTimeAsync(50)
+    expect(downloadUrls).toEqual([])
+
+    audioInstances[0].trigger('ended')
+    await expect(pA).resolves.toBeUndefined()
+    await vi.advanceTimersByTimeAsync(10)
+    expect(downloadUrls).toContain(urlB)
+    expect(isOnlineStreaming()).toBe(false)
+  })
+
+  it('新在线流媒体开始时立即中止正在跑的缓存下载，把带宽让给当前发音', async () => {
+    const urlA = 'https://dict.youdao.com/dictvoice?audio=playa&type=2'
+    const urlB = 'https://dict.youdao.com/dictvoice?audio=dlb&type=2'
+    const abort = vi.fn()
+    uniMock.downloadFile = vi.fn(() => ({ abort }))
+
+    getTtsAdapter().prefetchAudio?.(urlB)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(uniMock.downloadFile).toHaveBeenCalledTimes(1)
+    expect(abort).not.toHaveBeenCalled()
+
+    const pA = getTtsAdapter().playAudio(urlA, { silent: true })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(abort).toHaveBeenCalledTimes(1)
+    expect(audioInstances).toHaveLength(1)
+    expect(audioInstances[0].src).toBe(urlA)
+
+    audioInstances[0].trigger('ended')
+    await expect(pA).resolves.toBeUndefined()
+  })
+
+  it('waitForCachedPath 对仅排队未执行的下载任务立即返回 null，不空等定时器', async () => {
+    const urlA = 'https://dict.youdao.com/dictvoice?audio=holda&type=2'
+    const urlB = 'https://dict.youdao.com/dictvoice?audio=queueb&type=2'
+    uniMock.downloadFile = vi.fn(() => ({ abort: vi.fn() }))
+
+    const pA = getTtsAdapter().playAudio(urlA, { silent: true })
+    await vi.advanceTimersByTimeAsync(0)
+    getTtsAdapter().prefetchAudio?.(urlB)
+    await vi.advanceTimersByTimeAsync(0)
+    // urlB 在流媒体期间只入队未执行，downloadFile 未对它发起
+    expect(uniMock.downloadFile).not.toHaveBeenCalled()
+
+    let settled = false
+    const waitP = getTtsAdapter().waitForCachedPath!(urlB).then(v => { settled = true; return v })
+    await Promise.resolve()
+    await Promise.resolve()
+    await Promise.resolve()
+    expect(settled).toBe(true)
+    await expect(waitP).resolves.toBeNull()
+
+    audioInstances[0].trigger('ended')
+    await expect(pA).resolves.toBeUndefined()
   })
 })
