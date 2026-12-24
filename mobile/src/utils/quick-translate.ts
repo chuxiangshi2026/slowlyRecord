@@ -16,6 +16,7 @@ import {
 } from '@/stores/useUtils/translation-settings'
 import { sha256Hex, youdaoSignInput } from '@/utils/youdao-tts'
 import { md5Hex } from '@/utils/md5'
+import { toQueryString } from './query-string'
 
 export type QuickTranslateResult = { ok: true; text: string } | { ok: false; error: string }
 
@@ -99,7 +100,7 @@ async function translateWithYoudao(text: string): Promise<QuickTranslateResult> 
   const salt = '' + Date.now()
   const curtime = Math.round(Date.now() / 1000)
   const sign = sha256Hex(appkey + youdaoSignInput(text) + salt + curtime + key)
-  const params = new URLSearchParams({
+  const query = toQueryString({
     q: text,
     from: 'zh-CHS',
     to: 'en',
@@ -109,7 +110,7 @@ async function translateWithYoudao(text: string): Promise<QuickTranslateResult> 
     sign,
     signType: 'v3',
   })
-  const res = await request({ url: `https://openapi.youdao.com/api?${params.toString()}`, method: 'GET', timeout: 60000 })
+  const res = await request({ url: `https://openapi.youdao.com/api?${query}`, method: 'GET', timeout: 60000 })
   if (!isHttpOk(res)) return { ok: false, error: `翻译请求失败：${errMsg(res)}` }
   const data: any = res.data
   const out: string = (data?.translation || []).join('\n').trim()
@@ -122,8 +123,8 @@ async function translateWithBaidu(text: string): Promise<QuickTranslateResult> {
   if (!appid || !key) return { ok: false, error: '请先在「设置 → 翻译」配置百度翻译 API 密钥' }
   const salt = '' + Date.now()
   const sign = md5Hex(appid + text + salt + key)
-  const params = new URLSearchParams({ q: text, from: 'zh', to: 'en', appid, salt, sign })
-  const res = await request({ url: `https://fanyi-api.baidu.com/api/trans/vip/translate?${params.toString()}`, method: 'GET', timeout: 60000 })
+  const query = toQueryString({ q: text, from: 'zh', to: 'en', appid, salt, sign })
+  const res = await request({ url: `https://fanyi-api.baidu.com/api/trans/vip/translate?${query}`, method: 'GET', timeout: 60000 })
   if (!isHttpOk(res)) return { ok: false, error: `翻译请求失败：${errMsg(res)}` }
   const data: any = res.data
   const out: string = (data?.trans_result || []).map((t: any) => t.dst).join('\n').trim()

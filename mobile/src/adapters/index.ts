@@ -3,6 +3,8 @@
  * 合并所有适配器到单文件，避免微信小程序模块加载顺序问题
  */
 
+import { getUrlQueryParam } from '../utils/query-string'
+
 // ==================== 类型定义 ====================
 
 export type DbDoc<T extends {} = Record<string, any>> = {
@@ -501,17 +503,23 @@ export function pickLruEvictionsForBytes(entries: AudioCacheEntry[], maxBytes: n
  * 无这些参数的 http(s) 直链（jsDelivr 预合成音频、诗词音频等）
  * 用完整 URL（去 hash）派生稳定 key；无法缓存的地址返回 null。
  */
+/** 百度网页 gettts：微信强制 servicewechat Referer 触发防盗链返回 0 字节 HTML，downloadFile 缓存必然无效 */
+export function isBaiduWebTtsUrl(url: string): boolean {
+  return /^https?:\/\/fanyi\.baidu\.com\/gettts(?:[?#]|$)/i.test(url || '')
+}
+
 export function parseAudioCacheWord(url: string): string | null {
   try {
     const qIndex = url.indexOf('?')
     if (qIndex >= 0) {
-      const params = new URLSearchParams(url.slice(qIndex + 1))
-      const raw = params.get('audio') ?? params.get('q') ?? params.get('text')
+      // 不用 URLSearchParams：微信小程序 JSCore 没有该全局，抛错被 catch 后会静默导致所有在线音频缓存失效
+      const query = url.slice(qIndex + 1)
+      const raw = getUrlQueryParam(query, 'audio') ?? getUrlQueryParam(query, 'q') ?? getUrlQueryParam(query, 'text')
       const word = raw?.trim().toLowerCase()
       if (word) {
         // 同一文本在不同语种发音不同：非英语/中文的 lan/tl 纳入 key，避免跨语种缓存串音（14.3）。
         // 只取语种主代码比较（谷歌为 zh-CN/ja 等带区域后缀形式），英语/中文维持原 key 兼容既有缓存
-        const lan = (params.get('lan') ?? params.get('tl') ?? '').toLowerCase()
+        const lan = (getUrlQueryParam(query, 'lan') ?? getUrlQueryParam(query, 'tl') ?? '').toLowerCase()
         const base = lan.split('-')[0]
         return base && base !== 'uk' && base !== 'zh' && base !== 'en' ? `${base}:${word}` : word
       }
@@ -619,7 +627,7 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     const cacheWord = parseAudioCacheWord(url)
     const cacheKey = cacheWord ? hashAudioCacheKey(cacheWord) : null
     let cachedPath = cacheKey ? this.readCachePath(cacheKey) : null
-    // 同词重播：若本词缓存正在后台下载，先停旧音并等它落盘后播本地文件（不再并发在线流媒体抢带宽）
+    // 同词重播（InnerAudioContext 播放器）：若本词缓存正在后台下载，先停旧音并等它落盘后播本地文件
     if (!cachedPath && cacheKey && options?.waitCache) {
       if (this.innerAudio) {
         try { this.innerAudio.stop() } catch { /* ignore */ }
@@ -629,29 +637,38 @@ class MiniProgramTtsAdapter implements TtsAdapter {
       cachedPath = await this.waitForCachedPath(url)
       if (generation !== this.generation) throw new Error('stale audio play aborted')
     }
-    const targetUrl = cachedPath || url
-
+    // 优先播本地缓存；若缓存文件损坏/过期播放失败，清掉坏缓存并回退该音源在线地址，而不是直接换引擎
+    const targets = cachedPath ? [cachedPath, url] : [url]
+    const maxRetry = AUDIO_MAX_RETRY
     let lastErr: any = null
-    // 断点续播位置：长音频（诗词朗读可达数分钟）中途卡顿重试时从上次进度继续，不从头再来
-    let resumeAt = 0
-    for (let attempt = 0; attempt <= AUDIO_MAX_RETRY; attempt++) {
-      // 代际校验：已被更新的播放取代（切词/手动停止）时，旧请求直接作废，不再重试
-      if (generation !== this.generation) throw lastErr ?? new Error('stale audio play aborted')
-      try {
-        await this.playOnce(targetUrl, options?.rate, resumeAt)
-        // 播放成功后排队补齐本地缓存（仅在线地址命中且本地无缓存时；插队优先，重播等待它落盘）
-        if (!cachedPath && cacheKey) {
-          this.enqueueCacheDownload(url, cacheKey, true)
+
+    for (let ti = 0; ti < targets.length; ti++) {
+      const targetUrl = targets[ti]
+      // 断点续播位置：长音频（诗词朗读可达数分钟）中途卡顿重试时从上次进度继续，不从头再来
+      let resumeAt = 0
+      for (let attempt = 0; attempt <= maxRetry; attempt++) {
+        // 代际校验：已被更新的播放取代（切词/手动停止）时，旧请求直接作废，不再重试
+        if (generation !== this.generation) throw lastErr ?? new Error('stale audio play aborted')
+        try {
+          await this.playOnce(targetUrl, options?.rate, resumeAt)
+          // 播的是在线地址且该音源可下载缓存时，排队补齐本地缓存（百度 gettts 下载必得空 HTML，跳过）
+          if (targetUrl === url && cacheKey && !isBaiduWebTtsUrl(url)) {
+            this.enqueueCacheDownload(url, cacheKey, true)
+          }
+          return
+        } catch (e: any) {
+          lastErr = e
+          if (typeof e?.lastTime === 'number' && e.lastTime > 1) {
+            resumeAt = Math.max(0, e.lastTime - 0.5)
+          }
+          if (attempt < maxRetry) {
+            await delay(AUDIO_RETRY_BASE_DELAY * (attempt + 1))
+          }
         }
-        return
-      } catch (e: any) {
-        lastErr = e
-        if (typeof e?.lastTime === 'number' && e.lastTime > 1) {
-          resumeAt = Math.max(0, e.lastTime - 0.5)
-        }
-        if (attempt < AUDIO_MAX_RETRY) {
-          await delay(AUDIO_RETRY_BASE_DELAY * (attempt + 1))
-        }
+      }
+      if (generation !== this.generation) throw lastErr
+      if (cachedPath && ti === 0 && cacheKey) {
+        this.invalidateCacheKey(cacheKey)
       }
     }
 
@@ -664,8 +681,9 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     throw lastErr
   }
 
-  /** 预取音频：本地缓存缺失时排队后台下载落盘，下次/重播 playAudio 命中缓存即可即时发音；全局串行不并发抢带宽 */
+  /** 预取音频：本地缓存缺失且音源可下载时排队后台下载落盘；全局串行不并发抢带宽 */
   prefetchAudio(url: string): void {
+    if (isBaiduWebTtsUrl(url)) return
     const word = parseAudioCacheWord(url)
     if (!word) return
     const key = hashAudioCacheKey(word)
@@ -742,6 +760,8 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         return
       }
       this.innerAudio = audio
+      // 不发送 servicewechat Referer：百度等免费 TTS 对微信 Referer 防盗链返回空 HTML
+      try { audio.referrerPolicy = 'no-referrer' } catch { /* 低版本基础库忽略 */ }
 
       let settled = false
       let lastTime = 0
@@ -812,11 +832,15 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     })
   }
 
-  /** 读取缓存路径并刷新 lastUsed，任何异常返回 null 走在线播放 */
+  /** 读取缓存路径并刷新 lastUsed；清理空文件/HTML 假音频/已丢失文件等坏缓存，任何异常返回 null 走在线播放 */
   private readCachePath(key: string): string | null {
     try {
       const entry = this.loadManifest()[key]
       if (!entry || !entry.filePath) return null
+      if (entry.size === 0 || /\.html?(\?|#|$)/i.test(entry.filePath) || !this.localFileExists(entry.filePath)) {
+        this.invalidateCacheKey(key)
+        return null
+      }
       entry.lastUsed = Date.now()
       // lastUsed 刷新只影响 LRU 顺序，允许落盘滞后：5 秒内多次命中合并成一次同步写
       if (Date.now() - this.lastManifestPersistAt > 5000) {
@@ -828,8 +852,34 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     }
   }
 
+  /** 删除坏缓存清单项与本地文件（清理历史版本缓存的百度 0 字节 HTML 文件） */
+  private invalidateCacheKey(key: string): void {
+    try {
+      const manifest = this.loadManifest()
+      const entry = manifest[key]
+      if (!entry) return
+      delete manifest[key]
+      if (entry.filePath) this.removeSavedFile(entry.filePath)
+      this.persistManifest()
+    } catch { /* 清理失败不影响播放 */ }
+  }
+
+  /** 本地文件是否仍存在（基础库支持 accessSync 时校验，避免系统清理文件后清单悬空） */
+  private localFileExists(filePath: string): boolean {
+    try {
+      const fs = (uni as any).getFileSystemManager?.()
+      if (fs && typeof fs.accessSync === 'function') {
+        fs.accessSync(filePath)
+      }
+      return true
+    } catch {
+      return false
+    }
+  }
+
   /** 排队缓存下载：按 key 去重共享同一任务；front=true 插队（播放补缓存优先于后续预取） */
   private enqueueCacheDownload(url: string, key: string, front: boolean): Promise<string | null> {
+    if (isBaiduWebTtsUrl(url)) return Promise.resolve(null)
     const existing = this.cacheTasks.get(key)
     if (existing) return existing
     let resolveTask!: (path: string | null) => void
@@ -861,12 +911,18 @@ class MiniProgramTtsAdapter implements TtsAdapter {
   private async downloadAndCache(url: string, key: string): Promise<string | null> {
     try {
       const tempFilePath = await this.downloadFileWithTimeout(url)
+      // 防盗链/错误页有时返回 200 但正文是 HTML/JSON（如百度带微信 Referer 返回 0 字节 .html），绝不当音频缓存
+      if (/\.(?:html?|json)(\?|#|$)/i.test(tempFilePath)) return null
 
       const savedFilePath = await this.saveFileLocal(tempFilePath)
       if (!savedFilePath) return null
 
       this.toastQuotaIfHigh()
       const fileSize = await this.localFileSize(savedFilePath)
+      if (fileSize === 0 || /\.html?(\?|#|$)/i.test(savedFilePath)) {
+        this.removeSavedFile(savedFilePath)
+        return null
+      }
       const manifest = this.loadManifest()
       manifest[key] = { key, filePath: savedFilePath, lastUsed: Date.now(), size: fileSize ?? undefined }
 
@@ -908,10 +964,12 @@ class MiniProgramTtsAdapter implements TtsAdapter {
         task = uni.downloadFile({
           url,
           success: (res: any) => {
-            if (res && res.statusCode >= 200 && res.statusCode < 300 && res.tempFilePath) {
+            // dataLength 为 0 说明是空防盗链响应（如百度对微信 Referer 返回 0 字节），不当音频落盘
+            const emptyBody = res && typeof res.dataLength === 'number' && res.dataLength === 0
+            if (res && res.statusCode >= 200 && res.statusCode < 300 && res.tempFilePath && !emptyBody) {
               finish(null, res.tempFilePath)
             } else {
-              finish(new Error(`downloadFile status ${res?.statusCode}`))
+              finish(new Error(`downloadFile bad response status ${res?.statusCode}`))
             }
           },
           fail: (err: any) => finish(err instanceof Error ? err : new Error(err?.errMsg || 'downloadFile fail')),

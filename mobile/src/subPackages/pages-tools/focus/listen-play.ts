@@ -4,6 +4,7 @@
  */
 
 import { buildWordAudioUrls, buildPlayUrls } from '@/utils/word-audio'
+import { isBaiduWebTtsUrl } from '@/adapters/index'
 import { getActiveLanguage, type LanguageCode } from '@/utils/language'
 
 export { buildWordAudioUrls }
@@ -53,8 +54,6 @@ export class ListenPlayer {
   private consecutiveWordErrors = 0
   /** 后台连续失败后进入「原地重试」：只重播当前词，不再跳词把队列刷空 */
   private bgRetrying = false
-  /** 发音遍数 >1 时延后到末遍才预取的下一词首选音源 */
-  private nextPrefetchUrl = ''
 
   constructor(
     private readonly words: string[],
@@ -183,18 +182,13 @@ export class ListenPlayer {
       return
     }
     this.playWithFallback(urls, 0, session)
-    // 预取下一个词的首选音源（弱网只提前 1 词，避免并发下载抢占正在播放的音频带宽）
+    // 预取下一个词可缓存的首选音源（跳过百度 gettts；适配器串行队列保证不并发抢带宽，下一词尽量命中本地缓存）
     const nextIndex = this.index + 1
     const nextWord = this.words[nextIndex]
     if (!nextWord) return
-    const nextUrl = buildPlayUrls(nextWord, this.language, this.speechBankIds[nextIndex])[0]
-    if (!nextUrl) return
-    if (this.repeatLeft > 1) {
-      // 还要重播：首遍期间不预取，把弱网带宽留给当前词，末遍开始前再预取下一词
-      this.nextPrefetchUrl = nextUrl
-      return
-    }
-    this.player.prefetchAudio?.(nextUrl)
+    const nextUrls = (buildPlayUrls(nextWord, this.language, this.speechBankIds[nextIndex]) || []).filter(u => typeof u === 'string' && !!u)
+    const nextUrl = nextUrls.find(u => !isBaiduWebTtsUrl(u)) || nextUrls[0]
+    if (nextUrl) this.player.prefetchAudio?.(nextUrl)
   }
 
   private playWithFallback(urls: string[], urlIndex: number, session: number, waitCache = false): void {
@@ -207,14 +201,9 @@ export class ListenPlayer {
           this.consecutiveWordErrors = 0
           this.bgRetrying = false
         }
-        // 遍数未完：同词重播一遍（末遍前预取下一词；重播等本词缓存落盘后播本地文件，弱网不重新在线流媒体）
+        // 遍数未完：同词重播一遍（InnerAudioContext 端重播等本词缓存落盘后播本地文件；BG 播放器不等待网络缓存）
         if (this.stage === 'word' && this.repeatLeft > 1) {
           this.repeatLeft--
-          if (this.repeatLeft <= 1 && this.nextPrefetchUrl) {
-            const nextUrl = this.nextPrefetchUrl
-            this.nextPrefetchUrl = ''
-            this.player.prefetchAudio?.(nextUrl)
-          }
           this.playWithFallback(urls, 0, session, true)
           return
         }

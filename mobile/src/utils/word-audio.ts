@@ -8,7 +8,7 @@
  *    仅整条链全部失败且为用户主动发音时弹一次节流提示（模块侧 3 秒节流）。
  */
 
-import { getTtsAdapter, type TtsAdapter } from '@/adapters/index'
+import { getTtsAdapter, isBaiduWebTtsUrl, type TtsAdapter } from '@/adapters/index'
 import { getPronunciationUrl } from '@/stores/useUtils/offline-dict'
 import { buildChineseAudioUrls, buildBaiduTtsUrl, containsChinese, splitChineseSpeechText, type BaiduTtsLan } from '@/utils/youdao-tts'
 import { getActiveLanguage, getProfile, type LanguageCode } from '@/utils/language'
@@ -51,9 +51,9 @@ function buildGoogleAudioUrl(word: string, ttsLang: string): string {
   return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${ttsLang}&q=${encodeURIComponent(word)}`
 }
 
-/** 有道 dictvoice 免费音源：实测俄/西/法/日均返回 audio/mpeg，境内可用 */
+/** 有道 dictvoice 免费音源（type=2 实测英/日/俄/西/法均返回标准 MP3；type=1 日语返回 500），不受微信 Referer 拦截 */
 function buildYoudaoDictVoiceUrl(word: string): string {
-  return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=1`
+  return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`
 }
 
 /** 长句判定：含空格且较长/多词。dictvoice 对长句易 500 且每次失败都带重试延迟，句子改由百度 uk 首发 */
@@ -69,8 +69,8 @@ const BAIDU_TTS_LAN: Record<LanguageCode, BaiduTtsLan> = {
 
 /**
  * 英语：单词走 dictvoice 首发（快、音质好），句子走百度 uk 首发（dictvoice 长句易失败、谷歌境内被阻断）；
- * 其他语种走百度网页 TTS 首发（境内可用，按 gettts 语种代码映射），谷歌对应语种 TTS 兜底（境外可用）。
- * 全链失败由 speakWord 末尾统一提示，非英语不再只剩境内被阻断的谷歌一个音源（bug-list-2026-11-25 D22）。
+ * 其他语种走有道 dictvoice（type=2）首发（不受微信 Referer 防盗链影响、可本地缓存），百度网页 TTS 流式兜底，谷歌兜底。
+ * 全链失败由 speakWord 末尾统一提示（bug-list-2026-11-25 D22）。
  */
 export function buildWordAudioUrls(word: string, language: LanguageCode = getActiveLanguage()): string[] {
   if (language === 'en' && containsChinese(word)) return buildChineseAudioUrls(word)
@@ -79,8 +79,7 @@ export function buildWordAudioUrls(word: string, language: LanguageCode = getAct
     const baiduLan = BAIDU_TTS_LAN[profile.code]
     const google = buildGoogleAudioUrl(word, profile.ttsLang.split('-')[0])
     const youdao = buildYoudaoDictVoiceUrl(word)
-    // 百度仅日语实测返回音频；俄/西/法直接走有道 dictvoice，避免先请求必然 403 的地址
-    return profile.code === 'ja' ? [buildBaiduTtsUrl(word, baiduLan), youdao, google] : [youdao, google]
+    return profile.code === 'ja' ? [youdao, buildBaiduTtsUrl(word, baiduLan), google] : [youdao, google]
   }
   const youdao = getPronunciationUrl(word, 'us')
   const baidu = buildBaiduTtsUrl(word, 'uk')
@@ -158,10 +157,12 @@ export function speakWord(word: string, options: SpeakWordOptions = {}): void {
   const tts = getTtsAdapter()
   const language = options.language || getActiveLanguage()
 
-  // 预取下一个词音频（后台写缓存，失败静默，不影响当前播放）
+  // 预取下一个词音频（后台写缓存，失败静默，不影响当前播放）；跳过百度 gettts（downloadFile 带微信 Referer 只能下到空 HTML）
   if (options.prefetchNext) {
     try {
-      tts.prefetchAudio?.(buildPlayUrls(options.prefetchNext, language, options.prefetchNextSpeechBankId)[0])
+      const nextUrls = buildPlayUrls(options.prefetchNext, language, options.prefetchNextSpeechBankId)
+      const target = nextUrls.find(u => !isBaiduWebTtsUrl(u)) || nextUrls[0]
+      if (target) tts.prefetchAudio?.(target)
     } catch {
       // 预取能力缺失时忽略，播放时仍走在线地址
     }
@@ -230,7 +231,9 @@ export function prefetchWords(
       const text = item?.word
       if (!text || typeof text !== 'string' || !text.trim()) continue
       try {
-        tts.prefetchAudio(buildPlayUrls(text, language, item?.speechBankId)[0])
+        const urls = buildPlayUrls(text, language, item?.speechBankId)
+        const target = urls.find(u => !isBaiduWebTtsUrl(u)) || urls[0]
+        if (target) tts.prefetchAudio(target)
       } catch { /* 该词构造音源失败，跳过 */ }
     }
   } catch { /* 预取能力缺失时忽略 */ }

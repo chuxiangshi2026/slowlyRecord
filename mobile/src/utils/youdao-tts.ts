@@ -16,6 +16,7 @@
  */
 
 import { getTranslationApiKey } from '@/stores/useUtils/translation-settings'
+import { toQueryString } from './query-string'
 
 /** 有道智云语音合成 HTTPS 地址 */
 export const YOUDAO_TTS_API = 'https://openapi.youdao.com/ttsapi'
@@ -117,7 +118,8 @@ export function buildYoudaoTtsUrl(text: string, voiceName: string = DEFAULT_ZH_V
     const salt = '' + Date.now()
     const curtime = Math.round(Date.now() / 1000)
     const sign = sha256Hex(appkey + youdaoSignInput(text) + salt + curtime + key)
-    const params = new URLSearchParams({
+    // 不用 URLSearchParams：微信小程序 JSCore 无该全局，抛错被 catch 后会静默返回 null 丢失中文 TTS 首发
+    const query = toQueryString({
       q: text,
       appKey: appkey,
       salt,
@@ -128,7 +130,7 @@ export function buildYoudaoTtsUrl(text: string, voiceName: string = DEFAULT_ZH_V
       voiceName,
       speed: '1',
     })
-    return `${YOUDAO_TTS_API}?${params.toString()}`
+    return `${YOUDAO_TTS_API}?${query}`
   } catch {
     return null
   }

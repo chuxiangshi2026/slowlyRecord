@@ -397,54 +397,85 @@ describe('BackgroundWordPlayer 本地缓存', () => {
     expect(prefetch).toHaveBeenCalledWith('https://a/online.mp3')
   })
 
-  it('同词重播等待在途缓存下载：落盘后播本地文件', async () => {
+  it('同词重播同步换源立即起播（不等待网络缓存），本地缓存文件出错时自动回退在线原地址', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))
     const { bg, state, emit } = createBgMock()
     vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
-    let resolveWait!: (path: string | null) => void
-    const wait = vi.fn(() => new Promise<string | null>(r => { resolveWait = r }))
-    const player = new BackgroundWordPlayer({}, undefined, () => null, wait)
+    const player = new BackgroundWordPlayer({}, undefined, () => 'http://store/apple.mpga')
 
     const p = player.playAudio('https://a/apple.mp3', { waitCache: true })
-    p.catch(() => {})
-    expect(wait).toHaveBeenCalledWith('https://a/apple.mp3')
-    expect(state.srcSets).toBe(0) // 等待缓存期间不换源起播
-
-    resolveWait('/data/tts/apple.mp3')
-    await vi.advanceTimersByTimeAsync(0)
+    // 同步设置 src（BG 后台播放不能跨异步空档换源）
+    expect(state.src).toBe('http://store/apple.mpga')
     expect(state.srcSets).toBe(1)
-    expect(state.src).toBe('/data/tts/apple.mp3')
+
+    // 本地缓存文件损坏/0 字节导致解码失败：不切引擎，直接回退该音源在线原地址
+    emit('error', { errCode: 10001 })
+    expect(state.src).toBe('https://a/apple.mp3')
+    expect(state.srcSets).toBe(2)
+
     emit('ended')
     await expect(p).resolves.toBeUndefined()
   })
 
-  it('等待缓存期间被新播放取代：旧 Promise 落定为失败，不悬挂', async () => {
+  it('本地缓存文件起播前超时也自动回退在线原地址（不暂停原生播放器）', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))
     const { bg, state, emit } = createBgMock()
     vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
-    let resolveWait!: (path: string | null) => void
-    const player = new BackgroundWordPlayer(
-      {},
-      undefined,
-      () => null,
-      () => new Promise<string | null>(r => { resolveWait = r }),
-    )
+    const player = new BackgroundWordPlayer({}, undefined, () => 'http://store/slow.mpga')
 
-    const p1 = player.playAudio('https://a/apple.mp3', { waitCache: true })
-    const assertion = expect(p1).rejects.toThrow('superseded')
-    const p2 = player.playAudio('https://a/banana.mp3')
-    p2.catch(() => {})
-    expect(state.src).toBe('https://a/banana.mp3')
+    const p = player.playAudio('https://a/slow.mp3')
+    p.catch(() => {})
+    expect(state.src).toBe('http://store/slow.mpga')
+    await vi.advanceTimersByTimeAsync(12000) // 本地缓存加载超时
 
-    resolveWait('/data/tts/apple.mp3')
-    await vi.advanceTimersByTimeAsync(0)
-    await assertion
-    // 迟到的缓存结果不得覆盖新播放
-    expect(state.src).toBe('https://a/banana.mp3')
+    expect(state.src).toBe('https://a/slow.mp3')
+    expect(bg.pause).not.toHaveBeenCalled()
     emit('ended')
-    await expect(p2).resolves.toBeUndefined()
+    await expect(p).resolves.toBeUndefined()
+  })
+
+  it('canplay 已到但原生仍为暂停态时补一次 play() 拉起，避免弱网缓冲后无声挂到超时', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))
+    const { bg, emit } = createBgMock()
+    vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
+    const player = new BackgroundWordPlayer({})
+
+    const p = player.playAudio('https://a/apple.mp3')
+    p.catch(() => {})
+    bg.paused = true // 真机换源后原生仍处暂停态
+    emit('canplay')
+    expect(bg.play).toHaveBeenCalledTimes(1)
+
+    bg.paused = false
+    emit('play')
+    emit('ended')
+    await expect(p).resolves.toBeUndefined()
+  })
+
+  it('onEnded 后 1.5s 内原生补发的 onPause/onStop 不当成用户锁屏暂停/停止', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-12-15T00:00:00Z'))
+    const { bg, emit } = createBgMock()
+    vi.stubGlobal('uni', { getBackgroundAudioManager: () => bg })
+    const onPause = vi.fn()
+    const onStop = vi.fn()
+    const player = new BackgroundWordPlayer({ onPause, onStop })
+
+    const p = player.playAudio('https://a/apple.mp3')
+    p.catch(() => {})
+    emit('play')
+    emit('ended')
+    await expect(p).resolves.toBeUndefined()
+
+    bg.paused = true
+    emit('pause')
+    emit('stop')
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(onPause).not.toHaveBeenCalled()
+    expect(onStop).not.toHaveBeenCalled()
   })
 
   it('缓存命中后暂停再恢复同一词，直接 play() 且不重设 src', () => {

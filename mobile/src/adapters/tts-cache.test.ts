@@ -149,6 +149,18 @@ describe('音频缓存纯函数', () => {
       expect(parseAudioCacheWord('wxfile://tmp/audio.mp3')).toBeNull()
     })
 
+    it('微信小程序 JSCore 无 URLSearchParams 时仍能解析所有在线音源缓存 key（真机缓存曾因此静默全失效）', () => {
+      vi.stubGlobal('URLSearchParams', undefined)
+      try {
+        expect(parseAudioCacheWord('https://dict.youdao.com/dictvoice?audio=hello&type=2')).toBe('hello')
+        expect(parseAudioCacheWord('https://translate.google.com/translate_tts?tl=en&q=World')).toBe('world')
+        expect(parseAudioCacheWord('https://fanyi.baidu.com/gettts?lan=jp&text=%E5%AD%A6%E7%94%9F')).toBe('jp:学生')
+        expect(parseAudioCacheWord('https://openapi.youdao.com/ttsapi?q=%E4%BD%A0%E5%A5%BD&sign=x')).toBe('你好')
+      } finally {
+        vi.unstubAllGlobals()
+      }
+    })
+
     it('非英语/中文的 lan、tl 语种参数纳入 key，防止同文本跨语种串音（D17/14.3）', () => {
       expect(parseAudioCacheWord('https://fanyi.baidu.com/gettts?lan=jp&text=%E5%AD%A6%E7%94%9F&spd=5&source=web')).toBe('jp:学生')
       expect(parseAudioCacheWord('https://fanyi.baidu.com/gettts?lan=uk&text=hello&spd=5&source=web')).toBe('hello')
@@ -650,5 +662,77 @@ describe('MiniProgramTtsAdapter 代际作废与提示降噪', () => {
     expect(audioInstances[2].playbackRate).toBeUndefined()
     audioInstances[2].trigger('ended')
     await expect(p3).resolves.toBeUndefined()
+  })
+
+  it('百度 gettts 不进入 downloadFile 缓存（微信 Referer 防盗链只能下到 0 字节 HTML）', async () => {
+    const baiduUrl = 'https://fanyi.baidu.com/gettts?lan=uk&text=apple&spd=5&source=web'
+    getTtsAdapter().prefetchAudio?.(baiduUrl)
+    await vi.advanceTimersByTimeAsync(0)
+    expect(uniMock.downloadFile).not.toHaveBeenCalled()
+
+    const p = getTtsAdapter().playAudio(baiduUrl, { silent: true })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(audioInstances[0].src).toBe(baiduUrl)
+    expect(audioInstances[0].referrerPolicy).toBe('no-referrer')
+    audioInstances[0].trigger('ended')
+    await p
+    await vi.advanceTimersByTimeAsync(0)
+    expect(uniMock.downloadFile).not.toHaveBeenCalled()
+    expect(storage.get('slowlyrecord_audio_cache_manifest') ?? {}).toEqual({})
+  })
+
+  it('清单中已有的 0 字节或 .html 坏缓存被忽略并清除，直接播在线原地址', async () => {
+    const url = 'https://dict.youdao.com/dictvoice?audio=apple&type=2'
+    const key = hashAudioCacheKey('apple')
+    storage.set('slowlyrecord_audio_cache_manifest', {
+      [key]: { key, filePath: 'http://store/poison.html', size: 0, lastUsed: 1 },
+    })
+    expect(getTtsAdapter().getCachedPath?.(url)).toBeNull()
+    expect(storage.get('slowlyrecord_audio_cache_manifest')[key]).toBeUndefined()
+    expect(uniMock.removeSavedFile).toHaveBeenCalledWith(expect.objectContaining({ filePath: 'http://store/poison.html' }))
+
+    const p = getTtsAdapter().playAudio(url, { silent: true })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(audioInstances[0].src).toBe(url)
+    audioInstances[0].trigger('ended')
+    await expect(p).resolves.toBeUndefined()
+  })
+
+  it('下载得到 .html 假音频临时文件时不保存进缓存', async () => {
+    uniMock.downloadFile = vi.fn(({ success }: any) => { success({ statusCode: 200, tempFilePath: 'http://tmp/fake.html' }) })
+    const url = 'https://dict.youdao.com/dictvoice?audio=htmltest&type=2'
+    const p = getTtsAdapter().playAudio(url, { silent: true })
+    await vi.advanceTimersByTimeAsync(0)
+    audioInstances[0].trigger('ended')
+    await p
+    await vi.advanceTimersByTimeAsync(0)
+    expect(uniMock.saveFile).not.toHaveBeenCalled()
+    expect(storage.get('slowlyrecord_audio_cache_manifest') ?? {}).toEqual({})
+  })
+
+  it('本地缓存文件播放失败：清掉坏缓存并自动回退该音源在线地址', async () => {
+    const url = 'https://dict.youdao.com/dictvoice?audio=localbad&type=2'
+    const key = hashAudioCacheKey('localbad')
+    storage.set('slowlyrecord_audio_cache_manifest', {
+      [key]: { key, filePath: 'saved://broken-local.mp3', lastUsed: 1 },
+    })
+    const p = getTtsAdapter().playAudio(url, { silent: true })
+    await vi.advanceTimersByTimeAsync(0)
+    expect(audioInstances[0].src).toBe('saved://broken-local.mp3')
+
+    for (let i = 0; i < 3; i++) {
+      await vi.advanceTimersByTimeAsync(i === 0 ? 0 : 1000)
+      audioInstances[i].trigger('error', { errMsg: 'decode fail' })
+    }
+    await vi.advanceTimersByTimeAsync(1000)
+    // 坏本地文件重试耗尽后清掉坏缓存，直接回退在线原地址（而非先换下一个引擎）
+    expect(audioInstances).toHaveLength(4)
+    expect(audioInstances[3].src).toBe(url)
+    expect(storage.get('slowlyrecord_audio_cache_manifest')[key]).toBeUndefined()
+
+    audioInstances[3].trigger('ended')
+    await expect(p).resolves.toBeUndefined()
+    await vi.advanceTimersByTimeAsync(0)
+    expect(storage.get('slowlyrecord_audio_cache_manifest')[key]?.filePath).toBe('saved://tmp://audio.mp3')
   })
 })

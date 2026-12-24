@@ -73,6 +73,10 @@ export class BackgroundWordPlayer {
   private started = false
   /** 本次在线播放的原始地址：播完后再后台补缓存，避免起播时并行下载抢占弱网带宽 */
   private lastOnlineUrl = ''
+  /** 播本地缓存文件时的在线原地址：缓存文件损坏/空文件/解码失败时自动回退在线重试一次 */
+  private pendingOnlineFallback = ''
+  /** 最近一次 onEnded 时间：过滤自然播完后原生异步补发的 onPause/onStop 回声 */
+  private endedAt = 0
   /** 当前词锁屏元数据：缓存/stop 后重设 src 前需重新写入，避免系统清空后只剩兜底标题 */
   private nowPlaying: BgNowPlaying | null = null
   /** 程序化 pause()/stop() 的时间戳：异步回声事件不重复通知页面（页面已自行更新状态），避免快速暂停/恢复时旧事件把新播放掐断 */
@@ -93,7 +97,6 @@ export class BackgroundWordPlayer {
     private readonly remote: BgRemoteCallbacks = {},
     private readonly prefetchFn?: (url: string) => void,
     private readonly getCachedPathFn?: (url: string) => string | null,
-    private readonly waitCachedPathFn?: (url: string) => Promise<string | null>,
   ) {
     try {
       this.bg = (uni as any).getBackgroundAudioManager()
@@ -103,11 +106,14 @@ export class BackgroundWordPlayer {
     }
     activeBgPlayer = this
     const bg = this.bg
+    // 不发送 servicewechat Referer（百度等免费 TTS 对微信 Referer 防盗链返回空响应）
+    try { bg.referrerPolicy = 'no-referrer' } catch { /* 低版本基础库忽略 */ }
     this.applyCover()
     bg.onEnded(() => {
       if (activeBgPlayer !== this) return
       this.paused = false
       this.ended = true
+      this.endedAt = Date.now()
       this.resumable = false
       this.waiting = false
       this.started = false
@@ -119,6 +125,8 @@ export class BackgroundWordPlayer {
     })
     bg.onError((err: any) => {
       if (activeBgPlayer !== this) return
+      // 本地缓存文件播不了：不判该音源失败，直接回退它的在线地址重试一次
+      if (this.tryOnlineFallback(this.pending)) return
       this.resumable = false
       this.waiting = false
       this.started = false
@@ -131,6 +139,10 @@ export class BackgroundWordPlayer {
       this.resumable = true
       this.waiting = false
       this.applyRate()
+      // 部分真机原生停在暂停态导致仅赋 src 不起播：canplay 后原生仍 paused 时补一次 play() 拉起
+      if (!this.started && !this.paused && this.nativePausedState() === true) {
+        try { bg.play?.() } catch { /* 静默 */ }
+      }
       // canplay 只代表缓冲到可播，不保证已起播：未收到 onPlay 前保留起播超时
       if (!this.started) this.rearmWatchdog(BG_START_TIMEOUT)
       else this.armCompletionWatchdog()
@@ -229,8 +241,9 @@ export class BackgroundWordPlayer {
    * 起播/卡顿超时：作废当前源并复位状态，下一次重试必须重设 src（不能对死源调 play()）。
    * 用 pause 而非 stop：stop 会拆掉系统后台音频会话，退后台后 native 播放器可能不再允许重新起播。
    */
-  private failStalled(p: { gen: number; timer: ReturnType<typeof setTimeout> }): void {
-    if (this.pending !== p) return
+  private failStalled(p: { gen: number; timer: ReturnType<typeof setTimeout> } | null): void {
+    if (!p || this.pending !== p) return
+    if (this.tryOnlineFallback(p)) return
     this.resumable = false
     this.waiting = false
     this.started = false
@@ -256,6 +269,7 @@ export class BackgroundWordPlayer {
    * 换源/程序动作窗口内原生已暂停的，短暂延时复核，确认仍处于暂停且代次未变才落定。
    */
   private handleExternalStopSignal(kind: 'pause' | 'stop'): void {
+    if (this.ended && Date.now() - this.endedAt < 1500) return // onEnded 后原生补发的 pause/stop 不是用户锁屏操作
     const sinceProgrammatic = kind === 'pause'
       ? Date.now() - this.programmaticPauseAt
       : Date.now() - this.programmaticStopAt
@@ -276,12 +290,28 @@ export class BackgroundWordPlayer {
       setTimeout(() => {
         if (gen !== this.generation || this.paused) return
         if (kind === 'stop' && !this.pending) return
+        if (this.ended) return // 复核期间上一音源已自然播完：属于播完回声，不按外部停止处理
         if (this.nativePausedState() === false) return
         this.commitExternalStop(kind)
       }, 250)
       return
     }
     this.commitExternalStop(kind)
+  }
+
+  /** 本地缓存播放未起播即出错/超时：清掉缓存目标，改用在线原地址在同一 Promise 内重试一次 */
+  private tryOnlineFallback(p: { gen: number; timer: ReturnType<typeof setTimeout> } | null): boolean {
+    const online = this.pendingOnlineFallback
+    if (!online || !p || this.pending !== p || this.started || p.gen !== this.generation) return false
+    this.pendingOnlineFallback = ''
+    this.resumable = false
+    this.waiting = false
+    this.started = false
+    this.ended = false
+    this.paused = false
+    this.rearmWatchdog(BG_START_TIMEOUT)
+    this.beginPlay(online, '', p)
+    return true
   }
 
   private commitExternalStop(kind: 'pause' | 'stop'): void {
@@ -325,6 +355,7 @@ export class BackgroundWordPlayer {
     const p = this.pending
     if (!p || p.gen !== this.generation) return
     this.pending = null
+    this.pendingOnlineFallback = ''
     clearTimeout(p.timer)
     p.resolve()
   }
@@ -333,6 +364,7 @@ export class BackgroundWordPlayer {
     const p = this.pending
     if (!p) return
     this.pending = null
+    this.pendingOnlineFallback = ''
     clearTimeout(p.timer)
     p.reject(err)
   }
@@ -383,21 +415,15 @@ export class BackgroundWordPlayer {
       this.pending = p
       p.timer = setTimeout(() => this.failStalled(p), BG_START_TIMEOUT)
       this.started = false
+      // 同步决定目标并立即赋 src：绝不 await 网络缓存下载（后台音频在音间空档异步等待会被微信拒绝换源，且造成数秒无声空档）
       let cachedPath = ''
       try { cachedPath = this.getCachedPathFn?.(url) || '' } catch { cachedPath = '' }
-      if (cachedPath || !options?.waitCache || !this.waitCachedPathFn) {
-        this.beginPlay(url, cachedPath, p)
-        return
-      }
-      // 同词重播：缓存下载还在途时先等它落盘，再播本地文件，避免弱网下再次在线流媒体卡顿
-      let wait: Promise<string | null>
-      try { wait = this.waitCachedPathFn(url) } catch { wait = Promise.resolve(null) }
-      const settle = (path: string | null) => this.beginPlay(url, path || '', p)
-      wait.then(settle, () => settle(null))
+      this.pendingOnlineFallback = cachedPath ? url : ''
+      this.beginPlay(url, cachedPath, p)
     })
   }
 
-  /** 真正换源起播；等待缓存期间已被新播放/停止取代（pending 不再是本次）则直接放弃 */
+  /** 真正换源起播；已被新播放/停止取代（pending 不再是本次）则直接放弃 */
   private beginPlay(url: string, cachedPath: string, p: { gen: number; timer: ReturnType<typeof setTimeout> }): void {
     if (this.pending !== p) return
     const bg = this.bg
@@ -406,6 +432,7 @@ export class BackgroundWordPlayer {
       return
     }
     try {
+      try { bg.referrerPolicy = 'no-referrer' } catch { /* 低版本基础库忽略 */ }
       // 先把当前词元数据（title 英文单词）写好再换源；不读 bg.title 判断，避免系统清空后被兜底标题覆盖
       this.applyNowPlaying()
       // 命中本地缓存就播本地文件，弱网切词也能即时发音；只有在线地址才走网络加载

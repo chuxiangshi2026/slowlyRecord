@@ -55,6 +55,18 @@ describe('buildYoudaoTtsUrl', () => {
       .toBe('a58829030a1cbfd106c0fbf2696726c5e1dca496ceaa460ab52d6b7b7c36aea3')
   })
 
+  it('微信小程序 JSCore 无 URLSearchParams 时仍能构建有道 TTS URL 并解析稳定缓存 key', () => {
+    vi.stubGlobal('URLSearchParams', undefined)
+    try {
+      const url = buildYoudaoTtsUrl('你好')!
+      expect(url).toContain('https://openapi.youdao.com/ttsapi?q=')
+      expect(url).toContain('sign=6423638c9a76785641bdb18a1db39ebf1cf07cfd9fa3fd963559496cb0c4997d')
+      expect(parseAudioCacheWord(url)).toBe('你好')
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('密钥缺失时返回 null', () => {
     mockKey = { appkey: '', key: '' }
     expect(buildYoudaoTtsUrl('你好')).toBeNull()

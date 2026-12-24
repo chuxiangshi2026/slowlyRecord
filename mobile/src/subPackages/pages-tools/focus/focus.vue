@@ -701,16 +701,7 @@ function getOrCreateBgPlayer(): BackgroundWordPlayer | null {
     // 预取与 InnerAudioContext 播放器共用同一份本地缓存清单
     (url) => { try { getTtsAdapter().prefetchAudio?.(url) } catch { /* 静默 */ } },
     // 命中缓存就播本地文件，弱网切词也能即时发音
-    (url) => { try { return getTtsAdapter().getCachedPath?.(url) || null } catch { return null } },
-    // 同词重播：等待在途的缓存下载落盘后再播本地文件
-    (url) => {
-      try {
-        const tts = getTtsAdapter()
-        return typeof tts.waitForCachedPath === 'function' ? tts.waitForCachedPath(url) : Promise.resolve(null)
-      } catch {
-        return Promise.resolve(null)
-      }
-    }
+    (url) => { try { return getTtsAdapter().getCachedPath?.(url) || null } catch { return null } }
   )
   if (!player.available) return null
   bgPlayer = player

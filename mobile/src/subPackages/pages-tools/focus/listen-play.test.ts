@@ -318,10 +318,12 @@ describe('ListenPlayer', () => {
     const p = new ListenPlayer(['こんにちは', '学生'], player, () => 1000, {}, 'ja')
 
     p.start()
-    // 非英语链：百度网页 TTS（lan=jp）首发、谷歌（tl=ja）兜底
-    expect(played[0]).toContain('lan=jp')
-    expect(played[0]).toContain('fanyi.baidu.com')
-    expect(prefetched[0]).toContain('lan=jp')
+    // 非英语链：有道 type=2 首发（不受 Referer 防盗链）、百度（lan=jp）流式兜底、谷歌（tl=ja）末位兜底
+    expect(played[0]).toContain('dict.youdao.com/dictvoice')
+    expect(played[0]).toContain('type=2')
+    expect(played[0]).toContain(encodeURIComponent('こんにちは'))
+    expect(prefetched[0]).toContain('dict.youdao.com/dictvoice')
+    expect(prefetched[0]).toContain(encodeURIComponent('学生'))
     p.destroy()
   })
 
@@ -347,7 +349,7 @@ describe('ListenPlayer', () => {
     expect(onFinished).toHaveBeenCalledTimes(1)
   })
 
-  it('发音遍数 >1 时首遍不预取下一词，末遍才预取且重播带 waitCache', async () => {
+  it('发音遍数 >1 时首遍即预取下一词（串行缓存队列），重播带 waitCache', async () => {
     const waits: Array<boolean | undefined> = []
     const prefetched: string[] = []
     const resolvers: Array<() => void> = []
@@ -364,24 +366,47 @@ describe('ListenPlayer', () => {
     p.start()
     await vi.advanceTimersByTimeAsync(0)
     expect(waits).toEqual([undefined])
-    expect(prefetched).toHaveLength(0) // 首遍不预取，弱网带宽留给当前词
+    expect(prefetched).toHaveLength(1) // 首遍即开始后台预取下一词，串行队列保证不并发抢带宽
+    expect(prefetched[0]).toContain('banana')
 
     resolvers.shift()!()
     await vi.advanceTimersByTimeAsync(0)
-    expect(waits).toEqual([undefined, true]) // 重播等本词缓存落盘后播本地文件
-    expect(prefetched).toHaveLength(1)
-    expect(prefetched[0]).toContain('banana')
+    expect(waits).toEqual([undefined, true]) // InnerAudioContext 端重播等本词缓存落盘
 
     resolvers.shift()!()
     await vi.advanceTimersByTimeAsync(1000)
     expect(waits).toEqual([undefined, true, undefined]) // banana 首遍
     resolvers.shift()!()
     await vi.advanceTimersByTimeAsync(0)
-    expect(waits).toEqual([undefined, true, undefined, true]) // banana 末遍同样等缓存
+    expect(waits).toEqual([undefined, true, undefined, true]) // banana 末遍
     expect(prefetched).toHaveLength(1) // 已到末词，无下一词可预取
     resolvers.shift()!()
     await vi.advanceTimersByTimeAsync(1000)
     expect(onFinished).toHaveBeenCalledTimes(1)
+  })
+
+  it('预取下一词跳过百度 gettts，优先预取可落盘的有道音源', () => {
+    const prefetched: string[] = []
+    const player: WordAudioPlayer = {
+      playAudio: () => new Promise<void>(() => {}),
+      prefetchAudio: (url) => { prefetched.push(url) },
+    }
+    // 将偏好引擎指向百度（模拟此前偏好持久化）：下一词 urls 顺序为百度在前，但预取仍选可缓存的有道
+    vi.stubGlobal('uni', {
+      getStorageSync: () => ({ en: 'fanyi.baidu.com' }),
+      setStorageSync: () => {},
+      removeStorageSync: () => {},
+    })
+    try {
+      const p = new ListenPlayer(['apple', 'banana'], player, () => 1000, {}, 'en')
+      p.start()
+      expect(prefetched).toHaveLength(1)
+      expect(prefetched[0]).toContain('dict.youdao.com')
+      expect(prefetched[0]).toContain('banana')
+      p.destroy()
+    } finally {
+      vi.unstubAllGlobals()
+    }
   })
 
   it('语速通过 playAudio options 透传到底层播放器', async () => {
