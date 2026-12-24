@@ -10,9 +10,10 @@
  *
  * 用法：
  *   node scripts/prepare-remote-release.mjs --commit <40位hex> [--ids id1,id2,...] [--files path1.json,path2.json]
- *        [--stock] [--dry-run] [--timeout-ms 60000]
+ *        [--map id=relpath,...] [--stock] [--dry-run] [--timeout-ms 60000]
  *
  * - 默认目标 content-remote/wordbanks/<id>.json；--stock 时 public/wordbanks/<id>.json
+ * - --map 用于文件名与目录 id 不一致的扩充库（如 collocations-plus=content-remote/wordbanks/collocations.json）
  * - 未传 --ids / --files 时处理 content-remote/wordbanks/ 下全部 .json
  * - 任一文件缺溯源、CDN 未验证通过或 hash 不一致直接报错退出，不写目录
  */
@@ -110,7 +111,7 @@ function normalizeTargetPaths(options, rootDir) {
   return files
 }
 
-function buildTarget(rootDir, relFile, commit, metadata, delivery) {
+function buildTarget(rootDir, relFile, commit, metadata, delivery, idOverride) {
   const abs = path.join(rootDir, relFile)
   if (!fs.existsSync(abs)) fail(`本地数据文件不存在: ${relFile}`)
   const buffer = fs.readFileSync(abs)
@@ -123,7 +124,7 @@ function buildTarget(rootDir, relFile, commit, metadata, delivery) {
   if (!Array.isArray(data)) fail(`${relFile} 顶层必须是数组`)
   if (data.length === 0) fail(`${relFile} 词条数组为空`)
   const fileName = path.posix.basename(relFile)
-  const id = fileName.replace(/\.json$/, '')
+  const id = idOverride || fileName.replace(/\.json$/, '')
   const meta = metadata.get(id)
   if (!meta) fail(`wordbank-service.ts 缺少 ${id} 的展示元数据（id/name/description/wordCount/language）`)
   const category = delivery.wordbanks[id]?.category || 'other'
@@ -262,15 +263,38 @@ export async function prepareRemoteRelease(options = {}) {
   const metadata = loadWordbankMetadata(rootDir)
   const licenseRecords = loadLicenseRecords(rootDir)
 
-  const files = normalizeTargetPaths(options, rootDir)
+  const idOverrides = new Map()
+  for (const entry of options.maps || []) {
+    const raw = typeof entry === 'string' ? entry : `${entry?.id}=${entry?.file}`
+    const eq = raw.indexOf('=')
+    if (eq <= 0 || eq === raw.length - 1) fail(`--map 格式应为 id=relpath: ${raw}`)
+    const id = raw.slice(0, eq).trim()
+    const rel = raw.slice(eq + 1).trim().replace(/\\/g, '/')
+    if (!/^[a-z0-9][a-z0-9-]*$/i.test(id)) fail(`非法词库 id: ${id}`)
+    if (rel.includes('..') || !ALLOWED_PREFIXES.some((p) => rel.startsWith(p)) || !rel.endsWith('.json')) {
+      fail(`--map 目标路径非法: ${rel}`)
+    }
+    if (idOverrides.has(rel)) fail(`--map 重复映射同一文件: ${rel}`)
+    idOverrides.set(rel, id)
+  }
+  const mappedFiles = [...idOverrides.keys()]
+  const files = options.files && options.files.length
+    ? normalizeTargetPaths(options, rootDir)
+    : [...new Set([...normalizeTargetPaths(options, rootDir), ...mappedFiles])].sort()
   if (files.length === 0) fail('没有可处理的目标文件')
-  const seen = new Set()
+  const seenFiles = new Set()
+  const seenIds = new Set()
   for (const f of files) {
-    if (seen.has(f)) fail(`目标文件重复: ${f}`)
-    seen.add(f)
+    if (seenFiles.has(f)) fail(`目标文件重复: ${f}`)
+    seenFiles.add(f)
+  }
+  for (const f of files) {
+    const id = idOverrides.get(f) || path.posix.basename(f).replace(/\.json$/, '')
+    if (seenIds.has(id)) fail(`目标 id 重复: ${id}`)
+    seenIds.add(id)
   }
 
-  const targets = files.map((relFile) => buildTarget(rootDir, relFile, commit, metadata, delivery))
+  const targets = files.map((relFile) => buildTarget(rootDir, relFile, commit, metadata, delivery, idOverrides.get(relFile)))
   // 先校验全部溯源，任一缺失/不合规立即退出，不进入网络请求、不写任何文件
   for (const target of targets) {
     const rec = findLicenseRecord(target.file, licenseRecords, validateLicenseRecord)
@@ -326,7 +350,7 @@ export async function prepareRemoteRelease(options = {}) {
 }
 
 function parseCliArgs(argv) {
-  const opts = { dryRun: false, stock: false, ids: [], files: [] }
+  const opts = { dryRun: false, stock: false, ids: [], files: [], maps: [] }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--dry-run') opts.dryRun = true
@@ -340,12 +364,16 @@ function parseCliArgs(argv) {
       const v = argv[++i]
       if (!v) fail('--files 缺少参数值')
       opts.files.push(...v.split(',').map((s) => s.trim()).filter(Boolean))
+    } else if (a === '--map') {
+      const v = argv[++i]
+      if (!v) fail('--map 缺少参数值')
+      opts.maps.push(...v.split(',').map((s) => s.trim()).filter(Boolean))
     } else if (a === '--timeout-ms') {
       const v = Number(argv[++i])
       if (!Number.isFinite(v) || v <= 0) fail('--timeout-ms 必须是正数')
       opts.timeoutMs = v
     } else if (a === '--help' || a === '-h') {
-      console.log('用法: node scripts/prepare-remote-release.mjs --commit <40位hex> [--ids id1,id2] [--files p1.json,p2.json] [--stock] [--dry-run] [--timeout-ms 60000]')
+      console.log('用法: node scripts/prepare-remote-release.mjs --commit <40位hex> [--ids id1,id2] [--files p1.json,p2.json] [--map id=relpath,...] [--stock] [--dry-run] [--timeout-ms 60000]')
       process.exit(0)
     } else {
       fail(`未知参数: ${a}`)

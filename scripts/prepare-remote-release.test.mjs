@@ -273,14 +273,14 @@ test('默认目标为 content-remote/wordbanks/ 下全部 .json；commit 非 40 
         commercialAllowed: true, redistributionAllowed: true, nonCommercial: false, shareAlike: false,
         noDerivatives: false, storeAllowed: false, humanReviewed: true,
       }))
-    // 临时元数据与 wordCount 对齐（真实 service 中 rental-daily 为 99）
+    // content-remote 的 rental-daily 已扩到 200 条，与 service 元数据一致
     const res = await prepareRemoteRelease({
       rootDir: dir, commit: COMMIT, log: () => {}, syncCatalog: false,
       fetchImpl: makeFetchForFiles(dir, ['content-remote/wordbanks/rental-daily.json']),
     })
     assert.deepEqual(res.items.map((it) => it.id), ['rental-daily'])
     assert.equal(res.items[0].file, 'content-remote/wordbanks/rental-daily.json')
-    assert.equal(res.items[0].wordCount, 99)
+    assert.equal(res.items[0].wordCount, 200)
 
     await assert.rejects(
       () => prepareRemoteRelease({ rootDir: dir, commit: 'master', log: () => {}, syncCatalog: false }),
@@ -317,6 +317,58 @@ test('镜像容灾：主域 502 时尝试 fastly / jsd.onmicrosoft.cn 且 commit
     for (const u of seen) {
       assert.match(u, new RegExp(`slowlyRecord@${COMMIT}/public/wordbanks/[a-z-]+\\.json$`))
     }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('--map 映射文件名与目录 id 不一致的扩充库（-plus）', async () => {
+  const dir = makeTempRoot({ scenes: [] })
+  try {
+    fs.mkdirSync(path.join(dir, 'content-remote', 'wordbanks'), { recursive: true })
+    fs.copyFileSync(path.join(ROOT, 'content-remote/wordbanks/ja-common-phrases.json'),
+      path.join(dir, 'content-remote/wordbanks/ja-common-phrases.json'))
+    fs.writeFileSync(path.join(dir, 'licenses/datasets/remote-wordbank-multi-ja-common-phrases.json'),
+      JSON.stringify({
+        id: 'wordbank:remote-multi-ja-common-phrases', kind: 'wordbank',
+        files: ['content-remote/wordbanks/ja-common-phrases.json'],
+        origin: 'project-authored', license: 'project-authored-redistributable',
+        commercialAllowed: true, redistributionAllowed: true, nonCommercial: false, shareAlike: false,
+        noDerivatives: false, storeAllowed: false, humanReviewed: true,
+      }))
+
+    // 不映射时 basename=ja-common-phrases，元数据 wordCount 157 与 260 条文件不符，必须报错
+    await assert.rejects(
+      () => prepareRemoteRelease({ rootDir: dir, commit: COMMIT, log: () => {}, syncCatalog: false,
+        fetchImpl: makeFetchForFiles(dir, ['content-remote/wordbanks/ja-common-phrases.json']) }),
+      /wordCount/
+    )
+
+    const res = await prepareRemoteRelease({
+      rootDir: dir, commit: COMMIT, log: () => {}, syncCatalog: false,
+      maps: ['ja-common-phrases-plus=content-remote/wordbanks/ja-common-phrases.json'],
+      fetchImpl: makeFetchForFiles(dir, ['content-remote/wordbanks/ja-common-phrases.json']),
+    })
+    assert.equal(res.items.length, 1)
+    const item = res.items[0]
+    assert.equal(item.id, 'ja-common-phrases-plus')
+    assert.equal(item.file, 'content-remote/wordbanks/ja-common-phrases.json')
+    assert.equal(item.wordCount, 260)
+    assert.equal(item.licenseId, 'wordbank:remote-multi-ja-common-phrases')
+    assert.equal(item.category, 'multilingual-phrase')
+    assert.equal(item.name, '日语常用短语·扩充版')
+    assert.equal(readCatalog(dir).items[0].id, 'ja-common-phrases-plus')
+
+    await assert.rejects(
+      () => prepareRemoteRelease({ rootDir: dir, commit: COMMIT, log: () => {}, syncCatalog: false,
+        maps: ['bad format without equals'] }),
+      /--map 格式/
+    )
+    await assert.rejects(
+      () => prepareRemoteRelease({ rootDir: dir, commit: COMMIT, log: () => {}, syncCatalog: false,
+        maps: ['../evil=content-remote/wordbanks/ja-common-phrases.json'] }),
+      /非法词库 id/
+    )
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }

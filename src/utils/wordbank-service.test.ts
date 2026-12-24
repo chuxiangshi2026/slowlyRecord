@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
+import { WORDBANK_DELIVERY } from '@/constants/wordbank-delivery'
 import {
   fetchWordBank,
   fetchWordBankLegacy,
@@ -55,8 +56,18 @@ describe('wordbank-service', () => {
         'ru-common-phrases', 'ru-collocations', 'ru-sentences',
         'es-common-phrases', 'es-collocations', 'es-sentences',
         'fr-common-phrases', 'fr-collocations', 'fr-sentences',
-        'travel-scenarios', 'medical-scenarios', 'workplace-communication', 'emergency-help']
+        'travel-scenarios', 'medical-scenarios', 'workplace-communication', 'emergency-help',
+        'rental-daily', 'campus-study', 'banking-payment', 'social-smalltalk',
+        'phrasal-verbs-plus', 'collocations-plus', 'idioms-plus', 'common-phrases-plus',
+        'shopping-plus', 'transport-plus', 'dining-plus', 'ielts-topics-plus', 'toefl-academic-plus',
+        'jlpt-n2', 'es-b1', 'ru-b1', 'fr-b1', 'en-cefr-a1', 'en-cefr-a2', 'en-cefr-b1',
+        'kaogong-plus', 'zsb-plus',
+        'es-common-phrases-plus', 'es-collocations-plus', 'es-sentences-plus',
+        'fr-common-phrases-plus', 'fr-collocations-plus', 'fr-sentences-plus',
+        'ja-common-phrases-plus', 'ja-collocations-plus', 'ja-sentences-plus',
+        'ru-common-phrases-plus', 'ru-collocations-plus', 'ru-sentences-plus']
       
+      expect(expectedTypes).toHaveLength(100)
       expect(WORDBANK_LIST).toHaveLength(expectedTypes.length)
       
       for (const type of expectedTypes) {
@@ -87,12 +98,18 @@ describe('wordbank-service', () => {
       }
     })
 
-    it('未发布 L1 不出现在展示目录，也不回退假兜底词', async () => {
-      expect(WORDBANK_LIST.some(wb => wb.id === 'rental-daily')).toBe(false)
-      expect(WORDBANK_LIST.some(wb => wb.id === 'campus-study')).toBe(false)
-      await expect(fetchWordBank('rental-daily' as WordBankType))
-        .rejects.toMatchObject({ name: 'RemoteWordbankUnavailableError', code: 'REMOTE_WORDBANK_UNAVAILABLE' })
-      expect(fetchMock).not.toHaveBeenCalled()
+    it('已发布 L1 全部进入展示目录且 wordCount 与远程目录一致', () => {
+      const catalog = JSON.parse(readFileSync(path.resolve(__dirname, '../constants/remote-content-catalog.json'), 'utf8'))
+      const l1Ids = new Set(Object.entries(WORDBANK_DELIVERY.wordbanks)
+        .filter(([, c]) => !c.bundled).map(([id]) => id))
+      const l1Items = catalog.items.filter((it: { id: string }) => l1Ids.has(it.id))
+      expect(l1Items).toHaveLength(l1Ids.size)
+      for (const item of l1Items) {
+        expect(WORDBANK_LIST.some(wb => wb.id === item.id), item.id).toBe(true)
+        expect(getWordBankInfo(item.id as WordBankType)?.wordCount, item.id).toBe(item.wordCount)
+      }
+      expect(WORDBANK_LIST.some(wb => wb.id === 'rental-daily')).toBe(true)
+      expect(WORDBANK_LIST.some(wb => wb.id === 'campus-study')).toBe(true)
     })
 
     it('本地场景库可以走本地 JSON 加载', async () => {
