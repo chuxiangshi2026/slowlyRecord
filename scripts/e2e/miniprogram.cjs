@@ -151,12 +151,22 @@ async function main() {
       `SDK=${sys.SDKVersion || sys.sdkVersion} 平台=${sys.platform}`)
 
     await mp.callWxMethod('setStorageSync', 'slowlyrecord-onboarded', '1')
+    // 冷启动预热：连接后首轮 reLaunch 可能撞上初始 app-service 启动/首帧路由守卫重定向，先预热并复核落在首页
+    let homePage = await mp.reLaunch('/pages/index/index')
+    await homePage.waitFor(1500)
+    homePage = await mp.currentPage()
+    if (homePage.path !== 'pages/index/index') {
+      await mp.callWxMethod('setStorageSync', 'slowlyrecord-onboarded', '1')
+      homePage = await mp.reLaunch('/pages/index/index')
+      await homePage.waitFor(1500)
+      homePage = await mp.currentPage()
+    }
     const readText = async (page, selector) => {
       const el = await page.$(selector).catch(() => null)
       return el ? String(await el.text()).replace(/\s+/g, ' ').trim() : ''
     }
 
-    let homePage = await mp.reLaunch('/pages/index/index')
+    homePage = await mp.reLaunch('/pages/index/index')
     await homePage.waitFor(1000)
     homePage = await mp.currentPage()
     const chips = await homePage.$$('.due-chip')
@@ -187,9 +197,12 @@ async function main() {
     await mp.callWxMethod('removeStorageSync', 'sr-module-visibility')
 
     await seedFixtures(mp)
-    const matrix = buildPageMatrix()
-    check('MP: 页面矩阵覆盖 pages.json 全部页面', matrix.length === 59 && new Set(matrix.map(p => p.route)).size === matrix.length,
-      `页面数=${matrix.length}`)
+    const pagesCfg = JSON.parse(fs.readFileSync(PAGES_JSON, 'utf8'))
+    const expectedPageCount = (pagesCfg.pages || []).length
+      + (pagesCfg.subPackages || []).reduce((sum, pack) => sum + (pack.pages || []).length, 0)
+    const matrix = buildPageMatrix(pagesCfg)
+    check('MP: 页面矩阵覆盖 pages.json 全部页面', expectedPageCount > 0 && matrix.length === expectedPageCount && new Set(matrix.map(p => p.route)).size === matrix.length,
+      `页面数=${matrix.length}/登记=${expectedPageCount}`)
 
     for (const { route, url, expect } of matrix) {
       let err = ''
