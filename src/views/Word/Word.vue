@@ -1030,10 +1030,22 @@ function collectFocusDocsForChild(bankId: string): Record<string, any> {
   try {
     const adapter: any = getDbAdapter();
     if (bankId) {
-      for (let i = 0; i < 100; i++) {
-        const docId = `slowly-record-wordbank-chunk-v2:${bankId}:${i}`;
-        const doc = adapter.get(docId);
-        if (doc) docs[docId] = doc; else break;
+      const chunkPrefix = `slowly-record-wordbank-chunk-v2:${bankId}`;
+      const manifest = adapter.get(`${chunkPrefix}:manifest`);
+      if (manifest?._id) docs[manifest._id] = manifest;
+      if (manifest?.activeGeneration) {
+        const total = Math.max(1, manifest.totalChunks || 1);
+        for (let i = 0; i < total; i++) {
+          const docId = `${chunkPrefix}:g:${manifest.activeGeneration}:${i}`;
+          const doc = adapter.get(docId);
+          if (doc) docs[docId] = doc;
+        }
+      } else {
+        for (let i = 0; i < 100; i++) {
+          const docId = `${chunkPrefix}:${i}`;
+          const doc = adapter.get(docId);
+          if (doc) docs[docId] = doc; else break;
+        }
       }
     }
     const userSetDocs = adapter.allDocs('user-set') as any[];
