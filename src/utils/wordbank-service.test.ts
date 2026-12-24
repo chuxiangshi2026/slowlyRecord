@@ -1,4 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { readFileSync, existsSync } from 'node:fs'
+import path from 'node:path'
 import {
   fetchWordBank,
   fetchWordBankLegacy,
@@ -7,6 +9,7 @@ import {
   isWordBankCached,
   WORDBANK_LIST,
   DEFAULT_STRATEGY,
+  EXTENDED_WORDBANKS,
   type WordBankType
 } from './wordbank-service'
 
@@ -482,6 +485,35 @@ describe('wordbank-service', () => {
       const result = await fetchWordBankLegacy('cet4', false)
 
       expect(fetchMock).toHaveBeenCalled()
+    })
+    it('L1 远程词库 wordCount 与 content-remote 源文件条数一致', () => {
+      // 新 L1 id → content-remote/wordbanks 源文件名（-plus 复用底本文件名，kaogong/zsb 用独立文件名）
+      const fileOf = (id: string) => {
+        if (id === 'kaogong-plus' || id === 'zsb-plus') return `${id}.json`
+        if (id.endsWith('-plus')) return `${id.slice(0, -'-plus'.length)}.json`
+        return `${id}.json`
+      }
+      const newL1Ids = [
+        'phrasal-verbs-plus', 'collocations-plus', 'idioms-plus', 'common-phrases-plus',
+        'shopping-plus', 'transport-plus', 'dining-plus',
+        'ielts-topics-plus', 'toefl-academic-plus',
+        'jlpt-n2', 'es-b1', 'ru-b1', 'fr-b1', 'en-cefr-a1', 'en-cefr-a2', 'en-cefr-b1',
+        'kaogong-plus', 'zsb-plus',
+        'banking-payment', 'social-smalltalk',
+        'es-common-phrases-plus', 'es-collocations-plus', 'es-sentences-plus',
+        'fr-common-phrases-plus', 'fr-collocations-plus', 'fr-sentences-plus',
+        'ja-common-phrases-plus', 'ja-collocations-plus', 'ja-sentences-plus',
+        'ru-common-phrases-plus', 'ru-collocations-plus', 'ru-sentences-plus',
+      ]
+      const root = path.resolve(__dirname, '..', '..')
+      for (const id of newL1Ids) {
+        const info = EXTENDED_WORDBANKS.find(w => w.id === id)
+        expect(info, id).toBeTruthy()
+        const file = path.join(root, 'content-remote', 'wordbanks', fileOf(id))
+        expect(existsSync(file), file).toBe(true)
+        const data = JSON.parse(readFileSync(file, 'utf-8'))
+        expect(info!.wordCount, id).toBe(data.length)
+      }
     })
   })
 })

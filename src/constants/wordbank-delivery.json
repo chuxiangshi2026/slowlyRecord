@@ -91,6 +91,15 @@
     "es-sentences-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
     "fr-common-phrases-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
     "fr-collocations-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
-    "fr-sentences-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" }
+    "fr-sentences-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
+    "en-cefr-b1": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "language" },
+    "ja-common-phrases-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
+    "ja-collocations-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
+    "ja-sentences-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
+    "ru-common-phrases-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
+    "ru-collocations-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
+    "ru-sentences-plus": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "multilingual-phrase" },
+    "banking-payment": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "scene" },
+    "social-smalltalk": { "bundled": false, "storeBundled": false, "storeRemoteApproved": false, "category": "scene" }
   }
 }

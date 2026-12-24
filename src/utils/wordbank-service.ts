@@ -88,7 +88,9 @@ export type WordBankType =
   | 'kaogong-plus' | 'zsb-plus'
   | 'banking-payment' | 'social-smalltalk'
   | 'es-common-phrases-plus' | 'es-collocations-plus' | 'es-sentences-plus'
-  | 'fr-common-phrases-plus' | 'fr-collocations-plus' | 'fr-sentences-plus'; // L1 远程扩充/新增词库
+  | 'fr-common-phrases-plus' | 'fr-collocations-plus' | 'fr-sentences-plus'
+  | 'ja-common-phrases-plus' | 'ja-collocations-plus' | 'ja-sentences-plus'
+  | 'ru-common-phrases-plus' | 'ru-collocations-plus' | 'ru-sentences-plus'; // L1 远程扩充/新增词库
 
 // 词库信息配置
 export interface WordBankInfo {
@@ -172,7 +174,7 @@ const STORE_BASE_WORDBANKS: WordBankInfo[] = [
   { id: 'fr-a2', name: '法语 A2', description: '法语 CEFR A2 级核心词汇（法语）', wordCount: 799, language: 'fr' },
 ];
 
-const EXTENDED_WORDBANKS: WordBankInfo[] = [
+export const EXTENDED_WORDBANKS: WordBankInfo[] = [
   { id: 'oral-basic', name: '口语入门', description: '零基础也能上口的高频日常口语短句', wordCount: 100, language: 'en' },
   { id: 'oral-intermediate', name: '口语进阶', description: '完整对话与观点表达的日常口语短句', wordCount: 98, language: 'en' },
   { id: 'oral-advanced', name: '口语高阶', description: '地道习语与深度讨论的高阶口语短句', wordCount: 105, language: 'en' },
@@ -207,9 +209,10 @@ const EXTENDED_WORDBANKS: WordBankInfo[] = [
   { id: 'medical-scenarios', name: '日常就医场景', description: '问诊挂号、描述症状与取药等日常就医英语表达参考，不构成医疗建议', wordCount: 117, language: 'en' },
   { id: 'workplace-communication', name: '职场沟通场景', description: '会议讨论、邮件往来与汇报协调等职场沟通常用英文句子，附中文翻译', wordCount: 118, language: 'en' },
   { id: 'emergency-help', name: '应急求助场景', description: '报警、失物求助、紧急送医与突发状况等应急场景常用英文句子，附中文翻译', wordCount: 98, language: 'en' },
-  { id: 'rental-daily', name: '租房日常场景', description: '看房咨询、租约沟通与维修报修等租房场景常用英文句子（在线按需）', wordCount: 99, language: 'en' },
-  { id: 'campus-study', name: '校园学习场景', description: '选课注册、课堂交流与图书馆学习等校园场景常用英文句子（在线按需）', wordCount: 99, language: 'en' },
-  { id: 'phrasal-verbs-plus', name: '短语动词·扩充版', description: '短语动词 L1 远程扩充版（600 条，底本 317 条 + 新写 283 条）（在线按需）', wordCount: 600, language: 'en' },
+  { id: 'rental-daily', name: '租房日常场景', description: '看房咨询、租约沟通、押金水电与维修报修等租房场景常用英文句子（200 句）（在线按需）', wordCount: 200, language: 'en' },
+  { id: 'campus-study', name: '校园学习场景', description: '选课注册、课堂交流、作业考试与图书馆学习等校园场景常用英文句子（200 句）（在线按需）', wordCount: 200, language: 'en' },
+  { id: 'banking-payment', name: '银行与支付场景', description: '开户、存取款、转账汇款、刷卡与移动支付等银行支付场景常用英文句子（200 句）（在线按需）', wordCount: 200, language: 'en' },
+  { id: 'social-smalltalk', name: '日常社交寒暄', description: '问候、介绍、闲聊、邀约与致谢等日常社交场景常用英文句子（200 句）（在线按需）', wordCount: 200, language: 'en' },  { id: 'phrasal-verbs-plus', name: '短语动词·扩充版', description: '短语动词 L1 远程扩充版（600 条，底本 317 条 + 新写 283 条）（在线按需）', wordCount: 600, language: 'en' },
   { id: 'collocations-plus', name: '固定搭配·扩充版', description: '固定搭配 L1 远程扩充版（500 条，底本 277 条 + 新写 223 条）（在线按需）', wordCount: 500, language: 'en' },
   { id: 'idioms-plus', name: '习语·扩充版', description: '习语 L1 远程扩充版（450 条，底本 249 条 + 新写 201 条）（在线按需）', wordCount: 450, language: 'en' },
   { id: 'common-phrases-plus', name: '常用短语短句·扩充版', description: '常用短语短句 L1 远程扩充版（500 条，底本 307 条 + 新写 193 条）（在线按需）', wordCount: 500, language: 'en' },
@@ -224,13 +227,21 @@ const EXTENDED_WORDBANKS: WordBankInfo[] = [
   { id: 'fr-b1', name: '法语 B1', description: '法语 B1 自编核心词汇（法语，非官方指定词表）（在线按需）', wordCount: 823, language: 'fr' },
   { id: 'en-cefr-a1', name: '英语 A1（入门）', description: '英语 CEFR A1 自编入门词表（非官方指定词表，前 200 词带例句）（在线按需）', wordCount: 944, language: 'en' },
   { id: 'en-cefr-a2', name: '英语 A2（基础）', description: '英语 CEFR A2 自编核心词表（非官方指定词表，含例句）（在线按需）', wordCount: 1153, language: 'en' },
+  { id: 'en-cefr-b1', name: '英语 B1（进阶）', description: '英语 CEFR B1 自编核心词表（非官方指定词表，前 200 词带例句）（在线按需）', wordCount: 1300, language: 'en' },
   { id: 'kaogong-plus', name: '考公词汇·进阶卷', description: '考公英语进阶词汇 L1 远程版（900 条，底本 313 条 + 新写 587 条）（在线按需）', wordCount: 900, language: 'en' },
-  { id: 'zsb-plus', name: '专升本词汇·进阶卷', description: '专升本英语进阶词汇 L1 远程版（900 条，底本 297 条 + 新写 603 条）（在线按需）', wordCount: 900, language: 'en' },  { id: 'es-common-phrases-plus', name: '西语常用短语·扩充版', description: '西班牙语常用短语 L1 远程扩充版（260 条，底本 220 条 + 新写 40 条）（在线按需）', wordCount: 260, language: 'es' },
+  { id: 'zsb-plus', name: '专升本词汇·进阶卷', description: '专升本英语进阶词汇 L1 远程版（900 条，底本 297 条 + 新写 603 条）（在线按需）', wordCount: 900, language: 'en' },
+  { id: 'es-common-phrases-plus', name: '西语常用短语·扩充版', description: '西班牙语常用短语 L1 远程扩充版（260 条，底本 220 条 + 新写 40 条）（在线按需）', wordCount: 260, language: 'es' },
   { id: 'es-collocations-plus', name: '西语固定搭配·扩充版', description: '西班牙语固定搭配 L1 远程扩充版（260 条，底本 149 条 + 新写 111 条）（在线按需）', wordCount: 260, language: 'es' },
   { id: 'es-sentences-plus', name: '西语常用句子·扩充版', description: '西班牙语常用句子 L1 远程扩充版（260 条，底本 136 条 + 新写 124 条）（在线按需）', wordCount: 260, language: 'es' },
   { id: 'fr-common-phrases-plus', name: '法语常用短语·扩充版', description: '法语常用短语 L1 远程扩充版（260 条，底本 213 条 + 新写 47 条）（在线按需）', wordCount: 260, language: 'fr' },
   { id: 'fr-collocations-plus', name: '法语固定搭配·扩充版', description: '法语固定搭配 L1 远程扩充版（260 条，底本 166 条 + 新写 94 条）（在线按需）', wordCount: 260, language: 'fr' },
   { id: 'fr-sentences-plus', name: '法语常用句子·扩充版', description: '法语常用句子 L1 远程扩充版（260 条，底本 135 条 + 新写 125 条）（在线按需）', wordCount: 260, language: 'fr' },
+  { id: 'ja-common-phrases-plus', name: '日语常用短语·扩充版', description: '日语常用短语 L1 远程扩充版（260 条，底本 157 条 + 新写 103 条）（在线按需）', wordCount: 260, language: 'ja' },
+  { id: 'ja-collocations-plus', name: '日语固定搭配·扩充版', description: '日语固定搭配 L1 远程扩充版（260 条，底本 142 条 + 新写 118 条）（在线按需）', wordCount: 260, language: 'ja' },
+  { id: 'ja-sentences-plus', name: '日语常用句子·扩充版', description: '日语常用句子 L1 远程扩充版（260 条，底本 167 条 + 新写 93 条）（在线按需）', wordCount: 260, language: 'ja' },
+  { id: 'ru-common-phrases-plus', name: '俄语常用短语·扩充版', description: '俄语常用短语 L1 远程扩充版（260 条，底本 204 条 + 新写 56 条）（在线按需）', wordCount: 260, language: 'ru' },
+  { id: 'ru-collocations-plus', name: '俄语固定搭配·扩充版', description: '俄语固定搭配 L1 远程扩充版（260 条，底本 179 条 + 新写 81 条）（在线按需）', wordCount: 260, language: 'ru' },
+  { id: 'ru-sentences-plus', name: '俄语常用句子·扩充版', description: '俄语常用句子 L1 远程扩充版（260 条，底本 135 条 + 新写 125 条）（在线按需）', wordCount: 260, language: 'ru' },
 ];
 
 // 展示目录统一按 wordbank-delivery.json 过滤：

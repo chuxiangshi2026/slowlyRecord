@@ -18,9 +18,9 @@ const ROOT = path.resolve(__dirname, '..', '..')
 const { pruneBundledWordbanks } = require('../../scripts/prune-bundled-wordbanks.cjs')
 
 describe('词库交付单一配置与裁剪插件', () => {
-  it('阶段 0/1 不变量：storeRemoteEnabled=false，保留原 32 项并新增 3 个场景库，叠加 L1 远程新库注册（当前 85 id，随收尾继续增加）', () => {
+  it('阶段 0/1 不变量：storeRemoteEnabled=false，保留原 32 项并新增 3 个场景库，叠加 L1 远程新库注册（共 100 id：68 基础 + 32 L1 远程新库）', () => {
     expect(STORE_REMOTE_ENABLED).toBe(false)
-    expect(Object.keys(WORDBANK_DELIVERY.wordbanks)).toHaveLength(91)
+    expect(Object.keys(WORDBANK_DELIVERY.wordbanks)).toHaveLength(100)
     const storeBundledIds = Object.entries(WORDBANK_DELIVERY.wordbanks)
       .filter(([, c]) => c.storeBundled).map(([id]) => id)
     expect(storeBundledIds).toHaveLength(35)
