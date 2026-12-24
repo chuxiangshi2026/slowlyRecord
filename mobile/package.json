@@ -39,6 +39,7 @@
     "@dcloudio/uni-cli-shared": "3.0.0-alpha-5020620260914001",
     "@dcloudio/vite-plugin-uni": "3.0.0-alpha-5020620260914001",
     "@types/node": "^22.14.0",
+    "@vue/tsconfig": "^0.7.0",
     "miniprogram-ci": "^2.1.31",
     "typescript": "~5.8.0",
     "vite": "5.2.8",
