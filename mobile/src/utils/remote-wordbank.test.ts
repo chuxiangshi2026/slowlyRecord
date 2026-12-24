@@ -160,16 +160,16 @@ describe('jsDelivr 镜像容灾（手机流量主域不通场景）', () => {
     mockDownloadContent = JSON.stringify([{ word: 'apple', meaning: '苹果' }])
     const words = await downloadWordBank('cet4')
     expect(words).toHaveLength(1)
-    // 第二跳是 jsd.onmicrosoft.cn 境内镜像
+    // 第二跳为国内 cdn.jsdmirror.com 镜像，第三跳为 jsd.onmicrosoft.cn 镜像
     expect(downloadFile.mock.calls[0][0].url).toContain('https://cdn.jsdelivr.net/')
-    expect(downloadFile.mock.calls[1][0].url).toContain('jsd.onmicrosoft.cn')
+    expect(downloadFile.mock.calls[1][0].url).toContain('cdn.jsdmirror.com')
     expect(getCachedBankIds()).toContain('cet4')
   })
 
   it('词库下载：全部镜像都失败才报错（报最后一跳的错误）', async () => {
     downloadFails = true
     await expect(downloadWordBank('cet4')).rejects.toThrow('下载失败')
-    expect(downloadFile).toHaveBeenCalledTimes(3)
+    expect(downloadFile).toHaveBeenCalledTimes(4)
     expect(getCachedBankIds()).not.toContain('cet4')
   })
 

@@ -7,7 +7,7 @@
  */
 import { md5Hex } from '@/utils/md5'
 import { hasSpeechAudio } from '@/utils/remote-wordbank'
-import { cdnUrlVariants } from './cdn-mirror'
+import { cdnAudioUrlVariants } from './cdn-mirror'
 
 // 与生成脚本默认参数一致；换音色/语速需重新生成全量音频并同步改这里
 const SPEECH_VOICE = 'en-US-AvaNeural'
@@ -33,7 +33,5 @@ export function getSpeechAudioUrl(bankId: string, text: string): string | null {
  */
 export function getSpeechAudioUrls(bankId: string, text: string): string[] {
   const url = getSpeechAudioUrl(bankId, text)
-  if (!url) return []
-  const cnMirror = url.replace(/^https:\/\/cdn\.jsdelivr\.net/, 'https://cdn.jsdmirror.com')
-  return [cnMirror, ...cdnUrlVariants(url)]
+  return url ? cdnAudioUrlVariants(url) : []
 }

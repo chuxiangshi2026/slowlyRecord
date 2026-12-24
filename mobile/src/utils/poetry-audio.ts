@@ -7,6 +7,7 @@
  * 播放走 TTS 适配器的 InnerAudioContext，命中后落本地缓存，后续离线可播。
  */
 import { md5Hex } from '@/utils/md5'
+import { cdnAudioUrlVariants } from './cdn-mirror'
 
 // 与生成脚本默认参数一致；换音色/语速需重新生成全量音频并同步改这里
 export const POETRY_VOICE = 'zh-CN-XiaoxiaoNeural'
@@ -32,4 +33,9 @@ export function getPoetryAudioUrl(title: string, author: string | undefined, con
   const speakText = buildPoetrySpeakText(title, author, content)
   const hash = md5Hex(`${POETRY_VOICE}|${POETRY_RATE}|${normalizePoetryText(speakText)}`)
   return `${POETRY_AUDIO_BASE}/${hash}.mp3`
+}
+
+/** 诗词预合成朗读完整候选链：国内镜像 cdn.jsdmirror.com 首发，后接 jsDelivr 主域与镜像 */
+export function getPoetryAudioUrls(title: string, author: string | undefined, content: string): string[] {
+  return cdnAudioUrlVariants(getPoetryAudioUrl(title, author, content))
 }

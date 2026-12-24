@@ -535,7 +535,7 @@ export interface RemoteCatalogBank {
 
 const CATALOG_ALLOWED_PREFIXES = ['content-remote/wordbanks/', 'public/wordbanks/']
 const CATALOG_JSDELIVR_PREFIX = 'https://cdn.jsdelivr.net'
-const CATALOG_MIRRORS = ['https://jsd.onmicrosoft.cn', 'https://fastly.jsdelivr.net']
+const CATALOG_MIRRORS = ['https://cdn.jsdmirror.com', 'https://jsd.onmicrosoft.cn', 'https://fastly.jsdelivr.net']
 const CATALOG_MAX_BYTES = 5 * 1024 * 1024
 
 /** 内嵌 L1 目录（不返回词条正文） */

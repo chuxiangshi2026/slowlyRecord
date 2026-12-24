@@ -111,8 +111,7 @@ import { useTextMemory } from '@/stores/useTextMemory'
 import type { MobileTextArticle } from '@/stores/useUtils/types'
 import { splitAnnotatedBlocks, firstCharHint, alignPinyinChars, type RubyChar } from './recall'
 import { findBuiltinPoem } from './library'
-import { getPoetryAudioUrl, buildPoetrySpeakText } from '@/utils/poetry-audio'
-import { cdnUrlVariants } from '@/utils/cdn-mirror'
+import { getPoetryAudioUrls, buildPoetrySpeakText } from '@/utils/poetry-audio'
 import { quickTranslateToEnglish } from '@/utils/quick-translate'
 import { getTtsAdapter } from '@/adapters/index'
 import { speakChineseLongText, stopSpeaking } from '@/utils/word-audio'
@@ -253,7 +252,7 @@ async function playFullArticle() {
   // 仅内置库文章才可能有预合成音频：命中才探测 CDN（主域 + 镜像域）
   const poem = await builtinPoemPromise
   if (poem) {
-    for (const url of cdnUrlVariants(getPoetryAudioUrl(a.title, a.author, a.content))) {
+    for (const url of getPoetryAudioUrls(a.title, a.author, a.content)) {
       try {
         // 静默探测：CDN 未命中时不弹错误提示，直接落到分段连播
         await getTtsAdapter().playAudio(url, { rate: speechRate.value, silent: true })

@@ -7,6 +7,7 @@ import { describe, it, expect } from 'vitest'
 import {
   buildPoetrySpeakText,
   getPoetryAudioUrl,
+  getPoetryAudioUrls,
   normalizePoetryText,
   POETRY_VOICE,
   POETRY_RATE,
@@ -55,5 +56,14 @@ describe('getPoetryAudioUrl', () => {
   it('常量与生成脚本默认参数一致', () => {
     expect(POETRY_VOICE).toBe('zh-CN-XiaoxiaoNeural')
     expect(POETRY_RATE).toBe('-10%')
+  })
+})
+
+describe('getPoetryAudioUrls（国内镜像优先候选链）', () => {
+  it('首条为国内 cdn.jsdmirror.com 镜像且与 getPoetryAudioUrl 仅域名不同', () => {
+    const urls = getPoetryAudioUrls('静夜思', '李白', '床前明月光，疑是地上霜。')
+    const primary = getPoetryAudioUrl('静夜思', '李白', '床前明月光，疑是地上霜。')
+    expect(urls[0]).toBe(primary.replace('https://cdn.jsdelivr.net', 'https://cdn.jsdmirror.com'))
+    expect(urls).toHaveLength(4)
   })
 })

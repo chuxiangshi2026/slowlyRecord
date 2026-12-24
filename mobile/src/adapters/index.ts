@@ -639,7 +639,9 @@ class MiniProgramTtsAdapter implements TtsAdapter {
     }
     // 优先播本地缓存；若缓存文件损坏/过期播放失败，清掉坏缓存并回退该音源在线地址，而不是直接换引擎
     const targets = cachedPath ? [cachedPath, url] : [url]
-    const maxRetry = AUDIO_MAX_RETRY
+    // silent 自动发音/镜像探测由上层 speakWord 或调用方多 URL 链负责回退：单 URL 失败立即换下一个镜像/引擎，
+    // 不在适配器内原地重试 3 次（弱网 TCP 黑洞下单 URL 3×15s=45s 才换源，多镜像叠加像完全断网）；非静默保留原地抗抖动重试
+    const maxRetry = options?.silent ? 0 : AUDIO_MAX_RETRY
     let lastErr: any = null
 
     for (let ti = 0; ti < targets.length; ti++) {

@@ -505,16 +505,14 @@ describe('MiniProgramTtsAdapter 代际作废与提示降噪', () => {
     setTtsAdapter(null as any)
   })
 
-  it('静默模式重试耗尽仍 reject，但不弹 toast', async () => {
+  it('静默模式（上层负责多音源回退）失败立即 reject 不原地重试，且不弹 toast', async () => {
     const promise = getTtsAdapter().playAudio('https://dict.youdao.com/dictvoice?audio=hello&type=2', { silent: true })
-    // 先挂接 rejection 断言，避免 promise 先拒绝产生 unhandled rejection
     const assertion = expect(promise).rejects.toBeTruthy()
-    for (let i = 0; i <= 2; i++) {
-      await vi.advanceTimersByTimeAsync(0)
-      audioInstances[i].trigger('error', { errMsg: 'net error' })
-      await vi.advanceTimersByTimeAsync(1200)
-    }
+    await vi.advanceTimersByTimeAsync(0)
+    audioInstances[0].trigger('error', { errMsg: 'net error' })
+    await vi.advanceTimersByTimeAsync(2000)
     await assertion
+    expect(audioInstances).toHaveLength(1)
     expect(uniMock.showToast).not.toHaveBeenCalled()
   })
 
@@ -720,17 +718,14 @@ describe('MiniProgramTtsAdapter 代际作废与提示降噪', () => {
     await vi.advanceTimersByTimeAsync(0)
     expect(audioInstances[0].src).toBe('saved://broken-local.mp3')
 
-    for (let i = 0; i < 3; i++) {
-      await vi.advanceTimersByTimeAsync(i === 0 ? 0 : 1000)
-      audioInstances[i].trigger('error', { errMsg: 'decode fail' })
-    }
-    await vi.advanceTimersByTimeAsync(1000)
-    // 坏本地文件重试耗尽后清掉坏缓存，直接回退在线原地址（而非先换下一个引擎）
-    expect(audioInstances).toHaveLength(4)
-    expect(audioInstances[3].src).toBe(url)
+    audioInstances[0].trigger('error', { errMsg: 'decode fail' })
+    await vi.advanceTimersByTimeAsync(0)
+    // silent 模式不在坏本地文件上原地重试，清掉坏缓存直接回退在线原地址（而非先换下一个引擎）
+    expect(audioInstances).toHaveLength(2)
+    expect(audioInstances[1].src).toBe(url)
     expect(storage.get('slowlyrecord_audio_cache_manifest')[key]).toBeUndefined()
 
-    audioInstances[3].trigger('ended')
+    audioInstances[1].trigger('ended')
     await expect(p).resolves.toBeUndefined()
     await vi.advanceTimersByTimeAsync(0)
     expect(storage.get('slowlyrecord_audio_cache_manifest')[key]?.filePath).toBe('saved://tmp://audio.mp3')
