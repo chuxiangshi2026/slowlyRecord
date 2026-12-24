@@ -11,14 +11,31 @@ const errors = []
 const delivery = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/constants/wordbank-delivery.json'), 'utf8'))
 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/constants/remote-content-catalog.json'), 'utf8'))
 
+// 商店构建（build:store）会剥离 plugin.json 的 development 字段，此时 dist 按 storeBundled 裁剪，跳过非商店 L0 断言
+function isStoreDist() {
+  const pluginJson = path.join(ROOT, 'dist', 'plugin.json')
+  if (!fs.existsSync(pluginJson)) return false
+  try {
+    return !('development' in JSON.parse(fs.readFileSync(pluginJson, 'utf8')))
+  } catch {
+    return false
+  }
+}
+const SKIP_NON_STORE_LAYER = isStoreDist() ? new Set(['dist']) : new Set()
+
 // 1. 非商店产物 wordbanks/ 只含 bundled:true 文件
 for (const outDir of ['dist', 'dist-web', 'dist-electron']) {
   const dir = path.join(ROOT, outDir, 'wordbanks')
   if (!fs.existsSync(dir)) continue
+  const store = SKIP_NON_STORE_LAYER.has(outDir)
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.json')) continue
     const id = f.replace(/\.json$/, '')
-    if (delivery.wordbanks[id]?.bundled !== true) {
+    if (store) {
+      if (delivery.wordbanks[id]?.storeBundled !== true) {
+        errors.push(`${outDir}/wordbanks/${f} -> 非 storeBundled:true 文件不应出现在商店本地层`)
+      }
+    } else if (delivery.wordbanks[id]?.bundled !== true) {
       errors.push(`${outDir}/wordbanks/${f} -> 非 bundled:true 文件不应出现在非商店本地层`)
     }
   }
@@ -101,7 +118,9 @@ const remoteDir = path.join(ROOT, 'content-remote', 'wordbanks')
 if (fs.existsSync(remoteDir)) {
   const remoteNames = fs.readdirSync(remoteDir).filter(f => f.endsWith('.json'))
     .filter(f => delivery.wordbanks[f.replace(/\.json$/, '')]?.bundled !== true)
-  const outDirs = ['dist', 'dist-web', 'dist-electron'].map(d => path.join(ROOT, d, 'wordbanks'))
+  const outDirs = ['dist', 'dist-web', 'dist-electron']
+    .filter(d => !SKIP_NON_STORE_LAYER.has(d))
+    .map(d => path.join(ROOT, d, 'wordbanks'))
     .filter(d => fs.existsSync(d))
   for (const name of remoteNames) {
     for (const dir of outDirs) {
@@ -110,7 +129,7 @@ if (fs.existsSync(remoteDir)) {
   }
 }
 
-console.log(`[delivery-size] 目录项 ${Object.keys(delivery.wordbanks).length}，远程目录项 ${(catalog.items || []).length}`)
+console.log(`[delivery-size] 目录项 ${Object.keys(delivery.wordbanks).length}，远程目录项 ${(catalog.items || []).length}${SKIP_NON_STORE_LAYER.has('dist') ? '，dist 为商店构建（跳过非商店 L0 断言）' : ''}`)
 if (errors.length) {
   console.error('[delivery-size] 未通过：')
   for (const e of errors) console.error(`  - ${e}`)
