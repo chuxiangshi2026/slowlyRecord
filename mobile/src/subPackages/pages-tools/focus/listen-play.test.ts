@@ -441,7 +441,7 @@ describe('ListenPlayer', () => {
     )
 
     p.start()
-    expect(played[0]).toContain('cdn.jsdelivr.net')
+    expect(played[0]).toContain('cdn.jsdmirror.com')
     expect(played[0]).toContain('spoken-reductions-1')
     // 下一词无 speechBankId：预取走有道音源
     expect(prefetched[0]).toContain('dict.youdao.com')

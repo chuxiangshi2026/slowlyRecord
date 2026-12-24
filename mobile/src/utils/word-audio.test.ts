@@ -293,26 +293,28 @@ describe('speakWord 音频调度', () => {
     expect(env.prefetches).toHaveLength(0)
   })
 
-  it('口语句库词条优先播放预合成连读音频，主域失败依次走镜像后回退有道', async () => {
+  it('口语句库词条优先播放国内镜像预合成录音，失败后依次走 jsDelivr 主域与镜像再回退在线 TTS', async () => {
     speakWord('I wanna go home', { speechBankId: 'spoken-reductions-1' })
     expect(env.calls[0].url).toBe(
-      'https://cdn.jsdelivr.net/gh/chuxiangshi2026/slowlyRecord@master/public/speech-audio/spoken-reductions-1/fccc2c23599dd82f462335ff36e36e37.mp3',
+      'https://cdn.jsdmirror.com/gh/chuxiangshi2026/slowlyRecord@master/public/speech-audio/spoken-reductions-1/fccc2c23599dd82f462335ff36e36e37.mp3',
     )
     env.calls[0].reject(new Error('net error'))
     await flushMicrotasks()
-    // jsDelivr 主域失败 → 境内镜像
-    expect(env.calls[1].url).toContain('jsd.onmicrosoft.cn')
+    expect(env.calls[1].url).toContain('cdn.jsdelivr.net')
     env.calls[1].reject(new Error('net error'))
     await flushMicrotasks()
-    expect(env.calls[2].url).toContain('fastly.jsdelivr.net')
+    expect(env.calls[2].url).toContain('jsd.onmicrosoft.cn')
     env.calls[2].reject(new Error('net error'))
     await flushMicrotasks()
-    // 镜像全部失败后回退在线 TTS（句子首发百度 uk，dictvoice 次之）
-    expect(env.calls[3].url).toContain('fanyi.baidu.com/gettts')
+    expect(env.calls[3].url).toContain('fastly.jsdelivr.net')
     env.calls[3].reject(new Error('net error'))
     await flushMicrotasks()
-    expect(env.calls[4].url).toContain('dict.youdao.com')
-    env.calls[4].resolve()
+    // 镜像全部失败后回退在线 TTS（句子首发百度 uk，dictvoice 次之）
+    expect(env.calls[4].url).toContain('fanyi.baidu.com/gettts')
+    env.calls[4].reject(new Error('net error'))
+    await flushMicrotasks()
+    expect(env.calls[5].url).toContain('dict.youdao.com')
+    env.calls[5].resolve()
   })
 
   it('语速设置透传到底层 playAudio（含回退音源）', async () => {
@@ -338,10 +340,10 @@ describe('speakWord 音频调度', () => {
     expect(env.calls[0].url).toContain('dict.youdao.com')
   })
 
-  it('预取下一条可用其自身的预合成音源', () => {
+  it('预取下一条可用其自身的预合成音源（与首发国内镜像同址，保证缓存 key 一致）', () => {
     speakWord('hello', { prefetchNext: 'I wanna go home', prefetchNextSpeechBankId: 'spoken-reductions-1' })
     expect(env.prefetches).toEqual([
-      'https://cdn.jsdelivr.net/gh/chuxiangshi2026/slowlyRecord@master/public/speech-audio/spoken-reductions-1/fccc2c23599dd82f462335ff36e36e37.mp3',
+      'https://cdn.jsdmirror.com/gh/chuxiangshi2026/slowlyRecord@master/public/speech-audio/spoken-reductions-1/fccc2c23599dd82f462335ff36e36e37.mp3',
     ])
   })
 })

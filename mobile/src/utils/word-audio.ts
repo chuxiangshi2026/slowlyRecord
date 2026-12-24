@@ -12,8 +12,7 @@ import { getTtsAdapter, isBaiduWebTtsUrl, type TtsAdapter } from '@/adapters/ind
 import { getPronunciationUrl } from '@/stores/useUtils/offline-dict'
 import { buildChineseAudioUrls, buildBaiduTtsUrl, containsChinese, splitChineseSpeechText, type BaiduTtsLan } from '@/utils/youdao-tts'
 import { getActiveLanguage, getProfile, type LanguageCode } from '@/utils/language'
-import { getSpeechAudioUrl } from '@/utils/speech-audio'
-import { cdnUrlVariants } from '@/utils/cdn-mirror'
+import { getSpeechAudioUrls } from '@/utils/speech-audio'
 
 export interface SpeakWordOptions {
   /** 用户主动点发音：失败时允许弹节流提示；自动发音/自动连播一律静默 */
@@ -87,12 +86,12 @@ export function buildWordAudioUrls(word: string, language: LanguageCode = getAct
   return isSentenceLike(word) ? [baidu, youdao, google] : [youdao, baidu, google]
 }
 
-/** 完整播放音源链：带预合成连读音频的词库把录音地址放最前（含 jsDelivr 镜像容灾），其后维持原 TTS 兜底链 */
+/** 完整播放音源链：带预合成连读音频的词库把录音地址放最前（国内 CDN 镜像优先 + jsDelivr 容灾），其后维持原 TTS 兜底链 */
 export function buildPlayUrls(word: string, language: LanguageCode, speechBankId?: string): string[] {
   const urls = orderUrlsByEnginePref(buildWordAudioUrls(word, language), language)
   if (!speechBankId) return urls
-  const speechUrl = getSpeechAudioUrl(speechBankId, word)
-  return speechUrl ? [...cdnUrlVariants(speechUrl), ...urls] : urls
+  const speechUrls = getSpeechAudioUrls(speechBankId, word)
+  return speechUrls.length ? [...speechUrls, ...urls] : urls
 }
 
 // ---------- 音源偏好（发音统一）：上次成功的引擎下次优先，避免弱网下不同引擎嗓音来回切换 ----------
