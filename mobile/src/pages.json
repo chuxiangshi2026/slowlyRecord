@@ -371,6 +371,12 @@
           }
         },
         {
+          "path": "quiz-levels",
+          "style": {
+            "navigationBarTitleText": "关卡选择"
+          }
+        },
+        {
           "path": "quiz-play",
           "style": {
             "navigationBarTitleText": "知识闯关"

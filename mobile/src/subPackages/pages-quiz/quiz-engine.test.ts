@@ -1,12 +1,19 @@
 import { beforeEach, describe, it, expect } from 'vitest'
 import {
   advanceSession,
+  canPlayNextLevel,
   buildLastResult,
   calculateStars,
   createLevelQuestions,
   createMissionQuestions,
   createQuizSession,
   filterPackQuestions,
+  getCategoryProgressSummary,
+  getLevelCount,
+  getRecommendedLevel,
+  isLevelUnlocked,
+  levelTierLabel,
+  sortQuestionsByDifficulty,
   recordLevelResult,
   recordWrongAnswer,
   resolveWrongQuestions,
@@ -21,6 +28,7 @@ import {
   recordQuizResult,
 } from './quiz-storage'
 import knowledgeData from './data/knowledge'
+import { CATEGORY_DATA } from './data'
 import { normalizeAnswer } from '@/utils/quiz-utils'
 import type { QuizMissionContext, QuizProgress, QuizQuestion, QuizWrongQuestion } from '@/utils/quiz-types'
 
@@ -189,5 +197,68 @@ describe('定向任务闯关', () => {
     recordQuizResult({ ...result, correctCount: 3, stars: 3, points: 360, finishedAt: 6000 }, [])
     expect(loadQuizProgress()).toEqual({})
     expect(loadMissionQuizProgress()['circuit-basic']).toMatchObject({ plays: 2, bestCorrect: 3, stars: 3 })
+  })
+})
+
+describe('知识闯关多关卡递进（小程序）', () => {
+  it('五个分类切关不重不漏覆盖全部题库，关卡顺序严格按难度段递增', () => {
+    const cats = ['idiom', 'word', 'knowledge', 'poetry', 'sentence'] as const
+    for (const cat of cats) {
+      const pool = CATEGORY_DATA[cat].questions
+      const total = getLevelCount(pool)
+      expect(total).toBeGreaterThan(1)
+      const sortedIds = sortQuestionsByDifficulty(pool).map(q => q.id)
+      const seen = new Set<string>()
+      for (let lv = 1; lv <= total; lv++) {
+        const qs = createLevelQuestions(pool, lv, `category:${cat}`)
+        for (const q of qs) {
+          expect(seen.has(q.id)).toBe(false)
+          seen.add(q.id)
+        }
+        if (lv < total) {
+          const next = createLevelQuestions(pool, lv + 1, `category:${cat}`)
+          expect(Math.max(...qs.map(q => sortedIds.indexOf(q.id)))).toBeLessThan(
+            Math.min(...next.map(q => sortedIds.indexOf(q.id))),
+          )
+        }
+      }
+      expect(seen.size).toBe(pool.length)
+    }
+  })
+
+  it('普通关卡按切分抽题，错题回炉模式保留全池随机', () => {
+    const pool = CATEGORY_DATA.word.questions
+    const lv1 = createLevelQuestions(pool, 1, 'category:word')
+    const wrongLike = createLevelQuestions(pool, 1, 'daily:2026-12-25', 10, { banded: false })
+    const topIds = new Set(sortQuestionsByDifficulty(pool).slice(0, 10).map(q => q.id))
+    expect(lv1.every(q => topIds.has(q.id))).toBe(true)
+    expect(wrongLike.some(q => !topIds.has(q.id))).toBe(true)
+  })
+
+  it('关卡解锁与推荐进度在小程序存储读写后生效', () => {
+    let p: QuizProgress = {}
+    expect(isLevelUnlocked(p, 'idiom', 2)).toBe(false)
+    const makeResult = (level: number, correct: number, stars: number) => ({
+      categoryId: 'idiom' as const, level, mode: 'level' as const, total: 10,
+      correctCount: correct, wrongCount: 10 - correct, bestCombo: 3, points: correct * 110, stars, finishedAt: level,
+    })
+    p = recordLevelResult(p, makeResult(1, 7, 2))
+    expect(isLevelUnlocked(p, 'idiom', 2)).toBe(true)
+    expect(canPlayNextLevel(p, 'idiom', 1, 30)).toBe(true)
+    expect(getRecommendedLevel(p, 'idiom', 30)).toBe(2)
+    expect(getCategoryProgressSummary(p, 'idiom', 30).clearedLevels).toBe(1)
+    expect(levelTierLabel(30, 30)).toBe('挑战')
+  })
+
+  it('非 level 模式（今日挑战/错题回炉）不写入普通关卡星级与解锁', () => {
+    const base = { level: 1, total: 10, correctCount: 9, wrongCount: 1, bestCombo: 5, points: 900, stars: 3, finishedAt: 1 }
+    const startP: QuizProgress = {}
+    const afterWrong = recordLevelResult(startP, { ...base, categoryId: 'idiom', mode: 'wrong' })
+    expect(afterWrong).toEqual({})
+    const afterDaily = recordLevelResult(afterWrong, { ...base, categoryId: 'knowledge', level: 2, mode: 'daily' })
+    expect(afterDaily).toEqual({})
+    expect(isLevelUnlocked(afterDaily, 'knowledge', 3)).toBe(false)
+    const afterLevel = recordLevelResult(afterDaily, { ...base, categoryId: 'idiom', level: 1, mode: 'level' })
+    expect(afterLevel['idiom:1']?.stars).toBe(3)
   })
 })

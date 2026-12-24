@@ -23,8 +23,45 @@
           </div>
           <h3>{{ cat.name }}</h3>
           <p>{{ cat.desc }}</p>
-          <small>{{ cat.enabled ? `已挑战 ${playsOf(cat.id)} 次` : '第 2 批开放' }}</small>
+          <div class="cat-bottom">
+            <small>{{ catSummaryText(cat.id) }}</small>
+            <button
+              v-if="cat.enabled"
+              type="button"
+              class="level-map-btn"
+              :data-category="cat.id"
+              @click.stop="openLevelMap(cat.id)"
+            >选关 ›</button>
+          </div>
         </div>
+      </div>
+    </template>
+
+    <!-- 关卡地图 -->
+    <template v-else-if="stage === 'levels'">
+      <div class="levels-header">
+        <el-button @click="stage = 'home'">← 返回分类</el-button>
+        <h3>{{ mapCategory?.name }} · 关卡地图</h3>
+      </div>
+      <div class="levels-summary" v-if="mapCategory">
+        <span>共 {{ mapTotalLevels }} 关（由易到难） · 已通关 {{ mapSummary.clearedLevels }} 关</span>
+        <span class="map-stars">★ {{ mapSummary.earnedStars }} / {{ mapSummary.maxStars }}</span>
+        <small>上一关获得 ≥1 星即可解锁下一关；每关 {{ levelSize }} 题，全部通关后仍可刷满三星。</small>
+      </div>
+      <div class="level-grid">
+        <button
+          v-for="item in levelItems"
+          :key="item.level"
+          type="button"
+          :data-level="item.level"
+          :class="['level-tile', { locked: !item.unlocked, cleared: item.stars > 0 }]"
+          :disabled="!item.unlocked"
+          @click="playLevel(item.level)"
+        >
+          <span class="level-num">{{ item.unlocked ? `第 ${item.level} 关` : `🔒 第 ${item.level} 关` }}</span>
+          <span class="level-tier">{{ item.tierLabel }} · {{ item.count }} 题</span>
+          <span class="level-stars">{{ '★'.repeat(item.stars) }}{{ '☆'.repeat(3 - item.stars) }}</span>
+        </button>
       </div>
     </template>
 
@@ -33,6 +70,7 @@
       <div class="play-header">
         <h3>{{ playTitle }}</h3>
         <div class="play-stats">
+          <el-button v-if="mode === 'level'" size="small" @click="openLevelMap(categoryId)">选关</el-button>
           <span class="ok">✓ {{ session.correctCount }}</span>
           <span class="bad">✗ {{ session.wrongCount }}</span>
           <span v-if="session.combo >= 2" class="combo">🔥 {{ session.combo }} 连击</span>
@@ -83,7 +121,10 @@
         <div class="result-score">{{ lastResult.points }} 分</div>
         <p>答对 {{ lastResult.correctCount }} / {{ lastResult.total }} · 最高连击 {{ lastResult.bestCombo }}</p>
         <div class="result-actions">
-          <el-button type="primary" @click="retry">再来一次</el-button>
+          <el-button v-if="canGoNextLevel" type="primary" @click="playLevel(level + 1)">下一关（第 {{ level + 1 }} 关）</el-button>
+          <el-button v-if="!canGoNextLevel" type="primary" @click="retry">再来一次</el-button>
+          <el-button v-if="canGoNextLevel" @click="retry">重刷本关</el-button>
+          <el-button v-if="mode === 'level'" @click="openLevelMap(categoryId)">选关</el-button>
           <el-button @click="stage = 'home'">返回知识闯关</el-button>
         </div>
       </div>
@@ -92,15 +133,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { quizDataLoaders } from '@/data/quiz'
 import {
+  LEVEL_SIZE,
   advanceSession,
   buildLastResult,
+  canPlayNextLevel,
   createLevelQuestions,
   createQuizSession,
+  getCategoryProgressSummary,
   getCurrentQuestion,
+  getLevelCount,
+  getRecommendedLevel,
+  isLevelUnlocked,
+  levelTierLabel,
   progressKey,
   recordLevelResult,
   recordWrongAnswer,
@@ -141,9 +189,12 @@ const categories: Array<{ id: QuizCategoryId; icon: string; name: string; desc: 
   { id: 'sentence', icon: '💬', name: '句子闯关', desc: '常用英语句型与场景表达', enabled: true },
 ]
 
-const stage = ref<'home' | 'play' | 'result'>('home')
+const stage = ref<'home' | 'levels' | 'play' | 'result'>('home')
 const categoryId = ref<QuizCategoryId>('idiom')
+const mapCategoryId = ref<QuizCategoryId>('idiom')
 const level = ref(1)
+const levelSize = LEVEL_SIZE
+const categoryCounts = ref<Partial<Record<QuizCategoryId, number>>>({})
 const mode = ref<'level' | 'daily' | 'wrong'>('level')
 const dateSeed = ref('')
 const session = ref<QuizSessionState>(createQuizSession([]))
@@ -158,20 +209,57 @@ const currentQuestion = computed(() => getCurrentQuestion(session.value))
 const playTitle = computed(() => {
   if (mode.value === 'daily') return '今日挑战'
   if (mode.value === 'wrong') return '错题回炉'
-  return categories.find((c) => c.id === categoryId.value)?.name ?? '知识闯关'
+  const name = categories.find((c) => c.id === categoryId.value)?.name ?? '知识闯关'
+  return `${name} · 第 ${level.value} 关（${levelTierLabel(level.value, totalLevelsOf(categoryId.value))}）`
 })
+const mapCategory = computed(() => categories.find((c) => c.id === mapCategoryId.value))
+const mapTotalLevels = computed(() => totalLevelsOf(mapCategoryId.value))
+const mapSummary = computed(() => getCategoryProgressSummary(progress.value, mapCategoryId.value, mapTotalLevels.value))
+const levelItems = computed(() => {
+  const total = mapTotalLevels.value
+  const count = categoryCounts.value[mapCategoryId.value] ?? 0
+  return Array.from({ length: total }, (_, i) => {
+    const lv = i + 1
+    const stars = progress.value[progressKey(mapCategoryId.value, lv)]?.stars ?? 0
+    return {
+      level: lv,
+      tierLabel: levelTierLabel(lv, total),
+      count: Math.max(1, Math.floor(((lv) * count) / total) - Math.floor(((lv - 1) * count) / total)),
+      stars,
+      unlocked: isLevelUnlocked(progress.value, mapCategoryId.value, lv),
+    }
+  })
+})
+const canGoNextLevel = computed(() =>
+  mode.value === 'level' && canPlayNextLevel(progress.value, categoryId.value, level.value, totalLevelsOf(categoryId.value)))
+
+function totalLevelsOf(id: QuizCategoryId): number {
+  const count = categoryCounts.value[id] ?? 0
+  return count > 0 ? getLevelCount(new Array(count) as QuizQuestion[]) : 1
+}
+
+onMounted(async () => {
+  await Promise.all(categories.filter((c) => c.enabled).map(async (c) => {
+    if (!quizCache[c.id]) quizCache[c.id] = (await quizDataLoaders[c.id]()).default
+    categoryCounts.value = { ...categoryCounts.value, [c.id]: quizCache[c.id]!.questions.length }
+  }))
+})
+
+function catSummaryText(id: QuizCategoryId): string {
+  const cat = categories.find((c) => c.id === id)
+  if (!cat?.enabled) return '第 2 批开放'
+  const s = getCategoryProgressSummary(progress.value, id, totalLevelsOf(id))
+  return `已通关 ${s.clearedLevels}/${s.totalLevels} 关 · ★ ${s.earnedStars}/${s.maxStars}`
+}
 const progressPercent = computed(() => session.value.questions.length
   ? Math.round(((session.value.index + (answered.value ? 1 : 0)) / session.value.questions.length) * 100)
   : 0)
 
-function playsOf(id: QuizCategoryId): number {
-  return Object.entries(progress.value)
-    .filter(([k]) => k.startsWith(`${id}:`))
-    .reduce((sum, [, v]) => sum + (v.plays ?? 0), 0)
-}
 function starsText(id: QuizCategoryId): string {
-  const s = progress.value[progressKey(id, 1)]?.stars ?? 0
-  return s > 0 ? '★'.repeat(s) + '☆'.repeat(3 - s) : '未挑战'
+  const cat = categories.find((c) => c.id === id)
+  if (!cat?.enabled) return ''
+  const s = getCategoryProgressSummary(progress.value, id, totalLevelsOf(id))
+  return s.earnedStars > 0 ? `★ ${s.earnedStars}` : '未挑战'
 }
 
 function todayStr(): string {
@@ -185,6 +273,7 @@ function dayOfYear(): number {
 
 async function startPlay(id: QuizCategoryId, lv: number, m: 'level' | 'daily' | 'wrong', date = '') {
   categoryId.value = id
+  if (m === 'level') mapCategoryId.value = id
   level.value = lv
   mode.value = m
   dateSeed.value = date
@@ -200,7 +289,7 @@ async function startPlay(id: QuizCategoryId, lv: number, m: 'level' | 'daily' | 
   } else {
     if (!quizCache[id]) quizCache[id] = (await quizDataLoaders[id]()).default
     const seed = m === 'daily' ? `daily:${date}` : `category:${id}`
-    questions = createLevelQuestions(quizCache[id].questions, lv, seed)
+    questions = createLevelQuestions(quizCache[id].questions, lv, seed, LEVEL_SIZE, { banded: m === 'level' })
   }
   if (!questions.length) {
     ElMessage.info('没有可挑战的题目')
@@ -218,7 +307,21 @@ function startCategory(id: QuizCategoryId) {
     ElMessage.info('该分类将在第 2 批开放')
     return
   }
-  void startPlay(id, 1, 'level')
+  void startPlay(id, getRecommendedLevel(progress.value, id, totalLevelsOf(id)), 'level')
+}
+
+function openLevelMap(id: QuizCategoryId) {
+  mapCategoryId.value = id
+  stage.value = 'levels'
+}
+
+function playLevel(lv: number) {
+  if (!isLevelUnlocked(progress.value, mapCategoryId.value, lv)) {
+    ElMessage.info(`先通关第 ${lv - 1} 关（至少 1 星）即可解锁`)
+    return
+  }
+  categoryId.value = mapCategoryId.value
+  void startPlay(categoryId.value, lv, 'level')
 }
 function startDaily() {
   void startPlay('knowledge', dayOfYear(), 'daily', todayStr())
@@ -306,6 +409,31 @@ function retry() {
   p { margin: 0 0 8px; font-size: 13px; color: var(--utools-text-secondary); }
   small { color: var(--utools-text-tertiary); }
 }
+.cat-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; small { color: var(--utools-text-tertiary); } }
+.level-map-btn {
+  border: 1px solid var(--utools-border-divider); background: transparent; color: var(--utools-primary);
+  border-radius: 6px; padding: 2px 8px; font-size: 12px; cursor: pointer;
+  &:hover { border-color: var(--utools-primary); background: var(--utools-primary-light); }
+}
+.levels-header { display: flex; align-items: center; gap: 12px; h3 { margin: 0; } }
+.levels-summary {
+  display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 10px;
+  background: var(--utools-bg-card); border: 1px solid var(--utools-border-divider);
+  color: var(--utools-text-primary); small { color: var(--utools-text-secondary); }
+  .map-stars { color: #d48806; font-weight: bold; }
+}
+.level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.level-tile {
+  display: flex; flex-direction: column; gap: 4px; align-items: flex-start; padding: 12px;
+  border-radius: 10px; border: 1px solid var(--utools-border-divider); background: var(--utools-bg-card);
+  color: var(--utools-text-primary); cursor: pointer; text-align: left;
+  &:hover:not(:disabled) { border-color: var(--utools-primary); }
+  &.cleared { border-color: var(--utools-primary); }
+  &.locked { opacity: 0.55; cursor: not-allowed; }
+}
+.level-num { font-weight: bold; font-size: 14px; }
+.level-tier { font-size: 12px; color: var(--utools-text-secondary); }
+.level-stars { font-size: 13px; color: #d48806; letter-spacing: 2px; }
 .cat-top { display: flex; justify-content: space-between; align-items: center; }
 .cat-icon { font-size: 24px; }
 .cat-stars { font-size: 12px; color: #d48806; }

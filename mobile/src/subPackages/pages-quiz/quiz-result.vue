@@ -24,8 +24,11 @@
         <button v-if="isMission" class="btn primary" @click="goMissionReview">
           去复习本次 {{ result.itemIds?.length || 3 }} 张卡
         </button>
-        <button v-else class="btn primary" @click="retry">再来一次</button>
-        <button v-if="isMission" class="btn" @click="retry">再答一次</button>
+        <button v-else-if="canGoNextLevel" class="btn primary" @click="goNextLevel">下一关（第 {{ result.level + 1 }} 关）</button>
+        <button v-else class="btn primary" @click="retry">{{ isMission ? '再答一次' : '再来一次' }}</button>
+        <button v-if="isMission && !canGoNextLevel" class="btn" @click="retry">再答一次</button>
+        <button v-if="canGoNextLevel" class="btn" @click="retry">重刷本关</button>
+        <button v-if="showLevelMapBtn" class="btn" @click="goLevelMap">选关</button>
         <button class="btn" @click="goHome">{{ isMission ? '返回知识包' : '返回知识闯关' }}</button>
       </view>
     </view>
@@ -39,11 +42,21 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import { onLoad } from '@dcloudio/uni-app'
-import { loadLastQuizResult } from './quiz-storage'
+import { loadLastQuizResult, loadQuizProgress } from './quiz-storage'
+import { canPlayNextLevel, getLevelCount } from './quiz-engine'
+import { CATEGORY_DATA } from './data'
 import type { QuizLastResult } from '@/utils/quiz-types'
 
 const result = ref<QuizLastResult | null>(null)
 const isMission = computed(() => result.value?.origin === 'lab' && Boolean(result.value.missionId))
+const progress = ref(loadQuizProgress())
+const totalLevels = computed(() => result.value ? getLevelCount(CATEGORY_DATA[result.value.categoryId].questions) : 0)
+const canGoNextLevel = computed(() => {
+  const r = result.value
+  if (!r || isMission.value || r.mode !== 'level') return false
+  return canPlayNextLevel(progress.value, r.categoryId, r.level, totalLevels.value)
+})
+const showLevelMapBtn = computed(() => Boolean(result.value && !isMission.value && result.value.mode === 'level'))
 
 onLoad(() => {
   result.value = loadLastQuizResult()
@@ -78,12 +91,30 @@ function goMissionReview() {
   })
 }
 
+function goNextLevel() {
+  const r = result.value
+  if (!r || !canGoNextLevel.value) return
+  uni.redirectTo({
+    url: `/subPackages/pages-quiz/quiz-play?category=${r.categoryId}&level=${r.level + 1}&mode=level`,
+  })
+}
+
+function goLevelMap() {
+  const r = result.value
+  if (!r) return
+  uni.redirectTo({ url: `/subPackages/pages-quiz/quiz-levels?category=${r.categoryId}` })
+}
+
 function goHome() {
   if (isMission.value && result.value?.packId) {
     uni.redirectTo({ url: `/subPackages/pages-knowledge/knowledge-detail?packId=${encodeURIComponent(result.value.packId)}` })
     return
   }
-  uni.navigateBack({ delta: 2 })
+  // 闯关首页→答题(redirectTo)→结算时栈内常只有 2 页，navigateBack(delta:2) 会退回 App 首页而非知识闯关首页
+  uni.reLaunch({
+    url: '/subPackages/pages-quiz/quiz-home',
+    fail: () => uni.redirectTo({ url: '/subPackages/pages-quiz/quiz-home' }),
+  })
 }
 </script>
 

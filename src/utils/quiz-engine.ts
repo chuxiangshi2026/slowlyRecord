@@ -9,8 +9,10 @@ import type {
 } from '@/utils/quiz-types'
 
 export const LEVEL_SIZE = 10
+export const MAX_LEVEL_COUNT = 50
+export const UNLOCK_MIN_STARS = 1
 export const WRONG_BOOK_LIMIT = 200
-export const QUIZ_RULE_VERSION = 1
+export const QUIZ_RULE_VERSION = 2
 
 export function normalizeAnswer(value: string): string {
   return value
@@ -53,19 +55,137 @@ export function createSeededRng(seed: string): () => number {
   }
 }
 
+function questionCorrectText(q: QuizQuestion): string {
+  if (q.type === 'choice' && typeof q.answer === 'number') return String(q.options?.[q.answer] ?? '')
+  return String(q.answer ?? '')
+}
+
+/** 单题难度分（0-100，越大越难）：题型 + 题干/选项长度 + 分类特征 - 答案熟悉度 */
+export function questionDifficultyScore(q: QuizQuestion, familiarity = 0): number {
+  const typeScore = q.type === 'judge' ? 8 : q.type === 'choice' ? 36 : 78
+  const promptLen = Math.min(120, (q.prompt || '').length)
+  const opts = Array.isArray(q.options) ? q.options : []
+  const avgOptLen = opts.length ? opts.reduce((s, o) => s + String(o).length, 0) / opts.length : 0
+  let categoryExtra = 0
+  if (q.category === 'word') {
+    const w = q.prompt.match(/[“"]([^”"]+)[”"]/)?.[1] ?? ''
+    categoryExtra = Math.min(30, w.length * 2.4)
+  } else if (q.category === 'sentence') {
+    const en = q.prompt.match(/[“"]([^”"]+)[”"]/)?.[1] ?? ''
+    categoryExtra = Math.min(30, en.split(/\s+/).filter(Boolean).length * 3)
+  } else if (q.category === 'knowledge') {
+    categoryExtra = Math.min(20, avgOptLen * 0.5)
+  } else if (q.category === 'idiom') {
+    categoryExtra = Math.min(15, avgOptLen * 0.25)
+  }
+  const score = typeScore + promptLen * 0.12 + avgOptLen * 0.15 + categoryExtra - Math.log2(1 + familiarity) * 12
+  return Math.max(0, Math.min(100, score))
+}
+
+/** 按难度分升序排序（同分按 id 字典序稳定排序），同池内复用答案熟悉度统计 */
+export function sortQuestionsByDifficulty(questions: readonly QuizQuestion[]): QuizQuestion[] {
+  const freq = new Map<string, number>()
+  for (const q of questions) {
+    const key = questionCorrectText(q)
+    freq.set(key, (freq.get(key) || 0) + 1)
+  }
+  return questions
+    .map(q => ({ q, s: questionDifficultyScore(q, freq.get(questionCorrectText(q)) || 0) }))
+    .sort((a, b) => a.s - b.s || (a.q.id < b.q.id ? -1 : a.q.id > b.q.id ? 1 : 0))
+    .map(x => x.q)
+}
+
+export function getLevelCount(questions: readonly QuizQuestion[], size = LEVEL_SIZE): number {
+  if (!questions.length) return 0
+  return Math.max(1, Math.min(MAX_LEVEL_COUNT, Math.ceil(questions.length / size)))
+}
+
+export function levelTierLabel(level: number, totalLevels: number): string {
+  if (totalLevels <= 1) return '入门'
+  const r = (level - 1) / Math.max(1, totalLevels - 1)
+  if (r < 0.2) return '入门'
+  if (r < 0.4) return '基础'
+  if (r < 0.6) return '进阶'
+  if (r < 0.8) return '熟练'
+  return '挑战'
+}
+
+export function isLevelUnlocked(progress: QuizProgress, categoryId: QuizCategoryId, level: number): boolean {
+  if (level <= 1) return true
+  return (progress[progressKey(categoryId, level - 1)]?.stars ?? 0) >= UNLOCK_MIN_STARS
+}
+
+export function canPlayNextLevel(
+  progress: QuizProgress,
+  categoryId: QuizCategoryId,
+  currentLevel: number,
+  totalLevels: number,
+): boolean {
+  if (currentLevel < 1 || currentLevel >= totalLevels) return false
+  return (progress[progressKey(categoryId, currentLevel)]?.stars ?? 0) >= UNLOCK_MIN_STARS
+}
+
+/** 继续闯关推荐关卡：优先第一个未通关关卡，其次未刷满星关卡，全满星回最后一关 */
+export function getRecommendedLevel(
+  progress: QuizProgress,
+  categoryId: QuizCategoryId,
+  totalLevels: number,
+): number {
+  const max = Math.max(1, totalLevels)
+  for (let lv = 1; lv <= max; lv++) {
+    if (!isLevelUnlocked(progress, categoryId, lv)) return Math.max(1, lv - 1)
+    const stars = progress[progressKey(categoryId, lv)]?.stars ?? 0
+    if (stars < UNLOCK_MIN_STARS) return lv
+  }
+  for (let lv = 1; lv <= max; lv++) {
+    if ((progress[progressKey(categoryId, lv)]?.stars ?? 0) < 3) return lv
+  }
+  return max
+}
+
+export function getCategoryProgressSummary(
+  progress: QuizProgress,
+  categoryId: QuizCategoryId,
+  totalLevels: number,
+): { totalLevels: number; clearedLevels: number; earnedStars: number; maxStars: number } {
+  let clearedLevels = 0
+  let earnedStars = 0
+  for (let lv = 1; lv <= totalLevels; lv++) {
+    const s = progress[progressKey(categoryId, lv)]?.stars ?? 0
+    earnedStars += Math.min(3, Math.max(0, s))
+    if (s >= UNLOCK_MIN_STARS) clearedLevels++
+  }
+  return { totalLevels, clearedLevels, earnedStars, maxStars: totalLevels * 3 }
+}
+
+export function shuffleInPlace<T>(pool: T[], rand: () => number): T[] {
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1))
+    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  }
+  return pool
+}
+
 export function createLevelQuestions(
   questions: readonly QuizQuestion[],
   level: number,
   seed: string,
   size = LEVEL_SIZE,
+  options?: { banded?: boolean },
 ): QuizQuestion[] {
   const rand = createSeededRng(`${QUIZ_RULE_VERSION}:${seed}:level-${level}`)
-  const pool = [...questions]
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1))
-    ;[pool[i], pool[j]] = [pool[j], pool[i]]
+  const banded = options?.banded !== false
+  if (!banded || questions.length <= size) {
+    const pool = shuffleInPlace([...questions], rand)
+    return pool.slice(0, Math.max(1, size))
   }
-  return pool.slice(0, Math.max(1, size))
+  // 关卡模式：全池按难度升序后均匀切分为 totalLevels 段（不重不漏、难度递进），关内再用种子打乱
+  const totalLevels = getLevelCount(questions, size)
+  const safeLevel = Math.min(Math.max(1, Math.floor(level) || 1), totalLevels)
+  const sorted = sortQuestionsByDifficulty(questions)
+  const start = Math.floor(((safeLevel - 1) * sorted.length) / totalLevels)
+  const end = Math.floor((safeLevel * sorted.length) / totalLevels)
+  return shuffleInPlace(sorted.slice(start, end), rand)
 }
 
 export function scoreAnswer(question: QuizQuestion, selected: QuizAnswer): boolean {
@@ -179,6 +299,8 @@ export function recordLevelResult(
   progress: QuizProgress,
   result: QuizLastResult,
 ): QuizProgress {
+  // 仅普通关卡写入关卡星级/解锁进度；今日挑战与错题回炉只入结算与错题本，避免误通关/解锁普通关卡
+  if (result.mode !== 'level') return progress
   const key = progressKey(result.categoryId, result.level)
   const prev: QuizProgressItem = progress[key] ?? {
     level: result.level,

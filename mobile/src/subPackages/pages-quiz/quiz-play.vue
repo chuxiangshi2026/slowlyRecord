@@ -66,6 +66,7 @@ import { onLoad } from '@dcloudio/uni-app'
 import { CATEGORY_DATA, getQuestionById } from './data'
 import { loadQuizWrongQuestions, recordQuizResult } from './quiz-storage'
 import {
+  LEVEL_SIZE,
   advanceSession,
   buildLastResult,
   createLevelQuestions,
@@ -197,7 +198,7 @@ function loadQuestions(): QuizQuestion[] {
   }
   const data = CATEGORY_DATA[categoryId.value]
   const seed = mode.value === 'daily' ? `daily:${dateSeed.value}` : `category:${categoryId.value}`
-  return createLevelQuestions(data.questions, level.value, seed)
+  return createLevelQuestions(data.questions, level.value, seed, LEVEL_SIZE, { banded: mode.value === 'level' })
 }
 
 onLoad((opt: any) => {

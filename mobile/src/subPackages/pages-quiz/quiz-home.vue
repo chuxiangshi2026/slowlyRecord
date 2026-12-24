@@ -31,7 +31,10 @@
             <text v-else class="cat-stars">{{ starsText(cat.id) }}</text>
           </view>
           <text class="cat-desc">{{ cat.desc }}</text>
-          <text class="cat-count">{{ cat.count }} 题 · {{ cat.enabled ? `已玩 ${cat.plays} 次` : '第 2 批开放' }}</text>
+          <view class="cat-bottom-row">
+            <text class="cat-count">{{ cat.enabled ? catSummary(cat.id) : `${cat.count} 题 · 第 2 批开放` }}</text>
+            <text v-if="cat.enabled" class="cat-levels-btn" @click.stop="openLevels(cat)">选关 ›</text>
+          </view>
         </view>
         <text class="cat-arrow">›</text>
       </view>
@@ -45,7 +48,7 @@ import { onShow } from '@dcloudio/uni-app'
 import { QUIZ_ENABLED } from '@/utils/feature-flags'
 import { CATEGORY_DATA } from './data'
 import { loadQuizProgress, loadQuizWrongQuestions } from './quiz-storage'
-import { progressKey } from './quiz-engine'
+import { getCategoryProgressSummary, getLevelCount, getRecommendedLevel } from './quiz-engine'
 import type { QuizCategoryId, QuizProgress } from '@/utils/quiz-types'
 
 interface CategoryCard {
@@ -115,9 +118,18 @@ function categoryPlays(id: QuizCategoryId): number {
     .reduce((sum, [, item]) => sum + (item.plays ?? 0), 0)
 }
 
+function totalLevelsOf(id: QuizCategoryId): number {
+  return getLevelCount(CATEGORY_DATA[id].questions)
+}
+
+function catSummary(id: QuizCategoryId): string {
+  const s = getCategoryProgressSummary(progress.value, id, totalLevelsOf(id))
+  return `${s.totalLevels} 关 · 已通关 ${s.clearedLevels} 关`
+}
+
 function starsText(id: QuizCategoryId): string {
-  const stars = progress.value[progressKey(id, 1)]?.stars ?? 0
-  return stars > 0 ? '★'.repeat(stars) + '☆'.repeat(3 - stars) : '未挑战'
+  const s = getCategoryProgressSummary(progress.value, id, totalLevelsOf(id))
+  return s.earnedStars > 0 ? `★ ${s.earnedStars}` : '未挑战'
 }
 
 function startCategory(cat: CategoryCard) {
@@ -125,8 +137,13 @@ function startCategory(cat: CategoryCard) {
     uni.showToast({ title: '该分类将在第 2 批开放', icon: 'none' })
     return
   }
-  const level = 1
+  const level = getRecommendedLevel(progress.value, cat.id, totalLevelsOf(cat.id))
   uni.navigateTo({ url: `/subPackages/pages-quiz/quiz-play?category=${cat.id}&level=${level}&mode=level` })
+}
+
+function openLevels(cat: CategoryCard) {
+  if (!cat.enabled) return
+  uni.navigateTo({ url: `/subPackages/pages-quiz/quiz-levels?category=${cat.id}` })
 }
 
 function todaySeed(): string {
@@ -294,6 +311,21 @@ onShow(() => {
 .cat-count {
   font-size: 22rpx;
   color: var(--sr-text-3);
+}
+
+.cat-bottom-row {
+  margin-top: 4rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cat-levels-btn {
+  font-size: 22rpx;
+  color: var(--sr-primary);
+  border: 1rpx solid var(--sr-primary);
+  border-radius: 20rpx;
+  padding: 2rpx 16rpx;
 }
 
 .cat-arrow {
