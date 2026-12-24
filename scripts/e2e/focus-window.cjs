@@ -88,7 +88,7 @@ async function stubHost(page, snapshot, shortcutsRaw, extraDocs) {
         return () => undefined
       },
     })
-    localStorage.setItem('slowly-record-current-wordbank', JSON.stringify('bank1'))
+    localStorage.setItem('slowly-record-current-wordbank', 'bank1')
     if (snap) localStorage.setItem('slowly-record-focus-session', JSON.stringify(snap))
     if (sc !== null && sc !== undefined) localStorage.setItem('sr-shortcuts', sc)
     window.__closeCalls = 0
@@ -696,6 +696,138 @@ async function stubHost(page, snapshot, shortcutsRaw, extraDocs) {
       containers.every(x => x.scrollbarButtonDisplay === 'none'),
       containers.map(x => `${x.selector}: ${x.scrollbarButtonDisplay}`).join(' | '))
     check('溢出滚动场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  // ===== 播放防串音/暂停守卫：听写单播、暂停持久化、手动播放不叠加连播、预录音频随取消停止 =====
+  const stubSpeech = page => page.evaluateOnNewDocument(() => {
+    window.__spoken = []
+    if (!window.SpeechSynthesisUtterance) window.SpeechSynthesisUtterance = function (t) { this.text = t }
+    const synth = {
+      speak(u) { window.__spoken.push(u.text); setTimeout(() => { if (u.onend) u.onend() }, 30) },
+      cancel() {},
+      pause() {},
+      resume() {},
+      getVoices() { return [] },
+      addEventListener() {},
+    }
+    try { Object.defineProperty(window, 'speechSynthesis', { value: synth, configurable: true }) } catch { window.speechSynthesis = synth }
+  })
+
+  {
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, null, null)
+    await stubSpeech(page)
+    await open(page, '?bankId=bank1&autoSpeak=0&autoNext=0&listMode=3')
+    const initialSpoken = await page.evaluate(() => window.__spoken.slice())
+    await page.click('#btn-spell')
+    await new Promise(r => setTimeout(r, 60))
+    await page.click('#btn-spell')
+    await new Promise(r => setTimeout(r, 200))
+    const afterEnter = await page.evaluate(() => ({
+      spoken: window.__spoken.slice(),
+      pauseBtnVisible: getComputedStyle(document.getElementById('btn-auto-pause')).display !== 'none',
+    }))
+    check('听写模式进入只播一次当前词且显示暂停按钮',
+      initialSpoken.length === 0 && afterEnter.spoken.length === 1 && afterEnter.spoken[0] === 'alpha' && afterEnter.pauseBtnVisible,
+      JSON.stringify({ initialSpoken, afterEnter }))
+
+    await page.evaluate(() => {
+      const inp = document.getElementById('dictation-input')
+      inp.value = 'alpha'
+      inp.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await new Promise(r => setTimeout(r, 450))
+    const atNext = await page.evaluate(() => window.__spoken.slice())
+    await new Promise(r => setTimeout(r, 850))
+    const afterGhostWindow = await page.evaluate(() => window.__spoken.slice())
+    check('听写答对切词只播下一词一次，延迟窗口内无幽灵重播插播',
+      JSON.stringify(atNext) === JSON.stringify(['alpha', 'bravo']) && afterGhostWindow.join(',') === 'alpha,bravo',
+      JSON.stringify({ atNext, afterGhostWindow }))
+
+    await page.click('#btn-auto-pause')
+    await page.evaluate(() => {
+      const inp = document.getElementById('dictation-input')
+      inp.value = 'bravo'
+      inp.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await new Promise(r => setTimeout(r, 350))
+    const afterPausedAdvance = await page.evaluate(() => ({
+      spoken: window.__spoken.slice(), autoPaused: !!autoPaused,
+    }))
+    check('暂停后在听写中推进也不自动发音', afterPausedAdvance.autoPaused && afterPausedAdvance.spoken.join(',') === 'alpha,bravo',
+      JSON.stringify(afterPausedAdvance))
+
+    await page.click('#btn-play')
+    await new Promise(r => setTimeout(r, 120))
+    const manualWhilePaused = await page.evaluate(() => ({ spoken: window.__spoken.slice(), autoPaused: !!autoPaused }))
+    check('暂停时手动点发音仍只播一次且不解除暂停',
+      manualWhilePaused.spoken.join(',') === 'alpha,bravo,charlie' && manualWhilePaused.autoPaused,
+      JSON.stringify(manualWhilePaused))
+
+    // 开启 autoSpeak/autoNext 刷新：若 autoPaused 未持久化，刷新后会立刻自动发音并推进
+    await page.goto(`${base}?bankId=bank1&autoSpeak=1&autoNext=1&listMode=3`, { waitUntil: 'load' })
+    await new Promise(r => setTimeout(r, 500))
+    const afterReload = await page.evaluate(() => ({
+      autoPaused: !!autoPaused, spoken: window.__spoken.slice(), autoNextPending: autoNextTimer !== null,
+    }))
+    check('暂停状态写入会话快照，刷新且开启 autoSpeak/autoNext 后仍保持静默不推进',
+      afterReload.autoPaused && afterReload.spoken.length === 0 && !afterReload.autoNextPending,
+      JSON.stringify(afterReload))
+    check('播放守卫场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, null, null)
+    await stubSpeech(page)
+    await page.goto(`${base}?bankId=bank1&autoSpeak=1&autoNext=0&repeat=3&listMode=3`, { waitUntil: 'load' })
+    await new Promise(r => setTimeout(r, 120))
+    await page.evaluate(() => {
+      window.__spoken = []
+      document.getElementById('btn-play').click()
+    })
+    await new Promise(r => setTimeout(r, 1400))
+    const spokenAfterManual = await page.evaluate(() => window.__spoken.slice())
+    check('手动点发音取消进行中的 repeat=3 连播，600ms/1200ms 不插播剩余遍数',
+      spokenAfterManual.length === 1 && spokenAfterManual[0] === 'alpha', JSON.stringify(spokenAfterManual))
+    check('手动连播取消场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
+    await context.close()
+  }
+
+  {
+    const { page, pageErrors, context } = await newPage()
+    await stubHost(page, null, null, null)
+    await page.evaluateOnNewDocument(() => {
+      localStorage.setItem('focus-speech-audio:bank1', '1')
+      window.__audioInstances = []
+      window.Audio = function () {
+        const inst = {
+          src: '', paused: true, playbackRate: 1, onended: null, onerror: null, playCalls: 0, pauseCalls: 0,
+          play() { this.paused = false; this.playCalls++; return Promise.resolve() },
+          pause() { this.paused = true; this.pauseCalls++ },
+        }
+        window.__audioInstances.push(inst)
+        return inst
+      }
+    })
+    await open(page, '?bankId=bank1&autoSpeak=0&autoNext=0&listMode=3')
+    await page.click('#btn-play')
+    await new Promise(r => setTimeout(r, 80))
+    const playing = await page.evaluate(() => window.__audioInstances.map(a => ({ paused: a.paused, playCalls: a.playCalls })))
+    await page.click('#btn-next')
+    await new Promise(r => setTimeout(r, 80))
+    const afterNext = await page.evaluate(() => window.__audioInstances.map(a => ({ paused: a.paused, pauseCalls: a.pauseCalls })))
+    await page.click('#btn-play')
+    await new Promise(r => setTimeout(r, 60))
+    await page.evaluate(() => pauseAutoPlay())
+    await new Promise(r => setTimeout(r, 60))
+    const afterPause = await page.evaluate(() => window.__audioInstances[window.__audioInstances.length - 1].paused)
+    check('预生成音频在播放中，切词与暂停都能立即停掉 audioPlayer（不与后续播放叠加）',
+      playing.length === 1 && playing[0].playCalls === 1 && !playing[0].paused && afterNext[0].paused && afterPause,
+      JSON.stringify({ playing, afterNext, afterPause }))
+    check('预生成音频停止场景无运行时错误', pageErrors.length === 0, pageErrors.join(' | '))
     await context.close()
   }
 

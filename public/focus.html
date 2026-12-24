@@ -1543,7 +1543,7 @@
     }
 
     // 加载数据
-    async function loadWords() {
+    async function loadWords(options) {
       try {
         refreshProfile();
         var allLoadedWords = [];
@@ -1585,7 +1585,7 @@
 
         hideEmptyState();
         restoreFocusSession();
-        updateDisplay();
+        updateDisplay(options && options.silent ? { autoSpeak: false } : undefined);
       } catch (e) {
         console.error('加载失败:', e);
         showEmptyState('加载失败', '重试', function() {
@@ -1621,7 +1621,7 @@
     }
 
     // 更新显示
-    function updateDisplay() {
+    function updateDisplay(displayOptions) {
       var word = words[currentIndex];
       if (!word) {
         // 列表为空（全部复习完成），显示完成提示 + 去添加入口
@@ -1714,27 +1714,30 @@
       elBtnPrev.classList.toggle('disabled', currentIndex <= 0);
       elBtnNext.classList.toggle('disabled', currentIndex >= words.length - 1);
 
-      // 自动发音：听写模式始终自动播放，其他模式按设置（开启自动下一个时视为自动发音）；发音按 repeatCount 连播
-      if (!autoPaused && wordText !== lastAutoSpeakWord && (dictationMode || autoSpeakEnabled || autoNextEnabled)) {
-        lastAutoSpeakWord = wordText;
-        lastAutoSpeakKey = wordText + '@' + currentIndex;
+      // 自动发音：听写模式按设置自动播放，其他模式按 autoSpeak/autoNext 设置；每切到新词只起一轮连播。
+      // 同词重复渲染（切释义显隐、拼写按键、恢复暂停等）不重新触发；暂停期间切到的新词恢复展示时也不突然补播。
+      var displayKey = wordText + '@' + currentIndex;
+      var wordChangedOnScreen = displayKey !== lastAutoSpeakKey;
+      lastAutoSpeakKey = displayKey;
+      lastAutoSpeakWord = wordText;
+      var allowAutoSpeak = !(displayOptions && displayOptions.autoSpeak === false) && !autoPaused
+        && (dictationMode || autoSpeakEnabled || autoNextEnabled);
+      if (allowAutoSpeak && wordChangedOnScreen) {
         cancelAutoNext();
         cancelRepeatSpeaking();
         var autoRepeatSeq = speakSeq;
         if (dictationMode) {
           // 听写模式：连播 repeatCount 遍；推进仍由输入判定驱动，不做自动推进
-          speakRepeatedly(repeatCount, null);
+          speakRepeatedly(repeatCount, null, { respectPause: true });
         } else {
           // 标准模式：连播 repeatCount 遍，播完按"自动下一个"设置决定是否推进
           speakRepeatedly(repeatCount, function() {
-            if (!autoNextEnabled || autoPaused) return;
+            if (!autoNextEnabled || autoPaused || autoRepeatSeq !== speakSeq) return;
             scheduleAutoNext(autoRepeatSeq);
-          });
+          }, { respectPause: true });
         }
-      } else {
-        // 切到已发音过的单词时取消上个词待执行的自动推进；同词重复渲染（如切换释义显示）不打断
-        var displayKey = wordText + '@' + currentIndex;
-        if (displayKey !== lastAutoSpeakKey) cancelAutoNext();
+      } else if (wordChangedOnScreen) {
+        cancelAutoNext();
       }
       updateAutoPauseBtn();
       saveFocusSession();
@@ -1748,6 +1751,7 @@
         localStorage.setItem(FOCUS_SESSION_KEY, JSON.stringify({
           bankId: currentBankId || '',
           wordId: word._id,
+          autoPaused: !!autoPaused,
           savedAt: Date.now(),
         }));
       } catch (e) {}
@@ -1755,7 +1759,6 @@
 
     // 恢复上次进度：URL 指定了非首个词时尊重调用方；否则按词库 + 词 id 找回
     function restoreFocusSession() {
-      if (currentIndex > 0) return;
       try {
         var raw = localStorage.getItem(FOCUS_SESSION_KEY);
         if (!raw) return;
@@ -1763,6 +1766,8 @@
         if (!snap || typeof snap !== 'object') return;
         if (typeof snap.savedAt !== 'number' || Date.now() - snap.savedAt > FOCUS_SESSION_TTL) return;
         if ((snap.bankId || '') !== (currentBankId || '')) return;
+        if (typeof snap.autoPaused === 'boolean') autoPaused = snap.autoPaused;
+        if (currentIndex > 0) return;
         if (!snap.wordId) return;
         var idx = words.findIndex(function(w) { return w && w._id === snap.wordId; });
         if (idx > 0) currentIndex = idx;
@@ -1849,6 +1854,7 @@
         if (onDone) onDone();
       };
       try {
+        try { if (audioPlayer) audioPlayer.pause(); } catch (e) {}
         // 浏览器原生语音合成（不依赖网络，与听写主界面一致）
         var speakWithTts = function() {
           var prof = getProfile();
@@ -1920,13 +1926,17 @@
       }
     }
 
-    // 终止进行中的连播循环（递增代际令牌，旧循环的后续播放与回调全部失效）
+    var repeatTimer = null;
+
+    // 终止进行中的连播循环与预生成音频（递增代际令牌，旧循环的后续播放、回调与 600ms 定时器全部失效）
     function cancelRepeatSpeaking() {
       speakSeq++;
+      if (repeatTimer) { clearTimeout(repeatTimer); repeatTimer = null; }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      try { if (audioPlayer) audioPlayer.pause(); } catch (e) {}
     }
 
-    // 自动播放暂停状态（仅本次会话生效，不持久化）
+    // 自动播放暂停状态（持久到会话快照，重建/重开专注窗后保持暂停，不再莫名出声）
     var autoPaused = false;
     var AUTO_PAUSE_SVG = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
     var AUTO_PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
@@ -1935,40 +1945,50 @@
     function updateAutoPauseBtn() {
       var btn = document.getElementById('btn-auto-pause');
       if (!btn) return;
-      var show = autoNextEnabled && !dictationMode && !spellMode;
+      var show = (autoNextEnabled || autoSpeakEnabled || dictationMode) && !spellMode;
       btn.style.display = show ? '' : 'none';
       btn.innerHTML = autoPaused ? AUTO_PLAY_SVG : AUTO_PAUSE_SVG;
       btn.title = autoPaused ? '继续自动播放' : '暂停自动播放';
     }
 
-    // 暂停：打断连播与待推进计时器，停掉正在播放的声音
+    // 暂停：打断连播、待推进计时器与预生成音频，并写入会话快照
     function pauseAutoPlay() {
       autoPaused = true;
       cancelAutoNext();
       cancelRepeatSpeaking();
-      try { if (audioPlayer) audioPlayer.pause(); } catch (e) {}
       updateAutoPauseBtn();
+      saveFocusSession();
       showToast('已暂停自动播放');
     }
 
-    // 继续：从当前单词重新开始连播，播完按设置推进
+    // 继续：先彻底取消旧循环，再从当前单词重新开始连播（只保留这一条播放流），播完按设置推进
     function resumeAutoPlay() {
       autoPaused = false;
+      cancelAutoNext();
+      cancelRepeatSpeaking();
       updateAutoPauseBtn();
+      saveFocusSession();
       var seq = speakSeq;
+      var word = words[currentIndex];
+      if (!word) return;
+      lastAutoSpeakKey = (word.text || '') + '@' + currentIndex;
+      lastAutoSpeakWord = word.text || '';
       speakRepeatedly(repeatCount, function() {
-        if (!autoNextEnabled || autoPaused) return;
+        if (!autoNextEnabled || autoPaused || seq !== speakSeq) return;
         scheduleAutoNext(seq);
-      });
+      }, { respectPause: true });
     }
 
-    // 连续播放 n 遍当前单词，全部播完后回调 onAllDone（任何一遍被打断则静默终止）
-    function speakRepeatedly(times, onAllDone) {
+    // 连续播放 n 遍当前单词，全部播完后回调 onAllDone（任何一遍被打断或暂停则静默终止；定时器句柄统一可清理）
+    function speakRepeatedly(times, onAllDone, loopOptions) {
+      var respectPause = Boolean(loopOptions && loopOptions.respectPause);
       var seq = speakSeq;
       var played = 0;
       var finished = false;
+      if (repeatTimer) { clearTimeout(repeatTimer); repeatTimer = null; }
       var step = function() {
-        if (finished || seq !== speakSeq) return;
+        repeatTimer = null;
+        if (finished || seq !== speakSeq || (respectPause && autoPaused)) return;
         if (played >= times) {
           finished = true;
           if (onAllDone) onAllDone();
@@ -1977,12 +1997,12 @@
         played++;
         playAudio({
           onDone: function() {
-            if (finished || seq !== speakSeq) return;
+            if (finished || seq !== speakSeq || (respectPause && autoPaused)) return;
             if (played >= times) {
               finished = true;
               if (onAllDone) onAllDone();
             } else {
-              setTimeout(step, 600);
+              repeatTimer = setTimeout(step, 600);
             }
           }
         });
@@ -2001,6 +2021,7 @@
       } else {
         // 自动下一个只是学习浏览，不改变复习状态：到末尾回到开头循环
         currentIndex = 0;
+        lastAutoSpeakKey = '';
         spellIndex = 0;
         dictationChecking = false;
         updateDisplay();
@@ -2013,7 +2034,7 @@
       cancelAutoNext();
       autoNextTimer = setTimeout(function() {
         autoNextTimer = null;
-        if (seq !== speakSeq) return;
+        if (seq !== speakSeq || autoPaused) return;
         goNextWord();
       }, 800);
     }
@@ -2092,19 +2113,18 @@
 
       // 如果已到列表末尾或列表为空，重新加载一轮
       if (currentIndex >= words.length || words.length === 0) {
-        loadWords().then(function() {
+        loadWords({ silent: true }).then(function() {
           if (words.length > 0) {
             currentIndex = 0;
+            lastAutoSpeakKey = '';
             updateDisplay();
             showToast('继续复习未掌握的单词');
-            if (dictationMode) playAudio();
           }
         });
         return;
       }
 
       updateDisplay();
-      if (dictationMode) playAudio();
     }
 
     // 标记忘记
@@ -2147,19 +2167,18 @@
 
       // 如果已到列表末尾或列表为空，重新加载一轮
       if (currentIndex >= words.length || words.length === 0) {
-        loadWords().then(function() {
+        loadWords({ silent: true }).then(function() {
           if (words.length > 0) {
             currentIndex = 0;
+            lastAutoSpeakKey = '';
             updateDisplay();
             showToast('继续复习未掌握的单词');
-            if (dictationMode) playAudio();
           }
         });
         return;
       }
 
       updateDisplay();
-      if (dictationMode) playAudio();
     }
 
     // ========== 拼写模式 ==========
@@ -2227,9 +2246,10 @@
           // 全部正确！标记为记住，继续下一词拼写
           spellIndex = 0;
           spellChecking = true;
+          var spellDoneWordId = word._id;
           setTimeout(function() {
             try {
-              markRemembered();
+              if (words[currentIndex] && words[currentIndex]._id === spellDoneWordId) markRemembered();
             } finally {
               spellChecking = false;
             }
@@ -2267,20 +2287,25 @@
     // ========== 听写模式 ==========
 
     function enterDictationMode() {
+      if (dictationMode) return;
+      cancelAutoNext();
+      cancelRepeatSpeaking();
       dictationMode = true;
       dictationChecking = false;
       showExplains = true;
       btnSpell.classList.add('active', 'dictation-active');
       btnSpell.title = '听写模式 (点击切回标准)';
-      updateDisplay();
-      // 自动播放发音
+      updateDisplay({ autoSpeak: false });
+      // 只播一次当前词（不与 updateDisplay 的自动连播叠加），且尊重用户已暂停状态
       var word = words[currentIndex];
-      if (word && word.text) {
+      if (word && word.text && !autoPaused) {
         playAudio();
       }
     }
 
     function exitDictationMode() {
+      cancelAutoNext();
+      cancelRepeatSpeaking();
       dictationMode = false;
       dictationChecking = false;
       showExplains = false;
@@ -2328,11 +2353,13 @@
 
       if (typed === wordText) {
         // 正确
+        var expectedWordId = word._id;
         elDictationInput.className = 'dictation-input dictation-slot-mode';
         var slotsContainer = document.getElementById('dictation-slots');
         slotsContainer.className = 'dictation-slots correct';
         dictationChecking = true;
         setTimeout(function() {
+          if (!dictationMode || !words[currentIndex] || words[currentIndex]._id !== expectedWordId) return;
           dictationChecking = false;
           markRemembered();
         }, 300);
@@ -2346,7 +2373,9 @@
         elWord.style.display = 'block';
         elWord.textContent = word.text;
         elWord.style.color = 'var(--danger-color)';
+        var wrongWordId = word._id;
         setTimeout(function() {
+          if (!dictationMode || !words[currentIndex] || words[currentIndex]._id !== wrongWordId) return;
           elWord.style.color = '';
           dictationChecking = false;
           // 降级
@@ -2368,7 +2397,10 @@
           }
           // 如果列表已空，重新加载一轮
           if (words.length === 0) {
-            loadWords().then(function() {
+            loadWords({ silent: true }).then(function() {
+              currentIndex = 0;
+              lastAutoSpeakKey = '';
+              updateDisplay();
               if (words.length > 0) {
                 showToast('继续复习未掌握的单词');
               }
@@ -2379,9 +2411,10 @@
           elDictationInput.className = 'dictation-input dictation-slot-mode';
           var slotsContainer = document.getElementById('dictation-slots');
           slotsContainer.className = 'dictation-slots';
+          // 同词重新渲染（不触发自动连播），再按暂停态只播一次错词发音
           updateDisplay();
-          // 错误后自动再次发音并聚焦输入框
-          playAudio();
+          cancelRepeatSpeaking();
+          if (!autoPaused) playAudio();
           elDictationInput.focus();
         }, 800);
       }
@@ -2947,7 +2980,7 @@
     });
 
     document.getElementById('btn-toggle').addEventListener('click', () => { showExplains = !showExplains; updateDisplay(); });
-    document.getElementById('btn-play').addEventListener('click', playAudio);
+    document.getElementById('btn-play').addEventListener('click', function() { playCurrentWordManually(); });
     document.getElementById('word-speed-label').addEventListener('click', function(e) {
       e.stopPropagation();
       cycleTextSpeed();
@@ -3078,7 +3111,6 @@
 
     function setAutoNextEnabled(value) {
       autoNextEnabled = !!value;
-      autoPaused = false;
       syncAutoNextControls();
       updateAutoPauseBtn();
       saveFocusModeSetting('autoNext', autoNextEnabled);
@@ -3873,8 +3905,17 @@
       updateDisplay();
     }
 
+    function playCurrentWordManually() {
+      var word = words[currentIndex];
+      if (!word) return;
+      cancelAutoNext();
+      cancelRepeatSpeaking();
+      lastAutoSpeakKey = (word.text || '') + '@' + currentIndex;
+      lastAutoSpeakWord = word.text || '';
+      playAudio();
+    }
+
     function toggleAutoPlayPause() {
-      if (!autoNextEnabled) return;
       if (autoPaused) { resumeAutoPlay(); } else { pauseAutoPlay(); }
     }
 
@@ -3980,7 +4021,7 @@
           break;
         case 'focus.play':
           e.preventDefault();
-          playAudio();
+          playCurrentWordManually();
           break;
         case 'focus.translation':
           e.preventDefault();
