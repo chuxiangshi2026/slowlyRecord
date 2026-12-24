@@ -115,6 +115,29 @@ afterEach(() => {
   lifecycle.unload = undefined
 })
 
+describe('ai-assistant.vue AI生成 显著标识', () => {
+  it('AI 对话页未配置模型时也显示 AI生成/人工智能生成 横幅', async () => {
+    storage.slowly_translation_keys = {}
+    const wrapper = await mountAssistant()
+    expect(wrapper.find('.ai-gen-banner').exists()).toBe(true)
+    expect(wrapper.find('.ai-gen-banner').text()).toContain('AI生成')
+    expect(wrapper.find('.ai-gen-banner').text()).toContain('人工智能生成')
+  })
+
+  it('每条 AI 回复上方都有 AI生成 标签，用户消息不贴该标签', async () => {
+    storage[AI_CHAT_HISTORY_KEY] = [
+      { role: 'user', text: '你好' },
+      { role: 'assistant', text: '你好，我是助手' },
+    ]
+    const wrapper = await mountAssistant()
+    const rows = wrapper.findAll('.msg-row')
+    expect(rows).toHaveLength(2)
+    expect(rows[0].find('.msg-ai-tag').exists()).toBe(false)
+    expect(rows[1].find('.msg-ai-tag').exists()).toBe(true)
+    expect(rows[1].find('.msg-ai-tag').text()).toBe('AI生成')
+  })
+})
+
 describe('ai-assistant.vue 清空历史与代次隔离', () => {
   it('无在途时去设置页清空再返回：消息为空且不复活，之后新对话只保存新消息', async () => {
     storage[AI_CHAT_HISTORY_KEY] = [{ role: 'user', text: '旧消息' }]

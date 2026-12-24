@@ -4,6 +4,7 @@
     <view class="intro">
       <text class="intro-title">🗣️ AI 口语翻译</text>
       <text class="intro-desc">{{ currentMode.desc }}</text>
+      <text class="intro-ai-note">本页内容由人工智能生成（AI生成），仅供参考</text>
     </view>
 
     <!-- 模式切换：口语翻译（说自己想说的）/ 口语回复（回应对方说的） -->
@@ -43,10 +44,10 @@
     </view>
 
     <view v-if="replyEn" class="reply-card">
+      <text class="reply-ai">AI生成 · 人工智能生成，仅供参考</text>
       <text class="reply-label">地道口语</text>
       <text class="reply-en" @click="speakReply">{{ replyEn }}</text>
       <text v-if="replyZh" class="reply-zh">{{ replyZh }}</text>
-      <text class="reply-ai">AI 生成，仅供参考</text>
       <view class="reply-actions">
         <view class="action-chip" @click="speakReply"><text>🔊 再读一遍</text></view>
         <view class="action-chip" @click="generate"><text>🔁 换一句</text></view>
@@ -175,6 +176,17 @@ function copyReply() {
   display: block;
   line-height: 1.6;
 }
+.intro-ai-note {
+  display: inline-block;
+  margin-top: 12rpx;
+  padding: 6rpx 14rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--sr-primary);
+  background: var(--sr-primary-bg);
+  border: 1rpx solid var(--sr-primary);
+  border-radius: 8rpx;
+}
 
 .mode-tabs {
   display: flex;
@@ -271,11 +283,16 @@ function copyReply() {
   line-height: 1.6;
 }
 .reply-ai {
-  font-size: 22rpx;
-  color: var(--sr-text-3);
-  margin-top: 8rpx;
-  display: block;
-  opacity: 0.8;
+  font-size: 25rpx;
+  font-weight: 600;
+  color: var(--sr-primary);
+  background: var(--sr-primary-bg);
+  border: 1rpx solid var(--sr-primary);
+  border-radius: 10rpx;
+  padding: 8rpx 16rpx;
+  margin-bottom: 16rpx;
+  display: inline-block;
+  line-height: 1.4;
 }
 .reply-actions {
   display: flex;

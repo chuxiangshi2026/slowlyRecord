@@ -78,4 +78,16 @@ describe('翻译与模型独立设置', () => {
     await wrapper.find('.clear-history-btn').trigger('click')
     expect(storage.slowlyrecord_ai_chat_generation).toBe(6)
   })
+
+  it('服务商与翻译引擎列表不含 OpenAI，模型输入无 gpt 示例提示', async () => {
+    const wrapper = mount(SettingsPage, { global: { mixins: [{ computed: { themeClass: () => '' } }], stubs: { AppBackground: true, picker: { template: '<div><slot /></div>' } } } })
+    lifecycle.load!({ tab: 'ai' })
+    await nextTick()
+
+    const labels = wrapper.findAll('.provider-chip').map(c => c.text())
+    expect(labels.length).toBeGreaterThan(0)
+    expect(labels.some(t => /openai|gpt/i.test(t))).toBe(false)
+    const placeholders = wrapper.findAll('input').map(i => i.attributes('placeholder') || '')
+    expect(placeholders.some(t => /gpt-/i.test(t))).toBe(false)
+  })
 })

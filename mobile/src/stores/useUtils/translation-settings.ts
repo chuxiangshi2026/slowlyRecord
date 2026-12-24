@@ -19,7 +19,6 @@ export const TRANSLATION_PLATFORM_LINKS: { name: string; key: TranslationPlatfor
   { name: '阿里', key: 'ali', content: '申请阿里密钥', url: 'https://mt.console.aliyun.com/service' },
   { name: '百度', key: 'baidu', content: '申请百度密钥', url: 'https://fanyi-api.baidu.com/choose' },
   { name: '阿里千问', key: 'qwen', content: '申请千问密钥', url: 'https://bailian.console.aliyun.com/cn-beijing/?tab=model#/efm/model_experience_center/text' },
-  { name: 'OpenAI', key: 'openai', content: '申请 OpenAI / 兼容接口密钥', url: 'https://platform.openai.com/api-keys' },
   { name: 'DeepSeek', key: 'deepseek', content: '申请DeepSeek密钥', url: 'https://platform.deepseek.com/usage' },
   { name: 'Kimi', key: 'kimi', content: '申请Kimi密钥', url: 'https://platform.moonshot.cn/console/account' },
   { name: 'Ollama', key: 'ollama', content: '下载Ollama', url: 'https://ollama.com/download' },
@@ -31,26 +30,26 @@ export let currentPlatform: TranslationPlatform = 'glm'
 export interface TranslationKeyConfig {
   appkey: string
   key: string
-  /** OpenAI / 兼容接口的服务地址（如 https://api.openai.com/v1），其他平台一般不用 */
+  /** 兼容接口的服务地址（自定义网关时使用），其他平台一般不用 */
   baseUrl?: string
 }
 
-/** 把 OpenAI 兼容服务地址规范成 chat/completions 端点（空值走官方默认地址） */
-export function resolveOpenAiEndpoint(baseUrl?: string, fallback = 'https://api.openai.com/v1/chat/completions'): string {
-  const trimmed = (baseUrl || '').trim().replace(/\/+$/, '')
-  if (!trimmed) return fallback
-  if (!/^https?:\/\//i.test(trimmed)) throw new Error('服务地址需以 http:// 或 https:// 开头')
-  if (/\/chat\/completions$/i.test(trimmed)) return trimmed
-  return /^[a-z]+:\/\/[^/]+$/i.test(trimmed) ? `${trimmed}/v1/chat/completions` : `${trimmed}/chat/completions`
+const SUPPORTED_PLATFORMS: readonly TranslationPlatform[] = [
+  'mymemory', 'youdao', 'baidu', 'ali', 'tencent', 'deepseek',
+  'qwen', 'kimi', 'glm', 'ollama', 'bilibili', 'local',
+]
+
+function isSupportedPlatform(value: unknown): value is TranslationPlatform {
+  return typeof value === 'string' && (SUPPORTED_PLATFORMS as readonly string[]).includes(value)
 }
 
 function loadTranslationSettings() {
   try {
     const saved = uni.getStorageSync(STORAGE_KEY_TRANSLATION_PLATFORM)
-    if (saved && typeof saved === 'string') {
-      currentPlatform = saved as TranslationPlatform
+    if (isSupportedPlatform(saved)) {
+      currentPlatform = saved
     }
-    // 腾讯机器翻译已于 2026-09-30 停服，存量设置回退默认引擎
+    // 已停服机器翻译引擎回退默认引擎
     if (currentPlatform === 'tencent') currentPlatform = 'glm'
   } catch { /* ignore */ }
 }
@@ -66,8 +65,8 @@ const userApiKeys: Record<TranslationPlatform, TranslationKeyConfig> = (() => {
 })()
 
 export function setTranslationPlatform(platform: TranslationPlatform) {
-  // 腾讯机器翻译已于 2026-09-30 停服，统一回退默认引擎
-  if (platform === 'tencent') platform = 'glm'
+  // 停服或已从移动端移除的历史引擎统一回退默认引擎
+  if (platform === 'tencent' || !isSupportedPlatform(platform)) platform = 'glm'
   currentPlatform = platform
   try { uni.setStorageSync(STORAGE_KEY_TRANSLATION_PLATFORM, platform) } catch { /* ignore */ }
 }

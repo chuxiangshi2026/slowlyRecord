@@ -8,13 +8,12 @@ export interface NumberStoryAiConfig {
 }
 
 const PROVIDER_ENDPOINTS: Record<string, string> = {
-  openai: 'https://api.openai.com/v1/chat/completions',
   deepseek: 'https://api.deepseek.com/v1/chat/completions',
   qwen: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
   kimi: 'https://api.moonshot.cn/v1/chat/completions',
   glm: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
 }
-const PROVIDER_ORDER = ['openai', 'deepseek', 'qwen', 'kimi', 'glm', 'ollama']
+const PROVIDER_ORDER = ['deepseek', 'qwen', 'kimi', 'glm', 'ollama']
 const AI_ENABLED_KEY = 'slowlyrecord_ai_assistant_enabled'
 const AI_KEYS_KEY = 'slowly_translation_keys'
 const AI_PROVIDER_KEY = 'slowly_translation_platform'
@@ -23,7 +22,7 @@ function readStorage(key: string): any {
   try { return uni.getStorageSync(key) } catch { return undefined }
 }
 
-function openAiEndpoint(value: unknown, fallback: string): string | null {
+function chatCompletionsUrl(value: unknown, fallback: string): string | null {
   const raw = String(value || '').trim().replace(/\/+$/, '')
   if (!raw) return fallback
   if (!/^https?:\/\//i.test(raw)) return null
@@ -41,7 +40,7 @@ function resolveProvider(provider: string, entry: any): NumberStoryAiConfig | nu
     if (!/^https?:\/\//i.test(base)) return null
     return { provider, apiKey: '', model, endpoint: /\/api\/chat$/.test(base) ? base : `${base}/api/chat` }
   }
-  const endpoint = openAiEndpoint(entry.baseUrl, PROVIDER_ENDPOINTS[provider])
+  const endpoint = chatCompletionsUrl(entry.baseUrl, PROVIDER_ENDPOINTS[provider])
   return endpoint ? { provider, apiKey: appkey, model, endpoint } : null
 }
 

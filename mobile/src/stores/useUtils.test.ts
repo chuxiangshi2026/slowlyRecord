@@ -88,7 +88,6 @@ import {
   setTranslationApiKey,
   hasCustomTranslationApiKey,
   resolveEffectiveTranslationPlatform,
-  resolveOpenAiEndpoint,
   TRANSLATION_PLATFORM_LINKS,
   getPronunciationUrl,
   playPronunciation,
@@ -197,14 +196,12 @@ describe('翻译 API 密钥管理', () => {
     expect(keys.key).toBe('my-model')
   })
 
-  it('OpenAI 可同时保存服务地址与模型，并可由 resolveOpenAiEndpoint 规范成 chat/completions 端点', () => {
-    setTranslationApiKey('openai', 'sk-openai', 'gpt-4o-mini', 'https://proxy.example.com/v1')
-    const keys = getTranslationApiKey('openai')
-    expect(keys).toMatchObject({ appkey: 'sk-openai', key: 'gpt-4o-mini', baseUrl: 'https://proxy.example.com/v1' })
-    expect(resolveOpenAiEndpoint(keys.baseUrl)).toBe('https://proxy.example.com/v1/chat/completions')
-    expect(resolveOpenAiEndpoint('https://api.openai.com')).toBe('https://api.openai.com/v1/chat/completions')
-    expect(resolveOpenAiEndpoint('https://proxy.example.com/v1/chat/completions')).toBe('https://proxy.example.com/v1/chat/completions')
-    expect(resolveOpenAiEndpoint('')).toBe('https://api.openai.com/v1/chat/completions')
+  it('移动端不再提供 OpenAI 翻译入口，旧本地存储的 openai 选择自动回退', async () => {
+    expect(TRANSLATION_PLATFORM_LINKS.some(item => item.key === ('openai' as any))).toBe(false)
+    setTranslationPlatform('openai' as any)
+    expect(getTranslationPlatform()).toBe('glm')
+    const { AI_MODEL_PROVIDERS } = await import('../utils/ai-connection')
+    expect(AI_MODEL_PROVIDERS.some(item => (item.id as string) === 'openai')).toBe(false)
   })
 
   it('hasCustomTranslationApiKey 在设置密钥后应返回 true', () => {

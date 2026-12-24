@@ -48,6 +48,7 @@
           <text class="form-label">联想故事</text>
           <button class="mini-link-btn" :disabled="!pegLinks.length" @click="fillLocalStory">填入本地骨架</button>
         </view>
+        <text v-if="aiStoryGenerated" class="ai-gen-tag">AI生成 · 人工智能生成，仅供参考</text>
         <textarea
           class="form-textarea story-input"
           v-model="form.mnemonic"
@@ -104,6 +105,7 @@ const saving = ref(false)
 const storyTouched = ref(false)
 const aiBusy = ref(false)
 const aiError = ref('')
+const aiStoryGenerated = ref(false)
 const aiStatus = ref(readNumberStoryAiStatus())
 
 const form = ref({ title: '', numbers: '', description: '', mnemonic: '' })
@@ -146,6 +148,7 @@ onShow(() => {
 
 function applyExample(example: typeof examples[number]) {
   storyTouched.value = false
+  aiStoryGenerated.value = false
   form.value = {
     title: example.title,
     numbers: example.numbers,
@@ -165,6 +168,7 @@ function shortLabel(description: string): string {
 
 function fillLocalStory() {
   storyTouched.value = true
+  aiStoryGenerated.value = false
   form.value.mnemonic = localStory.value
 }
 
@@ -180,6 +184,7 @@ async function generateAiStory() {
       pegChain: chainText,
     })
     storyTouched.value = true
+    aiStoryGenerated.value = true
   } catch (error: any) {
     aiError.value = error?.message || 'AI 生成失败，请稍后重试'
   } finally {
@@ -271,6 +276,7 @@ function onCancel() { uni.navigateBack() }
 .ai-row { margin-top: 16rpx; }
 .ai-story-btn { height: 72rpx; line-height: 72rpx; border-radius: 36rpx; background: var(--sr-primary-bg); color: var(--sr-primary); font-size: 24rpx; }
 .ai-story-btn::after { border: none; }
+.ai-gen-tag { display: inline-block; margin-bottom: 12rpx; padding: 8rpx 16rpx; border-radius: 10rpx; background: var(--sr-primary-bg); border: 1rpx solid var(--sr-primary); color: var(--sr-primary); font-size: 25rpx; font-weight: 600; line-height: 1.4; }
 .ai-tip { font-size: 22rpx; color: var(--sr-text-3); line-height: 1.5; }
 .error-text { display: block; margin-top: 10rpx; font-size: 22rpx; color: #d4564e; }
 .actions { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 16rpx; padding: 24rpx; background: var(--sr-card); box-shadow: 0 -2rpx 8rpx rgba(0, 0, 0, 0.05); }

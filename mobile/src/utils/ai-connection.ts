@@ -19,7 +19,7 @@ export function bumpAiChatGeneration(): number {
   return next
 }
 
-export type ModelProviderId = 'openai' | 'deepseek' | 'qwen' | 'kimi' | 'glm' | 'ollama'
+export type ModelProviderId = 'deepseek' | 'qwen' | 'kimi' | 'glm' | 'ollama'
 
 export interface ModelConnectionConfig {
   provider: ModelProviderId
@@ -52,7 +52,6 @@ export interface ModelResponse {
 
 export const AI_MODEL_PROVIDERS: Array<{ id: ModelProviderId; label: string }> = [
   { id: 'deepseek', label: 'DeepSeek' },
-  { id: 'openai', label: 'OpenAI' },
   { id: 'qwen', label: '通义千问' },
   { id: 'kimi', label: 'Kimi' },
   { id: 'glm', label: '智谱 GLM' },
@@ -64,7 +63,6 @@ export function isModelProvider(value: unknown): value is ModelProviderId {
 }
 
 const DEFAULT_ENDPOINTS: Record<Exclude<ModelProviderId, 'ollama'>, string> = {
-  openai: 'https://api.openai.com/v1/chat/completions',
   deepseek: 'https://api.deepseek.com/v1/chat/completions',
   qwen: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
   kimi: 'https://api.moonshot.cn/v1/chat/completions',

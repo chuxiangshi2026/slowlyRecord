@@ -115,7 +115,7 @@ describe('ai-agent 工具循环与容错', () => {
       .mockResolvedValueOnce({ content: '最终助记', toolCalls: [] })
     const result = await runCustomChatTurn({
       messages: [{ role: 'user', content: '连续调用' }],
-      modelConfig: { provider: 'openai', apiKey: 'fake', model: 'm', endpoint: 'https://example.com' },
+      modelConfig: { provider: 'deepseek', apiKey: 'fake', model: 'm', endpoint: 'https://example.com' },
       tools: buildAssistantTools(false),
       request: () => ({ promise: req(), abort: vi.fn() }),
       executeTool: (name, args) => executeAssistantTool(name, args, { dataAccess: false, getSources: () => sources, getTodaySummary: () => ({} as any) }),
@@ -130,7 +130,7 @@ describe('ai-agent 工具循环与容错', () => {
       .mockResolvedValueOnce({ content: '普通回复', toolCalls: [] })
     const result = await runCustomChatTurn({
       messages: [{ role: 'user', content: '你好' }],
-      modelConfig: { provider: 'openai', apiKey: 'fake', model: 'm', endpoint: 'https://example.com' },
+      modelConfig: { provider: 'deepseek', apiKey: 'fake', model: 'm', endpoint: 'https://example.com' },
       tools: buildAssistantTools(false),
       request: (_c, opts) => ({ promise: opts.tools ? req() : req(), abort: vi.fn() }) as any,
       executeTool: vi.fn(),
@@ -154,7 +154,7 @@ describe('ai-agent 工具循环与容错', () => {
     const executeTool = vi.fn(() => ({ result: { ok: 1 } }))
     const result = await runCustomChatTurn({
       messages: [{ role: 'user', content: '连调八个' }],
-      modelConfig: { provider: 'openai', apiKey: 'fake', model: 'm', endpoint: 'https://example.com' },
+      modelConfig: { provider: 'deepseek', apiKey: 'fake', model: 'm', endpoint: 'https://example.com' },
       tools: buildAssistantTools(false),
       request: (_c, opts) => ({ promise: req(opts), abort: vi.fn() }) as any,
       executeTool,

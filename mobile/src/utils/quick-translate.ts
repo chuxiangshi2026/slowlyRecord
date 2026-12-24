@@ -11,7 +11,6 @@
 import {
   getTranslationPlatform,
   getTranslationApiKey,
-  resolveOpenAiEndpoint,
   type TranslationPlatform,
 } from '@/stores/useUtils/translation-settings'
 import { sha256Hex, youdaoSignInput } from '@/utils/youdao-tts'
@@ -20,9 +19,8 @@ import { toQueryString } from './query-string'
 
 export type QuickTranslateResult = { ok: true; text: string } | { ok: false; error: string }
 
-/** 与翻译设置页一致的 OpenAI 兼容引擎端点（ollama/阿里/腾讯不在主包轻量版内） */
+/** 与翻译设置页一致的国内模型翻译端点（ollama/阿里/腾讯不在主包轻量版内） */
 const AI_ENGINES: Partial<Record<TranslationPlatform, { url: string }>> = {
-  openai: { url: 'https://api.openai.com/v1/chat/completions' },
   glm: { url: 'https://open.bigmodel.cn/api/paas/v4/chat/completions' },
   deepseek: { url: 'https://api.deepseek.com/chat/completions' },
   qwen: { url: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' },
@@ -59,17 +57,10 @@ function errMsg(res: any): string {
 
 async function chatWithAi(platform: TranslationPlatform, systemPrompt: string, userText: string): Promise<QuickTranslateResult> {
   const engine = AI_ENGINES[platform]!
-  const { appkey, key, baseUrl } = getTranslationApiKey(platform)
+  const { appkey, key } = getTranslationApiKey(platform)
   if (!appkey) return { ok: false, error: '请先在「设置 → 翻译」配置当前引擎的 API 密钥' }
   if (!key) return { ok: false, error: '请先在「设置 → 翻译」填写当前引擎的模型名称' }
-  let url = engine.url
-  if (platform === 'openai') {
-    try {
-      url = resolveOpenAiEndpoint(baseUrl, engine.url)
-    } catch (e) {
-      return { ok: false, error: String((e as Error).message || e) }
-    }
-  }
+  const url = engine.url
   const res = await request({
     url,
     method: 'POST',
@@ -132,7 +123,7 @@ async function translateWithBaidu(text: string): Promise<QuickTranslateResult> {
   return { ok: true, text: out }
 }
 
-/** B站 Index-Translate：免密钥公网 AI 接口（OpenAI 兼容，可被限流）；system 提示词并入 user 消息 */
+/** B站 Index-Translate：免密钥公网接口（可被限流）；system 提示词并入 user 消息 */
 async function chatWithBilibili(systemPrompt: string, userText: string): Promise<QuickTranslateResult> {
   const { key: configuredModel } = getTranslationApiKey('bilibili')
   const res = await request({

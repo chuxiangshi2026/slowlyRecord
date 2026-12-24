@@ -94,6 +94,9 @@
     </view>
 
     <view v-else class="custom-body">
+      <view class="ai-gen-banner">
+        <text class="ai-gen-banner-text">AI生成 · 人工智能生成内容，仅供参考</text>
+      </view>
       <view class="model-bar sr-surface" hover-class="sr-row-hover" :hover-stay-time="120" @click="goModelSettings">
         <view class="model-copy">
           <text class="model-name">{{ modelConfig ? `${providerLabel(modelConfig.provider)} · ${modelConfig.model}` : '未配置自配模型' }}</text>
@@ -117,6 +120,7 @@
 
         <view v-for="(msg, msgIndex) in messages" :key="msgIndex" class="msg-row" :class="msg.role">
           <view class="msg-content">
+            <text v-if="msg.role === 'assistant'" class="msg-ai-tag">AI生成</text>
             <view v-if="msg.text" class="bubble"><text class="msg-text">{{ msg.text }}</text></view>
 
             <view v-for="(entry, actionIndex) in msg.actions || []" :key="'a' + actionIndex" class="action-card sr-surface">
@@ -432,7 +436,7 @@ function goModelSettings() {
 }
 
 function providerLabel(provider: string): string {
-  return ({ openai: 'OpenAI', deepseek: 'DeepSeek', qwen: '通义千问', kimi: 'Kimi', glm: '智谱 GLM', ollama: 'Ollama' } as Record<string, string>)[provider] || provider
+  return ({ deepseek: 'DeepSeek', qwen: '通义千问', kimi: 'Kimi', glm: '智谱 GLM', ollama: 'Ollama' } as Record<string, string>)[provider] || provider
 }
 
 function loadHistory(): ChatItem[] {
@@ -604,6 +608,9 @@ function scrollChatToEnd() {
 .preview-actions { display: flex; align-items: center; justify-content: flex-end; gap: 20rpx; margin-top: 22rpx; }
 .preview-cancel { margin: 0; background: transparent; color: var(--sr-text-2); font-size: 26rpx; height: 80rpx; line-height: 80rpx; padding: 0 22rpx; }
 .preview-confirm { margin: 0; background: var(--sr-primary); color: var(--sr-on-primary); font-size: 26rpx; height: 80rpx; line-height: 80rpx; padding: 0 30rpx; border-radius: 16rpx; }
+.ai-gen-banner { margin-bottom: 18rpx; padding: 16rpx 22rpx; border-radius: 14rpx; background: var(--sr-primary-bg); border: 1rpx solid var(--sr-primary); }
+.ai-gen-banner-text { display: block; font-size: 26rpx; font-weight: 600; color: var(--sr-primary); line-height: 1.4; }
+.msg-ai-tag { display: inline-block; margin-bottom: 8rpx; padding: 4rpx 12rpx; border-radius: 8rpx; background: var(--sr-primary-bg); color: var(--sr-primary); font-size: 22rpx; font-weight: 600; line-height: 1.4; }
 .model-bar { min-height: 96rpx; box-sizing: border-box; padding: 20rpx 24rpx; display: flex; align-items: center; justify-content: space-between; margin-bottom: 26rpx; }
 .model-copy { display: flex; flex-direction: column; gap: 6rpx; min-width: 0; }
 .model-name { font-size: 27rpx; color: var(--sr-text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 450rpx; }

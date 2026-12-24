@@ -6,6 +6,12 @@ import { createPinia, setActivePinia } from 'pinia'
 const options = { value: { example: 'phone' } as Record<string, string> }
 const addEntry = vi.fn(() => ({ _id: 'new-1' }))
 const updateEntry = vi.fn(() => true)
+const storyAi = vi.hoisted(() => ({ enabled: false, generate: vi.fn(async () => 'AI写的故事') }))
+
+vi.mock('./number-story-ai', () => ({
+  readNumberStoryAiStatus: () => ({ enabled: storyAi.enabled, customAiReady: storyAi.enabled }),
+  generateNumberStory: storyAi.generate,
+}))
 
 vi.mock('@dcloudio/uni-app', () => ({
   onLoad: (cb: (opt: any) => void) => cb(options.value),
@@ -29,6 +35,7 @@ describe('entry-edit.vue 数字桩故事编辑', () => {
     setActivePinia(createPinia())
     addEntry.mockClear()
     updateEntry.mockClear()
+    storyAi.enabled = false
     options.value = { example: 'phone' }
     vi.stubGlobal('uni', {
       getStorageSync: () => '',
@@ -58,5 +65,22 @@ describe('entry-edit.vue 数字桩故事编辑', () => {
     const wrapper = mount(EntryEdit, { global: { stubs: { AppBackground: true }, config: { globalProperties: { themeClass: '' } } } })
     await flushPromises()
     expect(wrapper.find('.ai-story-btn').exists()).toBe(false)
+  })
+
+  it('AI 写故事生成后显示显著 AI生成 标识，填入本地骨架后移除标识', async () => {
+    storyAi.enabled = true
+    const wrapper = mount(EntryEdit, { global: { stubs: { AppBackground: true }, config: { globalProperties: { themeClass: '' } } } })
+    await flushPromises()
+    expect(wrapper.find('.ai-gen-tag').exists()).toBe(false)
+
+    await wrapper.find('.ai-story-btn').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.ai-gen-tag').exists()).toBe(true)
+    expect(wrapper.find('.ai-gen-tag').text()).toContain('AI生成')
+    expect(wrapper.find('.ai-gen-tag').text()).toContain('人工智能生成')
+
+    await wrapper.find('.mini-link-btn').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('.ai-gen-tag').exists()).toBe(false)
   })
 })

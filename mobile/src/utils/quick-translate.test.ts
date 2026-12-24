@@ -6,7 +6,7 @@ import { quickTranslateChannel, quickAiChannel } from './quick-translate'
 
 describe('quickTranslateChannel', () => {
   it('AI 引擎走 ai 通道', () => {
-    for (const p of ['openai', 'glm', 'deepseek', 'qwen', 'kimi'] as const) {
+    for (const p of ['glm', 'deepseek', 'qwen', 'kimi'] as const) {
       expect(quickTranslateChannel(p)).toBe('ai')
     }
   })
@@ -24,12 +24,13 @@ describe('quickTranslateChannel', () => {
     expect(quickTranslateChannel('ali')).toBeNull()
     expect(quickTranslateChannel('tencent')).toBeNull()
     expect(quickTranslateChannel('ollama')).toBeNull()
+    expect(quickTranslateChannel('openai' as any)).toBeNull()
   })
 })
 
 describe('quickAiChannel', () => {
   it('AI 引擎与 B站支持自定义提示词生成', () => {
-    for (const p of ['openai', 'glm', 'deepseek', 'qwen', 'kimi'] as const) {
+    for (const p of ['glm', 'deepseek', 'qwen', 'kimi'] as const) {
       expect(quickAiChannel(p)).toBe('ai')
     }
     expect(quickAiChannel('bilibili')).toBe('bilibili')

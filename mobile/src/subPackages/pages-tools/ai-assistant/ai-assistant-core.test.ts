@@ -62,17 +62,17 @@ describe('移动端 AI 记忆助手核心', () => {
     expect(requestModel).not.toHaveBeenCalled()
   })
 
-  it('只认用户显式配置，缺少 appkey 或模型名称都不当可用', () => {
+  it('只认支持的国内模型显式配置，缺少 appkey 或模型名称都不当可用，历史 openai 配置不再读取', () => {
     expect(resolveMobileAiConfig({ openai: { appkey: '', key: 'gpt-4o-mini' } })).toBeNull()
-    expect(resolveMobileAiConfig({ openai: { appkey: 'sk-user', key: '' } })).toBeNull()
+    expect(resolveMobileAiConfig({ openai: { appkey: 'sk-user', key: 'gpt-4o-mini', baseUrl: 'https://example.com/v1' } })).toBeNull()
     expect(resolveMobileAiConfig({ deepseek: { appkey: 'sk-user', key: '' } })).toBeNull()
     const config = resolveMobileAiConfig({
-      openai: { appkey: 'sk-user', key: 'gpt-4o-mini', baseUrl: 'https://example.com/v1' },
+      deepseek: { appkey: 'sk-user', key: 'deepseek-chat', baseUrl: 'https://example.com/v1' },
     })
     expect(config).toMatchObject({
-      provider: 'openai',
+      provider: 'deepseek',
       apiKey: 'sk-user',
-      model: 'gpt-4o-mini',
+      model: 'deepseek-chat',
       endpoint: 'https://example.com/v1/chat/completions',
     })
   })

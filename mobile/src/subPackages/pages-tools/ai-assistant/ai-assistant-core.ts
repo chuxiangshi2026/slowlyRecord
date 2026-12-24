@@ -28,7 +28,7 @@ export const MOBILE_AI_LOCAL_CAPABILITIES = [
 ]
 export const MOBILE_AI_GENERATIVE_CAPABILITIES = ['build_memory_mnemonic:custom']
 
-export type MobileAiProvider = 'openai' | 'deepseek' | 'qwen' | 'kimi' | 'glm' | 'ollama'
+export type MobileAiProvider = 'deepseek' | 'qwen' | 'kimi' | 'glm' | 'ollama'
 export type MobileAiErrorCode = 'AI_DISABLED' | 'CUSTOM_AI_REQUIRED' | 'AI_LOCAL_GUARD' | 'INVALID_PARAMS' | 'AI_REQUEST_FAILED' | 'INVALID_AI_RESPONSE'
 
 export interface MobileAiConfig {
@@ -121,7 +121,7 @@ export function writeMobileAiEnabled(enabled: boolean, storage: MobileAiStorage)
   }
 }
 
-function resolveOpenAiEndpoint(baseUrl: unknown, fallback: string): string | null {
+function resolveChatCompletionsUrl(baseUrl: unknown, fallback: string): string | null {
   const trimmed = String(baseUrl || '').trim().replace(/\/+$/, '')
   if (!trimmed) return fallback
   if (!/^https?:\/\//i.test(trimmed)) return null
@@ -136,13 +136,12 @@ function resolveOllamaEndpoint(rawUrl: unknown): string | null {
 }
 
 const PROVIDER_ENDPOINTS: Record<Exclude<MobileAiProvider, 'ollama'>, string> = {
-  openai: 'https://api.openai.com/v1/chat/completions',
   deepseek: 'https://api.deepseek.com/v1/chat/completions',
   qwen: 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions',
   kimi: 'https://api.moonshot.cn/v1/chat/completions',
   glm: 'https://open.bigmodel.cn/api/paas/v4/chat/completions',
 }
-const PROVIDER_SCAN_ORDER: MobileAiProvider[] = ['openai', 'deepseek', 'qwen', 'kimi', 'glm', 'ollama']
+const PROVIDER_SCAN_ORDER: MobileAiProvider[] = ['deepseek', 'qwen', 'kimi', 'glm', 'ollama']
 
 /** 只读取用户显式填写的密钥/地址与模型名称；ollama 的 appkey 视为服务地址，模型必须显式填写 */
 export function resolveMobileProviderConfig(provider: string, entry: any): MobileAiConfig | null {
@@ -161,7 +160,7 @@ export function resolveMobileProviderConfig(provider: string, entry: any): Mobil
       endpoint,
     }
   }
-  const endpoint = resolveOpenAiEndpoint(entry.baseUrl, PROVIDER_ENDPOINTS[provider as Exclude<MobileAiProvider, 'ollama'>])
+  const endpoint = resolveChatCompletionsUrl(entry.baseUrl, PROVIDER_ENDPOINTS[provider as Exclude<MobileAiProvider, 'ollama'>])
   if (!endpoint) return null
   return { provider: provider as MobileAiProvider, apiKey: appkey, model, endpoint }
 }

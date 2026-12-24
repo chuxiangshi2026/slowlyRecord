@@ -19,11 +19,11 @@
 
         <template v-if="canConfigureApiKey">
           <view class="field-label">
-            <text>{{ settingsPlatform === 'openai' ? 'AppKey / API Key' : 'AppKey / SecretId' }}</text>
+            <text>AppKey / SecretId</text>
             <text v-if="getPlatformLink(settingsPlatform)" class="link" @click="openPlatformLink(settingsPlatform)">获取密钥</text>
           </view>
           <input class="field-input" password v-model="translateForm.appkey" placeholder="留空则清除自配密钥" />
-          <view class="field-label"><text>{{ settingsPlatform === 'openai' ? '模型名称（如填写）' : 'SecretKey / Key' }}</text></view>
+          <view class="field-label"><text>SecretKey / Key</text></view>
           <input class="field-input" password v-model="translateForm.key" placeholder="密钥或模型名称" />
           <view class="field-label"><text>服务地址（可选）</text></view>
           <input class="field-input" v-model="translateForm.baseUrl" placeholder="默认官方接口地址" />
@@ -121,7 +121,6 @@ const translateTick = ref(0)
 
 const platformNames: Record<string, string> = {
   mymemory: 'MyMemory 免费翻译',
-  openai: 'OpenAI',
   youdao: '有道翻译',
   baidu: '百度翻译',
   ali: '阿里翻译',
@@ -220,7 +219,7 @@ const nativeSkillEnabled = ref(false)
 const NATIVE_SKILL_KEY = 'slowlyrecord_ai_assistant_enabled'
 
 const modelPlaceholder = computed(() => ({
-  deepseek: '如 deepseek-chat', openai: '如 gpt-4o-mini', qwen: '如 qwen-plus',
+  deepseek: '如 deepseek-chat', qwen: '如 qwen-plus',
   kimi: '如 moonshot-v1-8k', glm: '如 glm-4-flash', ollama: '如 qwen2.5:7b',
 } as Record<ModelProviderId, string>)[aiProvider.value])
 
