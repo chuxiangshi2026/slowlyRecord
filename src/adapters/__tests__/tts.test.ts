@@ -80,6 +80,26 @@ describe('tts adapter', () => {
       expect(utterance.text).toBe('hello')
     })
 
+    it('有 addEventListener 但 voiceschanged 不触发时，超时也必须 resolve 并发声（不得永久挂起）', async () => {
+      vi.useFakeTimers()
+      try {
+        const mockSynth = window.speechSynthesis as any
+        mockSynth.getVoices = vi.fn(() => [])
+        mockSynth.addEventListener = vi.fn()
+        mockSynth.removeEventListener = vi.fn()
+        mockSynth.speak.mockClear()
+        setTtsAdapter(null as any)
+        const adapter = getTtsAdapter()
+        adapter.speak('Fold the paper in half.', { lang: 'en' })
+        expect(mockSynth.speak).not.toHaveBeenCalled()
+        await vi.advanceTimersByTimeAsync(350)
+        expect(mockSynth.speak).toHaveBeenCalledTimes(1)
+        expect(mockSynth.speak.mock.calls[0][0].text).toBe('Fold the paper in half.')
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
     it('speak 应该先停止之前的播放', () => {
       const adapter = getTtsAdapter()
       adapter.speak('hello')

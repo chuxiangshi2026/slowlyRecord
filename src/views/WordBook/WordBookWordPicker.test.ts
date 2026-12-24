@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
+import { flushPromises } from '@vue/test-utils'
 import { mount } from '@vue/test-utils'
 import ElementPlus from 'element-plus'
 import WordBookWordPicker from './WordBookWordPicker.vue'
@@ -20,9 +21,11 @@ describe('WordBookWordPicker AI 生成选项', () => {
       global: { plugins: [ElementPlus] },
     })
     await nextTick()
-    const btn = wrapper.find('[data-testid="wordbook-picker-ai-generate"]')
-    expect(btn.exists()).toBe(true)
-    await btn.trigger('click')
+    await flushPromises()
+    const btn = document.querySelector('[data-testid="wordbook-picker-ai-generate"]') as HTMLButtonElement | null
+    expect(btn).toBeTruthy()
+    btn!.click()
+    await nextTick()
     expect(wrapper.emitted('ai-generate')).toHaveLength(1)
     wrapper.unmount()
 
@@ -33,7 +36,8 @@ describe('WordBookWordPicker AI 生成选项', () => {
       global: { plugins: [ElementPlus] },
     })
     await nextTick()
-    expect(plain.find('[data-testid="wordbook-picker-ai-generate"]').exists()).toBe(false)
+    await flushPromises()
+    expect(document.querySelector('[data-testid="wordbook-picker-ai-generate"]')).toBeNull()
     plain.unmount()
   })
 })

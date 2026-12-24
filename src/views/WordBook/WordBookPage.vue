@@ -13,6 +13,14 @@
         </el-radio-group>
         <el-checkbox v-if="mode === 'recall'" v-model="directMeaning" size="small">直接显示释义</el-checkbox>
         <el-button size="small" @click="openWordPicker">＋ 添加单词</el-button>
+        <el-button size="small" type="primary" plain :loading="quickAdding"
+                   :disabled="!page.words.length"
+                   title="一键把本页全部单词加入当前单词列表（已有单词自动跳过，不影响原学习进度）"
+                   data-testid="add-page-to-bank"
+                   @click="quickAddAllToBank">一键加入单词列表</el-button>
+        <el-button size="small" :disabled="!page.words.length"
+                   title="选择目标词库后加入本页单词"
+                   @click="openBankDialog(page.words)">选词库加入…</el-button>
         <el-button v-if="mode === 'view'" size="small" :loading="refreshingMeanings"
                    title="从词库同步最新释义与音标（保留本页自改的例句和备注）" @click="refreshMeaningsFromSource">刷新释义</el-button>
         <PdfExportButton
@@ -44,8 +52,8 @@
                       title="编辑学习页名称、中心文本和解释" @click="openPageEditor">
                 <strong>{{ centerValue }}</strong>
                 <span>{{ keyTypeLabel }}</span>
-                <small v-if="page.key.description">{{ page.key.description }}</small>
-                <small v-else-if="page.key.type === 'letters'">拼写联想</small>
+                <small v-if="page.key?.description">{{ page.key.description }}</small>
+                <small v-else-if="page.key?.type === 'letters'">拼写联想</small>
                 <el-icon class="center-edit-icon"><EditPen/></el-icon>
               </button>
               <div v-if="!page.words.length" class="empty-page-tip">
@@ -125,16 +133,23 @@
                                @click="speakWord(selectedWord.text)">发音</el-button>
                     <el-button size="small" :icon="EditPen" title="编辑单词" aria-label="编辑单词"
                                @click="openWordEditor(selectedWord)">编辑</el-button>
+                    <el-button size="small" type="primary" plain title="把当前单词加入单词列表学习（已有则跳过）"
+                               data-testid="add-word-to-bank"
+                               @click="quickAddWordsToBank([selectedWord], selectedWord.text)">加入单词列表</el-button>
                   </div>
                 </div>
                 <p v-if="selectedWord.phonetic" class="detail-phonetic">{{ selectedWord.phonetic }}</p>
                 <p class="detail-explains">{{ isViewRemembered(selectedWord) ? '已记住，释义已隐藏' : (selectedWord.explains || '暂无释义') }}</p>
                 <div v-if="selectedWord.examples?.length && !isViewRemembered(selectedWord)" class="detail-examples">
                   <h4>例句</h4>
-                  <p v-for="(example, index) in selectedWord.examples" :key="index">
-                    <span class="example-en">{{ example.english }}</span>
-                    <span class="example-zh">{{ example.chinese }}</span>
-                  </p>
+                  <div v-for="(example, index) in selectedWord.examples" :key="index" class="detail-example-item">
+                    <button type="button" class="example-speak-btn" title="朗读例句" :aria-label="'朗读例句：' + example.english"
+                            data-testid="wordbook-speak-example"
+                            @click.stop="speakExample(example.english)">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                    </button>
+                    <div class="example-texts"><div class="example-en">{{ example.english }}</div><div class="example-zh">{{ example.chinese }}</div></div>
+                  </div>
                 </div>
                 <p v-if="selectedWord.memoryTip" class="detail-memory">💡 {{ selectedWord.memoryTip }}</p>
                 <p v-if="selectedWord.note" class="detail-note">{{ selectedWord.note }}</p>
@@ -286,6 +301,10 @@
     <WordBookWordPicker v-model="pickerVisible" :existing-texts="page?.words.map(word => word.text) || []"
                         @select="addPickedWord" @ai-generate="onPickerAiGenerate"/>
 
+    <AddToWordBankDialog v-model="bankDialogVisible" :words="bankDialogWords"
+                         :source-label="bankDialogSourceLabel"
+                         @done="onBankDialogDone"/>
+
     <AiWordBookDialog
         v-if="page"
         v-model="aiWordDialogVisible"
@@ -326,6 +345,8 @@ import { WORD_GRAPH_MAX_NODES, layoutWordGraph } from '@/utils/word-graph-layout
 import { getAllWordBanks } from '@/utils/wordbank-manager'
 import { getTtsAdapter } from '@/adapters/tts'
 import WordBookWordPicker from './WordBookWordPicker.vue'
+import AddToWordBankDialog from './AddToWordBankDialog.vue'
+import { buildWordBookBankCandidates, filterNewBookWords } from '@/utils/wordbook-bank-import'
 import type { WordBookKeyType, WordBookPage, WordBookRoundSummary, WordBookWord } from '@/types/word-book'
 import type { Word } from '@/types/words'
 
@@ -361,6 +382,10 @@ const readSaving = ref(false)
 const directoryVisible = ref(false)
 
 const pickerVisible = ref(false)
+const quickAdding = ref(false)
+const bankDialogVisible = ref(false)
+const bankDialogWords = ref<WordBookWord[]>([])
+const bankDialogSourceLabel = ref('')
 const pageEditorVisible = ref(false)
 const wordEditorVisible = ref(false)
 const editSaving = ref(false)
@@ -749,8 +774,12 @@ function finishRecallIfReady() {
 }
 
 function speakWord(text: string) {
-  if (!text.trim()) return
-  getTtsAdapter().speak(text, { lang: page.value?.source.language || wordsStore.currentLanguage || 'en' })
+  if (!text?.trim()) return
+  getTtsAdapter().speak(text, { lang: page.value?.source?.language || wordsStore.currentLanguage || 'en' })
+}
+
+function speakExample(text: string) {
+  speakWord(text)
 }
 
 function openPageRoute(targetPageId: string) {
@@ -836,6 +865,73 @@ function openPageEditor() {
 function openWordPicker() {
   if (!prepareEditing()) return
   pickerVisible.value = true
+}
+
+function openBankDialog(words: readonly WordBookWord[]) {
+  if (!words.length) return
+  bankDialogWords.value = [...words]
+  bankDialogSourceLabel.value = words.length === 1 ? `词条 ${words[0].text}` : `「${page.value?.name || '本页'}」`
+  bankDialogVisible.value = true
+}
+
+function quickAddAllToBank() {
+  if (!page.value) return
+  void quickAddWordsToBank(page.value.words, '本页全部单词')
+}
+
+async function quickAddWordsToBank(words: readonly WordBookWord[], label: string) {
+  if (!words.length || quickAdding.value) return
+  quickAdding.value = true
+  try {
+    const bankId = wordsStore.currentWordBankId || 'default'
+    const banks = await getAllWordBanks()
+    const bank = banks.find(b => b.id === bankId) || banks[0]
+    if (!bank) {
+      ElMessage.error('未找到目标词库，请先在单词列表创建词库')
+      return
+    }
+    const { candidates } = buildWordBookBankCandidates(words)
+    const { toAdd, existingSkipped } = filterNewBookWords(candidates, bank.words || [])
+    if (toAdd.length && !(await wordsStore.addAndUpdateWordsToBank(bank.id, toAdd))) {
+      ElMessage.error('写入词库失败，请重试')
+      return
+    }
+    if (!toAdd.length) {
+      ElMessage.info(`所选单词已在「${bank.name}」中，无需重复添加`)
+      return
+    }
+    if (words.length === 1) {
+      ElMessage.success(`已把「${toAdd[0].text}」加入「${bank.name}」`)
+      return
+    }
+    const choice = await ElMessageBox.confirm(
+      `已把${label}的 ${toAdd.length} 个新词加入「${bank.name}」${existingSkipped ? `，${existingSkipped} 个已存在自动跳过（原学习进度不变）` : ''}。`,
+      '已加入单词列表',
+      { confirmButtonText: '去单词列表学习', cancelButtonText: '继续看本页', type: 'success' },
+    ).catch(() => 'cancel')
+    if (choice === 'confirm') {
+      if (wordsStore.currentWordBankId !== bank.id) await wordsStore.switchWordBank(bank.id)
+      router.push('/word')
+    }
+  } finally {
+    quickAdding.value = false
+  }
+}
+
+async function onBankDialogDone(payload: { added: number; skipped: number; bankName: string; bankId: string }) {
+  if (!payload.added) {
+    ElMessage.info(`没有新增单词，所选单词均已在「${payload.bankName}」中`)
+    return
+  }
+  const choice = await ElMessageBox.confirm(
+    `已新增 ${payload.added} 个单词到「${payload.bankName}」${payload.skipped ? `，${payload.skipped} 个已存在跳过` : ''}。`,
+    '已加入单词列表',
+    { confirmButtonText: '去单词列表学习', cancelButtonText: '留在这里', type: 'success' },
+  ).catch(() => 'cancel')
+  if (choice === 'confirm') {
+    if (wordsStore.currentWordBankId !== payload.bankId) await wordsStore.switchWordBank(payload.bankId)
+    router.push('/word')
+  }
 }
 
 function openWordEditor(word: WordBookWord) {
@@ -1343,6 +1439,7 @@ function dueLabel(nextReviewAt: number): string {
 .page-header {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
@@ -1375,6 +1472,8 @@ function dueLabel(nextReviewAt: number): string {
 .page-header-actions {
   display: flex;
   flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 6px;
 
@@ -1708,15 +1807,18 @@ function dueLabel(nextReviewAt: number): string {
 
 .detail-heading {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
   margin-bottom: 8px;
 
   h3 {
+    width: 100%;
     min-width: 0;
     margin: 0;
+    line-height: 1.4;
     word-break: break-word;
+    overflow-wrap: break-word;
   }
 }
 
@@ -1734,7 +1836,9 @@ function dueLabel(nextReviewAt: number): string {
 .detail-word-actions {
   display: flex;
   flex: none;
-  gap: 4px;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
 
   :deep(.el-button) {
     margin-left: 0;
@@ -1821,26 +1925,35 @@ function dueLabel(nextReviewAt: number): string {
     font-weight: 600;
   }
 
-  p {
+  .detail-example-item {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
+    align-items: flex-start;
+    gap: 8px;
     padding: 6px 8px;
-    margin: 0 0 4px;
+    margin: 0 0 6px;
     background: var(--utools-bg-secondary);
     border-radius: 6px;
+  }
+
+  .example-texts {
+    flex: 1;
+    min-width: 0;
   }
 
   .example-en {
     color: var(--utools-text-primary);
     font-size: 12px;
     line-height: 1.45;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 
   .example-zh {
+    margin-top: 2px;
     color: var(--utools-text-tertiary);
     font-size: 11px;
     line-height: 1.4;
+    word-break: break-word;
   }
 }
 
@@ -2132,5 +2245,11 @@ function dueLabel(nextReviewAt: number): string {
   .detail-panel {
     padding: 10px;
   }
+}
+.example-speak-btn {
+  flex-shrink: 0; margin-top: 1px; width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--utools-border-divider); background: var(--utools-bg-card); color: var(--utools-primary); cursor: pointer;
+  &:hover { background: var(--utools-primary-light); border-color: var(--utools-primary); }
 }
 </style>

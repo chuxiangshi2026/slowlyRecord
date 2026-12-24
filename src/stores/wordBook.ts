@@ -17,6 +17,9 @@ import {
   createWordBookBook,
   createWordBookChapter,
   ensureWordBookEntryIds,
+  normalizeWordBookBook,
+  normalizeWordBookChapter,
+  normalizeWordBookPage,
   getWordBookPageActivityAt,
   isPageDue,
   schedulePageReview,
@@ -68,7 +71,10 @@ export const useWordBookStore = defineStore('wordBook', () => {
     if (loaded.value && !force) return
     loading.value = true
     try {
-      const [nextBooks, nextChapters, nextPages] = await Promise.all([getAllBooks(), getAllChapters(), getAllPages()])
+      const [rawBooks, rawChapters, rawPages] = await Promise.all([getAllBooks(), getAllChapters(), getAllPages()])
+      const nextBooks = rawBooks.map(normalizeWordBookBook).filter((b): b is WordBookBook => b !== null)
+      const nextChapters = rawChapters.map(normalizeWordBookChapter).filter((c): c is WordBookChapter => c !== null)
+      const nextPages = rawPages.map(normalizeWordBookPage).filter((p): p is WordBookPage => p !== null)
       books.value = nextBooks
       chapters.value = nextChapters
 

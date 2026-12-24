@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/vue'
-import ElementPlus from 'element-plus'
+import ElementPlus, { ElMessage } from 'element-plus'
 import '@testing-library/jest-dom'
 import WordBookPage from './WordBookPage.vue'
 
@@ -16,6 +16,7 @@ const mocks = vi.hoisted(() => ({
   updatePageContent: vi.fn(async () => ({ ok: true })),
   claimSampleBook: vi.fn(async () => ({ ok: true })),
   getAllWordBanks: vi.fn(async () => [] as any[]),
+  addAndUpdateWordsToBank: vi.fn(async () => true),
   generateMnemonicText: vi.fn(async () => '场景联想助记'),
 }))
 
@@ -50,7 +51,7 @@ vi.mock('@/stores/wordBook', () => ({
 vi.mock('@/utils/wordbank-manager', () => ({ getAllWordBanks: mocks.getAllWordBanks }))
 vi.mock('@/utils/ai-assist', () => ({ generateMnemonicText: mocks.generateMnemonicText }))
 vi.mock('@/stores/words', () => ({
-  useWordsStore: () => ({ autoSpeak: false, words: [], count: 0, listWords: vi.fn() }),
+  useWordsStore: () => ({ autoSpeak: false, words: [], count: 0, listWords: vi.fn(), currentWordBankId: 'bank_cur', addAndUpdateWordsToBank: mocks.addAndUpdateWordsToBank, switchWordBank: vi.fn(async () => true) }),
 }))
 vi.mock('@/adapters/tts', () => ({ getTtsAdapter: () => ({ speak: mocks.speak }) }))
 vi.mock('element-plus', async (importOriginal) => {
@@ -276,5 +277,60 @@ describe('词集学习页', () => {
 
     const { ElMessage } = await import('element-plus')
     expect(ElMessage.success).toHaveBeenCalledWith('已刷新 1 个词条，1 个未找到来源')
+  })
+
+  it('页头一键加入单词列表：已存在词自动跳过，只写入新词且可用弹窗去单词列表', async () => {
+    page.words = [
+      { entryId: 'entry_1', sourceId: 'word_1', text: 'fold', explains: '折叠' },
+      { entryId: 'entry_2', sourceId: 'word_2', text: 'bold', explains: '大胆的', phonetic: '/bəʊld/' },
+    ]
+    mocks.getAllWordBanks.mockResolvedValue([
+      { id: 'bank_cur', name: '默认词库', words: [{ text: ' Fold ' }] },
+    ] as any)
+    render(WordBookPage, { global: { plugins: [ElementPlus] } })
+    await fireEvent.click(await screen.findByRole('button', { name: '一键加入单词列表' }))
+    await waitFor(() => expect(mocks.addAndUpdateWordsToBank).toHaveBeenCalledTimes(1))
+    const [bankId, payload] = mocks.addAndUpdateWordsToBank.mock.calls[0]
+    expect(bankId).toBe('bank_cur')
+    expect(payload).toHaveLength(1)
+    expect(payload[0]).toMatchObject({ text: 'bold', explains: '大胆的', level: 1, remember: false, phonetic: '/bəʊld/' })
+    expect(payload[0]._id).not.toBe('word_2')
+
+    await fireEvent.click(await screen.findByRole('button', { name: '去单词列表学习' }))
+    await waitFor(() => expect(mocks.push).toHaveBeenCalledWith('/word'))
+  })
+
+  it('详情面板单词加入单词列表：新词一键加入，已存在词不重复写库', async () => {
+    page.words = [
+      { entryId: 'entry_1', sourceId: 'word_1', text: 'fold', explains: '折叠' },
+      { entryId: 'entry_2', sourceId: 'word_2', text: 'bold', explains: '大胆的' },
+    ]
+    mocks.getAllWordBanks.mockResolvedValue([
+      { id: 'bank_cur', name: '默认词库', words: [{ text: 'fold' }] },
+    ] as any)
+    render(WordBookPage, { global: { plugins: [ElementPlus] } })
+    await fireEvent.mouseEnter(await screen.findByRole('button', { name: 'fold，标记为已记住' }))
+    const addBtn = await screen.findByRole('button', { name: '加入单词列表' })
+    await fireEvent.click(addBtn)
+    await waitFor(() => expect(ElMessage.info).toHaveBeenCalled())
+    expect(mocks.addAndUpdateWordsToBank).not.toHaveBeenCalled()
+
+    await fireEvent.mouseEnter(await screen.findByRole('button', { name: 'bold，标记为已记住' }))
+    await fireEvent.click(addBtn)
+    await waitFor(() => expect(mocks.addAndUpdateWordsToBank).toHaveBeenCalledTimes(1))
+    expect(mocks.addAndUpdateWordsToBank.mock.calls[0][1][0]).toMatchObject({ text: 'bold', level: 1 })
+    expect(ElMessage.success).toHaveBeenCalled()
+  })
+
+  it('详情面板例句可点击朗读，使用词库语言调用 TTS', async () => {
+    page.words = [{
+      entryId: 'entry_1', sourceId: 'word_1', text: 'fold', explains: '折叠',
+      examples: [{ english: 'Fold the paper in half.', chinese: '把纸对折。' }],
+    }]
+    render(WordBookPage, { global: { plugins: [ElementPlus] } })
+    await fireEvent.mouseEnter(await screen.findByRole('button', { name: 'fold，标记为已记住' }))
+    await waitFor(() => expect(document.querySelector('[data-testid="wordbook-speak-example"]')).toBeTruthy())
+    await fireEvent.click(document.querySelector('[data-testid="wordbook-speak-example"]')!)
+    expect(mocks.speak).toHaveBeenCalledWith('Fold the paper in half.', { lang: 'en' })
   })
 })

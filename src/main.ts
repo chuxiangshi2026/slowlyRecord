@@ -12,7 +12,7 @@ import 'element-plus/es/components/loading/style/css'
 
 
 import {createApp} from 'vue'
-import {ElMessage} from 'element-plus'
+import {ElMessage, ElNotification} from 'element-plus'
 
 import App from './App.vue'
 import router from './router'
@@ -138,11 +138,28 @@ app.use(VueVirtualScroller)
 // 若在 DB 就绪前发 app.launch，插件更新清空 localStorage 的用户会先被上报一次再恢复排除标记。
 // 全局异常捕获照常尽早注册；其上报同样受统计开关约束。
 
-// 全局异常捕获 → trackError（去重、截断）：完整脱敏消息只写本机错误日志（sr_error_log，
-// 调试面板可查看），统计开启时仅上传错误指纹（类型+哈希），原文不出设备
+// 全局异常捕获：先写 console 便于排查，再经 trackError（去重、截断）记录本机错误日志（sr_error_log）
+// 并节流弹出可见提示；统计开启时仅上传错误指纹（类型+哈希），原文不出设备
 // catch 兜底：上报自身异常绝不外抛，避免被自己的全局监听器接住形成循环
+let lastErrorNotifyAt = 0;
 app.config.errorHandler = (err) => {
+  try { console.error('[VueError]', err); } catch { /* ignore */ }
   trackError('vue', err).catch(() => {});
+  // 不再静默吞错让页面/弹窗凭空消失：至少给出节流后的可见提示（路由内错误优先由 ErrorBoundary 承接）
+  const now = Date.now();
+  if (now - lastErrorNotifyAt > 8000) {
+    lastErrorNotifyAt = now;
+    setTimeout(() => {
+      try {
+        ElNotification({
+          title: '组件加载异常',
+          message: '部分界面或弹窗加载失败，可切换页面重试或点击错误提示上的「重试」；详细记录已保存在本机错误日志。',
+          type: 'warning',
+          duration: 5000,
+        });
+      } catch { /* 通知失败不影响其他逻辑 */ }
+    }, 0);
+  }
 };
 initErrorTracking();
 

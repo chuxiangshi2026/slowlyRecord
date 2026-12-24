@@ -141,6 +141,79 @@ function entryKeyOf(text: string): string {
 }
 
 /** 为旧页面确定性回填条目 ID；重复或缺失 ID 不依赖随机数，避免多端迁移漂移 */
+function numOr(v: unknown, fallback = 0): number {
+  const n = typeof v === 'number' ? v : Number(v)
+  return Number.isFinite(n) ? n : fallback
+}
+
+/** 读取侧归一化：旧数据/同步/外部导入缺 key、words 或含 null 项时补安全默认值，避免渲染中断整页变空白 */
+export function normalizeWordBookPage(raw: unknown): WordBookPage | null {
+  if (!raw || typeof raw !== 'object') return null
+  const p = raw as Record<string, unknown>
+  if (typeof p._id !== 'string' || !p._id) return null
+  const rawWords = Array.isArray(p.words) ? p.words : []
+  const words: WordBookWord[] = rawWords
+    .filter(w => w && typeof w === 'object')
+    .map(w => {
+      const item = w as Record<string, unknown>
+      return {
+        ...(item as unknown as WordBookWord),
+        text: typeof item.text === 'string' ? item.text : '',
+        explains: typeof item.explains === 'string' ? item.explains : '',
+      }
+    })
+  const rawKey = p.key && typeof p.key === 'object' ? (p.key as Record<string, unknown>) : null
+  const validTypes: WordBookKey['type'][] = ['letters', 'root', 'prefix', 'suffix', 'phonetic', 'text']
+  const key: WordBookKey = rawKey
+    ? { type: (validTypes.includes(rawKey.type as WordBookKey['type']) ? rawKey.type : 'text') as WordBookKey['type'], value: String(rawKey.value ?? ''), ...(typeof rawKey.description === 'string' ? { description: rawKey.description } : {}) }
+    : { type: 'text', value: '' }
+  return {
+    ...(p as unknown as WordBookPage),
+    type: 'wb_page',
+    bookId: typeof p.bookId === 'string' ? p.bookId : '',
+    chapterId: typeof p.chapterId === 'string' ? p.chapterId : '',
+    name: typeof p.name === 'string' && p.name ? p.name : '未命名学习页',
+    order: numOr(p.order),
+    key,
+    words,
+    source: p.source && typeof p.source === 'object' ? (p.source as WordBookPage['source']) : {},
+    level: numOr(p.level),
+    nextReviewAt: numOr(p.nextReviewAt),
+    ctime: numOr(p.ctime),
+    utime: numOr(p.utime, numOr(p.ctime)),
+  }
+}
+
+export function normalizeWordBookBook(raw: unknown): WordBookBook | null {
+  if (!raw || typeof raw !== 'object') return null
+  const b = raw as Record<string, unknown>
+  if (typeof b._id !== 'string' || !b._id) return null
+  return {
+    ...(b as unknown as WordBookBook),
+    type: 'wb_book',
+    name: typeof b.name === 'string' && b.name ? b.name : '未命名词集',
+    desc: typeof b.desc === 'string' ? b.desc : '',
+    order: numOr(b.order),
+    ctime: numOr(b.ctime),
+    utime: numOr(b.utime, numOr(b.ctime)),
+  }
+}
+
+export function normalizeWordBookChapter(raw: unknown): WordBookChapter | null {
+  if (!raw || typeof raw !== 'object') return null
+  const c = raw as Record<string, unknown>
+  if (typeof c._id !== 'string' || !c._id) return null
+  return {
+    ...(c as unknown as WordBookChapter),
+    type: 'wb_chapter',
+    bookId: typeof c.bookId === 'string' ? c.bookId : '',
+    name: typeof c.name === 'string' && c.name ? c.name : '未命名章节',
+    order: numOr(c.order),
+    ctime: numOr(c.ctime),
+    utime: numOr(c.utime, numOr(c.ctime)),
+  }
+}
+
 export function ensureWordBookEntryIds(page: WordBookPage): { page: WordBookPage; changed: boolean } {
   const used = new Set<string>()
   let changed = false

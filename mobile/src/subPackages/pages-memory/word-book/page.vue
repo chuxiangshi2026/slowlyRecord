@@ -30,6 +30,12 @@
         <text class="link" :class="{ active: organizeMode }" @click="toggleOrganize">编排</text>
       </view>
 
+      <view class="bank-import-bar">
+        <button class="bank-btn" size="mini" :disabled="!page.words.length || bankImporting"
+                @click="addAllToWordBank">{{ bankImporting ? '加入中…' : `一键加入单词列表（${page.words.length} 词）` }}</button>
+        <text class="bank-target" @click="chooseTargetBank">目标：{{ targetBankName }} ›</text>
+      </view>
+
       <view v-if="directoryVisible" class="chapter-directory">
         <view v-for="(item, index) in chapterDirectory" :key="item.chapter._id" class="chapter-directory-group">
           <view class="chapter-directory-title" :class="{ current: item.chapter._id === page.chapterId }"
@@ -78,6 +84,7 @@
             <view class="node-actions">
               <text class="action ok" @click.stop="markRemembered(item.entryId)">✓ 记住了</text>
               <text class="action no" @click.stop="markForgot(item.entryId)">↺ 还没记住</text>
+              <text class="action bank" @click.stop="addSingleToWordBank(item.word)">＋词库</text>
             </view>
           </view>
         </view>
@@ -128,6 +135,7 @@
         </view>
         <view class="organize-actions">
           <text class="organize-action" @click="toggleOrganizeSelectAll">{{ organizeSelected.size >= (page?.words.length || 0) ? '取消全选' : '全选' }}</text>
+          <text class="organize-action" :class="{ disabled: !organizeSelected.size || bankImporting }" @click="addSelectedToWordBank">加入单词列表</text>
           <text class="organize-action primary" :class="{ disabled: !organizeSelected.size }" @click="splitSelectedEntries">拆成新页</text>
           <text class="organize-action" @click="toggleOrganize">完成</text>
         </view>
@@ -156,13 +164,18 @@
 import { computed, ref } from 'vue'
 import { onLoad, onShow } from '@dcloudio/uni-app'
 import { useWordBook } from '@/stores/useWordBook'
+import { useMobileWords } from '@/stores/useMobileWords'
 import { useTheme } from '@/stores/useTheme'
 import { buildWordBookChapterDirectory, formatDueLabel } from '@/utils/word-book'
+import { buildWordBookMobileWords } from '../../../utils/wordbook-bank-import'
 import type { WordBookWord } from '@/types/word-book'
 
 const theme = useTheme()
 const store = useWordBook()
+const wordsStore = useMobileWords()
 const pageId = ref('')
+const bankImporting = ref(false)
+const targetBankId = ref('')
 const hideMeaning = ref(false)
 // R9：遮住释义时可再开「直接显示释义」，生词免点按（与桌面端复习模式同名开关同语义）
 const directMeaning = ref(false)
@@ -288,8 +301,99 @@ onLoad((options: any) => {
 
 onShow(() => {
   store.load()
+  wordsStore.loadWords().then(() => {
+    if (!targetBankId.value || !wordsStore.bankList.some(b => b.id === targetBankId.value)) {
+      targetBankId.value = wordsStore.currentBankId
+    }
+  }).catch(() => { /* 词库读取失败不阻塞学习页 */ })
   restoreRound()
 })
+
+const effectiveBankId = computed(() => targetBankId.value || wordsStore.currentBankId || 'default')
+const targetBankName = computed(() =>
+  wordsStore.bankList.find(b => b.id === effectiveBankId.value)?.name || '当前词库')
+
+function chooseTargetBank() {
+  if (bankImporting.value) return
+  const banks = wordsStore.bankList
+  if (!banks.length) {
+    uni.showToast({ title: '词库尚未加载完成，请稍后重试', icon: 'none' })
+    return
+  }
+  uni.showActionSheet({
+    itemList: banks.map(b => `${b.name}${b.id === effectiveBankId.value ? '（当前）' : ''}`),
+    success: (res) => {
+      const picked = banks[res.tapIndex]
+      if (picked) targetBankId.value = picked.id
+    },
+  })
+}
+
+function addAllToWordBank() {
+  const words = page.value?.words || []
+  if (!words.length) return
+  void importBookWordsToBank(words)
+}
+
+function addSingleToWordBank(word: WordBookWord) {
+  void importBookWordsToBank([word])
+}
+
+function addSelectedToWordBank() {
+  if (!organizeSelected.value.size) return
+  const words = (page.value?.words || []).filter(w => organizeSelected.value.has(w.entryId || ''))
+  void importBookWordsToBank(words)
+}
+
+async function importBookWordsToBank(words: WordBookWord[]) {
+  if (bankImporting.value || !words.length) return
+  bankImporting.value = true
+  try {
+    const bankId = effectiveBankId.value
+    await wordsStore.ensureBankLoaded(bankId)
+    const bank = wordsStore.getBankById(bankId)
+    if (!bank) {
+      uni.showToast({ title: '目标词库不存在', icon: 'none' })
+      return
+    }
+    // mergeExisting: false —— 只新增不覆盖，已有单词的释义与学习进度一律保持不变
+    const { items } = buildWordBookMobileWords(words, {
+      bankId,
+      language: bank.language || 'en',
+    })
+    const res = await wordsStore.importWords(items, bankId, { mergeExisting: false })
+    if (!res.success) {
+      uni.showToast({ title: res.message || '写入词库失败', icon: 'none' })
+      return
+    }
+    const added = res.imported.length
+    const skipped = res.skippedCount
+    if (added === 0) {
+      uni.showToast({ title: '所选单词已在该词库中', icon: 'none' })
+      return
+    }
+    const skipNote = skipped > 0 ? `，${skipped} 个已存在自动跳过（原有进度不变）` : ''
+    if (words.length === 1) {
+      uni.showToast({ title: `已加入「${res.imported[0].word}」`, icon: 'success' })
+      return
+    }
+    uni.showModal({
+      title: '已加入单词列表',
+      content: `已把 ${added} 个新词加入「${bank.name}」${skipNote}。`,
+      confirmText: '去学习',
+      cancelText: '继续看页',
+      success: (modalRes) => {
+        if (!modalRes.confirm) return
+        try {
+          if (wordsStore.currentBankId !== bankId) wordsStore.switchBank(bankId)
+        } catch { /* 切换失败仍尝试打开单词列表 */ }
+        uni.navigateTo({ url: '/pages/words/words' })
+      },
+    })
+  } finally {
+    bankImporting.value = false
+  }
+}
 const chapterDirectory = computed(() => page.value
   ? buildWordBookChapterDirectory(store.chaptersOf(page.value.bookId), store.pages)
   : [])
@@ -934,10 +1038,44 @@ function goBack() {
 
 .organize-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 28rpx;
+  gap: 20rpx;
   padding-top: 20rpx;
+}
+
+.bank-import-bar {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  background: var(--sr-card);
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+}
+
+.bank-btn {
+  margin: 0;
+  background: var(--sr-primary);
+  color: var(--sr-on-primary);
+  font-size: 24rpx;
+  border-radius: 32rpx;
+}
+
+.bank-target {
+  font-size: 22rpx;
+  color: var(--sr-primary);
+  flex-shrink: 0;
+}
+
+.node-actions .action.bank {
+  flex-basis: 100%;
+  min-height: 64rpx;
+  font-size: 24rpx;
+  color: var(--sr-primary);
+  border: 1rpx solid var(--sr-primary);
 }
 
 .organize-action {

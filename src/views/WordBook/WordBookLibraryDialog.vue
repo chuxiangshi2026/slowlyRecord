@@ -1,5 +1,6 @@
 <template>
-  <el-dialog :model-value="modelValue" title="添加词集" width="min(620px, 92vw)"
+  <el-dialog :model-value="modelValue" title="添加词集" width="min(620px, 92vw)" class="sr-dialog-scroll-body"
+             append-to-body :close-on-click-modal="false"
              @update:model-value="(value: boolean) => emit('update:modelValue', value)"
              @open="bookName = '我的词集'">
     <section class="library-section">
@@ -43,13 +44,13 @@
         </el-button>
       </article>
     </section>
-    <AiWordBookBookDialog
-        v-model="aiBookDialogVisible"
-        :mode="aiBookMode"
-        @created="openBook"
-        @applied="aiBookDialogVisible = false"
-    />
   </el-dialog>
+  <AiWordBookBookDialog
+      v-model="aiBookDialogVisible"
+      :mode="aiBookMode"
+      @created="openBook"
+      @applied="aiBookDialogVisible = false"
+  />
 </template>
 
 <script setup lang="ts">

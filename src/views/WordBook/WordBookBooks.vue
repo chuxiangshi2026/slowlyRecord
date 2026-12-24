@@ -15,6 +15,20 @@
     </header>
 
     <div v-loading="store.loading" class="collection-body">
+      <el-alert
+        v-if="guideBannerVisible"
+        class="guide-banner"
+        type="info"
+        :closable="true"
+        title="词集怎么玩？围绕中心词根、字母或主题把相关单词编成一页导图"
+        @close="dismissGuideBanner"
+      >
+        <p class="guide-banner-desc">打开学习页悬停查看释义、点击标记已记住；单击词卡右侧详情可编辑或加入单词列表。</p>
+        <div class="guide-banner-actions">
+          <el-button size="small" type="primary" :loading="guideBusy" @click="tryFirstSample">一键体验示例</el-button>
+          <el-button size="small" @click="addFromGuide">添加自己的词集</el-button>
+        </div>
+      </el-alert>
       <section v-if="continueTarget" class="continue-card" role="link" tabindex="0"
                @click="openContinue" @keydown.enter="openContinue" @keydown.space.prevent="openContinue">
         <div class="continue-info">
@@ -30,7 +44,7 @@
         <div class="due-list">
           <el-button v-for="page in store.duePages.slice(0, 6)" :key="page._id" size="small" plain
                      @click="openPage(page._id)">
-            {{ page.name }} · {{ page.words.length }} 词
+            {{ page.name }} · {{ page.words?.length || 0 }} 词
           </el-button>
           <span v-if="store.duePages.length > 6" class="due-more">共 {{ store.duePages.length }} 组</span>
         </div>
@@ -101,17 +115,6 @@
 
     <WordBookLibraryDialog v-model="libraryVisible" @open-book="openBookStart"/>
     <WordBookContentPackDialog v-model="contentPacksVisible" @imported="onContentPackImported"/>
-    <el-dialog v-model="guideVisible" title="快速了解词集" width="min(460px, 92vw)" @close="markGuideSeen">
-      <ol class="guide-list">
-        <li>打开学习页，围绕中心的字母组合、词根或主题查看单词。</li>
-        <li>悬停单词自动发音并在右侧显示详情；单击标记已记住，全部标记后进入复习。</li>
-        <li>点击中心编辑本页；顶部可添加单词，右侧详情可修改和删除。</li>
-      </ol>
-      <template #footer>
-        <el-button @click="addFromGuide">添加自己的词集</el-button>
-        <el-button type="primary" @click="tryFirstSample">一键体验</el-button>
-      </template>
-    </el-dialog>
   </div>
 </template>
 
@@ -141,8 +144,12 @@ const store = useWordBookStore()
 const copyingBookId = ref('')
 const libraryVisible = ref(false)
 const contentPacksVisible = ref(false)
-const guideVisible = ref(false)
+const guideBannerVisible = ref(readGuideBannerVisible())
 const guideBusy = ref(false)
+
+function readGuideBannerVisible(): boolean {
+  try { return !localStorage.getItem(GUIDE_KEY) } catch { return true }
+}
 
 const sampleBooks = computed(() => store.sortedBooks.filter(book => book.isSample))
 const myBooks = computed(() => store.sortedBooks.filter(book => !book.isSample))
@@ -163,11 +170,6 @@ onMounted(async () => {
     await store.loadAll(true)
   } catch {
     ElMessage.error('词集数据读取失败')
-  }
-  try {
-    if (!localStorage.getItem(GUIDE_KEY)) guideVisible.value = true
-  } catch {
-    guideVisible.value = true
   }
 })
 
@@ -225,6 +227,11 @@ function markGuideSeen() {
   } catch { /* 无法持久化时仅在本次关闭 */ }
 }
 
+function dismissGuideBanner() {
+  markGuideSeen()
+  guideBannerVisible.value = false
+}
+
 async function tryFirstSample() {
   if (guideBusy.value) return
   guideBusy.value = true
@@ -235,7 +242,7 @@ async function tryFirstSample() {
       ElMessage.error(result.message || '示例打开失败')
       return
     }
-    guideVisible.value = false
+    dismissGuideBanner()
     openBookStart(result.item._id)
   } finally {
     guideBusy.value = false
@@ -243,8 +250,7 @@ async function tryFirstSample() {
 }
 
 function addFromGuide() {
-  markGuideSeen()
-  guideVisible.value = false
+  dismissGuideBanner()
   libraryVisible.value = true
 }
 
@@ -377,6 +383,10 @@ async function onBookCommand(command: string, book: WordBookBook) {
 .due-tag {
   cursor: pointer;
 }
+
+.guide-banner { margin-bottom: 14px; }
+.guide-banner-desc { margin: 6px 0 8px; font-size: 13px; color: var(--utools-text-secondary); }
+.guide-banner-actions { display: flex; gap: 8px; }
 
 .collection-body {
   max-width: 1080px;

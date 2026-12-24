@@ -1,6 +1,6 @@
 <template>
-  <el-dialog :model-value="modelValue" title="添加学习页" width="min(500px, 92vw)"
-             :close-on-click-modal="false" @open="reset"
+  <el-dialog :model-value="modelValue" title="添加学习页" width="min(500px, 92vw)" class="sr-dialog-scroll-body"
+             append-to-body :close-on-click-modal="false" @open="reset"
              @update:model-value="(value: boolean) => emit('update:modelValue', value)">
     <el-tabs v-model="activeTab">
       <el-tab-pane label="手动创建" name="manual">

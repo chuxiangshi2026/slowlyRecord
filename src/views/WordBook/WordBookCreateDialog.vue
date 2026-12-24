@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :model-value="modelValue" title="加入词集" width="min(560px, 92vw)" :close-on-click-modal="false"
+  <el-dialog :model-value="modelValue" title="加入词集" width="min(560px, 92vw)" class="sr-dialog-scroll-body" append-to-body :close-on-click-modal="false"
              @update:model-value="(v: boolean) => emit('update:modelValue', v)">
     <div class="create-summary">
       <strong>{{ words.length }} 个单词</strong>

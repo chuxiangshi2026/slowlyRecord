@@ -1,5 +1,5 @@
 <template>
-  <el-dialog :model-value="modelValue" title="添加单词" width="520px" :close-on-click-modal="false"
+  <el-dialog :model-value="modelValue" title="添加单词" width="min(520px, 92vw)" class="sr-dialog-scroll-body" append-to-body :close-on-click-modal="false"
              @update:model-value="(v: boolean) => emit('update:modelValue', v)">
     <el-input v-model="keyword" clearable maxlength="120" placeholder="搜索词库，或输入新单词、词组"
               @input="page = 0" @keyup.enter="onKeywordEnter"/>

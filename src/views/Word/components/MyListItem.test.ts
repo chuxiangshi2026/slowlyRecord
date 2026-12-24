@@ -9,8 +9,9 @@ import { useGoalStore } from '@/stores/goal'
 import type { Word } from '@/types/words'
 import { AI_ASSISTANT_STORAGE_KEY, writeAiAssistantEnabled } from '@/utils/ai-assistant-flag'
 
-const mocks = vi.hoisted(() => ({ trackEvent: vi.fn() }))
+const mocks = vi.hoisted(() => ({ trackEvent: vi.fn(), speak: vi.fn() }))
 vi.mock('@/utils/stats', () => ({ trackEvent: mocks.trackEvent }))
+vi.mock('@/adapters/tts', () => ({ getTtsAdapter: () => ({ speak: mocks.speak, stop: vi.fn() }) }))
 
 function makeWord(text: string, overrides: Partial<Word> = {}): Word {
   return {
@@ -273,5 +274,25 @@ describe('MyListItem 例句展示', () => {
     word.explainedHidden = true
     const wrapper = mountItem(word)
     expect((wrapper.find('.word-examples').element as HTMLElement).hidden).toBe(true)
+  })
+
+  it('卡片例句显示时可点击朗读整句且不会触发单词播放或标记复习', async () => {
+    mocks.speak.mockClear()
+    const word = makeWord('refuse', {
+      explainedHidden: false,
+      examples: [{ english: 'She refused to answer the question.', chinese: '她拒绝回答这个问题。' }],
+    })
+    const wrapper = mount(MyListItem, {
+      props: { word, modelValue: word, showExplained: 1 },
+      global: {
+        plugins: [createTestingPinia()],
+        stubs: { 'el-tooltip': { template: '<span><slot /></span>' } },
+      },
+    })
+    const btn = wrapper.find('[data-testid="card-speak-example"]')
+    expect(btn.exists()).toBe(true)
+    await btn.trigger('click')
+    expect(mocks.speak).toHaveBeenCalledWith('She refused to answer the question.', { lang: 'en' })
+    expect(wrapper.emitted('answered')).toBeUndefined()
   })
 })

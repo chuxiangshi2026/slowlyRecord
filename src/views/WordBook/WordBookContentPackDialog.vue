@@ -1,5 +1,6 @@
 <template>
-  <el-dialog :model-value="modelValue" title="学习页库" width="min(760px, 94vw)"
+  <el-dialog :model-value="modelValue" title="学习页库" width="min(760px, 94vw)" class="sr-dialog-scroll-body"
+             append-to-body :close-on-click-modal="false"
              @update:model-value="(value: boolean) => emit('update:modelValue', value)">
     <p class="library-intro">现成编排好的章节与学习页，勾选后导入即可开始学习。</p>
 

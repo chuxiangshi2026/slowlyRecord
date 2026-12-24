@@ -175,11 +175,14 @@ const close = () => { visible.value = false; };
 const go = (key: string, path: string) => {
   recordUsage(key);
   close();
+  // 已在目标页时只收起菜单，避免带新 from 参数重复跳转导致弹窗/页面无意义重渲染
+  if (route.path === path) return;
   // 单词页依赖 wordsStore.words，若未预载（如从文本页直接跳转）则先加载
   if (path === '/word' && wordsStore.count === 0) {
     wordsStore.initWordBankInfo().then(() => wordsStore.listWords()).catch(() => {});
   }
-  router.push({ path, query: { from: route.fullPath } });
+  // from 只记页面路径（不带 query），防止每次菜单跳转都嵌套一层旧 from 参数无限膨胀
+  router.push({ path, query: { from: route.path } });
 };
 
 const openImportExportPanel = () => {

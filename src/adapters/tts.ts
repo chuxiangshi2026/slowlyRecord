@@ -91,19 +91,23 @@ class WebTtsAdapter implements TtsAdapter {
         return
       }
       let timer: ReturnType<typeof setTimeout> | null = null
+      let settled = false
       const cleanup = () => {
-        if (timer) clearTimeout(timer)
+        if (timer) { clearTimeout(timer); timer = null }
         try {
           synth.removeEventListener('voiceschanged', onChanged)
         } catch {
           // ignore
         }
       }
-      function onChanged() {
+      const finish = () => {
+        if (settled) return
+        settled = true
         cleanup()
         resolve()
       }
-      timer = setTimeout(cleanup, timeoutMs)
+      const onChanged = () => finish()
+      timer = setTimeout(finish, timeoutMs)
       synth.addEventListener('voiceschanged', onChanged)
     })
   }

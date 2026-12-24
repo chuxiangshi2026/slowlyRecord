@@ -747,3 +747,14 @@ body.has-app-bg {
     font-size: 16px;
   }
 }
+
+// 表单/内容较长的弹窗：限高并内部滚动，避免在 uTools 小窗口里把标题与底部按钮顶出视口
+.sr-dialog-scroll-body.el-dialog {
+  --el-dialog-margin-top: 24px;
+  max-height: calc(100vh - 48px);
+  display: flex;
+  flex-direction: column;
+  .el-dialog__header { flex-shrink: 0; }
+  .el-dialog__body { flex: 1; min-height: 0; overflow-y: auto; }
+  .el-dialog__footer { flex-shrink: 0; }
+}

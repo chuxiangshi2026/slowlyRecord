@@ -3,7 +3,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import WordBookPage from './page.vue'
 
-const api = vi.hoisted(() => ({ completeRound: vi.fn() }))
+const api = vi.hoisted(() => ({
+  completeRound: vi.fn(),
+  loadWords: vi.fn(async () => {}),
+  ensureBankLoaded: vi.fn(async () => {}),
+  importWords: vi.fn(),
+  switchBank: vi.fn(),
+  bankList: [
+    { id: 'default', name: '默认词库', language: 'en' },
+    { id: 'bank2', name: '考研词库', language: 'en' },
+  ],
+  currentBankId: 'default',
+}))
 const storage = vi.hoisted(() => ({} as Record<string, string>))
 const page = vi.hoisted(() => ({
   _id: 'p1', type: 'wb_page', bookId: 'b1', chapterId: 'c1', name: '测试页', order: 1,
@@ -20,6 +31,17 @@ vi.mock('@dcloudio/uni-app', () => ({
 }))
 vi.mock('@/stores/useTheme', () => ({
   useTheme: () => ({ primaryColor: '#3B705F' }),
+}))
+vi.mock('@/stores/useMobileWords', () => ({
+  useMobileWords: () => ({
+    bankList: api.bankList,
+    currentBankId: api.currentBankId,
+    loadWords: api.loadWords,
+    ensureBankLoaded: api.ensureBankLoaded,
+    getBankById: (id: string) => api.bankList.find(b => b.id === id),
+    importWords: api.importWords,
+    switchBank: api.switchBank,
+  }),
 }))
 vi.mock('@/stores/useWordBook', () => ({
   useWordBook: () => ({
@@ -39,11 +61,15 @@ describe('移动端词集复习页', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     api.completeRound.mockReturnValue({ ok: true })
+    api.currentBankId = 'default'
+    api.importWords.mockResolvedValue({ imported: [], updated: 0, skippedCount: 0, invalidCount: 0, success: true })
     for (const key of Object.keys(storage)) delete storage[key]
     vi.stubGlobal('uni', {
       showToast: vi.fn(),
       navigateBack: vi.fn(),
       navigateTo: vi.fn(),
+      showModal: vi.fn(),
+      showActionSheet: vi.fn(),
       getStorageSync: (key: string) => storage[key] || '',
       setStorageSync: (key: string, value: string) => { storage[key] = value },
       removeStorageSync: (key: string) => { delete storage[key] },
@@ -147,4 +173,84 @@ describe('移动端词集复习页', () => {
     )
     expect(wrapper.text()).toContain('练习模式')
   })
+})
+
+describe('学习页词条加入单词列表（移动端）', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    api.completeRound.mockReturnValue({ ok: true })
+    api.currentBankId = 'default'
+    api.importWords.mockReset()
+    api.importWords.mockResolvedValue({ imported: [], updated: 0, skippedCount: 0, invalidCount: 0, success: true })
+    for (const key of Object.keys(storage)) delete storage[key]
+    vi.stubGlobal('uni', {
+      showToast: vi.fn(),
+      navigateBack: vi.fn(),
+      navigateTo: vi.fn(),
+      showModal: vi.fn(),
+      showActionSheet: vi.fn(),
+      getStorageSync: (key: string) => storage[key] || '',
+      setStorageSync: (key: string, value: string) => { storage[key] = value },
+      removeStorageSync: (key: string) => { delete storage[key] },
+    })
+  })
+
+  it('页头一键加入本页：mergeExisting=false 只新增，确认后去单词列表学习', async () => {
+    api.importWords.mockResolvedValueOnce({
+      imported: [{ word: 'act' }, { word: 'actor' }], updated: 0, skippedCount: 0, invalidCount: 0, success: true,
+    })
+    const wrapper = mountPage()
+    await wrapper.find('.bank-btn').trigger('click')
+    await new Promise(r => setTimeout(r, 20))
+    expect(api.importWords).toHaveBeenCalledTimes(1)
+    const [payload, bankId, opts] = api.importWords.mock.calls[0]
+    expect(bankId).toBe('default')
+    expect(opts).toEqual({ mergeExisting: false })
+    expect(payload).toHaveLength(2)
+    expect(payload[0]).toMatchObject({ id: '', word: 'act', meaning: '行动', level: 1, needsReview: true })
+    expect((uni.showModal as any)).toHaveBeenCalledTimes(1)
+    const modalArg = (uni.showModal as any).mock.calls[0][0]
+    expect(modalArg.content).toContain('默认词库')
+    modalArg.success({ confirm: true })
+    expect(api.switchBank).not.toHaveBeenCalled() // 已在默认词库，无需切换
+    expect((uni.navigateTo as any)).toHaveBeenCalledWith({ url: '/pages/words/words' })
+  })
+
+  it('单卡「＋词库」只加该词；已存在时不弹成功框且提示已在词库', async () => {
+    api.importWords.mockResolvedValueOnce({
+      imported: [], updated: 0, skippedCount: 1, invalidCount: 0, success: true,
+    })
+    const wrapper = mountPage()
+    const card = wrapper.findAll('.node-card').find(c => c.find('.node-word').text() === 'act')!
+    await card.find('.action.bank').trigger('click')
+    await new Promise(r => setTimeout(r, 20))
+    expect(api.importWords).toHaveBeenCalledTimes(1)
+    expect(api.importWords.mock.calls[0][0]).toHaveLength(1)
+    expect(api.importWords.mock.calls[0][0][0]).toMatchObject({ word: 'act', id: '' })
+    expect((uni.showToast as any)).toHaveBeenCalledWith({ title: '所选单词已在该词库中', icon: 'none' })
+    expect((uni.showModal as any)).not.toHaveBeenCalled()
+    // 点击卡片上的按钮不触发揭示/标记复习
+    expect(card.classes()).not.toContain('marked')
+    expect(card.classes()).not.toContain('wrong')
+  })
+
+  it('可切换目标词库后按所选词库导入；写入失败给出提示且不跳转', async () => {
+    api.importWords.mockResolvedValueOnce({
+      imported: [], updated: 0, skippedCount: 0, invalidCount: 0, success: false, message: '词库写入失败',
+    })
+    ;(uni.showActionSheet as any).mockImplementationOnce((arg: any) => arg.success({ tapIndex: 1 }))
+    const wrapper = mountPage()
+    await wrapper.find('.bank-target').trigger('click')
+    expect(wrapper.find('.bank-target').text()).toContain('考研词库')
+
+    await cardWord(wrapper, 'actor').find('.action.bank').trigger('click')
+    await new Promise(r => setTimeout(r, 20))
+    expect(api.importWords.mock.calls[0][1]).toBe('bank2')
+    expect((uni.showToast as any)).toHaveBeenCalledWith({ title: '词库写入失败', icon: 'none' })
+    expect((uni.showModal as any)).not.toHaveBeenCalled()
+  })
+
+  function cardWord(wrapper: ReturnType<typeof mountPage>, text: string) {
+    return wrapper.findAll('.node-card').find(c => c.find('.node-word').text() === text)!
+  }
 })

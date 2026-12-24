@@ -204,7 +204,14 @@
                 :key="idx"
                 class="example-item"
               >
-                <div class="example-en">{{ ex.english }}</div>
+                <div class="example-en">
+                  <button v-if="ex.english" type="button" class="example-speak-btn" title="朗读例句" :aria-label="'朗读例句：' + ex.english"
+                          data-testid="translate-speak-example"
+                          @click="speakExample(ex.english)">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                  </button>
+                  {{ ex.english }}
+                </div>
                 <div class="example-cn">{{ ex.chinese }}</div>
               </div>
             </div>
@@ -285,6 +292,7 @@ import { addWord } from '@/utils/str-util';
 import { isSentenceLike, resolveZhEnDirection } from '@/utils/text-utils';
 import { useWordsStore } from '@/stores/words';
 import { getClipboardAdapter } from '@/adapters/clipboard';
+import { getTtsAdapter } from '@/adapters/tts';
 import { useSentencesStore } from '@/stores/sentences';
 import type { TranslationPlatform, TranslationResult, ExampleSentence, LanguageOption } from '@/types/words';
 
@@ -473,6 +481,15 @@ function playPronunciation() {
       console.error('播放失败:', err);
       ElMessage.warning('发音播放失败');
     });
+  }
+}
+
+function speakExample(text: string) {
+  if (!text?.trim()) return;
+  try {
+    getTtsAdapter().speak(text, { lang: 'en' });
+  } catch {
+    ElMessage.warning('例句朗读失败');
   }
 }
 
@@ -1185,4 +1202,9 @@ function handleImageError() {
     opacity: 0.8;
   }
 }
+.example-speak-btn {
+  border: none; background: transparent; color: var(--utools-primary); cursor: pointer;
+  padding: 2px; border-radius: 50%; vertical-align: -2px; display: inline-flex; align-items: center;
+}
+.example-speak-btn:hover { background: var(--utools-primary-light); }
 </style>

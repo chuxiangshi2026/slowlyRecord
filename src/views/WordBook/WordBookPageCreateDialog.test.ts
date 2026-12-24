@@ -43,9 +43,11 @@ describe('WordBookPageCreateDialog AI 生成 tab', () => {
       global: { plugins: [ElementPlus] },
     })
     await nextTick()
-    const aiTab = wrapper.findAll('.el-tabs__item').find(tab => tab.text().includes('AI 生成'))
+    await flushPromises()
+    await nextTick()
+    const aiTab = Array.from(document.body.querySelectorAll('.el-tabs__item')).find(tab => tab.textContent?.includes('AI 生成')) as HTMLElement | undefined
     expect(aiTab).toBeTruthy()
-    await aiTab!.trigger('click')
+    aiTab!.click()
     await nextTick()
     await flushPromises()
     const promptEl = document.body.querySelector('[data-testid="wordbook-create-ai-prompt"]') as HTMLElement | null
@@ -83,7 +85,8 @@ describe('WordBookPageCreateDialog AI 生成 tab', () => {
       global: { plugins: [ElementPlus] },
     })
     await nextTick()
-    expect(wrapper.findAll('.el-tabs__item').some(tab => tab.text().includes('AI 生成'))).toBe(false)
+    await flushPromises()
+    expect(Array.from(document.body.querySelectorAll('.el-tabs__item')).some(tab => tab.textContent?.includes('AI 生成'))).toBe(false)
     wrapper.unmount()
   })
 })

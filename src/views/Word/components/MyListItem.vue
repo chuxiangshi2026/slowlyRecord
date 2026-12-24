@@ -71,6 +71,11 @@
       <!-- 例句：AI 翻译加词时存储，旧数据/内置词库无例句时不占位；跟随释义显隐（隐藏释义复习时不泄底） -->
       <div v-if="word.examples?.length" class="word-examples" :hidden="(showExplained===-1?!word.explainedHidden:showExplained) == 0">
         <p v-for="(example, index) in word.examples.slice(0, 2)" :key="index" class="example-line">
+          <button type="button" class="example-speak-btn" title="朗读例句" :aria-label="'朗读例句：' + example.english"
+                  data-testid="card-speak-example"
+                  @click.stop="speakExample(example.english)">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </button>
           <span class="example-en">{{ example.english }}</span>
           <span class="example-zh">{{ example.chinese }}</span>
         </p>
@@ -123,6 +128,7 @@ import {useGoalStore} from '@/stores/goal';
 import {trackEvent} from "@/utils/stats";
 import {computed, ref} from "vue";
 import {applyForget, applyRemember, applyRemembered, playWordPronunciation} from "./word-item-actions";
+import {getTtsAdapter} from "@/adapters/tts";
 import {MagicStick} from '@element-plus/icons-vue';
 import {useAiAssistantEnabled} from '@/utils/use-ai-assistant-enabled';
 
@@ -266,6 +272,11 @@ const openAiTutor = () => {
 // 播放音频（实现共享自 word-item-actions，图标点击与页面快捷键行为一致）
 const play = () => {
   playWordPronunciation(props.word);
+};
+
+const speakExample = (text: string) => {
+  if (!text?.trim()) return;
+  getTtsAdapter().speak(text, { lang: 'en' });
 };
 
 
@@ -590,4 +601,9 @@ const deleteWord = () => {
   }
 }
 
+.word-examples .example-speak-btn {
+  vertical-align: -2px; margin-right: 4px; padding: 2px; border: none; background: transparent;
+  color: var(--utools-primary); cursor: pointer; border-radius: 50%; display: inline-flex;
+}
+.word-examples .example-speak-btn:hover { background: var(--utools-primary-light); }
 </style>
