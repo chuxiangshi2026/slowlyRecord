@@ -574,14 +574,15 @@ async function main() {
   // H3：知识库科学实验室入口、自由实验、闯关挑战与知识闯关真实交互
   const wait = (ms) => new Promise(r => setTimeout(r, ms))
   await page.goto(`${base}#/knowledge-memory`, { waitUntil: 'networkidle2' })
-  await wait(700)
+  await page.waitForSelector('[data-testid="physics-lab-entry"]', { timeout: 10000 }).catch(() => {})
+  await wait(300)
   const labEntry = await page.evaluate(() => {
     const el = document.querySelector('[data-testid="physics-lab-entry"]')
     const r = el?.getBoundingClientRect()
     return { visible: !!el && !!r && r.width > 0 && r.height > 0, text: (el?.innerText || '').slice(0, 60) }
   })
   check('knowledge-memory: 首页展示科学实验室入口', labEntry.visible && labEntry.text.includes('科学实验室'), JSON.stringify(labEntry))
-  await page.click('[data-testid="physics-lab-entry"]')
+  if (labEntry.visible) await page.click('[data-testid="physics-lab-entry"]')
   await wait(700)
   const labRoute = await page.evaluate(() => ({
     hash: location.hash,
@@ -703,6 +704,32 @@ async function main() {
     prompt: document.querySelector('.q-prompt')?.textContent || '',
   }))
   check('knowledge-quiz: 句子闯关可开始答题', sentencePlay.title.includes('句子闯关') && sentencePlay.prompt.length > 0, JSON.stringify(sentencePlay))
+
+  // 关卡地图与逐级解锁：预置诗词第 1 关 2 星，第 2 关应解锁、第 3 关应锁定，可进入第 2 关
+  await page.evaluate(() => {
+    localStorage.setItem('slowlyrecord_quiz_progress_v1', JSON.stringify({
+      'poetry:1': { level: 1, stars: 2, bestScore: 800, bestCorrect: 8, bestCombo: 5, plays: 1, lastPlayedAt: Date.now() },
+    }))
+  })
+  await page.goto(`${base}#/knowledge-quiz`, { waitUntil: 'networkidle2' })
+  await page.reload({ waitUntil: 'networkidle2' })
+  await wait(600)
+  await page.evaluate(() => document.querySelector('.level-map-btn[data-category="poetry"]')?.click())
+  await wait(500)
+  const levelMap = await page.evaluate(() => ({
+    tiles: document.querySelectorAll('.level-tile').length,
+    lv1Unlocked: !document.querySelector('.level-tile[data-level="1"]')?.hasAttribute('disabled'),
+    lv2Unlocked: !document.querySelector('.level-tile[data-level="2"]')?.hasAttribute('disabled'),
+    lv3Locked: document.querySelector('.level-tile[data-level="3"]')?.hasAttribute('disabled') || false,
+  }))
+  check('knowledge-quiz: 关卡地图展示多关且按星级逐级解锁', levelMap.tiles >= 2 && levelMap.lv1Unlocked && levelMap.lv2Unlocked && levelMap.lv3Locked, JSON.stringify(levelMap))
+  await page.evaluate(() => document.querySelector('.level-tile[data-level="2"]')?.click())
+  await wait(800)
+  const lv2Play = await page.evaluate(() => ({
+    title: document.querySelector('.play-header h3')?.textContent || '',
+    prompt: document.querySelector('.q-prompt')?.textContent || '',
+  }))
+  check('knowledge-quiz: 关卡地图可进入第 2 关且标题带关卡号', lv2Play.title.includes('第 2 关') && lv2Play.prompt.length > 0, JSON.stringify(lv2Play))
 
   // ── 汇总 ──────────────────────────────────────────────────────────
   const failed = results.filter(r => !r.ok)

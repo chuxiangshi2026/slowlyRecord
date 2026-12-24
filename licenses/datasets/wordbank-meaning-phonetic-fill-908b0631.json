@@ -1,0 +1,24 @@
+{
+  "id": "wordbank:meaning-phonetic-fill-908b0631",
+  "kind": "wordbank",
+  "files": [
+    "public/wordbanks/gmat.json",
+    "public/wordbanks/gre.json",
+    "public/wordbanks/level8.json",
+    "public/wordbanks/sat.json"
+  ],
+  "origin": "project-authored",
+  "author": "slowlyRecord contributors",
+  "license": "project-authored-redistributable",
+  "commercialAllowed": true,
+  "redistributionAllowed": true,
+  "nonCommercial": false,
+  "shareAlike": false,
+  "noDerivatives": false,
+  "storeAllowed": true,
+  "aiAssisted": true,
+  "humanReviewed": true,
+  "reviewedAt": "2026-12-25",
+  "externalSources": [],
+  "notes": "底本为仓库存量 legacy-baseline 词库（gmat/gre/level8/sat），词条总数与词序均未变化；本次（提交 908b0631）仅补齐原 explains/phonetic 为空的 7 个词条（gmat: lepidopter；gre: paysage、superfuse、jiltee、mimetism；level8: frontbench；sat: antemundane）共 12 行空缺字段，其余内容与 legacy-baseline 完全一致（已核对 12 insertions / 12 deletions diff）。补齐内容为通用词典事实性释义与标准 IPA，由项目组整理核验，未引用外部受版权保护词典原文或教材文本。"
+}
