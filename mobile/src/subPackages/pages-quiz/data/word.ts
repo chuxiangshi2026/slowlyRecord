@@ -136,7 +136,7 @@ const data: QuizCategoryData = {
         "v. 演绎，推论，推断"
       ],
       "answer": 1,
-      "hint": "The river deepens after the heavy rain.",
+      "hint": "/'diːp(ə)n/ · The river deepens after the heavy rain.",
       "source": "public/wordbanks/cet4.json"
     },
     {
@@ -1771,7 +1771,7 @@ const data: QuizCategoryData = {
         "n. 障碍物；中断，打断"
       ],
       "answer": 0,
-      "hint": "They made a systematic study of the problem.",
+      "hint": "/sɪstə'mætɪk/ · They made a systematic study of the problem.",
       "source": "public/wordbanks/cet4.json"
     },
     {
@@ -2971,7 +2971,7 @@ const data: QuizCategoryData = {
         "n. 铲，铁锹"
       ],
       "answer": 0,
-      "hint": "The old glass is very brittle.",
+      "hint": "/'brɪt(ə)l/ · The old glass is very brittle.",
       "source": "public/wordbanks/cet4.json"
     },
     {
@@ -5011,7 +5011,7 @@ const data: QuizCategoryData = {
         "v. 减少；n. 减少"
       ],
       "answer": 1,
-      "hint": "The beauty of the design lies in its simplicity.",
+      "hint": "/sɪm'plɪsɪtɪ/ · The beauty of the design lies in its simplicity.",
       "source": "public/wordbanks/cet4.json"
     },
     {
@@ -5386,7 +5386,7 @@ const data: QuizCategoryData = {
         "n. 察觉，发觉；侦察"
       ],
       "answer": 3,
-      "hint": "Early detection of the disease saves lives.",
+      "hint": "/dɪ'tekʃ(ə)n/ · Early detection of the disease saves lives.",
       "source": "public/wordbanks/cet4.json"
     },
     {
@@ -5611,7 +5611,7 @@ const data: QuizCategoryData = {
         "adv. 几乎不；仅仅"
       ],
       "answer": 1,
-      "hint": "The worry was needless.",
+      "hint": "/'niːdlɪs/ · The worry was needless.",
       "source": "public/wordbanks/cet4.json"
     },
     {
@@ -5761,7 +5761,7 @@ const data: QuizCategoryData = {
         "n. 视力，目力"
       ],
       "answer": 1,
-      "hint": "The reservoir supplies water to the city.",
+      "hint": "/'rezəvwɑ: (r)/ · The reservoir supplies water to the city.",
       "source": "public/wordbanks/cet4.json"
     },
     {
@@ -6901,7 +6901,7 @@ const data: QuizCategoryData = {
         "adj. 注意的；有礼貌的"
       ],
       "answer": 1,
-      "hint": "The country imports oil.",
+      "hint": "/ɪm'pɔːt; 'ɪm-/ · The country imports oil.",
       "source": "public/wordbanks/cet4.json"
     },
     {

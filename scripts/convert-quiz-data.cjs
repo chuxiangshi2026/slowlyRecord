@@ -15,6 +15,43 @@ const MOBILE_OUT = path.join(ROOT, 'mobile/src/subPackages/pages-quiz/data');
 const CATEGORIES = ['idiom', 'word', 'knowledge', 'poetry', 'sentence'];
 const CHECK_MODE = process.argv.includes('--check');
 
+const FORBIDDEN_STRINGS = [
+  '课标',
+  '人教版',
+  '小学必背',
+  '初中必背',
+  '高中必背',
+  '初中生物',
+  '初中化学',
+  '初中物理',
+  '初中地理',
+  '高中物理',
+  '刷题',
+  '权威词库',
+  '背单词',
+  'Anki 式',
+  '面朝大海',
+  'Le Petit Prince',
+  'I Have a Dream',
+  'translationSource',
+  'chinese-poems.com',
+];
+
+const POETRY_DYNASTY_FILES = ['tang', 'song', 'yuan', 'ming', 'qing'];
+const POETRY_TARGET = 200;
+const KNOWLEDGE_TARGET = 480;
+const SENTENCE_TARGET = 300;
+const SENTENCE_SCENARIO_BANKS = [
+  { file: 'public/wordbanks/travel-scenarios.json', key: 'travel-scenarios' },
+  { file: 'public/wordbanks/medical-scenarios.json', key: 'medical-scenarios' },
+  { file: 'public/wordbanks/workplace-communication.json', key: 'workplace-communication' },
+  { file: 'public/wordbanks/emergency-help.json', key: 'emergency-help' },
+  { file: 'content-remote/wordbanks/rental-daily.json', key: 'rental-daily' },
+  { file: 'content-remote/wordbanks/campus-study.json', key: 'campus-study' },
+  { file: 'content-remote/wordbanks/banking-payment.json', key: 'banking-payment' },
+  { file: 'content-remote/wordbanks/social-smalltalk.json', key: 'social-smalltalk' },
+];
+
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 
 function normalizeText(value) {
@@ -33,6 +70,15 @@ function hashString(str) {
     h = Math.imul(h, 16777619);
   }
   return h >>> 0;
+}
+
+function hasForbiddenString(text) {
+  const str = String(text ?? '');
+  return FORBIDDEN_STRINGS.some((word) => str.includes(word));
+}
+
+function questionHasForbiddenString(question) {
+  return [question.prompt, question.hint, ...(question.options || [])].some(hasForbiddenString);
 }
 
 function pickDistractors(pool, correctText, count, keyFn = (x) => x) {
@@ -70,14 +116,17 @@ function makeJudge({ id, category, prompt, answer, hint, source }) {
 
 function buildIdiomQuestions() {
   const idioms = readJson('public/datafile/idioms/idioms.json').idioms;
-  return idioms.map((item) => {
-    const sameCat = idioms.filter((x) => x.category === item.category);
+  // 旧 160 题按原始 160 条语料生成，保证历史题目（含干扰项）不变；新增题目使用全量 300 条。
+  const legacyIdioms = idioms.slice(0, 160);
+  return idioms.map((item, idx) => {
+    const sourcePool = idx < legacyIdioms.length ? legacyIdioms : idioms;
+    const sameCat = sourcePool.filter((x) => x.category === item.category);
     const q = makeChoice({
       id: `idiom:${item.id}`,
       category: 'idiom',
       prompt: `「${item.title}」的意思是？`,
       correct: item,
-      pool: [...sameCat, ...idioms],
+      pool: [...sameCat, ...sourcePool],
       keyFn: (x) => x.meaning,
       hint: item.example || item.story,
       source: 'public/datafile/idioms/idioms.json',
@@ -109,63 +158,144 @@ function buildWordQuestions() {
   }).filter(Boolean);
 }
 
+function makeKnowledgeQuestion(file, pack, item) {
+  if (!item || !item.id || !item.question || !item.answer) return null;
+  const correct = truncate(item.answer, 100);
+  if (!correct) return null;
+  const q = makeChoice({
+    id: `knowledge:${item.id}`,
+    category: 'knowledge',
+    prompt: `${item.question} 的答案是？`,
+    correct: item,
+    pool: pack.items,
+    keyFn: (x) => x.answer,
+    hint: Object.entries(item.extras || {}).slice(0, 2).map(([k, v]) => `${k}：${v}`).join(' · ') || undefined,
+    source: `public/knowledgebanks/${file}`,
+  });
+  if (q) return q;
+  const alternative = (pack.items || []).find((x) => x.id !== item.id && x.answer && x.answer !== item.answer);
+  const useTrue = (hashString(item.id) % 2) === 0;
+  const shownAnswer = useTrue ? item.answer : (alternative?.answer || item.answer);
+  return makeJudge({
+    id: `knowledge:${item.id}`,
+    category: 'knowledge',
+    prompt: `「${item.question}」的答案是「${truncate(shownAnswer, 100)}」，对吗？`,
+    answer: useTrue,
+    hint: item.answer,
+    source: `public/knowledgebanks/${file}`,
+  });
+}
+
 function buildKnowledgeQuestions() {
   const dir = path.join(ROOT, 'public/knowledgebanks');
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort();
-  const questions = [];
-  for (const file of files) {
+  const packs = files.map((file) => {
     const pack = readJson(`public/knowledgebanks/${file}`);
-    const selected = (pack.items || []).slice(0, 3);
-    selected.forEach((item, idx) => {
-      const correct = truncate(item.answer, 100);
-      if (!correct) return;
-      const q = makeChoice({
-        id: `knowledge:${item.id}`,
-        category: 'knowledge',
-        prompt: `${item.question} 的答案是？`,
-        correct: item,
-        pool: pack.items,
-        keyFn: (x) => x.answer,
-        hint: Object.entries(item.extras || {}).slice(0, 2).map(([k, v]) => `${k}：${v}`).join(' · ') || undefined,
-        source: `public/knowledgebanks/${file}`,
-      });
-      if (q) {
-        questions.push(q);
-      } else {
-        const alternative = (pack.items || []).find((x) => x.id !== item.id && x.answer && x.answer !== item.answer);
-        const useTrue = (hashString(item.id) % 2) === 0;
-        const shownAnswer = useTrue ? item.answer : (alternative?.answer || item.answer);
-        questions.push(makeJudge({
-          id: `knowledge:${item.id}`,
-          category: 'knowledge',
-          prompt: `「${item.question}」的答案是「${truncate(shownAnswer, 100)}」，对吗？`,
-          answer: useTrue,
-          hint: item.answer,
-          source: `public/knowledgebanks/${file}`,
-        }));
-      }
-    });
+    return { file, pack, items: Array.isArray(pack.items) ? pack.items : [] };
+  });
+  const questions = [];
+  const usedItemIds = new Set();
+  for (const { file, pack, items } of packs) {
+    const selected = items.slice(0, 3);
+    for (const item of selected) {
+      const q = makeKnowledgeQuestion(file, pack, item);
+      if (!q) continue;
+      if (item?.id) usedItemIds.add(item.id);
+      questions.push(q);
+    }
+  }
+  // 旧题（每包前 3 条）之后，按包轮转依次取第 4、5、6… 条，保证各包均摊。
+  for (let layer = 3; questions.length < KNOWLEDGE_TARGET; layer++) {
+    let progressed = false;
+    for (const { file, pack, items } of packs) {
+      if (questions.length >= KNOWLEDGE_TARGET) break;
+      const item = items[layer];
+      if (!item || !item.id || usedItemIds.has(item.id)) continue;
+      progressed = true;
+      const q = makeKnowledgeQuestion(file, pack, item);
+      if (!q || questionHasForbiddenString(q)) continue;
+      usedItemIds.add(item.id);
+      questions.push(q);
+    }
+    if (!progressed) break;
   }
   return questions;
 }
 
 function buildPoetryQuestions() {
-  const poems = readJson('public/datafile/poetry/tang.json').poems.slice(0, 60);
-  return poems.map((poem) => makeChoice({
+  const legacyPath = 'public/datafile/poetry/tang.json';
+  const legacyPoems = readJson(legacyPath).poems.slice(0, 60);
+  const legacyQuestions = legacyPoems.map((poem) => makeChoice({
     id: `poetry:${poem.id}`,
     category: 'poetry',
     prompt: `《${poem.title}》的作者是谁？`,
     correct: poem,
-    pool: poems,
+    pool: legacyPoems,
     keyFn: (x) => x.author,
     hint: Array.isArray(poem.content) ? poem.content[0] : undefined,
-    source: 'public/datafile/poetry/tang.json',
+    source: legacyPath,
   })).filter(Boolean);
+
+  const dynastySources = POETRY_DYNASTY_FILES.map((code) => {
+    const relativePath = `public/datafile/poetry/${code}.json`;
+    const data = readJson(relativePath);
+    return { code, relativePath, poems: Array.isArray(data.poems) ? data.poems : [] };
+  });
+  const allPoems = dynastySources.flatMap((source) => source.poems);
+  const titleAuthors = new Map();
+  for (const poem of allPoems) {
+    if (!titleAuthors.has(poem.title)) titleAuthors.set(poem.title, new Set());
+    titleAuthors.get(poem.title).add(poem.author);
+  }
+  const isUsablePoem = (poem) => Boolean(
+    poem
+    && poem.id
+    && poem.title
+    && poem.author
+    && poem.content
+    && !/无名|佚名|不详|未知/.test(poem.author)
+    && titleAuthors.get(poem.title)?.size === 1,
+  );
+
+  const queues = dynastySources.map(({ code, relativePath, poems }) => ({
+    relativePath,
+    poems: poems.filter((poem, idx) => (code === 'tang' ? idx >= 60 : true) && isUsablePoem(poem)),
+  }));
+  const legacyIds = new Set(legacyQuestions.map((q) => q.id));
+  const questions = [...legacyQuestions];
+  while (questions.length < POETRY_TARGET && queues.some((queue) => queue.poems.length > 0)) {
+    for (const queue of queues) {
+      if (questions.length >= POETRY_TARGET) break;
+      const poem = queue.poems.shift();
+      if (!poem) continue;
+      const q = makeChoice({
+        id: `poetry:${poem.id}`,
+        category: 'poetry',
+        prompt: `《${poem.title}》的作者是谁？`,
+        correct: poem,
+        pool: allPoems,
+        keyFn: (x) => x.author,
+        hint: Array.isArray(poem.content) ? poem.content[0] : undefined,
+        source: queue.relativePath,
+      });
+      if (q && !legacyIds.has(q.id)) {
+        legacyIds.add(q.id);
+        questions.push(q);
+      }
+    }
+  }
+  return questions;
 }
 
-function buildSentenceQuestions() {
-  const sentences = readJson('public/wordbanks/sentence-patterns.json').slice(0, 100);
-  return sentences.map((item, i) => {
+function buildLegacySentenceQuestions(sentences) {
+  const legacy = sentences.slice(0, 100);
+  const first100Map = readJson('scripts/testdata/sentence-first100-map.json');
+  return Array.from({ length: 100 }, (_, i) => {
+    const expectedWord = first100Map[`sp-${i}`];
+    const item = legacy[i]?.word === expectedWord
+      ? legacy[i]
+      : (legacy.find((x) => x.word === expectedWord) || legacy[i]);
+    if (!item) return null;
     const ex = item.examples?.[0];
     const correct = ex?.chinese || item.explains;
     return makeChoice({
@@ -173,12 +303,78 @@ function buildSentenceQuestions() {
       category: 'sentence',
       prompt: `“${ex?.english || item.word}” 的意思是？`,
       correct: { ...item, _cn: correct },
-      pool: sentences.map((x, j) => ({ ...x, _cn: x.examples?.[0]?.chinese || x.explains, _j: j })),
+      pool: legacy.map((x) => ({ ...x, _cn: x.examples?.[0]?.chinese || x.explains })),
       keyFn: (x) => x._cn,
       hint: item.explains,
       source: 'public/wordbanks/sentence-patterns.json',
     });
   }).filter(Boolean);
+}
+
+function buildSentenceQuestions() {
+  const sentencePatterns = readJson('public/wordbanks/sentence-patterns.json');
+  const questions = buildLegacySentenceQuestions(sentencePatterns);
+  const seenIds = new Set(questions.map((q) => q.id));
+
+  const patternPool = sentencePatterns.map((x) => ({
+    ...x,
+    _cn: x.examples?.[0]?.chinese || x.explains,
+  }));
+  for (let i = 100; i < sentencePatterns.length; i++) {
+    const item = sentencePatterns[i];
+    const ex = item.examples?.[0];
+    const correct = ex?.chinese || item.explains;
+    if (!correct) continue;
+    const q = makeChoice({
+      id: `sentence:sp-${i}`,
+      category: 'sentence',
+      prompt: `“${ex?.english || item.word}” 的意思是？`,
+      correct: { ...item, _cn: correct },
+      pool: patternPool,
+      keyFn: (x) => x._cn,
+      hint: item.explains,
+      source: 'public/wordbanks/sentence-patterns.json',
+    });
+    if (q && !seenIds.has(q.id)) {
+      seenIds.add(q.id);
+      questions.push(q);
+    }
+  }
+
+  const scenarioBanks = SENTENCE_SCENARIO_BANKS.map(({ file, key }) => {
+    const entries = readJson(file)
+      .map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => item?.word && item?.explains);
+    return { file, key, entries };
+  });
+  const scenarioPool = scenarioBanks.flatMap(({ entries }) => entries.map(({ item }) => ({ _cn: item.explains })));
+  const scenarioTarget = Math.max(0, SENTENCE_TARGET - questions.length);
+  let added = 0;
+  for (let round = 0; added < scenarioTarget; round++) {
+    let progressed = false;
+    for (const bank of scenarioBanks) {
+      if (added >= scenarioTarget) break;
+      const entry = bank.entries[round];
+      if (!entry) continue;
+      progressed = true;
+      const q = makeChoice({
+        id: `sentence:${bank.key}-${entry.idx}`,
+        category: 'sentence',
+        prompt: `“${entry.item.word}” 的意思是？`,
+        correct: { _cn: entry.item.explains },
+        pool: scenarioPool,
+        keyFn: (x) => x._cn,
+        source: bank.file,
+      });
+      if (q && !seenIds.has(q.id)) {
+        seenIds.add(q.id);
+        questions.push(q);
+        added++;
+      }
+    }
+    if (!progressed) break;
+  }
+  return questions;
 }
 
 function validateQuestions(category, questions, seenIds) {
@@ -192,6 +388,7 @@ function validateQuestions(category, questions, seenIds) {
     if (seenIds.has(q.id)) throw new Error(`重复题目 id：${q.id}`);
     seenIds.add(q.id);
     if (!q.prompt?.trim() || !q.source?.trim()) throw new Error(`[${q.id}] 缺少 prompt 或 source`);
+    if (questionHasForbiddenString(q)) throw new Error(`[${q.id}] 命中禁用文案`);
     if (q.type === 'choice') {
       if (!Array.isArray(q.options) || q.options.length !== 4 || !Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) {
         throw new Error(`[${q.id}] choice 选项或答案下标非法`);
