@@ -28,8 +28,8 @@ export const MODULES: ModuleInfo[] = [
   { id: 'memorytest', label: '记忆测试', desc: '测评当前记忆水平' },
   { id: 'grapher', label: '函数图像', desc: '公式与函数动态可视化' },
   { id: 'translate', label: '翻译取词', desc: '文本翻译与拍照取词' },
-  { id: 'speak', label: '口语翻译', desc: '地道表达、回复与朗读' },
-  { id: 'assistant', label: '学习助手', desc: '本地工具与 AI 对话助手' },
+  { id: 'speak', label: '口语翻译', desc: '中文译英文口语与朗读' },
+  { id: 'assistant', label: '学习助手', desc: '本地搜索、规则助记与建宫工具' },
 ]
 
 export const MODULE_LABELS = Object.fromEntries(MODULES.map((m) => [m.id, m.label])) as Record<ModuleId, string>

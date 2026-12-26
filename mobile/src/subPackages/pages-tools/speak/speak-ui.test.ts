@@ -2,21 +2,18 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 
-vi.mock('@dcloudio/uni-app', () => ({
-  onUnload: (cb: () => void) => { (globalThis as any).__speakUnload = cb },
-}))
-vi.mock('@/utils/quick-translate', () => ({
-  askAi: vi.fn(async () => ({ ok: true, text: 'EN: That sounds great!\nZH: 太棒了' })),
-}))
-vi.mock('@/utils/word-audio', () => ({
-  speakWord: vi.fn(),
-  stopSpeaking: vi.fn(),
-}))
+const mocks = vi.hoisted(() => ({ translateText: vi.fn(), speakWord: vi.fn(), stopSpeaking: vi.fn() }))
+
+vi.mock('@dcloudio/uni-app', () => ({ onUnload: vi.fn() }))
+vi.mock('../utils/translation', () => ({ translateText: mocks.translateText }))
+vi.mock('@/utils/word-audio', () => ({ speakWord: mocks.speakWord, stopSpeaking: mocks.stopSpeaking }))
 
 import SpeakPage from './speak.vue'
 
-describe('speak.vue AI生成 显著标识', () => {
+describe('speak.vue 机器翻译口语页（无文本深度合成）', () => {
   beforeEach(() => {
+    mocks.translateText.mockReset()
+    mocks.speakWord.mockReset()
     vi.stubGlobal('uni', {
       showToast: vi.fn(),
       showModal: vi.fn(),
@@ -28,23 +25,21 @@ describe('speak.vue AI生成 显著标识', () => {
     vi.unstubAllGlobals()
   })
 
-  it('页面有 AI生成 说明，生成结果顶部以高亮标识展示 AI生成 与 人工智能生成', async () => {
+  it('页面不含 AI 字样或 AI 生成标签，翻译走机器翻译接口并朗读', async () => {
+    mocks.translateText.mockResolvedValueOnce({ success: true, explains: 'The food here is great.', translatedText: 'The food here is great.', platform: 'mymemory' })
     const wrapper = mount(SpeakPage, { global: { mixins: [{ computed: { themeClass: () => '' } }], stubs: { AppBackground: true } } })
-    await flushPromises()
-    expect(wrapper.find('.intro-ai-note').exists()).toBe(true)
-    expect(wrapper.find('.intro-ai-note').text()).toContain('AI生成')
-    expect(wrapper.find('.intro-ai-note').text()).toContain('人工智能生成')
+
+    expect(wrapper.text()).not.toContain('AI')
+    expect(wrapper.text()).not.toContain('人工智能生成')
 
     await wrapper.find('textarea.input-area').setValue('这家餐厅不错')
     await wrapper.find('.btn-generate').trigger('click')
     await flushPromises()
 
-    const card = wrapper.find('.reply-card')
-    expect(card.exists()).toBe(true)
-    const first = card.element.firstElementChild
-    expect(first?.classList.contains('reply-ai')).toBe(true)
-    expect(first?.textContent).toContain('AI生成')
-    expect(first?.textContent).toContain('人工智能生成')
+    expect(mocks.translateText).toHaveBeenCalledWith('这家餐厅不错', 'zh', 'en')
+    expect(wrapper.find('.reply-en').text()).toBe('The food here is great.')
+    expect(wrapper.text()).not.toContain('AI')
+    expect(mocks.speakWord).toHaveBeenCalledWith('The food here is great.', expect.objectContaining({ language: 'en' }))
     wrapper.unmount()
   })
 })

@@ -181,21 +181,3 @@ export async function quickTranslateToEnglish(text: string): Promise<QuickTransl
   return translateWithMyMemory(text)
 }
 
-/** 生成式 AI 通道：仅 AI 引擎与 B站（有道/百度为纯机器翻译接口，不支持自定义提示词） */
-export function quickAiChannel(platform: TranslationPlatform): 'ai' | 'bilibili' | null {
-  if (AI_ENGINES[platform]) return 'ai'
-  if (platform === 'bilibili') return 'bilibili'
-  return null
-}
-
-/** 通用 AI 生成：按当前引擎用自定义系统提示词生成内容（口语回复等生成场景） */
-export async function askAi(systemPrompt: string, userText: string): Promise<QuickTranslateResult> {
-  const platform = getTranslationPlatform()
-  const channel = quickAiChannel(platform)
-  if (channel === 'ai') return chatWithAi(platform, systemPrompt, userText)
-  if (channel === 'bilibili') return chatWithBilibili(systemPrompt, userText)
-  return {
-    ok: false,
-    error: '当前翻译引擎不支持 AI 生成，请到「设置 → 翻译」切换为 B站 / GLM / DeepSeek / 千问 / Kimi',
-  }
-}

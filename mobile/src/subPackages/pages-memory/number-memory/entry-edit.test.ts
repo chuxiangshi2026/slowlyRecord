@@ -6,16 +6,10 @@ import { createPinia, setActivePinia } from 'pinia'
 const options = { value: { example: 'phone' } as Record<string, string> }
 const addEntry = vi.fn(() => ({ _id: 'new-1' }))
 const updateEntry = vi.fn(() => true)
-const storyAi = vi.hoisted(() => ({ enabled: false, generate: vi.fn(async () => 'AI写的故事') }))
-
-vi.mock('./number-story-ai', () => ({
-  readNumberStoryAiStatus: () => ({ enabled: storyAi.enabled, customAiReady: storyAi.enabled }),
-  generateNumberStory: storyAi.generate,
-}))
+let requestSpy: ReturnType<typeof vi.fn>
 
 vi.mock('@dcloudio/uni-app', () => ({
   onLoad: (cb: (opt: any) => void) => cb(options.value),
-  onShow: (cb: () => void) => cb(),
 }))
 vi.mock('../../../stores/useNumberMemory', () => ({
   useNumberMemory: () => ({
@@ -30,19 +24,20 @@ vi.mock('../../../stores/useNumberMemory', () => ({
 
 import EntryEdit from './entry-edit.vue'
 
-describe('entry-edit.vue 数字桩故事编辑', () => {
+describe('entry-edit.vue 数字桩本地故事编辑（无生成式调用）', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
     addEntry.mockClear()
     updateEntry.mockClear()
-    storyAi.enabled = false
     options.value = { example: 'phone' }
+    requestSpy = vi.fn()
     vi.stubGlobal('uni', {
       getStorageSync: () => '',
       setNavigationBarTitle: vi.fn(),
       showToast: vi.fn(),
       navigateBack: vi.fn(),
       showModal: vi.fn(),
+      request: requestSpy,
     })
   })
 
@@ -59,28 +54,24 @@ describe('entry-edit.vue 数字桩故事编辑', () => {
     await flushPromises()
 
     expect(addEntry).toHaveBeenCalledWith(expect.objectContaining({ numbers: expect.any(String), mnemonic: expect.any(String) }))
+    expect(requestSpy).not.toHaveBeenCalled()
+    wrapper.unmount()
   })
 
-  it('AI 开关和模型未就绪时不展示模块内 AI 请求按钮', async () => {
+  it('仅提供本地桩链故事，不出现模型生成按钮、AI 标识或模型请求', async () => {
     const wrapper = mount(EntryEdit, { global: { stubs: { AppBackground: true }, config: { globalProperties: { themeClass: '' } } } })
     await flushPromises()
+
     expect(wrapper.find('.ai-story-btn').exists()).toBe(false)
-  })
-
-  it('AI 写故事生成后显示显著 AI生成 标识，填入本地骨架后移除标识', async () => {
-    storyAi.enabled = true
-    const wrapper = mount(EntryEdit, { global: { stubs: { AppBackground: true }, config: { globalProperties: { themeClass: '' } } } })
-    await flushPromises()
     expect(wrapper.find('.ai-gen-tag').exists()).toBe(false)
-
-    await wrapper.find('.ai-story-btn').trigger('click')
-    await flushPromises()
-    expect(wrapper.find('.ai-gen-tag').exists()).toBe(true)
-    expect(wrapper.find('.ai-gen-tag').text()).toContain('AI生成')
-    expect(wrapper.find('.ai-gen-tag').text()).toContain('人工智能生成')
+    expect(wrapper.text()).not.toContain('AI')
+    expect(wrapper.text()).not.toContain('人工智能生成')
 
     await wrapper.find('.mini-link-btn').trigger('click')
     await flushPromises()
-    expect(wrapper.find('.ai-gen-tag').exists()).toBe(false)
+    const story = (wrapper.find('textarea.story-input').element as HTMLTextAreaElement).value
+    expect(story.length).toBeGreaterThan(0)
+    expect(requestSpy).not.toHaveBeenCalled()
+    wrapper.unmount()
   })
 })

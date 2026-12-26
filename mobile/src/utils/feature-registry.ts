@@ -25,9 +25,9 @@ export interface FeatureFlags {
 
 export const FEATURE_REGISTRY: FeatureItem[] = [
   { id: 'translate', text: '翻译取词', desc: '文本翻译与拍照取词', group: '学习工具', path: '/subPackages/pages-tools/translate/translate', module: 'translate' },
-  { id: 'speak', text: '口语翻译', desc: '地道表达、回复与朗读', group: '学习工具', path: '/subPackages/pages-tools/speak/speak', module: 'speak' },
+  { id: 'speak', text: '口语翻译', desc: '中文译英文口语与朗读', group: '学习工具', path: '/subPackages/pages-tools/speak/speak', module: 'speak' },
   { id: 'grapher', text: '函数图像', desc: '公式与函数动态可视化', group: '学习工具', path: '/subPackages/pages-tools/function-graph/function-graph', module: 'grapher' },
-  { id: 'assistant', text: '学习助手', desc: '本地工具与自配 AI 对话', group: '学习工具', path: '/subPackages/pages-tools/ai-assistant/ai-assistant', module: 'assistant', aliases: ['AI 记忆助手', 'AI 助手'] },
+  { id: 'assistant', text: '学习助手', desc: '本地搜索、规则助记与建宫工具', group: '学习工具', path: '/subPackages/pages-tools/ai-assistant/ai-assistant', module: 'assistant', aliases: ['本地学习工具'] },
   { id: 'add-content', text: '添加内容', desc: '单词、文章、数字条目或新建宫殿', group: '学习工具', path: '/subPackages/pages-tools/add-word/add-word', aliases: ['添加单词'] },
 
   { id: 'words', text: '单词列表', desc: '搜索、筛选与管理已收藏单词', group: '单词学习', path: '/pages/words/words' },

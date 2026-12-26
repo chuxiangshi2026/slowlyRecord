@@ -15,7 +15,7 @@ describe('feature-registry', () => {
   it('核心入口路由无重复且支持按名称与别名查找', () => {
     const paths = FEATURE_REGISTRY.map((item) => item.path)
     expect(new Set(paths).size).toBe(paths.length)
-    expect(findFeatureByName('AI 助手')?.id).toBe('assistant')
+    expect(findFeatureByName('本地学习工具')?.id).toBe('assistant')
     expect(findFeatureByName('科学大冒险')?.id).toBe('physics-lab')
     expect(findFeatureByName('电路大冒险')?.id).toBe('physics-lab')
     expect(findFeatureByName('电路闯关')?.id).toBe('physics-lab')

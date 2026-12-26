@@ -205,8 +205,8 @@ function showZhEntryMode() {
   })
 }
 
-function goSettings(tab: 'translate' | 'ai') {
-  uni.navigateTo({ url: `/pages/settings/translation?tab=${tab}` })
+function goSettings() {
+  uni.navigateTo({ url: '/pages/settings/translation' })
 }
 
 function goSyncPage() { uni.navigateTo({ url: '/subPackages/pages-tools/sync/sync' }) }
@@ -375,8 +375,7 @@ const menuSections = computed<Array<{ title: string; items: MenuItem[] }>>(() =>
       { key: 'theme', label: '深色模式', value: themeText.value, action: showThemePicker },
     ] },
     { title: '翻译与模型', items: [
-      { key: 'translate', label: '翻译引擎与密钥', action: () => goSettings('translate') },
-      { key: 'ai-model', label: 'AI 模型与数据授权', action: () => goSettings('ai') },
+      { key: 'translate', label: '翻译引擎与密钥', action: () => goSettings() },
     ] },
     { title: '数据与支持', items: dataItems },
   ]

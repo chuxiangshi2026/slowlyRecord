@@ -3,7 +3,7 @@
     <AppBackground />
     <view v-if="pack" class="content">
       <view v-if="aiConfirm" class="ai-confirm-banner">
-        <text class="ai-confirm-title">AI 请求把本知识包建为记忆宫殿</text>
+        <text class="ai-confirm-title">本地建宫预览确认</text>
         <text class="ai-confirm-desc">请检查内容后再点击下方「🏛️ 用记忆宫殿」确认创建；不会自动写入。</text>
       </view>
       <!-- 包信息 -->
